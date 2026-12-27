@@ -185,6 +185,9 @@ type Workload struct {
 //     service's pods on its pod port and its ClusterIP and port in
 //     OPENFIEF_CLUSTER_SERVICE_ADDRESS, also kept off the egress proxy by
 //     NO_PROXY (D-74).
+//
+// An agent's reaches the core alone and mounts no Secret: Compile fails rather
+// than return another (checkAgent).
 func Compile(e *EffectivePermissions, t *Topology) (Workload, error) {
 	if e == nil || e.plugin == "" || t == nil {
 		return Workload{}, fmt.Errorf("%w: empty effective permissions", ErrNoCapabilityGranted)
@@ -228,6 +231,9 @@ func Compile(e *EffectivePermissions, t *Topology) (Workload, error) {
 		EnvVar{Name: EnvInstance, Value: e.plugin},
 		EnvVar{Name: EnvSigningKeysDir, Value: SigningKeysMountPath},
 	)
+	if err := w.checkAgent(); err != nil {
+		return Workload{}, err
+	}
 	return w, nil
 }
 

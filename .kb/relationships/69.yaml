@@ -1539,3 +1539,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86380edbc96c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-listprices
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:25:16.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f39715fb069
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-listprices
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:25:16.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93cc3260c5c1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeresponse-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:41:14.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17ab5e90b5c5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeresponse-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:41:14.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-796262e882ac
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:57:19.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7cc6113677e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:57:19.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5c8034cd845
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-testtradespendsnomorethanisleft
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:41:22.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5640e076141

@@ -1714,3 +1714,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-754ffe7c109d
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-withdrawintent
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:09:13.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789a0d6c8464
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-withdrawintent
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:09:13.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42369c1ba7f9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:42:04.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfbb7e362fd2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:42:04.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9869fcd32575
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-getquantity
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:40:28.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a5132386908
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-getquantity
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:40:28.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dfb9562527c

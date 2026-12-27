@@ -27,6 +27,11 @@ const (
 	// (D-123, D-93).
 	fiefInstrumentsText = "  Fiefs:        each sync also tells it the instruments your fiefs may trade, from the moment a request\n" +
 		"                to approve a fief is open, so it learns what your fiefs may trade (D-123)\n"
+	// agentText tells the owner at install what an agent may do and what it
+	// learns (D-253, D-240).
+	agentText = "  Agent:        it does nothing until you lease a fief to it. Then it is told that fief's thesis, lease,\n" +
+		"                holdings and every limit you set, its own orders and fills, and the prices of what the fief\n" +
+		"                may trade, and asks to trade for it, within those limits. It reaches only OpenFief (D-240)\n"
 )
 
 // shown is s as the CLI prints a string a plugin's vendor, its catalog or
@@ -303,13 +308,17 @@ func yesNo(b bool) string {
 	return "no"
 }
 
-// writeDeclarations writes what a connector's manifest declares: the
+// writeDeclarations writes what an agent may do and learns (D-240), and what a
+// connector's manifest declares: the
 // institutions it books for (D-182), that it is a market-data connector,
 // which learns what the owner holds (D-123), and what it sends and takes
 // (D-112, D-109, D-179, D-186); nothing when it declares none of them.
 func writeDeclarations(b *strings.Builder, m *plugins.Manifest) {
 	if slices.Contains(m.Capabilities, plugins.CapabilityConnector) {
 		fmt.Fprintf(b, "  Institutions: %s\n", joinOr(shownAll(m.Institutions), "none: the core refuses everything it delivers (D-182)"))
+	}
+	if slices.Contains(m.Capabilities, plugins.CapabilityAgent) {
+		b.WriteString(agentText)
 	}
 	if m.MarketData {
 		b.WriteString(marketDataText)

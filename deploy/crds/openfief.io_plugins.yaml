@@ -138,6 +138,7 @@ spec:
                       - connector
                       - view
                       - model-provider
+                      - agent
                       type: string
                     minItems: 1
                     type: array
@@ -429,6 +430,7 @@ spec:
                           - connector
                           - view
                           - model-provider
+                          - agent
                           type: string
                         minItems: 1
                         type: array
@@ -599,6 +601,7 @@ spec:
                       - connector
                       - view
                       - model-provider
+                      - agent
                       type: string
                     type: array
                     x-kubernetes-list-type: set
@@ -787,6 +790,7 @@ spec:
                           - connector
                           - view
                           - model-provider
+                          - agent
                           type: string
                         minItems: 1
                         type: array
@@ -961,6 +965,7 @@ spec:
                       - connector
                       - view
                       - model-provider
+                      - agent
                       type: string
                     type: array
                     x-kubernetes-list-type: set

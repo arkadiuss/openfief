@@ -1630,3 +1630,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-357c1fa291ee
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-testagentendsawakewhosestreambroke
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:56:00.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5fd740733bd
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-timeout-test-testawakeoutlivesthereadtimeout
+    to: TEST-sdk-go-agent-long-wake
+    created_at: 2026-12-26T16:00:48.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5553ba5b2de1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentresponse
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:15:48.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d1202b5fe56
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentresponse
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:15:48.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8e1d010c559
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:33:07.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-638b853517f1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:33:07.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83797be4ef47
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:59:20.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42f48d9ddcbf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:59:20.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-176fbfc94dc1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentrequest-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:42:23.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bbdf658d271
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentrequest-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:42:23.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0068e469e1
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-sales
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:20.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd2e86ca5b1
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-sales
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:20.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be2e85b219a

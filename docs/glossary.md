@@ -142,7 +142,7 @@ The ubiquitous language: one term, one meaning, one code name. Use these names i
 | Config host | plugins | `plugins.ConfigHost` | An egress host taken from a plugin instance's config instead of its manifest: the host of the https URL in a config field the manifest names, approved by the grant and reached through the egress proxy (D-75). | dynamic host |
 | In-cluster service | plugins | `plugins.ClusterService` | The one Service in another namespace of the cluster that a plugin may reach directly, outside the egress proxy, at its ClusterIP: its manifest asks for one, the owner picks it at install and the grant approves it (D-74). | internal host |
 | Egress allow-list | plugins | `plugins.EgressAllowList` | The hostnames a plugin may reach through the egress proxy. | whitelist |
-| Capability | plugins | `plugins.Capability` | What a plugin may act as: `connector`, `view` or `model-provider`. Declared in its manifest and approved in its grant. | kind, role |
+| Capability | plugins | `plugins.Capability` | What a plugin may act as: `connector`, `view`, `model-provider` or `agent`. Declared in its manifest and approved in its grant. | kind, role |
 | Egress host | plugins | `plugins.EgressHost` | One hostname and port in a manifest, grant or egress allow-list. Never an IP address or a wildcard. | domain, URL |
 | Browser path | plugins | `plugins.Manifest.BrowserPath` | The URL path prefix a view plugin serves to browsers, such as `/` for the built-in UI. Its manifest declares it and its grant approves it; the core, the only entry point for browsers, proxies it to the plugin (D-81). | route, mount point |
 | Egress decision | plugins | `app.EgressDecision` | The egress proxy's answer to one plugin's HTTP CONNECT: the plugin, the destination, whether its egress allow-list allows it, and why. Resolved addresses are checked separately, before dialing. | ACL verdict |
@@ -218,6 +218,7 @@ These follow the author's decisions on the control plane cited in each row; thei
 | Agent event | orchestration | `orchestration.Event` | Something that happened to a fief that its agent is told of, by its kind and the ID of what happened, such as a fill or a decided approval (D-260). It is waiting while it may cause a wake, held when it only goes with the next one, taken once a wake has it, and set aside when three wakes failed with it. | trigger (for all of them), notification |
 | Event wake cap | orchestration | `orchestration.DefaultEventWakes` | How many wakes a day a fief's events may cause, three unless the owner sets another number; scheduled wakes and that of a fief which became active don't count (D-260). | limit (alone) |
 | Runner | orchestration | `app.Runner` | What really wakes an agent for one wake and stops it. | |
+| Agent contract | orchestration | `openfief.agent.v1` | The two protobuf services over Connect RPC between the core and an agent plugin (D-253): `AgentService`, which the agent serves and the core wakes and stops it with, and `AgentToolsService`, which the core serves and the agent reads its fief and sends intents with. | agent API |
 
 ### Later milestones
 

@@ -1840,3 +1840,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c022dcafa907
+  - type: verified_by
+    from: SCEN-plugins-agent-reaches-core-only
+    to: TEST-plugins-agent-manifest
+    created_at: 2026-12-26T15:39:34.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f9abcb5659f
+  - type: verified_by
+    from: SCEN-plugins-agent-reaches-core-only
+    to: TEST-plugins-agent-compile-refuses
+    created_at: 2026-12-26T15:39:35.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-493a3fda1bcc
+  - type: verified_by
+    from: SCEN-plugins-agent-reaches-core-only
+    to: TEST-operator-agent-objects
+    created_at: 2026-12-26T15:39:35.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0d931a66d1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:51:05.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e246344e3b9f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:51:05.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6b9fe09b078
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-x
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T20:58:20.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f96558452a4e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-x
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T20:58:20.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-819bba1b109c
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-config
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:23:49.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c23569b8cc
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-config
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:23:50.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8afd78a653a

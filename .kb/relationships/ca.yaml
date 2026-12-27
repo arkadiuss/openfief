@@ -1847,3 +1847,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-103a33aa2308
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-getinstrument
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:03:00.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e25ba63ccf98
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-getinstrument
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:03:00.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a37f3dfbe4ec
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:39:34.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4951140c48
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:39:34.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c8b1cd3c801
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:47:31.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f63103e55f84
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:47:31.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed403138b95e

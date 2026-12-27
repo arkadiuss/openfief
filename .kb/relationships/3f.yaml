@@ -1882,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34130d7ee6bf
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:31:48.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62c8efc0c215
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:31:48.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e69c72d4df4c

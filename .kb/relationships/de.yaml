@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36c473bef09a
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-wake-withdraw
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:50:42.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd7a9b372b40
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-wake-withdraw
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:50:42.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-affc2664adb1

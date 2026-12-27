@@ -1770,3 +1770,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0219837633ef
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-wake-fief
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:48:36.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb0d8ef7adbe
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-wake-fief
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:48:36.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d80651ba36d5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:41:54.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b50eb86bf549
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:41:54.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a4d68ec9770
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisresponse-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:19:29.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8280f5a6c92e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisresponse-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:19:30.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25057e3d48aa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-getfilledat
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:41:34.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a4ad249f6e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-getfilledat
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:41:34.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc5ef4919f48
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-testitendsthewakewhennothingwillbetaken
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:53:04.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-067e6fe769b6

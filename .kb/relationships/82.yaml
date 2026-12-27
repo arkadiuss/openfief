@@ -1749,3 +1749,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-366cbbde3ab8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:04:03.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c0479197680
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:04:03.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80462dee53ae
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-newagenttoolsservicehandler
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:26:20.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e17a80ca74a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-newagenttoolsservicehandler
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:26:20.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dfba368c9e7
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-overrate
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:39:04.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02bb2b745aa
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-overrate
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:39:04.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a16d26ee2d
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-instrument
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:50:13.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e978f7016ba

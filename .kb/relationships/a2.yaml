@@ -1602,3 +1602,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-daee738972ca
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-synthetic
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:51:10.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-378d762cbf69
+  - type: specified_by
+    from: REQ-agent-contract-messages
+    to: SCEN-agent-contract-messages
+    created_at: 2026-12-26T18:02:10.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-814554f418d9
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-instruments
+    to: REQ-plugins-agent-scripted-sends
+    created_at: 2026-12-26T22:00:56.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa99812eee80
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-instruments
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T22:00:56.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90e7d8533b6e

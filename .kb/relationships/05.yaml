@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b91c8169d6ea
+  - type: specified_by
+    from: REQ-sdk-go-agenttest
+    to: SCEN-sdk-go-agenttest
+    created_at: 2026-12-26T16:01:18.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0def46216f1

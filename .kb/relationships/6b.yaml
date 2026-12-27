@@ -1959,3 +1959,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df1d8371724d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:31:33.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd9a6774353e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:31:33.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fe761b9ba5
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagent-test-newrefusalsworld
+    to: TEST-core-scripted-refusals
+    created_at: 2026-12-26T21:43:24.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beff83f4b0a8

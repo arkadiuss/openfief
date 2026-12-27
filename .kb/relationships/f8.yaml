@@ -1756,3 +1756,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f7d1663e166
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:03:49.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d491b8b72d9c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:03:49.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b5c7de161f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getinstruments
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:00:56.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c5db7761ae
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getinstruments
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:00:56.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f11a77d1e8b0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getinstrument
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:27:16.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1290f7408c1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getinstrument
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:27:16.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29478d9f78b1
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-market-id
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:32:48.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2180c40cfd54
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-market-id
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:32:48.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b1ffe41eba9
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-market-burst
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:36:52.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87c0a8b8720d
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-market-burst
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:36:52.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5728ce3ae4d4

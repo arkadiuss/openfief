@@ -1581,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b13dc5c5c4ae
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:40:39.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a85c42eb5a04
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:40:39.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cffd7ca88a7d
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-lines
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:40:27.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dca3dd1f37bc

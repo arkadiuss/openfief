@@ -1651,3 +1651,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70977df7e5f4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getlimits
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:01:12.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dd3bae01f39
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getlimits
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:01:12.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ded05d937609
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:56:29.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d9e2118b13d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:56:29.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e3a6414d657

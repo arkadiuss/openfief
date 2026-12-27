@@ -1735,3 +1735,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-375f3334a75b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getintent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:27:37.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bb2b754f453
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getintent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:27:37.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a43764ef22
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:23:40.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ddd15fb4fce
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:23:40.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c6226852598
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-config-test-testparseconfig
+    to: TEST-plugins-agent-scripted-config
+    created_at: 2026-12-26T21:59:30.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5631b43c971

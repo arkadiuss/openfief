@@ -1350,3 +1350,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a779323dc66
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-exit-test-anycaller
+    to: TEST-sdk-go-agent-exits
+    created_at: 2026-12-26T15:59:03.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3f54c9d1b0d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause-enumdescriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:31:36.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b38dddd5794e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause-enumdescriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:31:36.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbe271207695
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-enumdescriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:33:50.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167b36c20486
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-enumdescriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:33:50.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eec1c9f9bedd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:35:22.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-272cc0cb7679
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:35:22.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a806a403e7d3

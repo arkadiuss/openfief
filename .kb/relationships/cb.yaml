@@ -1469,3 +1469,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a72244a8d44b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-getpricesmissing
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:52:11.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-803a66ace4c7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-getpricesmissing
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:52:11.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3261305b09c1
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-market-price
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:29:33.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dea12333ba96
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-market-price
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:29:33.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-392ebf755d8e
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagent-test-testeachrefusalisofonerule
+    to: TEST-core-scripted-refusals
+    created_at: 2026-12-26T21:44:29.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65eb60c63e99
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-writer
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:54:01.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b7923887cd6
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-answer
+    to: REQ-plugins-agent-scripted-sends
+    created_at: 2026-12-26T22:02:15.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5914aa4687d5
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-answer
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T22:02:16.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c2e3eda853e

@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e89272b99afc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentresponse-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:44:51.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c35ed78b28d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentresponse-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:44:51.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1aedf3f535d

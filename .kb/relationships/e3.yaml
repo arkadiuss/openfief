@@ -1623,3 +1623,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7d746ca51f4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agentserviceclient-stop
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:23:22.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f380616e70f4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agentserviceclient-stop
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:23:22.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c75c28001f09
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getlimitprice
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:33:50.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aafc9fea5f66
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getlimitprice
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:33:50.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7aaf1f2120

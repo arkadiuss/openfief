@@ -2099,3 +2099,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fffdd37c5812
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause-enum
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:30:22.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-224a138d3267
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause-enum
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:30:22.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948bb099f014
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakerequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:56:16.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7096f7fa69
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakerequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:56:16.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93fe72185974
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:48:34.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5f07ce14538
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:48:34.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0d6cd1d0b68
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:56:53.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc17caaed5f6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:56:53.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b889d464223b

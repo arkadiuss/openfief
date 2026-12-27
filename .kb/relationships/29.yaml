@@ -1672,3 +1672,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6608f79b268b
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-listintents
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:08:21.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deec7af34291
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-listintents
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:08:21.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07906f2db5ee
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side-type
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:35:50.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a1d87139ef2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side-type
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:35:50.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c54868d5b0e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal-number
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:37:06.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9370588207e4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal-number
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:37:07.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-645c75c7cce6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:22:46.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb024931ae0e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:22:46.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9cce29914aa
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-unlisted
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:24:20.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-074435386e11
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-unlisted
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:24:20.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e40d09936f1d

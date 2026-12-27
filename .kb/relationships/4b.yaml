@@ -1693,3 +1693,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cfa86b93805
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeevent-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:54:30.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef4c50f64e69
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeevent-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:54:30.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-423e3dcd20f7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-getquantity
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:03:26.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2929617c4537
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-getquantity
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:03:26.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a0c4461956b

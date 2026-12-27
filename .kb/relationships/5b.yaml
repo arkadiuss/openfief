@@ -1511,3 +1511,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-18505b5f69eb
+  - type: executable_for
+    from: SYM-m1-plugins-operator-agent-test-foreign
+    to: TEST-operator-agent-objects
+    created_at: 2026-12-26T16:22:29.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70e98478c44f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-submitintent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:25:28.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48ff69ad9c4d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-submitintent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:25:28.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9f1c8239800
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-plan
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:26:02.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-544d863e33a3
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-plan
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:26:02.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6505411393bb

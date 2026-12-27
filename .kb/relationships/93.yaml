@@ -2029,3 +2029,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29251af5d147
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-agentservice-exitunless
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T18:20:22.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5141bf19297c
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-agentservice-exitunless
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:20:22.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53245b635b0e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:36:32.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c49eaaa98699
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:36:32.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2970dc554da
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getexpiresat
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:07:19.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb625895ba9c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getexpiresat
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:07:19.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9923f09b68b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesis-gethorizon
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:16:32.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f4af27e39e9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesis-gethorizon
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:16:32.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22a8b49ef389

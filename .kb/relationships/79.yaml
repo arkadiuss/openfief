@@ -1812,3 +1812,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e38e891d131
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-serveagent
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:44:31.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc30e1828230
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-serveagent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:44:32.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d8532401fcb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:47:17.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-279a99bc5e04
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:47:17.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f34b22d5cd46
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getavailable
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:00:21.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3edc7ce86f11
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getavailable
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:00:21.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62b8f431c6a6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisrequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:18:40.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6024b179e69
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisrequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:18:40.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35eb248e455d
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-testburst
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:41:49.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e4b0a4e9025
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-scripted
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:51:22.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93532639e74c

@@ -1651,3 +1651,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0151f60b14a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:39:50.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-febb33b3c7bd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:39:50.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f9757b56b0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:58:14.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0520ec121160
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:58:14.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca107ce8eec0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getquantity
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:27:44.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bce55b6ab87
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getquantity
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:27:44.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c304f55c175d
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-unlisted
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:09.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9a48ae8bd37
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-unlisted
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:10.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93d321d2f52d

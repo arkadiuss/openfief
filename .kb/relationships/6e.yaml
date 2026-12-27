@@ -1805,3 +1805,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4abaa04a5b9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-getcost
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:04:14.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27a3ad621266
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-getcost
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:04:15.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4361d05c1878
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentrequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:42:51.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0c3eb2736f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentrequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:42:51.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8762874f559

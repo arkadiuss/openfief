@@ -1497,3 +1497,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80012f1deed8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-getto
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:21:44.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c6700456f6a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-getto
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:21:44.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3dda24858cf
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:22:20.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91611289bdb5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:22:21.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aeb98b891f4
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagent-test-requestof
+    to: TEST-core-scripted-refusals
+    created_at: 2026-12-26T21:44:19.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee7c5d09b0bf

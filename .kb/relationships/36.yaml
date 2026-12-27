@@ -1679,3 +1679,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6887ca53baf
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-teststopendsthewake
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:54:24.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdaf5eb46e3c
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-submitintent
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:06:30.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7288b422ee24
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-submitintent
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:06:31.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-679a5cab3b65
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-priceddays
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T18:20:40.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05eef49a67f2
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-priceddays
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T18:20:40.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6806e2c727ff
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:38:39.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8f96a40c856
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:38:39.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d93a56ece26e
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-testtrade
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:41:08.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d09308d7200

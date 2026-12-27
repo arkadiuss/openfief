@@ -1749,3 +1749,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6904a268a8e
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-agentservice
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:45:20.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e01deaa4089f
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-agentservice
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:45:20.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35f0d648a057
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:09:44.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33aa7fdfee20
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:09:45.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422297477a9b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:58:39.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4fdf00646d3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:58:39.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7cbc1f55ce0
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-main-main
+    to: REQ-plugins-agent-scripted-config
+    created_at: 2026-12-26T21:58:27.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb0439fb05da
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-main-main
+    to: TEST-plugins-agent-scripted-config
+    created_at: 2026-12-26T21:58:27.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e892b18ca929

@@ -1644,3 +1644,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57fdb2af9012
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-submittwice
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:57:58.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d53d95e1abb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:04:47.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d193cf9d498
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:04:47.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a634d6e7f58
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:50:12.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b944793a55b2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:50:12.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-587d5e5d10b4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:57:45.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-853db254d50d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:57:45.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52ea4e0caf6e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:56:03.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0d25dc440f3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:56:03.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b711f05a406

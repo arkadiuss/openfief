@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8fd5a5c62ac1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefresponse-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:13:38.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b89e8654ea6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefresponse-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:13:38.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5f215386ca9

@@ -2036,3 +2036,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f365f9231fe
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:45:57.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bbdb19876ff
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:45:57.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66ae72ebaad0
+  - type: verified_by
+    from: SCEN-plugins-agent-scripted-scripts
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:22:31.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c585f755a9a4
+  - type: verified_by
+    from: SCEN-plugins-agent-scripted-scripts
+    to: TEST-core-scripted-refusals
+    created_at: 2026-12-26T21:22:32.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e59b107cea5

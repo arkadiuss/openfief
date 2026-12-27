@@ -1840,3 +1840,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b6093275f5c
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-market-spendable
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:31:46.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f70e7df4baf
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-market-spendable
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:31:47.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-006b758ff4a5
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-look
+    to: REQ-plugins-agent-scripted-sends
+    created_at: 2026-12-26T22:00:43.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8b403686d9
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-look
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T22:00:43.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0c855839388

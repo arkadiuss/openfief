@@ -1875,3 +1875,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-124bfd6cd5da
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-test-intent
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:11:03.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eab2bb5c0ce
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:03:19.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69f4158c0f17
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:03:20.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c93a1a19df8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeresponse-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:41:03.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a32583771cd5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeresponse-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:41:03.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab700977d36
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:50:30.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c78929a7b7f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:50:30.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0442a6cce4ac

@@ -1763,3 +1763,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09b6af1eee51
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:05:33.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a5bbbc898bb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:05:33.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f197a0733ad4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stopresponse-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:44:08.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d9e501454ba
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stopresponse-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:44:08.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32e430f41f04
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-instrument-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:49:34.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bfab52f3f07
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-instrument-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:49:34.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd933c65d2e2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getsubmittedat
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:34:52.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22657d708e69
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getsubmittedat
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:34:52.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ec268f46d65

@@ -1651,3 +1651,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea0e410abb98
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-update
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:04:07.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6355ccc12456
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-update
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:04:08.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23046f07fba6
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-getintent
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:08:02.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61cfe9fa18f6
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-getintent
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:08:02.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a04b531e8cb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesis-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:15:08.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9f0e4325eb6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesis-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:15:08.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0b19ac7be8b
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-decide
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:27:10.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-008031aab5aa
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-decide
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:27:11.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b74bbf15ef1

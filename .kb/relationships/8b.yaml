@@ -1714,3 +1714,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf6da9cc9c6f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:26:29.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e707644c5abe
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:26:29.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9111085d27e4
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-testburstisatonce
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:56:43.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c22613ac4fe2

@@ -1959,3 +1959,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91120057c0b3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:18:11.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f573c63419db
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:18:11.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d803cf2d9819
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-getintents
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:51:18.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89beb5c69e25
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-getintents
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:51:18.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60dae9492f2f
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-gateway-submit
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:56:12.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37d89e40dc80

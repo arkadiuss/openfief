@@ -1833,3 +1833,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dc24ab84f08
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:33:18.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95317108cf80
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:33:18.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d67fe2b8347a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-getinstrument
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:21:24.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c58b413321d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-getinstrument
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:21:24.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3006c2b6fcdb

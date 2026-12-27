@@ -1735,3 +1735,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bdb19b043294
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-test-submitmany
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:12:44.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68b5700df9de
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefresponse-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:14:06.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-110eb0866d0a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefresponse-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:14:06.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c81645aee14c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentresponse-getrefusal
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:30:30.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca0cfb4276ec
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentresponse-getrefusal
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:30:30.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bae52b0ca2d

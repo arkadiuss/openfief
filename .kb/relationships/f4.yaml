@@ -1476,3 +1476,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af7fc577c801
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-ratelimit-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:09:42.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e5be6399bdc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-ratelimit-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:09:42.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-641b803f0bfd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-getdate
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:23:03.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29be818011d7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-getdate
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:23:03.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb2346275c77
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentrequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:52:48.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90d03ab74063
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentrequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:52:48.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbb0a8fdbe24

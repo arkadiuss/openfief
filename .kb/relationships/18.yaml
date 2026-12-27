@@ -1805,3 +1805,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43da18a5de34
+  - type: specified_by
+    from: REQ-plugins-agent-reaches-core-only
+    to: SCEN-plugins-agent-reaches-core-only
+    created_at: 2026-12-26T15:39:40.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94e6478097db
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-exit-test-testanagentthatreturnsintimestays
+    to: TEST-sdk-go-agent-exits
+    created_at: 2026-12-26T18:21:59.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2db7cb3ca2c1
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-overmaxbuy
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:30.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-210c63eb0e88
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-overmaxbuy
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:30.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fc1cd6084a7

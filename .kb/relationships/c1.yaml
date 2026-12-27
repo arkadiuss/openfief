@@ -1665,3 +1665,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-289f853b9f7f
+  - type: executable_for
+    from: SYM-m1-plugins-cli-agent-test-testrenderagent
+    to: TEST-plugins-cli-agent-shown
+    created_at: 2026-12-26T15:43:44.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-828bbfeaf49a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:45:41.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79f67ec02cec
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:45:41.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-419aa9a6139f

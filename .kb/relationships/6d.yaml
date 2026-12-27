@@ -2064,3 +2064,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e010d3ae95a9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:26:18.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f89a02165989
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:26:18.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-676754332986
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-agent-wake
+    to: REQ-plugins-agent-scripted-sends
+    created_at: 2026-12-26T22:00:29.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a37cc65d2173
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-agent-wake
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T22:00:29.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6029c6f7d0bf

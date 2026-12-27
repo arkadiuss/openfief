@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/cli/upgrade.go",
+  "symbol": "writePermissions",
+  "verdict": "keeps",
+  "note": "Keeps: the difference of the requested permissions is still shown line by line before the owner confirms; an agent's capability says what it means. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:ba04100ea7eb707214d28cf9a4579cbe99e7e3088d40b34ed1ffbbf423dc4d99",
+  "startLine": 95,
+  "endLine": 120,
+  "recordedAt": "2026-12-26T17:30:28.304Z"
+}

@@ -1966,3 +1966,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c87a829a7a1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:51:18.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22297bfca1f1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:51:18.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edcb420cffb7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:02:38.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9715326079c1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:02:38.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1e98e5a5184
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:20:42.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b967a7e0ef7a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:20:42.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f48cbed35c9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-getprices
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:25:26.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16a79bbad2dc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-getprices
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:25:26.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac65e0bb76fc

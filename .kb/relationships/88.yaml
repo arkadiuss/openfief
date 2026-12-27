@@ -1651,3 +1651,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17ebdce360f9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusalreason
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:02:34.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9a781bde526
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusalreason
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:02:34.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed65262d6ff9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-instrument-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:49:20.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12d2df2e1f93
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-instrument-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:49:20.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d6e4215e1a8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:26:45.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79eec7c87d67
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:26:45.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-640128d60f62
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-market-refusals
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:37:14.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc885be43095
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-market-refusals
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:37:15.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b902352d681
