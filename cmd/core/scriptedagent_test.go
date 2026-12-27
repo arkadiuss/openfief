@@ -66,7 +66,7 @@ func (w *refusalsWorld) intents(t *testing.T) []*openfief.NewIntent {
 	pln := func(amount string) *agentv1.Money { return &agentv1.Money{Amount: amount, Currency: "PLN"} }
 	sides := map[fiefs.Side]agentv1.Side{fiefs.SideBuy: agentv1.Side_SIDE_BUY, fiefs.SideSell: agentv1.Side_SIDE_SELL}
 	view := &script.View{
-		WakeID: "wake-1", At: refusalsNow(), ThesisVersion: 1,
+		WakeID: "wake-1", At: refusalsNow(), Due: true, ThesisVersion: 1,
 		Fief: &agentv1.Fief{
 			Lease: pln("5000"), Available: pln("5000"),
 			Limits: &agentv1.FiefLimits{

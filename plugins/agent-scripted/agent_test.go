@@ -108,6 +108,35 @@ func TestASecondWakeOfTheDayTradesNothingMore(t *testing.T) {
 	}
 }
 
+// TestRefusalsKnowsWhetherTheScopeHasEnded checks that the buy an ended scope denies is
+// sent only when the scope has surely ended, which a wake that is due by a schedule shows.
+func TestRefusalsKnowsWhetherTheScopeHasEnded(t *testing.T) {
+	t.Parallel()
+	end := time.Now().Add(time.Hour)
+	tests := map[string]struct {
+		wake *agentv1.Wake
+		want int
+	}{
+		"due at the scope's end":               {&agentv1.Wake{Cause: agentv1.WakeCause_WAKE_CAUSE_SCHEDULE, DueAt: timestamppb.New(end)}, 1},
+		"on activation, ending with the scope": {&agentv1.Wake{Cause: agentv1.WakeCause_WAKE_CAUSE_ACTIVATION, EndsAt: timestamppb.New(end)}, 0},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			s := setup()
+			s.Fief.Limits.ExpiresAt = timestamppb.New(end)
+			s.Prices[instrument(1).GetIsin()] = []*agentv1.DailyPrice{{Date: end.UTC().Format(time.DateOnly), Close: pln("90")}}
+			core := agenttest.NewCore(t, s, scripted(script.Refusals).wake)
+			if err := core.Run(t.Context(), tt.wake); err != nil {
+				t.Fatalf("Run: %v", err)
+			}
+			if got := len(core.Sent()); got != tt.want {
+				t.Errorf("it sent %d intents, want %d", got, tt.want)
+			}
+		})
+	}
+}
+
 // TestEventsWakeOnlyTrade checks that the scripts of the criteria don't answer their own
 // denials and fills with more intents.
 func TestEventsWakeOnlyTrade(t *testing.T) {

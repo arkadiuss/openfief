@@ -69,7 +69,10 @@ type Unlisted struct {
 type View struct {
 	WakeID string
 	// At is when a scheduled wake was due, and when another one's time is up.
-	At   time.Time
+	At time.Time
+	// Due says that At is when the wake was due, so that it has surely passed. The time a
+	// wake ends hasn't.
+	Due  bool
 	Fief *agentv1.Fief
 	// ThesisVersion is the thesis version the intents name.
 	ThesisVersion int32

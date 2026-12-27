@@ -159,7 +159,8 @@ The scripts ([script](../../plugins/agent-scripted/script/script.go)) are pure f
 - It needs two instruments it can't work out for itself. `lowTurnoverIsin` is one of the fief's whose turnover is under the fief's minimum. `unlisted` is one the fief may not buy, with a limit price near its quote.
 - The rate limit comes last, since the gateway keeps no intent after it. The script fills the limit up with intents outside the price band, at most 50, and then sends one that only the rate limit denies.
 - A fief that may not buy, or whose scope has ended, denies every buy for that. There the script sends a single buy. An active fief whose scope has ended is still woken.
-- A case the fief can't show is left out, and the log names it.
+- What might not be denied is left out: in a wake that wasn't scheduled the script only knows when its time is up, so a scope that ends by then may not have ended yet, and nothing is sent. The same goes for an `unlisted` that the fief may buy after all.
+- A case the fief can't show is left out too, and the log names each one left out.
 
 A fief whose limits don't let a script do what it is for fails the wake, and the log says so without quoting a limit.
 
