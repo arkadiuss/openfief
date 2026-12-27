@@ -177,7 +177,7 @@ func TestAskBoxWhenTheCoreCannotAdmitFallsBackToTheCommands(t *testing.T) {
 
 func TestAskBoxGuardRefusalsMidQuestionAreSaid(t *testing.T) {
 	t.Parallel()
-	resets := time.Now().Add(90 * time.Minute).UTC()
+	resets := approvalsNow().Add(90 * time.Minute)
 	tests := []struct {
 		name     string
 		err      error
@@ -191,7 +191,7 @@ func TestAskBoxGuardRefusalsMidQuestionAreSaid(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			h := newHarness(t)
+			h := newHarnessWith(t, nil, func(c *Config) { c.Now = approvalsNow })
 			h.askModel.turnOn("T0", "T2")
 			h.askModel.failWith = tt.err
 			rec := h.asks(t, ownerSession, "how diversified am I?")
