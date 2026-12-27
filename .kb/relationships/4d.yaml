@@ -1945,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19f62421486b
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentfiefs-leased
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:00:45.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e084d9bf5c8b
+  - type: covered_by
+    from: SYM-m1-cmd-core-agenttools-agentfiefs-leased
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:00:45.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e4818caf83e

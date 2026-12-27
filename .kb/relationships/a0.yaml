@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2048b1ef4032
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-fief
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:08:45.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e073db413d9
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-fief
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:08:46.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f581a45597a

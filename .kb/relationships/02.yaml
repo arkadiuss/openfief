@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9723ae488cf
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentintents-withdraw
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:02:45.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17555c05b7ef
+  - type: covered_by
+    from: SYM-m1-cmd-core-agenttools-agentintents-withdraw
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:02:45.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88e23df6079f

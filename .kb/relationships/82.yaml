@@ -1833,3 +1833,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14d254fa7330
+  - type: implements
+    from: SYM-m1-execution-postgres-listing-store-sent
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:21:48.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7af1d7b1cc3e
+  - type: covered_by
+    from: SYM-m1-execution-postgres-listing-store-sent
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:21:49.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99c8f834695a
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-testanearlierinstallsfillnamesnointent
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:29:27.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f25ea2e01e36

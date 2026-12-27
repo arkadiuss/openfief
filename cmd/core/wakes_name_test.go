@@ -4,13 +4,13 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
-// TestAnAgentKnowsItsWakeByAName checks that each wake has a name of its own, by which only its
-// own fief finds it: the name of another fief's wake, a made-up one and text that is none
+// TestAnAgentKnowsItsWakeByAName checks that each wake has a name of its own, by which only the
+// agent it is of finds it: the name of another agent's wake, a made-up one and text that is none
 // all get the same answer.
 func TestAnAgentKnowsItsWakeByAName(t *testing.T) {
 	t.Parallel()
@@ -23,17 +23,17 @@ func TestAnAgentKnowsItsWakeByAName(t *testing.T) {
 		t.Fatalf("the wakes are %+v, want two with a random name each", history)
 	}
 	own := history[0].Name
-	if w, err := f.wakes.Named(t.Context(), "fief-1", own); err != nil || w.ID != history[0].ID {
-		t.Errorf("the fief's own wake: %+v, %v", w, err)
+	if w, err := f.wakes.Named(t.Context(), history[0].Agent, own); err != nil || w.ID != history[0].ID {
+		t.Errorf("the agent's own wake: %+v, %v", w, err)
 	}
 	for _, asked := range []struct {
-		fief fiefs.ID
-		name orchestrationapp.WakeName
+		agent fiefsapp.AgentID
+		name  orchestrationapp.WakeName
 	}{
-		{"fief-2", own}, {"fief-1", "00000000-0000-0000-0000-000000000000"}, {"fief-1", ""}, {"fief-1", "1"}, {"fief-1", "a\x00b"}, {"fief-1", "\xff"},
+		{"another-agent", own}, {history[0].Agent, "00000000-0000-0000-0000-000000000000"}, {history[0].Agent, ""}, {history[0].Agent, "1"}, {history[0].Agent, "a\x00b"}, {history[0].Agent, "\xff"},
 	} {
-		if _, err := f.wakes.Named(t.Context(), asked.fief, asked.name); !errors.Is(err, orchestrationapp.ErrUnknownWake) {
-			t.Errorf("%q asked by %s: %v, want ErrUnknownWake", asked.name, asked.fief, err)
+		if _, err := f.wakes.Named(t.Context(), asked.agent, asked.name); !errors.Is(err, orchestrationapp.ErrUnknownWake) {
+			t.Errorf("%q asked by %s: %v, want ErrUnknownWake", asked.name, asked.agent, err)
 		}
 	}
 }

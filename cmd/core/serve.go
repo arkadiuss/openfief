@@ -387,6 +387,11 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if err != nil {
 		return nil, err
 	}
+	agents, err := newAgentCallers(cl, installed, now, log)
+	if err != nil {
+		return nil, err
+	}
+	c.pluginPort = withAgentTools(c.pluginPort, c.trading, agents, log)
 	if err := c.mountBrowserPort(pool, cl, cfg, now, log); err != nil {
 		return nil, err
 	}

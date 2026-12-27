@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-166c411bf8f2
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-getthesis
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:14:40.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6aaca5bad36
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-getthesis
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:14:40.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2152043f5fc

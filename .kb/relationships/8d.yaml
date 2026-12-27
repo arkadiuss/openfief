@@ -1763,3 +1763,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-223657e3077b
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-withdraw
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:05:32.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3b3f08ac3cd
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-withdraw
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:05:33.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-054914ef762f
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-view-instrument
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:11:08.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-171e768f7f0b
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-view-instrument
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:11:08.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e41350ff4d7a

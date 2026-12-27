@@ -152,13 +152,13 @@ func (s *Store) Wake(ctx context.Context, id app.WakeID) (app.Wake, error) {
 	return s.oneWake(ctx, "WHERE wake_id = $1", id)
 }
 
-// NamedWake returns the wake of the fief with the name, or app.ErrUnknownWake. PostgreSQL
+// NamedWake returns the wake of the agent with the name, or app.ErrUnknownWake. PostgreSQL
 // takes no text with a zero byte, which no name has.
-func (s *Store) NamedWake(ctx context.Context, fief fiefs.ID, name app.WakeName) (app.Wake, error) {
+func (s *Store) NamedWake(ctx context.Context, agent fiefsapp.AgentID, name app.WakeName) (app.Wake, error) {
 	if !utf8.ValidString(string(name)) || strings.ContainsRune(string(name), 0) {
 		return app.Wake{}, app.ErrUnknownWake
 	}
-	return s.oneWake(ctx, "WHERE name = $1 AND fief_id = $2", string(name), string(fief))
+	return s.oneWake(ctx, "WHERE name = $1 AND agent_id = $2", string(name), string(agent))
 }
 
 // oneWake returns the wake where says, or app.ErrUnknownWake.

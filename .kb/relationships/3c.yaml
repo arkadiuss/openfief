@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5284f2f8a4b7
+  - type: verified_by
+    from: SCEN-core-agent-caller-install
+    to: TEST-core-agent-callers
+    created_at: 2026-12-27T03:58:29.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13f2d4c2bc97
+  - type: verified_by
+    from: SCEN-core-agent-caller-install
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T03:58:29.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a1f7146bfe7

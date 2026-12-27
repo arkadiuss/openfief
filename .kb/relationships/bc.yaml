@@ -2050,3 +2050,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc75ef12d47f
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-verifyagent
+    to: REQ-core-agent-caller-install
+    created_at: 2026-12-27T03:59:37.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c3fb3a484d9
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-verifyagent
+    to: TEST-core-agent-callers
+    created_at: 2026-12-27T03:59:37.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9acded3f2776
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-closes
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:09:14.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbd36443a7c0
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-closes
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:09:14.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d517a48740bb
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-timeproto
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:21:11.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3473baed9083
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-timeproto
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:21:12.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9011b671e23

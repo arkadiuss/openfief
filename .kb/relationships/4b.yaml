@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fe6f127f0d3
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-notnowerror-error
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:06:48.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d328aa00769b
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-notnowerror-error
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:06:48.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-897030f64fe5

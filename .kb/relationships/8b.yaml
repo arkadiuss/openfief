@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-706dbcec7566
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-newagentcallers
+    to: REQ-core-agent-caller-install
+    created_at: 2026-12-27T03:59:25.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5753a6a38d50
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentcallers-newagentcallers
+    to: TEST-core-agent-callers
+    created_at: 2026-12-27T03:59:26.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c24a3356db2

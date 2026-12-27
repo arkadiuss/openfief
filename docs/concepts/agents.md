@@ -8,6 +8,10 @@ covers:
   - sdk/go/openfief/agenttest/**
   - internal/plugins/agent.go
   - plugins/agent-scripted/**
+  - cmd/core/agentcallers.go
+  - cmd/core/agenttools.go
+  - internal/orchestration/app/agenttools/**
+  - internal/orchestration/connectapi/**
 ---
 
 An [agent](../glossary.md) is a [plugin](plugins.md) that works on one [thesis](thesis.md) with one [fief](fiefs.md). The core wakes it, it looks at its fief, and it asks to trade by sending [intents](../glossary.md), which the order gateway checks before anything becomes an order. This page explains the contract between the two and the SDK that hides most of it from an agent's author. [Wakes](wakes.md) covers when an agent is woken, and [Fiefs](fiefs.md) what bounds its trades.
@@ -64,6 +68,33 @@ An intent has two kinds of "no", and they are answers rather than errors:
 | `IntentRefusal` | It wasn't taken: malformed, its ID is taken, the fief takes none now, the rate limit, or it can't be checked. | Nothing |
 
 The agent picks the ID of each intent, unique in its fief. If an answer gets lost, it sends the intent again under the same ID: either the first never arrived, and this one is taken, or the answer is `INTENT_REFUSAL_ID_TAKEN` and nothing is bought twice. The ID has a small alphabet (lower-case letters, digits and `-`, at most 64), because the owner's pages show it.
+
+### How the core answers
+
+The core serves `AgentToolsService` on the port that plugins call, with [`--trading=simulated`](fiefs.md#the-cores-trading) alone. Without it every call of an agent's is answered as unimplemented, and everybody else's is refused as ever.
+
+```mermaid
+flowchart TD
+  call["A call with a token and a wake's name"] --> token{"An installed plugin's token,<br/>and its running version may use agent?"}
+  token -- no --> out["UNAUTHENTICATED or PERMISSION_DENIED"]
+  token -- yes --> rate{"Fewer than the most calls?"}
+  rate -- no --> many["RESOURCE_EXHAUSTED"]
+  rate -- yes --> wake{"A wake of this agent,<br/>of a fief leased to this install?"}
+  wake -- no --> may["PERMISSION_DENIED"]
+  wake -- yes --> now{"May it call now?<br/>(Wakes.Call)"}
+  now -- no --> why["FAILED_PRECONDITION with the reason"]
+  now -- yes --> does["The call"]
+```
+
+**Who calls** ([agentcallers.go](../../cmd/core/agentcallers.go)). Kubernetes vouches for the token, which says the plugin's name. A plugin installed again keeps its name and is another agent (D-307). So a token issued before the plugin was installed is refused, and the caller is known as one install, by the UID of its Plugin resource. While the API server and the core's own list of plugins don't agree on the install, the call fails as `UNAVAILABLE`. The capability is asked at each call, so one that the owner takes back counts at once. An owner's script token is refused as `PERMISSION_DENIED` by its look alone.
+
+**What it may do** ([agenttools](../../internal/orchestration/app/agenttools/tools.go)). The wake's name says which fief it is. The core reads whom that fief is leased to each time, and passes the call through `Wakes.Call` ([Wakes](wakes.md#concepts)). An instrument that the fief neither may buy nor holds gets the same refusal whether or not it exists, and so does another agent's wake. An intent that the caller's own install never sent is `NOT_FOUND`, whoever else sent one of that ID.
+
+**What it costs.** An install may make 10 calls a second on average, 300 in a burst, and four at once. A request is at most 16 KiB. One for prices spans 400 days at most.
+
+**What is told of an intent** ([agenttools.go](../../cmd/core/agenttools.go)). An intent whose order ended with nothing filled is `ENDED`, with something filled `CANCELLED`. Why it ended is told only when a rule denied it. The core doesn't keep whether the agent, the owner, the broker or the time ended it, so for these the reason is left unspecified: an agent is never told that it withdrew what the broker cancelled. Withdrawing an order that the owner placed by hand changes nothing, and the answer is the intent as it stands. A fill or an answer for an intent of an earlier install still reaches the agent, since the fief changed, but its event names no intent (`WakeEvent.intent_id` is empty): the agent may have one of its own by that ID.
+
+**What is logged.** The procedure, the plugin and the code of the answer. No log line has an intent's ID, an instrument or any other text of the agent's (GR-12).
 
 ### The capability
 
@@ -141,6 +172,7 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 - **D-233** (part) The scripted agent sends what the first, second, fourth and fifth criteria of M1 need.
 - **D-253** (part) An agent is a plugin of one capability with a contract of its own.
 - **D-283** (part) An agent can withdraw an intent.
+- **D-307** (part) The core knows its caller as one install of the plugin.
 - **D-300** (part) The contract doesn't say which broker is behind it.
 
 ## Verification
@@ -155,10 +187,15 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 | Each intent of `refusals` is denied by its own rule and no other | [scriptedagent_test.go](../../cmd/core/scriptedagent_test.go) | REQ-plugins-agent-scripted-scripts |
 | The scripted agent repeats an intent under its ID when the answer got lost, and ends the wake once nothing more will be taken | [agent_test.go](../../plugins/agent-scripted/agent_test.go) | REQ-plugins-agent-scripted-sends |
 | Its manifest asks for the agent capability alone, and its config names one of the scripts | [config_test.go](../../plugins/agent-scripted/config_test.go) | REQ-plugins-agent-scripted-config |
+| The core lets in the token of an installed plugin that may use `agent`, and of no earlier install | [agentcallers_test.go](../../cmd/core/agentcallers_test.go): `TestWhichAgentCalls`, `TestAgentsBehindTheWatch` | REQ-core-agent-caller-install |
+| A call is for the caller's own wake, fief, instruments and intents, and everything else reads alike; the fief's own agent is told why it may not call now | [agenttools_test.go](../../cmd/core/agenttools_test.go), [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go) | REQ-orchestration-agent-tools-own |
+| An agent's calls are capped | [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go): `TestCallsAreCapped` | REQ-orchestration-agent-tools-capped |
+| What an agent is told of its intents, what it withdraws, and that no log line has what it wrote | [agenttools_test.go](../../cmd/core/agenttools_test.go), [convert_internal_test.go](../../internal/orchestration/connectapi/convert_internal_test.go) | REQ-orchestration-agent-tools-intents |
 
 ## Not built yet
 
-- The core's side. Nothing serves `AgentToolsService` and nothing calls an agent, so an installed agent sits idle.
+- What wakes an agent. The core answers its calls, but nothing calls `AgentService`, so no agent has a wake to call in and an installed one sits idle.
+- Why an intent ended, other than by a rule: nothing stores it.
 - The scripted agent on a cluster and on the demo. Its scripts are tested against the stand-in core and the rules' own code only.
 - An agent's model. An agent that thinks needs the core to pass its calls to a [model provider](models.md) (D-254), which has no part of the contract yet.
 - Reviews, conversations, notes, wake settings and requests for one-off wakes (D-305).

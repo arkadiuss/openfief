@@ -1756,3 +1756,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9dfb9562527c
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-withdrawintent
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:15:38.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e235795d2092
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-withdrawintent
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:15:38.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2702c0396236

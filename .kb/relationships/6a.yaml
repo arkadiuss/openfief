@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51552e82c58c
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-digits
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:20:14.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7359f29430f
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-digits
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:20:14.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1c6a9c113c9

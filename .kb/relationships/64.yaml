@@ -1931,3 +1931,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-546c3aa1fd61
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:13:40.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43de908c6ddd
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:13:41.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95a734fdb1f1
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-moneyproto
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:20:56.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcec8cf24ad7
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-moneyproto
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:20:56.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fec7ffa7d46c

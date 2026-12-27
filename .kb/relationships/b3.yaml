@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0d7ed7f39aa
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-testonlythefiefsinstallmaycall
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:28:00.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb9767ed2590

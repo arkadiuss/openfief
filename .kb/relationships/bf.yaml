@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ab9a9901573
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-notnowerror
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:06:34.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84249ffd039e
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-notnowerror
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:06:34.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c6719f9ad7

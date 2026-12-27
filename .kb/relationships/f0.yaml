@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c251988064f1
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-listprices
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:14:52.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f93acb715def
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-listprices
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:14:52.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf7bac926fed

@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8f8d066adb0
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-getintent
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:15:15.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7f05a037ece
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-getintent
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:15:15.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f28398471d7
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-statuses
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:17:57.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99815eb97300
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-statuses
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:17:58.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf06072c4c95

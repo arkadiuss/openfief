@@ -1889,3 +1889,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b2389126cf7
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-wakesanagent
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:25:10.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b99c84c8ef4

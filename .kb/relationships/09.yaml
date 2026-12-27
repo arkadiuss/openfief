@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30a74f43f01d
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentintentstatus
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:03:40.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-975fc41c9661
+  - type: covered_by
+    from: SYM-m1-cmd-core-agenttools-agentintentstatus
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:03:41.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c856a96d6c1

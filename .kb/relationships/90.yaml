@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcc15509aeed
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-limits-calllimits
+    to: REQ-orchestration-agent-tools-capped
+    created_at: 2026-12-27T04:04:03.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aec0da7b1fc
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-limits-calllimits
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:04:03.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-308b2835f761

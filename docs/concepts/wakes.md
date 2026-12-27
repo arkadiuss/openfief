@@ -81,7 +81,7 @@ stateDiagram-v2
 
 **Several replicas and crashes.** Every decision on a fief is made holding its row, and a unique index allows one open wake per fief. Only the caller that moves a wake from recorded to running runs it. Each open wake has a time by which it should have gone on. After it, any replica asks again for a wake that never started. One that was running is taken for crashed: the runner first makes sure that nothing of it runs any more (`Runner.Stop`), and only then is it ended and the fief free. While that fails, the fief gets no second wake.
 
-**What an agent calls its wake.** A wake's ID is one count for the whole install, so its number would tell an agent how often the others wake. Each wake therefore also has a random name (`app.WakeName`), and that is what an agent gets and gives back. `Wakes.Named` finds it only among the fief's own: another fief's wake gets the same answer as a name that nobody has.
+**What an agent calls its wake.** A wake's ID is one count for the whole install, so its number would tell an agent how often the others wake. Each wake therefore also has a random name (`app.WakeName`), and that is what an agent gets and gives back. `Wakes.Named` finds it only among the agent's own: another agent's wake gets the same answer as a name that nobody has.
 
 **What the runner promises.** All of this rests on the port's contract, which `app.Runner` spells out and `runnertest` can break point by point: a stopped wake never starts, `Stop` stops the wake it is given and no other of the fief, `Run` returns when its context ends, and the core's grace period is longer than the time to stop an agent and store the end.
 
@@ -134,8 +134,7 @@ Some of this is how the design reads D-260 and D-212, and not the author's words
 
 ## Not built yet
 
-- What really wakes an agent: the pods, the API an agent calls, and its model access and spend.
-- What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists. Each call has to check for itself that agents may run, that the fief is active, and that the calling pod is of the install the fief is leased to: after an outage SpiceDB can let an agent act for up to a minute on a fief it has lost.
+- What really wakes an agent, and its model access and spend. The API an agent calls is there ([Agents](agents.md#how-the-core-answers)).
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
 - Price triggers and the reader's notes, two kinds of event that nothing sends.
 - A trading calendar of a real exchange.

@@ -58,13 +58,13 @@ const (
 	// the core doesn't serve it, though its package also holds the core's
 	// own model settings service.
 	modelProviderService = "openfief.models.v1.ModelProviderService"
+	// agentService is the agents' half of the agent contract, which agent plugins serve and the
+	// core calls (D-253): the core doesn't serve it, though its package also holds the half that
+	// it does.
+	agentService = "openfief.agent.v1.AgentService"
 	// approvalService is where the owner decides on approval requests, which
 	// the core serves only once a kind of request is configured (D-244).
 	approvalService = "openfief.identity.v1.ApprovalService"
-	// agentPackage is the agent contract's package. Agent plugins serve its
-	// AgentService and the core calls it (D-234); the core will serve its
-	// AgentToolsService to them, and doesn't yet.
-	agentPackage = "openfief.agent.v1"
 	// corePluginPort is the core's plugin port in its pod (D-115).
 	corePluginPort = 8081
 	// readAPIAttempts is how often one call over Connect and REST is made
@@ -608,7 +608,7 @@ func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 		}
 		want := permissionDenied
 		switch pkg := sd.ParentFile().Package(); {
-		case pkg == connectorPackage, pkg == agentPackage, sd.FullName() == modelProviderService, sd.FullName() == approvalService:
+		case pkg == connectorPackage, sd.FullName() == agentService, sd.FullName() == modelProviderService, sd.FullName() == approvalService:
 			want = ""
 		}
 		for i := range sd.Methods().Len() {

@@ -1840,3 +1840,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9aab1e5f7cfb
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-causes
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:16:47.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-205f4804068b
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-causes
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:16:47.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed58251b343b
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-limitof
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:19:23.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53f2b4492820
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-limitof
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:19:23.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab8da3d96606

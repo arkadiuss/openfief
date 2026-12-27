@@ -1658,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56e347586857
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-view-newintent
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:09:55.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-797a7cb9047f
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-view-newintent
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:09:55.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9108fff8885a

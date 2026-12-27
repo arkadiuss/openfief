@@ -1700,3 +1700,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38dae1295ccf
+  - type: specified_by
+    from: REQ-orchestration-agent-tools-intents
+    to: SCEN-orchestration-agent-tools-intents
+    created_at: 2026-12-27T03:58:54.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b5f2738056

@@ -1679,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2b2af93dac0
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-awakeagent-readsprices
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:26:28.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-328697bfc3a7
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-testagentsareservedwiththetrading
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:31:13.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b27800b35be2

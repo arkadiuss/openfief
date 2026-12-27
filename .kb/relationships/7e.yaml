@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-066c1a60bf5c
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-notnow
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:09:41.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52b39fd8f2b8
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-notnow
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:09:41.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-335e9e28f37e
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentcallers-test-installedon
+    to: TEST-core-agent-callers
+    created_at: 2026-12-27T04:22:46.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcb6a4e8f95f

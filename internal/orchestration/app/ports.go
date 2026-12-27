@@ -213,9 +213,9 @@ type WakeStore interface {
 
 // NameStore finds a wake by what its agent calls it.
 type NameStore interface {
-	// NamedWake returns the wake of the fief with the name, or ErrUnknownWake, also for one
-	// of another fief's and for text that is no name.
-	NamedWake(ctx context.Context, fief fiefs.ID, name WakeName) (Wake, error)
+	// NamedWake returns the wake of the agent with the name, or ErrUnknownWake, also for one
+	// of another agent's and for text that is no name.
+	NamedWake(ctx context.Context, agent fiefsapp.AgentID, name WakeName) (Wake, error)
 }
 
 // RepeatStore keeps what decides whether a wake is tried again (orchestration.Attempt).

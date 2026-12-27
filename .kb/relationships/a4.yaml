@@ -1875,3 +1875,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17f459a83f45
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-caller
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:07:01.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-823ba862bd68
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-caller
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:07:01.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0080d787604b
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-failed
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:16:24.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb851a31bb3e
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-failed
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:16:24.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-444ab198a315

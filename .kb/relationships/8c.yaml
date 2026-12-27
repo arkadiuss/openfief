@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa57c138e0fb
+  - type: executable_for
+    from: SYM-m1-orchestration-app-agenttools-tools-test-testwhomaycall
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:34:14.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5afd62e59df5

@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f62504e9b83c
+  - type: specified_by
+    from: REQ-orchestration-agent-tools-own
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-27T03:58:40.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6248fe41bb57

@@ -21,8 +21,7 @@ var _ intentTaker = (*executionapp.BudgetLedger)(nil)
 // intentRefusals takes intents and counts those that weren't taken, by the code their agent
 // is told. An intent over a full rate limit leaves no row, so this count is what shows
 // whoever runs the install that an agent keeps sending. It carries the code alone and
-// nothing an agent wrote. Nothing in serve makes one yet (docs/concepts/fiefs.md, "Not built
-// yet").
+// nothing an agent wrote.
 type intentRefusals struct {
 	next    intentTaker
 	refused metric.Int64Counter

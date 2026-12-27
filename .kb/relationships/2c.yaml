@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c9a0e519a10
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-fiefs
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:07:26.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c06b491dd7c
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-fiefs
+    to: TEST-orchestration-agent-tools
+    created_at: 2026-12-27T04:07:26.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e025265ae45a

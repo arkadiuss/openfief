@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8921d29d3285
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-installof
+    to: REQ-core-agent-caller-install
+    created_at: 2026-12-27T03:59:48.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23a9e6b92282
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-installof
+    to: TEST-core-agent-callers
+    created_at: 2026-12-27T03:59:48.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-012db99c61f1

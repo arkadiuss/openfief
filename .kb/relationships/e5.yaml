@@ -1777,3 +1777,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdd63d6a9c6e
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentcallers-test-testwhereanagentsintentstands
+    to: TEST-core-agent-callers
+    created_at: 2026-12-27T04:23:53.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7060d6866f2a

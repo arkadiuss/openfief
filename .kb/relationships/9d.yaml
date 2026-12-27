@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17b37b1215a2
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentintents-read
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:03:07.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e88de5b12396
+  - type: covered_by
+    from: SYM-m1-cmd-core-agenttools-agentintents-read
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:03:07.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5b2eb40e8d0

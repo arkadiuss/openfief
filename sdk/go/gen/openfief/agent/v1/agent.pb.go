@@ -27,7 +27,7 @@
 //   - FAILED_PRECONDITION, with a CallRefusal in the error's details, when it is
 //     the fief's agent and may not call now.
 //   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
-//     the fief's agent never sent, whether or not another's did, and
+//     the calling install never sent, whether or not anyone else did, and
 //     UNAVAILABLE while something can't be checked. The same call is worth
 //     trying again then.
 //   - RESOURCE_EXHAUSTED when the agent makes more calls, reads included, than
@@ -36,6 +36,10 @@
 //     (INTENT_REFUSAL_RATE_LIMITED).
 //   - UNIMPLEMENTED when the core runs without trading: it serves none of this.
 // No error text says more, and none quotes the request.
+//
+// An agent that is installed again is another agent (D-307). The intents that
+// the install before sent aren't its own: it can't read, list or withdraw them,
+// and finds nothing that says there were any but what became of the fief.
 //
 // Conventions for every message in this package:
 //   - Amounts, prices and quantities are exact decimal strings, such as
@@ -1059,8 +1063,10 @@ func (x *Wake) GetEvents() []*WakeEvent {
 type WakeEvent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Kind  WakeEventKind          `protobuf:"varint,1,opt,name=kind,proto3,enum=openfief.agent.v1.WakeEventKind" json:"kind,omitempty"`
-	// The intent it happened to, as the agent named it; empty when it happened to
-	// the fief.
+	// The intent it happened to, as the agent named it. It is empty when it
+	// happened to the fief, and when the intent isn't one the agent sent: an order
+	// of the install before (D-307) may still be filled, and the fief's holdings
+	// and cash have changed then, so read the fief.
 	IntentId      string `protobuf:"bytes,2,opt,name=intent_id,json=intentId,proto3" json:"intent_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

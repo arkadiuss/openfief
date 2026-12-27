@@ -1861,3 +1861,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-882ceb70b61a
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-owntoken-roundtrip
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:30:26.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71ba38802d33

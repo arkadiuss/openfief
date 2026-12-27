@@ -27,7 +27,7 @@
 //   - FAILED_PRECONDITION, with a CallRefusal in the error's details, when it is
 //     the fief's agent and may not call now.
 //   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
-//     the fief's agent never sent, whether or not another's did, and
+//     the calling install never sent, whether or not anyone else did, and
 //     UNAVAILABLE while something can't be checked. The same call is worth
 //     trying again then.
 //   - RESOURCE_EXHAUSTED when the agent makes more calls, reads included, than
@@ -36,6 +36,10 @@
 //     (INTENT_REFUSAL_RATE_LIMITED).
 //   - UNIMPLEMENTED when the core runs without trading: it serves none of this.
 // No error text says more, and none quotes the request.
+//
+// An agent that is installed again is another agent (D-307). The intents that
+// the install before sent aren't its own: it can't read, list or withdraw them,
+// and finds nothing that says there were any but what became of the fief.
 //
 // Conventions for every message in this package:
 //   - Amounts, prices and quantities are exact decimal strings, such as
@@ -261,13 +265,13 @@ type AgentToolsServiceClient interface {
 	// if the first arrived it is told so (INTENT_REFUSAL_ID_TAKEN), and GetIntent
 	// says what became of it.
 	SubmitIntent(context.Context, *connect.Request[v1.SubmitIntentRequest]) (*connect.Response[v1.SubmitIntentResponse], error)
-	// GetIntent returns one intent of the fief's agent with its fills.
+	// GetIntent returns one intent that the calling install sent, with its fills.
 	GetIntent(context.Context, *connect.Request[v1.GetIntentRequest]) (*connect.Response[v1.GetIntentResponse], error)
-	// ListIntents returns the intents of the fief's agent, also those of earlier
-	// wakes, the latest first, a page at a time.
+	// ListIntents returns the intents that the calling install sent, also those of
+	// earlier wakes, the latest first, a page at a time.
 	ListIntents(context.Context, *connect.Request[v1.ListIntentsRequest]) (*connect.Response[v1.ListIntentsResponse], error)
-	// WithdrawIntent takes back an intent that isn't filled yet (D-283), and
-	// returns it as it is then. One that is no order yet ends at once. The order
+	// WithdrawIntent takes back an intent that the calling install sent and that
+	// isn't filled yet (D-283), and returns it as it is then. One that is no order yet ends at once. The order
 	// of any other is cancelled, which takes a while and may come too late: what
 	// is filled by then stays. Withdrawing one that has ended changes nothing.
 	// Neither does withdrawing one in FIEF_MODE_MANUAL that the owner has placed by
@@ -415,13 +419,13 @@ type AgentToolsServiceHandler interface {
 	// if the first arrived it is told so (INTENT_REFUSAL_ID_TAKEN), and GetIntent
 	// says what became of it.
 	SubmitIntent(context.Context, *connect.Request[v1.SubmitIntentRequest]) (*connect.Response[v1.SubmitIntentResponse], error)
-	// GetIntent returns one intent of the fief's agent with its fills.
+	// GetIntent returns one intent that the calling install sent, with its fills.
 	GetIntent(context.Context, *connect.Request[v1.GetIntentRequest]) (*connect.Response[v1.GetIntentResponse], error)
-	// ListIntents returns the intents of the fief's agent, also those of earlier
-	// wakes, the latest first, a page at a time.
+	// ListIntents returns the intents that the calling install sent, also those of
+	// earlier wakes, the latest first, a page at a time.
 	ListIntents(context.Context, *connect.Request[v1.ListIntentsRequest]) (*connect.Response[v1.ListIntentsResponse], error)
-	// WithdrawIntent takes back an intent that isn't filled yet (D-283), and
-	// returns it as it is then. One that is no order yet ends at once. The order
+	// WithdrawIntent takes back an intent that the calling install sent and that
+	// isn't filled yet (D-283), and returns it as it is then. One that is no order yet ends at once. The order
 	// of any other is cancelled, which takes a while and may come too late: what
 	// is filled by then stays. Withdrawing one that has ended changes nothing.
 	// Neither does withdrawing one in FIEF_MODE_MANUAL that the owner has placed by

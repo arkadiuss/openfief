@@ -2043,3 +2043,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6f91de93170
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-view-fief
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:11:41.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f33a2bea0318
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-view-fief
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:11:42.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-655efdd6cf9c
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-view-fief-shows
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:12:17.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-172954ce1f25
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-view-fief-shows
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:12:17.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-107633748264
+  - type: executable_for
+    from: SYM-m1-cmd-core-agenttools-test-lockedlog-write
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:24:47.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-264bfdcc7f34

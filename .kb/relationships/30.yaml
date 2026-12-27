@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-039323e87388
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-convert-wakeproto
+    to: REQ-orchestration-agent-tools-intents
+    created_at: 2026-12-27T04:18:09.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8b604c73d5b
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-convert-wakeproto
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:18:09.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f44596ec0f54

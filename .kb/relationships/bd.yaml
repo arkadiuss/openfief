@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c9104a359c5
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-getwake
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:14:17.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d5bcf02d3c5
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice-getwake
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:14:17.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad58ed15a2f8

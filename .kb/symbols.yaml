@@ -386845,3 +386845,2225 @@ symbols:
         target: TEST-core-owner-kills
       - type: implements
         target: REQ-execution-kill-trading-off
+  - id: SYM-m1-cmd-core-agentcallers-agentcallers
+    title: agentCallers
+    status: active
+    sourceFile: cmd/core/agentcallers.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-callers
+      - type: implements
+        target: REQ-core-agent-caller-install
+  - id: SYM-m1-cmd-core-agentcallers-newagentcallers
+    title: newAgentCallers
+    status: active
+    sourceFile: cmd/core/agentcallers.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-callers
+      - type: implements
+        target: REQ-core-agent-caller-install
+  - id: SYM-m1-cmd-core-agentcallers-agentcallers-verifyagent
+    title: agentCallers.VerifyAgent
+    status: active
+    sourceFile: cmd/core/agentcallers.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-callers
+      - type: implements
+        target: REQ-core-agent-caller-install
+  - id: SYM-m1-cmd-core-agentcallers-agentcallers-installof
+    title: agentCallers.installOf
+    status: active
+    sourceFile: cmd/core/agentcallers.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-callers
+      - type: implements
+        target: REQ-core-agent-caller-install
+  - id: SYM-m1-cmd-core-agentcallers-installreviewer
+    title: installReviewer
+    status: active
+    sourceFile: cmd/core/agentcallers.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-callers
+      - type: implements
+        target: REQ-core-agent-caller-install
+  - id: SYM-m1-cmd-core-agentcallers-installreviewer-reviewtoken
+    title: installReviewer.ReviewToken
+    status: active
+    sourceFile: cmd/core/agentcallers.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-callers
+      - type: implements
+        target: REQ-core-agent-caller-install
+  - id: SYM-m1-cmd-core-agenttools-withagenttools
+    title: withAgentTools
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentfiefs
+    title: agentFiefs
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentfiefs-leased
+    title: agentFiefs.Leased
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentfiefs-fief
+    title: agentFiefs.Fief
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentfiefview
+    title: agentFiefView
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentinstrument
+    title: agentInstrument
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentfiefs-thesis
+    title: agentFiefs.Thesis
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentprices
+    title: agentPrices
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentprices-closes
+    title: agentPrices.Closes
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agenttools-agentintents
+    title: agentIntents
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintents-submit
+    title: agentIntents.Submit
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintents-intent
+    title: agentIntents.Intent
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintents-list
+    title: agentIntents.List
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintents-withdraw
+    title: agentIntents.Withdraw
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintents-sentas
+    title: agentIntents.SentAs
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintents-read
+    title: agentIntents.read
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintentview
+    title: agentIntentView
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-rulenames
+    title: ruleNames
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentintentstatus
+    title: agentIntentStatus
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-cmd-core-agenttools-agentorderstatus
+    title: agentOrderStatus
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-limits-calllimits
+    title: callLimits
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/limits.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-capped
+  - id: SYM-m1-orchestration-app-agenttools-limits-calllimit
+    title: callLimit
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/limits.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-capped
+  - id: SYM-m1-orchestration-app-agenttools-limits-newcalllimits
+    title: newCallLimits
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/limits.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-capped
+  - id: SYM-m1-orchestration-app-agenttools-limits-calllimits-count
+    title: callLimits.count
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/limits.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-capped
+  - id: SYM-m1-orchestration-app-agenttools-limits-calllimits-take
+    title: callLimits.take
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/limits.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-capped
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-submit
+    title: Tools.Submit
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-intent
+    title: Tools.Intent
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-list
+    title: Tools.List
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-withdraw
+    title: Tools.Withdraw
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-intents
+    title: Intents
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-sender
+    title: Sender
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-page
+    title: Page
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-tools-reason
+    title: Reason
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-notnowerror
+    title: NotNowError
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-notnowerror-error
+    title: NotNowError.Error
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-caller
+    title: Caller
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-wakes
+    title: Wakes
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-fiefs
+    title: Fiefs
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-prices
+    title: Prices
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-deps
+    title: Deps
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools
+    title: Tools
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-new
+    title: New
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-wake
+    title: Tools.Wake
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-fief
+    title: Tools.Fief
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-thesis
+    title: Tools.Thesis
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-closes
+    title: Tools.Closes
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-in
+    title: Tools.in
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-tools-notnow
+    title: notNow
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-newintent
+    title: NewIntent
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-view-intent
+    title: Intent
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-view-fill
+    title: Fill
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-view-answer
+    title: Answer
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-view-refusal
+    title: Refusal
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-view-status
+    title: Status
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-agenttools-view-instrument
+    title: Instrument
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-wake
+    title: Wake
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-event
+    title: Event
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-fief
+    title: Fief
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-holding
+    title: Holding
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-limits
+    title: Limits
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-fief-shows
+    title: Fief.shows
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-thesis
+    title: Thesis
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-agenttools-view-price
+    title: Price
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/view.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-agents
+    title: Agents
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-tools
+    title: Tools
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-new
+    title: New
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-newunserved
+    title: NewUnserved
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice
+    title: toolsService
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-callerkey
+    title: callerKey
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-callerof
+    title: callerOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-getwake
+    title: toolsService.GetWake
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-getfief
+    title: toolsService.GetFief
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-getthesis
+    title: toolsService.GetThesis
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-listprices
+    title: toolsService.ListPrices
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-submitintent
+    title: toolsService.SubmitIntent
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-getintent
+    title: toolsService.GetIntent
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-listintents
+    title: toolsService.ListIntents
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-withdrawintent
+    title: toolsService.WithdrawIntent
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-admit
+    title: toolsService.admit
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-verify
+    title: toolsService.verify
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-answer
+    title: toolsService.answer
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-failed
+    title: toolsService.failed
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-connectapi-convert-reasons
+    title: reasons
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-causes
+    title: causes
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-eventkinds
+    title: eventKinds
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-modes
+    title: modes
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-horizons
+    title: horizons
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-sides
+    title: sides
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-refusals
+    title: refusals
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-statuses
+    title: statuses
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-wakeproto
+    title: wakeProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-fiefproto
+    title: fiefProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-thesisproto
+    title: thesisProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-intentproto
+    title: intentProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-newintentof
+    title: newIntentOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-limitof
+    title: limitOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-sideof
+    title: sideOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-plaindecimal
+    title: plainDecimal
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-digits
+    title: digits
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-instrumentof
+    title: instrumentOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-instrumentproto
+    title: instrumentProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-moneyproto
+    title: moneyProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-timeproto
+    title: timeProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-connectapi-convert-int32of
+    title: int32Of
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools-words
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-execution-app-listing-sentquery
+    title: SentQuery
+    status: active
+    sourceFile: internal/execution/app/listing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-execution-postgres-listing-store-sent
+    title: Store.Sent
+    status: active
+    sourceFile: internal/execution/postgres/listing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-execution-postgres-listing-listedintents
+    title: listedIntents
+    status: active
+    sourceFile: internal/execution/postgres/listing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-intents
+  - id: SYM-m1-orchestration-app-calls-callrefusederror
+    title: CallRefusedError
+    status: active
+    sourceFile: internal/orchestration/app/calls.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-calls-callrefusederror-error
+    title: CallRefusedError.Error
+    status: active
+    sourceFile: internal/orchestration/app/calls.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-orchestration-app-calls-callrefusederror-unwrap
+    title: CallRefusedError.Unwrap
+    status: active
+    sourceFile: internal/orchestration/app/calls.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-orchestration-agent-tools-own
+  - id: SYM-m1-cmd-core-agentcallers-test-installedon
+    title: installedOn
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agentcallers-test-issuedto
+    title: issuedTo
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agentcallers-test-pluginof
+    title: pluginOf
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agentcallers-test-testwhichagentcalls
+    title: TestWhichAgentCalls
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agentcallers-test-testagentsbehindthewatch
+    title: TestAgentsBehindTheWatch
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agentcallers-test-testagentsreadthegatewayscodes
+    title: TestAgentsReadTheGatewaysCodes
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agentcallers-test-testwhereanagentsintentstands
+    title: TestWhereAnAgentsIntentStands
+    status: active
+    sourceFile: cmd/core/agentcallers_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-callers
+  - id: SYM-m1-cmd-core-agenttools-test-tokens
+    title: tokens
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-tokens-verifyagent
+    title: tokens.VerifyAgent
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent
+    title: awakeAgent
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-lockedlog
+    title: lockedLog
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-lockedlog-write
+    title: lockedLog.Write
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-lockedlog-string
+    title: lockedLog.String
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-wakesanagent
+    title: wakesAnAgent
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-buys
+    title: awakeAgent.buys
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-submits
+    title: awakeAgent.submits
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-intent
+    title: awakeAgent.intent
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-lists
+    title: awakeAgent.lists
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testanagentreadsitsfief
+    title: TestAnAgentReadsItsFief
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-readsfief
+    title: awakeAgent.readsFief
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-readsprices
+    title: awakeAgent.readsPrices
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testanagenttrades
+    title: TestAnAgentTrades
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-isrefused
+    title: awakeAgent.isRefused
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-withdraws
+    title: awakeAgent.withdraws
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-awakeagent-pages
+    title: awakeAgent.pages
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testabrokersowncancelisnowithdrawal
+    title: TestABrokersOwnCancelIsNoWithdrawal
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testonlythefiefsinstallmaycall
+    title: TestOnlyTheFiefsInstallMayCall
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testarefusedcallsayswhy
+    title: TestARefusedCallSaysWhy
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-refusalof
+    title: refusalOf
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testaninstallknowsitsownintentsalone
+    title: TestAnInstallKnowsItsOwnIntentsAlone
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testanearlierinstallsfillnamesnointent
+    title: TestAnEarlierInstallsFillNamesNoIntent
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testanagentcantendwhattheownerplaced
+    title: TestAnAgentCantEndWhatTheOwnerPlaced
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-owntoken
+    title: ownToken
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-owntoken-roundtrip
+    title: ownToken.RoundTrip
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testnotradingservesnoagent
+    title: TestNoTradingServesNoAgent
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-cmd-core-agenttools-test-testagentsareservedwiththetrading
+    title: TestAgentsAreServedWithTheTrading
+    status: active
+    sourceFile: cmd/core/agenttools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world
+    title: world
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-named
+    title: world.Named
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-call
+    title: world.Call
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-leased
+    title: world.Leased
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-fief
+    title: world.Fief
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-thesis
+    title: world.Thesis
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-tools
+    title: world.tools
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-caller
+    title: caller
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-testwhomaycall
+    title: TestWhoMayCall
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-testcallsarecapped
+    title: TestCallsAreCapped
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools
+  - id: SYM-m1-orchestration-connectapi-convert-internal-test-says
+    title: says
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert_internal_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools-words
+  - id: SYM-m1-orchestration-connectapi-convert-internal-test-testthecontracthasawordforeach
+    title: TestTheContractHasAWordForEach
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert_internal_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools-words
+  - id: SYM-m1-orchestration-connectapi-convert-internal-test-testonlywhatthecontractallowsissent
+    title: TestOnlyWhatTheContractAllowsIsSent
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert_internal_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools-words
+  - id: SYM-m1-orchestration-connectapi-convert-internal-test-testnointentistoldwithdrawn
+    title: TestNoIntentIsToldWithdrawn
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert_internal_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-253 and D-307 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:58:11.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools-words

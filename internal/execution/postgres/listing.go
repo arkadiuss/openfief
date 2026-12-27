@@ -34,6 +34,37 @@ func (s *Store) List(ctx context.Context, fief fiefs.ID, awaiting bool, after ex
 	if err != nil {
 		return nil, fmt.Errorf("listing the fief's intents: %w", err)
 	}
+	return listedIntents(rows)
+}
+
+// Sent returns what q asks for, the latest first. It fails with app.ErrUnknownIntent when After is
+// none of the install's.
+func (s *Store) Sent(ctx context.Context, q *app.SentQuery) ([]app.ListedIntent, error) {
+	if q.After != "" {
+		var known bool
+		if err := s.db.QueryRow(ctx, "SELECT EXISTS (SELECT FROM execution.intent WHERE fief_id = $1 AND install_uid = $2 AND intent_id = $3)",
+			string(q.Fief), q.Install, string(q.After)).Scan(&known); err != nil {
+			return nil, fmt.Errorf("finding an intent: %w", err)
+		}
+		if !known {
+			return nil, app.ErrUnknownIntent
+		}
+	}
+	rows, err := s.db.Query(ctx, `
+		SELECT i.intent_id, i.state, i.submitted_at FROM execution.intent i LEFT JOIN execution.intent last ON last.intent_id = $5
+		WHERE i.fief_id = $1 AND i.install_uid = $2 AND i.origin = 'agent' AND ($3 = '' OR i.intent_id = $3)
+			AND (NOT $4 OR i.state IN `+waiting+` OR (i.state = 'routed' AND NOT EXISTS (
+				SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id AND o.state NOT IN ('working', 'partially_filled'))))
+			AND (last.intent_id IS NULL OR (i.submitted_at, i.intent_id) < (last.submitted_at, last.intent_id))
+		ORDER BY i.submitted_at DESC, i.intent_id DESC LIMIT $6`, string(q.Fief), q.Install, string(q.Only), q.Open, string(q.After), q.Limit)
+	if err != nil {
+		return nil, fmt.Errorf("listing an agent's intents: %w", err)
+	}
+	return listedIntents(rows)
+}
+
+// listedIntents reads the rows of a list.
+func listedIntents(rows pgx.Rows) ([]app.ListedIntent, error) {
 	out, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (app.ListedIntent, error) {
 		var l app.ListedIntent
 		if scanErr := row.Scan(&l.ID, &l.State, &l.SubmittedAt); scanErr != nil {
@@ -43,7 +74,7 @@ func (s *Store) List(ctx context.Context, fief fiefs.ID, awaiting bool, after ex
 		return l, nil
 	})
 	if err != nil {
-		return nil, fmt.Errorf("listing the fief's intents: %w", err)
+		return nil, fmt.Errorf("listing intents: %w", err)
 	}
 	return out, nil
 }

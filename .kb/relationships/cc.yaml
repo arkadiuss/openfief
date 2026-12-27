@@ -1560,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-939f1c13a845
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentfiefs-fief
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:00:56.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c71dbb0f6e2
+  - type: covered_by
+    from: SYM-m1-cmd-core-agenttools-agentfiefs-fief
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:00:56.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b58257fb6402

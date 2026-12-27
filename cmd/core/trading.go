@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"go.opentelemetry.io/otel"
 
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/demo"
@@ -24,6 +25,7 @@ import (
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
+	"github.com/arkadiuss/openfief/internal/orchestration/app/agenttools"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
@@ -186,8 +188,9 @@ type trading struct {
 	driver *intentDriver
 	// activation makes the approved fiefs active.
 	activation *fiefActivation
-	// wakes wake the fiefs' agents.
+	// wakes wake the fiefs' agents, and tools are what an awake one may do.
 	wakes *agentWakes
+	tools *agenttools.Tools
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -251,14 +254,22 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		Broker: broker,
 	}, d.params)
 	d.approvals.acts(f, theses, l, market.venue, gateway)
+	taker, err := newIntentRefusals(&unnamedIntents{next: router, log: d.log}, otel.Meter(coreService))
+	if err != nil {
+		return nil, err
+	}
 	return &trading{
 		worth:      worth,
 		wakes:      wakes,
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
-		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
+		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: taker,
 		gateway: gateway,
+		tools: agenttools.New(&agenttools.Deps{
+			Wakes: wakes, Fiefs: &agentFiefs{fiefs: store, theses: theses, leases: f}, Prices: &agentPrices{prices: market.prices, closes: market.closes},
+			Intents: &agentIntents{taker: taker, ends: gateway, sent: intents, log: d.log}, Run: wakes.Limits.Run, Now: d.now,
+		}),
 	}, nil
 }
 
@@ -277,7 +288,7 @@ type demoMarket struct {
 	terms  simulatedTerms
 	venue  *simulatedVenue
 	data   *executionapp.MarketData
-	closes fiefsapp.Closes
+	closes *storedCloses
 	prices *valuationpg.Store
 }
 

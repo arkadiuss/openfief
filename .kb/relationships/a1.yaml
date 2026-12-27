@@ -1833,3 +1833,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-625745ccee64
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-new
+    to: REQ-orchestration-agent-tools-own
+    created_at: 2026-12-27T04:13:16.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8116513490c1
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-tools-new
+    to: TEST-core-agent-tools
+    created_at: 2026-12-27T04:13:16.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9aceedf4880
+  - type: executable_for
+    from: SYM-m1-orchestration-connectapi-convert-internal-test-testonlywhatthecontractallowsissent
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2026-12-27T04:35:18.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f304b1337936
