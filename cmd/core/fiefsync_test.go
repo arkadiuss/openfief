@@ -233,7 +233,7 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 			approved, over("active", (*fiefsapp.Fiefs).Activate, account, agent, followed, follows),
 			{"revoked", func(f *placedFixture, id fiefs.ID) func(context.Context) error {
 				return func(ctx context.Context) error {
-					_, err := f.ledger.Revoke(ctx, id, ownerSessionID)
+					_, err := f.ledger.Revoke(ctx, revoking(id))
 					return err //nolint:wrapcheck // the test wants the error itself
 				}
 			}, []string{account, followed}},

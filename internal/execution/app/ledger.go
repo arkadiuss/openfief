@@ -81,6 +81,8 @@ type step struct {
 	// any, and unmoved says that no state changed.
 	note    string
 	unmoved bool
+	// revocation is the owner's signature of a revoke.
+	revocation *fiefsapp.SignedRevocation
 	// decision is the decision on the fief's mode or settings it is, if it is
 	// one (decide).
 	decision *fiefsapp.Decision
@@ -298,7 +300,7 @@ func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error 
 	if err != nil {
 		return err
 	}
-	c := &fiefsapp.Change{Was: s.was, Next: s.next, Lots: s.lots, Fill: s.fill, Decision: s.decision, Value: s.value, At: at}
+	c := &fiefsapp.Change{Was: s.was, Next: s.next, Lots: s.lots, Fill: s.fill, Decision: s.decision, Value: s.value, Revocation: s.revocation, At: at}
 	if err := l.fiefs.Save(ctx, c); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}

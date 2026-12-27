@@ -32,7 +32,7 @@ func TestCrashAfterAFinishedKillLosesNoOrder(t *testing.T) {
 		},
 		"revoked": func(t *testing.T, f *gatewayFixture) error {
 			t.Helper()
-			_, err := f.replica.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+			_, err := f.replica.ledger.Revoke(t.Context(), revoking("fief-1"))
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 	} {

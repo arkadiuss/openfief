@@ -175,7 +175,7 @@ func wantEvidence(t *testing.T, store *fiefspg.Store, id fiefsapp.KillID) fiefsa
 }
 
 // wantNoneOf fails if the log has a part of the signature, however it is written.
-func wantNoneOf(t *testing.T, log string, s *fiefsapp.KillSignature) {
+func wantNoneOf(t *testing.T, log string, s *fiefsapp.OwnerSignature) {
 	t.Helper()
 	for name, part := range map[string]fiefsapp.Unlogged{
 		"nonce": s.Nonce, "credential ID": s.CredentialID, "public key": s.PublicKey, "authenticator data": s.AuthenticatorData,

@@ -203,8 +203,8 @@ func TestAKillHoldsNoFiefThatIsOver(t *testing.T) {
 	for _, id := range []fiefs.ID{"active", "revoked", "handed-over"} {
 		f.open(t, id, "1000", fiefs.ModeAutotrade)
 	}
-	noErr(t, "revoking", second(f.ledger.Revoke(ctx, "revoked", ownerSessionID)))
-	noErr(t, "revoking", second(f.ledger.Revoke(ctx, "handed-over", ownerSessionID)))
+	noErr(t, "revoking", second(f.ledger.Revoke(ctx, revoking("revoked"))))
+	noErr(t, "revoking", second(f.ledger.Revoke(ctx, revoking("handed-over"))))
 	noErr(t, "handing over", second(f.ledger.HandOver(ctx, "handed-over")))
 	f.propose(t, "closed", "1000")
 	noErr(t, "rejecting", f.fiefs.Reject(ctx, "closed", ownerSessionID))
@@ -233,7 +233,7 @@ func TestADamagedFiefHidesNoOther(t *testing.T) {
 		f.open(t, id, "5000", fiefs.ModeAutotrade)
 		f.later()
 	}
-	noErr(t, "revoking", second(f.ledger.Revoke(t.Context(), "fief-3", ownerSessionID)))
+	noErr(t, "revoking", second(f.ledger.Revoke(t.Context(), revoking("fief-3"))))
 	_, err := f.ledger.HandOver(t.Context(), "fief-3")
 	noErr(t, "handing over", err)
 	for name, damage := range map[string]string{
@@ -349,7 +349,7 @@ func TestAFiefsHistoryHasEveryChangeOfState(t *testing.T) {
 	over.Price = zloty(t, "101")
 	step("filling past the limit", second(f.fill(t, i, over)))
 	step("settling", second(f.ledger.Settle(ctx, i)))
-	step("revoking", second(f.ledger.Revoke(ctx, "fief-1", ownerSessionID)))
+	step("revoking", second(f.ledger.Revoke(ctx, revoking("fief-1"))))
 
 	v := fiefview.New(everyone{}, f.pages(), f.pages())
 	whole, next, err := v.History(ctx, fiefview.Caller{}, "fief-1", fiefview.Page{})

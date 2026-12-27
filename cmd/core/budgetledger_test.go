@@ -754,7 +754,7 @@ func buyPart(t *testing.T, f *ledgerFixture) {
 func revokeAndHandOver(t *testing.T, f *ledgerFixture) {
 	t.Helper()
 	ctx := t.Context()
-	out, err := f.ledger.Revoke(ctx, "fief-1", ownerSessionID)
+	out, err := f.ledger.Revoke(ctx, revoking("fief-1"))
 	noErr(t, "revoking", err)
 	if out.Fief != fiefs.StateRevoked || len(out.Cancel)+len(out.Released) != 0 {
 		t.Errorf("revoking left %+v, want no order to cancel", out)
@@ -778,7 +778,9 @@ func TestOnlyTheOwnersSessionEndsAFief(t *testing.T) {
 	f := newLedgerFixture(t)
 	ends := map[fiefs.ID]func(fiefsapp.OwnerSessionID) error{
 		"revoke": func(by fiefsapp.OwnerSessionID) error {
-			_, err := f.ledger.Revoke(t.Context(), "revoke", by)
+			signed := revoking("revoke")
+			signed.Signature.Session = by
+			_, err := f.ledger.Revoke(t.Context(), signed)
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 		"close": func(by fiefsapp.OwnerSessionID) error { return f.fiefs.Close(t.Context(), "close", by) },

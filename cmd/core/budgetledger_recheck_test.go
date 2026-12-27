@@ -284,7 +284,7 @@ func TestDamagedIntentKeepsNoFiefFromBeingStopped(t *testing.T) {
 		},
 		"revoke": func(t *testing.T, f *ledgerFixture, _ *execution.Order) (executionapp.Outcome, error) {
 			t.Helper()
-			return f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+			return f.ledger.Revoke(t.Context(), revoking("fief-1"))
 		},
 		"kill": func(t *testing.T, f *ledgerFixture, _ *execution.Order) (executionapp.Outcome, error) {
 			t.Helper()

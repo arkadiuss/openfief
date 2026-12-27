@@ -97,7 +97,7 @@ func TestReleasedOrderEndsItsRequest(t *testing.T) {
 		},
 		"revoked": func(t *testing.T, w *orderWorld) error {
 			t.Helper()
-			_, err := w.replica.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+			_, err := w.replica.ledger.Revoke(t.Context(), revoking("fief-1"))
 			return err //nolint:wrapcheck // the test names it
 		},
 	} {

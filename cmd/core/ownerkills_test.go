@@ -18,13 +18,23 @@ type killer[T any] interface {
 // ownerSigned returns a kill of the scope as the owner signed it, each time with another
 // signature. What the signature says is made up: the ledger and the gateway don't verify it.
 func ownerSigned(scope fiefsapp.Scope) *fiefsapp.SignedKill {
+	return &fiefsapp.SignedKill{Scope: scope, Signature: madeUpSignature()}
+}
+
+// revoking returns the revoking of the fief as the owner signed it, made up like ownerSigned's.
+func revoking(fief fiefs.ID) *fiefsapp.SignedRevocation {
+	return &fiefsapp.SignedRevocation{Fief: fief, Signature: madeUpSignature()}
+}
+
+// madeUpSignature returns a whole signature of the owner's that verifies as nothing, another each time.
+func madeUpSignature() fiefsapp.OwnerSignature {
 	nonce := make([]byte, 32)
 	_, _ = rand.Read(nonce) // it never fails
-	return &fiefsapp.SignedKill{Scope: scope, Signature: fiefsapp.KillSignature{
+	return fiefsapp.OwnerSignature{
 		Session: ownerSessionID, Origin: "https://openfief.test", ExpiresAt: time.Date(2026, 3, 2, 10, 5, 0, 0, time.UTC),
 		Nonce: nonce, CredentialID: []byte("credential"), PublicKey: []byte("key"),
 		AuthenticatorData: []byte("authenticator"), ClientDataJSON: []byte("client"), Assertion: []byte("signature"),
-	}}
+	}
 }
 
 // ownerKills has the owner kill the scope with what.
