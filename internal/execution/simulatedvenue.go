@@ -53,6 +53,20 @@ func SimulatedClose(now time.Time, loc *time.Location) (time.Time, error) {
 	return midnight(d.AddDays(1), loc), nil
 }
 
+// SimulatedOpen returns when the first session of the simulated venue opens that doesn't open
+// before the time from: a session opens at the start of its trading day in loc.
+func SimulatedOpen(from time.Time, loc *time.Location) (time.Time, error) {
+	year, month, day := from.In(loc).Date()
+	d, err := kernel.NewDate(year, month, day)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("the day it is: %w", err)
+	}
+	for !SimulatedTradingDay(d) || midnight(d, loc).Before(from) {
+		d = d.AddDays(1)
+	}
+	return midnight(d, loc), nil
+}
+
 // midnight returns when d begins in loc.
 func midnight(d kernel.Date, loc *time.Location) time.Time {
 	return time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, loc)

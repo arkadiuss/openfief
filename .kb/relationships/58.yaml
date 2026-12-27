@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63739a50b601
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-over
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:00:29.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d81c6c6f414b
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-over
+    to: REQ-execution-manual-expires
+    created_at: 2026-12-26T22:00:29.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b25cb8a8ec04

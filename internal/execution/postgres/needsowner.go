@@ -7,6 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -166,4 +167,17 @@ func (s *Store) StandingDifferences(ctx context.Context, accounts []ledger.Accou
 		FROM `+complete+` JOIN execution.difference d USING (reconciliation_id)
 		WHERE d.confirmed AND d.kind NOT IN ('direct_order', 'missing_fill', 'unknown_order')
 		ORDER BY a.account_id, d.seq`, pgx.RowToStructByPos[app.StandingDifference], texts(accounts))
+}
+
+// UnsoldSales reads the sales that are over by their rows: one with an order by what the order
+// filled, as its cancel confirmed it or its fills came, and one with none as released.
+func (s *Store) UnsoldSales(ctx context.Context) ([]app.UnsoldSale, error) {
+	return listed(ctx, s, "the sales with units unsold", `
+		SELECT i.intent_id, i.fief_id, i.symbol FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
+		WHERE i.origin = $1 AND COALESCE(o.changed_at, i.changed_at) >= i.expires_at
+			AND CASE WHEN o.intent_id IS NULL THEN i.state = 'released' ELSE o.state IN ('cancelled', 'committed', 'reconciled') END
+			AND i.units > GREATEST(COALESCE(o.confirmed_filled, 0), (SELECT COALESCE(sum(f.units), 0) FROM execution.fill f WHERE f.intent_id = i.intent_id))
+			AND NOT EXISTS (SELECT FROM execution.placement p JOIN execution.cancel_request c USING (account_id, client_ref)
+				WHERE p.intent_id = i.intent_id AND c.event = 'cancel')
+		ORDER BY i.intent_id`, pgx.RowToStructByPos[app.UnsoldSale], string(execution.OriginSellAll))
 }

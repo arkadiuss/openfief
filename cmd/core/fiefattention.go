@@ -21,6 +21,7 @@ type fiefRecords interface {
 	fiefsapp.NeedsOwner
 
 	StandingKills(ctx context.Context) ([]fiefsapp.StandingKill, error)
+	Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, fiefs.Mode, error)
 }
 
 // wakeTroubles is what the attention checks read of the agents' wakes: *orchestrationapp.Wakes.
@@ -91,6 +92,23 @@ func (f *fiefAttention) FeesPastReserved(ctx context.Context) ([]attentionapp.Fe
 	for i := range found {
 		o := &found[i]
 		out = append(out, attentionapp.FeesPastReserved{Account: o.Account, Fief: string(o.Fief), Order: string(o.Reservation), Sold: o.Sold, Symbol: o.Symbol})
+	}
+	return out, nil
+}
+
+// UnsoldSales returns the owner's sales that ended with units unsold.
+func (f *fiefAttention) UnsoldSales(ctx context.Context) ([]attentionapp.UnsoldSale, error) {
+	found, err := f.orders.UnsoldSales(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the sales with units unsold: %w", err)
+	}
+	out := make([]attentionapp.UnsoldSale, 0, len(found))
+	for _, u := range found {
+		account, _, err := f.fiefs.Account(ctx, u.Fief)
+		if err != nil {
+			return nil, fmt.Errorf("reading a fief's account: %w", err)
+		}
+		out = append(out, attentionapp.UnsoldSale{Account: account, Fief: string(u.Fief), Order: string(u.Intent), Symbol: u.Symbol})
 	}
 	return out, nil
 }

@@ -87,6 +87,8 @@ type TradingReports interface {
 	// FeesPastReserved returns the orders whose fees came to more than was reserved for them,
 	// though the fee schedule explains each (D-247).
 	FeesPastReserved(ctx context.Context) ([]FeesPastReserved, error)
+	// UnsoldSales returns the owner's own sales that ended with units unsold (D-306).
+	UnsoldSales(ctx context.Context) ([]UnsoldSale, error)
 	// UnbookedReports returns what can't be booked and no fief can answer for.
 	UnbookedReports(ctx context.Context) ([]UnbookedReport, error)
 }
@@ -110,6 +112,15 @@ type FeesPastReserved struct {
 	Fief    string
 	Order   string
 	Sold    bool
+	Symbol  string
+}
+
+// UnsoldSale is a sale of Symbol that the owner ordered to get a fief out of its holdings and
+// that ended with units unsold.
+type UnsoldSale struct {
+	Account ledger.AccountID
+	Fief    string
+	Order   string
 	Symbol  string
 }
 
@@ -273,6 +284,7 @@ func TradingChecks(t Trading) []Check {
 		fewOfADay(attention.KindDirectTrade, t.DirectTrades, sayDirect, sayMoreDirect),
 		tradingCheck(attention.KindOutsideFiefFill, t.OutsideFiefFills, sayOutside),
 		tradingCheck(attention.KindFeesPastReserved, t.FeesPastReserved, sayFees),
+		tradingCheck(attention.KindSaleUnsold, t.UnsoldSales, sayUnsold),
 		fewOfADay(attention.KindBrokerReportUnbooked, t.UnbookedReports, sayReport, sayMoreReports),
 		tradingCheck(attention.KindFiefSuspended, t.SuspendedFiefs, saySuspended),
 		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
@@ -405,6 +417,13 @@ func sayFees(o *FeesPastReserved) saying {
 			"What the broker's fee table explains of that is booked and suspends nothing. If a fee was above the table too, the fief is suspended, and another item says so. "+
 			"The fees count toward its lease: once it uses more than the lease, it can't buy, and it can still sell a holding whole, in one order. "+
 			"Resolve this once you have seen it.", what, cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
+}
+
+func sayUnsold(u *UnsoldSale) saying {
+	return saying{subjectOf(u.Account, u.Order), fmt.Sprintf(
+		"The sale of %s that you ordered for fief %q ended with its trading session, and not all of it was sold. "+
+			"The fief still holds the rest. To sell it, order another sale at a price of now. Then resolve this.",
+		cut(u.Symbol, maxNameInText), cut(u.Fief, maxNameInText))}
 }
 
 func sayReport(r *UnbookedReport) saying {

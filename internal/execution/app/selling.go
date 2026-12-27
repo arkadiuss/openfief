@@ -60,6 +60,9 @@ type SaleApprovals interface {
 //
 // The same approval of the same fief again changes nothing and returns the sales as they
 // are now. One that sold nothing, since no holding had a price, isn't used.
+//
+// Each sale ends at the close of the trading session it is for (D-306), and the owner is told of
+// one that leaves units unsold (NeedsOwner.UnsoldSales). One whose close can't be told has no end.
 func (l *BudgetLedger) SellAll(ctx context.Context, sale *Sale) (Sold, error) {
 	out, err := l.sellAll(ctx, sale)
 	if err != nil {
@@ -101,8 +104,9 @@ type salePrices struct {
 	at      time.Time
 	request fiefs.SellAllRequest
 	fees    fiefs.FeeSchedule
-	// asked are the instruments whose quotes were asked for.
-	asked map[ledger.Instrument]bool
+	// asked are the instruments whose quotes were asked for, and closes when their sessions end.
+	asked  map[ledger.Instrument]bool
+	closes map[ledger.Instrument]time.Time
 }
 
 // priceSale reads the fees and the latest quote of each of the fief's holdings.
@@ -111,7 +115,7 @@ func (l *BudgetLedger) priceSale(ctx context.Context, sale *Sale) (*salePrices, 
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief: %w", err)
 	}
-	p := &salePrices{asked: map[ledger.Instrument]bool{}, request: fiefs.SellAllRequest{
+	p := &salePrices{asked: map[ledger.Instrument]bool{}, closes: map[ledger.Instrument]time.Time{}, request: fiefs.SellAllRequest{
 		ID: sale.id(), Approval: sale.Approval, BelowPercent: sale.BelowPercent, Confirmed: sale.Confirmed, Quotes: map[ledger.Instrument]fiefs.Quote{},
 	}}
 	if p.fees, err = l.sources.Fees(ctx, sale.Fief); err != nil {
@@ -129,6 +133,10 @@ func (l *BudgetLedger) priceSale(ctx context.Context, sale *Sale) (*salePrices, 
 		// One that can't be read is one without a price, which the owner is told of.
 		if m, failed := l.sources.Market(ctx, in); failed == nil && m.Quote != nil {
 			p.request.Quotes[in] = *m.Quote
+		}
+		// While it isn't known the sale goes out all the same, since it only sheds risk.
+		if closes, failed := l.sources.SessionCloses(ctx, in); failed == nil {
+			p.closes[in] = closes
 		}
 	}
 	if err := ctx.Err(); err != nil {
@@ -174,8 +182,12 @@ func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fief
 		return nil, fmt.Errorf("%w: the market data is too old by now", ErrUnavailable)
 	}
 	for i := range s.was.Lots {
-		if !p.asked[s.was.Lots[i].Instrument] {
+		in := s.was.Lots[i].Instrument
+		if !p.asked[in] {
 			return nil, fmt.Errorf("%w: it holds something new", fiefsapp.ErrStale)
+		}
+		if over(p.closes[in], at) {
+			return nil, fmt.Errorf("%w: the trading session has ended meanwhile", ErrUnavailable)
 		}
 	}
 	account, err := l.money.Connection(ctx, s.was)
@@ -186,14 +198,14 @@ func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fief
 	if err != nil {
 		return nil, err //nolint:wrapcheck // it says what was refused
 	}
-	s.next, s.sales, s.approval, s.same = next, sales, p.request.Approval, len(sales) == 0
+	s.next, s.sales, s.ends, s.approval, s.same = next, sales, p.closes, p.request.Approval, len(sales) == 0
 	return unpriced, nil
 }
 
 // insertSales stores the sale intents the step made, on its approval.
 func (l *BudgetLedger) insertSales(ctx context.Context, s *step, at time.Time) error {
 	for i := range s.sales {
-		if err := l.store.Insert(ctx, &NewIntent{Intent: s.sales[i]}, at); err != nil {
+		if err := l.store.Insert(ctx, &NewIntent{Intent: s.sales[i], ExpiresAt: s.ends[s.sales[i].Instrument]}, at); err != nil {
 			return fmt.Errorf("storing a sale: %w", err)
 		}
 		if err := l.store.KeepSale(ctx, s.sales[i].ID, s.next.ID, s.approval); err != nil {

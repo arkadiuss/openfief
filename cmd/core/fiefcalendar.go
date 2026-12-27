@@ -55,6 +55,15 @@ func (v *simulatedVenue) NextClose(_ context.Context, in ledger.Instrument, at t
 	return execution.SimulatedClose(at, v.loc) //nolint:wrapcheck // it says what failed
 }
 
+// NextOpen returns when the first session opens that doesn't open before the time from, and
+// errNoCalendar for an instrument the venue doesn't trade.
+func (v *simulatedVenue) NextOpen(_ context.Context, in ledger.Instrument, from time.Time) (time.Time, error) {
+	if !slices.Contains(v.trades, in) {
+		return time.Time{}, fmt.Errorf("%w: %s", errNoCalendar, in)
+	}
+	return execution.SimulatedOpen(from, v.loc) //nolint:wrapcheck // it says what failed
+}
+
 // TurnoverDays returns the completed trading days a turnover asked for today is of, and
 // errNoCalendar for an instrument the venue doesn't trade.
 func (v *simulatedVenue) TurnoverDays(in ledger.Instrument, today kernel.Date) ([]kernel.Date, error) {

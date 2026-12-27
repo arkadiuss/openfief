@@ -424,14 +424,16 @@ func (p *Placed) over() bool {
 
 // CancelOrders cancels what is to be cancelled and the broker isn't done with:
 // what was asked for before, the orders of every fief that is halted, whatever
-// halted it, and those of a kill or of a cancel that couldn't be stored. None of these
-// waits for another, nor one account for another. The owner's sales are left alone, but
-// for those the owner cancels.
+// halted it, those of a kill or of a cancel that couldn't be stored, and those whose
+// intent has expired (D-306), a sale of the owner's too. None of these waits for another,
+// nor one account for another. Otherwise the owner's sales are left alone, but for those
+// the owner cancels.
 func (g *Gateway) CancelOrders(ctx context.Context) error {
 	return together(
 		func() error { return g.stopUnstored(ctx) },
 		func() error { return g.endWished(ctx) },
 		func() error { return g.stopHalted(ctx) },
+		func() error { return g.stopLate(ctx) },
 		func() error {
 			asked, err := g.store.Asked(ctx)
 			if err != nil {
@@ -440,6 +442,20 @@ func (g *Gateway) CancelOrders(ctx context.Context) error {
 			return perAccount(asked, func(o OrderKey) error { return g.pursue(ctx, o) })
 		},
 	)
+}
+
+// stopLate has the orders cancelled whose intents have expired. What of one filled stays, and
+// the rest is released once the broker confirms the cancel.
+func (g *Gateway) stopLate(ctx context.Context) error {
+	at, err := g.fiefs.Now(ctx)
+	if err != nil {
+		return fmt.Errorf("reading the time: %w", err)
+	}
+	late, err := g.store.Late(ctx, at)
+	if err != nil {
+		return fmt.Errorf("listing the expired orders: %w", err)
+	}
+	return g.stopRouted(ctx, late, asked{event: execution.EventExpire})
 }
 
 // stopHalted has the orders cancelled of every fief that is halted.
@@ -491,13 +507,13 @@ func (g *Gateway) stopKilled(ctx context.Context, fief fiefs.ID) error {
 func (g *Gateway) stopOpen(ctx context.Context, open openOrders) error {
 	return together(
 		func() error { return g.stopAll(ctx, open.sent, stopped()) },
-		func() error { return g.stopRouted(ctx, open.unsent) },
+		func() error { return g.stopRouted(ctx, open.unsent, stopped()) },
 	)
 }
 
-// stopRouted has the orders of the intents cancelled for a kill, each account's
-// by themselves.
-func (g *Gateway) stopRouted(ctx context.Context, intents []Routed) error {
+// stopRouted has the orders of the intents cancelled as why asks, each account's by
+// themselves.
+func (g *Gateway) stopRouted(ctx context.Context, intents []Routed, why asked) error {
 	var failed []error
 	on := map[ledger.AccountID][]Routed{}
 	for _, r := range intents {
@@ -510,7 +526,7 @@ func (g *Gateway) stopRouted(ctx context.Context, intents []Routed) error {
 		on[account] = append(on[account], r)
 	}
 	return errors.Join(append(failed, all(slices.Collect(maps.Values(on)), func(of []Routed) error {
-		return each(of, func(r Routed) error { return g.stopIntent(ctx, r.Intent, stopped()) })
+		return each(of, func(r Routed) error { return g.stopIntent(ctx, r.Intent, why) })
 	}))...)
 }
 

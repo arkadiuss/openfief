@@ -58,6 +58,8 @@ type step struct {
 	changed []Placed
 	// sales are the owner's new sale intents, on approval (SellAll).
 	sales []execution.Intent
+	// ends are when the sales of each instrument do.
+	ends map[ledger.Instrument]time.Time
 	// event is what it does to the fief itself, if anything, and approval the
 	// owner's approval of it.
 	event    string

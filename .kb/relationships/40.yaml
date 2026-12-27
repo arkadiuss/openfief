@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-910fb6eaf692
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefattention-fiefattention-unsoldsales
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:04:11.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49b83d251c8d
+  - type: implements
+    from: SYM-approval-cmd-core-fiefattention-fiefattention-unsoldsales
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:04:11.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56dd8bd8004d

@@ -69,6 +69,9 @@ type Calendars interface {
 	// time at would trade in: the one that is on, or else the next one. It fails when it
 	// doesn't know.
 	NextClose(ctx context.Context, in ledger.Instrument, at time.Time) (time.Time, error)
+	// NextOpen returns when the first session of the instrument's market opens that doesn't
+	// open before the time from. It fails when it doesn't know.
+	NextOpen(ctx context.Context, in ledger.Instrument, from time.Time) (time.Time, error)
 }
 
 // Turnovers tell what an instrument traded on its last trading days (D-273).
@@ -102,6 +105,30 @@ func (m *MarketData) Symbols(ctx context.Context, isin ledger.ISIN) ([]string, e
 		return nil, fmt.Errorf("the instrument's symbols: %w", err)
 	}
 	return symbols, nil
+}
+
+// SessionCloses returns the end of the session that an order for the instrument sent now would
+// trade in (Sources.SessionCloses).
+func (m *MarketData) SessionCloses(ctx context.Context, in ledger.Instrument) (time.Time, error) {
+	at, err := m.clock.Now(ctx)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("the time: %w", err)
+	}
+	out, err := m.calendars.NextClose(ctx, in, at)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("the end of the session: %w", err)
+	}
+	return out, nil
+}
+
+// SessionOpens returns when the first session opens from the time from on
+// (Sources.SessionOpens).
+func (m *MarketData) SessionOpens(ctx context.Context, in ledger.Instrument, from time.Time) (time.Time, error) {
+	out, err := m.calendars.NextOpen(ctx, in, from)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("the start of the session: %w", err)
+	}
+	return out, nil
 }
 
 // Market returns the instrument's market data. An instrument the connector has no price

@@ -1854,3 +1854,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4cfb01fbfbd
+  - type: verified_by
+    from: SCEN-execution-manual-expires
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T21:57:38.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2e5cca0339
+  - type: verified_by
+    from: SCEN-execution-manual-expires
+    to: TEST-execution-simulated-open
+    created_at: 2026-12-26T21:57:38.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b4cee88d44d
+  - type: verified_by
+    from: SCEN-execution-manual-expires
+    to: TEST-execution-session-times
+    created_at: 2026-12-26T21:57:39.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-124bfd6cd5da

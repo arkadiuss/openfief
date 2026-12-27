@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4cabc2f0df2
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelorders
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:00:57.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa7bd0b55bac
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelorders
+    to: REQ-execution-order-expires
+    created_at: 2026-12-26T22:00:57.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a149e0d8d7a0
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelorders
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:00:57.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ece7494ff05

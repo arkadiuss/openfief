@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-955b66eccaab
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:03:26.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-722bf803a0c4
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step
+    to: REQ-execution-manual-expires
+    created_at: 2026-12-26T22:03:26.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c97cc92432ac

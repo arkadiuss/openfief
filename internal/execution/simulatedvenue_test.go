@@ -73,6 +73,23 @@ func TestSimulatedClose(t *testing.T) {
 	}
 }
 
+// TestSimulatedOpen checks when the next session opens: at once where one just does, else as the
+// next trading day begins.
+func TestSimulatedOpen(t *testing.T) {
+	t.Parallel()
+	warsaw := time.FixedZone("UTC+1", 3600)
+	for name, tt := range map[string]struct{ from, want time.Time }{
+		"as Friday begins": {at(3, 23), at(3, 23)},
+		"during Thursday":  {at(3, 12), at(3, 23)},
+		"as Friday ends":   {at(4, 23), at(6, 23)},
+		"on Sunday":        {at(6, 12), at(6, 23)},
+	} {
+		if got, err := execution.SimulatedOpen(tt.from, warsaw); err != nil || !got.Equal(tt.want) {
+			t.Errorf("%s: SimulatedOpen = %s, %v; want %s", name, got, err, tt.want)
+		}
+	}
+}
+
 // TestSimulatedSessionsWhenTheClocksChange checks that the day the clocks go back lasts
 // 25 hours, and that the sessions of a week leave no gap between its days.
 func TestSimulatedSessionsWhenTheClocksChange(t *testing.T) {

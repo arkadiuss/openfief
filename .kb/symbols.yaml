@@ -265795,8 +265795,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-execution-ledger-fails-closed
+      - type: implements
+        target: REQ-execution-manual-expires
   - id: SYM-m1-execution-app-ledger-stepfunc
     title: stepFunc
     status: active
@@ -265985,11 +265989,15 @@ symbols:
       - type: covered_by
         target: TEST-core-budget-ledger
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-fief-rules
       - type: implements
         target: REQ-core-trading-audit-expiry-cause
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-manual-expires
   - id: SYM-m1-execution-app-orders-budgetledger-brokerreject
     title: BudgetLedger.BrokerReject
     status: active
@@ -277380,9 +277388,13 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-halt-stops-orders
+      - type: implements
+        target: REQ-execution-order-expires
   - id: SYM-gateway-execution-app-gatewaystore-failedside
     title: FailedSide
     status: active
@@ -278198,9 +278210,15 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-halt-stops-orders
+      - type: implements
+        target: REQ-execution-order-expires
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-gateway-execution-app-cancelling-gateway-stopworking
     title: Gateway.stopWorking
     status: active
@@ -279532,9 +279550,15 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-gateway-outages
       - type: implements
         target: REQ-execution-cancel-without-ledger
+      - type: implements
+        target: REQ-execution-order-expires
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
     title: Gateway.withdrawLocked
     status: active
@@ -302322,11 +302346,17 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-gateway-kept-fills
       - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-halt-stops-orders
+      - type: implements
+        target: REQ-execution-order-expires
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-gateway-execution-app-cancelling-gateway-stopopen
     title: Gateway.stopOpen
     status: active
@@ -306887,8 +306917,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-market-data
+      - type: covered_by
+        target: TEST-execution-session-times
       - type: implements
         target: REQ-execution-latest-price
+      - type: implements
+        target: REQ-execution-manual-expires
   - id: SYM-m1-execution-app-fiefrules-turnovers
     title: Turnovers
     status: active
@@ -327734,8 +327768,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention
     title: fiefAttention
     status: active
@@ -327933,9 +327971,15 @@ symbols:
       - type: covered_by
         target: TEST-attention-app-trading
       - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
         target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-tradeatt-internal-attention-app-trading-tradingreports
     title: TradingReports
     status: active
@@ -328102,9 +328146,15 @@ symbols:
       - type: covered_by
         target: TEST-attention-app-trading
       - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
         target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-tradeatt-internal-attention-app-trading-tradingcheck
     title: tradingCheck
     status: active
@@ -328372,11 +328422,15 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
         target: TEST-attention-trading-kinds
       - type: implements
         target: REQ-attention-agent-trading
       - type: implements
         target: REQ-attention-agent-trading-owner-only
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-tradeatt-internal-attention-trading-tradingevent
     title: tradingEvent
     status: active
@@ -328522,9 +328576,15 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
         target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-tradeatt-internal-execution-postgres-needsowner-listed
     title: listed
     status: active
@@ -329181,6 +329241,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
+      - type: executable_for
+        target: TEST-attention-sale-unsold
   - id: SYM-tradeatt-internal-attention-app-trading-test-testtradingitemssaywhattodo
     title: TestTradingItemsSayWhatToDo
     status: active
@@ -329203,6 +329265,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
+      - type: executable_for
+        target: TEST-attention-sale-unsold
   - id: SYM-tradeatt-internal-attention-trading-test-testtradingkinds
     title: TestTradingKinds
     status: active
@@ -346469,9 +346533,13 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-fief-sale
       - type: implements
         target: REQ-execution-owner-sale
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-m1-execution-app-selling-budgetledger-pricesale
     title: BudgetLedger.priceSale
     status: active
@@ -346483,9 +346551,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-fief-sale
       - type: implements
         target: REQ-execution-owner-sale
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-m1-execution-app-selling-sale-id
     title: Sale.id
     status: active
@@ -346525,9 +346597,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
         target: TEST-core-fief-sale
       - type: implements
         target: REQ-execution-owner-sale
+      - type: implements
+        target: REQ-execution-owner-sale-ends
   - id: SYM-m1-execution-app-selling-budgetledger-insertsales
     title: BudgetLedger.insertSales
     status: active
@@ -347242,8 +347318,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-execution-approval-rechecks-rules
+      - type: implements
+        target: REQ-execution-manual-expires
   - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testanoutagemakesnoclosefinal
     title: TestAnOutageMakesNoCloseFinal
     status: active
@@ -370687,3 +370767,428 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approvals
+  - id: SYM-approval-execution-simulatedvenue-simulatedopen
+    title: SimulatedOpen
+    status: active
+    sourceFile: internal/execution/simulatedvenue.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T21:58:10.039Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-open
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-execution-app-fiefrules-marketdata-sessioncloses
+    title: MarketData.SessionCloses
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T21:58:25.876Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
+        target: TEST-execution-session-times
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-execution-app-fiefrules-marketdata-sessionopens
+    title: MarketData.SessionOpens
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T21:58:43.948Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: covered_by
+        target: TEST-execution-session-times
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-execution-app-orders-grace
+    title: grace
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T21:59:30.988Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-execution-app-orders-budgetledger-graceof
+    title: BudgetLedger.graceOf
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T21:59:49.340Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-execution-app-orders-budgetledger-endof
+    title: BudgetLedger.endOf
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:00:06.538Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-execution-app-orders-waitsbyhand
+    title: waitsByHand
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:00:35.606Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-execution-app-cancelling-gateway-stoplate
+    title: Gateway.stopLate
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:01:03.972Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-order-expires
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-execution-app-needsowner-unsoldsale
+    title: UnsoldSale
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:02:51.581Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-execution-postgres-gateway-store-late
+    title: Store.Late
+    status: active
+    sourceFile: internal/execution/postgres/gateway.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:03:31.992Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-order-expires
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-execution-postgres-needsowner-store-unsoldsales
+    title: Store.UnsoldSales
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:03:43.523Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-cmd-core-fiefcalendar-simulatedvenue-nextopen
+    title: simulatedVenue.NextOpen
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:03:53.953Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-manual-expires
+  - id: SYM-approval-cmd-core-fiefattention-fiefattention-unsoldsales
+    title: fiefAttention.UnsoldSales
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:04:04.783Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-attention-app-trading-unsoldsale
+    title: UnsoldSale
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:04:25.935Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-attention-app-trading-sayunsold
+    title: sayUnsold
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:04:36.832Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-sale-unsold
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-approval-cmd-core-fiefexpiry-test-handfixture-expires
+    title: handFixture.expires
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:05:21.952Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testamanualintentendsasthenextsessionopens
+    title: TestAManualIntentEndsAsTheNextSessionOpens
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:05:33.833Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testamarkedintentdoesnotend
+    title: TestAMarkedIntentDoesNotEnd
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:05:45.471Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testonlymanualintentswaitforthenextsession
+    title: TestOnlyManualIntentsWaitForTheNextSession
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:05:56.746Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testexpirycancelsanorderatthebroker
+    title: TestExpiryCancelsAnOrderAtTheBroker
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:06:07.833Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-told-saleopenattheclose
+    title: told.saleOpenAtTheClose
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:06:19.173Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-told-closed
+    title: told.closed
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:06:29.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testtheownerssaleendswithitssession
+    title: TestTheOwnersSaleEndsWithItsSession
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:06:41.489Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testnobodyistoldofasaletheycancelled
+    title: TestNobodyIsToldOfASaleTheyCancelled
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:06:52.902Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testasalethebrokernevergotistoldoftoo
+    title: TestASaleTheBrokerNeverGotIsToldOfToo
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:07:03.995Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testwhentheownerssaleends
+    title: TestWhenTheOwnersSaleEnds
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:07:16.731Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-fiefexpiry-test-testalostsalethatlandsafteritssessioniscancelled
+    title: TestALostSaleThatLandsAfterItsSessionIsCancelled
+    status: active
+    sourceFile: cmd/core/fiefexpiry_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:07:28.546Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-execution-simulatedvenue-test-testsimulatedopen
+    title: TestSimulatedOpen
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:07:40.483Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-open
+  - id: SYM-approval-execution-app-fiefrules-test-testmarketdatasessions
+    title: TestMarketDataSessions
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:07:52.703Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-session-times
+  - id: SYM-approval-execution-app-fiefrules-test-market-nextopen
+    title: market.NextOpen
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:08:05.976Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-session-times
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-sessioncloses
+    title: ledgerSources.SessionCloses
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:08:18.345Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-sessionopens
+    title: ledgerSources.SessionOpens
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
+      recorded_at: 2026-12-26T22:08:30.713Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-order-expiry
+  - id: SYM-approval-attention-app-trading-test-faketrading-unsoldsales
+    title: fakeTrading.UnsoldSales
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: D-306 of docs/DESIGN.md as of 2026-12-26, on when orders and the owner's sale end, and the coordinator session's brief of that day
+      recorded_at: 2026-12-27T00:12:18.887Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading

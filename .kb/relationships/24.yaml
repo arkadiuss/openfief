@@ -1777,3 +1777,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f092f74d568
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefexpiry-test-told-saleopenattheclose
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:06:25.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db80a83a8e20

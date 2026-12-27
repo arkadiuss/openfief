@@ -193,6 +193,9 @@ type Cancels interface {
 	// Requested returns the event the order's cancel was asked on, empty when none
 	// was.
 	Requested(ctx context.Context, o OrderKey) (execution.Event, error)
+	// Late returns the intents, the owner's sales too, that expired by the time at, whose orders
+	// the broker may have and for which no cancel was asked yet, oldest first.
+	Late(ctx context.Context, at time.Time) ([]Routed, error)
 	// Asked returns the orders still to be cancelled, oldest request first.
 	Asked(ctx context.Context) ([]OrderKey, error)
 	// Finish ends the order's request.

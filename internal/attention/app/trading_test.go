@@ -18,6 +18,7 @@ type fakeTrading struct {
 	direct, outside []app.OutsideTrade
 	reports         []app.UnbookedReport
 	fees            []app.FeesPastReserved
+	unsold          []app.UnsoldSale
 	suspended       []app.SuspendedFief
 	orders          []app.UnaccountedOrder
 	kept            []app.KeptFill
@@ -61,6 +62,10 @@ func (f *fakeTrading) OutsideFiefFills(context.Context) ([]app.OutsideTrade, err
 
 func (f *fakeTrading) FeesPastReserved(context.Context) ([]app.FeesPastReserved, error) {
 	return f.fees, f.err
+}
+
+func (f *fakeTrading) UnsoldSales(context.Context) ([]app.UnsoldSale, error) {
+	return f.unsold, f.err
 }
 
 func (f *fakeTrading) UnbookedReports(context.Context) ([]app.UnbookedReport, error) {
@@ -154,6 +159,7 @@ func everything(name string) *fakeTrading {
 		},
 		outside: []app.OutsideTrade{{Account: "a", Order: name, Symbol: name, Fills: 2, First: at}},
 		fees:    []app.FeesPastReserved{{Account: "a", Fief: name, Order: name, Symbol: name}, {Account: "a", Fief: name, Order: name + "1", Symbol: name, Sold: true}},
+		unsold:  []app.UnsoldSale{{Account: "a", Fief: name, Order: name, Symbol: name}},
 		reports: []app.UnbookedReport{{Account: "a", Name: name, Reports: 1, First: at}, {Account: "a", Name: name + "1", Reports: 12, First: at}},
 		orders:  []app.UnaccountedOrder{{Account: "a", Order: name, Fief: name}, {Account: "a", Order: name + "1", Fief: name, MissingFills: true}},
 		kept:    []app.KeptFill{{Account: "a", Fill: name}, {Account: "a", Fill: name + "1", Damaged: true}},
@@ -201,7 +207,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.fees) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched) + len(f.unchecked) + len(f.unjudged) + len(f.stuck) + len(f.lost) + len(f.idle)
+		want := len(f.direct) + len(f.outside) + len(f.fees) + len(f.unsold) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched) + len(f.unchecked) + len(f.unjudged) + len(f.stuck) + len(f.lost) + len(f.idle)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}

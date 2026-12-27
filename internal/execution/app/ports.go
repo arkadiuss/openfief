@@ -401,6 +401,12 @@ type Sources interface {
 	Policy(ctx context.Context, fief fiefs.ID) (Policy, error)
 	// Market returns the market data of the instrument.
 	Market(ctx context.Context, in ledger.Instrument) (Market, error)
+	// SessionCloses returns the end of the session that an order for the instrument sent now
+	// would trade in, and fails when that isn't known.
+	SessionCloses(ctx context.Context, in ledger.Instrument) (time.Time, error)
+	// SessionOpens returns when the first session of the instrument's market opens that
+	// doesn't open before the time from, and fails when that isn't known.
+	SessionOpens(ctx context.Context, in ledger.Instrument, from time.Time) (time.Time, error)
 	// Symbols returns the symbols that OpenFief knows for the ISIN, none when it knows of no
 	// listing. An intent under any other is refused, since the owner reads it as the
 	// instrument's name. They come from market data: never from an agent, a thesis or an

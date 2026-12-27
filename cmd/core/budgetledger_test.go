@@ -117,7 +117,7 @@ type ledgerSources struct {
 	onBesides func()
 	reading   sync.Mutex
 	// down is the source that fails, if any: policy, market, fees,
-	// reconciliation, audit, cash, accounts, account cash, account ledger or value.
+	// reconciliation, audit, cash, accounts, account cash, account ledger, calendar or value.
 	down string
 	// worth is what a fief is worth now, when it isn't its lease.
 	worth map[fiefs.ID]kernel.Money
@@ -147,6 +147,8 @@ type ledgerSources struct {
 	latest int
 	// schedule is the broker's fee schedule, when it isn't fee for any execution.
 	schedule fiefs.FeeSchedule
+	// opens is when the next session opens. Without it one opens as soon as it is asked for.
+	opens time.Time
 	// agent is the install of every agent, when it isn't everyAgent's, zero for none.
 	agent *fiefsapp.AgentInstall
 }
@@ -161,6 +163,19 @@ func (s *ledgerSources) AgentInstall(ctx context.Context, agent fiefsapp.AgentID
 		return fiefsapp.AgentInstall{}, err
 	}
 	return out, s.check("agents")
+}
+
+// SessionCloses is when the market closes.
+func (s *ledgerSources) SessionCloses(context.Context, ledger.Instrument) (time.Time, error) {
+	return s.market.Closes, s.check("calendar")
+}
+
+// SessionOpens is opens, or the time it is asked from.
+func (s *ledgerSources) SessionOpens(_ context.Context, _ ledger.Instrument, from time.Time) (time.Time, error) {
+	if s.opens.IsZero() {
+		return from, s.check("calendar")
+	}
+	return s.opens, s.check("calendar")
 }
 
 func (s *ledgerSources) LatestVersion(context.Context, string) (int, error) {

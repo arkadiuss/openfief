@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98bcc2ef0c6c
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefexpiry-test-testamarkedintentdoesnotend
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:05:51.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57c9f67e643d
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefexpiry-test-testtheownerssaleendswithitssession
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:06:48.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34130d7ee6bf

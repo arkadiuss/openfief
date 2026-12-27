@@ -72,6 +72,13 @@ type Compared struct {
 	Failed   FailedSide
 }
 
+// UnsoldSale is a sale of the owner's own that ended with units unsold.
+type UnsoldSale struct {
+	Intent execution.IntentID
+	Fief   fiefs.ID
+	Symbol string
+}
+
 // OpenAt is how many orders of an account may be open at its broker.
 type OpenAt struct {
 	Account ledger.AccountID
@@ -125,6 +132,9 @@ type NeedsOwner interface {
 	// LostReports returns the reports that no fief can answer for: events that can't be
 	// read, and kept fills of an order and an intent nobody knows.
 	LostReports(ctx context.Context) ([]LostReport, error)
+	// UnsoldSales returns the owner's sales that ended at their expiry or later with units
+	// unsold (D-306), but for those the owner cancelled.
+	UnsoldSales(ctx context.Context) ([]UnsoldSale, error)
 	// OpenOrdersByAccount returns the accounts with orders that may be open at the broker:
 	// those it took and hasn't ended, the owner's sales too, and those whose placing wasn't
 	// answered yet or can't be any more.

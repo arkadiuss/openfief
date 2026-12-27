@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bbf0f01adbe7
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefexpiry-test-testwhentheownerssaleends
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:07:23.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acd3268ae1ea

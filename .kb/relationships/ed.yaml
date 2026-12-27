@@ -1854,3 +1854,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3fff254e081
+  - type: specified_by
+    from: REQ-execution-manual-expires
+    to: SCEN-execution-manual-expires
+    created_at: 2026-12-26T21:57:52.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5437202094cd
+  - type: covered_by
+    from: SYM-approval-execution-app-fiefrules-marketdata-sessionopens
+    to: TEST-execution-session-times
+    created_at: 2026-12-26T21:58:54.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da47ebafcc41
+  - type: covered_by
+    from: SYM-approval-execution-app-fiefrules-marketdata-sessionopens
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T21:58:54.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f5e51169b17
+  - type: implements
+    from: SYM-approval-execution-app-fiefrules-marketdata-sessionopens
+    to: REQ-execution-manual-expires
+    created_at: 2026-12-26T21:58:54.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9370df37bf30

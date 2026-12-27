@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b243d706af03
+  - type: executable_for
+    from: SYM-approval-execution-app-fiefrules-test-testmarketdatasessions
+    to: TEST-execution-session-times
+    created_at: 2026-12-26T22:08:00.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7e65b3ffdd

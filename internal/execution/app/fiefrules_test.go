@@ -41,6 +41,10 @@ func (m *market) NextClose(_ context.Context, _ ledger.Instrument, at time.Time)
 	return at.Add(time.Hour), m.fail("close")
 }
 
+func (m *market) NextOpen(_ context.Context, _ ledger.Instrument, from time.Time) (time.Time, error) {
+	return from.Add(2 * time.Hour), m.fail("open")
+}
+
 func (m *market) Turnover(context.Context, ledger.Instrument) (execution.Turnover, error) {
 	return execution.Turnover{}, m.fail("turnover")
 }
@@ -62,6 +66,30 @@ func parsed[T any](t *testing.T, parse func(string) (T, error), s string) T { //
 		t.Fatal(err)
 	}
 	return v
+}
+
+// TestMarketDataSessions checks that a session's close is asked for as of now and its opening as
+// of the time given, and that neither is told when the calendar or the clock can't be read.
+func TestMarketDataSessions(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
+	m := &market{at: at}
+	d := app.NewMarketData(m, m, m, m)
+	if got, err := d.SessionCloses(t.Context(), ledger.Instrument{}); err != nil || !got.Equal(at.Add(time.Hour)) {
+		t.Errorf("the session closes at %s, %v; want an hour from now", got, err)
+	}
+	if got, err := d.SessionOpens(t.Context(), ledger.Instrument{}, at.Add(time.Hour)); err != nil || !got.Equal(at.Add(3*time.Hour)) {
+		t.Errorf("the session opens at %s, %v; want two hours after the time given", got, err)
+	}
+	for _, m.down = range []string{"close", "time"} {
+		if _, err := d.SessionCloses(t.Context(), ledger.Instrument{}); !errors.Is(err, errDown) {
+			t.Errorf("the close without the %s: %v, want errDown", m.down, err)
+		}
+	}
+	m.down = "open"
+	if _, err := d.SessionOpens(t.Context(), ledger.Instrument{}, at); !errors.Is(err, errDown) {
+		t.Errorf("the opening without the calendar: %v, want errDown", err)
+	}
 }
 
 // TestMarketDataSymbols checks that the instrument's symbols are the connector's, and none

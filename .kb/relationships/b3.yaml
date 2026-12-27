@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4a2fef1a656
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-budgetledger-sell
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:02:16.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c90e3485b91
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-sell
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:02:16.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae623158747b

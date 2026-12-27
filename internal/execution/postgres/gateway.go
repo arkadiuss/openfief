@@ -409,6 +409,26 @@ func (s *Store) Requested(ctx context.Context, o app.OrderKey) (execution.Event,
 	return event, nil
 }
 
+// Late reads names, states and times only, as Working does. One that is still being sent is
+// Unplaced's.
+func (s *Store) Late(ctx context.Context, at time.Time) ([]app.Routed, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT i.intent_id, i.fief_id, i.expires_at, true
+		FROM execution.intent i JOIN execution.placement p USING (intent_id) LEFT JOIN execution.broker_order o USING (intent_id)
+		WHERE i.route = 'broker' AND i.expires_at <= $1 AND p.state IN ('placed', 'unknown')
+			AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
+			AND NOT EXISTS (SELECT FROM execution.cancel_request c WHERE c.account_id = p.account_id AND c.client_ref = p.client_ref)
+		ORDER BY i.expires_at, i.intent_id`, at)
+	if err != nil {
+		return nil, fmt.Errorf("listing the expired orders: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.Routed])
+	if err != nil {
+		return nil, fmt.Errorf("listing the expired orders: %w", err)
+	}
+	return out, nil
+}
+
 // Asked returns the orders still to be cancelled.
 func (s *Store) Asked(ctx context.Context) ([]app.OrderKey, error) {
 	rows, err := s.db.Query(ctx, "SELECT account_id, client_ref FROM execution.cancel_request WHERE done_at IS NULL ORDER BY requested_at, client_ref")

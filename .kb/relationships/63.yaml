@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f3912b04049
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-trading
+    to: TEST-attention-sale-unsold
+    created_at: 2026-12-26T22:05:06.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0bdf149800c
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-trading
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:05:06.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6f7b4bdd143
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-trading
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:05:06.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9adfed1007ac

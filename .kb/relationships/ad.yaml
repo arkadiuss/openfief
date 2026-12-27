@@ -2057,3 +2057,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4084471e8270
+  - type: covered_by
+    from: SYM-approval-execution-app-orders-budgetledger-graceof
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T21:59:58.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bba8c8d9637
+  - type: implements
+    from: SYM-approval-execution-app-orders-budgetledger-graceof
+    to: REQ-execution-manual-expires
+    created_at: 2026-12-26T21:59:59.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58fe4742ab62
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefexpiry-test-testonlymanualintentswaitforthenextsession
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:06:03.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dc65ae7e7cd

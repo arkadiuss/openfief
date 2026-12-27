@@ -2078,3 +2078,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b5f05ca064b
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-saleprices
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:02:30.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e5d6352b6d0
+  - type: implements
+    from: SYM-m1-execution-app-selling-saleprices
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:02:31.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63d5fe7b51cd
+  - type: covered_by
+    from: SYM-approval-attention-app-trading-unsoldsale
+    to: TEST-attention-sale-unsold
+    created_at: 2026-12-26T22:04:31.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95d3d10e02e3
+  - type: covered_by
+    from: SYM-approval-attention-app-trading-unsoldsale
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:04:31.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-089f3979df05
+  - type: implements
+    from: SYM-approval-attention-app-trading-unsoldsale
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:04:32.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a46602dde66d

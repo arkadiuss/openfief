@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c1df707b32a
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stoprouted
+    to: TEST-core-fief-order-expiry
+    created_at: 2026-12-26T22:01:26.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b1a3589180b
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stoprouted
+    to: REQ-execution-order-expires
+    created_at: 2026-12-26T22:01:27.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6cdcd9993b
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stoprouted
+    to: REQ-execution-owner-sale-ends
+    created_at: 2026-12-26T22:01:27.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc4e8f94155d

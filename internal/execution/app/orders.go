@@ -260,12 +260,23 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSes
 // keeps waiting: nothing changes then, and Outcome.Released is empty. A routed one's expiry
 // cancels its order (Cancel). While a transaction is held for the intent it fails with
 // ErrHeldForOwner: only the owner ends that one.
+//
+// One that waits for the owner to place it by hand ends only when the next session opens after
+// that, so that they have the time to mark an order placed late in the day (D-306). It fails
+// with ErrUnavailable, and the intent waits on, while that opening isn't known.
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	grace, err := l.graceOf(ctx, id)
+	if err != nil {
+		return Outcome{}, err
+	}
+	if grace.runs {
+		return Outcome{}, nil
+	}
 	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if _, err := p.Intent.Expire(); err != nil {
 			return fmt.Errorf("ending the intent: %w", err)
 		}
-		over, err := l.over(ctx, p)
+		over, err := l.over(ctx, s, p, &grace)
 		if err != nil {
 			return err
 		}
@@ -278,18 +289,74 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 	})
 }
 
-// over says whether the intent's own expiry or its fief's scope's has passed. An end that is
-// zero never does.
-func (l *BudgetLedger) over(ctx context.Context, p *Placed) (bool, error) {
-	at, err := l.now(ctx)
-	if err != nil {
+// over says whether the end of the intent p of the step's fief has passed (endOf), and for one
+// to be placed by hand also the grace after it, as it was read before the fief was held. With
+// another end by now it isn't: the grace after that one is for the next try to read.
+func (l *BudgetLedger) over(ctx context.Context, s *step, p *Placed, g *grace) (bool, error) {
+	end, passed, err := l.endOf(ctx, p)
+	if err != nil || !passed {
 		return false, err
 	}
-	passed := func(end time.Time) bool { return !end.IsZero() && !at.Before(end) }
-	if passed(p.ExpiresAt) {
-		return true, nil
+	return !waitsByHand(&s.was.Fief, &p.Intent) || (g.after.Equal(end) && !g.runs), nil
+}
+
+// endOf returns when the intent p ends, by its own expiry or, for an agent's, its fief's
+// scope's, whichever is first, and whether that has passed. An end that is zero never does.
+func (l *BudgetLedger) endOf(ctx context.Context, p *Placed) (time.Time, bool, error) {
+	at, err := l.now(ctx)
+	if err != nil {
+		return time.Time{}, false, err
 	}
-	return p.Intent.Origin == execution.OriginAgent && passed(l.scopeEnds(ctx, p.Intent.Fief)), nil
+	end := p.ExpiresAt
+	if p.Intent.Origin == execution.OriginAgent {
+		if scope := l.scopeEnds(ctx, p.Intent.Fief); end.IsZero() || (!scope.IsZero() && scope.Before(end)) {
+			end = scope
+		}
+	}
+	return end, over(end, at), nil
+}
+
+// grace is the time that the owner has, after the end of an intent they place by hand, to mark
+// it as placed: until the next session opens. It is zero for one whose end hasn't passed or
+// that isn't placed by hand.
+type grace struct {
+	after time.Time
+	runs  bool
+}
+
+// graceOf reads the grace of the intent id. It asks the calendar, so no fief is held for it.
+func (l *BudgetLedger) graceOf(ctx context.Context, id execution.IntentID) (grace, error) {
+	p, err := l.store.Intent(ctx, id)
+	if err != nil {
+		return grace{}, fmt.Errorf("reading the intent: %w", err)
+	}
+	if p.Intent.State != execution.StateAwaitingApproval {
+		return grace{}, nil
+	}
+	rec, err := l.fiefs.Read(ctx, p.Intent.Fief)
+	if err != nil {
+		return grace{}, fmt.Errorf("reading the fief: %w", err)
+	}
+	end, passed, err := l.endOf(ctx, &p)
+	if err != nil || !passed || !waitsByHand(&rec.Fief, &p.Intent) {
+		return grace{}, err
+	}
+	opens, err := l.sources.SessionOpens(ctx, p.Intent.Instrument, end)
+	if err != nil {
+		return grace{}, fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	at, err := l.now(ctx)
+	if err != nil {
+		return grace{}, err
+	}
+	return grace{after: end, runs: at.Before(opens)}, nil
+}
+
+// waitsByHand says whether the intent i of the fief f waits for the owner to place it by hand:
+// an agent's in manual mode, or a sale of the owner's on an account without a trading
+// connection, which is routed at once on any other.
+func waitsByHand(f *fiefs.Fief, i *execution.Intent) bool {
+	return i.State == execution.StateAwaitingApproval && (f.Mode == fiefs.ModeManual || i.Origin == execution.OriginSellAll)
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its

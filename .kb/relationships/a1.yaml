@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab10a6b05ee6
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-calendars
+    to: TEST-execution-session-times
+    created_at: 2026-12-26T21:59:10.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0f5fed3e22c
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-calendars
+    to: REQ-execution-manual-expires
+    created_at: 2026-12-26T21:59:10.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0728b42f72

@@ -121,7 +121,7 @@ func TestLostOrderWaitsForTheAuditLog(t *testing.T) {
 // after it was clear that there is none, while the order waits, and the event that says so
 // lost: the broker is asked once more before the order goes, and the one it has is adopted.
 // While it can't be asked the order waits on, and still expires. One found too late for its
-// expiry is adopted all the same: it is at the broker.
+// expiry is adopted all the same, since it is at the broker, and cancelled there (D-306).
 func TestDelayedOrderIsAdoptedNotSentTwice(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
@@ -132,7 +132,7 @@ func TestDelayedOrderIsAdoptedNotSentTwice(t *testing.T) {
 	}{
 		"it lands":                       {lands: true, want: "routed working 0", took: 1, open: 1},
 		"it lands, and expires too late": {lands: true, away: true, want: "released cancelled 0", took: 1},
-		"it lands, and is found late":    {lands: true, away: true, back: true, want: "routed working 0", took: 1, open: 1},
+		"it lands, and is found late":    {lands: true, away: true, back: true, want: "released cancelled 0", took: 1},
 		"it never lands, and expires":    {away: true, want: "released cancelled 0"},
 	} {
 		t.Run(name, func(t *testing.T) {

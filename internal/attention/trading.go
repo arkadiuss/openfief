@@ -24,6 +24,10 @@ const (
 	// each part (D-247). The fief isn't suspended for it. It stands for good. Subject: the
 	// account and the intent.
 	KindFeesPastReserved = "fees-past-reserved"
+	// KindSaleUnsold is a sale the owner ordered themselves, to get a fief out of its holdings,
+	// that ended with its trading session and left units unsold (D-266, D-306). It stands for
+	// good. Subject: the account and the intent.
+	KindSaleUnsold = "sale-unsold"
 	// KindFiefSuspended is a fief that is suspended (D-239), unless a kill that
 	// stands is why (KindKillStands). It clears once the fief is active again or
 	// revoked. Subject: the account and the fief.
@@ -104,7 +108,7 @@ const (
 // TradingKinds returns every kind of what agent trading needs the owner for.
 func TradingKinds() []Kind {
 	return []Kind{
-		KindDirectTrade, KindOutsideFiefFill, KindFeesPastReserved, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
+		KindDirectTrade, KindOutsideFiefFill, KindFeesPastReserved, KindSaleUnsold, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindIntentsStuck, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
 		KindAgentNotWoken, KindFiefAgentLost, KindFiefNotStarted, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged, KindOrderNotAsked,
@@ -114,7 +118,7 @@ func TradingKinds() []Kind {
 // tradingEvent says whether k is a kind of something that happened and stays so: no
 // check clears its item, so the owner resolves it.
 func tradingEvent(k Kind) bool {
-	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindFeesPastReserved || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft ||
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindFeesPastReserved || k == KindSaleUnsold || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft ||
 		k == KindFiefNotStarted
 }
 
@@ -135,7 +139,7 @@ func NamedBy(k Kind, subject string) Named {
 	case KindFiefUnjudged:
 		fief, _, _ := strings.Cut(name, "/")
 		return Named{Fief: fief}
-	case KindOutsideFiefFill, KindFeesPastReserved, KindOrderUnaccounted:
+	case KindOutsideFiefFill, KindFeesPastReserved, KindSaleUnsold, KindOrderUnaccounted:
 		return Named{Intent: name}
 	}
 	return Named{}
