@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e1cf675c721
+  - type: executable_for
+    from: SYM-m1-cmd-core-demohistory-test-testthetradingofapast
+    to: TEST-core-demo-past
+    created_at: 2026-12-27T05:36:02.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81d49efbe035

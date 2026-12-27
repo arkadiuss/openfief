@@ -1476,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-417da68a7f83
+  - type: implements
+    from: SYM-m1-cmd-core-demohistory-demohistory
+    to: REQ-core-demo-past-awaited
+    created_at: 2026-12-27T05:34:06.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015720a5c353
+  - type: covered_by
+    from: SYM-m1-cmd-core-demohistory-demohistory
+    to: TEST-core-demo-past
+    created_at: 2026-12-27T05:34:06.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5b8d1c130b3

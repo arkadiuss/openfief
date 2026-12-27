@@ -98,7 +98,7 @@ func buildTrading(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, boo
 	t, err := newTrading(&tradingDeps{
 		approvals: cfg.Trading.Approvals, scripted: cfg.Trading.Scripted,
 		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log, stopping: ctx.Done(),
-		runner: cfg.Trading.Runner,
+		runner: cfg.Trading.Runner, history: demoHistory(pool, &cfg.Auth),
 	})
 	if err != nil {
 		return nil, nil, err
@@ -171,6 +171,11 @@ type tradingDeps struct {
 	stopping <-chan struct{}
 	// runner wakes the agents; nil wakes none.
 	runner orchestrationapp.Runner
+	// played is the clock of a past that is played through the trading, for the broker and the
+	// stores; nil, as in every core that serves, has them go by the database's.
+	played func() time.Time
+	// history says whether a demo's past is complete, which the loops wait for; nil never waits.
+	history func(ctx context.Context) (bool, error)
 }
 
 // trading are the parts of the agents' trading, made together over one set of stores. The
@@ -195,6 +200,8 @@ type trading struct {
 	// wakes wake the fiefs' agents, and tools are what an awake one may do.
 	wakes *agentWakes
 	tools *agenttools.Tools
+	// history is tradingDeps' own.
+	history func(ctx context.Context) (bool, error)
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -252,7 +259,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)}, followedVersions: d.access.fiefs,
 	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
-	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
+	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc, played: d.played}
 	gateway := executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
 		Broker: broker,
@@ -264,6 +271,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	}
 	return &trading{
 		worth:      worth,
+		history:    d.history,
 		wakes:      wakes,
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},

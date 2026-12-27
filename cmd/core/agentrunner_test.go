@@ -154,7 +154,7 @@ func TestAKillStopsAnAwakeAgent(t *testing.T) {
 	noErr(t, "the wake", err)
 	noErr(t, "stopping the agent", b.wakes.Stop(t.Context(), running.ID))
 	<-ended
-	if got := b.wakesOf(t, "fief-1"); !slices.Equal(got, []string{"activation failed blocked"}) {
+	if got := b.wakesOf(t); !slices.Equal(got, []string{"activation failed blocked"}) {
 		t.Errorf("the wakes are %q", got)
 	}
 }

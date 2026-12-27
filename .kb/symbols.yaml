@@ -355701,12 +355701,16 @@ symbols:
     sourceFile: cmd/core/simulatedconnection.go
     origin:
       kind: agent
-      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T01:07:28.000Z
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-demo-past
+      - type: covered_by
         target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-demo-past-clock
       - type: implements
         target: REQ-core-simulated-connection
   - id: SYM-m1-cmd-core-simulatedconnection-asked
@@ -389601,3 +389605,159 @@ symbols:
         target: TEST-orchestration-agent-runner
       - type: implements
         target: REQ-orchestration-agent-stop-asked
+  - id: SYM-m1-cmd-core-demohistory-demohistory
+    title: demoHistory
+    status: active
+    sourceFile: cmd/core/demohistory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-demohistory-historycomplete
+    title: historyComplete
+    status: active
+    sourceFile: cmd/core/demohistory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-demohistory-whilecomplete
+    title: whileComplete
+    status: active
+    sourceFile: cmd/core/demohistory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-demohistory-inbackground
+    title: inBackground
+    status: active
+    sourceFile: cmd/core/demohistory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-tradingloop-trading-runloops
+    title: trading.runLoops
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-agentwakes-agentwakes-consider
+    title: agentWakes.Consider
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-agentwakes-agentwakes-unwoken
+    title: agentWakes.Unwoken
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-agentwakes-agentwakes-waits
+    title: agentWakes.waits
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-demohistory-test-testthedemospast
+    title: TestTheDemosPast
+    status: active
+    sourceFile: cmd/core/demohistory_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
+  - id: SYM-m1-cmd-core-demohistory-test-testtheloopswaitforthepast
+    title: TestTheLoopsWaitForThePast
+    status: active
+    sourceFile: cmd/core/demohistory_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
+  - id: SYM-m1-cmd-core-demohistory-test-testthetradingofapast
+    title: TestTheTradingOfAPast
+    status: active
+    sourceFile: cmd/core/demohistory_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
+  - id: SYM-m1-cmd-core-demohistory-test-testnoagentiswokenbeforethepastiscomplete
+    title: TestNoAgentIsWokenBeforeThePastIsComplete
+    status: active
+    sourceFile: cmd/core/demohistory_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T05:33:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past

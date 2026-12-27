@@ -34,6 +34,8 @@ type simulatedConnection struct {
 	terms  simulatedTerms
 	// loc is the time zone whose midnight begins a day.
 	loc *time.Location
+	// played is the clock of a past that is played; nil goes by the database's.
+	played func() time.Time
 
 	mu     sync.Mutex
 	broker *simbroker.Broker
@@ -108,7 +110,11 @@ func (c *simulatedConnection) open(ctx context.Context) (*simbroker.Broker, erro
 	if err := simbrokerpg.Migrate(ctx, c.pool); err != nil {
 		return nil, fmt.Errorf("connecting to the simulated broker: %w", err)
 	}
-	b = simbroker.New(simbrokerpg.New(c.pool, load.seed), demoCloses{seed: load.seed}, c.loc)
+	store, closes := simbrokerpg.New(c.pool, load.seed), demoCloses{seed: load.seed}
+	b = simbroker.New(store, closes, c.loc)
+	if c.played != nil {
+		b = simbroker.NewPlayed(store, closes, func() time.Time { return c.played().In(c.loc) })
+	}
 	if err := b.Open(ctx, c.terms.account, c.terms.cash, c.terms.fee); err != nil {
 		return nil, fmt.Errorf("connecting to the simulated broker: %w", err)
 	}

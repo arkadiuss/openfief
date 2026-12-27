@@ -13,7 +13,6 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
 
-	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
@@ -29,11 +28,11 @@ func (theirAgents) AgentMayAct(context.Context, identity.AgentID, identity.FiefR
 	return true, nil
 }
 
-// wakesOf returns the fief's wakes, oldest first: each its cause, state and failure.
-func (b *builtTrading) wakesOf(t *testing.T, fief fiefs.ID) []string {
+// wakesOf returns fief-1's wakes, oldest first: each its cause, state and failure.
+func (b *builtTrading) wakesOf(t *testing.T) []string {
 	t.Helper()
 	const all = 100
-	found, err := b.wakes.History(t.Context(), fief, all)
+	found, err := b.wakes.History(t.Context(), "fief-1", all)
 	noErr(t, "the wakes", err)
 	out := make([]string, 0, len(found))
 	for i := range found {
@@ -73,7 +72,7 @@ func TestTheCoreWakesAgents(t *testing.T) {
 	noErr(t, "starting", client.Start(t.Context()))
 	defer func() { noErr(t, "stopping", client.Stop(context.WithoutCancel(t.Context()))) }()
 	(&ledgerFixture{pool: b.pool}).until(t, "SELECT EXISTS (SELECT FROM orchestration.wake WHERE ended_at IS NOT NULL)")
-	if got := b.wakesOf(t, "fief-1"); !slices.Equal(got, []string{"activation failed not_started"}) {
+	if got := b.wakesOf(t); !slices.Equal(got, []string{"activation failed not_started"}) {
 		t.Errorf("the wakes are %q, want one that didn't start", got)
 	}
 	entries := strings.Join(wakeEntries(t, b.pool), "\n")
@@ -135,7 +134,7 @@ func TestAWakeNeedsOneConnection(t *testing.T) {
 			}
 		}
 	}
-	if got := b.wakesOf(t, "fief-1"); !slices.Equal(got, []string{"activation failed not_started"}) {
+	if got := b.wakesOf(t); !slices.Equal(got, []string{"activation failed not_started"}) {
 		t.Errorf("the wakes are %q", got)
 	}
 	_, err := b.wakes.Unwoken(ctx)

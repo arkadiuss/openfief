@@ -28,8 +28,13 @@ const sameFailureEvery = 5 * time.Minute
 // run has the gateway work, the waiting intents moved on, the approved fiefs made active and the drawdown limits checked until ctx ends, and returns once
 // every call they made has. What they left is stored, so the next core goes on with it.
 func (t *trading) run(ctx context.Context, log *slog.Logger) {
-	var loops sync.WaitGroup
 	quiet := newQuietFailures(log, time.Now)
+	whileComplete(ctx, t.history, historyEvery, quiet, func(ctx context.Context) { t.runLoops(ctx, quiet) })
+}
+
+// runLoops runs the loops until ctx ends.
+func (t *trading) runLoops(ctx context.Context, quiet *quietFailures) {
+	var loops sync.WaitGroup
 	loops.Go(func() { t.limits.run(ctx) })
 	loops.Go(func() {
 		t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })

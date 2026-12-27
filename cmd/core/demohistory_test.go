@@ -1,0 +1,133 @@
+package main
+
+import (
+	"context"
+	"slices"
+	"testing"
+	"testing/synctest"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+	"github.com/arkadiuss/openfief/internal/orchestration/runnertest"
+)
+
+// TestTheDemosPast reads the marker as the loader writes it, and as one that plays a past does.
+func TestTheDemosPast(t *testing.T) {
+	t.Parallel()
+	pool, err := pgxpool.New(t.Context(), emptyDatabase(t))
+	noErr(t, "connecting", err)
+	t.Cleanup(pool.Close)
+	says := func(want bool, when string) {
+		t.Helper()
+		if got, failed := historyComplete(t.Context(), pool); failed != nil || got != want {
+			t.Errorf("%s: %v, %v, want %v", when, got, failed, want)
+		}
+	}
+	says(false, "before the demo is loaded")
+	markDemo(t, pool, "1", "2026-10-28")
+	says(true, "a marker that knows of no past")
+	for _, sql := range []string{"ALTER TABLE demo.marker ADD COLUMN history_complete boolean", "UPDATE demo.marker SET history_complete = false"} {
+		_, err = pool.Exec(t.Context(), sql)
+		noErr(t, sql, err)
+	}
+	says(false, "while the past is played")
+	_, err = pool.Exec(t.Context(), "UPDATE demo.marker SET history_complete = true")
+	noErr(t, "completing it", err)
+	says(true, "once it is complete")
+	if demoHistory(pool, &authConfig{}) != nil || demoHistory(pool, &authConfig{DemoSessions: true}) == nil {
+		t.Error("a core waits for a past that isn't a demo's, or a demo's doesn't")
+	}
+}
+
+// TestTheLoopsWaitForThePast has the past become complete, be unknown for a while, be loaded again
+// and be complete again: the loops run exactly while it is, and end with the core.
+func TestTheLoopsWaitForThePast(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		var failing error
+		complete, running, starts := false, false, 0
+		ctx, cancel := context.WithCancel(t.Context())
+		returned := make(chan struct{})
+		go func() {
+			defer close(returned)
+			whileComplete(ctx, func(context.Context) (bool, error) { return complete, failing }, time.Second, newQuietFailures(quiet(), time.Now),
+				func(ctx context.Context) { running = true; starts++; <-ctx.Done(); running = false })
+		}()
+		look := func(want bool, when string) {
+			t.Helper()
+			<-time.After(2 * time.Second)
+			synctest.Wait()
+			if running != want {
+				t.Errorf("%s: the loops run: %v, want %v", when, running, want)
+			}
+		}
+		look(false, "before the past is complete")
+		complete = true
+		look(true, "once it is")
+		failing = context.DeadlineExceeded
+		look(true, "while that can't be read")
+		failing, complete = nil, false
+		look(false, "while the demo is loaded again")
+		complete = true
+		look(true, "once that is complete")
+		cancel()
+		<-returned
+		if running || starts != 2 {
+			t.Errorf("after the core stopped they run: %v, having started %d times, want no and 2", running, starts)
+		}
+	})
+}
+
+// TestTheTradingOfAPast has the simulated broker go by the clock of a past that is played.
+func TestTheTradingOfAPast(t *testing.T) {
+	t.Parallel()
+	b := startsAFief(t)
+	at := time.Date(2026, time.March, 2, 11, 0, 0, 0, time.UTC)
+	c := &simulatedConnection{pool: b.broker.pool, loaded: b.broker.loaded, terms: b.broker.terms, loc: time.UTC, played: func() time.Time { return at }}
+	c.terms.account = "played"
+	_, err := c.OpenOrders(t.Context(), "played")
+	noErr(t, "opening the account", err)
+	for since, want := range map[time.Time]bool{at.Add(-time.Hour): false, at.Add(time.Hour): true} {
+		if there, err := c.Remembers(t.Context(), "played", since); err != nil || there != want {
+			t.Errorf("the account was open at %s: %v, %v, want %v", since, there, err, want)
+		}
+	}
+}
+
+// TestNoAgentIsWokenBeforeThePastIsComplete has a fief become active while the demo's past is
+// played, and a wake that was recorded meanwhile: no agent is woken, none counts as not reached,
+// and once the past is complete the same wake runs.
+func TestNoAgentIsWokenBeforeThePastIsComplete(t *testing.T) {
+	t.Parallel()
+	b, ctx := startsAFief(t), t.Context()
+	noErr(t, "comparing the account", b.gateway.Run(ctx))
+	runner := &runnertest.Runner{}
+	woken := 0
+	runner.OnRun(func(context.Context, *orchestrationapp.Wake) error { woken++; return nil })
+	complete := false
+	b.wakes.Runner, b.wakes.history = runner, func(context.Context) (bool, error) { return complete, nil }
+	noErr(t, "looking at the fief early", b.wakes.Consider(ctx, "fief-1"))
+	if got := b.wakesOf(t); len(got) != 0 {
+		t.Errorf("before the past is complete the wakes are %q", got)
+	}
+	complete = true
+	noErr(t, "looking at the fief", b.wakes.Consider(ctx, "fief-1"))
+	open, err := b.wakes.Store.OpenWake(ctx, "fief-1")
+	noErr(t, "the wake", err)
+	complete = false
+	left, err := b.wakes.Run(ctx, open.ID)
+	noErr(t, "running it early", err)
+	unwoken, err := b.wakes.Unwoken(ctx)
+	noErr(t, "the agents nobody woke", err)
+	if got := b.wakesOf(t); left.State.Ended() || woken != 0 || len(unwoken) != 0 || !slices.Equal(got, []string{"activation recorded"}) {
+		t.Errorf("a wake that came early: %q, %d agents woken, told of %v; want it left as it was", got, woken, unwoken)
+	}
+	complete = true
+	_, err = b.wakes.Run(ctx, open.ID)
+	noErr(t, "running it", err)
+	if got := b.wakesOf(t); woken != 1 || !slices.Equal(got, []string{"activation done"}) {
+		t.Errorf("once the past is complete: %q, %d agents woken", got, woken)
+	}
+}

@@ -8,6 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/riverqueue/river"
 
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
@@ -25,7 +26,9 @@ type agentWakes struct {
 
 	// stopping is closed once the core begins to stop; nil never is.
 	stopping <-chan struct{}
-	log      *slog.Logger
+	// history says whether a demo's past is complete: no agent is woken before. Nil never waits.
+	history func(ctx context.Context) (bool, error)
+	log     *slog.Logger
 }
 
 // newAgentWakes returns the wakes over d's database: f are the fiefs there, trades their market
@@ -50,12 +53,43 @@ func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, trades *demoMarket, gate a
 	if err != nil {
 		return nil, fmt.Errorf("the agents' wakes: %w", err)
 	}
-	return &agentWakes{Wakes: wakes, stopping: d.stopping, log: d.log}, nil
+	return &agentWakes{Wakes: wakes, stopping: d.stopping, history: d.history, log: d.log}, nil
+}
+
+// Consider looks at the fief, unless a demo's past isn't complete: then only a wake that runs is
+// looked after, and whatever calls for another is still there at a later look.
+func (w *agentWakes) Consider(ctx context.Context, fief fiefs.ID) error {
+	waits, err := w.waits(ctx)
+	if err != nil {
+		return err
+	}
+	if waits {
+		open, unread := w.Store.OpenWake(ctx, fief)
+		if unread != nil {
+			return fmt.Errorf("looking for a wake that runs: %w", unread)
+		}
+		if open == nil || open.State != orchestration.WakeRunning {
+			return nil
+		}
+	}
+	return w.Wakes.Consider(ctx, fief) //nolint:wrapcheck // the job says what failed
+}
+
+// Unwoken returns the agents that nothing woke, none while a demo's past isn't complete.
+func (w *agentWakes) Unwoken(ctx context.Context) ([]orchestrationapp.Unwoken, error) {
+	if waits, err := w.waits(ctx); waits || err != nil {
+		return nil, err
+	}
+	return w.Wakes.Unwoken(ctx) //nolint:wrapcheck // the check says what failed
 }
 
 // Run runs the wake, and ends it as cut short once the core begins to stop: a wake may take
-// longer than the core has for that.
+// longer than the core has for that. While a demo's past isn't complete it leaves the wake
+// recorded, which a look asks for again once it is overdue.
 func (w *agentWakes) Run(ctx context.Context, id orchestrationapp.WakeID) (orchestrationapp.Wake, error) {
+	if waits, err := w.waits(ctx); waits || err != nil {
+		return orchestrationapp.Wake{}, err
+	}
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	go func() {
@@ -66,6 +100,15 @@ func (w *agentWakes) Run(ctx context.Context, id orchestrationapp.WakeID) (orche
 		}
 	}()
 	return w.Wakes.Run(ctx, id) //nolint:wrapcheck // the job says what failed
+}
+
+// waits says whether no agent is woken yet, since a demo's past isn't complete.
+func (w *agentWakes) waits(ctx context.Context) (bool, error) {
+	if w.history == nil {
+		return false, nil
+	}
+	complete, err := w.history(ctx)
+	return !complete, err
 }
 
 const (
