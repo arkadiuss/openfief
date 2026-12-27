@@ -100,6 +100,12 @@ func playYear(t *testing.T, store simbroker.Store, daily bool) []string {
 // sale 2% over it, which the broker refuses while the account holds nothing.
 func placeAround(t *testing.T, b *simbroker.Broker, source demoCloses, in ledger.Instrument, at time.Time) {
 	t.Helper()
+	placeOn(t, b, "practice", source, in, at)
+}
+
+// placeOn is placeAround on the account.
+func placeOn(t *testing.T, b *simbroker.Broker, account ledger.AccountID, source demoCloses, in ledger.Instrument, at time.Time) {
+	t.Helper()
 	today := demoDate(t, at.Format(time.DateOnly))
 	closes, err := source.Closes(t.Context(), in, today.AddDays(-7), today)
 	noErr(t, "the day's price", err)
@@ -111,7 +117,7 @@ func placeAround(t *testing.T, b *simbroker.Broker, source demoCloses, in ledger
 	price := closes[len(closes)-1].Price
 	limit := kernel.NewMoney(price.Amount().Mul(kernel.NewDecimal(percent, -2)), price.Currency())
 	_, err = b.Place(t.Context(), &executionapp.PlaceOrder{
-		Ref: execution.ClientRef("week-" + today.String()), Account: "practice", Instrument: in, Side: side, Quantity: quantity(3), Limit: limit,
+		Ref: execution.ClientRef("week-" + today.String()), Account: account, Instrument: in, Side: side, Quantity: quantity(3), Limit: limit,
 	})
 	if err != nil && !errors.Is(err, executionapp.ErrBrokerRejected) {
 		t.Fatalf("placing: %v", err)

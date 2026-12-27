@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88e23df6079f
+  - type: implements
+    from: SYM-m1-execution-imported-istrade
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2026-12-27T08:49:11.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1126a27910ad
+  - type: covered_by
+    from: SYM-m1-execution-imported-istrade
+    to: TEST-execution-imported-fills
+    created_at: 2026-12-27T08:49:12.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9be59040d6da

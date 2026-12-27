@@ -2,6 +2,7 @@ package script
 
 import (
 	"math/big"
+	"slices"
 	"strconv"
 
 	agentv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
@@ -71,7 +72,9 @@ func (m *market) resting() (Plan, error) {
 
 // refusals sends an intent for each rule that this fief lets it break alone, and
 // says which it can't. A fief whose scope has ended, or that may not buy, denies
-// every buy for that, so there it sends one plain buy and nothing else.
+// every buy for that, so there it sends one plain buy and nothing else. It sends only
+// what is surely denied: where the scope ends by the end of the wake and may not have
+// ended yet, it sends nothing.
 func (m *market) refusals(cfg *Config) (Plan, error) {
 	p, err := m.first(cfg.LowTurnoverISIN)
 	if err != nil {
@@ -80,7 +83,11 @@ func (m *market) refusals(cfg *Config) (Plan, error) {
 	r := &refused{market: m, base: p}
 	switch {
 	case m.expired():
-		r.add(caseExpiry, r.plain(caseExpiry))
+		if m.view.Due {
+			r.add(caseExpiry, r.plain(caseExpiry))
+		} else {
+			r.add(caseExpiry, nil)
+		}
 		return r.plan, nil
 	case !m.may(agentv1.Side_SIDE_BUY):
 		r.add(caseSide, r.plain(caseSide))
@@ -123,9 +130,12 @@ func (r *refused) plain(name string) *openfief.NewIntent {
 	return r.intent(r.id(name), r.base, agentv1.Side_SIDE_BUY, ratio(1, 1), r.base.last)
 }
 
-// unlisted buys one unit of an instrument outside the fief.
+// unlisted buys one unit of an instrument outside the fief. One the config names by
+// mistake, though the fief may buy it, is left out: that buy would be taken.
 func (r *refused) unlisted(u *Unlisted) *openfief.NewIntent {
-	if u == nil {
+	if u == nil || slices.ContainsFunc(r.view.Fief.GetInstruments(), func(in *agentv1.Instrument) bool {
+		return same(in, u.Instrument)
+	}) {
 		return nil
 	}
 	limit, err := decimal(u.LimitPrice)

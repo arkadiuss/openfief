@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ee66615c004
+  - type: executable_for
+    from: SYM-m1-execution-imported-test-made
+    to: TEST-execution-imported-fills
+    created_at: 2026-12-27T08:49:51.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc3a459a88b6

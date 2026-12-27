@@ -140,7 +140,8 @@ type BrokerEvent struct {
 // (D-280): the cash it had when it was connected, and since then the transfers, the
 // dividends and the corporate actions.
 type AccountLedger interface {
-	// BesidesFills returns all of it together.
+	// BesidesFills returns all of it together. Where the ledger has the booked fills too, from
+	// an import, it is what is left once they are taken off (execution.BesidesFills).
 	BesidesFills(ctx context.Context, account ledger.AccountID) (execution.Amounts, error)
 }
 

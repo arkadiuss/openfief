@@ -1644,3 +1644,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-989eb0efd520
+  - type: implements
+    from: SYM-m1-execution-imported-bookedfill
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2026-12-27T08:48:56.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d0e91c02d11
+  - type: covered_by
+    from: SYM-m1-execution-imported-bookedfill
+    to: TEST-execution-imported-fills
+    created_at: 2026-12-27T08:48:56.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca6090f6d27c
+  - type: implements
+    from: SYM-m1-execution-postgres-outside-store-bookedfills
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2026-12-27T08:50:07.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f714990efbf6
+  - type: covered_by
+    from: SYM-m1-execution-postgres-outside-store-bookedfills
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:50:07.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65c58a889367

@@ -51,7 +51,7 @@ func flat(last string) []*agentv1.DailyPrice {
 // last closes are 100 and 50, and holds nothing.
 func view(change func(v *script.View)) *script.View {
 	v := &script.View{
-		WakeID: "Wake/1", At: at(), ThesisVersion: 3,
+		WakeID: "Wake/1", At: at(), Due: true, ThesisVersion: 3,
 		Fief: &agentv1.Fief{
 			Mode: agentv1.FiefMode_FIEF_MODE_AUTOTRADE, Lease: pln("5000"), Available: pln("5000"),
 			Instruments: []*agentv1.Instrument{instrument(1), instrument(2)},
@@ -329,6 +329,23 @@ func TestRefusals(t *testing.T) {
 			full, limits(func(l *agentv1.FiefLimits) { l.ExpiresAt = timestamppb.New(at()) }),
 			[]string{"refusals-expiry: buy 1 SYN1 at 100"},
 			nil,
+		},
+		"the scope ends by the end of the wake": {
+			full,
+			func(v *script.View) { v.Due, v.Fief.Limits.ExpiresAt = false, timestamppb.New(at()) },
+			[]string{},
+			[]string{"expiry"},
+		},
+		"the fief may buy what the config calls unlisted": {
+			script.Config{Script: script.Refusals, Unlisted: &script.Unlisted{Instrument: instrument(2), LimitPrice: "50"}},
+			limits(func(l *agentv1.FiefLimits) { l.RateLimit.MaxIntents = 3 }),
+			[]string{
+				"refusals-no-leverage: sell 1 SYN1 at 100",
+				"refusals-max-notional: buy 11 SYN1 at 100",
+				"refusals-price-band: buy 1 SYN1 at 94.99",
+				"refusals-rate-limit: buy 1 SYN1 at 100",
+			},
+			[]string{"allow-list", "side", "minimum-liquidity"},
 		},
 	}
 	for name, tt := range tests {

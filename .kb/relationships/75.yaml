@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-337669c503f3
+  - type: implements
+    from: SYM-m1-execution-imported-amounts-negated
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2026-12-27T08:49:27.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ae65081dbb4
+  - type: covered_by
+    from: SYM-m1-execution-imported-amounts-negated
+    to: TEST-execution-imported-fills
+    created_at: 2026-12-27T08:49:27.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1b2292464f7

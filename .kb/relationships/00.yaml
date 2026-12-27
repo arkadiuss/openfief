@@ -1476,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd0ea99e1c31
+  - type: implements
+    from: SYM-m1-ingest-simulatedbroker-mapper-mapper
+    to: REQ-ingest-simulated-fills
+    created_at: 2026-12-27T08:51:00.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb1e9ce887d4
+  - type: covered_by
+    from: SYM-m1-ingest-simulatedbroker-mapper-mapper
+    to: TEST-ingest-simulated-fills
+    created_at: 2026-12-27T08:51:00.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97b193b5c69b

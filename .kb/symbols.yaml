@@ -345863,34 +345863,6 @@ symbols:
         target: TEST-core-fief-cash
       - type: implements
         target: REQ-core-fief-account-money
-  - id: SYM-m1-cmd-core-fiefcash-fiefcash-booked
-    title: fiefCash.booked
-    status: active
-    sourceFile: cmd/core/fiefcash.go
-    origin:
-      kind: agent
-      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
-      recorded_at: 2026-12-25T06:48:52.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-cash
-      - type: implements
-        target: REQ-core-fief-account-money
-  - id: SYM-m1-cmd-core-fiefcash-postedto
-    title: postedTo
-    status: active
-    sourceFile: cmd/core/fiefcash.go
-    origin:
-      kind: agent
-      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
-      recorded_at: 2026-12-25T06:48:52.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-cash
-      - type: implements
-        target: REQ-core-fief-account-money
   - id: SYM-m1-cmd-core-fiefconnections-tradingconnection
     title: tradingConnection
     status: active
@@ -390051,3 +390023,555 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-operator-reconcile
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testrefusalsknowswhetherthescopehasended
+    title: TestRefusalsKnowsWhetherTheScopeHasEnded
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T08:29:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-execution-imported-bookedfill
+    title: BookedFill
+    status: active
+    sourceFile: internal/execution/imported.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-imported-fills
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-execution-imported-besidesfills
+    title: BesidesFills
+    status: active
+    sourceFile: internal/execution/imported.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-imported-fills
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-execution-imported-istrade
+    title: IsTrade
+    status: active
+    sourceFile: internal/execution/imported.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-imported-fills
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-execution-imported-postedto
+    title: PostedTo
+    status: active
+    sourceFile: internal/execution/imported.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-imported-fills
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-execution-imported-amounts-negated
+    title: Amounts.negated
+    status: active
+    sourceFile: internal/execution/imported.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-imported-fills
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-execution-imported-test-importheader
+    title: importHeader
+    status: active
+    sourceFile: internal/execution/imported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-imported-fills
+  - id: SYM-m1-execution-imported-test-dayof
+    title: dayOf
+    status: active
+    sourceFile: internal/execution/imported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-imported-fills
+  - id: SYM-m1-execution-imported-test-made
+    title: made
+    status: active
+    sourceFile: internal/execution/imported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-imported-fills
+  - id: SYM-m1-execution-imported-test-testbesidesfills
+    title: TestBesidesFills
+    status: active
+    sourceFile: internal/execution/imported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-imported-fills
+  - id: SYM-m1-execution-postgres-outside-store-bookedfills
+    title: Store.BookedFills
+    status: active
+    sourceFile: internal/execution/postgres/outside.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-execution-postgres-outside-store-changedby
+    title: Store.changedBy
+    status: active
+    sourceFile: internal/execution/postgres/outside.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-besides
+    title: fiefCash.besides
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-posted
+    title: fiefCash.posted
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-core-imported-fill-counts-once
+  - id: SYM-m1-ingest-simulatedbroker-mapper-statement
+    title: Statement
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-simulated-fills
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-fill
+    title: Fill
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-simulated-fills
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-mapper
+    title: Mapper
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-simulated-fills
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-mapper-map
+    title: Mapper.Map
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-simulated-fills
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-mapper-trade
+    title: Mapper.trade
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-simulated-fills
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-test-testmap
+    title: TestMap
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-test-cashandunits
+    title: cashAndUnits
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-simulated-fills
+  - id: SYM-m1-ingest-simulatedbroker-mapper-test-testmapfails
+    title: TestMapFails
+    status: active
+    sourceFile: internal/ingest/simulatedbroker/mapper_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-importsimulatedfills
+    title: importSimulatedFills
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-importsimulatedfills-kind
+    title: importSimulatedFills.Kind
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-importsimulatedfills-insertopts
+    title: importSimulatedFills.InsertOpts
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedevents
+    title: simulatedEvents
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedstatement
+    title: simulatedStatement
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedstatement-fetchstatement
+    title: simulatedStatement.FetchStatement
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedimport
+    title: simulatedImport
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-newsimulatedimport
+    title: newSimulatedImport
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedimport-run
+    title: simulatedImport.run
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedimportworker
+    title: simulatedImportWorker
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedimportworker-timeout
+    title: simulatedImportWorker.Timeout
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedimportworker-work
+    title: simulatedImportWorker.Work
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-simulatedimportjobs
+    title: simulatedImportJobs
+    status: active
+    sourceFile: cmd/core/simulatedimport.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-import
+      - type: implements
+        target: REQ-ingest-simulated-fills
+  - id: SYM-m1-cmd-core-simulatedimport-test-testtheyearsfillsreachtheledger
+    title: TestTheYearsFillsReachTheLedger
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simulatedimport-test-testnofillswithoutthedemo
+    title: TestNoFillsWithoutTheDemo
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simulatedimport-test-cashfixture-importsfill
+    title: cashFixture.importsFill
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simulatedimport-test-cashfixture-refuses
+    title: cashFixture.refuses
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simulatedimport-test-cashfixture-agrees
+    title: cashFixture.agrees
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simulatedimport-test-testanimportedfillcountsonce
+    title: TestAnImportedFillCountsOnce
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simbroker-test-placeon
+    title: placeOn
+    status: active
+    sourceFile: cmd/core/simbroker_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-247, D-280, D-281, D-285, D-290 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's seed run, 2026-12-27
+      recorded_at: 2026-12-27T08:48:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker

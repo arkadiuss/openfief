@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f31f6abb373b
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedimport-importsimulatedfills-insertopts
+    to: REQ-ingest-simulated-fills
+    created_at: 2026-12-27T08:52:09.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fac34a23c54
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedimport-importsimulatedfills-insertopts
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:52:09.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eefffdaf98f

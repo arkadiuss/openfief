@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74202e933d5c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-fiefcash-besides
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2026-12-27T08:50:24.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd64337b68f1
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-fiefcash-besides
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:50:24.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c3f36df565f

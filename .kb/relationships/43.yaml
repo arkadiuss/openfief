@@ -1539,3 +1539,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0282620e2f2c
+  - type: verified_by
+    from: SCEN-ingest-simulated-fills
+    to: TEST-ingest-simulated-fills
+    created_at: 2026-12-27T08:50:36.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de5b654c6ff2
+  - type: verified_by
+    from: SCEN-ingest-simulated-fills
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:50:37.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e40f2b85dd76
