@@ -85,6 +85,19 @@ func (s *Store) Followable(ctx context.Context) ([]fiefs.ID, error) {
 	return ids, nil
 }
 
+// Revoked returns the fiefs that are revoked and whose holdings aren't handed over, by ID.
+func (s *Store) Revoked(ctx context.Context) ([]fiefs.ID, error) {
+	rows, err := s.db.Query(ctx, "SELECT fief_id FROM fiefs.fief WHERE state = 'revoked' AND handed_over_at IS NULL ORDER BY fief_id")
+	if err != nil {
+		return nil, fmt.Errorf("listing the revoked fiefs: %w", err)
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[fiefs.ID])
+	if err != nil {
+		return nil, fmt.Errorf("listing the revoked fiefs: %w", err)
+	}
+	return ids, nil
+}
+
 func scanListed(row pgx.CollectableRow) (app.Listed, error) {
 	var (
 		out   app.Listed

@@ -389761,3 +389761,116 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-demo-past
+  - id: SYM-m1-cmd-core-fiefhandover-test-testarevokedfiefhandsoveronceitsordersaredone
+    title: TestARevokedFiefHandsOverOnceItsOrdersAreDone
+    status: active
+    sourceFile: cmd/core/fiefhandover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:14.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-revokedfiefs
+    title: revokedFiefs
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:26.244Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-handsover
+    title: handsOver
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:37.196Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover
+    title: fiefHandOver
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:47.054Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover-run
+    title: fiefHandOver.run
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:57.974Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover-round
+    title: fiefHandOver.round
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:44:10.662Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover-handover
+    title: fiefHandOver.handOver
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:44:23.218Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-fiefs-postgres-listing-store-revoked
+    title: Store.Revoked
+    status: active
+    sourceFile: internal/fiefs/postgres/listing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:44:35.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over

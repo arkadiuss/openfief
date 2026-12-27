@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8762874f559
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefhandover-fiefhandover
+    to: TEST-core-fief-hand-over
+    created_at: 2026-12-27T08:43:54.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a6efbb76727
+  - type: implements
+    from: SYM-m1-cmd-core-fiefhandover-fiefhandover
+    to: REQ-core-fief-hand-over
+    created_at: 2026-12-27T08:43:54.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0627ecf5b70

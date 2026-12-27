@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb4da5502976
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefhandover-test-testarevokedfiefhandsoveronceitsordersaredone
+    to: TEST-core-fief-hand-over
+    created_at: 2026-12-27T08:43:21.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e6ee2304084

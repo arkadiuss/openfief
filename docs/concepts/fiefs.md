@@ -6,6 +6,7 @@ covers:
   - internal/execution/**
   - cmd/core/fiefcash.go
   - cmd/core/fiefconnections.go
+  - cmd/core/fiefhandover.go
   - cmd/core/fiefprices.go
   - cmd/core/fiefcalendar.go
   - cmd/core/fiefturnover.go
@@ -385,6 +386,8 @@ Settling an order (`BudgetLedger.Settle`) commits it, or releases the intent of 
 Damage keeps no fief from being stopped. An intent that can't be read or released is left with its reservation and told (`Outcome.Unreleased`), while the others are released and a breach is stored; none of a stopped fief is ever routed, and suspending it again after the repair releases it. A fief that can't be read itself is suspended, and one approved is proposed again under a kill, by its state alone. Its open orders are read from the orders and intents alone, so damage to a fief, a reservation, a decision or an amount hides none. An order whose row lacks the broker's ID or account, or a fief whose orders can't be read at all, is in `Outcome.NotListed`, and the gateway asks the broker for its open orders in any case. An intent whose policy decision is missing counts as damaged; it isn't skipped.
 
 **A kill needs the owner's passkey (D-275).** Whatever kills takes a `fiefs/app.SignedKill`: the scope with the owner's signature of exactly it. `Gateway.Kill`, `BudgetLedger.Kill` and `KillEach`, `KillsOnly.Kill` and the store's `RecordKill` each refuse one that lacks a part of it with `ErrKillUnsigned`, before anything is recorded or stopped. Verifying is identity's ([Signatures for a kill](identity.md#concepts)), just before the kill runs. The signature is stored in the statement that stores the kill, in `fiefs.kill_signature`, which nothing changes: with the scope it is enough to verify it again, also once the passkey is gone. One signature records one kill, by its nonce, so a kill tried again after a lost answer isn't a second one. `ResumeKills` finishes what is recorded and needs none. No log line has a part of it: `Unlogged` prints its length alone.
+
+**The hand-over.** Every five seconds the core goes over the revoked fiefs that still hold something ([fiefhandover.go](../../cmd/core/fiefhandover.go)) and passes the holdings of each to the owner as soon as its orders are done and settled (`BudgetLedger.HandOver`). One whose order is open, or that has a kept fill, waits without a word in the log, since its page says so. A core with trading off hands nothing over.
 
 **A kill, step by step (D-245, D-275).** `BudgetLedger.Kill` and `KillEach` take these steps, each in short transactions of their own. `KillEach` tells each fief's outcome as soon as the fief is done, one after the other, and goes on with the next fief meanwhile, however long its caller takes over one.
 

@@ -1910,3 +1910,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b65160182a7
+  - type: verified_by
+    from: SCEN-core-fief-hand-over
+    to: TEST-core-fief-hand-over
+    created_at: 2026-12-27T08:39:00.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef76535d56f4

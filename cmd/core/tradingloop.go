@@ -25,7 +25,7 @@ const gatewayEvery = time.Second
 // sameFailureEvery is how often a failure that goes on is logged again.
 const sameFailureEvery = 5 * time.Minute
 
-// run has the gateway work, the waiting intents moved on, the approved fiefs made active and the drawdown limits checked until ctx ends, and returns once
+// run has the gateway work, the waiting intents moved on, the approved fiefs made active, what revoked ones hold handed over and the drawdown limits checked until ctx ends, and returns once
 // every call they made has. What they left is stored, so the next core goes on with it.
 func (t *trading) run(ctx context.Context, log *slog.Logger) {
 	quiet := newQuietFailures(log, time.Now)
@@ -41,6 +41,7 @@ func (t *trading) runLoops(ctx context.Context, quiet *quietFailures) {
 	})
 	loops.Go(func() { t.driver.run(ctx) })
 	loops.Go(func() { t.activation.run(ctx) })
+	loops.Go(func() { t.handOver.run(ctx) })
 	loops.Wait()
 }
 
