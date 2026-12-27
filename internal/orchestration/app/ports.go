@@ -40,12 +40,18 @@ var (
 // WakeID identifies one wake. A later one of a fief has a higher ID.
 type WakeID int64
 
+// WakeName is what the wake's agent calls it by. It is random and says nothing of any other
+// wake, as a WakeID would: how many there are of all agents.
+type WakeName string
+
 // EventID identifies an event as the store keeps it.
 type EventID int64
 
 // Wake is one waking of a fief's agent, as the store keeps it.
 type Wake struct {
-	ID    WakeID
+	ID WakeID
+	// Name is given by the store as the wake is recorded.
+	Name  WakeName
 	Fief  fiefs.ID
 	Agent fiefsapp.AgentID
 	Cause orchestration.Cause
@@ -121,6 +127,7 @@ type Store interface {
 	FiefStore
 	EventStore
 	WakeStore
+	NameStore
 	RepeatStore
 	FailureStore
 	OldStore
@@ -202,6 +209,13 @@ type WakeStore interface {
 	CappedWakes(ctx context.Context, fief fiefs.ID, day orchestration.Day) (int, error)
 	// Wakes returns the fief's latest wakes, newest first.
 	Wakes(ctx context.Context, fief fiefs.ID, limit int) ([]Wake, error)
+}
+
+// NameStore finds a wake by what its agent calls it.
+type NameStore interface {
+	// NamedWake returns the wake of the fief with the name, or ErrUnknownWake, also for one
+	// of another fief's and for text that is no name.
+	NamedWake(ctx context.Context, fief fiefs.ID, name WakeName) (Wake, error)
 }
 
 // RepeatStore keeps what decides whether a wake is tried again (orchestration.Attempt).

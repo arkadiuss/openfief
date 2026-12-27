@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b608d9090af6
+  - type: implements
+    from: SYM-m1-orchestration-app-ports-namestore
+    to: REQ-orchestration-wake-name
+    created_at: 2026-12-26T21:25:06.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274dc6c7c46a
+  - type: covered_by
+    from: SYM-m1-orchestration-app-ports-namestore
+    to: TEST-core-wake-name
+    created_at: 2026-12-26T21:25:06.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27c63eb9d321

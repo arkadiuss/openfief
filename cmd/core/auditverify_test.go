@@ -117,11 +117,13 @@ func TestAuditVerifyOverEveryWriter(t *testing.T) {
 
 // changeAtOnce makes n changes through the outbox and appends n entries
 // directly, all at once, with the workers of two replicas running, and returns
-// when every entry is in the log.
+// when every entry is in the log and the workers have stopped. One that runs may
+// have read the entries that waited before another wrote them, and would write one
+// again that the test then deletes from the log.
 func (f *outboxFixture) changeAtOnce(t *testing.T, n int) {
 	t.Helper()
-	startAuditWorkers(t, f.pool, identitypg.New(f.pool))
-	startAuditWorkers(t, f.pool, identitypg.New(f.pool))
+	stopOne := startAuditWorkers(t, f.pool, identitypg.New(f.pool))
+	stopOther := startAuditWorkers(t, f.pool, identitypg.New(f.pool))
 	entries := make([]*identity.AuditEntry, n)
 	for i := range entries {
 		entries[i] = f.entry(t, "acc-"+strconv.Itoa(i))
@@ -141,6 +143,8 @@ func (f *outboxFixture) changeAtOnce(t *testing.T, n int) {
 	if err := errors.Join(errs...); err != nil {
 		t.Fatalf("changes at once: %v", err)
 	}
+	stopOne()
+	stopOther()
 	drainAudit(t, f.pool)
 }
 

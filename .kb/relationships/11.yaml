@@ -1672,3 +1672,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-431c3f13e5a3
+  - type: verified_by
+    from: SCEN-orchestration-wake-name
+    to: TEST-core-wake-name
+    created_at: 2026-12-26T21:23:49.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b602edbca08
+  - type: implements
+    from: SYM-m1-orchestration-app-named-wakes-named
+    to: REQ-orchestration-wake-name
+    created_at: 2026-12-26T21:25:39.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-489e7e1d5929
+  - type: covered_by
+    from: SYM-m1-orchestration-app-named-wakes-named
+    to: TEST-core-wake-name
+    created_at: 2026-12-26T21:25:40.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8c207f18bf8

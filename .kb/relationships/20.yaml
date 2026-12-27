@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afce42bf19ed
+  - type: specified_by
+    from: REQ-orchestration-wake-name
+    to: SCEN-orchestration-wake-name
+    created_at: 2026-12-26T21:24:00.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11bb2378bb5d

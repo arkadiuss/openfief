@@ -371252,3 +371252,122 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-waiting
+  - id: SYM-m1-orchestration-app-ports-wakename
+    title: WakeName
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-253 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T21:23:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-name
+      - type: implements
+        target: REQ-orchestration-wake-name
+  - id: SYM-m1-orchestration-app-ports-namestore
+    title: NameStore
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-253 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T21:23:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-name
+      - type: implements
+        target: REQ-orchestration-wake-name
+  - id: SYM-m1-orchestration-app-named-wakes-named
+    title: Wakes.Named
+    status: active
+    sourceFile: internal/orchestration/app/named.go
+    origin:
+      kind: agent
+      ref: Author decision D-253 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T21:23:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-name
+      - type: implements
+        target: REQ-orchestration-wake-name
+  - id: SYM-m1-orchestration-postgres-wakes-store-namedwake
+    title: Store.NamedWake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-253 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T21:23:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-name
+      - type: implements
+        target: REQ-orchestration-wake-name
+  - id: SYM-m1-orchestration-postgres-wakes-store-onewake
+    title: Store.oneWake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-253 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T21:23:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-name
+      - type: implements
+        target: REQ-orchestration-wake-name
+  - id: SYM-m1-cmd-core-wakes-name-test-testanagentknowsitswakebyaname
+    title: TestAnAgentKnowsItsWakeByAName
+    status: active
+    sourceFile: cmd/core/wakes_name_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-253 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T21:23:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-name
+  - id: SYM-m1-cmd-core-serve-failedmigration
+    title: failedMigration
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: Ground rule GR-12 and author decision D-161 in section 4 of docs/DESIGN.md, with the review of the core's start, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T23:04:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-broken-migration-named
+      - type: implements
+        target: REQ-core-names-failed-migration
+  - id: SYM-m1-cmd-core-failedmigration-test-testabrokenmigrationisnamed
+    title: TestABrokenMigrationIsNamed
+    status: active
+    sourceFile: cmd/core/failedmigration_test.go
+    origin:
+      kind: agent
+      ref: Ground rule GR-12 and author decision D-161 in section 4 of docs/DESIGN.md, with the review of the core's start, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T23:04:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-broken-migration-named
+  - id: SYM-m1-cmd-core-failedmigration-test-forgetfirstmigration
+    title: forgetFirstMigration
+    status: active
+    sourceFile: cmd/core/failedmigration_test.go
+    origin:
+      kind: agent
+      ref: Ground rule GR-12 and author decision D-161 in section 4 of docs/DESIGN.md, with the review of the core's start, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T23:04:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-broken-migration-named

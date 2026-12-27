@@ -1854,3 +1854,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7621357b251e
+  - type: implements
+    from: SYM-m1-orchestration-postgres-wakes-store-namedwake
+    to: REQ-orchestration-wake-name
+    created_at: 2026-12-26T21:26:14.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a47816a1134
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-wakes-store-namedwake
+    to: TEST-core-wake-name
+    created_at: 2026-12-26T21:26:14.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d847f2411932
+  - type: executable_for
+    from: SYM-m1-cmd-core-failedmigration-test-testabrokenmigrationisnamed
+    to: TEST-core-broken-migration-named
+    created_at: 2026-12-26T23:04:59.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc7e4c0f65dd

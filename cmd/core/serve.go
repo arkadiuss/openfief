@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"regexp"
 	"sync/atomic"
 	"syscall"
 	"time"
@@ -330,7 +331,7 @@ func untilReady(ctx context.Context, log *slog.Logger, do func(context.Context) 
 		if err == nil || errors.Is(err, errOldDatabase) {
 			return err
 		}
-		log.Warn("database not ready; retrying", "error", kernel.LogSafe(err, syscall.ECONNREFUSED, context.DeadlineExceeded), "sqlstate", sqlState(err))
+		log.Warn("database not ready; retrying", "error", kernel.LogSafe(err, syscall.ECONNREFUSED, context.DeadlineExceeded), "sqlstate", sqlState(err), "migration", failedMigration(err))
 		select {
 		case <-ctx.Done():
 			return fmt.Errorf("starting: %w", ctx.Err())
@@ -346,6 +347,20 @@ func sqlState(err error) string {
 		return answer.Code
 	}
 	return ""
+}
+
+// migrating finds which of OpenFief's own files a store's Migrate says it failed at. It matches
+// nothing but a schema's and a file's name, so nothing the database quoted can get into the log.
+var migrating = regexp.MustCompile(`^migrating: migrating the ([a-z]+) schema: (?:applying|recording) ([0-9]{4}_[a-z0-9_]+\.sql): `)
+
+// failedMigration returns the migration that err failed at, such as
+// ledger/0007_payout_history.sql, and nothing for any other failure.
+func failedMigration(err error) string {
+	at := migrating.FindStringSubmatch(err.Error())
+	if at == nil {
+		return ""
+	}
+	return at[1] + "/" + at[2]
 }
 
 // start migrates the database, retrying until it is reachable or ctx ends,
