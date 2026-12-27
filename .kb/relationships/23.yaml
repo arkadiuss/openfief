@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff53cff1b4d5
+  - type: verified_by
+    from: SCEN-core-imported-fill-counts-once
+    to: TEST-execution-imported-fills
+    created_at: 2026-12-27T08:48:47.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-791f31c6af2f
+  - type: verified_by
+    from: SCEN-core-imported-fill-counts-once
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:48:47.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc22ba73b0fa

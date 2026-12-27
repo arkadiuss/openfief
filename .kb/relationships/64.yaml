@@ -1959,3 +1959,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fec7ffa7d46c
+  - type: specified_by
+    from: REQ-core-imported-fill-counts-once
+    to: SCEN-core-imported-fill-counts-once
+    created_at: 2026-12-27T08:48:49.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c99bddb5eb8c

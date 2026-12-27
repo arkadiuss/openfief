@@ -16,16 +16,9 @@ import (
 	"github.com/arkadiuss/openfief/internal/portfolio"
 )
 
-var (
-	// errTradesInLedger reports an account with a trading connection whose ledger has
-	// trades, which may be fills the gateway booked as well: counting both would show cash
-	// and units twice. Once an import brings an account's fills, those that are booked have
-	// to be left out by their execution IDs instead.
-	errTradesInLedger = errors.New("the ledger of an account with a trading connection has trades, which may be fills booked already")
-	// errFillsUnconnected reports fills a broker reported on an account that has no trading
-	// connection any more, so that nothing says which of them its ledger has too.
-	errFillsUnconnected = errors.New("the account has booked fills and no trading connection")
-)
+// errFillsUnconnected reports fills a broker reported on an account that has no trading
+// connection any more, so that nothing says which of them its ledger has too.
+var errFillsUnconnected = errors.New("the account has booked fills and no trading connection")
 
 // accountTransactions reads the current transactions of an account: *ledgerapp.Ledger.
 type accountTransactions interface {
@@ -33,8 +26,9 @@ type accountTransactions interface {
 }
 
 // bookedFills reads what the fills changed that a broker reported on an account, which those of
-// orders placed by hand are no part of: *executionpg.Store.
+// orders placed by hand are no part of, added up and one by one: *executionpg.Store.
 type bookedFills interface {
+	BookedFills(ctx context.Context, account ledger.AccountID) ([]execution.BookedFill, error)
 	Traded(ctx context.Context, account ledger.AccountID) (executionapp.Traded, error)
 }
 
@@ -103,18 +97,22 @@ func (f *fiefCash) SleeveAccounts(ctx context.Context, sleeve fiefsapp.SleeveID)
 // what the ledger has besides fills and what the booked ones changed. On another the owner
 // trades by hand and the ledger alone has the cash.
 func (f *fiefCash) AccountCash(ctx context.Context, account ledger.AccountID, c kernel.Currency) (kernel.Money, error) {
-	traded, err := f.fills.Traded(ctx, account)
-	if err != nil {
-		return kernel.Money{}, fmt.Errorf("reading the booked fills: %w", err)
+	if !f.connections.has(account) {
+		traded, err := f.fills.Traded(ctx, account)
+		if err != nil {
+			return kernel.Money{}, fmt.Errorf("reading the booked fills: %w", err)
+		}
+		if traded.Fills > 0 {
+			return kernel.Money{}, errFillsUnconnected
+		}
 	}
-	if !f.connections.has(account) && traded.Fills > 0 {
-		return kernel.Money{}, errFillsUnconnected
-	}
-	has, err := f.booked(ctx, account)
+	has, fills, err := f.besides(ctx, account)
 	if err != nil {
 		return kernel.Money{}, err
 	}
-	has.Add(&traded.Amounts)
+	for i := range fills {
+		has.Add(&fills[i].Changed)
+	}
 	return kernel.NewMoney(has.Cash[c], c), nil
 }
 
@@ -141,47 +139,43 @@ func (f *fiefCash) SleeveCash(ctx context.Context, sleeve fiefsapp.SleeveID, c k
 	return kernel.NewMoney(total.Add(spent.Amount()), c), nil
 }
 
-// BesidesFills returns the cash and units the account's ledger has today: what it opened with
-// and everything since but trades. It fails with errTradesInLedger when there is a trade.
+// BesidesFills returns the cash and units the account's ledger has today besides the booked
+// fills. It fails while a trade there can't be told from them (execution.BesidesFills).
 func (f *fiefCash) BesidesFills(ctx context.Context, account ledger.AccountID) (execution.Amounts, error) {
-	return f.booked(ctx, account)
+	has, _, err := f.besides(ctx, account)
+	return has, err
 }
 
-// booked adds up the account's ledger until today, which has no trades if the account has a
-// trading connection.
-func (f *fiefCash) booked(ctx context.Context, account ledger.AccountID) (execution.Amounts, error) {
+// besides returns what the account's ledger has until today besides the booked fills, and
+// these, of one moment. There are none to tell apart on an account without a trading
+// connection. The ledger is read first: a fill in it is booked by then, or it is refused.
+func (f *fiefCash) besides(ctx context.Context, account ledger.AccountID) (execution.Amounts, []execution.BookedFill, error) {
 	txs, err := f.ledger.CurrentTransactions(ctx, account)
 	if err != nil {
-		return execution.Amounts{}, fmt.Errorf("reading the account's ledger: %w", err)
+		return execution.Amounts{}, nil, fmt.Errorf("reading the account's ledger: %w", err)
 	}
-	var (
-		out       execution.Amounts
-		today     = f.today()
-		connected = f.connections.has(account)
-	)
-	for i := range txs {
-		t := &txs[i]
-		if connected && (t.Kind == ledger.KindBuy || t.Kind == ledger.KindSell) {
-			return execution.Amounts{}, errTradesInLedger
-		}
-		if !t.Date.After(today) {
-			out.Add(postedTo(t))
-		}
+	if !f.connections.has(account) {
+		return f.posted(txs), nil, nil
 	}
-	return out, nil
+	fills, err := f.fills.BookedFills(ctx, account)
+	if err != nil {
+		return execution.Amounts{}, nil, fmt.Errorf("reading the booked fills: %w", err)
+	}
+	has, err := execution.BesidesFills(txs, fills, f.today())
+	if err != nil {
+		return execution.Amounts{}, nil, fmt.Errorf("telling the ledger's trades from the booked fills: %w", err)
+	}
+	return has, fills, nil
 }
 
-// postedTo returns what the transaction changes in the account's cash and units.
-func postedTo(t *ledger.Transaction) *execution.Amounts {
-	out := execution.Amounts{Units: map[ledger.Instrument]kernel.Quantity{}, Cash: map[kernel.Currency]kernel.Decimal{}}
-	for i := range t.Postings {
-		p := &t.Postings[i]
-		switch p.Book.Kind { //nolint:exhaustive // the other books are no part of what an account has
-		case ledger.BookCash:
-			out.Cash[p.Book.Currency] = out.Cash[p.Book.Currency].Add(p.Amount.Amount())
-		case ledger.BookHolding:
-			out.Units[p.Book.Instrument] = out.Units[p.Book.Instrument].Add(p.Quantity)
+// posted adds up the transactions until today.
+func (f *fiefCash) posted(txs []ledger.Transaction) execution.Amounts {
+	var out execution.Amounts
+	today := f.today()
+	for i := range txs {
+		if !txs[i].Date.After(today) {
+			out.Add(execution.PostedTo(&txs[i]))
 		}
 	}
-	return &out
+	return out
 }

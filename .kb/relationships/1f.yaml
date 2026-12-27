@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6844f0222d06
+  - type: executable_for
+    from: SYM-m1-cmd-core-simulatedimport-test-cashfixture-refuses
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:54:17.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb6688cc05f3

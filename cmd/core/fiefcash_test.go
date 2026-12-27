@@ -170,7 +170,7 @@ func TestLeaseAboveTheRealCashIsRefused(t *testing.T) {
 }
 
 // TestCashThatCantBeTold has the ledger of an account with a trading connection get a trade,
-// which may be a booked fill, and an account with booked fills lose its connection.
+// which may be a fill booked under another ID, and an account with booked fills lose its connection.
 func TestCashThatCantBeTold(t *testing.T) {
 	t.Parallel()
 	f := newCashFixture(t)
@@ -187,8 +187,8 @@ func TestCashThatCantBeTold(t *testing.T) {
 	}
 	bought, err := ledger.NewBuy(f.header(t, gatewayAccount, "buy", 0), f.in, quantity(10), zloty(t, "1000"), zloty(t, "1"))
 	f.adds(t, bought, err)
-	if _, err := f.cash.SleeveCash(t.Context(), "sleeve-1", zloty(t, "1").Currency()); !errors.Is(err, errTradesInLedger) {
-		t.Errorf("with a trade in the ledger: %v, want errTradesInLedger", err)
+	if _, err := f.cash.SleeveCash(t.Context(), "sleeve-1", zloty(t, "1").Currency()); !errors.Is(err, execution.ErrTradeNotBooked) {
+		t.Errorf("with a trade in the ledger: %v, want execution.ErrTradeNotBooked", err)
 	}
 	if c, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount); err == nil || c.Failed != executionapp.FailedLedger {
 		t.Errorf("comparing it: failed %q with %v, want the ledger's side to fail", c.Failed, err)

@@ -2339,5 +2339,23 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-ed7343afc04a
+      },
+    {
+        type: implements,
+        from: SYM-m1-ingest-simulatedbroker-mapper-mapper-trade,
+        to: REQ-ingest-simulated-fills,
+        created_at: 2026-12-27T08:51:18.039Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-eb8f6f5ce2fc
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-ingest-simulatedbroker-mapper-mapper-trade,
+        to: TEST-ingest-simulated-fills,
+        created_at: 2026-12-27T08:51:18.119Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-392d3a36ff88
       }
   ]

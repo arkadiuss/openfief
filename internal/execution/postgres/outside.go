@@ -9,6 +9,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -107,29 +108,52 @@ func (s *Store) Traded(ctx context.Context, account ledger.AccountID) (app.Trade
 
 // LateOutside reads the fills outside any fief one by one.
 func (s *Store) LateOutside(ctx context.Context, account ledger.AccountID, since time.Time) ([]execution.Amounts, error) {
-	rows, err := s.db.Query(ctx, `
-		SELECT isin, symbol, units::text, currency, cash::text, fee_currency, (-fee)::text FROM `+changes+` t
-		WHERE NOT ours AND booked_at >= $2 ORDER BY booked_at, execution_id`, string(account), since)
+	fills, err := s.changedBy(ctx, "NOT ours AND booked_at >= $2", string(account), since)
 	if err != nil {
 		return nil, fmt.Errorf("reading the late fills: %w", err)
 	}
+	var out []execution.Amounts
+	for i := range fills {
+		out = append(out, fills[i].Changed)
+	}
+	return out, nil
+}
+
+// BookedFills returns the fills that Traded adds up, each with its execution ID, in the order
+// they were booked and read in one statement.
+func (s *Store) BookedFills(ctx context.Context, account ledger.AccountID) ([]execution.BookedFill, error) {
+	fills, err := s.changedBy(ctx, "true", string(account))
+	if err != nil {
+		return nil, fmt.Errorf("reading the booked fills: %w", err)
+	}
+	return fills, nil
+}
+
+// changedBy returns the changes on the account, the first of args, for which the condition holds.
+func (s *Store) changedBy(ctx context.Context, condition string, args ...any) ([]execution.BookedFill, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT execution_id, isin, symbol, units::text, currency, cash::text, fee_currency, (-fee)::text FROM `+changes+` t
+		WHERE `+condition+` ORDER BY booked_at, execution_id`, args...)
+	if err != nil {
+		return nil, fmt.Errorf("asking for the fills: %w", err)
+	}
 	var (
-		out                                             []execution.Amounts
-		d                                               = &decoder{}
-		isin, symbol, units, currency, cash, feeIn, fee string
+		out                                                 []execution.BookedFill
+		d                                                   = &decoder{}
+		id, isin, symbol, units, currency, cash, feeIn, fee string
 	)
-	_, err = pgx.ForEachRow(rows, []any{&isin, &symbol, &units, &currency, &cash, &feeIn, &fee}, func() error {
+	_, err = pgx.ForEachRow(rows, []any{&id, &isin, &symbol, &units, &currency, &cash, &feeIn, &fee}, func() error {
 		in := ledger.Instrument{ISIN: decode(d, isin, ledger.ParseISIN), Symbol: symbol}
 		a := execution.Amounts{
 			Units: map[ledger.Instrument]kernel.Quantity{in: decode(d, units, kernel.ParseQuantity)},
 			Cash:  map[kernel.Currency]kernel.Decimal{decode(d, currency, kernel.ParseCurrency): decode(d, cash, kernel.ParseDecimal)},
 		}
 		a.Add(&execution.Amounts{Cash: map[kernel.Currency]kernel.Decimal{decode(d, feeIn, kernel.ParseCurrency): decode(d, fee, kernel.ParseDecimal)}})
-		out = append(out, a)
+		out = append(out, execution.BookedFill{ID: fiefs.FillID(id), Changed: a})
 		return d.err
 	})
 	if err != nil {
-		return nil, fmt.Errorf("reading the late fills: %w", err)
+		return nil, fmt.Errorf("reading the fills: %w", err)
 	}
 	return out, nil
 }

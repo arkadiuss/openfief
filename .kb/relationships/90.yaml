@@ -1679,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-308b2835f761
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedimport-simulatedstatement
+    to: REQ-ingest-simulated-fills
+    created_at: 2026-12-27T08:52:25.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdddb6312c6d
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedimport-simulatedstatement
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:52:25.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29542bb1d53f

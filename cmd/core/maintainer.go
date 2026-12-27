@@ -279,7 +279,8 @@ type revaluation struct {
 // newRevaluation builds the River client of the revaluation workers (D-36)
 // with the maintainer's job on its own queue (D-204), whose maintainer
 // newMaintainer fills in, the audit entries' (D-211), the end of expired
-// approvals (D-244), on a demo its daily prices (demoPricesJobs), and more.
+// approvals (D-244), on a demo its daily prices (demoPricesJobs) and the import of the simulated
+// broker's fills (simulatedImportJobs), and more.
 func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveConfig, attn valuationapp.AttentionRaiser,
 	now func() time.Time, log *slog.Logger, more ...valuationpg.Job,
 ) (revaluation, error) {
@@ -296,7 +297,11 @@ func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveCon
 	// worker on this client too (D-211), and by the writer's own run.
 	audit := newAuditWriter(identitypg.New(pool), vstore, log)
 	all := append([]valuationpg.Job{job, auditJob(audit), expiries}, demoPricesJobs(pool, vstore, cfg, now, log)...)
-	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, append(all, more...)...)
+	fills, err := simulatedImportJobs(pool, vstore, cfg, now, log)
+	if err != nil {
+		return revaluation{}, err
+	}
+	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, append(append(all, fills...), more...)...)
 	if err != nil {
 		return revaluation{}, err
 	}

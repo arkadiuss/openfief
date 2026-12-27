@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68fb998ab59a
+  - type: executable_for
+    from: SYM-m1-execution-imported-test-dayof
+    to: TEST-execution-imported-fills
+    created_at: 2026-12-27T08:49:43.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff088d92db32

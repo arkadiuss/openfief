@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f629035ec55
+  - type: executable_for
+    from: SYM-m1-cmd-core-simulatedimport-test-testanimportedfillcountsonce
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:54:36.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4ee6f003815

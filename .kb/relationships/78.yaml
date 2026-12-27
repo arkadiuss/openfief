@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b65160182a7
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedimport-simulatedimportworker-timeout
+    to: REQ-ingest-simulated-fills
+    created_at: 2026-12-27T08:53:13.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c605b0b435
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedimport-simulatedimportworker-timeout
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:53:13.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ed0536cd2dc

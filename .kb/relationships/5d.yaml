@@ -1595,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dd73a468c30
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedimport-importsimulatedfills-kind
+    to: REQ-ingest-simulated-fills
+    created_at: 2026-12-27T08:52:00.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-108d7ce472af
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedimport-importsimulatedfills-kind
+    to: TEST-core-simulated-import
+    created_at: 2026-12-27T08:52:00.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9136ce8f1f4
