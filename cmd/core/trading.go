@@ -171,8 +171,9 @@ type tradingDeps struct {
 	stopping <-chan struct{}
 	// runner wakes the agents; nil wakes none.
 	runner orchestrationapp.Runner
-	// played is the clock of a past that is played through the trading, for the broker and the
-	// stores; nil, as in every core that serves, has them go by the database's.
+	// played is the clock of a past that is played through the trading; nil, as in every core that
+	// serves, has all of it go by the database's. The simulated broker alone goes by it so far: the
+	// stores still ask the database.
 	played func() time.Time
 	// history says whether a demo's past is complete, which the loops wait for; nil never waits.
 	history func(ctx context.Context) (bool, error)

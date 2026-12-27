@@ -119,7 +119,7 @@ func TestAgentsReadTheGatewaysCodes(t *testing.T) {
 	for code, want := range map[executionapp.AgentCode]agenttools.Refusal{
 		executionapp.AgentInvalid: agenttools.RefusalInvalid, executionapp.AgentIDTaken: agenttools.RefusalIDTaken, executionapp.AgentKilled: agenttools.RefusalKilled,
 		executionapp.AgentDraftOnly: agenttools.RefusalDraftOnly, executionapp.AgentNotActive: agenttools.RefusalNotActive,
-		executionapp.AgentUnavailable: agenttools.RefusalUnavailable, executionapp.AgentRateLimited: agenttools.RefusalRateLimited, executionapp.AgentFailed: agenttools.RefusalFailed,
+		executionapp.AgentUnavailable: agenttools.RefusalUnavailable, executionapp.AgentRateLimited: agenttools.RefusalRateLimited,
 	} {
 		if agenttools.Refusal(code) != want {
 			t.Errorf("the code %q isn't %q", code, want)

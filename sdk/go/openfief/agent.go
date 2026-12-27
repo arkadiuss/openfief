@@ -294,9 +294,10 @@ func (e *IntentRefusedError) Error() string { return "the intent was refused: " 
 
 // Submit asks to trade and returns the intent with the rules' verdict, which may
 // be INTENT_STATUS_REJECTED. An intent that wasn't taken is an
-// *IntentRefusedError. After any other error the agent can't know whether it
-// was: it sends the same intent again, and INTENT_REFUSAL_ID_TAKEN then says
-// that it was.
+// *IntentRefusedError. After any other error, such as UNAVAILABLE, the agent can't
+// know whether it was. Submit doesn't try again by itself: the agent sends the
+// same intent again, under the same ID, and INTENT_REFUSAL_ID_TAKEN then says that
+// it was. Under another ID it could become a second order.
 func (w *Wake) Submit(ctx context.Context, in *NewIntent) (*agentv1.Intent, error) {
 	msg := &agentv1.SubmitIntentRequest{
 		WakeId: w.id, IntentId: in.ID, Instrument: in.Instrument, Side: in.Side, Quantity: in.Quantity,

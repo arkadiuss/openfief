@@ -11,6 +11,7 @@ import (
 	"testing/synctest"
 	"time"
 
+	"connectrpc.com/connect"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/arkadiuss/openfief/plugins/agent-scripted/script"
@@ -244,9 +245,10 @@ func TestALostAnswer(t *testing.T) {
 		answers []error
 		want    error
 	}{
-		"it arrived":          {[]error{errLost, taken}, nil},
-		"it hadn't arrived":   {[]error{errLost, errLost, nil}, nil},
-		"no answer ever came": {[]error{errLost, errLost, errLost}, errLost},
+		"it arrived":             {[]error{errLost, taken}, nil},
+		"it hadn't arrived":      {[]error{errLost, errLost, nil}, nil},
+		"the core couldn't tell": {[]error{fmt.Errorf("submit an intent: %w", connect.NewError(connect.CodeUnavailable, errLost)), taken}, nil},
+		"no answer ever came":    {[]error{errLost, errLost, errLost}, errLost},
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {

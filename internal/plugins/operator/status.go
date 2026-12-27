@@ -70,8 +70,10 @@ type observation struct {
 	// lastRan is the version that ran before this reconcile, nil when none
 	// did (lastRan).
 	lastRan *v1alpha1.PluginSpec
-	// runSpec is the version that runs, nil when nothing does.
+	// runSpec is the version that runs, nil when nothing does, and started
+	// says that no pod of another image is left and one of its own was made.
 	runSpec         *v1alpha1.PluginSpec
+	started         bool
 	deploymentReady bool
 }
 
@@ -98,9 +100,12 @@ func pluginStatus(o *observation, old []metav1.Condition) v1alpha1.PluginStatus 
 		PendingApproval:    permissionsToAPI(&o.rollout.Pending),
 	}
 	if o.running() {
-		st.Deployed = o.runSpec.DeepCopy()
 		st.Effective = effectiveToAPI(o.rollout.Run)
-	} else if o.mayPass() {
+	}
+	switch {
+	case o.running() && o.started:
+		st.Deployed = o.runSpec.DeepCopy()
+	case o.running(), o.mayPass():
 		st.LastDeployed = o.lastRan.DeepCopy()
 	}
 	set := func(t string, s metav1.ConditionStatus, reason, msg string) {

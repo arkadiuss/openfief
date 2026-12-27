@@ -86,7 +86,6 @@ func refusals() map[agenttools.Refusal]agentv1.IntentRefusal {
 		agenttools.RefusalNotActive:   agentv1.IntentRefusal_INTENT_REFUSAL_NOT_ACTIVE,
 		agenttools.RefusalUnavailable: agentv1.IntentRefusal_INTENT_REFUSAL_UNAVAILABLE,
 		agenttools.RefusalRateLimited: agentv1.IntentRefusal_INTENT_REFUSAL_RATE_LIMITED,
-		agenttools.RefusalFailed:      agentv1.IntentRefusal_INTENT_REFUSAL_FAILED,
 	}
 }
 
