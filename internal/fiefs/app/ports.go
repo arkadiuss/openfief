@@ -11,6 +11,7 @@ package app
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 	"time"
 
@@ -350,13 +351,16 @@ type KeptFills interface {
 // for another reason, or that the owner took back.
 var ErrSignerGone = errors.New("the passkey that signed the approval is gone, or the owner took the approval back")
 
+// ErrTakenBack is the ErrSignerGone of an approval that the owner took back.
+var ErrTakenBack = fmt.Errorf("%w: they took it back", ErrSignerGone)
+
 // Signers tells whether an approval that was used still stands. The identity context keeps
 // it and its passkey.
 type Signers interface {
 	// HoldSigner has a removal of the passkey that signed the approval by, and the owner
 	// taking every approval back, wait until the transaction ctx carries ends. It fails with
-	// ErrSignerGone when either came already, when the passkey is disabled, or when the owner
-	// signed no such approval. The caller locked the fief first, and writes to the audit log
+	// ErrSignerGone when either came already, with ErrTakenBack for the latter, when the passkey
+	// is disabled, or when the owner signed no such approval. The caller locked the fief first, and writes to the audit log
 	// only after.
 	HoldSigner(ctx context.Context, by fiefs.Approval) error
 }

@@ -61,10 +61,26 @@ func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.Ow
 // every approval back, wait until the transaction ctx carries ends, or fails when either came.
 func (f *fiefApprovals) HoldSigner(ctx context.Context, by fiefs.Approval) error {
 	err := f.approvals.HoldSigner(ctx, identity.ApprovalID(by))
-	if errors.Is(err, identityapp.ErrUnknownPasskey) || errors.Is(err, identityapp.ErrTakenBack) {
+	switch {
+	case errors.Is(err, identityapp.ErrTakenBack):
+		return fmt.Errorf("%w: %w", fiefsapp.ErrTakenBack, err)
+	case errors.Is(err, identityapp.ErrUnknownPasskey):
 		return fmt.Errorf("%w: %w", fiefsapp.ErrSignerGone, err)
 	}
 	return err //nolint:wrapcheck // the approvals say what failed
+}
+
+// voidingOf returns why the used approval id is void: the owner took it back, or else the
+// passkey that signed it was removed.
+func voidingOf(ctx context.Context, from *identityapp.Approvals, id identity.ApprovalID) (fiefs.Voiding, error) {
+	back, err := from.TakenBack(ctx, id)
+	if err != nil {
+		return "", err //nolint:wrapcheck // the approvals say what failed
+	}
+	if back {
+		return fiefs.VoidingTakenBack, nil
+	}
+	return fiefs.VoidingPasskeyRemoved, nil
 }
 
 // VoidOrders ends every request to approve an order of the intents that waits for the owner.
@@ -108,11 +124,9 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 		return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
 	})
 	newFief.Voider = voiderFunc(func(ctx context.Context, used *identity.Approval) error {
-		why := fiefs.VoidingPasskeyRemoved
-		if back, err := f.approvals.TakenBack(ctx, used.Request.ID); err != nil {
-			return err //nolint:wrapcheck // the approvals say what failed
-		} else if back {
-			why = fiefs.VoidingTakenBack
+		why, err := voidingOf(ctx, f.approvals, used.Request.ID)
+		if err != nil {
+			return err
 		}
 		return f.fiefs.VoidApprovalSignedAs(ctx, fiefs.ID(used.Request.Item.Subject), fiefs.Approval(used.Request.ID), why)
 	})

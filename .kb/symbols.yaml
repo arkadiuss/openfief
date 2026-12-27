@@ -389878,3 +389878,42 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-fiefapprovals-voidingof
+    title: voidingOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Author decision D-276 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:55:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-approval
+      - type: implements
+        target: REQ-execution-order-approval-void
+  - id: SYM-m1-execution-app-asking-voided
+    title: voided
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Author decision D-276 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:55:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-approval
+      - type: implements
+        target: REQ-execution-order-approval-void
+  - id: SYM-m1-cmd-core-orderapproval-test-orderworld-wantvoiding
+    title: orderWorld.wantVoiding
+    status: active
+    sourceFile: cmd/core/orderapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-276 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:55:08.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-approval

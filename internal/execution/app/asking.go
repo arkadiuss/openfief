@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
@@ -21,6 +22,12 @@ type asked struct {
 
 // stopped is an order cancelled since its fief is stopped, by a kill or for another cause.
 func stopped() asked { return asked{event: execution.EventKill} }
+
+// voided is an order that was never tried and is withdrawn since its approval is void, by why:
+// it ends as an expired one does.
+func voided(why fiefs.Voiding) asked {
+	return asked{event: execution.EventExpire, because: string(why)}
+}
 
 // why returns why e cancels its order.
 func (e *ending) why() asked { return asked{event: e.event, session: e.session} }

@@ -293,6 +293,14 @@ func TestOrderIsAskedOnlyWhenItWaits(t *testing.T) {
 	}
 }
 
+// wantVoiding checks that n events say an order ended for want of its approval, by why.
+func (w *orderWorld) wantVoiding(t *testing.T, why fiefs.Voiding, n int) {
+	t.Helper()
+	if got := one[int](t, w.ledgerFixture, "SELECT count(*)::int FROM river.river_job WHERE args->'event'->>'Intent' = 'buy-1' AND args->'event'->>'Cause' = $1", string(why)); got != n {
+		t.Errorf("%d events name %s as the cause, want %d", got, why, n)
+	}
+}
+
 // TestRemovedPasskeyStopsAnUnsentOrder removes the passkey that approved an order (D-276): one
 // that wasn't tried yet is withdrawn and never sent, also while the voiding still fails, and one
 // that was sent stands.
@@ -319,6 +327,8 @@ func TestRemovedPasskeyStopsAnUnsentOrder(t *testing.T) {
 			w.run(t)
 			w.wantBroker(t, tt.took, tt.took)
 			w.want(t, "buy-1", tt.state)
+			w.wantVoiding(t, fiefs.VoidingPasskeyRemoved, 1-tt.took)
+			w.wantVoiding(t, fiefs.VoidingTakenBack, 0)
 		})
 	}
 }
