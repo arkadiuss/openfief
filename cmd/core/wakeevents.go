@@ -81,7 +81,7 @@ func (w *wakeEvents) of(ctx context.Context, e *fiefsapp.Event) ([]orchestration
 		}
 		return tell(e.Fief, orchestration.EventLeaseBreach, e.Cause+"@"+e.At.UTC().Format(time.RFC3339Nano)), nil
 	case "fill.booked":
-		return tell(e.Fief, orchestration.EventFill, string(e.Fill)), nil
+		return tell(e.Fief, orchestration.EventFill, orchestration.FillRef(e.Intent, string(e.Fill))), nil
 	case "intent." + string(execution.StateRejected):
 		return tell(e.Fief, orchestration.EventPolicyDenied, e.Intent), nil
 	case "kill.stands":

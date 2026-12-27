@@ -2155,3 +2155,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b889d464223b
+  - type: implements
+    from: SYM-m1-orchestration-event-fillref
+    to: REQ-core-agents-told
+    created_at: 2026-12-27T01:22:02.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2570edbf430b
+  - type: covered_by
+    from: SYM-m1-orchestration-event-fillref
+    to: TEST-orchestration-event
+    created_at: 2026-12-27T01:22:02.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a275145baec

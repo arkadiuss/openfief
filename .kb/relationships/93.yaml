@@ -2085,3 +2085,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22a8b49ef389
+  - type: implements
+    from: SYM-m1-orchestration-event-event-intent
+    to: REQ-core-agents-told
+    created_at: 2026-12-27T01:22:13.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4225e4b9b6f2
+  - type: covered_by
+    from: SYM-m1-orchestration-event-event-intent
+    to: TEST-orchestration-event
+    created_at: 2026-12-27T01:22:13.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2add006d4ba

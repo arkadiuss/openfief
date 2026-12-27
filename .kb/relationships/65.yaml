@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afe9241ebea8
+  - type: executable_for
+    from: SYM-m1-orchestration-event-test-testeventintent
+    to: TEST-orchestration-event
+    created_at: 2026-12-27T01:22:41.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2a62c4ed0b5

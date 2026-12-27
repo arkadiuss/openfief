@@ -62,11 +62,35 @@ func (k EventKind) known() bool { return k.Wakes() || k == EventLeaseBreach || k
 type Event struct {
 	Fief fiefs.ID
 	Kind EventKind
-	// Ref is the ID of what happened in the context it happened in, such as a fill's
-	// execution ID or an approval's: never an amount, a text or a secret (GR-12). It has
+	// Ref is the ID of what happened in the context it happened in, such as an approval's or
+	// that of an intent (Intent), and FillRef's for a fill: never an amount, a text or a secret (GR-12). It has
 	// at most MaxRefLen bytes, all printable ASCII and no space. RefOf makes one of an ID
 	// from outside, such as a broker's.
 	Ref string
+}
+
+// FillRef returns the reference of the broker's fill of the agent's intent: the intent's ID, and a
+// hash of the fill's, which is the broker's name for it and nothing for an agent. So two fills of
+// one intent are two events, and one delivered again is the same (Event.Intent).
+func FillRef(intent, fill string) string {
+	sum := sha256.Sum256([]byte(fill))
+	return RefOf(intent) + "/" + hex.EncodeToString(sum[:fillMark])
+}
+
+// fillMark is how many bytes of a fill's hash FillRef takes.
+const fillMark = 16
+
+// Intent returns the ID of the agent's intent that a fill, a denial by the rules or the owner's
+// answer was about, and nothing for an event about none.
+func (e Event) Intent() string {
+	switch e.Kind {
+	case EventPolicyDenied, EventApprovalDecided:
+		return e.Ref
+	case EventFill:
+		return e.Ref[:max(strings.LastIndexByte(e.Ref, '/'), 0)]
+	case EventPriceTrigger, EventNewsTrigger, EventActivated, EventLeaseBreach, EventKill:
+	}
+	return ""
 }
 
 // RefOf returns the reference that names id: id itself if it can be one, else its hash,

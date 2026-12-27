@@ -123,7 +123,7 @@ func TestCallsAreRefused(t *testing.T) {
 			t.Helper()
 			_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
 			noErr(t, "suspending", err)
-		}, nil},
+		}, orchestrationapp.ErrCallRefused},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()

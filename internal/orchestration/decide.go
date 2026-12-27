@@ -88,7 +88,7 @@ const (
 // known, and its calls are refused from then on: nothing calls a model while agents are
 // off (D-212) or their permissions aren't enforced (D-261), a kill ends what it covers, an
 // agent whose fief is over has nothing left to look after, and none acts on a fief that isn't
-// its own. A suspension stops nobody: the agent is told of it, and its intents are refused.
+// its own. A suspension stops nobody: each call is refused, and the agent is told of it later.
 func (b Block) StopsRunning() bool {
 	switch b {
 	case BlockAgentsOff, BlockNoPermissions, BlockKill, BlockFiefOver, BlockAgentLost, BlockNotGranted:

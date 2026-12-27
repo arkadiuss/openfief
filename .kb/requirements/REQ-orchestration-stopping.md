@@ -7,11 +7,11 @@ tags:
   - decision:D-260
   - decision:D-212
   - decision:D-275
-semantic_text: A kill stops the wakes of the agents in its scope and no other, also when it comes while an agent is being started or while no core runs, and when the owner has cleared it since, but not when it was cleared before the agent started; an agent whose fief is revoked or closed is stopped; switching agents off stops every wake; from the moment a kill stands, agents are off or the fief is over, and after a kill that was cleared since, every call of the agent to a model, a tool or with an intent is refused, also one that was on its way; a suspension stops no wake; an agent works 30 minutes in one wake at most unless the install sets another limit.
+semantic_text: A kill stops the wakes of the agents in its scope and no other, also when it comes while an agent is being started or while no core runs, and when the owner has cleared it since, but not when it was cleared before the agent started; an agent whose fief is revoked or closed is stopped; switching agents off stops every wake; from the moment a kill stands, agents are off or the fief isn't active, and after a kill that was cleared since, every call of the agent to a model, a tool or with an intent is refused, also one that was on its way; a suspension stops no wake and only refuses the calls; an agent works 30 minutes in one wake at most unless the install sets another limit.
 origin:
   kind: agent
-  ref: The design session's readings of author decisions D-212 and D-260 in section 4 of docs/DESIGN.md, not the author's words, passed on by the coordinator session, 2026-12-24
-  recorded_at: '2026-12-24T21:17:43.397Z'
+  ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+  recorded_at: '2026-12-27T01:21:26.000Z'
 rationale: A reading of D-260 and D-212, for the author to confirm.
 semantic_inventory:
   - claim_key: CLAIM-532E818245E375AB
@@ -41,22 +41,22 @@ semantic_inventory:
       end: 323
     subjects:
       - orchestration.stopping
-  - claim_key: CLAIM-EBC31C81EF1D2FCE
-    claim_text: from the moment a kill stands, agents are off or the fief is over, and after a kill that was cleared since, every call of the agent to a model, a tool or with an intent is refused, also one that was on its way
+  - claim_key: CLAIM-7293594243EEF9CD
+    claim_text: from the moment a kill stands, agents are off or the fief isn't active, and after a kill that was cleared since, every call of the agent to a model, a tool or with an intent is refused, also one that was on its way
     role: descriptive
     status: missing
     span:
       start: 325
-      end: 534
+      end: 539
     subjects:
       - orchestration.stopping
-  - claim_key: CLAIM-0E607F4D64DD11C7
-    claim_text: a suspension stops no wake
+  - claim_key: CLAIM-75A29DC98D05A620
+    claim_text: a suspension stops no wake and only refuses the calls
     role: descriptive
     status: missing
     span:
-      start: 536
-      end: 562
+      start: 541
+      end: 594
     subjects:
       - orchestration.stopping
   - claim_key: CLAIM-22D04CEBA392128F
@@ -64,29 +64,29 @@ semantic_inventory:
     role: exception
     status: ontology_gap
     span:
-      start: 564
-      end: 647
+      start: 596
+      end: 679
     subjects:
       - orchestration.stopping
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 3a685f5b2c2dc78294257c36b5e06de48d1c838f22a30859abd34511fb8a1e5f
+semantic_source_hash: ca1a5c46ef05daa7fa8245b05a7e2acc33bbe4aa2ab74d19df09e802be10b2f2
 logic_claims:
   - CLAIM-532E818245E375AB
   - CLAIM-03C0DB97F466346A
   - CLAIM-57CF5AA8A5BF5C5D
-  - CLAIM-EBC31C81EF1D2FCE
-  - CLAIM-0E607F4D64DD11C7
+  - CLAIM-7293594243EEF9CD
+  - CLAIM-75A29DC98D05A620
   - CLAIM-22D04CEBA392128F
 id: REQ-orchestration-stopping
 type: req
 ---
-A kill stops the wakes of the agents in its scope and no other, also when it comes while an agent is being started or while no core runs, and when the owner has cleared it since, but not when it was cleared before the agent started; an agent whose fief is revoked or closed is stopped; switching agents off stops every wake; from the moment a kill stands, agents are off or the fief is over, and after a kill that was cleared since, every call of the agent to a model, a tool or with an intent is refused, also one that was on its way; a suspension stops no wake; an agent works 30 minutes in one wake at most unless the install sets another limit.
+A kill stops the wakes of the agents in its scope and no other, also when it comes while an agent is being started or while no core runs, and when the owner has cleared it since, but not when it was cleared before the agent started; an agent whose fief is revoked or closed is stopped; switching agents off stops every wake; from the moment a kill stands, agents are off or the fief isn't active, and after a kill that was cleared since, every call of the agent to a model, a tool or with an intent is refused, also one that was on its way; a suspension stops no wake and only refuses the calls; an agent works 30 minutes in one wake at most unless the install sets another limit.
 
 ## Context
 
-This is a reading of D-260 and D-212 by the design session, not the author's words.
+A reading of D-260 and D-212, for the author to confirm.
 
 ## Source
 
-The design session's readings of author decisions D-212 and D-260 in section 4 of docs/DESIGN.md, not the author's words, passed on by the coordinator session, 2026-12-24.
+Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26.

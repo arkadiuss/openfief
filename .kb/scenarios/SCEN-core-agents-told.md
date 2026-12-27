@@ -3,8 +3,8 @@ title: Given a fief, when it becomes active, then its agent's wakes have an even
 status: active
 origin:
   kind: agent
-  ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-  recorded_at: '2026-12-26T03:42:10.000Z'
+  ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+  recorded_at: '2026-12-27T01:21:26.000Z'
 id: SCEN-core-agents-told
 type: scenario
 ---

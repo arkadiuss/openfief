@@ -16,12 +16,12 @@ var ErrCallRefused = errors.New("the agent's call is refused")
 // intent: whatever serves an agent's calls makes each one through it. It refuses the call
 // with ErrCallRefused once the wake is over, its time is up or it is being stopped, and
 // from the moment a kill stands over the agent (D-275), agents are switched off (D-212) or
-// the fief is over, however long stopping the agent takes. That is asked before the call and again after, so
+// the fief isn't active any more (D-239), however long stopping the agent takes. That is asked before the call and again after, so
 // one that was on its way when the kill came gives the agent nothing. What the call did
 // outside by then is done, and a kill the owner has cleared since still refuses it; an intent that was stored is released by the kill itself.
 //
-// While that isn't known the call fails with ErrNotKnown. A suspended fief's agent may
-// call: the gateway refuses its intents.
+// While that isn't known the call fails with ErrNotKnown. A suspension stops no
+// agent that runs, but refuses each of its calls, a read too.
 func (s *Wakes) Call(ctx context.Context, id WakeID, call func(ctx context.Context) error) error {
 	if err := s.mayCall(ctx, id); err != nil {
 		return err
@@ -47,7 +47,7 @@ func (s *Wakes) mayCall(ctx context.Context, id WakeID) error {
 	if block == orchestration.BlockUnknown {
 		return fmt.Errorf("an agent's call: %w", errors.Join(ErrNotKnown, unknown))
 	}
-	if block.StopsRunning() {
+	if block != orchestration.BlockNone {
 		return fmt.Errorf("%w: %s", ErrCallRefused, block)
 	}
 	return s.killedSince(ctx, &w)

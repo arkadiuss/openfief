@@ -379948,3 +379948,53 @@ symbols:
         target: TEST-plugins-agent-scripted-wakes
       - type: implements
         target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-orchestration-event-fillref
+    title: FillRef
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:21:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-event
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-event-event-intent
+    title: Event.Intent
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:21:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-event
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-event-test-testfillrefnamestheintent
+    title: TestFillRefNamesTheIntent
+    status: active
+    sourceFile: internal/orchestration/event_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:21:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-event
+  - id: SYM-m1-orchestration-event-test-testeventintent
+    title: TestEventIntent
+    status: active
+    sourceFile: internal/orchestration/event_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:21:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-event

@@ -66,13 +66,13 @@ func TestAgentsAreToldOfWhatHappens(t *testing.T) {
 	dear.Price = zloty(t, "150")
 	_, err = f.fill(t, over, dear)
 	noErr(t, "filling past the limit", err)
-	f.wantTold(t, "fief-1", "fill exec-buy-1", "policy_denied too-much", "fill "+orchestration.RefOf("exec 2"), "lease_breach reconciliation_mismatch")
+	f.wantTold(t, "fief-1", "fill "+orchestration.FillRef("buy-1", "exec-buy-1"), "policy_denied too-much", "fill "+orchestration.FillRef("buy-2", "exec 2"), "lease_breach reconciliation_mismatch")
 
 	f.open(t, "fief-3", "1000", fiefs.ModeAutotrade)
 	rules, err = f.store.RuleSet(t.Context(), "fief-3")
 	noErr(t, "reading the approval", err)
 	f.kill(t)
-	f.wantTold(t, "fief-1", "fill exec-buy-1", "policy_denied too-much", "fill "+orchestration.RefOf("exec 2"), "lease_breach reconciliation_mismatch", "kill 1")
+	f.wantTold(t, "fief-1", "fill "+orchestration.FillRef("buy-1", "exec-buy-1"), "policy_denied too-much", "fill "+orchestration.FillRef("buy-2", "exec 2"), "lease_breach reconciliation_mismatch", "kill 1")
 	f.wantTold(t, "fief-2", activated, "approval_decided yes", "approval_decided no", "kill 1")
 	scope := fiefsapp.Scope{Agent: "agent-1"}
 	noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
