@@ -1,0 +1,11 @@
+REF="Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27"
+REQ={# and REQ-ui-fief-agent-version, REQ-ui-fief-fees-past-lease of commit5-records.py,
+'REQ-ui-thesis-proposes-fief':dict(tag='control-plane',d=['D-229','D-239'],subj=('ui.thesis_proposes_fief','Proposing A Fief From A Thesis',"What a draft thesis's page says of an agent for it. Not the form that proposes a fief."),
+ title="A draft thesis leads to the page that proposes a fief on it, or says that no agent can work on it",
+ text="The page of a draft thesis leads to the page that proposes a fief on that thesis; while the core takes no fief it says that no agent can work on it.",
+ why="A thesis is what an agent works on, so the owner starts from it.",
+ scen=("Given a core that takes fiefs, when the owner opens a draft thesis, then its page leads to a fief on that thesis","Given a core that takes fiefs, then the page of a draft links to the form with that thesis chosen. Given one that takes none, then the page has no link and says so."))}
+TEST={
+TEST['TEST-ui-thesis-proposes-fief']=('internal/views/ui/thesis_test.go','unit','What a draft thesis says of an agent for it',['REQ-ui-thesis-proposes-fief'],"Opens a draft over a fake core that takes no fief, and then one that does.")
+TT={'internal/views/ui/thesis_test.go':'TEST-ui-theses','internal/views/ui/fiefs_test.go':'TEST-ui-fief-version'}
+OWN=[('internal/views/ui/thesis','REQ-ui-thesis-proposes-fief','TEST-ui-thesis-proposes-fief'),('','REQ-ui-fief-agent-version','TEST-ui-fief-version')]

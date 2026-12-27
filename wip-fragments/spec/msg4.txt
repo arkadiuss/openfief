@@ -1,0 +1,16 @@
+feat(core): serve what the owner changes of their fiefs
+
+The FiefChangeService on the plugin port is where the owner proposes a fief, sets its
+terms, changes it, approves it again, takes an approval back, revokes it and closes
+it (D-239, D-250, D-265, D-270). What gives an agent more only makes a request to
+approve. What gives it less holds at once, a lower mode and tighter settings too, for
+which the ledger now takes the owner's session instead of an approval. A suspended
+fief is only made stricter. A new fief and its request are stored together or not at
+all, and one sent twice is one fief.
+
+Before the owner starts, the service says what a fief can be made of: their theses,
+the installed agents, and what each account of an offensive sleeve has free. Without
+trading it takes no change and says so.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016KjTNWaFy5xTANDFEpJ6eV

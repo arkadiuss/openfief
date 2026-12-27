@@ -1,0 +1,58 @@
+Files 3/cmd/core/fiefcash.go and 4/cmd/core/fiefcash.go differ
+Only in 4/cmd/core: fiefchanges.go
+Only in 4/cmd/core: fiefchanges_test.go
+Only in 4/cmd/core: fiefchangesserved_test.go
+Only in 4/cmd/core: fiefchoices.go
+Only in 4/cmd/core: fiefproposing_test.go
+Files 3/cmd/core/kills.go and 4/cmd/core/kills.go differ
+Only in 4/cmd/core: ownertightening_test.go
+Files 3/cmd/core/trading.go and 4/cmd/core/trading.go differ
+Files 3/docs/concepts/fiefs.md and 4/docs/concepts/fiefs.md differ
+Files 3/internal/execution/app/control.go and 4/internal/execution/app/control.go differ
+Files 3/internal/execution/app/ledger.go and 4/internal/execution/app/ledger.go differ
+Only in 4/internal/fiefs/app: proposing.go
+Only in 4/internal/views/app: fiefchange
+Only in 4/internal/views: connectapi
+Only in 4/internal/views: fiefchange.go
+Only in 4: proto
+Only in 4: sdk
+Files 4/docs/concepts/fiefs.md and 5/docs/concepts/fiefs.md differ
+Files 4/docs/concepts/ingest.md and 5/docs/concepts/ingest.md differ
+Files 4/docs/concepts/thesis.md and 5/docs/concepts/thesis.md differ
+Files 4/docs/concepts/ui.md and 5/docs/concepts/ui.md differ
+Files 4/internal/views/ui/approvals.go and 5/internal/views/ui/approvals.go differ
+Files 4/internal/views/ui/auth_test.go and 5/internal/views/ui/auth_test.go differ
+Files 4/internal/views/ui/browser_test.go and 5/internal/views/ui/browser_test.go differ
+Files 4/internal/views/ui/fakes_test.go and 5/internal/views/ui/fakes_test.go differ
+Only in 5/internal/views/ui: fiefacts.go
+Only in 5/internal/views/ui: fiefchanges_fakes_test.go
+Only in 5/internal/views/ui: fiefchanges_test.go
+Only in 5/internal/views/ui: fiefchangewords.go
+Only in 5/internal/views/ui: fiefchanging.go
+Only in 5/internal/views/ui: fiefending.go
+Only in 5/internal/views/ui: fiefforms.go
+Only in 5/internal/views/ui: fiefproposing.go
+Files 4/internal/views/ui/fiefreapproval.go and 5/internal/views/ui/fiefreapproval.go differ
+Files 4/internal/views/ui/fiefs.go and 5/internal/views/ui/fiefs.go differ
+Files 4/internal/views/ui/fiefs_fakes_test.go and 5/internal/views/ui/fiefs_fakes_test.go differ
+Files 4/internal/views/ui/fiefs_test.go and 5/internal/views/ui/fiefs_test.go differ
+Files 4/internal/views/ui/fiefwaiting.go and 5/internal/views/ui/fiefwaiting.go differ
+Files 4/internal/views/ui/fiefwaiting_test.go and 5/internal/views/ui/fiefwaiting_test.go differ
+Files 4/internal/views/ui/fiefwords.go and 5/internal/views/ui/fiefwords.go differ
+Files 4/internal/views/ui/kills.go and 5/internal/views/ui/kills.go differ
+Files 4/internal/views/ui/server.go and 5/internal/views/ui/server.go differ
+Files 4/internal/views/ui/templates.go and 5/internal/views/ui/templates.go differ
+Files 4/internal/views/ui/thesis.go and 5/internal/views/ui/thesis.go differ
+Files 4/internal/views/ui/thesis_test.go and 5/internal/views/ui/thesis_test.go differ
+Files 4/internal/views/ui/web/static/style.css and 5/internal/views/ui/web/static/style.css differ
+Files 4/internal/views/ui/web/static/webauthn.js and 5/internal/views/ui/web/static/webauthn.js differ
+Only in 5/internal/views/ui/web/templates: fragments
+Files 4/internal/views/ui/web/templates/pages/fief.html and 5/internal/views/ui/web/templates/pages/fief.html differ
+Only in 5/internal/views/ui/web/templates/pages: fiefagain.html
+Only in 5/internal/views/ui/web/templates/pages: fiefchange.html
+Only in 5/internal/views/ui/web/templates/pages: fiefend.html
+Only in 5/internal/views/ui/web/templates/pages: fiefpropose.html
+Files 4/internal/views/ui/web/templates/pages/fiefs.html and 5/internal/views/ui/web/templates/pages/fiefs.html differ
+Files 4/internal/views/ui/web/templates/pages/thesis.html and 5/internal/views/ui/web/templates/pages/thesis.html differ
+Files 4/plugins/ui/main.go and 5/plugins/ui/main.go differ
+Files 4/scripts/ui-browser.mjs and 5/scripts/ui-browser.mjs differ

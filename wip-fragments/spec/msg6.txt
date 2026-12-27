@@ -1,0 +1,12 @@
+feat(ui): name the agent's version and say why a fief can't buy
+
+An upgrade of an agent needs no new approval of its fief, so the fief's page names the
+image the agent runs and since when, or says that none was seen running (D-307).
+
+Fees may take a fief past its lease without suspending it (D-236). Its page says so
+now, and that nothing is available for a buy, since the agent would look broken
+otherwise.
+
+A draft thesis said that starting an agent isn't there yet. It leads to the page that
+proposes a fief on it instead, and says so when trading is off.
+

@@ -1,0 +1,46 @@
+= cmd/core/fiefchanges_test.go
+func TestAFiefIsNeverProposedWithoutAKill(t *testing.T) {
+func TestProposingFromAPage(t *testing.T) {
+func TestLessHoldsAtOnceAndMoreIsAskedFor(t *testing.T) {
+func TestASuspendedFiefGetsNoMoreFromAPage(t *testing.T) {
+func TestALimitTheFiefIsPastSuspendsIt(t *testing.T) {
+func TestLoweringTheModeSaysWhatItEnded(t *testing.T) {
+func TestLeaseAndReapprovalAreAskedFor(t *testing.T) {
+func TestClosingAFief(t *testing.T) {
+func TestRevokingFromAPage(t *testing.T) {
+func TestFreeForANewFief(t *testing.T) {
+func TestOnlyAnInstalledAgentIsOffered(t *testing.T) {
+= cmd/core/fiefproposing_test.go
+func TestProposingAsksOrProposesNothing(t *testing.T) {
+func TestTakingOneApprovalBack(t *testing.T) {
+= cmd/core/ownertightening_test.go
+func TestTighteningNamesTheOwnersSession(t *testing.T) {
+= internal/views/app/fiefchange/*_test.go
+= internal/views/connectapi/fiefchanges_test.go
+func TestOnlyTheOwnerChangesAFief(t *testing.T) {
+func TestACoreThatTakesNoChangeSaysSo(t *testing.T) {
+func TestAChangeReachesTheCoreWhole(t *testing.T) {
+func TestAValueThatIsNoneIsRefused(t *testing.T) {
+func TestWhatARefusedChangeSays(t *testing.T) {
+func TestWhatAFiefCanBeIsSaid(t *testing.T) {
+= internal/views/ui/fiefchanges_test.go
+func TestTheOwnerProposesAFief(t *testing.T) {
+func TestAWrongFieldIsSaid(t *testing.T) {
+func TestSeveralAccountsAreNamedWithWhatTheyHaveFree(t *testing.T) {
+func TestWhatAFiefNeedsFirstIsSaid(t *testing.T) {
+func TestAFiefIsProposedOnce(t *testing.T) {
+func TestAProposedFiefGetsItsTermsOrIsRejected(t *testing.T) {
+func TestAnApprovalCanBeTakenBackBeforeTheFiefOpens(t *testing.T) {
+func TestAnActiveFiefIsChanged(t *testing.T) {
+func TestTheChangePageShowsWhatHolds(t *testing.T) {
+func TestASuspendedFiefIsOnlyMadeStricter(t *testing.T) {
+func TestASuspendedFiefIsApprovedAgain(t *testing.T) {
+func TestAnEmptyFiefIsClosedWithAClick(t *testing.T) {
+func TestAFiefWithHoldingsIsRevokedWithThePasskey(t *testing.T) {
+func TestRevokingNeedsAPasskeyForTheAddress(t *testing.T) {
+func TestOnlyTheOwnerReachesThePagesThatChangeAFief(t *testing.T) {
+func TestWithoutChangesNothingOffersOne(t *testing.T) {
+func TestEveryRefusalOfAChangeHasWords(t *testing.T) {
+func TestTheLogOfAChangeHasNoAmount(t *testing.T) {
+func TestTheNavigationMarksAccountsOnThePagesThatChangeAFief(t *testing.T) {
+func TestManualIsNotOffered(t *testing.T) {

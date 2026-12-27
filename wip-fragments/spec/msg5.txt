@@ -1,0 +1,15 @@
+feat(ui): give the owner pages to propose, change and end a fief
+
+The fiefs' pages only read until now. The owner proposes a fief, sets the terms of a
+proposed one, changes lease, mode, rules and limits, approves a suspended fief again,
+takes back an approval, and closes or revokes a fief.
+
+A form signs nothing: what gives the agent more leads to the request to approve, and
+what gives it less holds as soon as it is sent. The page says beforehand which is
+which, and that a drawdown limit narrower than the fall now suspends the fief at once.
+Every wrong field is named at once and what was typed stays. A form sent twice
+proposes one fief, and a change whose answer got lost is said to be unknown.
+Revoking takes one passkey prompt.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016KjTNWaFy5xTANDFEpJ6eV
