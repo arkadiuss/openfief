@@ -28,8 +28,8 @@
 //     the fief's agent and may not call now.
 //   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
 //     the calling install never sent, whether or not anyone else did, and
-//     UNAVAILABLE while something can't be checked. The same call is worth
-//     trying again then.
+//     UNAVAILABLE while something can't be checked or the core doesn't know how
+//     the call ended. The same call is worth trying again then.
 //   - RESOURCE_EXHAUSTED when the agent makes more calls, reads included, than
 //     the core takes from one agent. It may go on after a while. How many
 //     intents it may send is a rule of its fief, and has an answer of its own
@@ -445,7 +445,9 @@ const (
 	// The agent sent as many intents as its rules allow. This one isn't counted
 	// and may be sent again under the same ID later.
 	IntentRefusal_INTENT_REFUSAL_RATE_LIMITED IntentRefusal = 7
-	// Anything else, which is the owner's to look into.
+	// It wasn't taken for another reason, which is the owner's to look into. Never
+	// said of an intent that may have been taken: that call fails with UNAVAILABLE.
+	// The core has no such reason today.
 	IntentRefusal_INTENT_REFUSAL_FAILED IntentRefusal = 8
 )
 

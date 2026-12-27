@@ -151,7 +151,7 @@ func (s *toolsService) SubmitIntent(ctx context.Context, req *connect.Request[ag
 	if answer.Intent == nil {
 		refusal, ok := refusals()[answer.Refusal]
 		if !ok {
-			refusal = agentv1.IntentRefusal_INTENT_REFUSAL_FAILED
+			return nil, errNoRefusal
 		}
 		return connect.NewResponse(&agentv1.SubmitIntentResponse{Result: &agentv1.SubmitIntentResponse_Refusal{Refusal: refusal}}), nil
 	}
@@ -216,6 +216,10 @@ func (s *toolsService) admit(next connect.UnaryFunc) connect.UnaryFunc {
 	}
 }
 
+// errNoRefusal reports an answer to an intent that has neither the intent nor a refusal the contract
+// knows. It is a fault of the core's, and says nothing of the intent.
+var errNoRefusal = errors.New("the answer to an intent names no refusal")
+
 // What an agent reads in an error: fixed texts.
 var (
 	errMayNot      = errors.New("the caller may not do that")
@@ -279,6 +283,6 @@ func (s *toolsService) answer(ctx context.Context, err error) *connect.Error {
 // failed logs an error nothing tells the agent of, and says that the call may be made again.
 func (s *toolsService) failed(ctx context.Context, err error) *connect.Error {
 	s.log.LogAttrs(ctx, slog.LevelWarn, "an agent's call failed",
-		slog.String("error", kernel.LogSafe(err, app.ErrNotKnown, context.Canceled, context.DeadlineExceeded)))
+		slog.String("error", kernel.LogSafe(err, app.ErrNotKnown, errNoRefusal, context.Canceled, context.DeadlineExceeded)))
 	return connect.NewError(connect.CodeUnavailable, errUnavailable)
 }

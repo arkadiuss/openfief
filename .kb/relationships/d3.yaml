@@ -2148,3 +2148,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4535903ac45f
+  - type: executable_for
+    from: SYM-m1-cmd-core-lostanswer-test-lossyconn
+    to: TEST-core-lost-answer
+    created_at: 2026-12-27T08:35:52.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-445c0bf2d91f

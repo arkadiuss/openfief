@@ -33,7 +33,9 @@ const (
 	// submission alone, which wasn't taken and isn't counted, so the intent may be sent again
 	// under the same ID once the window has room. It says nothing of another submission.
 	AgentRateLimited AgentCode = "rate_limited"
-	// AgentFailed: anything else, which is the owner's to look into.
+	// AgentFailed: anything else. It says nothing of the intent, which may have been stored: the
+	// answer to a commit can get lost, or its time run out. So no agent may be told that nothing is
+	// kept of it, only that the call failed, and to send the same intent again.
 	AgentFailed AgentCode = "failed"
 )
 
@@ -48,7 +50,8 @@ type AgentAnswer struct {
 	// DeniedBy names the rules that rejected the intent, by their fixed names alone, and is
 	// empty for any other.
 	DeniedBy []execution.RuleID
-	// Code says why the intent wasn't taken, and is empty for one that was, rejected or not.
+	// Code says why the intent wasn't taken, and is empty for one that was, rejected or not. With
+	// AgentFailed nobody knows whether it was.
 	Code AgentCode
 }
 

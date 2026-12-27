@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4ccfcf3b7ed
+  - type: specified_by
+    from: REQ-orchestration-agent-lost-answer
+    to: SCEN-orchestration-agent-lost-answer
+    created_at: 2026-12-27T08:35:30.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-584144d7d8db

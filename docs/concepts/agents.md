@@ -67,7 +67,7 @@ An intent has two kinds of "no", and they are answers rather than errors:
 | `INTENT_STATUS_REJECTED` | The intent was well-formed and a rule denied it. `denied_by` names the rules. | The intent with its decision |
 | `IntentRefusal` | It wasn't taken: malformed, its ID is taken, the fief takes none now, the rate limit, or it can't be checked. | Nothing |
 
-The agent picks the ID of each intent, unique in its fief. If an answer gets lost, it sends the intent again under the same ID: either the first never arrived, and this one is taken, or the answer is `INTENT_REFUSAL_ID_TAKEN` and nothing is bought twice. The ID has a small alphabet (lower-case letters, digits and `-`, at most 64), because the owner's pages show it.
+The agent picks the ID of each intent, unique in its fief. If an answer gets lost, it sends the intent again under the same ID: either the first never arrived, and this one is taken, or the answer is `INTENT_REFUSAL_ID_TAKEN` and nothing is bought twice. The same goes for a call that fails with `UNAVAILABLE`: the core answers so whenever it can't tell whether the intent was kept, as when its database doesn't confirm a commit in time, and never with a refusal, which promises that nothing is kept. An intent sent anew under another ID may become a second order. The ID has a small alphabet (lower-case letters, digits and `-`, at most 64), because the owner's pages show it.
 
 ### How the core answers
 

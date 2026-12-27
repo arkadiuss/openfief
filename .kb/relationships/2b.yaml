@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6cde1058d62a
+  - type: verified_by
+    from: SCEN-orchestration-agent-lost-answer
+    to: TEST-core-lost-answer
+    created_at: 2026-12-27T08:35:27.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-815debb5c700

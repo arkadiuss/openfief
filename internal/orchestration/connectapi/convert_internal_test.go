@@ -1,6 +1,7 @@
 package connectapi
 
 import (
+	"slices"
 	"testing"
 
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -11,11 +12,11 @@ import (
 )
 
 // says checks that the words of the contract's enum are each said once, but for the first, which
-// says nothing.
+// says nothing, and those in never, which the core never says.
 func says[K comparable, V interface {
 	~int32
 	protoreflect.Enum
-}](t *testing.T, words map[K]V) {
+}](t *testing.T, words map[K]V, never ...V) {
 	t.Helper()
 	said := map[protoreflect.EnumNumber]int{}
 	for _, v := range words {
@@ -24,9 +25,12 @@ func says[K comparable, V interface {
 	var one V
 	all := one.Descriptor().Values()
 	for i := 1; i < all.Len(); i++ {
-		n := all.Get(i).Number()
-		if said[n] != 1 {
-			t.Errorf("%s is said for %d words", all.Get(i).Name(), said[n])
+		n, want := all.Get(i).Number(), 1
+		if slices.ContainsFunc(never, func(v V) bool { return v.Number() == n }) {
+			want = 0
+		}
+		if said[n] != want {
+			t.Errorf("%s is said for %d words, want %d", all.Get(i).Name(), said[n], want)
 		}
 	}
 	if said[0] > 0 {
@@ -43,7 +47,8 @@ func TestTheContractHasAWordForEach(t *testing.T) {
 	says(t, modes())
 	says(t, horizons())
 	says(t, sides())
-	says(t, refusals())
+	// It would promise that nothing is kept of an intent, which the core knows only with a reason.
+	says(t, refusals(), agentv1.IntentRefusal_INTENT_REFUSAL_FAILED)
 	says(t, statuses())
 }
 

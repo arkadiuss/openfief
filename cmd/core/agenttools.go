@@ -168,7 +168,9 @@ type agentIntents struct {
 var _ agenttools.Intents = (*agentIntents)(nil)
 
 // Submit sends the intent to the order gateway. Why it wasn't taken is told as a code alone
-// (executionapp.ForAgent), and the rest is logged without what the agent wrote.
+// (executionapp.ForAgent), and the rest is logged without what the agent wrote. With an error that no
+// code is for, such as a commit whose answer got lost, the intent may have been taken: Submit fails
+// then, so that the agent sends it again under the same ID, which says whether it was.
 func (a *agentIntents) Submit(ctx context.Context, by agenttools.Sender, i *agenttools.NewIntent) (agenttools.Answer, error) {
 	isin, err := ledger.ParseISIN(i.Instrument.ISIN)
 	if err != nil {
@@ -182,12 +184,7 @@ func (a *agentIntents) Submit(ctx context.Context, by agenttools.Sender, i *agen
 		_, err = a.taker.Submit(ctx, s)
 	}
 	if err != nil {
-		refusal := agenttools.Refusal(executionapp.ForAgent("", nil, err).Code)
-		if refusal == agenttools.RefusalUnavailable || refusal == agenttools.RefusalFailed {
-			a.log.LogAttrs(ctx, slog.LevelWarn, "an agent's intent wasn't taken", slog.String("fief", string(by.Fief)), slog.String("code", string(refusal)),
-				slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, fiefsapp.ErrAgentsOff, context.Canceled, context.DeadlineExceeded)))
-		}
-		return agenttools.Answer{Refusal: refusal}, nil
+		return a.notTaken(ctx, by.Fief, err)
 	}
 	taken, err := a.Intent(ctx, by, i.ID)
 	if err != nil {
@@ -354,4 +351,17 @@ func agentOrderStatus(o *execution.Order) agenttools.Status {
 		return agenttools.StatusCancelled
 	}
 	return agenttools.StatusFilled
+}
+
+// notTaken returns the refusal that err is, or fails when none is.
+func (a *agentIntents) notTaken(ctx context.Context, fief fiefs.ID, err error) (agenttools.Answer, error) {
+	code := executionapp.ForAgent("", nil, err).Code
+	if code == executionapp.AgentUnavailable || code == executionapp.AgentFailed {
+		a.log.LogAttrs(ctx, slog.LevelWarn, "an agent's intent wasn't taken, or nobody knows", slog.String("fief", string(fief)), slog.String("code", string(code)),
+			slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, fiefsapp.ErrAgentsOff, fiefsapp.ErrBusy, context.Canceled, context.DeadlineExceeded)))
+	}
+	if code == executionapp.AgentFailed {
+		return agenttools.Answer{}, fmt.Errorf("whether the agent's intent was taken: %w", err)
+	}
+	return agenttools.Answer{Refusal: agenttools.Refusal(code)}, nil
 }

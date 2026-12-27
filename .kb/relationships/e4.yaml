@@ -1700,3 +1700,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9a61565a770
+  - type: executable_for
+    from: SYM-m1-cmd-core-lostanswer-test-failingtaker
+    to: TEST-core-lost-answer
+    created_at: 2026-12-27T08:36:50.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ff49b8a4a5f

@@ -389761,3 +389761,120 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-demo-past
+  - id: SYM-m1-cmd-core-agenttools-agentintents-nottaken
+    title: agentIntents.notTaken
+    status: active
+    sourceFile: cmd/core/agenttools.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-lost-answer
+      - type: implements
+        target: REQ-orchestration-agent-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-lossyconn
+    title: lossyConn
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-lossyconn-write
+    title: lossyConn.Write
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-lossyconn-read
+    title: lossyConn.Read
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-awakeagent-losing
+    title: awakeAgent.losing
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-awakeagent-agentintents
+    title: awakeAgent.agentIntents
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-testalostcommitisnorefusal
+    title: TestALostCommitIsNoRefusal
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-failingtaker
+    title: failingTaker
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-failingtaker-submit
+    title: failingTaker.Submit
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer
+  - id: SYM-m1-cmd-core-lostanswer-test-testonlywhatisknownisarefusal
+    title: TestOnlyWhatIsKnownIsARefusal
+    status: active
+    sourceFile: cmd/core/lostanswer_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:35:12.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-lost-answer

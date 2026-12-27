@@ -28,8 +28,8 @@
 //     the fief's agent and may not call now.
 //   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
 //     the calling install never sent, whether or not anyone else did, and
-//     UNAVAILABLE while something can't be checked. The same call is worth
-//     trying again then.
+//     UNAVAILABLE while something can't be checked or the core doesn't know how
+//     the call ended. The same call is worth trying again then.
 //   - RESOURCE_EXHAUSTED when the agent makes more calls, reads included, than
 //     the core takes from one agent. It may go on after a while. How many
 //     intents it may send is a rule of its fief, and has an answer of its own
@@ -261,7 +261,9 @@ type AgentToolsServiceClient interface {
 	ListPrices(context.Context, *connect.Request[v1.ListPricesRequest]) (*connect.Response[v1.ListPricesResponse], error)
 	// SubmitIntent asks to trade and returns the verdict of the fief's rules
 	// (D-242). An intent that isn't taken is an answer, not an error. After a call
-	// whose answer was lost the agent sends the intent again under the same ID:
+	// that fails with UNAVAILABLE, or whose answer was lost, the intent may have
+	// been taken all the same. The agent then sends it again under the same ID,
+	// never under another one, which could become a second order:
 	// if the first arrived it is told so (INTENT_REFUSAL_ID_TAKEN), and GetIntent
 	// says what became of it.
 	SubmitIntent(context.Context, *connect.Request[v1.SubmitIntentRequest]) (*connect.Response[v1.SubmitIntentResponse], error)
@@ -415,7 +417,9 @@ type AgentToolsServiceHandler interface {
 	ListPrices(context.Context, *connect.Request[v1.ListPricesRequest]) (*connect.Response[v1.ListPricesResponse], error)
 	// SubmitIntent asks to trade and returns the verdict of the fief's rules
 	// (D-242). An intent that isn't taken is an answer, not an error. After a call
-	// whose answer was lost the agent sends the intent again under the same ID:
+	// that fails with UNAVAILABLE, or whose answer was lost, the intent may have
+	// been taken all the same. The agent then sends it again under the same ID,
+	// never under another one, which could become a second order:
 	// if the first arrived it is told so (INTENT_REFUSAL_ID_TAKEN), and GetIntent
 	// says what became of it.
 	SubmitIntent(context.Context, *connect.Request[v1.SubmitIntentRequest]) (*connect.Response[v1.SubmitIntentResponse], error)

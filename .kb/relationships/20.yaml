@@ -1679,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c261a4e56f78
+  - type: executable_for
+    from: SYM-m1-cmd-core-lostanswer-test-lossyconn-write
+    to: TEST-core-lost-answer
+    created_at: 2026-12-27T08:35:59.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acd9477726aa

@@ -98,7 +98,8 @@ type NewIntent struct {
 	Expires time.Time
 }
 
-// Refusal is why an intent wasn't taken.
+// Refusal is why an intent wasn't taken, and that nothing is kept of it. Whoever can't tell whether
+// it was taken fails instead, so that the agent sends the same intent again.
 type Refusal string
 
 // The refusals, a closed set.
@@ -110,7 +111,6 @@ const (
 	RefusalNotActive   Refusal = "not_active"
 	RefusalUnavailable Refusal = "unavailable"
 	RefusalRateLimited Refusal = "rate_limited"
-	RefusalFailed      Refusal = "failed"
 )
 
 // Status is where an intent and its order stand.

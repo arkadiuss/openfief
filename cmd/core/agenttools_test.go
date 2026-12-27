@@ -87,7 +87,7 @@ func wakesAnAgent(t *testing.T) *awakeAgent {
 	noErr(t, "comparing the account", b.gateway.Run(t.Context()))
 	a := &awakeAgent{builtTrading: b, token: "one", log: &lockedLog{}}
 	log := slog.New(slog.NewTextHandler(a.log, nil))
-	b.tools.Intents.(*agentIntents).log = log //nolint:errcheck,forcetypeassert // it is one
+	a.agentIntents().log = log
 	server := httptest.NewServer(withAgentTools(http.NotFoundHandler(), b.trading, tokens{
 		"one": {Agent: "agent-1", Install: "uid-one"}, "two": {Agent: "agent-1", Install: "uid-two"}, "other": {Agent: "agent-2", Install: "uid-one"},
 	}, log))

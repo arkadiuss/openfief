@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-756b23261273
+  - type: executable_for
+    from: SYM-m1-cmd-core-lostanswer-test-lossyconn-read
+    to: TEST-core-lost-answer
+    created_at: 2026-12-27T08:36:10.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d2b746fd44a
+  - type: executable_for
+    from: SYM-m1-cmd-core-lostanswer-test-failingtaker-submit
+    to: TEST-core-lost-answer
+    created_at: 2026-12-27T08:36:58.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90a757c4d700
