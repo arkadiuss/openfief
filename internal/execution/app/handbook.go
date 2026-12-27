@@ -64,6 +64,8 @@ func (b *handBook) match() execution.HandMatches {
 // it has under no name any more. A bank may bring back several as one, or one as several.
 func (b *handBook) lost() []execution.LostTrade {
 	var out []execution.LostTrade
+	// One transaction can be the other name of several fills.
+	counted := map[execution.HandMatch]bool{}
 	for i := range b.fills {
 		f := &b.fills[i]
 		if b.has(f.Trade) {
@@ -77,8 +79,12 @@ func (b *handBook) lost() []execution.LostTrade {
 		}
 		units, named := out[j].Trade.Quantity.Add(f.Import.Quantity), false
 		for _, id := range b.names(f) {
-			if t := b.trades[id]; t != nil {
-				units, named = units.Sub(t.Quantity), true
+			t, as := b.trades[id], execution.HandMatch{Intent: f.Intent, Trade: id}
+			if t == nil {
+				continue
+			}
+			if named = true; !counted[as] {
+				units, counted[as] = units.Sub(t.Quantity), true
 			}
 		}
 		out[j].Trade.Quantity = units
@@ -89,9 +95,10 @@ func (b *handBook) lost() []execution.LostTrade {
 	return slices.DeleteFunc(out, func(l execution.LostTrade) bool { return l.Trade.Quantity.Sign() <= 0 })
 }
 
-// lostLike returns which lost transaction of m's intent m's stands for: one of its units, or else
-// the first that has no other name yet, or the first.
-func (b *handBook) lostLike(m *execution.HandMatch) fiefs.FillID {
+// lostLike returns which lost transactions of m's intent m's stands for: one of its units, or
+// else all that have no other name yet if it has their units or more, or the first of them, or
+// the first of all.
+func (b *handBook) lostLike(m *execution.HandMatch) []fiefs.FillID {
 	var gone, bare []*HandFill
 	for i := range b.fills {
 		if f := &b.fills[i]; f.Intent == m.Intent && !b.has(f.Trade) {
@@ -101,13 +108,24 @@ func (b *handBook) lostLike(m *execution.HandMatch) fiefs.FillID {
 			}
 		}
 	}
-	if i := slices.IndexFunc(bare, func(f *HandFill) bool { return f.Import.Quantity.Equal(b.trades[m.Trade].Quantity) }); i >= 0 {
-		return bare[i].Trade
+	has := b.trades[m.Trade].Quantity
+	if i := slices.IndexFunc(bare, func(f *HandFill) bool { return f.Import.Quantity.Equal(has) }); i >= 0 {
+		return []fiefs.FillID{bare[i].Trade}
+	}
+	var (
+		all   []fiefs.FillID
+		units kernel.Quantity
+	)
+	for _, f := range bare {
+		all, units = append(all, f.Trade), units.Add(f.Import.Quantity)
+	}
+	if len(all) > 0 && has.Cmp(units) >= 0 {
+		return all
 	}
 	for _, f := range append(bare, gone...) {
-		return f.Trade
+		return []fiefs.FillID{f.Trade}
 	}
-	return ""
+	return nil
 }
 
 // restOf returns what the transaction of m has besides the lost fills of m's intent.
@@ -167,7 +185,7 @@ func (b *handBook) names(f *HandFill) []fiefs.FillID { return f.names(b.answers)
 func (f *HandFill) names(answers []HandAnswer) []fiefs.FillID {
 	out := []fiefs.FillID{f.Trade}
 	for i := range answers {
-		if a := &answers[i]; a.Is && a.Intent == f.Intent && a.InsteadOf == f.Trade {
+		if a := &answers[i]; a.Is && a.Intent == f.Intent && slices.Contains(a.InsteadOf, f.Trade) {
 			out = append(out, a.Trade)
 		}
 	}
@@ -228,8 +246,8 @@ type ChangedTrade struct {
 }
 
 // ChangedTrades returns those of the fills that the import trades says something else of, given
-// the owner's answers for the account. fills has all that are booked of each order that it has one
-// of. It is the rule by which HandOrders.Match tells the owner.
+// the owner's answers for the account. fills has every match of each order that it has one
+// of, booked or not. It is the rule by which HandOrders.Match tells the owner.
 func ChangedTrades(fills []HandFill, answers []HandAnswer, trades map[fiefs.FillID]*execution.ImportedTrade) []ChangedTrade {
 	var out []ChangedTrade
 	for i := range fills {

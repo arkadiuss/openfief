@@ -1883,27 +1883,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-de8f2fe8a0db
   - type: covered_by
-    from: SYM-approval-execution-handlost-matching-mergedinto
-    to: TEST-execution-hand-lost
-    created_at: 2026-12-26T17:35:10.062Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e5c76b7e2570
-  - type: covered_by
-    from: SYM-approval-execution-handlost-matching-mergedinto
-    to: TEST-core-hand-parts
-    created_at: 2026-12-26T17:35:10.379Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-07462a33d1f7
-  - type: implements
-    from: SYM-approval-execution-handlost-matching-mergedinto
-    to: REQ-execution-hand-lost-part
-    created_at: 2026-12-26T17:35:10.581Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dd62e83ab763
-  - type: covered_by
     from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefheldtransaction-getreason
     to: TEST-core-fief-waiting
     created_at: 2026-12-26T21:20:11.236Z

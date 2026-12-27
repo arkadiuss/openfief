@@ -104,11 +104,11 @@ func totalOf(f *execution.Fill) (*string, error) {
 	return &n[0], nil
 }
 
-// names returns the rules' names, never nil.
-func names(rules []execution.RuleID) []string {
-	out := make([]string, 0, len(rules))
-	for _, r := range rules {
-		out = append(out, string(r))
+// names returns the IDs as the database takes them, never nil.
+func names[T ~string](ids []T) []string {
+	out := make([]string, 0, len(ids))
+	for _, id := range ids {
+		out = append(out, string(id))
 	}
 	return out
 }

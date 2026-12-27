@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-540bb4d3aa43
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-lostlike
+    to: REQ-execution-hand-lost-part
+    created_at: 2026-12-26T23:55:50.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4231597624d

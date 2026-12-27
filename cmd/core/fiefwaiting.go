@@ -164,10 +164,15 @@ func tradeView(t *execution.ImportedTrade) views.FiefTrade {
 }
 
 // changed adds the transactions booked to the fief of which the import says something else now. It
-// compares them itself, so it doesn't wait for a run over the import.
+// compares them itself, so it doesn't wait for a run over the import. Like the run it compares all
+// the account's matches: one whose fill the books didn't take still says where a booked part went.
 func (p *fiefPages) changed(ctx context.Context, fief fiefs.ID, account ledger.AccountID, out *views.FiefWaiting) error {
-	fills, err := p.intents.BookedByHand(ctx, fief)
-	if err != nil || len(fills) == 0 {
+	booked, err := p.intents.BookedByHand(ctx, fief)
+	if err != nil || len(booked) == 0 {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	fills, err := p.intents.HandFills(ctx, account)
+	if err != nil {
 		return err //nolint:wrapcheck // the store says what it did
 	}
 	answers, err := p.intents.HandAnswers(ctx, account)
@@ -178,7 +183,10 @@ func (p *fiefPages) changed(ctx context.Context, fief fiefs.ID, account ledger.A
 	if err != nil {
 		return err
 	}
-	changed := cutTo(out, executionapp.ChangedTrades(fills, answers, trades))
+	all := executionapp.ChangedTrades(fills, answers, trades)
+	changed := cutTo(out, slices.DeleteFunc(all, func(c executionapp.ChangedTrade) bool {
+		return !slices.ContainsFunc(booked, func(b executionapp.HandFill) bool { return b.HandMatch == c.HandMatch })
+	}))
 	for i := range changed {
 		c := &changed[i]
 		view := views.FiefChangedTransaction{ID: string(c.Trade), Order: string(c.Intent), Booked: tradeView(&c.Import)}

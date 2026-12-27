@@ -47,10 +47,14 @@ func TestLostFillsBesideTheRest(t *testing.T) {
 		"two the same and the rest":        {lost: []int64{4, 3}, back: []int64{3, 2, 4}, left: 3, want: []string{"a?t:lost", "a?v:lost", "a?u:part"}},
 		"two alike for one":                {lost: []int64{4}, back: []int64{4, 4}, left: 6, want: []string{"a?t:lost", "a?u:lost"}},
 		"one of them denied":               {lost: []int64{4}, back: []int64{4, 4}, left: 6, notLost: []execution.HandMatch{{Intent: "a", Trade: "t"}}, want: []string{"a?u:lost", "a?t:part"}},
-		"it denied, the rest is there":     {lost: []int64{4}, back: []int64{4, 6}, left: 6, notLost: []execution.HandMatch{{Intent: "a", Trade: "t"}}, want: []string{"a=u"}},
+		"it denied, the rest is there":     {lost: []int64{4}, back: []int64{4, 6}, left: 6, notLost: []execution.HandMatch{{Intent: "a", Trade: "t"}}, want: []string{"a?u:merged", "a?t:part"}},
+		"both denied":                      {lost: []int64{4}, back: []int64{4, 6}, left: 6, notLost: []execution.HandMatch{{Intent: "a", Trade: "t"}, {Intent: "a", Trade: "u"}}, want: []string{"a=u"}},
 		"two in one, and one like the one": {lost: []int64{4, 3}, back: []int64{7, 4}, left: 4, want: []string{"a?t:lost", "a?u:part"}},
 		"in other parts":                   {lost: []int64{6}, back: []int64{2, 3}, left: 4, want: []string{"a?t:lost", "a?u:lost"}},
 		"all in one":                       {lost: []int64{4, 3}, back: []int64{10}, left: 3, want: []string{"a?t:merged"}},
+		"more, but not all":                {lost: []int64{4}, back: []int64{7}, left: 6, want: []string{"a?t:merged"}},
+		"with a part of the rest":          {lost: []int64{4}, back: []int64{6}, left: 6, want: []string{"a?t:merged"}},
+		"with a part, and one like it":     {lost: []int64{4}, back: []int64{4, 7}, left: 6, want: []string{"a?t:lost", "a?u:merged"}},
 		"more than all":                    {lost: []int64{4}, back: []int64{11}, left: 6, want: []string{"a?t:more_units"}},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -66,6 +70,19 @@ func TestLostFillsBesideTheRest(t *testing.T) {
 				t.Errorf("matched (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+// TestMergedForLessThanTheLostFill checks that a trade that has the units of a lost fill and more,
+// but cost less than that one, isn't taken as the rest of the order without a question.
+func TestMergedForLessThanTheLostFill(t *testing.T) {
+	t.Parallel()
+	o, x := handOrder(t, "a", 4), handPart(t, "t", 4, 6)
+	o.Quantity, x.Total = units(6), money(t, 399, "PLN")
+	b := execution.HandBook{Orders: []execution.HandOrder{o}, Lost: []execution.LostTrade{lostOf(t, 4)}, Trades: []execution.ImportedTrade{x}}
+	got := b.Match()
+	if diff := cmp.Diff([]string{"a?t:part"}, matchedAs(&got)); diff != "" {
+		t.Errorf("matched (-want +got):\n%s", diff)
 	}
 }
 

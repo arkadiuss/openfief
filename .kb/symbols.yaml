@@ -365131,6 +365131,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-hand-parts
       - type: implements
+        target: REQ-execution-hand-lost-part
+      - type: implements
         target: REQ-execution-hand-returned
   - id: SYM-gateway-execution-app-handbook-handbook-placed
     title: handBook.placed
@@ -367930,22 +367932,6 @@ symbols:
       kind: agent
       ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
       recorded_at: 2026-12-26T17:34:26.743Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-parts
-      - type: covered_by
-        target: TEST-execution-hand-lost
-      - type: implements
-        target: REQ-execution-hand-lost-part
-  - id: SYM-approval-execution-handlost-matching-mergedinto
-    title: matching.mergedInto
-    status: active
-    sourceFile: internal/execution/handlost.go
-    origin:
-      kind: agent
-      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
-      recorded_at: 2026-12-26T17:34:57.124Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -371192,3 +371178,77 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
+  - id: SYM-approval-execution-handlost-matching-maymerge
+    title: matching.mayMerge
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day on a lost part that comes back with some of the rest
+      recorded_at: 2026-12-26T23:54:44.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-app-handorders-oflost
+    title: ofLost
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day on a lost part that comes back with some of the rest
+      recorded_at: 2026-12-26T23:55:15.350Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-test-testmergedforlessthanthelostfill
+    title: TestMergedForLessThanTheLostFill
+    status: active
+    sourceFile: internal/execution/handlost_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day on a lost part that comes back with some of the rest
+      recorded_at: 2026-12-26T23:55:58.448Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-lost
+  - id: SYM-approval-cmd-core-handparts-test-testpartmergedwithmoreoftherest
+    title: TestPartMergedWithMoreOfTheRest
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day on a lost part that comes back with some of the rest
+      recorded_at: 2026-12-26T23:56:14.560Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testtwopartsmergedintoone
+    title: TestTwoPartsMergedIntoOne
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day on a lost part that comes back with some of the rest
+      recorded_at: 2026-12-26T23:56:29.665Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-fiefwaiting-test-testapartinamergedtransactionisntchanged
+    title: TestAPartInAMergedTransactionIsntChanged
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day on a lost part that comes back with some of the rest
+      recorded_at: 2026-12-26T23:56:47.645Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting

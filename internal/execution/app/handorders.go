@@ -87,12 +87,13 @@ type HandAnswer struct {
 
 	Account ledger.AccountID
 	Is      bool
-	// Lost says that the question was whether it is a fill that the import had lost
-	// (execution.HeldLost). A no then says nothing of the rest of the order.
+	// Lost says that the question was whether it is a fill that the import had lost, by itself or
+	// with more of the order (execution.HeldLost, execution.HeldMerged). A no then says nothing
+	// of whether it is another part of the order.
 	Lost bool
-	// InsteadOf is the lost transaction, a fill of the intent, that this one is under another
-	// name, by itself or with the rest of the order, empty for any other answer.
-	InsteadOf fiefs.FillID
+	// InsteadOf are the lost transactions, fills of the intent, that this one is under another
+	// name, by itself or with more of the order, none for any other answer.
+	InsteadOf []fiefs.FillID
 	Session   fiefsapp.OwnerSessionID
 	At        time.Time
 }
@@ -262,16 +263,21 @@ func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kern
 // transaction the import had lost (execution.HeldLost) is that one from then on, and no second
 // fill.
 //
-// One held as the lost fills and the rest of the order in one (execution.HeldMerged) is both: the
-// rest is booked for what the transaction has besides the lost ones. A no to execution.HeldLost
-// says only that it isn't the lost one, so it may be held next as a part of what is left.
+// One held as the lost fills and more of the order in one (execution.HeldMerged) is both: a fill
+// is booked for what the transaction has besides the lost ones. A no to either says only that it
+// isn't the lost ones, so it may be matched or held next as a part of what is left.
 //
 // why is what the owner was asked (Matched.Held). It fails with ErrNotHeld once the transaction
 // isn't held for the intent for that reason any more, but the same answer again changes nothing.
 func (h *HandOrders) Answer(ctx context.Context, m execution.HandMatch, why execution.HeldWhy, is bool, session fiefsapp.OwnerSessionID) (Matched, error) {
 	return h.onWord(ctx, "answering for a transaction", m.Intent, session, func(ctx context.Context, account ledger.AccountID) error {
-		return h.answered(ctx, &HandAnswer{HandMatch: m, Account: account, Is: is, Lost: why == execution.HeldLost, Session: session}, why)
+		return h.answered(ctx, &HandAnswer{HandMatch: m, Account: account, Is: is, Lost: ofLost(why), Session: session}, why)
 	})
+}
+
+// ofLost says whether a transaction held for the reason why may be fills that the import lost.
+func ofLost(why execution.HeldWhy) bool {
+	return why == execution.HeldLost || why == execution.HeldMerged
 }
 
 // Cancel ends an order the owner marked as placed, or what is left of one filled in parts, on their
@@ -455,7 +461,7 @@ func (h *HandOrders) take(ctx context.Context, b *handBook, a *HandAnswer, why e
 	if a.At, err = h.ledger.now(ctx); err != nil {
 		return err
 	}
-	if a.Is && (why == execution.HeldLost || why == execution.HeldMerged) {
+	if a.Is && ofLost(why) {
 		a.InsteadOf = b.lostLike(&a.HandMatch)
 	}
 	if err := h.store.KeepHandAnswer(ctx, a); err != nil {

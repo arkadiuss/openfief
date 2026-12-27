@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bf1b5671484
+  - type: specified_by
+    from: REQ-execution-hand-lost-part
+    to: SCEN-execution-hand-merged-in-part
+    created_at: 2026-12-26T23:54:23.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-768dd255b99d

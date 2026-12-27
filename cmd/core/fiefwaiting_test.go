@@ -370,6 +370,29 @@ func TestABookedTransactionThatTheImportChangesWaitsOnTheFiefsPage(t *testing.T)
 	wantWaiting(t, pages, "fief-1", says(costing("1000"), costing("1000")))
 }
 
+// TestAPartInAMergedTransactionIsntChanged has the import replace a booked part by one transaction
+// with the rest of the order, whose fee is in a currency the fief's books don't take: the owner says
+// yes, the rest is kept, and the page doesn't say that the part changed, as the run doesn't.
+func TestAPartInAMergedTransactionIsntChanged(t *testing.T) {
+	t.Parallel()
+	f := partBooked(t, 4)
+	fee, err := kernel.ParseCurrency("EUR")
+	noErr(t, "the currency", err)
+	tx, err := ledger.NewBuy(imported(t, "20", 3), f.in, quantity(10), zloty(t, "990"), kernel.NewMoney(kernel.NewDecimal(1, 0), fee))
+	noErr(t, "the purchase", err)
+	f.imported(t, tx)
+	f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldMerged})
+	f.answer(t, pair(t, "20"), true)
+	if again := f.match(t); len(again.Changed) != 0 {
+		t.Errorf("the run says that %+v changed", again.Changed)
+	}
+	got, err := f.byHand().Waiting(t.Context(), "fief-1")
+	noErr(t, "reading what waits", err)
+	if len(got.KeptFills) != 1 || len(got.Changed) != 0 {
+		t.Errorf("what waits is %+v, want the kept rest alone", got)
+	}
+}
+
 // TestATransactionBookedOutsideTheFiefIsntItsPages has the import lose a transaction that the owner
 // said isn't the fief's: the fief's books don't rest on it.
 func TestATransactionBookedOutsideTheFiefIsntItsPages(t *testing.T) {

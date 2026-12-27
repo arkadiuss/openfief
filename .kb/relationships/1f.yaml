@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb4f88769722
+  - type: verified_by
+    from: SCEN-execution-hand-merged-in-part
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T23:54:16.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9048b8f9d86d
+  - type: verified_by
+    from: SCEN-execution-hand-merged-in-part
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-26T23:54:16.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc35ca3d11a1

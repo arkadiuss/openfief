@@ -103,8 +103,8 @@ const (
 	// HeldLost: the intent's fill is gone from the import, and it may be that one, or a part of
 	// it, under another name.
 	HeldLost HeldWhy = "lost"
-	// HeldMerged: the import lost fills of the intent and has one trade of their units and of what
-	// was left of the order together. It may be all of them.
+	// HeldMerged: the import lost fills of the intent and has a trade of more units than theirs, but
+	// no more than theirs and what is left of the order. It may be them and more of the order.
 	HeldMerged HeldWhy = "merged"
 )
 
@@ -126,7 +126,7 @@ func HeldWhys() []HeldWhy {
 // aren't compared: they are the institution's, and the fill is booked under the intent's own
 // instrument.
 //
-// A trade that may be a fill the import lost is held for that intent (returned, mergedInto), and
+// A trade that may be a fill the import lost is held for that intent (returned, mayMerge), and
 // until the owner has answered none is matched to its order, or to another that may be of it.
 //
 // Any other trade of an order's instrument and side, dated on or after the first day the order can

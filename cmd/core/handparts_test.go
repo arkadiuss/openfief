@@ -353,6 +353,82 @@ func TestPartsMergedIntoOne(t *testing.T) {
 	}
 }
 
+// TestPartMergedWithMoreOfTheRest has the import replace a booked part of four units by one
+// transaction of more, but not of all ten: it is asked about as both, a yes books only what it has
+// besides the part, and a no says nothing of whether it is another part. While nothing is lost,
+// the same transaction is no such question.
+func TestPartMergedWithMoreOfTheRest(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		units int64
+		is    bool
+		want  string
+		asks  map[string]execution.HeldWhy
+	}{
+		"seven units, yes":       {7, true, "routed partially_filled 4 at 99 fee 1, 3 at 99 fee 1", map[string]execution.HeldWhy{}},
+		"seven units, no":        {7, false, "routed partially_filled 4 at 99 fee 1", map[string]execution.HeldWhy{"20": execution.HeldMoreUnits}},
+		"units of the rest, yes": {6, true, "routed partially_filled 4 at 99 fee 1, 2 at 99 fee 1", map[string]execution.HeldWhy{}},
+		"units of the rest, no":  {6, false, "routed committed 4 at 99 fee 1, 6 at 99 fee 1", map[string]execution.HeldWhy{}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := partBooked(t, 4)
+			tx, err := ledger.NewBuy(imported(t, "20", 3), f.in, quantity(tt.units), zloty(t, strconv.FormatInt(99*tt.units, 10)), zloty(t, map[bool]string{true: "2", false: "1"}[tt.is]))
+			noErr(t, "the purchase", err)
+			f.imported(t, tx)
+			f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldMerged})
+			f.want(t, "buy-1", "routed partially_filled 4 at 99 fee 1")
+			for range 2 {
+				_, err := f.hand.Answer(t.Context(), pair(t, "20"), execution.HeldMerged, tt.is, ownerSessionID)
+				noErr(t, "answering", err)
+				f.asks(t, tt.asks)
+				f.want(t, "buy-1", tt.want)
+			}
+			f.told(t, "by_hand.import_changed", 1)
+			f.state(t, "fief-1", fiefs.StateActive)
+		})
+	}
+	t.Run("nothing lost", func(t *testing.T) {
+		t.Parallel()
+		f := inParts(t)
+		f.buys(t, 3, 7, []int64{4})
+		f.match(t)
+		f.answer(t, first(t), true)
+		f.buys(t, 3, 20, []int64{6})
+		f.asks(t, map[string]execution.HeldWhy{})
+		f.want(t, "buy-1", "routed committed 4 at 99 fee 1, 6 at 99 fee 1")
+	})
+}
+
+// TestTwoPartsMergedIntoOne has the import replace two booked parts by one transaction, with the
+// rest of the order and without: once the owner said yes, they aren't told that it changed.
+func TestTwoPartsMergedIntoOne(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		units int64
+		why   execution.HeldWhy
+		fills string
+	}{"with the rest": {10, execution.HeldMerged, "3 3 10"}, "without": {7, execution.HeldLost, "2 2 7"}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := partBooked(t, 4)
+			f.buys(t, 3, 28, []int64{3})
+			f.asks(t, map[string]execution.HeldWhy{"28": execution.HeldLost})
+			_, err := f.hand.Answer(t.Context(), pair(t, "28"), execution.HeldLost, false, ownerSessionID)
+			noErr(t, "answering", err)
+			f.answer(t, pair(t, "28"), true)
+			f.gone(t, "28")
+			f.buys(t, 3, 20, []int64{tt.units})
+			f.asks(t, map[string]execution.HeldWhy{"20": tt.why})
+			f.told(t, "by_hand.import_changed", 2)
+			f.answer(t, pair(t, "20"), true)
+			f.fills(t, tt.fills)
+			f.asks(t, map[string]execution.HeldWhy{})
+			f.told(t, "by_hand.import_changed", 2)
+		})
+	}
+}
+
 // TestTheRestIsToldOfAgain checks that the owner is told once more that an order isn't in the
 // import in full, after a part of it was booked since they were told first.
 func TestTheRestIsToldOfAgain(t *testing.T) {

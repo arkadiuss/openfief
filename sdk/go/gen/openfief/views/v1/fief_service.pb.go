@@ -883,7 +883,7 @@ const (
 	// It was paid in another currency than the order's.
 	FiefHeldReason_FIEF_HELD_REASON_OTHER_CURRENCY FiefHeldReason = 11
 	// Transactions that filled a part of the order are gone from the import, and
-	// it may be them and the rest of the order in one.
+	// it may be them and more of the order in one.
 	FiefHeldReason_FIEF_HELD_REASON_MERGED FiefHeldReason = 12
 )
 

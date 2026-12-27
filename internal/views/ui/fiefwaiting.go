@@ -260,7 +260,7 @@ func heldWords(r viewsv1.FiefHeldReason) string {
 		viewsv1.FiefHeldReason_FIEF_HELD_REASON_PART_OTHER_DAY:  "It may be a part of the order, but it is on another day than you said.",
 		viewsv1.FiefHeldReason_FIEF_HELD_REASON_MORE_UNITS:      "It has more units than the order.",
 		viewsv1.FiefHeldReason_FIEF_HELD_REASON_OTHER_CURRENCY:  "It was paid in another currency than the order's.",
-		viewsv1.FiefHeldReason_FIEF_HELD_REASON_MERGED:          "Transactions that filled a part of the order are gone from the import. It may be them and the rest of the order in one.",
+		viewsv1.FiefHeldReason_FIEF_HELD_REASON_MERGED:          "Transactions that filled a part of the order are gone from the import. It may be them and more of the order in one.",
 		viewsv1.FiefHeldReason_FIEF_HELD_REASON_WAITING:         "It fits an order that you haven't marked as placed.",
 		viewsv1.FiefHeldReason_FIEF_HELD_REASON_SEVERAL:         "It fits the order, and may be another one's too.",
 		viewsv1.FiefHeldReason_FIEF_HELD_REASON_PAST_LIMIT:      "It fits the order, but its price is past the limit.",

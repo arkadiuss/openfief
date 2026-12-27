@@ -26,10 +26,18 @@ func (m *matching) returned(trades []ImportedTrade, lost []LostTrade) []HeldTrad
 			t := &may[j]
 			out = append(out, HeldTrade{HandMatch{was.Intent, t.ID}, HeldLost, was.Trade.Instrument.Symbol, t.Instrument.Symbol})
 		}
+		whole := slices.ContainsFunc(may, func(t ImportedTrade) bool { return t.Quantity.Equal(was.Trade.Quantity) }) || len(was.fillByFill(may)) > 0
 		for j := range trades {
-			if t := &trades[j]; m.mergedInto(t, was) {
-				out = append(out, HeldTrade{HandMatch{was.Intent, t.ID}, HeldMerged, was.Trade.Instrument.Symbol, t.Instrument.Symbol})
+			t := &trades[j]
+			if !m.mayMerge(t, was, whole) {
+				continue
 			}
+			if _, ok := was.Rest(t); !ok {
+				// What of it would be the rest can't be told, so only the owner can say what it is.
+				m.unsure = append(m.unsure, was.Intent)
+				continue
+			}
+			out = append(out, HeldTrade{HandMatch{was.Intent, t.ID}, HeldMerged, was.Trade.Instrument.Symbol, t.Instrument.Symbol})
 		}
 	}
 	for i := range out {
@@ -68,14 +76,17 @@ func (m *matching) lostOnes(trades []ImportedTrade, was *LostTrade) []ImportedTr
 	return may
 }
 
-// mergedInto says whether t may be the lost fills of was and the rest of their order in one.
-func (m *matching) mergedInto(t *ImportedTrade, was *LostTrade) bool {
+// mayMerge says whether t may be the lost fills of was and more of their order in one: it has more
+// units than they, and no more than they and what is left of the order. While another trade is
+// like the lost ones (whole), one that has no more than what is left is a part of its own.
+func (m *matching) mayMerge(t *ImportedTrade, was *LostTrade, whole bool) bool {
 	i := slices.IndexFunc(m.orders, func(o HandOrder) bool { return o.Intent == was.Intent && !o.Ended })
-	if i < 0 || m.denies(HandMatch{was.Intent, t.ID}) {
+	if i < 0 || m.denies(HandMatch{was.Intent, t.ID}) || t.Quantity.Cmp(was.Trade.Quantity) <= 0 {
 		return false
 	}
-	rest, ok := was.Rest(t)
-	return ok && rest.Quantity.Equal(m.orders[i].Quantity)
+	units, left := was.Trade, m.orders[i].Quantity
+	units.Quantity = t.Quantity
+	return t.MayBe(&units) && t.Quantity.Cmp(was.Trade.Quantity.Add(left)) <= 0 && (!whole || t.Quantity.Cmp(left) > 0)
 }
 
 // Rest returns what t has besides the lost fills, if it may be them and more: a trade of the units

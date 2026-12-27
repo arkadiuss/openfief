@@ -27,7 +27,7 @@ func (s *Store) HeldTransactions(ctx context.Context, fief fiefs.ID) ([]app.Held
 			WHERE i.fief_id = $1 AND h.kind = 'by_hand.held' ORDER BY h.intent_id, h.trade_id, h.seq DESC) t
 		WHERE t.says <> '' AND NOT EXISTS (
 			SELECT FROM execution.hand_answer a
-			WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = t.intent_id AND (NOT a.lost OR t.says = 'lost'))
+			WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = t.intent_id AND (NOT a.lost OR t.says IN ('lost', 'merged')))
 		ORDER BY t.intent_id, t.trade_id`, func(row pgx.CollectableRow) (app.HeldTransaction, error) {
 		var h app.HeldTransaction
 		err := row.Scan(&h.Intent, &h.Trade, &h.Why)
