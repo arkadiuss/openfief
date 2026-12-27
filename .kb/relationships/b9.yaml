@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00f5bff8bf48
+  - type: covered_by
+    from: SYM-m1-identity-revocation-revocationorder
+    to: TEST-identity-revocation-order
+    created_at: 2026-12-27T09:00:59.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92f5957d85a5
+  - type: implements
+    from: SYM-m1-identity-revocation-revocationorder
+    to: REQ-identity-revocation-signature
+    created_at: 2026-12-27T09:00:59.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c99ead1baac6

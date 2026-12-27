@@ -320,7 +320,7 @@ func TestAnsweredFillHoldsNothingBack(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	kept := f.ofTwo(t)
-	_, err := f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+	_, err := f.ledger.Revoke(t.Context(), revoking("fief-1"))
 	noErr(t, "revoking", err)
 	if _, err = f.ledger.HandOver(t.Context(), "fief-1"); !errors.Is(err, executionapp.ErrFillKept) {
 		t.Errorf("handing over: %v, want ErrFillKept", err)

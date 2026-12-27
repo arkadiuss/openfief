@@ -34,7 +34,13 @@ func (*Ceremonies) FinishKill(origin identity.Origin, owner *identity.Person, pa
 	return finishEvidence(origin, owner, passkeys, order, nonce, credentialJSON)
 }
 
-// challenged is what the owner signs, a request for an approval or a kill.
+// FinishRevocation implements app.Ceremonies: FinishApproval for the revoking of a fief, with
+// VerifyRevocation.
+func (*Ceremonies) FinishRevocation(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.RevocationOrder, nonce, credentialJSON []byte) (app.Assertion, identity.ApprovalSignature, error) {
+	return finishEvidence(origin, owner, passkeys, order, nonce, credentialJSON)
+}
+
+// challenged is what the owner signs: a request for an approval, a kill or a revocation.
 type challenged interface {
 	Challenge(nonce []byte) ([]byte, error)
 }
@@ -83,8 +89,16 @@ func VerifyKill(order *identity.KillOrder, sig *identity.ApprovalSignature) erro
 	return verifyEvidence(order, sig)
 }
 
-// errOtherOrigin reports a signature made on another origin than the kill names.
-var errOtherOrigin = errors.New("the kill was signed on another origin")
+// VerifyRevocation is VerifyKill for the signature kept with a revoked fief (D-239).
+func VerifyRevocation(order *identity.RevocationOrder, sig *identity.ApprovalSignature) error {
+	if order.Origin != sig.Origin {
+		return refused(errOtherOrigin)
+	}
+	return verifyEvidence(order, sig)
+}
+
+// errOtherOrigin reports a signature made on another origin than what was signed names.
+var errOtherOrigin = errors.New("it was signed on another origin")
 
 // verifyEvidence is VerifyApproval for anything the owner signs that keeps its evidence.
 func verifyEvidence(what challenged, sig *identity.ApprovalSignature) error {

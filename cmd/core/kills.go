@@ -355,14 +355,17 @@ func signedKillOf(s *identityapp.SignedKill) (*fiefsapp.SignedKill, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &fiefsapp.SignedKill{
-		Scope: scope,
-		Signature: fiefsapp.KillSignature{
-			Session: fiefsapp.OwnerSessionID(s.Order.Session), Origin: s.Order.Origin.String(), ExpiresAt: s.Order.ExpiresAt,
-			Nonce: s.Signature.Nonce, CredentialID: s.Signature.CredentialID, PublicKey: s.Signature.PublicKey,
-			AuthenticatorData: s.Signature.AuthenticatorData, ClientDataJSON: s.Signature.ClientDataJSON, Assertion: s.Signature.Signature,
-		},
-	}, nil
+	return &fiefsapp.SignedKill{Scope: scope, Signature: ownerSignature(s.Order.Session, s.Order.ExpiresAt, &s.Signature)}, nil
+}
+
+// ownerSignature returns the evidence s of what the owner signed in the session until expires, for
+// the contexts that keep it with what it did.
+func ownerSignature(session identity.SessionID, expires time.Time, s *identity.ApprovalSignature) fiefsapp.OwnerSignature {
+	return fiefsapp.OwnerSignature{
+		Session: fiefsapp.OwnerSessionID(session), Origin: s.Origin.String(), ExpiresAt: expires,
+		Nonce: s.Nonce, CredentialID: s.CredentialID, PublicKey: s.PublicKey,
+		AuthenticatorData: s.AuthenticatorData, ClientDataJSON: s.ClientDataJSON, Assertion: s.Signature,
+	}
 }
 
 // fiefsScope returns s as the fiefs context has it, whose empty scope is every agent. So a kind it

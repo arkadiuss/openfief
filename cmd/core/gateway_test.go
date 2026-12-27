@@ -538,7 +538,7 @@ func (f *gatewayFixture) halts() map[string]func(context.Context) error {
 			return err
 		},
 		"revoke": func(ctx context.Context) error {
-			_, err := f.gateway.Revoke(ctx, "fief-1", ownerSessionID)
+			_, err := f.gateway.Revoke(ctx, revoking("fief-1"))
 			return err //nolint:wrapcheck // the test reads the gateway's own error
 		},
 		"ledger kill": func(ctx context.Context) error {

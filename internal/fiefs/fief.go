@@ -387,7 +387,8 @@ func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, Toppe
 // (SellAll) sells from it. Once every order is confirmed done and
 // no reservation is left, HandOver passes its holdings to the owner, outside
 // any fief. Only the owner revokes, as by, whom the audit entry names (D-250):
-// it fails with ErrOwnerNeeded without them, and needs no passkey approval.
+// it fails with ErrOwnerNeeded without them. The store keeps a revoke only with
+// the owner's passkey signature of it (D-239, app.SignedRevocation).
 func (f *Fief) Revoke(by OwnerActor) (Fief, error) {
 	if err := by.check(); err != nil {
 		return Fief{}, err

@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cafddcf92985
+  - type: executable_for
+    from: SYM-m1-identity-revocation-test-testrevocationorderrefused
+    to: TEST-identity-revocation-order
+    created_at: 2026-12-27T09:00:50.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a83ae74a2b64

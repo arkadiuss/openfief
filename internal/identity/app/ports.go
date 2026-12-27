@@ -171,11 +171,23 @@ type SessionStore interface {
 	HoldSession(ctx context.Context, id identity.SessionID) error
 }
 
+// OwnerSignatures finishes the signatures of what the owner does at once with their passkey, with
+// no request that waits. Both are begun with Ceremonies.BeginSignature.
+type OwnerSignatures interface {
+	// FinishKill is FinishApproval for a kill, begun with BeginSignature and the challenge of
+	// order with nonce (identity.KillOrder.Challenge).
+	FinishKill(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.KillOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
+	// FinishRevocation is FinishKill for the revoking of a fief (identity.RevocationOrder.Challenge).
+	FinishRevocation(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.RevocationOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
+}
+
 // Ceremonies runs the WebAuthn side of passkey ceremonies for one origin at
 // a time (D-26, D-29: a vetted library, no home-grown cryptography).
 // *identity/webauthn.Ceremonies implements it. Every error from a Finish
 // method that a bad credential causes wraps ErrCredentialRefused.
 type Ceremonies interface {
+	OwnerSignatures
+
 	// BeginRegistration returns the creation options for the browser and
 	// the state to keep, for person on origin's host, excluding the passkeys
 	// the person has there already.
@@ -202,9 +214,6 @@ type Ceremonies interface {
 	// VerifyApproval verifies stored evidence again: it returns nil when sig
 	// is a signature of request.
 	VerifyApproval(request *identity.ApprovalRequest, sig *identity.ApprovalSignature) error
-	// FinishKill is FinishApproval for a kill, begun with BeginSignature and the challenge of
-	// order with nonce (identity.KillOrder.Challenge).
-	FinishKill(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.KillOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
 	// BeginSignature returns the request options for one of passkeys, the
 	// owner's on origin's host, to sign challenge with the user verified. There
 	// is no state to keep: the finish step gets the challenge again.

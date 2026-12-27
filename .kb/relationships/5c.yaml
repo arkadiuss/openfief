@@ -1784,3 +1784,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87cdd58c87f1
+  - type: covered_by
+    from: SYM-m1-identity-webauthn-approval-verifyrevocation
+    to: TEST-identity-revocation-evidence
+    created_at: 2026-12-27T09:05:37.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49f5e9a403c3
+  - type: implements
+    from: SYM-m1-identity-webauthn-approval-verifyrevocation
+    to: REQ-identity-revocation-signature
+    created_at: 2026-12-27T09:05:37.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc2a83ca5bc5

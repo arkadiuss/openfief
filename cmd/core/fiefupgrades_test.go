@@ -103,7 +103,7 @@ func TestAnUpgradeOfAFiefsAgentIsTold(t *testing.T) {
 	f.agents.records[0].UID = "uid-two"
 	f.runs(one)
 	f.upgraded(t, "with another install", 2, three)
-	_, err := f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+	_, err := f.ledger.Revoke(t.Context(), revoking("fief-1"))
 	noErr(t, "revoking", err)
 	if got, err := f.pages().Fief(t.Context(), "fief-1"); err != nil || got.AgentImage != "" {
 		t.Errorf("once it is over the page says the agent runs %q, %v, want nothing", got.AgentImage, err)

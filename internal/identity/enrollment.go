@@ -214,6 +214,8 @@ const (
 	CeremonyLinkSignature
 	// CeremonyKillSignature signs one kill (KillOrder, D-275).
 	CeremonyKillSignature
+	// CeremonyRevocationSignature signs the revoking of one fief (RevocationOrder, D-239).
+	CeremonyRevocationSignature
 )
 
 // String returns the kind's name, such as "registration".
@@ -235,6 +237,8 @@ func (k CeremonyKind) String() string {
 		return "link-signature"
 	case CeremonyKillSignature:
 		return "kill-signature"
+	case CeremonyRevocationSignature:
+		return "revocation-signature"
 	}
 	return fmt.Sprintf("CeremonyKind(%d)", int(k))
 }
@@ -244,6 +248,7 @@ func ParseCeremonyKind(s string) (CeremonyKind, error) {
 	for _, k := range []CeremonyKind{
 		CeremonyRegistration, CeremonyLogin, CeremonyPasskeyCheck,
 		CeremonyPasskeyEnrollment, CeremonyPasskeySignature, CeremonyLinkSignature, CeremonyApproval, CeremonyKillSignature,
+		CeremonyRevocationSignature,
 	} {
 		if s == k.String() {
 			return k, nil
@@ -261,14 +266,14 @@ type Ceremony struct {
 	Origin Origin
 	// State is the WebAuthn library's ceremony state, opaque here. A
 	// signature's is what is signed and the nonce of its challenge, which the
-	// finish step makes again (PasskeyEnrollment, LinkIssue, KillOrder), and an approval's
+	// finish step makes again (PasskeyEnrollment, LinkIssue, KillOrder, RevocationOrder), and an approval's
 	// the nonce alone: the request is stored (ApprovalRequest.Challenge).
 	State []byte
 	// EnrollmentCode is the code a registration began with; empty for any
 	// other ceremony.
 	EnrollmentCode EnrollmentCodeID
 	// Session is the owner session that adds a passkey, issues a link,
-	// approves a request or kills, the only one that may finish the ceremony; empty
+	// approves a request, kills or revokes, the only one that may finish the ceremony; empty
 	// otherwise.
 	Session SessionID
 	// Approval is the request an approval's ceremony signs; empty otherwise.

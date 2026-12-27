@@ -33,11 +33,11 @@ func (u Unlogged) MarshalText() ([]byte, error) { return []byte(u.String()), nil
 // kept with the kill, so that it can be verified again.
 type SignedKill struct {
 	Scope     Scope
-	Signature KillSignature
+	Signature OwnerSignature
 }
 
-// KillSignature is the evidence that the owner signed a kill.
-type KillSignature struct {
+// OwnerSignature is the evidence that the owner signed a kill, or the revoking of a fief.
+type OwnerSignature struct {
 	// Session is the owner's session it was signed in, and Origin where.
 	Session OwnerSessionID
 	Origin  string
@@ -63,16 +63,20 @@ func (k *SignedKill) Check() error {
 	if err := k.Scope.Check(); err != nil {
 		return err
 	}
-	s := &k.Signature
+	return k.Signature.check(ErrKillUnsigned)
+}
+
+// check fails with unsigned when the signature lacks a part.
+func (s *OwnerSignature) check(unsigned error) error {
 	if _, err := s.Session.Actor(); err != nil {
-		return fmt.Errorf("%w: %w", ErrKillUnsigned, err)
+		return fmt.Errorf("%w: %w", unsigned, err)
 	}
 	if s.Origin == "" || s.ExpiresAt.IsZero() {
-		return ErrKillUnsigned
+		return unsigned
 	}
 	for _, part := range []Unlogged{s.Nonce, s.CredentialID, s.PublicKey, s.AuthenticatorData, s.ClientDataJSON, s.Assertion} {
 		if len(part) == 0 {
-			return ErrKillUnsigned
+			return unsigned
 		}
 	}
 	return nil

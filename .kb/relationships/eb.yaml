@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28c39cd41329
+  - type: executable_for
+    from: SYM-m1-identity-webauthn-revocation-test-testverifyrevocation
+    to: TEST-identity-revocation-evidence
+    created_at: 2026-12-27T09:05:45.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df40337bb186

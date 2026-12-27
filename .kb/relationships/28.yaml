@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8a023e4eb90
+  - type: specified_by
+    from: REQ-identity-revocation-signature
+    to: SCEN-identity-revocation-signature
+    created_at: 2026-12-27T08:54:25.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74a4e11bd13d
+  - type: constrains
+    from: REQ-identity-revocation-signature
+    to: FACT-SUBJECT-IDENTITY-REVOCATION-SIGNATURE
+    created_at: 2026-12-27T08:54:25.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f287b4b1af9d

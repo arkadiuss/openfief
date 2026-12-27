@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2bd4e4fc3d0
+  - type: covered_by
+    from: SYM-m1-identity-revocation-revocationorder-validatefief
+    to: TEST-identity-revocation-order
+    created_at: 2026-12-27T09:01:07.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b984ae5484a9
+  - type: implements
+    from: SYM-m1-identity-revocation-revocationorder-validatefief
+    to: REQ-identity-revocation-signature
+    created_at: 2026-12-27T09:01:07.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2e861fc08e1

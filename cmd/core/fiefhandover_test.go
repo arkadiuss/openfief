@@ -22,7 +22,7 @@ func TestARevokedFiefHandsOverOnceItsOrdersAreDone(t *testing.T) {
 	}
 	order := f.place(t, "busy", "open", execution.SideBuy, 1)
 	for _, id := range []fiefs.ID{"busy", "done"} {
-		_, err := f.ledger.Revoke(t.Context(), id, ownerSessionID)
+		_, err := f.ledger.Revoke(t.Context(), revoking(id))
 		noErr(t, "revoking", err)
 	}
 	wantHeld := func(when string, want map[fiefs.ID]bool) {

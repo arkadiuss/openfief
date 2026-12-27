@@ -127,7 +127,30 @@ type Change struct {
 	// value. Only a fill is stored without it: its sweep waits for its value
 	// (Fiefs.ValueFlow), since a fill never waits for a valuation.
 	Value *FlowValue
-	At    time.Time
+	// Revocation is the owner's signature of a change that revokes the fief. The store keeps it
+	// with the fief, and refuses such a change without one with ErrRevocationUnsigned.
+	Revocation *SignedRevocation
+	At         time.Time
+}
+
+// CheckRevocation fails with ErrRevocationUnsigned for a change that revokes the fief without the
+// owner's signature of just that.
+func (c *Change) CheckRevocation() error {
+	if !c.revokes() {
+		return nil
+	}
+	if err := c.Revocation.Check(); err != nil {
+		return err
+	}
+	if c.Revocation.Fief != c.Next.ID {
+		return ErrRevocationUnsigned
+	}
+	return nil
+}
+
+// revokes says whether the change withdraws the fief's authority for good.
+func (c *Change) revokes() bool {
+	return c.Next.State == fiefs.StateRevoked && c.Was.Fief.State != fiefs.StateRevoked
 }
 
 // Decision is a decision on a fief's mode, settings or lease: which, on what

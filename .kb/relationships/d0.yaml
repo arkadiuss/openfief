@@ -1679,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3baac81b6790
+  - type: covered_by
+    from: SYM-m1-fiefs-app-signedrevocations-signedrevocation
+    to: TEST-fiefs-signed-revocation
+    created_at: 2026-12-27T08:58:51.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70c64f971b2f
+  - type: implements
+    from: SYM-m1-fiefs-app-signedrevocations-signedrevocation
+    to: REQ-fiefs-revocation-signed
+    created_at: 2026-12-27T08:58:51.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7491c09cc141

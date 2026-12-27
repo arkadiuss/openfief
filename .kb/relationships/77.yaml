@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e6ee2304084
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrevoking-test-testtheownerssignaturerevokes
+    to: TEST-core-owner-revokes
+    created_at: 2026-12-27T08:57:36.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2624839a89e

@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c59cc804b066
+  - type: covered_by
+    from: SYM-m1-cmd-core-kills-ownersignature
+    to: TEST-core-owner-revokes
+    created_at: 2026-12-27T08:57:53.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72b91b298b57
+  - type: implements
+    from: SYM-m1-cmd-core-kills-ownersignature
+    to: REQ-fiefs-revocation-signed
+    created_at: 2026-12-27T08:57:53.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c08ca05c80a3

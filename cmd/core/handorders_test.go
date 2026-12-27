@@ -183,7 +183,7 @@ func TestManualModeFromIntentToFill(t *testing.T) {
 	if by := one[string](t, f.ledgerFixture, "SELECT session_id || ' ' || placed_on FROM execution.placed_by_hand"); by != string(ownerSessionID)+" 2026-03-02" {
 		t.Errorf("it was marked by %s, want the owner's session and the day", by)
 	}
-	_, err := f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+	_, err := f.ledger.Revoke(t.Context(), revoking("fief-1"))
 	noErr(t, "revoking", err)
 	_, err = f.ledger.HandOver(t.Context(), "fief-1")
 	noErr(t, "handing over", err)

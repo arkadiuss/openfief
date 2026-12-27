@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40023dd4a87c
+  - type: covered_by
+    from: SYM-m1-identity-app-ports-ownersignatures
+    to: TEST-identity-revocation-signature
+    created_at: 2026-12-27T08:59:21.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6986c7e3a7e9
+  - type: implements
+    from: SYM-m1-identity-app-ports-ownersignatures
+    to: REQ-identity-revocation-signature
+    created_at: 2026-12-27T08:59:21.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65d89dfcc313
