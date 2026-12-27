@@ -295,7 +295,7 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 	}
 	out["clear a kill"] = func(t *testing.T, f *ledgerFixture) change {
 		t.Helper()
-		_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
+		_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
 		noErr(t, "killing", err)
 		kill, by := f.newest(t, fiefsapp.Scope{}).ID, newApproval()
 		return func(ctx context.Context) error { return f.ledger.ClearKill(ctx, fiefsapp.Scope{}, kill, by) }

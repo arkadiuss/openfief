@@ -1910,3 +1910,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a823359518e8
+  - type: covered_by
+    from: SYM-m1-cmd-core-kills-killswitch-sleevenames
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:56:00.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-079d3763ed37
+  - type: implements
+    from: SYM-m1-cmd-core-kills-killswitch-sleevenames
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T18:56:00.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a77f2ba60bb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-getscope
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:14:12.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bdbee4c2d36
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-getscope
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:14:12.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c9a0e519a10

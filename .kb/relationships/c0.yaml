@@ -1595,3 +1595,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02cfacbdf1d0
+  - type: executable_for
+    from: SYM-m1-identity-app-killsignature-test-testaverifiedkillgoesonwithoutthedatabase
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:09:05.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9416f1d23d62
+  - type: executable_for
+    from: SYM-m1-identity-kill-test-killorder
+    to: TEST-identity-kill-order
+    created_at: 2026-12-26T19:11:17.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9abe79155c
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-fakes-test-fakekills-called
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:39:53.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6312fd07247
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-test-testarefusedkillstopsnothing
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:46:46.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b32cc1bd9ef6

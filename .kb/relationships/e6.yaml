@@ -1896,3 +1896,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3fbc2878a1f
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownerkills-test-ownersigned
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:58:15.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93ed53611c54
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killfief-reset
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:54:16.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86ec8b6781be
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killfief-reset
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:54:17.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2025aa1eccc

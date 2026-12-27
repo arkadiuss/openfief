@@ -262,7 +262,7 @@ func TestNoReactivationWithoutRules(t *testing.T) {
 	f := newRuledFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	scope := fiefsapp.Scope{Agent: "agent-1"}
-	_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, scope)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	by := newApproval()
@@ -290,7 +290,7 @@ func TestReactivationBringsRules(t *testing.T) {
 	f := newRuledFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	scope := fiefsapp.Scope{Agent: "agent-1"}
-	_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, scope)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	f.changeRuleSets(t, "UPDATE fiefs.rule_set SET isins = '{nonsense}'")

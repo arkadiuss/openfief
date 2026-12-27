@@ -4,10 +4,10 @@
   "sourceFile": "plugins/ui/main.go",
   "symbol": "newHandler",
   "verdict": "keeps",
-  "note": "Keeps: the built-in UI still ships as the default view plugin; the only change is that its handler is given the pages for the kinds of approval the core can serve. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the built-in UI still ships as the default view plugin; its handler also gets the client of the core's kill service, beside the pages for the approvals the core can serve. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ecf0d99e061995859065836be190afe9726a21751e10f52d98e2fb7702410965",
-  "codeHash": "sha256:04f11aabe5b5f0a084bd2d49262e887b719743082ca5ef09f0513b4e66a998e7",
+  "codeHash": "sha256:343e79fa0716618f42269a74d36483a3447139869b1b17840f852f4e2cf17122",
   "startLine": 118,
-  "endLine": 168,
-  "recordedAt": "2026-12-26T17:01:16.402Z"
+  "endLine": 169,
+  "recordedAt": "2026-12-27T01:41:46.186Z"
 }

@@ -51,8 +51,8 @@ func crossings() map[string]crossing {
 		"a kill": {before: fiefs.StateProposed, over: fiefs.StateSuspended, do: func(t *testing.T, w *fiefApprovalWorld, _ *movingCluster) func() error {
 			t.Helper()
 			return func() error {
-				_, err := w.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
-				return err //nolint:wrapcheck // the test reads the ledger's own error
+				_, err := ownerKills(t.Context(), w.ledger, fiefsapp.Scope{Agent: "agent-1"})
+				return err
 			}
 		}},
 		"the passkey's removal": {before: fiefs.StateProposed, over: fiefs.StateActive, do: func(t *testing.T, w *fiefApprovalWorld, _ *movingCluster) func() error {

@@ -202,6 +202,9 @@ type Ceremonies interface {
 	// VerifyApproval verifies stored evidence again: it returns nil when sig
 	// is a signature of request.
 	VerifyApproval(request *identity.ApprovalRequest, sig *identity.ApprovalSignature) error
+	// FinishKill is FinishApproval for a kill, begun with BeginSignature and the challenge of
+	// order with nonce (identity.KillOrder.Challenge).
+	FinishKill(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.KillOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
 	// BeginSignature returns the request options for one of passkeys, the
 	// owner's on origin's host, to sign challenge with the user verified. There
 	// is no state to keep: the finish step gets the challenge again.

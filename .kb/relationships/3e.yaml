@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e151f08a8080
+  - type: covered_by
+    from: SYM-m1-cmd-core-kills-killswitch-failed
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:56:56.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03612c782759
+  - type: implements
+    from: SYM-m1-cmd-core-kills-killswitch-failed
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T18:56:56.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53d9397d92fd
+  - type: covered_by
+    from: SYM-m1-execution-app-cancelling-ondatabase
+    to: TEST-core-kills-in-time
+    created_at: 2026-12-27T00:24:03.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d299bae6456d
+  - type: implements
+    from: SYM-m1-execution-app-cancelling-ondatabase
+    to: REQ-execution-kill-in-time
+    created_at: 2026-12-27T00:24:03.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ec3bec2827

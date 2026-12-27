@@ -149,9 +149,11 @@ type Kills interface {
 	CountKills(ctx context.Context, fief fiefs.ID) (int, error)
 	// StandingKills returns every kill not cleared, oldest first.
 	StandingKills(ctx context.Context) ([]StandingKill, error)
-	// RecordKill stores a new kill of the scope. It takes no lock another change may
-	// hold.
-	RecordKill(ctx context.Context, scope Scope) (KillID, error)
+	// RecordKill stores a new kill with its signature, and says whether it did: false for one
+	// whose signature a kill is stored with already, whose ID it returns. So a signature kills
+	// once (D-275). It fails with ErrKillUnsigned for one without, and takes no lock another
+	// change may hold.
+	RecordKill(ctx context.Context, k *SignedKill) (KillID, bool, error)
 	// TellKill records that the kill's event is in the outbox, and says whether it
 	// wasn't before.
 	TellKill(ctx context.Context, id KillID) (bool, error)

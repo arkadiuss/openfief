@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c04f3d9970b
+  - type: covered_by
+    from: SYM-m1-execution-app-killsonly-nomoney-connection
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T19:00:11.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7224d09aadf3
+  - type: implements
+    from: SYM-m1-execution-app-killsonly-nomoney-connection
+    to: REQ-execution-kill-trading-off
+    created_at: 2026-12-26T19:00:11.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dff10a477e76

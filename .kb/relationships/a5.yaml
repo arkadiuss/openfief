@@ -1728,3 +1728,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc5f7e6507cc
+  - type: executable_for
+    from: SYM-m1-identity-app-killsignature-test-handedin
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:08:06.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b1137e400f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killoutcome-enumdescriptor
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:31:14.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37dd3308e6ff
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killoutcome-enumdescriptor
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:31:14.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67d6d29fc2dc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrequest-getorigin
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:10:06.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1137a530b2d1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrequest-getorigin
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:10:06.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22715a05a870

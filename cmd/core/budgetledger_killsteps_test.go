@@ -60,7 +60,7 @@ func TestStuckFiefHoldsUpNoOther(t *testing.T) {
 			letGo := f.holdRow(t, "a-stuck")
 			ctx, cancel := context.WithTimeout(t.Context(), time.Millisecond)
 			defer cancel()
-			out, err := f.ledger.Kill(ctx, scope, ownerSessionID)
+			out, err := ownerKills(ctx, f.ledger, scope)
 			if err == nil || out["a-stuck"].Fief != "" || out["b-free"].Fief != fiefs.StateSuspended {
 				t.Errorf("the kill: %v, and left %+v, want the free fief suspended and the stuck one told", err, out)
 			}
@@ -110,7 +110,7 @@ func (a *authority) wantMissedAndCaught(t *testing.T, scope fiefsapp.Scope) {
 	var killed, filled error
 	err := f.holding(t, a.event, func(ctx context.Context) error { return a.do(ctx, t, f) }, func(ctx context.Context) {
 		done := make(chan struct{})
-		go func() { defer close(done); _, killed = f.ledger.Kill(ctx, scope, ownerSessionID) }()
+		go func() { defer close(done); _, killed = ownerKills(ctx, f.ledger, scope) }()
 		if !f.waits(ctx, t, done) {
 			t.Error("the kill didn't wait for the change under way")
 		}
@@ -158,7 +158,7 @@ func TestSlowReplicaLeavesAFiefApprovedAgain(t *testing.T) {
 	f.open(t, "a", "5000", fiefs.ModeAutotrade)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.outbox.fails = "fief.suspend"
-	if _, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID); !errors.Is(err, errOutboxDown) {
+	if _, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{}); !errors.Is(err, errOutboxDown) {
 		t.Fatalf("killing with the outbox down: %v, want errOutboxDown", err)
 	}
 	f.outbox.fails = ""
@@ -187,7 +187,7 @@ func TestClearEndsOnlyTheKillTheOwnerSaw(t *testing.T) {
 			f := newLedgerFixture(t)
 			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 			kill := func() fiefsapp.KillID {
-				_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+				_, err := ownerKills(t.Context(), f.ledger, scope)
 				noErr(t, "killing", err)
 				return f.newest(t, scope).ID
 			}
@@ -226,7 +226,7 @@ func TestReplicaThatListedAClearedKill(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.outbox.fails = "fief.suspend"
-	if _, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID); !errors.Is(err, errOutboxDown) {
+	if _, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{}); !errors.Is(err, errOutboxDown) {
 		t.Fatalf("killing with the outbox down: %v, want errOutboxDown", err)
 	}
 	f.outbox.fails = ""
@@ -254,7 +254,7 @@ func TestClearLeavesAKillThatCameLate(t *testing.T) {
 	})
 	_, err = late.Exec(t.Context(), "INSERT INTO fiefs.kill (scope, scope_id, at) VALUES ('global', '', now())")
 	noErr(t, "recording the late kill", err)
-	_, err = f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
+	_, err = ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
 	noErr(t, "killing", err)
 	seen := f.newest(t, fiefsapp.Scope{})
 	noErr(t, "committing the late kill", late.Commit(t.Context()))
@@ -295,7 +295,7 @@ func TestSlowCallerHoldsUpNoFief(t *testing.T) {
 		done     = make(chan struct{})
 	)
 	go func() {
-		returned <- f.ledger.KillEach(t.Context(), fiefsapp.Scope{}, ownerSessionID, func(id fiefs.ID, _ executionapp.Outcome) {
+		returned <- ownerKillsEach(t.Context(), f.ledger, fiefsapp.Scope{}, func(id fiefs.ID, _ executionapp.Outcome) {
 			told = append(told, id)
 			if id == "a" {
 				f.until(t, "SELECT state = 'suspended' FROM fiefs.fief WHERE fief_id = 'b'")

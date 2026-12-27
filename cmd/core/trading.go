@@ -71,12 +71,10 @@ func openServePools(ctx context.Context, dsn string, cfg *serveConfig) (*pgxpool
 // answers however busy the core's own pool is, so that a kill can cancel (D-275).
 const brokerConns = 2
 
-// open opens the pools of the trading unless it is off.
+// open opens the pools of the trading, and while it is off those of the kills alone: the owner
+// kills then too.
 func (c *tradingConfig) open(ctx context.Context, dsn string) error {
-	if c.Mode != tradingSimulated {
-		return nil
-	}
-	pools, err := newTradingPools(ctx, dsn)
+	pools, err := newTradingPools(ctx, dsn, c.Mode)
 	if err != nil {
 		return fmt.Errorf("the agents' trading: %w", err)
 	}
@@ -114,15 +112,19 @@ func tradingParams() executionapp.GatewayParams { return gatewayParamsFromEnv(os
 
 // tradingPools are the connections of the agents' trading that nothing else uses.
 type tradingPools struct {
-	kills  *killPools
+	kills *killPools
+	// broker is nil while trading is off.
 	broker *pgxpool.Pool
 }
 
-// newTradingPools connects to dsn.
-func newTradingPools(ctx context.Context, dsn string) (*tradingPools, error) {
+// newTradingPools connects to dsn, with the pools that mode needs.
+func newTradingPools(ctx context.Context, dsn string, mode tradingMode) (*tradingPools, error) {
 	kills, err := newKillPools(ctx, dsn)
 	if err != nil {
 		return nil, err
+	}
+	if mode != tradingSimulated {
+		return &tradingPools{kills: kills}, nil
 	}
 	broker, err := newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) { cfg.MinConns, cfg.MaxConns = brokerConns, brokerConns })
 	if err != nil {
@@ -138,7 +140,9 @@ func (p *tradingPools) Close() {
 		return
 	}
 	p.kills.Close()
-	p.broker.Close()
+	if p.broker != nil {
+		p.broker.Close()
+	}
 }
 
 // tradingDeps are what the core gives newTrading.

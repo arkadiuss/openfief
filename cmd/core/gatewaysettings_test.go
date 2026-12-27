@@ -134,7 +134,7 @@ func TestKillWhileTheSettingsConflict(t *testing.T) {
 				t.Error("the account wasn't compared after the fill")
 			}
 			f.wantBroker(t, 1, 1)
-			_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+			_, err := ownerKills(t.Context(), f.gateway, fiefsapp.Scope{Agent: "agent-1"})
 			noErr(t, "killing", err)
 			f.run(t)
 			f.wantBroker(t, 1, 0)

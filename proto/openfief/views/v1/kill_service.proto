@@ -1,0 +1,230 @@
+// OpenFief's contract for the owner's kills (docs/DESIGN.md D-245, D-275): what
+// a kill would stop, killing with the owner's passkey, and the kills that stand.
+//
+// A kill stops agents and sells nothing. It is the owner's alone and needs a
+// signature by one of their passkeys, bound to exactly what is killed: BeginKill
+// asks for it and Kill takes it and kills at once. No request waits anywhere,
+// and nothing here kills without it. A passkey check of the last minutes doesn't
+// count. Clearing a kill is an approval like any other: AskKillClear only puts
+// it before the owner (proto/openfief/identity/v1/approval.proto).
+//
+// The core serves KillService on its plugin port (D-115) to the view plugin that
+// serves browsers, and to no other. Calling conventions are the FiefService's
+// (fief_service.proto): the plugin's token, and the origin and the owner's
+// session_token in every request. A viewer's or a demo session fails with
+// PERMISSION_DENIED.
+syntax = "proto3";
+
+package openfief.views.v1;
+
+import "google/protobuf/timestamp.proto";
+import "openfief/views/v1/fief_service.proto";
+
+// KillService stops agents for the owner.
+service KillService {
+  // ListKills returns the kills that stand, the oldest first. The newest of a
+  // scope is the one the owner clears.
+  rpc ListKills(ListKillsRequest) returns (ListKillsResponse);
+
+  // PreviewKill says what a kill of a scope would stop now. It changes nothing,
+  // and binds nothing: a kill stops every fief its scope has when it runs.
+  rpc PreviewKill(PreviewKillRequest) returns (PreviewKillResponse);
+
+  // BeginKill starts a kill: the options ask one of the owner's passkeys on
+  // origin's host to sign exactly this scope. Nothing is stopped yet. It fails
+  // with FAILED_PRECONDITION and KILL_REFUSAL_REASON_NO_PASSKEY when the owner
+  // has none there, and with INVALID_ARGUMENT for a scope that is none.
+  rpc BeginKill(BeginKillRequest) returns (BeginKillResponse);
+
+  // Kill takes the signature and kills the scope of the ceremony at once. It
+  // goes on when the caller hangs up. It fails with FAILED_PRECONDITION and
+  // KillRefused when the signature isn't good, and then nothing is stopped.
+  // Whatever else goes wrong is in the answer, since what can be stopped is.
+  rpc Kill(KillRequest) returns (KillResponse);
+
+  // AskKillClear puts clearing a kill before the owner as an approval, and
+  // returns its ID (D-275). It fails with FAILED_PRECONDITION and KillRefused
+  // while the kill isn't finished, once a newer one stands, and on a core that
+  // serves no such approval.
+  rpc AskKillClear(AskKillClearRequest) returns (AskKillClearResponse);
+}
+
+// KillScopeKind is what a kill stops (D-245).
+enum KillScopeKind {
+  KILL_SCOPE_KIND_UNSPECIFIED = 0;
+  // Every agent.
+  KILL_SCOPE_KIND_GLOBAL = 1;
+  // The agents of one sleeve's fiefs.
+  KILL_SCOPE_KIND_SLEEVE = 2;
+  // One agent.
+  KILL_SCOPE_KIND_AGENT = 3;
+}
+
+message KillScope {
+  KillScopeKind kind = 1;
+  // The sleeve or the agent; empty for every agent.
+  string id = 2;
+}
+
+message ListKillsRequest {
+  string origin = 1;
+  string session_token = 2;
+}
+
+message ListKillsResponse {
+  repeated StandingKill kills = 1;
+  // Whether AskKillClear works on this core.
+  bool clearing_served = 2;
+}
+
+// StandingKill is a kill the owner hasn't cleared (D-275).
+message StandingKill {
+  int64 kill_id = 1;
+  KillScope scope = 2;
+  // The name of the scope's sleeve; empty when it is gone or there is none.
+  string sleeve_name = 3;
+  google.protobuf.Timestamp recorded_at = 4;
+  // Whether every fief in its scope is stopped. Until then the core goes on by
+  // itself, and the kill can't be cleared.
+  bool finished = 5;
+}
+
+message PreviewKillRequest {
+  string origin = 1;
+  string session_token = 2;
+  KillScope scope = 3;
+}
+
+message PreviewKillResponse {
+  // The fiefs a kill of the scope has something to stop at, by ID: those active,
+  // those approved and those proposed, and those suspended or revoked that have
+  // an order open.
+  repeated KillFief fiefs = 1;
+  // The name of the scope's sleeve; empty when it is gone or there is none.
+  string sleeve_name = 2;
+  // Whether this core trades. When it doesn't, a kill cancels nothing at a
+  // broker.
+  bool trading = 3;
+}
+
+// KillFief is a fief as a kill would find it.
+message KillFief {
+  string fief_id = 1;
+  // The plugin instance of its agent.
+  string agent_id = 2;
+  string sleeve_id = 3;
+  string sleeve_name = 4;
+  FiefState state = 5;
+  // Its agent's orders that may still be filled, and the owner's own sales of
+  // its holdings, which a kill leaves open.
+  int32 open_orders = 6;
+  int32 own_sales = 7;
+  // Set when its orders can't be read: a kill asks the broker for them.
+  bool orders_unknown = 8;
+  // Whether its account has a trading connection, so that a kill cancels its
+  // orders. The owner cancels the others at their broker.
+  bool connected = 9;
+}
+
+message BeginKillRequest {
+  string origin = 1;
+  string session_token = 2;
+  KillScope scope = 3;
+}
+
+message BeginKillResponse {
+  // Names the ceremony in Kill; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialRequestOptionsJSON, for
+  // PublicKeyCredential.parseRequestOptionsFromJSON. Its challenge is made from
+  // the scope.
+  string options_json = 2;
+  // When the ceremony expires.
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+// KillRequest has no scope: what is killed is what BeginKill asked to sign.
+message KillRequest {
+  string origin = 1;
+  string session_token = 2;
+  // BeginKillResponse.ceremony_id.
+  string ceremony_id = 3;
+  // AuthenticationResponseJSON: the assertion's toJSON().
+  string credential_json = 4;
+}
+
+// KillOutcome is what came of a kill.
+enum KillOutcome {
+  KILL_OUTCOME_UNSPECIFIED = 0;
+  // It stands. Every fief is stopped and every order asked to be cancelled.
+  KILL_OUTCOME_DONE = 1;
+  // It stands, and something isn't done yet, such as a cancel the broker didn't
+  // answer. The core goes on by itself, without another signature.
+  KILL_OUTCOME_UNFINISHED = 2;
+  // It doesn't stand, since it couldn't be recorded. What could be stopped is,
+  // but agents may go on. The owner has to kill again, with another signature.
+  KILL_OUTCOME_NOT_RECORDED = 3;
+}
+
+message KillResponse {
+  KillOutcome outcome = 1;
+  KillScope scope = 2;
+  // The newest kill that stands in the scope; 0 when it couldn't be recorded or
+  // read.
+  int64 kill_id = 3;
+  // The fiefs it reached, by ID.
+  repeated KilledFief fiefs = 4;
+  // The owner's own sales that stay open and whose fief isn't known, since only
+  // the broker lists them.
+  int32 other_own_sales = 5;
+  // Whether this core trades. When it doesn't, nothing was cancelled at a
+  // broker.
+  bool trading = 6;
+}
+
+// KilledFief is what a kill did to one fief.
+message KilledFief {
+  string fief_id = 1;
+  // Its state now; unspecified when it couldn't be stopped yet.
+  FiefState state = 2;
+  // Its agent's orders that were open, and the owner's own sales that stay open.
+  int32 open_orders = 3;
+  int32 own_sales = 4;
+  // Set when its orders couldn't be read.
+  bool orders_unknown = 5;
+}
+
+message AskKillClearRequest {
+  string origin = 1;
+  string session_token = 2;
+  KillScope scope = 3;
+  // The kill the owner was shown, the newest of the scope.
+  int64 kill_id = 4;
+}
+
+message AskKillClearResponse {
+  // The request for the owner's approval.
+  string approval_id = 1;
+}
+
+// KillRefusalReason is why nothing was done.
+enum KillRefusalReason {
+  KILL_REFUSAL_REASON_UNSPECIFIED = 0;
+  // The owner has no passkey on origin's host.
+  KILL_REFUSAL_REASON_NO_PASSKEY = 1;
+  // The signature isn't one of the kill by a passkey the owner has now.
+  KILL_REFUSAL_REASON_NOT_SIGNED = 2;
+  // The ceremony is used, expired or another session's.
+  KILL_REFUSAL_REASON_CEREMONY_OVER = 3;
+  // The kill to clear isn't the newest one that stands in its scope.
+  KILL_REFUSAL_REASON_CHANGED = 4;
+  // The kill to clear hasn't stopped every fief yet.
+  KILL_REFUSAL_REASON_UNFINISHED = 5;
+  // This core serves no approval that clears a kill.
+  KILL_REFUSAL_REASON_CLEARING_NOT_SERVED = 6;
+}
+
+// KillRefused is the detail of a FAILED_PRECONDITION of this service.
+message KillRefused {
+  KillRefusalReason reason = 1;
+}

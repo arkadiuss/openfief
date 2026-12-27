@@ -137,21 +137,61 @@ func (s *Store) StandingKills(ctx context.Context) ([]app.StandingKill, error) {
 	return out, nil
 }
 
-// RecordKill adds a row, whose ID no other insert can hold: it waits for nobody.
-func (s *Store) RecordKill(ctx context.Context, scope app.Scope) (app.KillID, error) {
-	var id app.KillID
-	err := s.db.QueryRow(ctx, `
-		INSERT INTO fiefs.kill (scope, scope_id, stood, at)
-		SELECT $1::text, $2::text, ARRAY(
-			SELECT k.kill_id FROM fiefs.kill k
-			WHERE k.scope = $1 AND k.scope_id = $2 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
-			ORDER BY k.kill_id), clock_timestamp()
-		RETURNING kill_id`,
-		string(scope.Kind()), scope.ID()).Scan(&id)
-	if err != nil {
-		return 0, fmt.Errorf("recording the kill: %w", err)
+// RecordKill adds a row, whose ID no other insert can hold, and its signature's: it waits for
+// nobody, but for another insert of the same signature.
+func (s *Store) RecordKill(ctx context.Context, k *app.SignedKill) (app.KillID, bool, error) {
+	if err := k.Check(); err != nil {
+		return 0, false, err //nolint:wrapcheck // the caller says what failed
 	}
-	return id, nil
+	var (
+		id  app.KillID
+		sig = &k.Signature
+	)
+	err := s.db.QueryRow(ctx, "SELECT kill_id FROM fiefs.kill_signature WHERE nonce = $1", []byte(sig.Nonce)).Scan(&id)
+	if err == nil {
+		return id, false, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return 0, false, fmt.Errorf("looking for the kill's signature: %w", err)
+	}
+	err = s.db.QueryRow(ctx, `
+		WITH recorded AS (
+			INSERT INTO fiefs.kill (scope, scope_id, stood, at)
+			SELECT $1::text, $2::text, ARRAY(
+				SELECT k.kill_id FROM fiefs.kill k
+				WHERE k.scope = $1 AND k.scope_id = $2 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
+				ORDER BY k.kill_id), clock_timestamp()
+			RETURNING kill_id)
+		INSERT INTO fiefs.kill_signature
+			(kill_id, session_id, origin, expires_at, nonce, credential_id, public_key, authenticator_data, client_data_json, signature)
+		SELECT kill_id, $3, $4, $5, $6, $7, $8, $9, $10, $11 FROM recorded
+		RETURNING kill_id`,
+		string(k.Scope.Kind()), k.Scope.ID(), string(sig.Session), sig.Origin, sig.ExpiresAt, []byte(sig.Nonce), []byte(sig.CredentialID),
+		[]byte(sig.PublicKey), []byte(sig.AuthenticatorData), []byte(sig.ClientDataJSON), []byte(sig.Assertion)).Scan(&id)
+	if err != nil {
+		return 0, false, fmt.Errorf("recording the kill: %w", err)
+	}
+	return id, true, nil
+}
+
+// SignedKill reads the kill id with its signature, to verify it again.
+func (s *Store) SignedKill(ctx context.Context, id app.KillID) (app.SignedKill, error) {
+	var (
+		kind app.ScopeKind
+		of   string
+		sig  app.KillSignature
+	)
+	err := s.db.QueryRow(ctx, `
+		SELECT k.scope, k.scope_id, s.session_id, s.origin, s.expires_at, s.nonce, s.credential_id, s.public_key, s.authenticator_data,
+			s.client_data_json, s.signature
+		FROM fiefs.kill k JOIN fiefs.kill_signature s USING (kill_id) WHERE k.kill_id = $1`, int64(id)).
+		Scan(&kind, &of, &sig.Session, &sig.Origin, &sig.ExpiresAt, (*[]byte)(&sig.Nonce), (*[]byte)(&sig.CredentialID), (*[]byte)(&sig.PublicKey),
+			(*[]byte)(&sig.AuthenticatorData), (*[]byte)(&sig.ClientDataJSON), (*[]byte)(&sig.Assertion))
+	if err != nil {
+		return app.SignedKill{}, fmt.Errorf("reading the kill's signature: %w", err)
+	}
+	sig.ExpiresAt = sig.ExpiresAt.UTC()
+	return app.SignedKill{Scope: scopeOf(kind, of), Signature: sig}, nil
 }
 
 // addStep records that the kills came as far as step, and how many weren't there.

@@ -1525,3 +1525,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93529216098e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-string
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:38:03.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5276975ae082
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-string
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:38:03.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeeb892e1bb6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-previewkillresponse-protoreflect
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:51:50.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c07ffe366d08
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-previewkillresponse-protoreflect
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:51:50.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dbc0131f1a9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearrequest-getkillid
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:20:46.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a2f81a17869
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearrequest-getkillid
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:20:46.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf0628372ab5

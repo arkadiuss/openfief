@@ -39,6 +39,8 @@ type memAuthStore struct {
 	// forgetOnUse makes UsePasskey find no passkey, as when it was removed
 	// after its signature was checked.
 	forgetOnUse bool
+	// useFail, when set, is what storing a passkey's use returns.
+	useFail error
 	// auditFail, when set, is what AppendAudit returns instead of writing.
 	auditFail error
 	// beforeCommit, when set, runs before each transaction commits.
@@ -374,6 +376,9 @@ func (m *memAuthStore) AuditEntries(_ context.Context, f *identity.AuditFilter) 
 func (m *memAuthStore) storeUse(p *identity.Passkey) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if m.useFail != nil {
+		return m.useFail
+	}
 	for i := range m.passkeys {
 		if m.passkeys[i].SameCredential(p) && !m.forgetOnUse {
 			m.passkeys[i].SignCount, m.passkeys[i].BackupState, m.passkeys[i].LastUsedAt = p.SignCount, p.BackupState, p.LastUsedAt

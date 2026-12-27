@@ -29,6 +29,7 @@ import (
 
 	// Every contract's Go package, so that each protobuf file under proto/
 	// is registered and its services probed (checkOtherServices).
+	_ "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
 	_ "github.com/arkadiuss/openfief/sdk/go/gen/openfief/attention/v1"
 	_ "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 	_ "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
@@ -60,6 +61,10 @@ const (
 	// approvalService is where the owner decides on approval requests, which
 	// the core serves only once a kind of request is configured (D-244).
 	approvalService = "openfief.identity.v1.ApprovalService"
+	// agentPackage is the agent contract's package. Agent plugins serve its
+	// AgentService and the core calls it (D-234); the core will serve its
+	// AgentToolsService to them, and doesn't yet.
+	agentPackage = "openfief.agent.v1"
 	// corePluginPort is the core's plugin port in its pod (D-115).
 	corePluginPort = 8081
 	// readAPIAttempts is how often one call over Connect and REST is made
@@ -590,6 +595,9 @@ func (a *readAPI) checkNotAllowed(t *testing.T, method, target string) {
 // both. So is the approval service: the core doesn't serve it while no kind
 // of request is configured (D-244), as in the install under test. Once one
 // is, it must refuse the script token like the other owner services, and
+// this check fails until it says so. The agent contract is 404 too: agent
+// plugins serve one of its services, and the core doesn't serve the other,
+// their tools, yet. Once it does, that one must refuse the script token, and
 // this check fails until it says so.
 func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 	t.Helper()
@@ -599,7 +607,8 @@ func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 			continue
 		}
 		want := permissionDenied
-		if sd.ParentFile().Package() == connectorPackage || sd.FullName() == modelProviderService || sd.FullName() == approvalService {
+		switch pkg := sd.ParentFile().Package(); {
+		case pkg == connectorPackage, pkg == agentPackage, sd.FullName() == modelProviderService, sd.FullName() == approvalService:
 			want = ""
 		}
 		for i := range sd.Methods().Len() {

@@ -75,7 +75,7 @@ func TestLongIDsOfABrokerStayApart(t *testing.T) {
 	f.run(t)
 	f.want(t, "buy-1", "routed partially_filled 2")
 	f.want(t, "buy-2", "routed committed 2")
-	_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	f.run(t)
 	f.want(t, "buy-1", "routed committed 2")

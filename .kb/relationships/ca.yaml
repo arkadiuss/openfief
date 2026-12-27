@@ -1889,3 +1889,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed403138b95e
+  - type: specified_by
+    from: REQ-execution-kill-trading-off
+    to: SCEN-execution-kill-trading-off
+    created_at: 2026-12-26T18:22:41.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-409feed833ec
+  - type: constrains
+    from: REQ-execution-kill-trading-off
+    to: FACT-SUBJECT-EXECUTION-KILL-TRADING-OFF
+    created_at: 2026-12-26T18:22:41.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-377bbfc034a2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:43:54.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd548dff5808
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:43:54.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e318f29ace4

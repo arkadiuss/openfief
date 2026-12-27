@@ -470,7 +470,7 @@ func TestKillKeepsAgentsAsleep(t *testing.T) {
 	f.receive(t, orchestration.EventFill, "exec-1")
 	noErr(t, "considering", f.wakes.Consider(t.Context(), "fief-1"))
 	f.want(t, "event recorded exec-1")
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	noErr(t, "working the queue", f.drain(t))
 	f.want(t, "event failed blockedkill exec-1")

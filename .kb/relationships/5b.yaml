@@ -1546,3 +1546,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6505411393bb
+  - type: covered_by
+    from: SYM-m1-views-app-killing-killing-owners
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:16:01.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e86f54c88433
+  - type: implements
+    from: SYM-m1-views-app-killing-killing-owners
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:16:01.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da3e1d2fb83a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill-string
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:44:38.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0eceaf30f0de
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill-string
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:44:38.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c7caf1a185c

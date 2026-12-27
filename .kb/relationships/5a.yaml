@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02dadbfc9637
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-wantevidence
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:46:31.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6375c767976e
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-fakes-test-fakekills-askkillclear
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:39:07.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c82283e0409

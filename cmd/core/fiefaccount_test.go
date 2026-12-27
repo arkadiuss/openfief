@@ -137,7 +137,7 @@ func TestNothingMovesAFiefToAnotherAccount(t *testing.T) {
 	f := newLedgerFixture(t)
 	noErr(t, "proposing", f.proposeOn(t, "fief-1", ""))
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeAutotrade)))
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	other := terms(fiefs.ModeAutotrade)
@@ -435,7 +435,7 @@ func TestAccountMigration(t *testing.T) {
 	f.byHand = true
 	ctx := t.Context()
 	// The schema as it was before the migration.
-	f.exec(t, "DROP TABLE fiefs.book, fiefs.day_value, fiefs.rule_set, fiefs.agent_image", "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
+	f.exec(t, "DROP TABLE fiefs.book, fiefs.day_value, fiefs.rule_set, fiefs.agent_image, fiefs.kill_signature", "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
 		"ALTER TABLE fiefs.fief DROP COLUMN thesis_version CASCADE, DROP COLUMN thesis_sha256 CASCADE",
 		"ALTER TABLE fiefs.decision DROP COLUMN thesis_version CASCADE, DROP COLUMN agent_uid CASCADE",
 		"DELETE FROM fiefs.schema_migrations WHERE version >= 2",

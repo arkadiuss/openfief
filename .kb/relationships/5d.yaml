@@ -1539,3 +1539,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfeb081809ad
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-protoreflect
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:38:49.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2d5b0c9eb49
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-protoreflect
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:38:49.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e3ba8d0d407
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsresponse-protoreflect
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:42:03.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de773ced019b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsresponse-protoreflect
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:42:03.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecfa2f36541d
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killwas
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:25:53.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6fa2195aab
+  - type: implements
+    from: SYM-m1-views-ui-kills-killwas
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:25:53.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d8ee2ca150
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-server-killpreview
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:32:25.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f3121f777ff
+  - type: implements
+    from: SYM-m1-views-ui-kills-server-killpreview
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:32:26.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dd73a468c30

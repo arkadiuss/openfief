@@ -2071,3 +2071,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d481b121e11
+  - type: covered_by
+    from: SYM-m1-execution-app-killsonly-nomoney-lockcash
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T19:00:27.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4056ee0bda3
+  - type: implements
+    from: SYM-m1-execution-app-killsonly-nomoney-lockcash
+    to: REQ-execution-kill-trading-off
+    created_at: 2026-12-26T19:00:27.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f676d15711c7
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-test-testasignedkillleadstowhatcameofit
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:46:02.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae5b661841b4

@@ -16,7 +16,7 @@ import (
 // kill kills the fief's agent, whose events come with it.
 func (f *wakesFixture) kill(t *testing.T) {
 	t.Helper()
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 }
 

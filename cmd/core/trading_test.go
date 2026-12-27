@@ -49,6 +49,9 @@ type builtTrading struct {
 	owner  *signingOwner
 	// asking is what the owner's pages will call.
 	asking *fiefsapp.Asking
+	// cfg and changes are what it was built with.
+	cfg     *serveConfig
+	changes *outbox
 }
 
 // buildTradingOn makes the parts over a database without the demo's marker.
@@ -67,7 +70,7 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{
+	b := &builtTrading{cfg: cfg, changes: entries, pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{
 		Instance: "agent-1", UID: "uid-one", Running: "registry.example/agent@" + scriptedDigest, CreatedAt: time.Now().UTC().Truncate(time.Second),
 	}}}}
 	b.access = &access{
@@ -204,7 +207,7 @@ func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument)
 	}, tradingRules(t, in))
 }
 
-// asks is an agent's intent for two units at the instrument's latest price.
+// asks is an intent of fief-1's agent for two units at the instrument's latest price.
 func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, in ledger.Instrument) *executionapp.Submission {
 	t.Helper()
 	day := dateOf(t, time.Now().UTC())
@@ -253,7 +256,7 @@ func TestTradingAsServeMakesIt(t *testing.T) {
 	}
 	noErr(t, "placing the order", b.gateway.Run(ctx))
 	b.wantOpenOrders(t, 1)
-	killed, err := b.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	killed, err := ownerKills(ctx, b.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "the kill", err)
 	b.wantOpenOrders(t, 0)
 	if len(killed.Fiefs) != 1 {

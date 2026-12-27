@@ -218,8 +218,8 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 	void := over("its passkey removed", removed, account, followed)
 	kill := step{"killed", func(f *placedFixture, _ fiefs.ID) func(context.Context) error {
 		return func(ctx context.Context) error {
-			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
-			return err //nolint:wrapcheck // the test wants the error itself
+			_, err := ownerKills(ctx, f.ledger, fiefsapp.Scope{Agent: "agent-1"})
+			return err
 		}
 	}, []string{account, followed}}
 	for name, steps := range map[string][]step{
@@ -523,7 +523,7 @@ func TestAReactivatedFiefIsItsAgentsOfNow(t *testing.T) {
 	t.Parallel()
 	f := newPlacedFixture(t)
 	f.open(t, "f1", "2000", fiefs.ModeApproveEach)
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 	f.agents.records[0].UID = "uid-two"
@@ -581,7 +581,7 @@ func TestNoFiefIsLeasedToNobody(t *testing.T) {
 	first := terms(fiefs.ModeApproveEach)
 	refused("approving", fiefs.StateProposed, func(s *fiefsapp.Fiefs) error { return s.ApproveWithRules(t.Context(), "f1", first, rules) })
 	noErr(t, "activating", f.fiefs.Activate(t.Context(), "f1"))
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 	again := &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeApproveEach}

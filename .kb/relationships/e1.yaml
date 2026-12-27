@@ -1616,3 +1616,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-08db0b5a1023
+  - type: covered_by
+    from: SYM-m1-identity-webauthn-approval-verifykill
+    to: TEST-identity-kill-evidence
+    created_at: 2026-12-26T19:14:28.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e27fe558fabf
+  - type: implements
+    from: SYM-m1-identity-webauthn-approval-verifykill
+    to: REQ-identity-kill-signature
+    created_at: 2026-12-26T19:14:28.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33480f38b745
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillresponse-protomessage
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:05:19.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a340c454ff
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillresponse-protomessage
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:05:19.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0da653e5a4e8

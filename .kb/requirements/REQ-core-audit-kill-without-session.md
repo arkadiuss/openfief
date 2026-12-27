@@ -5,31 +5,31 @@ firmness: exploratory
 tags:
   - audit
   - decision:D-250
-semantic_text: A kill that names no valid session of the owner's is entered in the audit log as the core's, and is never refused for that.
+semantic_text: A recorded kill that names no valid session of the owner's is entered in the audit log as the core's.
 rationale: A kill has to stand whatever its caller sends along. The entry can't name somebody nobody knows.
 origin:
   kind: agent
   ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
-  recorded_at: '2026-12-25T07:48:56.072Z'
+  recorded_at: '2026-12-26T18:24:03.031Z'
 semantic_inventory:
-  - claim_key: CLAIM-0C1B4AFCDEF5A608
-    claim_text: A kill that names no valid session of the owner's is entered in the audit log as the core's, and is never refused for that
+  - claim_key: CLAIM-458A1462C798F5AD
+    claim_text: A recorded kill that names no valid session of the owner's is entered in the audit log as the core's
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 122
+      end: 100
     subjects:
       - core.audit_kill_actor
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 79a4e5bee67b36ac13d4db27e264b9dea80750a69596a9a8fbaa5f2734398a10
+semantic_source_hash: 44a010f4b021dc504ba553bc59506a0f9f1cc2ffb1acd0410ca7aebbfe7ea2af
 logic_claims:
-  - CLAIM-0C1B4AFCDEF5A608
+  - CLAIM-458A1462C798F5AD
 id: REQ-core-audit-kill-without-session
 type: req
 ---
-A kill that names no valid session of the owner's is entered in the audit log as the core's, and is never refused for that.
+A recorded kill that names no valid session of the owner's is entered in the audit log as the core's.
 
 ## Context
 

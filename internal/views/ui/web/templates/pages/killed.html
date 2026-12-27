@@ -1,0 +1,31 @@
+{{/* A kill that stands (D-275): whether it is finished, what is still open, and the way to clear it. */}}
+{{define "page-head"}}
+{{template "breadcrumb" .Data.Crumbs}}
+<h1>{{.Title}}</h1>
+{{end}}
+{{define "content"}}
+{{with .Data}}
+<section class="card kill" aria-labelledby="killed-title">
+  <p class="pills">{{if .Finished}}<span class="pill pill-ok">Done</span>{{else}}<span class="pill pill-warn">Not finished</span>{{end}}</p>
+  <h2 id="killed-title">You killed {{template "kill-of" .Of}}</h2>
+  <p class="muted">It stands since <span class="mono">{{.At}}</span>.</p>
+  {{if .Finished}}<p>Every fief it reached is stopped{{if .Trading}}, and the cancels of their agents' open orders are asked for{{end}}. Nothing was sold.</p>
+  {{else}}<p data-kill-unfinished>Something isn't stopped yet, such as an order the broker hasn't answered for. OpenFief goes on by itself, and you have nothing to do. Reload the page to see how far it is.</p>{{end}}
+  {{if .Unread}}<p class="alert alert-warn" role="status">The core didn't say just now what is still open. Reload the page to try again.</p>
+  {{else}}
+  {{if .Fiefs}}<h3>Still open or not stopped</h3>{{template "kill-fiefs" .Fiefs}}
+  {{if .OwnSales}}<p class="help">A kill leaves the sales you ordered yourself open.</p>{{end}}
+  {{else}}<p>OpenFief knows of no order that is still open there.</p>{{end}}
+  {{if not .Trading}}{{template "kill-trading-off"}}{{end}}
+  {{end}}
+</section>
+<section class="card" aria-labelledby="clear-title">
+  <h2 id="clear-title">Until you clear it</h2>
+  <p>No fief it reaches can go on. Clearing takes your passkey. After that you approve each fief again.</p>
+  {{if .CantClear}}{{template "kill-cant-clear"}}
+  {{else if .Newer}}<p>A newer kill of the same stands. <a href="{{.Newer}}">Clear that one.</a></p>
+  {{else if .CanClear}}<form method="post" action="{{.Href}}/clear"><div class="actions"><button type="submit">Ask to clear this kill</button></div></form>
+  {{else}}<p class="muted">You can clear it once it is finished.</p>{{end}}
+</section>
+{{end}}
+{{end}}

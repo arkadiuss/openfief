@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5b8e097b915
+  - type: specified_by
+    from: REQ-execution-kill-in-time
+    to: SCEN-execution-kill-in-time
+    created_at: 2026-12-27T00:17:44.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fda1d3ecf17b
+  - type: constrains
+    from: REQ-execution-kill-in-time
+    to: FACT-SUBJECT-EXECUTION-KILL-IN-TIME
+    created_at: 2026-12-27T00:17:45.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8921d29d3285

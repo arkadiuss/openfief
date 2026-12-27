@@ -1665,3 +1665,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d80940b9d49
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownerkills-test-ownerkills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-26T17:57:22.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a768fcb6a218
+  - type: covered_by
+    from: SYM-m1-identity-app-killsignature-pendingkill
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:10:01.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7142cbbdb50
+  - type: implements
+    from: SYM-m1-identity-app-killsignature-pendingkill
+    to: REQ-identity-kill-signature
+    created_at: 2026-12-26T19:10:01.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e783b4934336
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-fakes-test-fakekills-refusal
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:40:16.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-991a590693b2

@@ -1434,3 +1434,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-62819bd7d70c
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-signingowner-signskill
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:44:32.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292825cd296e
+  - type: executable_for
+    from: SYM-m1-views-connectapi-kills-test-killports-preview
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:19:26.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef182b1c035f

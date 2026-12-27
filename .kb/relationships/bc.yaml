@@ -2029,3 +2029,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f5be7cd69412
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-wantpreview
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:46:15.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-629cf6176a0f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killedfief-reset
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:15:54.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b2079623659
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killedfief-reset
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:15:54.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc75ef12d47f

@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cc56ffc3229
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-testnoroadkillswithoutasignature
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:51:16.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5140cadf6cb7
+  - type: covered_by
+    from: SYM-m1-views-connectapi-kills-killrefusal
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:24:14.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c7af088695
+  - type: implements
+    from: SYM-m1-views-connectapi-kills-killrefusal
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:24:15.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-082738a19f2a

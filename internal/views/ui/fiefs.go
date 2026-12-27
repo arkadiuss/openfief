@@ -15,7 +15,8 @@ import (
 
 // fiefsPath is the owner's page of their fiefs, a view of the Accounts place, since
 // each fief lives inside an account (D-192, D-285). A fief's own page is under it,
-// by its ID. The pages only read: nothing on them changes a fief.
+// by its ID. The pages only read: nothing on them changes a fief. Killing agents has pages
+// of its own (kills.go), which these lead to.
 const fiefsPath = "/fiefs"
 
 const (
@@ -78,6 +79,8 @@ type fiefsData struct {
 	Fiefs []fiefRow
 	// Next links to the next page; empty on the last.
 	Next string
+	// Kills are the kills that stand.
+	Kills killsNow
 }
 
 // fiefThesis is the thesis on a fief's page, all of it the agent's text.
@@ -177,6 +180,8 @@ type fiefData struct {
 	// Approvals reports that the core has a page of what waits for the owner's
 	// signature.
 	Approvals bool
+	// Kill is the page that kills the fief's agent; empty when there is none to kill.
+	Kill string
 }
 
 // Suspended reports whether the fief is suspended now.
@@ -195,10 +200,11 @@ func (d *fiefData) ToApprove() bool {
 // fiefKill is a kill that still holds the fief.
 type fiefKill struct{ What, At string }
 
-// fiefRoutes maps the fiefs' pages, every one the owner's.
+// fiefRoutes maps the fiefs' pages and those that kill agents, every one the owner's.
 func (s *server) fiefRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+fiefsPath, s.withOwner(s.fiefsPage))
 	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withOwner(s.fiefPage))
+	s.killRoutes(mux)
 }
 
 // hasFiefs reports whether the Accounts page links to the fiefs: to the owner, once
@@ -233,6 +239,10 @@ func (s *server) fiefsPage(w http.ResponseWriter, r *http.Request, sess session)
 		return
 	}
 	data := &fiefsData{}
+	if data.Kills, err = s.killsStanding(r, sess); err != nil {
+		s.fiefsFailed(w, r, "ListKills", err)
+		return
+	}
 	if next := got.Msg.GetNextPageToken(); next != "" {
 		data.Next = fiefsPath + "?after=" + url.QueryEscape(next)
 	}
@@ -259,6 +269,9 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 	data := &fiefData{
 		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: "Fief"}},
 		Why: whyHeld(f), Kills: killsOf(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
+	}
+	if k, named := killNamed(killsAgent, f.GetAgentId()); named && s.kills != nil && !data.Over {
+		data.Kill = k.Href()
 	}
 	if unpriced(f) {
 		data.NoPrice = s.fiefPrices(r, sess).Says

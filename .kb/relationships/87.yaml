@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e082c984f727
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-newkillservicehandler
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:27:50.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fab339e37f7d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-newkillservicehandler
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:27:50.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f161f2ca1800

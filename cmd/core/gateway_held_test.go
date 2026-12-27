@@ -193,7 +193,7 @@ func TestHeldOrderEndsWithoutBeingSent(t *testing.T) {
 		},
 		"killed": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
-			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+			_, err := ownerKills(t.Context(), f.replica.ledger, fiefsapp.Scope{Agent: "agent-1"})
 			noErr(t, "killing", err)
 		},
 	} {
