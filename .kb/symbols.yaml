@@ -389917,3 +389917,137 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-order-approval
+  - id: SYM-m1-plugins-operator-reconciler-pluginreconciler-deploy
+    title: PluginReconciler.deploy
+    status: active
+    sourceFile: internal/plugins/operator/reconciler.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-image-change
+      - type: implements
+        target: REQ-operator-names-running-image
+  - id: SYM-m1-plugins-operator-reconciler-pluginreconciler-forget
+    title: PluginReconciler.forget
+    status: active
+    sourceFile: internal/plugins/operator/reconciler.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-image-change
+      - type: implements
+        target: REQ-operator-names-running-image
+  - id: SYM-m1-plugins-operator-reconciler-deploymentstarted
+    title: deploymentStarted
+    status: active
+    sourceFile: internal/plugins/operator/reconciler.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-image-change
+      - type: implements
+        target: REQ-operator-names-running-image
+  - id: SYM-m1-plugins-operator-imagechange-test-failingclient
+    title: failingClient
+    status: active
+    sourceFile: internal/plugins/operator/imagechange_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-operator-image-change
+  - id: SYM-m1-plugins-operator-imagechange-test-failingclient-apply
+    title: failingClient.Apply
+    status: active
+    sourceFile: internal/plugins/operator/imagechange_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-image-change
+  - id: SYM-m1-plugins-operator-imagechange-test-failingclient-status
+    title: failingClient.Status
+    status: active
+    sourceFile: internal/plugins/operator/imagechange_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-image-change
+  - id: SYM-m1-plugins-operator-imagechange-test-failingstatus
+    title: failingStatus
+    status: active
+    sourceFile: internal/plugins/operator/imagechange_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-operator-image-change
+  - id: SYM-m1-plugins-operator-imagechange-test-failingstatus-update
+    title: failingStatus.Update
+    status: active
+    sourceFile: internal/plugins/operator/imagechange_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-image-change
+  - id: SYM-m1-plugins-operator-imagechange-test-testimagechanges
+    title: testImageChanges
+    status: active
+    sourceFile: internal/plugins/operator/imagechange_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-image-change
+  - id: SYM-m1-cmd-core-scriptedagents-test-testanorderwaitsforitsagentsversion
+    title: TestAnOrderWaitsForItsAgentsVersion
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-plugins-operator-reconciler-test-testcluster-starts
+    title: testCluster.starts
+    status: active
+    sourceFile: internal/plugins/operator/reconciler_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's fixes after the review of the agent's service, 2026-12-27
+      recorded_at: 2026-12-27T08:59:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-reconcile

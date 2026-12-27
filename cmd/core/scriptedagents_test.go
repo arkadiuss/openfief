@@ -8,6 +8,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -46,6 +47,36 @@ func TestOnlyTheScriptedAgentNeedsNoEval(t *testing.T) {
 		if got, err := evals.MayTrade(t.Context(), tt.image, tt.account); got != tt.want || err != nil {
 			t.Errorf("%s: %t, %v; want %t", name, got, err, tt.want)
 		}
+	}
+}
+
+// TestAnOrderWaitsForItsAgentsVersion has an approved order wait while its agent's version is being
+// replaced: nobody knows then what the agent will run, so the order is held, not ended, and a new
+// intent isn't taken and may be sent again. It goes out once the version is one that may trade.
+func TestAnOrderWaitsForItsAgentsVersion(t *testing.T) {
+	t.Parallel()
+	b, ctx, in := buildTradingOn(t), t.Context(), demoBank(t)
+	b.loads(t)
+	b.opens(t, in)
+	noErr(t, "comparing the account", b.gateway.Run(ctx))
+	runs := b.agents.records[0].Running
+	taken, err := b.ledger.Submit(ctx, b.asks(t, "fief-1", "waits", in))
+	noErr(t, "sending the intent", err)
+	b.agents.records[0].Running = ""
+	if _, err = b.ledger.Route(ctx, taken.ID); !errors.Is(err, executionapp.ErrUnavailable) || !errors.Is(err, fiefsapp.ErrAgentNotRunning) {
+		t.Errorf("routing while no version runs: %v, want ErrUnavailable for ErrAgentNotRunning", err)
+	}
+	_, refused := b.intents.Submit(ctx, b.asks(t, "fief-1", "later", in))
+	if code := executionapp.ForAgent("", nil, refused).Code; code != executionapp.AgentUnavailable {
+		t.Errorf("a new intent meanwhile: %v, which the agent is told as %q, want unavailable", refused, code)
+	}
+	b.agents.records[0].Running = runs
+	_, err = b.ledger.Route(ctx, taken.ID)
+	noErr(t, "routing once it runs", err)
+	kept, err := executionpg.New(joined(b.pool)).List(ctx, "fief-1", false, "", 10)
+	noErr(t, "reading the intent", err)
+	if len(kept) != 1 || kept[0].State != execution.StateRouted {
+		t.Errorf("once it runs the intents are %+v, want the first alone, routed", kept)
 	}
 }
 

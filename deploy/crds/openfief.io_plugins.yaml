@@ -346,8 +346,10 @@ spec:
                 x-kubernetes-list-type: map
               deployed:
                 description: |-
-                  Deployed is the plugin version that runs now; absent when nothing runs.
-                  It is the version kept while an upgrade waits for approval.
+                  Deployed is the plugin version that runs now; absent when nothing runs,
+                  and from before another image replaces the one that runs until a pod of
+                  the new one is made. It is the version kept while an upgrade waits for
+                  approval.
                 properties:
                   caBundleSha256:
                     description: |-
@@ -577,7 +579,8 @@ spec:
                 description: |-
                   Effective is what the running version is allowed: only what it
                   requests and the PluginGrant approves (D-16). Its egress hosts are the
-                  plugin's egress allow-list. Absent when nothing runs.
+                  plugin's egress allow-list. It is there also while another image starts.
+                  Absent when nothing runs.
                 properties:
                   bondTerms:
                     description: |-
@@ -704,10 +707,10 @@ spec:
                 type: object
               lastDeployed:
                 description: |-
-                  LastDeployed is the version that ran last, while nothing runs for a
-                  reason that may pass on its own, so that an upgrade that waits for its
-                  approval doesn't keep it from running again. It says nothing about what
-                  runs now. Absent otherwise.
+                  LastDeployed is the version that ran last, while another image starts or
+                  nothing runs for a reason that may pass on its own, so that an upgrade
+                  that waits for its approval doesn't keep it from running again. It says
+                  nothing about what runs now. Absent otherwise.
                 properties:
                   caBundleSha256:
                     description: |-

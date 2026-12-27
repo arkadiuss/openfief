@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-12177128A788CEDC",
+  "sourceFile": "internal/plugins/operator/reconciler.go",
+  "symbol": "deploymentAvailable",
+  "verdict": "keeps",
+  "note": "The same three conditions, the first two moved into deploymentStarted. It says whether a pod is available and decides nothing about permissions; what runs is still compiled from rollout.Run, which holds only what is requested and granted.",
+  "statementHash": "sha256:c6882ebb59cf656ba42ba90561602d53ed438f585d81cec5695360df77355be8",
+  "codeHash": "sha256:f67574db2d716266af152a5fd9300659ebe2a1fd2aaa8db9bf0a2f9048b8ca5b",
+  "startLine": 413,
+  "endLine": 415,
+  "recordedAt": "2026-12-27T09:08:19.678Z"
+}

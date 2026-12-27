@@ -137,13 +137,39 @@ func (tc *testCluster) reconciler(v operator.ImageVerifier) *operator.PluginReco
 	}
 }
 
-// reconcile runs one reconcile of the named Plugin.
+// reconcile runs one reconcile of the named Plugin, and another once its Deployment has a pod, if
+// it has none yet.
 func (tc *testCluster) reconcile(ctx context.Context, t *testing.T, r *operator.PluginReconciler, name string) {
 	t.Helper()
 	req := ctrl.Request{NamespacedName: types.NamespacedName{Namespace: "openfief", Name: name}}
 	if _, err := r.Reconcile(ctx, req); err != nil {
 		t.Fatalf("Reconcile(%s): %v", name, err)
 	}
+	if !tc.starts(ctx, t, name) {
+		return
+	}
+	if _, err := r.Reconcile(ctx, req); err != nil {
+		t.Fatalf("Reconcile(%s) once it started: %v", name, err)
+	}
+}
+
+// starts has the plugin's Deployment say that a pod of what it asks for was made, as its controller
+// would, which envtest doesn't run. It reports whether that is news.
+func (tc *testCluster) starts(ctx context.Context, t *testing.T, name string) bool {
+	t.Helper()
+	var d appsv1.Deployment
+	err := tc.client.Get(ctx, types.NamespacedName{Namespace: "openfief", Name: "plugin-" + name}, &d)
+	if apierrors.IsNotFound(err) || err == nil && d.Status.ObservedGeneration == d.Generation {
+		return false
+	}
+	if err != nil {
+		t.Fatalf("get deployment: %v", err)
+	}
+	d.Status = appsv1.DeploymentStatus{ObservedGeneration: d.Generation, Replicas: 1, UpdatedReplicas: 1, UnavailableReplicas: 1}
+	if err := tc.client.Status().Update(ctx, &d); err != nil {
+		t.Fatalf("the deployment starts: %v", err)
+	}
+	return true
 }
 
 func samplePlugin(name, image string, egress ...string) *v1alpha1.Plugin {
@@ -335,6 +361,10 @@ func TestReconcile(t *testing.T) {
 	t.Run("a version that ran starts again after an outage while an upgrade waits", func(t *testing.T) {
 		t.Parallel()
 		testRunsAgain(t, tc, signed)
+	})
+	t.Run("the status never names an image that another one replaced", func(t *testing.T) {
+		t.Parallel()
+		testImageChanges(t, tc, signed)
 	})
 	t.Run("an instance never mounts another's Secret", func(t *testing.T) {
 		t.Parallel()

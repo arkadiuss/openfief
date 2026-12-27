@@ -31,7 +31,8 @@ func (s *Fiefs) WithAgentEvals(evals AgentEvals) *Fiefs {
 // MayTrade fails with ErrNotEvaluated unless the version that the agent of the fief r runs now may
 // trade in mode on the fief's account: in draft_only every version may (D-256). An upgrade needs no
 // new approval of the fief (D-307), so it is asked anew each time. While nobody can tell what the
-// agent runs, or whether that may trade, it fails with ErrAgentUnknown.
+// agent runs, or whether that may trade, it fails with ErrAgentUnknown, also while it runs no version,
+// as in the middle of an upgrade: an order that waits is held then, and not refused for good.
 func (s *Fiefs) MayTrade(ctx context.Context, r *Record, mode fiefs.Mode) error {
 	if mode == fiefs.ModeDraftOnly {
 		return nil
@@ -48,8 +49,12 @@ func (s *Fiefs) evaluated(ctx context.Context, agent *AgentInstall, account ledg
 	if mode == fiefs.ModeDraftOnly {
 		return nil
 	}
-	if s.evals == nil || agent.Image == "" {
+	if s.evals == nil {
 		return ErrNotEvaluated
+	}
+	if agent.Image == "" {
+		// Its version is being replaced or stopped: what it will run may be evaluated.
+		return fmt.Errorf("%w: %w", ErrAgentUnknown, ErrAgentNotRunning)
 	}
 	may, err := s.evals.MayTrade(ctx, agent.Image, account)
 	if err != nil {

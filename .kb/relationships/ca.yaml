@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e318f29ace4
+  - type: implements
+    from: SYM-m1-plugins-operator-reconciler-deploymentstarted
+    to: REQ-operator-names-running-image
+    created_at: 2026-12-27T08:59:59.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ab88005cbb1
+  - type: covered_by
+    from: SYM-m1-plugins-operator-reconciler-deploymentstarted
+    to: TEST-operator-image-change
+    created_at: 2026-12-27T08:59:59.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b174e71912d

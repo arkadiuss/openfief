@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e45ace46bdd6
+  - type: executable_for
+    from: SYM-m1-plugins-operator-imagechange-test-failingstatus
+    to: TEST-operator-image-change
+    created_at: 2026-12-27T09:00:38.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c48c6b24cfb4

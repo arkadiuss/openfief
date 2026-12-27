@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-operator-contested-browser-path-stops",
+  "sourceFile": "internal/plugins/operator/reconciler.go",
+  "symbol": "heldBrowserView",
+  "verdict": "keeps",
+  "note": "A plugin now holds its path also while its new image starts, since effective is there then. Of two that hold one the same comparison still has one stop, and that one has no effective any more.",
+  "statementHash": "sha256:d87dd03defb5b749a332b1a3f7cf7dff736cde9074fbf1b5b04f015b98e9f715",
+  "codeHash": "sha256:9d4b0e57107382dcd342f1918d7fd59d2f2e19bf11ae7038f9a8c9e78f6d74a7",
+  "startLine": 222,
+  "endLine": 228,
+  "recordedAt": "2026-12-27T09:08:25.917Z"
+}

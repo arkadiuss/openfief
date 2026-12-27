@@ -1973,3 +1973,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-561530b400cf
+  - type: specified_by
+    from: REQ-operator-names-running-image
+    to: SCEN-operator-names-running-image
+    created_at: 2026-12-27T08:59:33.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b2d60a88d75

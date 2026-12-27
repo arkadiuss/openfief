@@ -333,21 +333,24 @@ type PluginStatus struct {
 	// +listMapKey=type
 	Conditions []metav1.Condition `json:"conditions,omitempty"`
 
-	// Deployed is the plugin version that runs now; absent when nothing runs.
-	// It is the version kept while an upgrade waits for approval.
+	// Deployed is the plugin version that runs now; absent when nothing runs,
+	// and from before another image replaces the one that runs until a pod of
+	// the new one is made. It is the version kept while an upgrade waits for
+	// approval.
 	// +optional
 	Deployed *PluginSpec `json:"deployed,omitempty"`
 
-	// LastDeployed is the version that ran last, while nothing runs for a
-	// reason that may pass on its own, so that an upgrade that waits for its
-	// approval doesn't keep it from running again. It says nothing about what
-	// runs now. Absent otherwise.
+	// LastDeployed is the version that ran last, while another image starts or
+	// nothing runs for a reason that may pass on its own, so that an upgrade
+	// that waits for its approval doesn't keep it from running again. It says
+	// nothing about what runs now. Absent otherwise.
 	// +optional
 	LastDeployed *PluginSpec `json:"lastDeployed,omitempty"`
 
 	// Effective is what the running version is allowed: only what it
 	// requests and the PluginGrant approves (D-16). Its egress hosts are the
-	// plugin's egress allow-list. Absent when nothing runs.
+	// plugin's egress allow-list. It is there also while another image starts.
+	// Absent when nothing runs.
 	// +optional
 	Effective *Permissions `json:"effective,omitempty"`
 

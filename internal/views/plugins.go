@@ -75,7 +75,8 @@ type PluginRecord struct {
 	// Image is spec.image, the version the owner asked for.
 	Image string
 	// Running is status.deployed.image: the version that the operator verified and runs. While an
-	// upgrade waits for its grant, or is refused, it is the one before. Empty when none runs.
+	// upgrade waits for its grant, or is refused, it is the one before. Empty when none runs, also
+	// until the version that replaces one has started.
 	Running  string
 	Deleting bool
 	// Generation is metadata.generation: the spec's, which the operator's

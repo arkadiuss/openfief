@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
   "symbol": "PluginStatus",
   "verdict": "keeps",
-  "note": "Keeps: requested and approved permissions stay apart; the added field is a spec, so what was requested, and effective stays absent while nothing runs. The author allowed checked reviews on 2026-12-24.",
+  "note": "Only comments changed. The approved part is still effective and the requested part that waits is still pendingApproval, each a field of its own.",
   "statementHash": "sha256:0f913a04c28773eb476cea7301552ae6ce0dfcd4c488752539bdd359e68dafdf",
-  "codeHash": "sha256:cb5639a8c7654e10e9bcb73348baef769afde8aa7977fabf3d07636d6d3a7b94",
+  "codeHash": "sha256:474683efa96a1a320498ed5dcb6d5a897410d5f178abd8d83d0ce3331ac9fdc6",
   "startLine": 325,
-  "endLine": 376,
-  "recordedAt": "2026-12-26T19:12:07.205Z"
+  "endLine": 379,
+  "recordedAt": "2026-12-27T09:08:17.661Z"
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-operator-refuses-second-browser-view",
+  "sourceFile": "internal/plugins/operator/reconciler.go",
+  "symbol": "heldBrowserView",
+  "verdict": "keeps",
+  "note": "The path counts as held by whoever has it in effective, now also during the change of an image, so no other plugin gets it in that gap. The refusal and its reason in the status are unchanged.",
+  "statementHash": "sha256:c51eb3b6bfde6675e623e1252307b82df90ad92ff2099ba2a2135c3a4d64531c",
+  "codeHash": "sha256:9d4b0e57107382dcd342f1918d7fd59d2f2e19bf11ae7038f9a8c9e78f6d74a7",
+  "startLine": 222,
+  "endLine": 228,
+  "recordedAt": "2026-12-27T09:08:27.918Z"
+}

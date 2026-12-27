@@ -1959,3 +1959,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e4818caf83e
+  - type: executable_for
+    from: SYM-m1-plugins-operator-reconciler-test-testcluster-starts
+    to: TEST-operator-reconcile
+    created_at: 2026-12-27T09:01:20.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3be71abc0464

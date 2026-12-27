@@ -207,21 +207,21 @@ func (r *PluginReconciler) ownSecrets(ctx context.Context, p *v1alpha1.Plugin, o
 }
 
 // heldSecrets returns the Secrets a Plugin mounts: those its status records
-// as effective for the version that runs, while it is not being deleted.
+// as effective for the version that runs or starts, while it is not being deleted.
 func heldSecrets(p *v1alpha1.Plugin) (plugins.SecretHolder, bool) {
 	e := p.Status.Effective
-	if p.DeletionTimestamp != nil || p.Status.Deployed == nil || e == nil || len(e.Secrets) == 0 {
+	if p.DeletionTimestamp != nil || e == nil || len(e.Secrets) == 0 {
 		return plugins.SecretHolder{}, false
 	}
 	return plugins.SecretHolder{Instance: p.Name, Created: p.CreationTimestamp.Time, Secrets: e.Secrets}, true
 }
 
 // heldBrowserView returns the browser path a Plugin holds: one its status
-// records as effective for the version that runs, while it is not being
-// deleted.
+// records as effective for the version that runs or starts, while it is not
+// being deleted.
 func heldBrowserView(p *v1alpha1.Plugin) (plugins.BrowserView, bool) {
 	e := p.Status.Effective
-	if p.DeletionTimestamp != nil || p.Status.Deployed == nil || e == nil || len(e.BrowserPaths) == 0 {
+	if p.DeletionTimestamp != nil || e == nil || len(e.BrowserPaths) == 0 {
 		return plugins.BrowserView{}, false
 	}
 	return plugins.BrowserView{Instance: p.Name, Path: e.BrowserPaths[0], Created: p.CreationTimestamp.Time}, true
@@ -327,8 +327,8 @@ func (r *PluginReconciler) cluster(ctx context.Context) (Cluster, error) {
 }
 
 // apply compiles the running version's workload and applies its objects,
-// the NetworkPolicy before the Deployment. It reports whether the Deployment
-// is available. When the cluster cannot be read, nothing runs.
+// the NetworkPolicy before the Deployment (deploy). It reports whether the
+// Deployment is available. When the cluster cannot be read, nothing runs.
 func (r *PluginReconciler) apply(ctx context.Context, p *v1alpha1.Plugin, o *observation) (bool, error) {
 	c, err := r.cluster(ctx)
 	if cs, ok := o.rollout.Run.ClusterService(); ok && err == nil {
@@ -356,10 +356,36 @@ func (r *PluginReconciler) apply(ctx context.Context, p *v1alpha1.Plugin, o *obs
 	if _, mounted := o.rollout.Run.CABundleSecret(); mounted {
 		StampCABundle(objs.Deployment, p.Spec.CABundleSHA256)
 	}
-	if err := r.applyOwned(ctx, p, objs.Deployment); err != nil {
+	return r.deploy(ctx, p, o, objs.Deployment)
+}
+
+// deploy applies the running version's Deployment, once the status has stopped saying that another
+// image runs (forget), and reports whether it is available. A version whose image is recorded
+// already keeps its record; any other gets one once it has started.
+func (r *PluginReconciler) deploy(ctx context.Context, p *v1alpha1.Plugin, o *observation, d *appsv1.Deployment) (bool, error) {
+	if err := r.forget(ctx, p, o.runSpec.Image); err != nil {
 		return false, err
 	}
-	return deploymentAvailable(objs.Deployment), nil
+	if err := r.applyOwned(ctx, p, d); err != nil {
+		return false, err
+	}
+	o.started = p.Status.Deployed != nil || deploymentStarted(d)
+	return deploymentAvailable(d), nil
+}
+
+// forget has the status say that no version runs, and which one did, before a
+// Deployment of the image next replaces it. So whatever fails afterwards, the
+// status never names an image other than the one that runs: the core lets an
+// agent trade by it (D-256). It does nothing while that image is recorded or none is.
+func (r *PluginReconciler) forget(ctx context.Context, p *v1alpha1.Plugin, next string) error {
+	if p.Status.Deployed == nil || p.Status.Deployed.Image == next {
+		return nil
+	}
+	p.Status.LastDeployed, p.Status.Deployed = p.Status.Deployed, nil
+	if err := r.Client.Status().Update(ctx, p); err != nil {
+		return fmt.Errorf("status of plugin %s before its image changes: %w", p.Name, err)
+	}
+	return nil
 }
 
 // addClusterService reads the plugin's granted in-cluster service and adds
@@ -376,11 +402,16 @@ func (r *PluginReconciler) addClusterService(ctx context.Context, c *Cluster, cs
 	return c.AddClusterService(&svc, cs.Port)
 }
 
+// deploymentStarted reports whether a pod of d's current generation was made.
+// The Deployment's strategy is Recreate, so no pod of an earlier one runs by then.
+func deploymentStarted(d *appsv1.Deployment) bool {
+	return d.Status.ObservedGeneration >= d.Generation && d.Status.UpdatedReplicas >= 1
+}
+
 // deploymentAvailable reports whether d's current generation has an
 // available, updated replica.
 func deploymentAvailable(d *appsv1.Deployment) bool {
-	s := d.Status
-	return s.ObservedGeneration >= d.Generation && s.UpdatedReplicas >= 1 && s.AvailableReplicas >= 1
+	return deploymentStarted(d) && d.Status.AvailableReplicas >= 1
 }
 
 // teardown removes a plugin that must not run: its NetworkPolicy becomes

@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a5b2eb40e8d0
+  - type: verified_by
+    from: SCEN-operator-names-running-image
+    to: TEST-operator-image-change
+    created_at: 2026-12-27T08:59:30.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e61ccb7f67f
+  - type: verified_by
+    from: SCEN-operator-names-running-image
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T08:59:30.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b772afb8863e

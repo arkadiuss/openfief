@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/plugins.go",
   "symbol": "PluginRecord",
   "verdict": "keeps",
-  "note": "Keeps: every field on the verification is as before; one more field names the image that runs. The author allowed checked reviews on 2026-12-24.",
+  "note": "Only the comment of Running changed: it is empty also until a replacing version has started. The fields that say whether the image is verified are as before.",
   "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
-  "codeHash": "sha256:bf0b2a0f35c665a452ec59c92d6c9c2a64ae736282d3e545e34e6e1ea57514e9",
+  "codeHash": "sha256:d37d89f44e46ee905055a57ce09e7ed323637a6807c84ac24231d29f35601607",
   "startLine": 70,
-  "endLine": 123,
-  "recordedAt": "2026-12-26T19:06:32.085Z"
+  "endLine": 124,
+  "recordedAt": "2026-12-27T09:08:29.889Z"
 }

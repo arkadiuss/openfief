@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
   "symbol": "PluginStatus",
   "verdict": "keeps",
-  "note": "Keeps: the operator still manages plugins through the Plugin resource and is the only one that writes its status; one more field keeps the version to go back to. The author allowed checked reviews on 2026-12-24.",
+  "note": "Only comments changed: they say when deployed is absent while another image starts. It is still the status of the Plugin custom resource that the operator manages.",
   "statementHash": "sha256:6c6fd870fce51d054058c15ac63f5376f597ee9754bf6fa85ca589ce9ab037d3",
-  "codeHash": "sha256:cb5639a8c7654e10e9bcb73348baef769afde8aa7977fabf3d07636d6d3a7b94",
+  "codeHash": "sha256:474683efa96a1a320498ed5dcb6d5a897410d5f178abd8d83d0ce3331ac9fdc6",
   "startLine": 325,
-  "endLine": 376,
-  "recordedAt": "2026-12-26T19:12:07.205Z"
+  "endLine": 379,
+  "recordedAt": "2026-12-27T09:08:15.649Z"
 }

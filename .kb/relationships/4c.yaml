@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1fd1e6f0c44e
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagents-test-testanorderwaitsforitsagentsversion
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T09:01:10.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-714002b51595
