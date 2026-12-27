@@ -1917,3 +1917,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e318f29ace4
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsettingsapproval-test-testceilingbelowtheleasebythen
+    to: TEST-core-fief-looser-settings
+    created_at: 2026-12-27T09:29:49.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e729ad4b2ba

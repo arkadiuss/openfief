@@ -240,6 +240,14 @@ func askedChanges() map[string]askedChange {
 			before: openIn(fiefs.ModeAutotrade), ask: askRules(1, notionalTo("3000")), other: askRules(1, notionalTo("4000")), events: []string{"fief.change_rules"},
 			fits: func(_ *testing.T, r *fiefsapp.Record) bool { return r.Fief.State == fiefs.StateActive },
 		},
+		"settings change": {
+			before: openIn(fiefs.ModeAutotrade), ask: askSettings(limitOf(25)), other: askSettings(compounding("9000", 30)), events: []string{"fief.change_settings"},
+			fits: func(t *testing.T, r *fiefsapp.Record) bool {
+				t.Helper()
+				s := r.Fief.Settings()
+				return s.Gains == fiefs.GainsCompound && s.Ceiling.Amount().Equal(kernel.NewDecimal(9000, 0)) && s.DrawdownLimit.Equal(kernel.NewDecimal(30, 0))
+			},
+		},
 		"reapproval": {
 			before: suspended, events: []string{"fief.reapprove"},
 			ask: func(t *testing.T, w *fiefApprovalWorld) (fiefsapp.RequestID, error) {
@@ -436,6 +444,7 @@ func TestRulesAreCheckedAgainWhenTaken(t *testing.T) {
 	kinds, all := askedChanges(), refusedChanges()
 	maps.Copy(all, reapprovalRules())
 	maps.Copy(all, ruleSetRules())
+	maps.Copy(all, settingsRules())
 	for name, tt := range all {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()

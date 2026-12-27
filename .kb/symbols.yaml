@@ -390314,3 +390314,491 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-revocation-evidence
+  - id: SYM-m1-cmd-core-fiefapprovals-mapping-test-wholesettingschange
+    title: wholeSettingsChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:28:44.195Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-limitof
+    title: limitOf
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:28:51.061Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-compounding
+    title: compounding
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:28:57.426Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-asksettings
+    title: askSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:03.907Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-settingsrules
+    title: settingsRules
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:11.063Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testoneloosersettingneedstheapprovalofall
+    title: TestOneLooserSettingNeedsTheApprovalOfAll
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:17.546Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-fiefapprovalworld-wantactivewith
+    title: fiefApprovalWorld.wantActiveWith
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:24.206Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testsettingstoaskfor
+    title: TestSettingsToAskFor
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:31.052Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testnarrowerlimitofanapprovalsuspends
+    title: TestNarrowerLimitOfAnApprovalSuspends
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:38.133Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testceilingbelowtheleasebythen
+    title: TestCeilingBelowTheLeaseByThen
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:44.651Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-fiefapprovals-requestsettingschange
+    title: fiefApprovals.RequestSettingsChange
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:51.254Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-settingschangeformat
+    title: settingsChangeFormat
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:58.279Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-signedloosersettings
+    title: signedLooserSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:04.758Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-signedsettings
+    title: signedSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:11.237Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-loosersettingsof
+    title: looserSettingsOf
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:18.215Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-parts-settings
+    title: parts.settings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:24.742Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-fiefledger-changesettings
+    title: fiefLedger.ChangeSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:31.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefvoiding-test-testremovedpasskeymakesnochange
+    title: TestRemovedPasskeyMakesNoChange
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:38.444Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-m1-fiefs-app-askingsettings-settingschange
+    title: SettingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:45.222Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-settingschange-same
+    title: SettingsChange.Same
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:51.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-samesettings
+    title: sameSettings
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:58.194Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-settingschanger
+    title: SettingsChanger
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:05.032Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-asking-asksettingschange
+    title: Asking.AskSettingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:11.845Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-asking-takesettingschange
+    title: Asking.TakeSettingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:18.730Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-asking-settingschange
+    title: Asking.settingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:25.222Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-app-answer-approvals-content-test-settingschange
+    title: settingsChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:32.027Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-m1-views-app-answer-approvals-content-test-testsettingschangenamestheleaseoritsceiling
+    title: TestSettingsChangeNamesTheLeaseOrItsCeiling
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:38.673Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-m1-views-app-answer-approvals-settings-settingschange
+    title: SettingsChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:45.273Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-app-answer-approvals-settings-settings
+    title: Settings
+    status: active
+    sourceFile: internal/views/app/answer/approvals/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:52.316Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-app-answer-approvals-settings-settingschange-check
+    title: SettingsChange.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:59.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-signedloosersettings
+    title: signedLooserSettings
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:06.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-signedhigherceiling
+    title: signedHigherCeiling
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:13.155Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-testsettingssayallthatissigned
+    title: TestSettingsSayAllThatIsSigned
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:19.902Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-testsettingschangeinwords
+    title: TestSettingsChangeInWords
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:26.671Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-settingschangewords
+    title: settingsChangeWords
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:33.819Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-ui-fiefsettingsapproval-limitwords
+    title: limitWords
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:40.742Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-ui-fiefsettingsapproval-narrowerlimit
+    title: narrowerLimit
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:48.112Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval

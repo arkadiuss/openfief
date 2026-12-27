@@ -50,6 +50,14 @@ func ruleChange() RuleChange {
 	}
 }
 
+func settingsChange() SettingsChange {
+	l := leaseChange()
+	return SettingsChange{
+		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Mode: l.Mode, Lease: &l.From,
+		Was: Settings{Gains: "sweep", DrawdownLimit: "20"}, To: Settings{Gains: "compound", Ceiling: l.Ceiling, DrawdownLimit: "15"},
+	}
+}
+
 func reapproval() Reapproval {
 	l, pln := leaseChange(), func(n string) Amount { return Amount{Amount: n, Currency: "PLN"} }
 	ceiling := pln("9000")
@@ -78,6 +86,9 @@ const (
 		`"account":"account-1","from":"approve_each","to":"autotrade","gains":"sweep","lease":{"amount":"5000","currency":"PLN"},"ceiling":null}`
 	rulesText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","mode":"autotrade","rules":{"now":"WAS","change":"CHANGE"}}`
+	settingsText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","mode":"autotrade","lease":{"amount":"5000","currency":"PLN"},"was":{"gains":"sweep","ceiling":null,"drawdownLimitPercent":"20"},` +
+		`"to":{"gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"15"}}`
 	reapprovalText = `{"fief":"fief-1","agent":"agent-1","agentPlugin":{"uid":"uid-1","imageQuoted":"\"registry.example/agent:1\"","installedAt":"2026-11-01T09:00:00Z"},"sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","suspension":{"cause":"lease_breach","fiefChange":14,"breaches":2,"differences":3,` +
 		`"comparedAt":"2026-12-01T08:30:00Z","standingDifferences":[{"kind":"missing_units","intentQuoted":"\"\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"1","orderUnits":"","orderLimit":null},` +
@@ -113,6 +124,7 @@ func TestFormatsStay(t *testing.T) {
 	checkText(t, leaseChange(), leaseText)
 	checkText(t, modeChange(), modeText)
 	checkText(t, ruleChange(), strings.NewReplacer("WAS", inJSON(ruleChange().Rules.Now), "CHANGE", inJSON(ruleChangeText)).Replace(rulesText))
+	checkText(t, settingsChange(), settingsText)
 	checkText(t, reapproval(), strings.Replace(reapprovalText, "RULES", inJSON(ruleSetText), 1))
 	sweeps := newFief()
 	sweeps.Gains, sweeps.Ceiling = "sweep", nil
@@ -128,6 +140,7 @@ func TestNoPartHidesOrFakesAnother(t *testing.T) {
 		refuseIn(t, leaseChange(), bad)
 		refuseIn(t, modeChange(), bad)
 		refuseIn(t, ruleChange(), bad)
+		refuseIn(t, settingsChange(), bad)
 		refuseIn(t, reapproval(), bad)
 	}
 }
@@ -196,6 +209,19 @@ func TestModeChangeNamesTheLeaseOrItsCeiling(t *testing.T) {
 	both, none := modeChange(), modeChange()
 	both.Ceiling, none.Lease = both.Lease, nil
 	for name, c := range map[string]ModeChange{"both": both, "neither": none} {
+		if _, err := Encode(c); !errors.Is(err, ErrContent) {
+			t.Errorf("with %s: %v, want ErrContent", name, err)
+		}
+	}
+}
+
+// TestSettingsChangeNamesTheLeaseOrItsCeiling checks that looser settings come with one of the two, so
+// that the owner reads one most money they are about.
+func TestSettingsChangeNamesTheLeaseOrItsCeiling(t *testing.T) {
+	t.Parallel()
+	both, none := settingsChange(), settingsChange()
+	both.Was.Ceiling, none.Lease = both.Lease, nil
+	for name, c := range map[string]SettingsChange{"both": both, "neither": none} {
 		if _, err := Encode(c); !errors.Is(err, ErrContent) {
 			t.Errorf("with %s: %v, want ErrContent", name, err)
 		}

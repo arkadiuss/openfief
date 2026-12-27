@@ -1581,3 +1581,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bcf1ab71bef2
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefsettingsapproval-test-testsettingschangeinwords
+    to: TEST-ui-fief-looser-settings
+    created_at: 2026-12-27T09:32:31.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4db23aab49c8
