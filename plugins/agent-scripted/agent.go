@@ -73,7 +73,7 @@ func look(ctx context.Context, w *openfief.Wake) (*script.View, error) {
 	if err != nil {
 		return nil, fmt.Errorf("look at the open intents: %w", err)
 	}
-	view := &script.View{WakeID: d.GetId(), At: at.AsTime(), Fief: fief, ThesisVersion: thesis.GetVersion(), Open: open}
+	view := &script.View{WakeID: d.GetId(), At: at.AsTime(), Due: d.GetDueAt() != nil, Fief: fief, ThesisVersion: thesis.GetVersion(), Open: open}
 	from, to := view.At.AddDate(0, 0, -history).Format(time.DateOnly), view.At.Format(time.DateOnly)
 	for _, in := range instruments(fief) {
 		closes, err := w.Prices(ctx, in, from, to)
