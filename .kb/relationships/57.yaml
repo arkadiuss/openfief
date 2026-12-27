@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee7c5d09b0bf
+  - type: implements
+    from: SYM-m1-fiefs-app-agentevals-agentevals
+    to: REQ-fiefs-unproven-version-drafts
+    created_at: 2026-12-27T02:25:36.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3405921d2dc2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-agentevals-agentevals
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:25:36.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa536570a36d

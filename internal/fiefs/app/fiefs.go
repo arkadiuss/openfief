@@ -29,6 +29,7 @@ type Fiefs struct {
 	agents AgentSwitch
 	// installs says which install an approval leases a fief to; without it none is approved.
 	installs AgentInstalls
+	evals    AgentEvals
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
@@ -146,7 +147,8 @@ func (s *Fiefs) AccountFor(ctx context.Context, id fiefs.ID, mode fiefs.Mode) (l
 // The terms name the account, one of the sleeve's, and terms.Connection is ignored: the
 // account's own is asked for (Accounts). A mode it doesn't allow fails with
 // fiefs.ErrModeConnection (D-269), and one that isn't known with
-// fiefs.ErrUnknownConnection. While a
+// fiefs.ErrUnknownConnection. Any mode but draft_only fails with ErrNotEvaluated for an agent
+// whose version hasn't passed the agent eval (D-256). While a
 // kill stands over the fief it fails with ErrKilled, also for an approval that
 // was under way when the kill began (D-275).
 //
@@ -172,6 +174,9 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 		agent, err := s.AgentInstall(ctx, r, asked.AgentUID)
 		if err != nil {
 			return fiefs.Fief{}, nil, err
+		}
+		if bad := s.evaluated(ctx, &agent, asked.Account, asked.Mode); bad != nil {
+			return fiefs.Fief{}, nil, bad
 		}
 		d.Agent = agent
 		next, err := r.Fief.Approve(&asked)
@@ -344,9 +349,13 @@ func (s *Fiefs) LockCash(ctx context.Context, id fiefs.ID) error {
 // them, are more than its cash (D-238): a top-up only gives the fief back what its lease
 // lost, so what the leases may hold together covers every top-up of theirs. The caller
 // holds the locks of both (LockCash). The fief becomes active again, so it fails with
-// ErrAgentsOff while agents are off (D-212).
+// ErrAgentsOff while agents are off (D-212), and with ErrNotEvaluated in a mode that the version its
+// agent runs may not trade in (D-256).
 func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fief, toppedUp bool) error {
 	if err := s.mayActivate(ctx); err != nil {
+		return err
+	}
+	if err := s.MayTrade(ctx, was, next.Mode); err != nil {
 		return err
 	}
 	if toppedUp {

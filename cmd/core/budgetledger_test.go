@@ -151,6 +151,13 @@ type ledgerSources struct {
 	opens time.Time
 	// agent is the install of every agent, when it isn't everyAgent's, zero for none.
 	agent *fiefsapp.AgentInstall
+	// drafts says that no version of an agent passed the agent eval.
+	drafts bool
+}
+
+// MayTrade says that every version may trade, but for drafts.
+func (s *ledgerSources) MayTrade(context.Context, string, ledger.AccountID) (bool, error) {
+	return !s.drafts, s.check("evals")
 }
 
 // AgentInstall is that of agent, or everyAgent's.
@@ -466,7 +473,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
 	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).
-		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources)
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources)
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	return f
 }

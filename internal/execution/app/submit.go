@@ -70,7 +70,7 @@ func FromAgent(install string, r *execution.Request, maxFee kernel.Money, expire
 // malformed or whose ID is taken, one for an instrument by a symbol that the market data
 // doesn't have (execution.Request.CheckInstrument), one of a fief that isn't active or is in
 // draft_only mode, one from another install of the agent than the fief's (fiefsapp.ErrAgentReplaced)
-// or one whose rules, market data or fees can't be read, or whose
+// or from a version that may only draft, which is told fiefs.ErrDraftOnly too (D-256), or one whose rules, market data or fees can't be read, or whose
 // account wasn't reconciled lately, or while the audit log can take no entry, with
 // ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
 // before it was stored. In draft_only mode the answer is fiefs.ErrDraftOnly also while one

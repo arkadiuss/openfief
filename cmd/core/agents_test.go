@@ -213,7 +213,7 @@ func TestNoFiefBecomesActiveWhileAgentsAreOff(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.approved(t, "f1", "agent-1", "sleeve-1")
 	intents := executionpg.New(joined(f.pool))
-	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).WithAgentInstalls(everyAgent{})
+	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).WithAgentInstalls(everyAgent{}).WithAgentEvals(f.sources)
 	on, off := f.fiefs, map[string]*fiefsapp.Fiefs{
 		"off": bare.WithAgentSwitch(agentsOn{errAgentsToggleOff}), "not known": bare.WithAgentSwitch(agentsOn{errMCPDown}), "no switch": bare,
 	}

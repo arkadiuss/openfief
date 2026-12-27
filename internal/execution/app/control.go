@@ -74,12 +74,15 @@ func (l *BudgetLedger) connectionFor(ctx context.Context, was *fiefsapp.Record, 
 }
 
 // trusts fails when to is more autonomous than the mode of the fief of was and its agent isn't
-// the one the fief is leased to.
+// the one the fief is leased to, or runs a version that may not trade in it (D-256).
 func (l *BudgetLedger) trusts(ctx context.Context, was *fiefsapp.Record, to fiefs.Mode) error {
 	if !was.Fief.Mode.Raises(to) {
 		return nil
 	}
 	if err := l.money.SameAgent(ctx, was); err != nil {
+		return fmt.Errorf("a more autonomous mode: %w", err)
+	}
+	if err := l.money.MayTrade(ctx, was, to); err != nil {
 		return fmt.Errorf("a more autonomous mode: %w", err)
 	}
 	return nil

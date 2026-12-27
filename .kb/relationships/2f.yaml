@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cdd9172c4e47
+  - type: implements
+    from: SYM-m1-fiefs-app-agentevals-fiefs-maytrade
+    to: REQ-fiefs-unproven-version-drafts
+    created_at: 2026-12-27T02:26:13.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09dbd5648d76
+  - type: covered_by
+    from: SYM-m1-fiefs-app-agentevals-fiefs-maytrade
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:26:13.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ac68fa0f474

@@ -379,8 +379,12 @@ func (i *Intent) Expire() (Intent, error) { return i.move("", EventExpire) }
 // agent that sent it is there and has the fief (D-307).
 const RuleAgentReplaced RuleID = "agent.replaced"
 
+// RuleAgentEval names the rule that an agent's order goes out only while the version that the
+// agent runs has passed the agent eval (D-256).
+const RuleAgentEval RuleID = "agent.eval"
+
 // AgentUnfit ends an intent that isn't routed yet and whose agent may send no order by the rule by
-// now: RuleAgentReplaced. It ends as one that expired, never as one the owner
+// now: RuleAgentReplaced or RuleAgentEval. It ends as one that expired, never as one the owner
 // denied, with a RoutingDecision that names the rule, by the rules it was judged by first: none of
 // them is asked.
 func (i *Intent) AgentUnfit(rule RuleID) (Intent, error) {

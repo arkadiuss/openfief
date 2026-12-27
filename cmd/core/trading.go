@@ -95,8 +95,8 @@ func buildTrading(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, boo
 		return nil, nil, err
 	}
 	t, err := newTrading(&tradingDeps{
-		approvals: cfg.Trading.Approvals,
-		pool:      pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log, stopping: ctx.Done(),
+		approvals: cfg.Trading.Approvals, scripted: cfg.Trading.Scripted,
+		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log, stopping: ctx.Done(),
 	})
 	if err != nil {
 		return nil, nil, err
@@ -153,10 +153,12 @@ type tradingDeps struct {
 	access *access
 	// approvals puts what needs the owner's signature before them, and acts on their answer.
 	approvals *tradingApprovals
-	params    executionapp.GatewayParams
-	loc       *time.Location
-	now       func() time.Time
-	log       *slog.Logger
+	// scripted are the images of OpenFief's scripted agent (agentEvals).
+	scripted digestList
+	params   executionapp.GatewayParams
+	loc      *time.Location
+	now      func() time.Time
+	log      *slog.Logger
 	// stopping is closed once the core begins to stop; nil never is.
 	stopping <-chan struct{}
 }
@@ -206,7 +208,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	db := joined(d.pool)
 	store := fiefspg.New(db, fiefspg.WithKillPools(joined(d.pools.kills.recording), joined(d.pools.kills.stopping)))
 	intents := executionpg.New(db)
-	connections := tradingConnections{{account: market.terms.account, fees: simbroker.FlatFee{Amount: market.terms.fee}}}
+	connections := tradingConnections{{account: market.terms.account, fees: simbroker.FlatFee{Amount: market.terms.fee}, simulated: true}}
 	accounts, err := executionapp.NewStoredAccounts(store, connections.accounts)
 	if err != nil {
 		return nil, fmt.Errorf("the agents' trading: %w", err)
@@ -220,7 +222,8 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
 	signed := d.approvals.fiefs
 	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
-	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithAgentSwitch(gate)
+	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).
+		WithAgentEvals(agentEvals{scripted: d.scripted, connections: connections}).WithAgentSwitch(gate)
 	wakes, err := newAgentWakes(d, f, market, gate)
 	if err != nil {
 		return nil, err

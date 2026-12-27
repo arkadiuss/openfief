@@ -178,6 +178,8 @@ type serveConfig struct {
 // tradingConfig is which broker the core trades at.
 type tradingConfig struct {
 	Mode tradingMode
+	// Scripted are the digests of the images of OpenFief's scripted agent, none by default.
+	Scripted digestList
 	// Pools are the trading's own connections, which serve sets unless the mode is off.
 	Pools *tradingPools
 	// Approvals are what the owner is asked to sign of it, which serve sets likewise.
@@ -304,6 +306,7 @@ func parseServe(args []string, getenv func(string) string) (serveConfig, error) 
 	fs.DurationVar(&c.ShutdownTimeout, "shutdown-timeout", defaultShutdownTimeout, "how long requests and revaluations may drain on shutdown")
 	fs.BoolVar(&c.Connectors, "connectors", inCluster, "sync the cluster's connector instances (D-49); on by default in a cluster")
 	fs.StringVar((*string)(&c.Trading.Mode), "trading", string(tradingOff), "the broker that agents' fiefs trade at: off, or simulated, which works on a database with the demo marker alone")
+	fs.Var(&c.Trading.Scripted, "scripted-agent-digests", "digests (sha256:...), comma-separated, of the images of OpenFief's scripted agent, which trades at the simulated broker without having passed the agent eval (D-256); none by default")
 	syncFlags(fs, &c.Sync)
 	authFlags(fs, &c.Auth)
 	authzFlags(fs, &c.Authz)

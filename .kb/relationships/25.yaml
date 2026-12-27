@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51f9fcb6fb8f
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagents-test-testnotevaluatedagentsintents
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:30:58.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c280a3a3a33f

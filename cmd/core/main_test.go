@@ -117,6 +117,8 @@ func TestParseArgs(t *testing.T) {
 	}
 	simulating := def
 	simulating.Trading.Mode = tradingSimulated
+	scripted := simulating
+	scripted.Trading.Scripted = digestList{scriptedDigest, otherDigest}
 	authed := def
 	authed.Auth = authConfig{
 		Origins:      mustOrigins(t, "https://dev.example.com", "http://localhost:9000"),
@@ -144,6 +146,13 @@ func TestParseArgs(t *testing.T) {
 			dsn: testDSN, want: command{Name: cmdServe, DSN: testDSN, Serve: utc},
 		},
 		{name: "trading at the simulated broker", args: []string{"--trading=simulated"}, dsn: testDSN, want: command{Name: cmdServe, DSN: testDSN, Serve: simulating}},
+		{
+			name: "trading with OpenFief's scripted agents", args: []string{"--trading=simulated", "--scripted-agent-digests=" + scriptedDigest + "," + otherDigest},
+			dsn: testDSN, want: command{Name: cmdServe, DSN: testDSN, Serve: scripted},
+		},
+		{name: "a scripted agent by its tag", args: []string{"--scripted-agent-digests=registry.example/agent:1"}, dsn: testDSN, fail: true},
+		{name: "a scripted agent of a repository", args: []string{"--scripted-agent-digests=registry.example/agent@" + scriptedDigest}, dsn: testDSN, fail: true},
+		{name: "a scripted agent by nothing", args: []string{"--scripted-agent-digests=" + scriptedDigest + ","}, dsn: testDSN, fail: true},
 		{name: "trading at a broker there isn't", args: []string{"--trading=ibkr"}, dsn: testDSN, wantErr: errBadTrading},
 		{name: "trading at none", args: []string{"--trading="}, dsn: testDSN, wantErr: errBadTrading},
 		{name: "audit verify", args: []string{"audit", "verify"}, dsn: testDSN, want: command{Name: cmdAuditVerify, DSN: testDSN}},

@@ -380074,14 +380074,18 @@ symbols:
     sourceFile: internal/execution/app/replacedagent.go
     origin:
       kind: agent
-      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
-      recorded_at: 2026-12-27T01:31:50.000Z
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-replaced-agent
+      - type: covered_by
+        target: TEST-core-scripted-agents
       - type: implements
         target: REQ-execution-orders-of-lost-install
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
   - id: SYM-m1-execution-app-replacedagent-budgetledger-endunfit
     title: BudgetLedger.endUnfit
     status: active
@@ -380130,14 +380134,18 @@ symbols:
     sourceFile: internal/execution/app/replacedagent.go
     origin:
       kind: agent
-      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
-      recorded_at: 2026-12-27T01:31:50.000Z
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-replaced-agent
+      - type: covered_by
+        target: TEST-core-scripted-agents
       - type: implements
         target: REQ-execution-orders-of-lost-install
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
   - id: SYM-m1-execution-app-replacedagent-sender
     title: sender
     status: active
@@ -380451,6 +380459,223 @@ symbols:
       kind: agent
       ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
       recorded_at: 2026-12-27T01:47:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-scriptedagents-digestlist
+    title: digestList
+    status: active
+    sourceFile: cmd/core/scriptedagents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-cmd-core-scriptedagents-digestlist-string
+    title: digestList.String
+    status: active
+    sourceFile: cmd/core/scriptedagents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-cmd-core-scriptedagents-digestlist-set
+    title: digestList.Set
+    status: active
+    sourceFile: cmd/core/scriptedagents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-cmd-core-scriptedagents-agentevals
+    title: agentEvals
+    status: active
+    sourceFile: cmd/core/scriptedagents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-cmd-core-scriptedagents-agentevals-maytrade
+    title: agentEvals.MayTrade
+    status: active
+    sourceFile: cmd/core/scriptedagents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-fiefs-app-agentevals-agentevals
+    title: AgentEvals
+    status: active
+    sourceFile: internal/fiefs/app/agentevals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-fiefs-app-agentevals-fiefs-withagentevals
+    title: Fiefs.WithAgentEvals
+    status: active
+    sourceFile: internal/fiefs/app/agentevals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-fiefs-app-agentevals-fiefs-maytrade
+    title: Fiefs.MayTrade
+    status: active
+    sourceFile: internal/fiefs/app/agentevals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-fiefs-app-agentevals-fiefs-evaluated
+    title: Fiefs.evaluated
+    status: active
+    sourceFile: internal/fiefs/app/agentevals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-fiefs-unproven-version-drafts
+  - id: SYM-m1-cmd-core-scriptedagents-test-testonlythescriptedagentneedsnoeval
+    title: TestOnlyTheScriptedAgentNeedsNoEval
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-scriptedagents-test-testanupgradedagenttradesbyitsdigest
+    title: TestAnUpgradedAgentTradesByItsDigest
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-scriptedagents-test-testnotevaluatedagentsmodes
+    title: TestNotEvaluatedAgentsModes
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-scriptedagents-test-testnotevaluatedagentisnotmadeactiveagain
+    title: TestNotEvaluatedAgentIsNotMadeActiveAgain
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-scriptedagents-test-testnotevaluatedagentsorders
+    title: TestNotEvaluatedAgentsOrders
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-scriptedagents-test-testnotevaluatedagentsintents
+    title: TestNotEvaluatedAgentsIntents
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-scriptedagents-test-testownerssaleneedsnoeval
+    title: TestOwnersSaleNeedsNoEval
+    status: active
+    sourceFile: cmd/core/scriptedagents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-agents
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-maytrade
+    title: ledgerSources.MayTrade
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-256 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's ruling on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-27T02:23:01.000Z
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger

@@ -67,7 +67,7 @@ func TestAgentUnfitEndsWhatIsNotRouted(t *testing.T) {
 	for _, state := range execution.States() {
 		i := execution.Intent{State: state, Decision: execution.PolicyDecision{Outcome: execution.OutcomeAllow, PolicyVersion: "rules-7"}}
 		expired, expires := i.Expire()
-		for _, rule := range []execution.RuleID{execution.RuleAgentReplaced, execution.RulePriceBand} {
+		for _, rule := range []execution.RuleID{execution.RuleAgentReplaced, execution.RuleAgentEval} {
 			next, err := i.AgentUnfit(rule)
 			if (err == nil) != (expires == nil) {
 				t.Errorf("an intent %s ended by %s: %v, though as an expired one: %v", state, rule, err, expires)

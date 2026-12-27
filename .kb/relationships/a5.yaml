@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7be2e85b219a
+  - type: implements
+    from: SYM-m1-cmd-core-scriptedagents-digestlist-set
+    to: REQ-fiefs-unproven-version-drafts
+    created_at: 2026-12-27T02:24:27.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe912f1af7e
+  - type: covered_by
+    from: SYM-m1-cmd-core-scriptedagents-digestlist-set
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:24:27.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc5f7e6507cc

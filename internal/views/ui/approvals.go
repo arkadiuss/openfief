@@ -529,6 +529,7 @@ func refusalWords() map[string]string {
 		"agent_replaced": "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
 			"Nothing was done. The new one can do nothing with the fief unless you approve a request that names it. " +
 			"If the fief is active, kill the agent, clear the kill, and make the fief active again: that request names the new one.",
+		"agent_eval": "The version that the fief's agent runs hasn't passed the agent eval, so it can only draft orders. Nothing was done. Ask again with the mode in which it drafts only.",
 		"too_much_by_hand": "One request can't name every order and fill you have to judge, so this fief can't be made active again. " +
 			"Either you settled too much by hand since you last approved it, or the name that an agent or a broker gave an order or a fill is too long. Nothing was done. " +
 			"What is left is to revoke the fief, take over what it holds, and lease a new one.",
@@ -561,6 +562,8 @@ func refusedOrderWords(rule string) string {
 		return "The order didn't wait for your approval any more, as when its agent withdrew it or a kill ended it, or the fief's mode has changed since. Nothing was done."
 	case "agent.replaced":
 		return "The plugin of the agent that sent this order was uninstalled or installed again since, so it isn't the agent you leased the fief to. The order isn't sent, and what it held is free again."
+	case "agent.eval":
+		return "The fief's agent was upgraded since to a version that hasn't passed the agent eval, so it can only draft orders. The order isn't sent, and what it held is free again."
 	}
 	if words, ok := orderRules()[rule]; ok {
 		return "The fief's rules deny this order now: " + words + ". It isn't sent, and the money it held is free again. The agent is told which rule it was."

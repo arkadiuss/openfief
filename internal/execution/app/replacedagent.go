@@ -34,7 +34,8 @@ func (l *BudgetLedger) replaced(ctx context.Context, r *fiefsapp.Record, from ex
 }
 
 // unfit returns the rule by which the agent that sent p may send no order now, empty for none: it
-// is gone or another one. While nobody can tell it fails with ErrUnavailable.
+// is gone or another one, or was upgraded to a version that may only draft orders (D-256). While
+// nobody can tell it fails with ErrUnavailable.
 func (l *BudgetLedger) unfit(ctx context.Context, r *fiefsapp.Record, p *Placed) (execution.RuleID, error) {
 	gone, err := l.replaced(ctx, r, p.Intent.Origin, p.Install)
 	if err != nil {
@@ -43,7 +44,19 @@ func (l *BudgetLedger) unfit(ctx context.Context, r *fiefsapp.Record, p *Placed)
 	if gone {
 		return execution.RuleAgentReplaced, nil
 	}
-	return "", nil
+	if p.Intent.Origin == execution.OriginSellAll {
+		return "", nil
+	}
+	err = l.money.MayTrade(ctx, r, r.Fief.Mode)
+	switch {
+	case err == nil:
+		return "", nil
+	case errors.Is(err, fiefsapp.ErrNotEvaluated):
+		return execution.RuleAgentEval, nil
+	case errors.Is(err, fiefsapp.ErrAgentUnknown):
+		return "", fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	return "", fmt.Errorf("whether the fief's agent may trade: %w", err)
 }
 
 // endUnfit ends p, which is no order yet, if the agent that sent it may send none now (unfit), and
@@ -77,11 +90,17 @@ func (l *BudgetLedger) EndReplaced(ctx context.Context, id execution.IntentID) (
 }
 
 // maySend refuses the submission of an agent that may send the fief of rec no order now: with
-// fiefsapp.ErrAgentReplaced or fiefsapp.ErrAgentNotInstalled from another install than the fief's.
-// While nobody can tell it fails with ErrUnavailable.
+// fiefsapp.ErrAgentReplaced or fiefsapp.ErrAgentNotInstalled from another install than the fief's,
+// and with fiefs.ErrDraftOnly from a version that may only draft (D-256). While nobody can tell it
+// fails with ErrUnavailable.
 func (l *BudgetLedger) maySend(ctx context.Context, rec *fiefsapp.Record, install string) error {
 	err := l.money.SentBy(ctx, rec, install)
+	if err == nil {
+		err = l.money.MayTrade(ctx, rec, rec.Fief.Mode)
+	}
 	switch {
+	case errors.Is(err, fiefsapp.ErrNotEvaluated):
+		return fmt.Errorf("%w: %w", fiefs.ErrDraftOnly, err)
 	case errors.Is(err, fiefsapp.ErrAgentUnknown):
 		return fmt.Errorf("%w: %w", ErrUnavailable, err)
 	case err != nil:

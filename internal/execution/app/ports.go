@@ -373,9 +373,13 @@ type Money interface {
 	// fief is leased to and is there now: with fiefsapp.ErrAgentReplaced or
 	// fiefsapp.ErrAgentNotInstalled, or with fiefsapp.ErrAgentUnknown while that can't be told.
 	SentBy(ctx context.Context, r *fiefsapp.Record, install string) error
+	// MayTrade fails with fiefsapp.ErrNotEvaluated unless the version that the fief's agent runs
+	// now may trade in mode, and with fiefsapp.ErrAgentUnknown while that can't be told.
+	MayTrade(ctx context.Context, r *fiefsapp.Record, mode fiefs.Mode) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
-	// sleeve can't afford the top-up in it, if there is one (D-238).
+	// sleeve can't afford the top-up in it, if there is one (D-238). It fails as MayTrade does
+	// for the mode of next.
 	CheckReapproval(ctx context.Context, was *fiefsapp.Record, next *fiefs.Fief, toppedUp bool) error
 }
 

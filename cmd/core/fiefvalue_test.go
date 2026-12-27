@@ -56,7 +56,7 @@ func (f *valuedFixture) valuedBy(worth *fiefsapp.Worth) {
 	f.worth = worth
 	intents := executionpg.New(joined(f.pool))
 	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.sources, f.outbox).
-		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{}).WithAgentEvals(f.sources)
 	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	f.checks = executionapp.NewDrawdowns(f.ledger, f.worth)
 }

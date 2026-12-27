@@ -29,7 +29,7 @@ type Approved struct {
 // are now (D-277, execution.Intent.Approve), and what comes of that is the domain's
 // to say. ApprovalRouted routes it, and sending its order is the gateway's.
 // ApprovalDenied is no error: it releases the intent and its reservation, as for an intent
-// whose agent is gone or another one by now (execution.RuleAgentReplaced).
+// whose agent is gone or another one by now (execution.RuleAgentReplaced), or runs a version that may only draft (execution.RuleAgentEval).
 // ApprovalNotTaken writes nothing: the intent keeps waiting, and Result.Missing says
 // what the rules lacked. When the rules or the market data can't be read at all it
 // fails with ErrUnavailable, and writes nothing either (D-248). One past its own

@@ -1658,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f167a6f72ed
+  - type: verified_by
+    from: SCEN-fiefs-unproven-version-drafts
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:23:12.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3421e63edc1
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagents-test-testonlythescriptedagentneedsnoeval
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:28:08.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cccbbc72bba8

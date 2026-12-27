@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67bba4035781
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagents-test-testanupgradedagenttradesbyitsdigest
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:28:41.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6fdb197b662

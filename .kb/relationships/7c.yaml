@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b897946d9bd
+  - type: implements
+    from: SYM-m1-cmd-core-scriptedagents-agentevals-maytrade
+    to: REQ-fiefs-unproven-version-drafts
+    created_at: 2026-12-27T02:25:12.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48d81b934760
+  - type: covered_by
+    from: SYM-m1-cmd-core-scriptedagents-agentevals-maytrade
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:25:12.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c90308c2e7e9

@@ -19,6 +19,8 @@ var errNoFees = errors.New("no fee schedule: the fief's account has no trading c
 type tradingConnection struct {
 	account ledger.AccountID
 	fees    fiefs.FeeSchedule
+	// simulated says that the account is the simulated broker's.
+	simulated bool
 }
 
 // tradingConnections are the core's trading connections, as they were when it started. They

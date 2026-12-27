@@ -1651,3 +1651,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af7aaf1f2120
+  - type: implements
+    from: SYM-m1-cmd-core-scriptedagents-digestlist
+    to: REQ-fiefs-unproven-version-drafts
+    created_at: 2026-12-27T02:23:38.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-391a68d01945
+  - type: covered_by
+    from: SYM-m1-cmd-core-scriptedagents-digestlist
+    to: TEST-core-scripted-agents
+    created_at: 2026-12-27T02:23:38.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-367b672ca69e

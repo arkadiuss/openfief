@@ -55,7 +55,7 @@ type builtTrading struct {
 func buildTradingOn(t *testing.T) *builtTrading {
 	t.Helper()
 	dsn := emptyDatabase(t)
-	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated}}
+	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated, Scripted: digestList{scriptedDigest}}}
 	cfg.EndOfDay.Location = time.UTC
 	cfg.offerApprovals()
 	pool, err := newCorePool(t.Context(), dsn, len(cfg.Auth.ApprovalKinds)+1)
@@ -68,7 +68,7 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
 	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{
-		Instance: "agent-1", UID: "uid-one", Running: "registry.example/agent:1", CreatedAt: time.Now().UTC().Truncate(time.Second),
+		Instance: "agent-1", UID: "uid-one", Running: "registry.example/agent@" + scriptedDigest, CreatedAt: time.Now().UTC().Truncate(time.Second),
 	}}}}
 	b.access = &access{
 		authorization: authorization{authorizer: theirAgents{}, syncer: spicedb.NewSyncer(b.model)},

@@ -375,6 +375,9 @@ func refusedChanges() map[string]refusedChange {
 		"new: no version of the agent runs": {"new fief", func(_ *testing.T, w *fiefApprovalWorld) {
 			w.sources.agent = &fiefsapp.AgentInstall{UID: "uid-of-agent-1"}
 		}, "agent_installed", "not_running"},
+		"new: its version passed no eval":      {"new fief", func(_ *testing.T, w *fiefApprovalWorld) { w.sources.drafts = true }, "agent_eval", ""},
+		"new: whether it passed isn't known":   {"new fief", down("evals"), "agent_installed", "unknown"},
+		"mode: its version passed no eval":     {"mode change", func(_ *testing.T, w *fiefApprovalWorld) { w.sources.drafts = true }, "agent_eval", ""},
 		"new: the agents aren't known":         {"new fief", down("agents"), "agent_installed", "unknown"},
 		"lease: the agent was installed again": {"lease change", agent("uid-two", ""), "agent_replaced", ""},
 		"lease: the agents aren't known":       {"lease change", down("agents"), "agent_installed", "unknown"},

@@ -163,6 +163,7 @@ func ruleOf(id string) ruleName {
 		"minimum-liquidity":     "Minimum liquidity",
 		"owner.sell-all":        "Your own sale of everything",
 		"agent.replaced":        "Its agent still installed",
+		"agent.eval":            "Its agent past the agent eval",
 	}[id]}
 }
 
