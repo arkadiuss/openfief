@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"slices"
+	"sync/atomic"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -46,36 +47,42 @@ func TestTheDemosPast(t *testing.T) {
 func TestTheLoopsWaitForThePast(t *testing.T) {
 	t.Parallel()
 	synctest.Test(t, func(t *testing.T) {
-		var failing error
-		complete, running, starts := false, false, 0
+		var complete, failing, running atomic.Bool
+		var starts atomic.Int32
 		ctx, cancel := context.WithCancel(t.Context())
 		returned := make(chan struct{})
 		go func() {
 			defer close(returned)
-			whileComplete(ctx, func(context.Context) (bool, error) { return complete, failing }, time.Second, newQuietFailures(quiet(), time.Now),
-				func(ctx context.Context) { running = true; starts++; <-ctx.Done(); running = false })
+			whileComplete(ctx, func(context.Context) (bool, error) {
+				if failing.Load() {
+					return false, context.DeadlineExceeded
+				}
+				return complete.Load(), nil
+			}, time.Second, newQuietFailures(quiet(), time.Now),
+				func(ctx context.Context) { running.Store(true); starts.Add(1); <-ctx.Done(); running.Store(false) })
 		}()
 		look := func(want bool, when string) {
 			t.Helper()
 			<-time.After(2 * time.Second)
 			synctest.Wait()
-			if running != want {
-				t.Errorf("%s: the loops run: %v, want %v", when, running, want)
+			if got := running.Load(); got != want {
+				t.Errorf("%s: the loops run: %v, want %v", when, got, want)
 			}
 		}
 		look(false, "before the past is complete")
-		complete = true
+		complete.Store(true)
 		look(true, "once it is")
-		failing = context.DeadlineExceeded
+		failing.Store(true)
 		look(true, "while that can't be read")
-		failing, complete = nil, false
+		complete.Store(false)
+		failing.Store(false)
 		look(false, "while the demo is loaded again")
-		complete = true
+		complete.Store(true)
 		look(true, "once that is complete")
 		cancel()
 		<-returned
-		if running || starts != 2 {
-			t.Errorf("after the core stopped they run: %v, having started %d times, want no and 2", running, starts)
+		if running.Load() || starts.Load() != 2 {
+			t.Errorf("after the core stopped they run: %v, having started %d times, want no and 2", running.Load(), starts.Load())
 		}
 	})
 }
