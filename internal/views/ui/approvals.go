@@ -559,6 +559,8 @@ func refusedOrderWords(rule string) string {
 		return "It was too late for this order when you approved. Nothing was done, and it isn't sent."
 	case "order_state":
 		return "The order didn't wait for your approval any more, as when its agent withdrew it or a kill ended it, or the fief's mode has changed since. Nothing was done."
+	case "agent.replaced":
+		return "The plugin of the agent that sent this order was uninstalled or installed again since, so it isn't the agent you leased the fief to. The order isn't sent, and what it held is free again."
 	}
 	if words, ok := orderRules()[rule]; ok {
 		return "The fief's rules deny this order now: " + words + ". It isn't sent, and the money it held is free again. The agent is told which rule it was."

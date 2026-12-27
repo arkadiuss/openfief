@@ -410,8 +410,8 @@ func (f *ledgerFixture) fillsTables(t *testing.T, n int) {
 	at := "'" + f.at.Format(time.RFC3339) + "'::timestamptz"
 	f.exec(t,
 		fmt.Sprintf("INSERT INTO execution.attempt (fief_id, intent_id, attempted_at, over_limit) SELECT 'fief-1', 'old-' || n, "+at+", false"+each, n),
-		fmt.Sprintf(`INSERT INTO execution.intent (intent_id, fief_id, origin, side, isin, symbol, units, limit_price, currency, thesis_version, state, route, submitted_at, changed_at)
-			SELECT 'old-' || n, 'fief-1', 'agent', 'buy', 'PLTEST000010', 'TESTA', 1, 100, 'PLN', 1, 'rejected', '', `+at+", "+at+each, n),
+		fmt.Sprintf(`INSERT INTO execution.intent (intent_id, fief_id, origin, side, isin, symbol, units, limit_price, currency, thesis_version, state, route, submitted_at, changed_at, install_uid)
+			SELECT 'old-' || n, 'fief-1', 'agent', 'buy', 'PLTEST000010', 'TESTA', 1, 100, 'PLN', 1, 'rejected', '', `+at+", "+at+", 'uid-one'"+each, n),
 		fmt.Sprintf(`INSERT INTO execution.policy_decision (intent_id, outcome, rules, policy_version, decided_at)
 			SELECT 'old-' || n, 'deny', '{allow-list}', 'rule-set-1', `+at+each, n))
 }

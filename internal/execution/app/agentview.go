@@ -23,7 +23,8 @@ const (
 	AgentKilled AgentCode = "killed"
 	// AgentDraftOnly: the fief takes drafts only.
 	AgentDraftOnly AgentCode = "draft_only"
-	// AgentNotActive: the fief isn't active.
+	// AgentNotActive: the fief isn't active, or is leased to another install of the agent than
+	// the one that sent the intent, for which it never is.
 	AgentNotActive AgentCode = "not_active"
 	// AgentUnavailable: the intent can't be checked now. It counts for the rate limit all
 	// the same, unless the rules themselves can't be read.
@@ -73,6 +74,8 @@ func agentCode(err error) AgentCode {
 		{fiefsapp.ErrKilled, AgentKilled},
 		{fiefs.ErrDraftOnly, AgentDraftOnly},
 		{fiefs.ErrNotActive, AgentNotActive},
+		{fiefsapp.ErrAgentReplaced, AgentNotActive},
+		{fiefsapp.ErrAgentNotInstalled, AgentNotActive},
 		{ErrIntentExists, AgentIDTaken},
 		{ErrRateLimited, AgentRateLimited},
 		{ErrUnavailable, AgentUnavailable},

@@ -567,8 +567,20 @@ func (f *ledgerFixture) submission(t *testing.T, fief fiefs.ID, id string, side 
 		Request: execution.Request{
 			ID: execution.IntentID(id), Fief: fief, Instrument: f.in, Side: side, Quantity: quantity(n), Limit: zloty(t, "100"), ThesisVersion: 1,
 		},
-		MaxFee: zloty(t, "1"),
+		Install: f.sender(t, fief), MaxFee: zloty(t, "1"),
 	}
+}
+
+// sender is the install of its agent that the fief is leased to, and made up for a fief never
+// leased.
+func (f *ledgerFixture) sender(t *testing.T, fief fiefs.ID) string {
+	t.Helper()
+	of, err := f.store.AccessOf(t.Context(), fief)
+	if errors.Is(err, fiefsapp.ErrUnknownFief) || (err == nil && of.AgentUID == "") {
+		return "uid-of-nobody"
+	}
+	noErr(t, "whom the fief is leased to", err)
+	return of.AgentUID
 }
 
 // submit submits an intent and fails the test unless it is reserved.

@@ -2393,7 +2393,8 @@ func (x *FiefFill) GetFilledAt() *timestamppb.Timestamp {
 // FiefOrder is an intent of a fief with the order it became, if it did.
 type FiefOrder struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The intent's ID, which the agent gave it.
+	// The intent's ID: the one the agent gave it, a dot, and what tells it from another fief's or
+	// another install's of that name. The owner's own sale has another.
 	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Status      FiefOrderStatus        `protobuf:"varint,2,opt,name=status,proto3,enum=openfief.views.v1.FiefOrderStatus" json:"status,omitempty"`
 	SubmittedAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`

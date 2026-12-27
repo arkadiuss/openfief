@@ -64,7 +64,8 @@ func (r *Router) Submit(ctx context.Context, s *Submission) (execution.Intent, e
 
 // RouteWaiting goes once over the intents that hold a reservation and are no order yet,
 // oldest first. It routes those reserved, and ends those past their own expiry or their
-// fief's scope's, also when they await the owner. One that fails is left as it is, waits longer each time before a round
+// fief's scope's, and those of an agent that is gone or another one by now, also when they await
+// the owner. One that fails is left as it is, waits longer each time before a round
 // tries it again, and holds up no other, but a fief that is busy is left for the next round.
 // The error has every failure of the round. An intent past its end that only the owner's answer
 // ends (ErrHeldForOwner) is none.
@@ -81,8 +82,10 @@ func (r *Router) RouteWaiting(ctx context.Context) error {
 		failures []error
 		busy     = map[fiefs.ID]bool{}
 	)
-	for _, w := range r.due(waiting, at) {
-		do := r.step(w, at)
+	due := r.due(waiting, at)
+	gone := r.ledger.goneSenders(ctx, due)
+	for _, w := range due {
+		do := r.step(w, at, gone)
 		if do == nil || busy[w.Fief] {
 			continue
 		}
@@ -99,12 +102,16 @@ func (r *Router) RouteWaiting(ctx context.Context) error {
 	return errors.Join(failures...)
 }
 
-// intentStep moves one intent on: BudgetLedger.Route or BudgetLedger.Expire.
+// intentStep moves one intent on: BudgetLedger.Route, BudgetLedger.Expire or
+// BudgetLedger.EndReplaced.
 type intentStep func(ctx context.Context, id execution.IntentID) (Outcome, error)
 
-// step returns what is to be done with w at the time at, nil for nothing.
-func (r *Router) step(w *Waiting, at time.Time) intentStep {
+// step returns what is to be done with w at the time at, nil for nothing. gone are the installs of
+// agents that are gone (goneSenders), which sent no sale of the owner's.
+func (r *Router) step(w *Waiting, at time.Time, gone map[sender]bool) intentStep {
 	switch {
+	case gone[sender{fief: w.Fief, install: w.Install}]:
+		return r.ledger.EndReplaced
 	case over(w.ExpiresAt, at), over(w.ScopeEndsAt, at):
 		return r.ledger.Expire
 	case w.State == execution.StateReserved:

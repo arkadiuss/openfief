@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a5640e076141
+  - type: verified_by
+    from: SCEN-execution-sent-name-scoped
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:32:09.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af32d89893f2
+  - type: verified_by
+    from: SCEN-execution-sent-name-scoped
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:32:10.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-391d550dce28

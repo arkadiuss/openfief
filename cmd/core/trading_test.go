@@ -178,12 +178,12 @@ func dateOf(t *testing.T, at time.Time) kernel.Date {
 	return d
 }
 
-// opens has the owner give an agent 5,000 PLN to buy and sell in with.
-func (b *builtTrading) opens(t *testing.T, id fiefs.ID, in ledger.Instrument) {
+// opens has the owner give an agent fief-1, 5,000 PLN to buy and sell in with.
+func (b *builtTrading) opens(t *testing.T, in ledger.Instrument) {
 	t.Helper()
-	b.proposes(t, id)
-	noErr(t, "approving", b.approves(t, id, in))
-	noErr(t, "activating", b.fiefs.Activate(t.Context(), id))
+	b.proposes(t, "fief-1")
+	noErr(t, "approving", b.approves(t, "fief-1", in))
+	noErr(t, "activating", b.fiefs.Activate(t.Context(), "fief-1"))
 }
 
 // proposes has the owner propose a fief for agent-1.
@@ -212,12 +212,11 @@ func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, 
 	noErr(t, "the valuation store", err)
 	prices, err := vstore.PricesBetween(t.Context(), in.String(), day.AddDays(-10), day)
 	noErr(t, "the prices", err)
-	return &executionapp.Submission{
-		Request: execution.Request{
-			ID: id, Fief: fief, Instrument: in, Side: execution.SideBuy, Quantity: quantity(2), Limit: prices[len(prices)-1].Close, ThesisVersion: 1,
-		},
-		MaxFee: zloty(t, "5"),
-	}
+	s, err := executionapp.FromAgent(b.agents.records[0].UID, &execution.Request{
+		ID: id, Fief: fief, Instrument: in, Side: execution.SideBuy, Quantity: quantity(2), Limit: prices[len(prices)-1].Close, ThesisVersion: 1,
+	}, zloty(t, "5"), time.Time{})
+	noErr(t, "the agent's intent", err)
+	return s
 }
 
 // demoBank is the demo's Polish bank, which trades in PLN.
@@ -235,7 +234,7 @@ func TestTradingAsServeMakesIt(t *testing.T) {
 	t.Parallel()
 	b, ctx, in := buildTradingOn(t), t.Context(), demoBank(t)
 	b.loads(t)
-	b.opens(t, "fief-1", in)
+	b.opens(t, in)
 	if _, err := b.intents.Submit(ctx, b.asks(t, "fief-1", "early", in)); !errors.Is(err, executionapp.ErrNotReconciled) {
 		t.Fatalf("an intent before the account was compared: %v, want ErrNotReconciled", err)
 	}

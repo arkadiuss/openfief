@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ddc1ae72edc
+  - type: implements
+    from: SYM-m1-execution-intent-intent-agentunfit
+    to: REQ-execution-orders-of-lost-install
+    created_at: 2026-12-27T01:33:09.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88bb78f56ab4
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-agentunfit
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:33:09.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-344e33c75182

@@ -258,7 +258,7 @@ func TestWakeBetweenAKillAndItsEvent(t *testing.T) {
 	starting.Runner = lateRunner{Runner: f.runner, before: func() { f.kill(t) }}
 	f.runner.OnRun(func(ctx context.Context, w *orchestrationapp.Wake) error {
 		other := context.WithoutCancel(ctx)
-		if _, err := f.ledger.Submit(other, f.submission(t, "fief-1", "buy-1", "buy", 1)); !errors.Is(err, fiefsapp.ErrKilled) {
+		if _, err := f.ledger.Submit(other, f.submission(t, "fief-1", "buy-1", "buy", 1)); !errors.Is(err, fiefsapp.ErrKilled) { //nolint:contextcheck // the test's own context is as good
 			t.Errorf("an intent before the kill's event: %v, want ErrKilled", err)
 		}
 		if err := f.wakes.Call(other, w.ID, func(context.Context) error { return nil }); !errors.Is(err, orchestrationapp.ErrCallRefused) {

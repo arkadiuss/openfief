@@ -61,7 +61,7 @@ func orderWords(subject string, o *approvals.Order) (ApprovalWords, error) {
 			{"Sleeve", o.Sleeve},
 			{"Thesis", o.Thesis + ", written under version " + strconv.Itoa(o.ThesisVersion)},
 			{"Account", o.Account},
-			{"The agent's name for it", o.Intent},
+			{"The order's ID, which begins with the agent's name for it", o.Intent},
 		},
 		written:     &writtenUnder{o.Thesis, o.ThesisVersion},
 		Instruments: []approvals.Listed{listed},

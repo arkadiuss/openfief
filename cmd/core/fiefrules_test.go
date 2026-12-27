@@ -168,7 +168,7 @@ func (f *ledgerFixture) awaiting(t *testing.T) time.Time {
 	f.submit(t, "fief-1", "agents", execution.SideBuy, 1)
 	f.submit(t, "fief-1", "owners", execution.SideBuy, 1)
 	f.byHand = true
-	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all', expires_at = NULL WHERE intent_id = 'owners'")
+	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all', install_uid = NULL, expires_at = NULL WHERE intent_id = 'owners'")
 	return ends
 }
 

@@ -267,7 +267,7 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
-		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources)
 	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
 	var broker executionapp.Broker = f.brokers
 	if f.through != nil {

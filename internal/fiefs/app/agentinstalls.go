@@ -105,6 +105,22 @@ func (s *Fiefs) SameAgent(ctx context.Context, r *Record) error {
 	return err
 }
 
+// SentBy fails with ErrAgentReplaced unless install, the UID of the install of the agent of the
+// fief r that sent an intent, is the one the owner leased the fief to and the one there is now,
+// with ErrAgentNotInstalled when there is none, and with ErrAgentUnknown while that can't be
+// told. No install at all is none the owner leased anything to.
+func (s *Fiefs) SentBy(ctx context.Context, r *Record, install string) error {
+	of, err := s.store.AccessOf(ctx, r.Fief.ID)
+	if err != nil {
+		return fmt.Errorf("reading which agent the fief is leased to: %w", err)
+	}
+	if install == "" || install != of.AgentUID {
+		return ErrAgentReplaced
+	}
+	_, err = s.installed(ctx, r, install)
+	return err
+}
+
 // raiseFor fails as SameAgent does when the lease to is larger than the one of r.
 func (s *Fiefs) raiseFor(ctx context.Context, r *Record, to fiefs.Lease) error {
 	if to.Amount().Amount().Cmp(r.Fief.Budget.Lease().Amount().Amount()) <= 0 {

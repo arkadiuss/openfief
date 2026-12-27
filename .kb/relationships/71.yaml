@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14031bea6eea
+  - type: implements
+    from: SYM-m1-execution-app-replacedagent-budgetledger-endunfit
+    to: REQ-execution-orders-of-lost-install
+    created_at: 2026-12-27T01:33:52.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c84bcbea5dc
+  - type: covered_by
+    from: SYM-m1-execution-app-replacedagent-budgetledger-endunfit
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:33:52.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cd7b5fed39c

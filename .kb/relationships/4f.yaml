@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f192d0f1a391
+  - type: verified_by
+    from: SCEN-execution-orders-of-lost-install
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:32:00.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec60ae1e16f5
+  - type: verified_by
+    from: SCEN-execution-orders-of-lost-install
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:32:01.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a1cb9e82af4

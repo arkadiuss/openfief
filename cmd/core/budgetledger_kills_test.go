@@ -69,8 +69,8 @@ func authorities() map[string]authority {
 			event: "intent.reserved", before: open,
 			do: func(ctx context.Context, t *testing.T, f *ledgerFixture) error {
 				t.Helper()
-				_, err := f.ledger.Submit(ctx, f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1))
-				return err //nolint:wrapcheck // the test reads the use case's own error
+				_, err := f.ledger.Submit(ctx, f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)) //nolint:contextcheck // the test's own context is as good
+				return err                                                                               //nolint:wrapcheck // the test reads the use case's own error
 			},
 		},
 		"route": {
@@ -467,7 +467,7 @@ func TestKillListsEveryOpenOrder(t *testing.T) {
 		},
 	}
 	sale := executionapp.OpenOrders{Cancel: both.Cancel[:1:1], Sales: []executionapp.OpenOrder{onItsWay}}
-	tests["an order of the owner's sale"] = row{do: []string{"UPDATE execution.intent SET origin = 'sell_all' WHERE intent_id = 'buy-2'"}, want: sale}
+	tests["an order of the owner's sale"] = row{do: []string{"UPDATE execution.intent SET origin = 'sell_all', install_uid = NULL WHERE intent_id = 'buy-2'"}, want: sale}
 	for name, d := range damages() {
 		tests[name] = row{do: d.do, want: both}
 	}

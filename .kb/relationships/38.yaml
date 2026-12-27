@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0442a6cce4ac
+  - type: implements
+    from: SYM-m1-execution-app-replacedagent-sender
+    to: REQ-execution-orders-of-lost-install
+    created_at: 2026-12-27T01:34:47.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53ed3333c2bb
+  - type: covered_by
+    from: SYM-m1-execution-app-replacedagent-sender
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:34:47.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-524d799a2053

@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6fa7786989a
+  - type: specified_by
+    from: REQ-execution-sent-name-scoped
+    to: SCEN-execution-sent-name-scoped
+    created_at: 2026-12-27T01:32:14.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfeb081809ad

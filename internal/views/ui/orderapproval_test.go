@@ -46,7 +46,7 @@ func TestOrderSaysAllThatIsSigned(t *testing.T) {
 			{"Sleeve", "sleeve-1"},
 			{"Thesis", "thesis-1, written under version 2"},
 			{"Account", "account-1"},
-			{"The agent's name for it", `"buy-1"`},
+			{"The order's ID, which begins with the agent's name for it", `"buy-1"`},
 		}) {
 		t.Errorf("the page says %+v, %v", said, ok)
 	}

@@ -1742,3 +1742,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c342930f396
+  - type: implements
+    from: SYM-m1-execution-intentid-intentid-sentas
+    to: REQ-execution-sent-name-scoped
+    created_at: 2026-12-27T01:32:40.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ce709d6e12f
+  - type: covered_by
+    from: SYM-m1-execution-intentid-intentid-sentas
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:32:40.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efd739f44111

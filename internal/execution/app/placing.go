@@ -421,6 +421,7 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, e
 		if bad == nil && (mine || a.expired) {
 			out = a
 		}
+		held = a.held
 		return bad
 	})
 	if err == nil && out == nil {
@@ -456,7 +457,10 @@ func (g *Gateway) beginLocked(ctx context.Context, a *attempt, rec *fiefsapp.Rec
 		return false, err
 	}
 	if a.expired {
-		return false, g.expire(ctx, a)
+		return false, g.expire(ctx, a, asked{event: execution.EventExpire})
+	}
+	if sent, err := g.sentByOther(ctx, a, rec, &p); err != nil || sent {
+		return false, err
 	}
 	a.stopped = p.Intent.Origin != execution.OriginSellAll && (rec.Fief.State != fiefs.StateActive || kills.Check() != nil)
 	if a.Attempt > 1 {
@@ -466,6 +470,25 @@ func (g *Gateway) beginLocked(ctx context.Context, a *attempt, rec *fiefsapp.Rec
 		return false, nil
 	}
 	return g.beginFirst(ctx, a)
+}
+
+// sentByOther withdraws the order of p's intent, which no broker has yet, when the agent that sent
+// it is gone or another one by now (D-307), and says whether it did. It ends as an expired one
+// does, and its event says why. While nobody can tell which agent is installed, the order is held.
+func (g *Gateway) sentByOther(ctx context.Context, a *attempt, rec *fiefsapp.Record, p *Placed) (bool, error) {
+	if p.Order != nil || p.Intent.State != execution.StateRouted || p.Intent.Route != execution.RouteBroker {
+		return false, nil
+	}
+	gone, err := g.ledger.replaced(ctx, rec, p.Intent.Origin, p.Install)
+	if errors.Is(err, ErrUnavailable) {
+		a.held = errors.Join(a.held, err)
+		return false, nil
+	}
+	if err != nil || !gone {
+		return false, err
+	}
+	a.expired = true
+	return true, g.expire(ctx, a, asked{event: execution.EventExpire, because: causeAgentLost})
 }
 
 // expired says whether p's intent waits for its order though it is too late for it, by
@@ -481,12 +504,12 @@ func (g *Gateway) expired(ctx context.Context, p *Placed) (bool, error) {
 	return !at.Before(p.ExpiresAt), nil
 }
 
-// expire withdraws the order of a's intent for its expiry in place of the attempt a, the
+// expire withdraws the order of a's intent, for its expiry or for why else, in place of the attempt a, the
 // first or one after another that made no order. The event that says so, stored with it,
 // releases the intent.
-func (g *Gateway) expire(ctx context.Context, a *attempt) error {
+func (g *Gateway) expire(ctx context.Context, a *attempt, why asked) error {
 	if a.Attempt == 1 {
-		_, err := g.withdrawFirst(ctx, &a.intent, a.Ref, a.Account, asked{event: execution.EventExpire})
+		_, err := g.withdrawFirst(ctx, &a.intent, a.Ref, a.Account, why)
 		return err
 	}
 	was, err := g.store.Placement(ctx, a.Intent)
@@ -496,7 +519,7 @@ func (g *Gateway) expire(ctx context.Context, a *attempt) error {
 	if was.Attempt != a.Attempt-1 || was.State != PlacementSending {
 		return nil
 	}
-	if err := g.ask(ctx, was.order(), asked{event: execution.EventExpire}, a.Began); err != nil {
+	if err := g.ask(ctx, was.order(), why, a.Began); err != nil {
 		return err
 	}
 	return g.answered(ctx, &was, PlacementWithdrawn, notSent(was.Ref, &a.intent))
@@ -593,7 +616,7 @@ func (g *Gateway) void(ctx context.Context, a *attempt) (bool, error) {
 		return false, err //nolint:wrapcheck // the port says what failed
 	}
 	a.expired = true
-	return true, g.expire(ctx, a)
+	return true, g.expire(ctx, a, asked{event: execution.EventExpire})
 }
 
 // VoidApproval withdraws the order of the routed intent id that the owner's approval by

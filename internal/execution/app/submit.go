@@ -26,13 +26,30 @@ const maxDigits = 40
 
 // Submission is an intent as an agent sends it: the request, and the fee it
 // expects its order to be charged, which only ever raises what is reserved.
+//
+// FromAgent makes one, and nothing else in the core does.
 type Submission struct {
 	Request execution.Request
+	// Install is the UID of the install of the agent that sends it: another one is another
+	// agent, whose orders don't go out (D-307).
+	Install string
 	MaxFee  kernel.Money
 	// ExpiresAt is when the intent is too late to be routed, or to be sent once it is. Zero
 	// is the close of the trading session it is meant for. The expiry of the fief's scope is a rule's (execution.RuleScopeExpiry), which
 	// is checked when the intent is sent and when it is routed, and not after that.
 	ExpiresAt time.Time
+}
+
+// FromAgent returns the submission of an intent that the install of the fief's agent sends as r,
+// whose ID is the agent's own. The intent gets the one execution.NewIntentID makes of it.
+func FromAgent(install string, r *execution.Request, maxFee kernel.Money, expiresAt time.Time) (*Submission, error) {
+	id, err := execution.NewIntentID(r.Fief, install, string(r.ID))
+	if err != nil {
+		return nil, fmt.Errorf("an agent's intent: %w", err)
+	}
+	sent := *r
+	sent.ID = id
+	return &Submission{Request: sent, Install: install, MaxFee: maxFee, ExpiresAt: expiresAt}, nil
 }
 
 // Submit takes an agent's intent: the fief's rules decide on it, and if they
@@ -52,7 +69,8 @@ type Submission struct {
 // the rate limit counts from then on, unless the rules can't be read: one that is
 // malformed or whose ID is taken, one for an instrument by a symbol that the market data
 // doesn't have (execution.Request.CheckInstrument), one of a fief that isn't active or is in
-// draft_only mode, or one whose rules, market data or fees can't be read, or whose
+// draft_only mode, one from another install of the agent than the fief's (fiefsapp.ErrAgentReplaced)
+// or one whose rules, market data or fees can't be read, or whose
 // account wasn't reconciled lately, or while the audit log can take no entry, with
 // ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
 // before it was stored. In draft_only mode the answer is fiefs.ErrDraftOnly also while one
@@ -141,11 +159,14 @@ func (l *BudgetLedger) giveBack(ctx context.Context, j *judge) error {
 }
 
 // check refuses an intent whose ID or symbol no agent may choose
-// (execution.Request.CheckSent), whose numbers are too long, or whose fee is none in the
+// (execution.Request.CheckSent), that no install of an agent sent, whose numbers are too long, or whose fee is none in the
 // currency of its limit price.
 func (s *Submission) check() error {
 	if err := s.Request.CheckSent(); err != nil {
 		return err //nolint:wrapcheck // the caller says what failed
+	}
+	if s.Install == "" {
+		return fmt.Errorf("%w: nobody knows which install of the agent sent it", execution.ErrInvalidIntent)
 	}
 	for _, d := range []kernel.Decimal{s.Request.Quantity.Decimal(), s.Request.Limit.Amount(), s.MaxFee.Amount()} {
 		if len(d.String()) > maxDigits {
@@ -314,6 +335,9 @@ func (l *BudgetLedger) prepare(ctx context.Context, j *judge) error {
 	i, refused := execution.Submit(&j.submission.Request, &rec.Fief)
 	if refused != nil {
 		return nil //nolint:nilerr // tryReserve refuses it again, for good
+	}
+	if bad := l.maySend(ctx, &rec, j.submission.Install); bad != nil {
+		return bad
 	}
 	at, err := l.now(ctx)
 	if err != nil {
@@ -494,7 +518,7 @@ func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
 	if err != nil {
 		return err
 	}
-	n := &NewIntent{Intent: r.intent, ExpiresAt: ends, MaxFee: j.submission.MaxFee}
+	n := &NewIntent{Intent: r.intent, ExpiresAt: ends, MaxFee: j.submission.MaxFee, Install: j.submission.Install}
 	if err = l.store.Insert(ctx, n, r.at); err != nil {
 		return fmt.Errorf("storing the intent: %w", err)
 	}

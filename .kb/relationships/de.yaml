@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-affc2664adb1
+  - type: implements
+    from: SYM-m1-execution-app-submit-fromagent
+    to: REQ-execution-sent-name-scoped
+    created_at: 2026-12-27T01:32:55.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-302b2249425d
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-fromagent
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:32:55.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5d9dfe90328

@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8afd78a653a
+  - type: implements
+    from: SYM-m1-execution-intentid-newintentid
+    to: REQ-execution-sent-name-scoped
+    created_at: 2026-12-27T01:32:24.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6bdfaa4c729
+  - type: covered_by
+    from: SYM-m1-execution-intentid-newintentid
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:32:24.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15a3f82fad3e

@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d06e88d1f876
+  - type: executable_for
+    from: SYM-m1-cmd-core-replacedagent-test-testinstallssharenointentids
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:39:44.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0104f72b89d9

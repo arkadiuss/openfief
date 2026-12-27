@@ -162,6 +162,7 @@ func ruleOf(id string) ruleName {
 		"no-leverage":           "No leverage",
 		"minimum-liquidity":     "Minimum liquidity",
 		"owner.sell-all":        "Your own sale of everything",
+		"agent.replaced":        "Its agent still installed",
 	}[id]}
 }
 

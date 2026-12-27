@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b122b229f4e1
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sender
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-27T01:47:30.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bf9395e57e6

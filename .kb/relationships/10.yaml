@@ -1980,3 +1980,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae9a7029c914
+  - type: executable_for
+    from: SYM-m1-cmd-core-replacedagent-test-testownerssalegoesoutwithouttheagent
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:38:59.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d1a084ca3c8
+  - type: executable_for
+    from: SYM-m1-execution-intentid-test-testintentidrefuseswhatnoagentmaychoose
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:40:13.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02c7071a7ddc

@@ -77,6 +77,9 @@ type Placed struct {
 	// Approval is the owner's approval that the routing decision was made on, empty
 	// without one.
 	Approval fiefs.Approval
+	// Install is the UID of the install of the agent that sent it (Submission.Install), empty
+	// for the owner's own sale.
+	Install string
 }
 
 // NewIntent is an intent to store for the first time.
@@ -87,6 +90,8 @@ type NewIntent struct {
 	// MaxFee is the fee its agent expects, zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
+	// Install is the UID of the install of the agent that sent it, empty for the owner's own.
+	Install string
 }
 
 // Waiting is an intent that holds a reservation and is no order yet: reserved, and
@@ -97,6 +102,8 @@ type Waiting struct {
 	Origin      execution.Origin
 	State       execution.State
 	SubmittedAt time.Time
+	// Install is the UID of the install of the agent that sent it, empty for the owner's own.
+	Install string
 	// ExpiresAt is the intent's own expiry, zero for one with none.
 	ExpiresAt time.Time
 	// ScopeEndsAt is when its fief's scope expires, as its rules say now. No rule lets the
@@ -362,6 +369,10 @@ type Money interface {
 	AgentInstall(ctx context.Context, r *fiefsapp.Record, signed string) (fiefsapp.AgentInstall, error)
 	// SameAgent fails unless the agent installed now is the one the fief is leased to.
 	SameAgent(ctx context.Context, r *fiefsapp.Record) error
+	// SentBy fails unless the install of the fief's agent that sent an intent is the one the
+	// fief is leased to and is there now: with fiefsapp.ErrAgentReplaced or
+	// fiefsapp.ErrAgentNotInstalled, or with fiefsapp.ErrAgentUnknown while that can't be told.
+	SentBy(ctx context.Context, r *fiefsapp.Record, install string) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
 	// sleeve can't afford the top-up in it, if there is one (D-238).

@@ -379998,3 +379998,459 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-event
+  - id: SYM-m1-execution-intentid-newintentid
+    title: NewIntentID
+    status: active
+    sourceFile: internal/execution/intentid.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent-id
+      - type: implements
+        target: REQ-execution-sent-name-scoped
+  - id: SYM-m1-execution-intentid-intentid-sentas
+    title: IntentID.SentAs
+    status: active
+    sourceFile: internal/execution/intentid.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent-id
+      - type: implements
+        target: REQ-execution-sent-name-scoped
+  - id: SYM-m1-execution-app-submit-fromagent
+    title: FromAgent
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-sent-name-scoped
+  - id: SYM-m1-execution-intent-intent-agentunfit
+    title: Intent.AgentUnfit
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent-id
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-replaced
+    title: BudgetLedger.replaced
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-unfit
+    title: BudgetLedger.unfit
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-endunfit
+    title: BudgetLedger.endUnfit
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-endby
+    title: BudgetLedger.endBy
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-endreplaced
+    title: BudgetLedger.EndReplaced
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-maysend
+    title: BudgetLedger.maySend
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-sender
+    title: sender
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-replacedagent-budgetledger-gonesenders
+    title: BudgetLedger.goneSenders
+    status: active
+    sourceFile: internal/execution/app/replacedagent.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-orders-step-unfiton
+    title: step.unfitOn
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-execution-app-placing-gateway-sentbyother
+    title: Gateway.sentByOther
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-fiefs-app-agentinstalls-fiefs-sentby
+    title: Fiefs.SentBy
+    status: active
+    sourceFile: internal/fiefs/app/agentinstalls.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-cmd-core-replacedagent-test-lostagents
+    title: lostAgents
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-ledgerfixture-leasedanew
+    title: ledgerFixture.leasedAnew
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-ledgerfixture-placedof
+    title: ledgerFixture.placedOf
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-ledgerfixture-wantreplaced
+    title: ledgerFixture.wantReplaced
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-ledgerfixture-wantendedby
+    title: ledgerFixture.wantEndedBy
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testlostagentsorderisnotrouted
+    title: TestLostAgentsOrderIsNotRouted
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testlostagentsorderisnotapproved
+    title: TestLostAgentsOrderIsNotApproved
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testroundendsalostagentsorders
+    title: TestRoundEndsALostAgentsOrders
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testroundendsnothingwhileagentsarenotknown
+    title: TestRoundEndsNothingWhileAgentsAreNotKnown
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testlostagentsorderisnotsent
+    title: TestLostAgentsOrderIsNotSent
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testorderwaitswhileagentsarenotknown
+    title: TestOrderWaitsWhileAgentsAreNotKnown
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testlostagentsorderatthebrokerstays
+    title: TestLostAgentsOrderAtTheBrokerStays
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testownerssalegoesoutwithouttheagent
+    title: TestOwnersSaleGoesOutWithoutTheAgent
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testlostagentsorderplacedbyhandstays
+    title: TestLostAgentsOrderPlacedByHandStays
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testintentnamesitsinstall
+    title: TestIntentNamesItsInstall
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-cmd-core-replacedagent-test-testinstallssharenointentids
+    title: TestInstallsShareNoIntentIDs
+    status: active
+    sourceFile: cmd/core/replacedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-replaced-agent
+  - id: SYM-m1-execution-intentid-test-testintentidisofoneinstallofonefief
+    title: TestIntentIDIsOfOneInstallOfOneFief
+    status: active
+    sourceFile: internal/execution/intentid_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent-id
+  - id: SYM-m1-execution-intentid-test-testintentidrefuseswhatnoagentmaychoose
+    title: TestIntentIDRefusesWhatNoAgentMayChoose
+    status: active
+    sourceFile: internal/execution/intentid_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent-id
+  - id: SYM-m1-execution-intentid-test-testsentasleavesotherids
+    title: TestSentAsLeavesOtherIDs
+    status: active
+    sourceFile: internal/execution/intentid_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent-id
+  - id: SYM-m1-execution-intentid-test-testagentunfitendswhatisnotrouted
+    title: TestAgentUnfitEndsWhatIsNotRouted
+    status: active
+    sourceFile: internal/execution/intentid_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent-id
+  - id: SYM-m1-execution-app-orders-budgetledger-judgetoroute
+    title: BudgetLedger.judgeToRoute
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:31:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-execution-orders-of-lost-install
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sender
+    title: ledgerFixture.sender
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-307 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T01:47:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger

@@ -11,9 +11,11 @@ import (
 )
 
 // asked is why an order is to be cancelled, and in which of the owner's sessions they
-// asked for it, if they did.
+// asked for it, if they did. because is the cause in a word of an audit entry where the event
+// doesn't say it.
 type asked struct {
 	event   execution.Event
+	because string
 	session fiefsapp.OwnerSessionID
 }
 
@@ -35,11 +37,17 @@ func (a asked) by() fiefsapp.Party {
 // cause is why in a word of an event: a kill's is a halt, since any other suspension stops
 // a fief's orders the same way.
 func (a asked) cause() string {
+	if a.because != "" {
+		return a.because
+	}
 	if a.event == execution.EventKill {
 		return "halt"
 	}
 	return string(a.event)
 }
+
+// causeAgentLost says in an event that an order ends since its agent is gone or another one by now.
+const causeAgentLost = "agent_lost"
 
 // ask stores that the order is to be cancelled, with its event, unless it is stored
 // already: both or neither. It asks the broker nothing.

@@ -375,6 +375,23 @@ func (i *Intent) Deny() (Intent, error) { return i.move("", EventDeny) }
 // expiry cancels its order: CancelBeforeAccept, or Order.Expire.
 func (i *Intent) Expire() (Intent, error) { return i.move("", EventExpire) }
 
+// RuleAgentReplaced names the rule that an agent's order goes out only while the install of the
+// agent that sent it is there and has the fief (D-307).
+const RuleAgentReplaced RuleID = "agent.replaced"
+
+// AgentUnfit ends an intent that isn't routed yet and whose agent may send no order by the rule by
+// now: RuleAgentReplaced. It ends as one that expired, never as one the owner
+// denied, with a RoutingDecision that names the rule, by the rules it was judged by first: none of
+// them is asked.
+func (i *Intent) AgentUnfit(rule RuleID) (Intent, error) {
+	next, err := i.Expire()
+	if err != nil {
+		return Intent{}, err
+	}
+	next.RoutingDecision, err = NewPolicyDecision(OutcomeDeny, i.Decision.PolicyVersion, rule)
+	return next, err
+}
+
 // Withdraw ends an intent its agent withdrew before it was routed; its
 // reservation is released outright. A routed intent's withdrawal cancels its
 // order: CancelBeforeAccept, or Order.Cancel.

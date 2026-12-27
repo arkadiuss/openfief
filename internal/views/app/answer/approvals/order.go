@@ -31,7 +31,8 @@ type Order struct {
 	Sleeve  string `json:"sleeve"`
 	Thesis  string `json:"thesis"`
 	Account string `json:"account"`
-	// Intent is the ID the agent gave its intent, quoted (Quote), since that may be any text.
+	// Intent is the intent's ID, quoted (Quote): what the agent called it, a dot, and what tells it
+	// from another fief's or another install's of that name.
 	Intent string `json:"intentQuoted"`
 	// ThesisVersion is the version of the thesis that the agent says it acts on.
 	ThesisVersion int    `json:"thesisVersion"`

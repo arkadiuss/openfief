@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbe8fc1a06ee
+  - type: implements
+    from: SYM-m1-execution-app-replacedagent-budgetledger-gonesenders
+    to: REQ-execution-orders-of-lost-install
+    created_at: 2026-12-27T01:35:03.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb64965511b6
+  - type: covered_by
+    from: SYM-m1-execution-app-replacedagent-budgetledger-gonesenders
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:35:04.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b465419a095d

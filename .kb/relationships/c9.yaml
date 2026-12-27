@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c412f2cb9059
+  - type: executable_for
+    from: SYM-m1-cmd-core-replacedagent-test-testorderwaitswhileagentsarenotknown
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:38:26.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d851a12a0d2c

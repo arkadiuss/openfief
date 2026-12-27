@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-441a09a112ec
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-judgetoroute
+    to: REQ-execution-orders-of-lost-install
+    created_at: 2026-12-27T01:40:52.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba6a0a677e38
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-judgetoroute
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:40:52.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b96a1f3b5252

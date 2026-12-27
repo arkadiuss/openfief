@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a83da45ee7b6
+  - type: executable_for
+    from: SYM-m1-execution-intentid-test-testagentunfitendswhatisnotrouted
+    to: TEST-execution-intent-id
+    created_at: 2026-12-27T01:40:40.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7cb534de940

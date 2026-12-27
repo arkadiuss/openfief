@@ -2064,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-288589001116
+  - type: executable_for
+    from: SYM-m1-cmd-core-replacedagent-test-testlostagentsorderisnotsent
+    to: TEST-core-replaced-agent
+    created_at: 2026-12-27T01:38:06.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d481b121e11

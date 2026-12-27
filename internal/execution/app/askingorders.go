@@ -309,6 +309,8 @@ type orderRefusal struct {
 func orderRefusals() []orderRefusal {
 	return []orderRefusal{
 		{ErrNotAsked, fiefsapp.Refusal{Rule: ruleOrderState}},
+		// Before ErrUnavailable, which it is too: it says what is missing.
+		{fiefsapp.ErrAgentUnknown, fiefsapp.Refusal{Rule: "agent_installed", Reason: "unknown"}},
 		{ErrUnavailable, fiefsapp.Refusal{Rule: "pre_trade_rules", Reason: "unavailable"}},
 		{fiefs.ErrNotActive, fiefsapp.Refusal{Rule: "fief_state", Reason: "not_active"}},
 		{ErrExpired, fiefsapp.Refusal{Rule: "order_expired"}},

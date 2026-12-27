@@ -434,7 +434,8 @@ enum FiefUnaccounted {
 
 // FiefOrder is an intent of a fief with the order it became, if it did.
 message FiefOrder {
-  // The intent's ID, which the agent gave it.
+  // The intent's ID: the one the agent gave it, a dot, and what tells it from another fief's or
+  // another install's of that name. The owner's own sale has another.
   string id = 1;
   FiefOrderStatus status = 2;
   google.protobuf.Timestamp submitted_at = 3;

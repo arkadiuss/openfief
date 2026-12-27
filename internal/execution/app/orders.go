@@ -28,7 +28,8 @@ type Approved struct {
 // rules check it once more, on the market data and the agent's intents as they
 // are now (D-277, execution.Intent.Approve), and what comes of that is the domain's
 // to say. ApprovalRouted routes it, and sending its order is the gateway's.
-// ApprovalDenied is no error: it releases the intent and its reservation.
+// ApprovalDenied is no error: it releases the intent and its reservation, as for an intent
+// whose agent is gone or another one by now (execution.RuleAgentReplaced).
 // ApprovalNotTaken writes nothing: the intent keeps waiting, and Result.Missing says
 // what the rules lacked. When the rules or the market data can't be read at all it
 // fails with ErrUnavailable, and writes nothing either (D-248). One past its own
@@ -74,6 +75,9 @@ func (l *BudgetLedger) approveWith(ctx context.Context, id execution.IntentID, b
 			s.same = true
 			return nil
 		}
+		if ended, bad := l.endUnfit(ctx, s, p); bad != nil || ended {
+			return s.unfitOn(by, &out.Result, bad)
+		}
 		state, bad := l.stateToRoute(ctx, book, s, p)
 		if bad != nil {
 			return bad
@@ -88,6 +92,18 @@ func (l *BudgetLedger) approveWith(ctx context.Context, id execution.IntentID, b
 		return Approved{}, err
 	}
 	return out, nil
+}
+
+// unfitOn puts in result that the owner's approval by of an intent whose agent may send no order
+// (unfit) released it, unless ending it failed with err.
+func (s *step) unfitOn(by fiefs.Approval, result *execution.ApprovalResult, err error) error {
+	if err != nil {
+		return err
+	}
+	ended := &s.changed[len(s.changed)-1]
+	s.approval, ended.Approval = by, by
+	*result = execution.ApprovalResult{Outcome: execution.ApprovalDenied, Intent: ended.Intent}
+	return nil
 }
 
 // notKilled refuses to route an agent's intent while a kill stands over its fief,
@@ -157,7 +173,8 @@ func (s *step) approved(p *Placed, r *execution.ApprovalResult) error {
 // the process died before it was routed, so the fief's rules check it once more on
 // how things are now, as they check one the owner approves
 // (execution.Policy.EvaluateAtRouting), and the decision is kept. One that a rule
-// denies is released with its reservation, which is no error (Outcome.Released). One
+// denies is released with its reservation, which is no error (Outcome.Released), and so is one
+// whose agent is gone or another one by now (D-307). One
 // that can't be checked for want of data, the rules or the market data, fails with
 // ErrUnavailable and stays reserved, and one past its own expiry fails with
 // ErrExpired.
@@ -178,18 +195,14 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 		if err != nil {
 			return fmt.Errorf("moving the intent: %w", err)
 		}
-		state, err := l.stateToRoute(ctx, book, s, p)
+		if ended, bad := l.endUnfit(ctx, s, p); bad != nil || ended {
+			return bad
+		}
+		d, err := l.judgeToRoute(ctx, book, s, p)
 		if err != nil {
 			return err
 		}
-		s.judged = true
-		d, missing, err := book.policy.EvaluateAtRouting(&p.Intent, state)
-		switch {
-		case err != nil:
-			return fmt.Errorf("evaluating the rules: %w", err)
-		case len(missing) > 0:
-			return fmt.Errorf("%w: rule %s has no data", ErrUnavailable, missing[0].Rule)
-		case d.Outcome == execution.OutcomeDeny:
+		if d.Outcome == execution.OutcomeDeny {
 			// It ends on the edge of one that is too late: only the owner denies.
 			return s.release(p, func(i *execution.Intent) (execution.Intent, error) {
 				next, err := i.Expire()
@@ -200,6 +213,23 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 		routed.RoutingDecision = d
 		return s.move(p, func(*execution.Intent) (execution.Intent, error) { return routed, nil })
 	})
+}
+
+// judgeToRoute returns what the rules make of p's intent as it is about to be routed.
+func (l *BudgetLedger) judgeToRoute(ctx context.Context, book *rulebook, s *step, p *Placed) (execution.PolicyDecision, error) {
+	state, err := l.stateToRoute(ctx, book, s, p)
+	if err != nil {
+		return execution.PolicyDecision{}, err
+	}
+	s.judged = true
+	d, missing, err := book.policy.EvaluateAtRouting(&p.Intent, state)
+	if err != nil {
+		return execution.PolicyDecision{}, fmt.Errorf("evaluating the rules: %w", err)
+	}
+	if len(missing) > 0 {
+		return execution.PolicyDecision{}, fmt.Errorf("%w: rule %s has no data", ErrUnavailable, missing[0].Rule)
+	}
+	return d, nil
 }
 
 // Waiting returns every fief's intents that hold a reservation and are no order yet,

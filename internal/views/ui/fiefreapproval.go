@@ -97,7 +97,7 @@ func standingFacts(s *approvals.Suspension) ([]ApprovalFact, error) {
 			what += ". Instrument: " + instrumentWords(d.ISIN, d.Symbol)
 		}
 		if d.Intent != `""` {
-			what += ". The agent's name for the order: " + d.Intent
+			what += ". The order's ID, which begins with the agent's name for it: " + d.Intent
 		}
 		if d.Order != `""` {
 			what += ". The broker's name for the order: " + d.Order
@@ -226,7 +226,7 @@ func byHandFacts(r *approvals.Reapproval) ([]ApprovalFact, error) {
 			return nil, err
 		}
 		out = append(out, ApprovalFact{"Order you settled by hand", side + " " + o.Units + " units of " + instrumentWords(o.ISIN, o.Symbol) + " at a limit of " + amountWords(o.Limit) +
-			", settled with " + o.Filled + " units filled. The agent's name for it: " + o.Intent})
+			", settled with " + o.Filled + " units filled. Its ID, which begins with the agent's name for it: " + o.Intent})
 	}
 	for i := range r.AnsweredFills {
 		f := &r.AnsweredFills[i]
