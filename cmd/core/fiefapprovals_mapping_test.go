@@ -67,6 +67,16 @@ func wholeRuleChange(t *testing.T) *fiefsapp.RuleChange {
 	return &fiefsapp.RuleChange{Leased: theLeased(), Mode: fiefs.ModeAutotrade, Was: rulesOf(t, 3), Change: fiefs.RuleChange{Seen: 2, To: rulesOf(t, 4)}}
 }
 
+// wholeSettingsChange has a lease and a ceiling beside it, which no fief's has: the mapping keeps both.
+func wholeSettingsChange(t *testing.T) *fiefsapp.SettingsChange {
+	t.Helper()
+	return &fiefsapp.SettingsChange{
+		Leased: theLeased(), Mode: fiefs.ModeAutotrade, Lease: zloty(t, "5000"),
+		Was: fiefs.Settings{Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(20, 0)},
+		To:  fiefs.Settings{Gains: fiefs.GainsCompound, Ceiling: zloty(t, "8000"), DrawdownLimit: kernel.NewDecimal(30, 0)},
+	}
+}
+
 // wholeReapproval has one order and one fill settled by hand.
 func wholeReapproval(t *testing.T) *fiefsapp.Reapproval {
 	t.Helper()
@@ -126,6 +136,7 @@ func TestApprovalFormatsLoseNothing(t *testing.T) {
 	checkMapping(t, wholeLeaseChange(t), leaseChangeFormat(), (*fiefsapp.LeaseChange).Same)
 	checkMapping(t, wholeModeChange(t), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
 	checkMapping(t, wholeRuleChange(t), ruleChangeFormat(), (*fiefsapp.RuleChange).Same)
+	checkMapping(t, wholeSettingsChange(t), settingsChangeFormat(), (*fiefsapp.SettingsChange).Same)
 	// What it was worth and when it was compared count for no change, but nothing of them is lost.
 	checkMapping(t, wholeReapproval(t), reapprovalFormat(), func(a, b *fiefsapp.Reapproval) bool {
 		return a.Same(b) && a.Worth.Oldest == b.Worth.Oldest && a.Worth.Fall.Equal(b.Worth.Fall) && a.Worth.Peak.Equal(b.Worth.Peak) && a.Worth.Value.Equal(b.Worth.Value) &&

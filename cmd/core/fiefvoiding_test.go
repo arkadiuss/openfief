@@ -206,3 +206,47 @@ func TestRemovalCrossesTheUse(t *testing.T) {
 		})
 	}
 }
+
+// TestRemovedPasskeyMakesNoChange asks for a change of each kind and removes the passkey the
+// owner signed it with before the signature arrives: nothing changes and the request waits on,
+// to be approved with the passkey they have. One it signed and that was made stands (D-276).
+func TestRemovedPasskeyMakesNoChange(t *testing.T) {
+	t.Parallel()
+	for name, tt := range askedChanges() {
+		if name == "new fief" {
+			// It is acted on once it is activated, so its approval is voided.
+			continue
+		}
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newFiefApprovalWorld(t)
+			tt.before(t, w)
+			id, err := tt.other(t, w)
+			noErr(t, "asking", err)
+			first := w.dev
+			remove := w.changesPasskey(t)
+			second := w.dev
+			w.dev = first
+			finish := w.signs(t, id)
+			was := w.get(t, "fief-1")
+			noErr(t, "removing the passkey", remove())
+			if done, late := finish(); late == nil {
+				t.Errorf("the signature of a removed passkey was taken: %s", done.Approval.State)
+			}
+			if now, state := w.get(t, "fief-1"), w.request(t, id).State; now.Version != was.Version || state != identity.ApprovalOpen {
+				t.Errorf("the fief went from version %d to %d and the request is %s", was.Version, now.Version, state)
+			}
+
+			w.dev = second
+			remove = w.changesPasskey(t)
+			third := w.dev
+			w.dev = second
+			w.wantTaken(t, id)
+			w.dev = third
+			noErr(t, "removing the passkey that signed it", remove())
+			if now := w.get(t, "fief-1"); !tt.fits(t, &now) {
+				t.Errorf("a change that was made is taken back: %+v", now)
+			}
+		})
+	}
+}

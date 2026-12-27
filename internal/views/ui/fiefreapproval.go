@@ -171,7 +171,7 @@ func autonomyFacts(was, to *approvals.Autonomy) ([]ApprovalFact, error) {
 	return []ApprovalFact{
 		{modeLabel, changedWords(modeWas, modeTo)},
 		{gainsLabel, changedWords(gainsWas, gainsTo)},
-		{limitLabel, changedWords(was.DrawdownLimit+"% below its highest value", to.DrawdownLimit+"% below its highest value")},
+		{limitLabel, changedWords(limitWords(was.DrawdownLimit), limitWords(to.DrawdownLimit))},
 	}, nil
 }
 

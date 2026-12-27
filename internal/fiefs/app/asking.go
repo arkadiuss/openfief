@@ -21,7 +21,7 @@ var (
 	// ErrNoThesisVersion reports a version of a thesis that isn't there.
 	ErrNoThesisVersion = errors.New("no such version of the thesis")
 	// ErrNoApprovalNeeded reports a change that needs no approval: a lease that stays as
-	// it is, or a mode that isn't more autonomous.
+	// it is, a mode that isn't more autonomous, or settings none of which is looser.
 	ErrNoApprovalNeeded = errors.New("the change needs no approval")
 	// ErrTooMuchByHand reports a suspended fief of which one approval can't name all that the
 	// owner has to judge: they settled too much by hand, or an agent or a broker gave an order
@@ -42,7 +42,7 @@ var errRehearsed = errors.New("tried")
 const rehearsal fiefs.Approval = "0000000000000000"
 
 // Asking is how the owner asks for the changes of a fief that need their approval, a
-// new fief, a lease change, a move to a more autonomous mode, a looser rule set (D-244) and
+// new fief, a lease change, a move to a more autonomous mode, a looser rule set, looser settings (D-244) and
 // making a suspended fief active again (D-270), and to clear a kill (D-275), and how the
 // approval, once they give it, makes the change.
 //
