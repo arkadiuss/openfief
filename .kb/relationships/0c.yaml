@@ -1497,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6e68b41d2d2
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-thesisversion
+    to: REQ-execution-stale-reading
+    created_at: 2026-12-27T03:09:04.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9bdfbc0d4bb
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-thesisversion
+    to: TEST-core-submit-checks
+    created_at: 2026-12-27T03:09:04.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04a8918970c9

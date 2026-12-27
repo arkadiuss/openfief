@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"time"
 
@@ -75,7 +76,9 @@ func FromAgent(install string, r *execution.Request, maxFee kernel.Money, expire
 // ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
 // before it was stored. In draft_only mode the answer is fiefs.ErrDraftOnly also while one
 // of these is unavailable, since waiting for it wouldn't help. While a kill stands over the fief every intent fails with
-// fiefsapp.ErrKilled.
+// fiefsapp.ErrKilled, and while agents are off, or nobody can tell, with fiefsapp.ErrAgentsOff
+// (D-212). One that names a version of the thesis that the fief never followed fails with
+// execution.ErrThesisVersion.
 //
 // The reservation is tried without the fief's lock first: the intent is judged
 // on the fief as it was read, and the update that reserves takes effect only if
@@ -104,12 +107,8 @@ func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, 
 		if bad := l.holdAttempt(ctx, j); bad != nil {
 			return bad
 		}
-		kills, bad := l.fiefs.KillsOver(ctx, j.submission.Request.Fief)
-		if bad != nil {
-			return fmt.Errorf("reading the kills: %w", bad)
-		}
-		if killed := kills.Check(); killed != nil {
-			return killed //nolint:wrapcheck // Submit wraps it
+		if bad := l.stopped(ctx, j.submission.Request.Fief); bad != nil {
+			return bad
 		}
 		r, bad := l.tryReserve(ctx, j)
 		if bad == nil && r == nil {
@@ -126,6 +125,19 @@ func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, 
 		return nil
 	})
 	return out, err //nolint:wrapcheck // Submit wraps it
+}
+
+// stopped fails while a kill stands over the fief or agents are off. It is asked in the transaction
+// that stores the intent, so that none is stored once the owner has stopped its agent.
+func (l *BudgetLedger) stopped(ctx context.Context, fief fiefs.ID) error {
+	kills, err := l.fiefs.KillsOver(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("reading the kills: %w", err)
+	}
+	if killed := kills.Check(); killed != nil {
+		return killed //nolint:wrapcheck // Submit wraps it
+	}
+	return l.money.AgentsOn(ctx) //nolint:wrapcheck // Submit wraps it
 }
 
 // holdAttempt keeps j's attempt, if it is over the limit, from being given back before the
@@ -339,6 +351,9 @@ func (l *BudgetLedger) prepare(ctx context.Context, j *judge) error {
 	if bad := l.maySend(ctx, &rec, j.submission.Install); bad != nil {
 		return bad
 	}
+	if bad := l.thesisVersion(ctx, &i); bad != nil {
+		return bad
+	}
 	at, err := l.now(ctx)
 	if err != nil {
 		return err
@@ -355,6 +370,19 @@ func (l *BudgetLedger) prepare(ctx context.Context, j *judge) error {
 	}
 	j.rulebook = b
 	return l.consult(ctx, j, &i, &rec)
+}
+
+// thesisVersion fails with execution.ErrThesisVersion for an intent written under a version of the
+// thesis that its fief never followed, and with ErrUnavailable while they can't be read.
+func (l *BudgetLedger) thesisVersion(ctx context.Context, i *execution.Intent) error {
+	followed, err := l.sources.ThesisVersions(ctx, i.Fief)
+	if err != nil {
+		return fmt.Errorf("%w: the versions of the thesis: %w", ErrUnavailable, err)
+	}
+	if !slices.Contains(followed, i.ThesisVersion) {
+		return fmt.Errorf("%w: %w", execution.ErrInvalidIntent, execution.ErrThesisVersion)
+	}
+	return nil
 }
 
 // record records the attempt a to send j's intent, and tells b what the agent sent before.

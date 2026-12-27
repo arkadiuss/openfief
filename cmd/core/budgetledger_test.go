@@ -153,6 +153,23 @@ type ledgerSources struct {
 	agent *fiefsapp.AgentInstall
 	// drafts says that no version of an agent passed the agent eval.
 	drafts bool
+	// followed are the versions of its thesis that every fief follows or followed, 1 for none.
+	followed []int
+	// off is why agents may not run, nil while they may.
+	off error
+}
+
+// ThesisVersions are those of followed.
+func (s *ledgerSources) ThesisVersions(context.Context, fiefs.ID) ([]int, error) {
+	if s.followed == nil {
+		return []int{1}, s.check("versions")
+	}
+	return s.followed, s.check("versions")
+}
+
+// MayActivate says that agents may run, but for off.
+func (s *ledgerSources) MayActivate(context.Context) error {
+	return errors.Join(s.off, s.check("switch"))
 }
 
 // MayTrade says that every version may trade, but for drafts.
@@ -473,7 +490,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
 	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).
-		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources)
+		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources)
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	return f
 }

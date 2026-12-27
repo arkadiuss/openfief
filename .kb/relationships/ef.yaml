@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc8c4032650e
+  - type: verified_by
+    from: SCEN-execution-global-pause
+    to: TEST-core-submit-checks
+    created_at: 2026-12-27T03:08:22.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba4695755790

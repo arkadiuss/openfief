@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-067e6fe769b6
+  - type: implements
+    from: SYM-m1-cmd-core-trading-followedversions
+    to: REQ-execution-stale-reading
+    created_at: 2026-12-27T03:09:46.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27a6267e354a
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-followedversions
+    to: TEST-core-submit-checks
+    created_at: 2026-12-27T03:09:47.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c57c1a654fb3

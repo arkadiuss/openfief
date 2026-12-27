@@ -188,13 +188,19 @@ type trading struct {
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
 // (executionapp.Sources): each fief's own rules, the market data, the fees, how lately the
-// account was compared with the broker, and the audit log.
+// account was compared with the broker, the audit log, and the versions of the fief's thesis.
 type tradingSources struct {
 	*executionapp.FiefRules
 	*executionapp.MarketData
 	*fiefFees
 	*executionapp.Freshness
 	*auditStopped
+	followedVersions
+}
+
+// followedVersions tell which versions of its thesis a fief follows or followed: fiefAccess.
+type followedVersions interface {
+	ThesisVersions(ctx context.Context, fief fiefs.ID) ([]int, error)
 }
 
 var _ executionapp.Sources = (*tradingSources)(nil)
@@ -232,7 +238,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
-		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)},
+		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)}, followedVersions: d.access.fiefs,
 	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}

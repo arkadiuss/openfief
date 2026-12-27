@@ -1777,3 +1777,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f6ca509f682
+  - type: executable_for
+    from: SYM-m1-cmd-core-submitchecks-test-testintentsnonetakesnow
+    to: TEST-core-submit-checks
+    created_at: 2026-12-27T03:10:07.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4ab478e3ed5

@@ -6,11 +6,11 @@ import (
 	"fmt"
 )
 
-// ErrAgentsOff reports a fief that can't become active because agents may not run, or
-// because nobody can tell whether they may (D-212).
-var ErrAgentsOff = errors.New("agents are off, so no fief becomes active")
+// ErrAgentsOff reports a fief that can't become active, or an intent that isn't taken, because
+// agents may not run, or because nobody can tell whether they may (D-212).
+var ErrAgentsOff = errors.New("agents are off, so no fief becomes active and no intent is taken")
 
-// AgentSwitch says whether fiefs may become active: the owner's switch for agents and
+// AgentSwitch says whether fiefs may become active and their agents send intents: the owner's switch for agents and
 // models with the toggle for agents under it. It is asked in the transaction of the
 // change, so it makes no network call. An error says why not, and one it can't tell for
 // is a no too.
@@ -19,13 +19,17 @@ type AgentSwitch interface {
 }
 
 // WithAgentSwitch returns s making a fief active only while agents allows it. Without
-// one no fief becomes active. A fief that is active already stays so whatever the
+// one no fief becomes active and no intent is taken. A fief that is active already stays so whatever the
 // switch says.
 func (s *Fiefs) WithAgentSwitch(agents AgentSwitch) *Fiefs {
 	out := *s
 	out.agents = agents
 	return &out
 }
+
+// AgentsOn fails with ErrAgentsOff unless agents may run now, for the order gateway, which takes
+// no intent while they may not.
+func (s *Fiefs) AgentsOn(ctx context.Context) error { return s.mayActivate(ctx) }
 
 // mayActivate fails with ErrAgentsOff unless agents may run. Every step that makes a
 // fief active asks it: its activation, and its approval again after a suspension

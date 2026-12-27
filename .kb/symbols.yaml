@@ -380679,3 +380679,118 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
+  - id: SYM-m1-fiefs-app-agents-fiefs-agentson
+    title: Fiefs.AgentsOn
+    status: active
+    sourceFile: internal/fiefs/app/agents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-submit-checks
+      - type: implements
+        target: REQ-execution-global-pause
+  - id: SYM-m1-execution-app-submit-budgetledger-thesisversion
+    title: BudgetLedger.thesisVersion
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-submit-checks
+      - type: implements
+        target: REQ-execution-stale-reading
+  - id: SYM-m1-execution-app-submit-budgetledger-stopped
+    title: BudgetLedger.stopped
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-submit-checks
+      - type: implements
+        target: REQ-execution-global-pause
+  - id: SYM-m1-cmd-core-fiefaccess-fiefaccess-thesisversions
+    title: fiefAccess.ThesisVersions
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-submit-checks
+      - type: implements
+        target: REQ-execution-stale-reading
+  - id: SYM-m1-cmd-core-trading-followedversions
+    title: followedVersions
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-submit-checks
+      - type: implements
+        target: REQ-execution-stale-reading
+  - id: SYM-m1-cmd-core-submitchecks-test-testintentsnonetakesnow
+    title: TestIntentsNoneTakesNow
+    status: active
+    sourceFile: cmd/core/submitchecks_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:08:14.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-submit-checks
+  - id: SYM-m1-cmd-core-submitchecks-test-testoldandnewversionsofthethesis
+    title: TestOldAndNewVersionsOfTheThesis
+    status: active
+    sourceFile: cmd/core/submitchecks_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:08:14.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-submit-checks
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-thesisversions
+    title: ledgerSources.ThesisVersions
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-mayactivate
+    title: ledgerSources.MayActivate
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-301 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
+      recorded_at: 2026-12-27T03:24:20.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger

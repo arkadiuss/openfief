@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-970c44a74e5a
+  - type: specified_by
+    from: REQ-execution-global-pause
+    to: SCEN-execution-global-pause
+    created_at: 2026-12-27T03:08:26.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-575e2d53f40d

@@ -154,6 +154,20 @@ func (f fiefAccess) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (f
 	return installed[string(agent)], err
 }
 
+// ThesisVersions returns the versions of its thesis that the fief follows or followed
+// (executionapp.Sources).
+func (f fiefAccess) ThesisVersions(ctx context.Context, fief fiefs.ID) ([]int, error) {
+	a, err := f.store.AccessOf(ctx, fief)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fief: %w", err)
+	}
+	of := []fiefsapp.Access{a}
+	if err := f.follow(ctx, of); err != nil {
+		return nil, err
+	}
+	return of[0].Followed, nil
+}
+
 // now returns f with the installed plugins as the API server has them now.
 func (f fiefAccess) now() fiefAccess {
 	f.agents = f.live

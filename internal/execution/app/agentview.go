@@ -79,6 +79,8 @@ func agentCode(err error) AgentCode {
 		{ErrIntentExists, AgentIDTaken},
 		{ErrRateLimited, AgentRateLimited},
 		{ErrUnavailable, AgentUnavailable},
+		// Its calls are refused for it, but for one that was on its way.
+		{fiefsapp.ErrAgentsOff, AgentUnavailable},
 		{execution.ErrInvalidIntent, AgentInvalid},
 	} {
 		if errors.Is(err, c.is) {

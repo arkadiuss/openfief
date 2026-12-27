@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e492d6850a5
+  - type: verified_by
+    from: SCEN-execution-stale-reading
+    to: TEST-core-submit-checks
+    created_at: 2026-12-27T03:08:30.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaefeba76285

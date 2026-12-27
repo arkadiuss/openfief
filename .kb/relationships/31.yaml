@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6087417784d2
+  - type: specified_by
+    from: REQ-execution-stale-reading
+    to: SCEN-execution-stale-reading
+    created_at: 2026-12-27T03:08:36.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9df346b043ea

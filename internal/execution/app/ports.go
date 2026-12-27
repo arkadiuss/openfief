@@ -376,6 +376,9 @@ type Money interface {
 	// MayTrade fails with fiefsapp.ErrNotEvaluated unless the version that the fief's agent runs
 	// now may trade in mode, and with fiefsapp.ErrAgentUnknown while that can't be told.
 	MayTrade(ctx context.Context, r *fiefsapp.Record, mode fiefs.Mode) error
+	// AgentsOn fails with fiefsapp.ErrAgentsOff while agents are off, or while that can't be told
+	// (D-212). It makes no network call.
+	AgentsOn(ctx context.Context) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
 	// sleeve can't afford the top-up in it, if there is one (D-238). It fails as MayTrade does
@@ -430,6 +433,9 @@ type Sources interface {
 	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
 	// Fees returns the fee schedule of the fief's broker.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
+	// ThesisVersions returns the numbers of the versions of its thesis that the fief follows or
+	// followed (D-301).
+	ThesisVersions(ctx context.Context, fief fiefs.ID) ([]int, error)
 	// Reconciled fails unless the fief's account was compared with the broker's
 	// not long ago and nothing of the fief's differed (D-247, D-248).
 	Reconciled(ctx context.Context, fief fiefs.ID) error

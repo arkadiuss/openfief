@@ -53,6 +53,9 @@ var (
 	// ErrNothingFilled reports committing a cancelled order nothing of which is
 	// filled: its reservation is released instead (Intent.ReleaseCancelled).
 	ErrNothingFilled = errors.New("nothing of the cancelled order is filled")
+	// ErrThesisVersion reports an intent written under a version of the thesis that its fief never
+	// followed. It is an ErrInvalidIntent too.
+	ErrThesisVersion = errors.New("the fief never followed that version of its thesis")
 )
 
 // IntentID identifies an intent.
