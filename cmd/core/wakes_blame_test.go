@@ -125,7 +125,7 @@ func TestAgentOfAFiefThatIsOverIsStopped(t *testing.T) {
 	t.Parallel()
 	f := newWakesFixture(t)
 	id := f.running(t, "fief-1", "exec-1")
-	_, err := f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+	_, err := f.ledger.Revoke(t.Context(), revoking("fief-1"))
 	noErr(t, "revoking", err)
 	if err := f.wakes.Call(t.Context(), id, func(context.Context) error { return nil }); !errors.Is(err, orchestrationapp.ErrCallRefused) {
 		t.Errorf("a call after its fief was revoked: %v, want ErrCallRefused", err)

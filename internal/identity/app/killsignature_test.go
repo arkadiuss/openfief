@@ -103,7 +103,7 @@ type refusedKill struct {
 	want   error
 }
 
-// handedIn is what FinishKill is given.
+// handedIn is what FinishKill or FinishRevocation is given.
 type handedIn struct {
 	origin, token, id string
 	cred              []byte

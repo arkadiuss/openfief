@@ -77,6 +77,9 @@ func fiefColumns(f *fiefs.Fief) (columns, error) {
 // version any more, and with app.ErrFillElsewhere when the fill it books is
 // already booked to another fief.
 func (s *Store) Save(ctx context.Context, c *app.Change) error {
+	if err := c.CheckRevocation(); err != nil {
+		return err //nolint:wrapcheck // the caller says what failed
+	}
 	return s.InTx(ctx, func(ctx context.Context) error {
 		if err := s.saveFief(ctx, c); err != nil {
 			return err
@@ -245,6 +248,7 @@ func queueHistory(b *pgx.Batch, c *app.Change) error {
 			b.Queue("INSERT INTO fiefs.handed_over (fief_id, isin, symbol, units) VALUES ($1, $2, $3, $4)", id, in.ISIN.String(), in.Symbol, n)
 		}
 	}
+	queueRevocation(b, c)
 	if err := queueFill(b, c); err != nil {
 		return err
 	}

@@ -18,7 +18,7 @@ const secretPart = "part-of-a-signature"
 
 func signedKill() *app.SignedKill {
 	part := app.Unlogged(secretPart)
-	return &app.SignedKill{Scope: app.Scope{Agent: "agent-1"}, Signature: app.KillSignature{
+	return &app.SignedKill{Scope: app.Scope{Agent: "agent-1"}, Signature: app.OwnerSignature{
 		Session: "0123456789abcdef", Origin: "https://fief.example.org", ExpiresAt: time.Date(2026, 3, 2, 10, 0, 0, 0, time.UTC),
 		Nonce: part, CredentialID: part, PublicKey: part, AuthenticatorData: part, ClientDataJSON: part, Assertion: part,
 	}}
@@ -34,17 +34,17 @@ func TestAKillWithoutAWholeSignatureIsUnsigned(t *testing.T) {
 	if err := none.Check(); !errors.Is(err, app.ErrKillUnsigned) {
 		t.Errorf("none: %v", err)
 	}
-	for name, change := range map[string]func(*app.KillSignature){
-		"nothing":            func(s *app.KillSignature) { *s = app.KillSignature{} },
-		"session":            func(s *app.KillSignature) { s.Session = "" },
-		"origin":             func(s *app.KillSignature) { s.Origin = "" },
-		"expiry":             func(s *app.KillSignature) { s.ExpiresAt = time.Time{} },
-		"nonce":              func(s *app.KillSignature) { s.Nonce = nil },
-		"credential ID":      func(s *app.KillSignature) { s.CredentialID = nil },
-		"public key":         func(s *app.KillSignature) { s.PublicKey = nil },
-		"authenticator data": func(s *app.KillSignature) { s.AuthenticatorData = nil },
-		"client data":        func(s *app.KillSignature) { s.ClientDataJSON = nil },
-		"signature":          func(s *app.KillSignature) { s.Assertion = nil },
+	for name, change := range map[string]func(*app.OwnerSignature){
+		"nothing":            func(s *app.OwnerSignature) { *s = app.OwnerSignature{} },
+		"session":            func(s *app.OwnerSignature) { s.Session = "" },
+		"origin":             func(s *app.OwnerSignature) { s.Origin = "" },
+		"expiry":             func(s *app.OwnerSignature) { s.ExpiresAt = time.Time{} },
+		"nonce":              func(s *app.OwnerSignature) { s.Nonce = nil },
+		"credential ID":      func(s *app.OwnerSignature) { s.CredentialID = nil },
+		"public key":         func(s *app.OwnerSignature) { s.PublicKey = nil },
+		"authenticator data": func(s *app.OwnerSignature) { s.AuthenticatorData = nil },
+		"client data":        func(s *app.OwnerSignature) { s.ClientDataJSON = nil },
+		"signature":          func(s *app.OwnerSignature) { s.Assertion = nil },
 	} {
 		k := signedKill()
 		change(&k.Signature)

@@ -203,6 +203,8 @@ type trading struct {
 	tools *agenttools.Tools
 	// history is tradingDeps' own.
 	history func(ctx context.Context) (bool, error)
+	// handOver passes the holdings of the revoked ones to the owner.
+	handOver *fiefHandOver
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -277,6 +279,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
+		handOver:   &fiefHandOver{revoked: store, ledger: l, log: newQuietFailures(d.log, d.now)},
 		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: taker,
 		gateway: gateway,
 		tools: agenttools.New(&agenttools.Deps{

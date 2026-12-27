@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-309cfba39f39
+  - type: specified_by
+    from: REQ-fiefs-looser-settings-approval
+    to: SCEN-fiefs-looser-settings-approval
+    created_at: 2026-12-27T09:27:03.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2af44ef5460
+  - type: constrains
+    from: REQ-fiefs-looser-settings-approval
+    to: FACT-SUBJECT-FIEFS-LOOSER-SETTINGS-REQUEST
+    created_at: 2026-12-27T09:27:03.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5a8f7e00890

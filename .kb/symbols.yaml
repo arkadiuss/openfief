@@ -390575,3 +390575,1044 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-simulated-broker
+  - id: SYM-m1-cmd-core-fiefhandover-test-testarevokedfiefhandsoveronceitsordersaredone
+    title: TestARevokedFiefHandsOverOnceItsOrdersAreDone
+    status: active
+    sourceFile: cmd/core/fiefhandover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:14.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-revokedfiefs
+    title: revokedFiefs
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:26.244Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-handsover
+    title: handsOver
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:37.196Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover
+    title: fiefHandOver
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:47.054Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover-run
+    title: fiefHandOver.run
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:43:57.974Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover-round
+    title: fiefHandOver.round
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:44:10.662Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefhandover-fiefhandover-handover
+    title: fiefHandOver.handOver
+    status: active
+    sourceFile: cmd/core/fiefhandover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:44:23.218Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-fiefs-postgres-listing-store-revoked
+    title: Store.Revoked
+    status: active
+    sourceFile: internal/fiefs/postgres/listing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-250 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T08:44:35.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-hand-over
+      - type: implements
+        target: REQ-core-fief-hand-over
+  - id: SYM-m1-cmd-core-fiefrevoking-test-signingowner-signsrevocation
+    title: signingOwner.signsRevocation
+    status: active
+    sourceFile: cmd/core/fiefrevoking_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:01:22.362Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-revokes
+  - id: SYM-m1-cmd-core-fiefrevoking-test-testtheownerssignaturerevokes
+    title: TestTheOwnersSignatureRevokes
+    status: active
+    sourceFile: cmd/core/fiefrevoking_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:01:30.686Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-revokes
+  - id: SYM-m1-cmd-core-fiefrevoking-test-wantrevocationevidence
+    title: wantRevocationEvidence
+    status: active
+    sourceFile: cmd/core/fiefrevoking_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:01:38.703Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-revokes
+  - id: SYM-m1-cmd-core-kills-ownersignature
+    title: ownerSignature
+    status: active
+    sourceFile: cmd/core/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:01:47.578Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-owner-revokes
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-cmd-core-ownerkills-test-revoking
+    title: revoking
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:01:57.258Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-ownerkills-test-madeupsignature
+    title: madeUpSignature
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:05.505Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-fiefs-app-ports-change-checkrevocation
+    title: Change.CheckRevocation
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:13.097Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-app-ports-change-revokes
+    title: Change.revokes
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:21.425Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-app-signedkills-ownersignature
+    title: OwnerSignature
+    status: active
+    sourceFile: internal/fiefs/app/signedkills.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:30.043Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-app-signedkills-ownersignature-check
+    title: OwnerSignature.check
+    status: active
+    sourceFile: internal/fiefs/app/signedkills.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:38.904Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-app-signedrevocations-test-testafiefisrevokedonitsownsignaturealone
+    title: TestAFiefIsRevokedOnItsOwnSignatureAlone
+    status: active
+    sourceFile: internal/fiefs/app/signedrevocations_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:47.267Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-signed-revocation
+  - id: SYM-m1-fiefs-app-signedrevocations-signedrevocation
+    title: SignedRevocation
+    status: active
+    sourceFile: internal/fiefs/app/signedrevocations.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:02:55.387Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-app-signedrevocations-signedrevocation-check
+    title: SignedRevocation.Check
+    status: active
+    sourceFile: internal/fiefs/app/signedrevocations.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:02.763Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-postgres-revocations-queuerevocation
+    title: queueRevocation
+    status: active
+    sourceFile: internal/fiefs/postgres/revocations.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:11.348Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-owner-revokes
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-fiefs-postgres-revocations-store-signedrevocation
+    title: Store.SignedRevocation
+    status: active
+    sourceFile: internal/fiefs/postgres/revocations.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:19.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-owner-revokes
+      - type: implements
+        target: REQ-fiefs-revocation-signed
+  - id: SYM-m1-identity-app-ports-ownersignatures
+    title: OwnerSignatures
+    status: active
+    sourceFile: internal/identity/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:28.119Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-signature
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-test-authfixture-begunrevocation
+    title: authFixture.begunRevocation
+    status: active
+    sourceFile: internal/identity/app/revocationsignature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:36.172Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-test-testasignedrevocationistheonethatwasasked
+    title: TestASignedRevocationIsTheOneThatWasAsked
+    status: active
+    sourceFile: internal/identity/app/revocationsignature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:44.059Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-test-testrevocationnotbegun
+    title: TestRevocationNotBegun
+    status: active
+    sourceFile: internal/identity/app/revocationsignature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:51.575Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-test-testrevocationnotsigned
+    title: TestRevocationNotSigned
+    status: active
+    sourceFile: internal/identity/app/revocationsignature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:03:59.337Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-pendingrevocation
+    title: pendingRevocation
+    status: active
+    sourceFile: internal/identity/app/revocationsignature.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:06.825Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-signature
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-signedrevocation
+    title: SignedRevocation
+    status: active
+    sourceFile: internal/identity/app/revocationsignature.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:14.824Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-signature
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-auth-beginrevocation
+    title: Auth.BeginRevocation
+    status: active
+    sourceFile: internal/identity/app/revocationsignature.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:23.009Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-signature
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-app-revocationsignature-auth-finishrevocation
+    title: Auth.FinishRevocation
+    status: active
+    sourceFile: internal/identity/app/revocationsignature.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:30.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-signature
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-revocation-test-revocationorder
+    title: revocationOrder
+    status: active
+    sourceFile: internal/identity/revocation_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:38.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-order
+  - id: SYM-m1-identity-revocation-test-testrevocationorderchallenge
+    title: TestRevocationOrderChallenge
+    status: active
+    sourceFile: internal/identity/revocation_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:44.913Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-order
+  - id: SYM-m1-identity-revocation-test-testrevocationorderrefused
+    title: TestRevocationOrderRefused
+    status: active
+    sourceFile: internal/identity/revocation_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:52.053Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-order
+  - id: SYM-m1-identity-revocation-revocationorder
+    title: RevocationOrder
+    status: active
+    sourceFile: internal/identity/revocation.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:04:59.823Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-order
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-revocation-revocationorder-validatefief
+    title: RevocationOrder.ValidateFief
+    status: active
+    sourceFile: internal/identity/revocation.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:05:08.041Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-order
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-revocation-revocationorder-challenge
+    title: RevocationOrder.Challenge
+    status: active
+    sourceFile: internal/identity/revocation.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:05:15.753Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-order
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-webauthn-approval-ceremonies-finishrevocation
+    title: Ceremonies.FinishRevocation
+    status: active
+    sourceFile: internal/identity/webauthn/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:05:23.207Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-evidence
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-webauthn-approval-verifyrevocation
+    title: VerifyRevocation
+    status: active
+    sourceFile: internal/identity/webauthn/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:05:31.661Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-revocation-evidence
+      - type: implements
+        target: REQ-identity-revocation-signature
+  - id: SYM-m1-identity-webauthn-revocation-test-testverifyrevocation
+    title: TestVerifyRevocation
+    status: active
+    sourceFile: internal/identity/webauthn/revocation_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
+      recorded_at: 2026-12-27T09:05:40.053Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-revocation-evidence
+  - id: SYM-m1-cmd-core-fiefapprovals-mapping-test-wholesettingschange
+    title: wholeSettingsChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:28:44.195Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-limitof
+    title: limitOf
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:28:51.061Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-compounding
+    title: compounding
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:28:57.426Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-asksettings
+    title: askSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:03.907Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-settingsrules
+    title: settingsRules
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:11.063Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testoneloosersettingneedstheapprovalofall
+    title: TestOneLooserSettingNeedsTheApprovalOfAll
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:17.546Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-fiefapprovalworld-wantactivewith
+    title: fiefApprovalWorld.wantActiveWith
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:24.206Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testsettingstoaskfor
+    title: TestSettingsToAskFor
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:31.052Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testnarrowerlimitofanapprovalsuspends
+    title: TestNarrowerLimitOfAnApprovalSuspends
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:38.133Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-test-testceilingbelowtheleasebythen
+    title: TestCeilingBelowTheLeaseByThen
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:44.651Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-looser-settings
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-fiefapprovals-requestsettingschange
+    title: fiefApprovals.RequestSettingsChange
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:51.254Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-settingschangeformat
+    title: settingsChangeFormat
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:29:58.279Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-signedloosersettings
+    title: signedLooserSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:04.758Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-signedsettings
+    title: signedSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:11.237Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-loosersettingsof
+    title: looserSettingsOf
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:18.215Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-parts-settings
+    title: parts.settings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:24.742Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefsettingsapproval-fiefledger-changesettings
+    title: fiefLedger.ChangeSettings
+    status: active
+    sourceFile: cmd/core/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:31.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-fiefvoiding-test-testremovedpasskeymakesnochange
+    title: TestRemovedPasskeyMakesNoChange
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:38.444Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-m1-fiefs-app-askingsettings-settingschange
+    title: SettingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:45.222Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-settingschange-same
+    title: SettingsChange.Same
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:51.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-samesettings
+    title: sameSettings
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:30:58.194Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-settingschanger
+    title: SettingsChanger
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:05.032Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-asking-asksettingschange
+    title: Asking.AskSettingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:11.845Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-asking-takesettingschange
+    title: Asking.TakeSettingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:18.730Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-fiefs-app-askingsettings-asking-settingschange
+    title: Asking.settingsChange
+    status: active
+    sourceFile: internal/fiefs/app/askingsettings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:25.222Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-app-answer-approvals-content-test-settingschange
+    title: settingsChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:32.027Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-m1-views-app-answer-approvals-content-test-testsettingschangenamestheleaseoritsceiling
+    title: TestSettingsChangeNamesTheLeaseOrItsCeiling
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:38.673Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-m1-views-app-answer-approvals-settings-settingschange
+    title: SettingsChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:45.273Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-app-answer-approvals-settings-settings
+    title: Settings
+    status: active
+    sourceFile: internal/views/app/answer/approvals/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:52.316Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-app-answer-approvals-settings-settingschange-check
+    title: SettingsChange.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:31:59.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-signedloosersettings
+    title: signedLooserSettings
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:06.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-signedhigherceiling
+    title: signedHigherCeiling
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:13.155Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-testsettingssayallthatissigned
+    title: TestSettingsSayAllThatIsSigned
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:19.902Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-test-testsettingschangeinwords
+    title: TestSettingsChangeInWords
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:26.671Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-looser-settings
+  - id: SYM-m1-views-ui-fiefsettingsapproval-settingschangewords
+    title: settingsChangeWords
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:33.819Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-ui-fiefsettingsapproval-limitwords
+    title: limitWords
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:40.742Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-views-ui-fiefsettingsapproval-narrowerlimit
+    title: narrowerLimit
+    status: active
+    sourceFile: internal/views/ui/fiefsettingsapproval.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244 and D-265 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-27T09:32:48.112Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-looser-settings
+      - type: implements
+        target: REQ-fiefs-looser-settings-approval

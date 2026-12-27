@@ -98,7 +98,7 @@ func TestApprovalsAreServedWithTheTrading(t *testing.T) {
 		tradingOff: nil,
 		tradingSimulated: {
 			approvals.KindLeaseChange, approvals.KindModeChange, approvals.KindNewFief, approvals.KindOrder,
-			approvals.KindReapproval, approvals.KindRuleChange, approvals.KindKillClear,
+			approvals.KindReapproval, approvals.KindRuleChange, approvals.KindSettingsChange, approvals.KindKillClear,
 		},
 	} {
 		t.Run(string(mode), func(t *testing.T) {

@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d76492eb9bf
+  - type: covered_by
+    from: SYM-m1-views-app-answer-approvals-settings-settingschange-check
+    to: TEST-core-fief-looser-settings
+    created_at: 2026-12-27T09:32:03.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b565475f0a7
+  - type: implements
+    from: SYM-m1-views-app-answer-approvals-settings-settingschange-check
+    to: REQ-fiefs-looser-settings-approval
+    created_at: 2026-12-27T09:32:03.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4264ee078f3

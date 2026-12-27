@@ -179,7 +179,7 @@ func (s *Store) SignedKill(ctx context.Context, id app.KillID) (app.SignedKill, 
 	var (
 		kind app.ScopeKind
 		of   string
-		sig  app.KillSignature
+		sig  app.OwnerSignature
 	)
 	err := s.db.QueryRow(ctx, `
 		SELECT k.scope, k.scope_id, s.session_id, s.origin, s.expires_at, s.nonce, s.credential_id, s.public_key, s.authenticator_data,

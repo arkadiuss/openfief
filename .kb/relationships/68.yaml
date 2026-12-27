@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-720e4bc8b5fc
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefhandover-fiefhandover-handover
+    to: TEST-core-fief-hand-over
+    created_at: 2026-12-27T08:44:31.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b807af53b4c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefhandover-fiefhandover-handover
+    to: REQ-core-fief-hand-over
+    created_at: 2026-12-27T08:44:31.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-505e288393bf

@@ -23,7 +23,7 @@ const (
 	// dbPatience is how long a halt waits for the database where it can do without: any
 	// longer only keeps orders open that the broker's own list can cancel.
 	dbPatience = 2 * time.Second
-	// bookPatience is how long a kill books what the broker reported before it answers.
+	// bookPatience is how long a kill or a revoke books what the broker reported before it answers.
 	bookPatience = 3 * time.Second
 	// askPatience is how long storing that orders are to be cancelled may take: the broker is asked
 	// meanwhile, and Run asks for what isn't stored again.
@@ -126,7 +126,7 @@ func (g *Gateway) Kill(ctx context.Context, k *fiefsapp.SignedKill) (Killed, err
 	return Killed{Fiefs: out, Sales: openSales(out, sales), Unbooked: g.bookSoon(ctx)}, err
 }
 
-// bookSoon is book for a kill, which is over by then and has only to say so: changes that wait may hold
+// bookSoon is book for a kill or a revoke, which is over by then and has only to say so: changes that wait may hold
 // every connection there is, so it ends after bookPatience. Run books the rest.
 func (g *Gateway) bookSoon(ctx context.Context) error {
 	ctx, cancel := context.WithTimeout(ctx, bookPatience)
@@ -305,12 +305,12 @@ func isClosed(c <-chan struct{}) bool {
 
 // Revoke revokes the fief (BudgetLedger.Revoke) and has its agent's orders
 // cancelled.
-func (g *Gateway) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsapp.OwnerSessionID) (Outcome, error) {
-	out, err := g.ledger.Revoke(ctx, fief, ownerSession)
+func (g *Gateway) Revoke(ctx context.Context, signed *fiefsapp.SignedRevocation) (Outcome, error) {
+	out, err := g.ledger.Revoke(ctx, signed)
 	if err != nil {
 		return Outcome{}, err
 	}
-	return out, errors.Join(g.stopFiefs(ctx, []fiefs.ID{fief}), g.book(ctx))
+	return out, errors.Join(g.stopFiefs(ctx, []fiefs.ID{signed.Fief}), g.bookSoon(ctx))
 }
 
 // CancelSale cancels one of the owner's own sales, as the owner asks: an action apart

@@ -29,8 +29,8 @@ var ErrContent = errors.New("not a content of its format")
 // ErrTooLong reports a content that says more than an approval can hold. It is an ErrContent too.
 var ErrTooLong = errors.New("it is too long")
 
-// MaxContent is how many bytes the content of a lease change, of a mode change, of a kill's
-// clearing and of an order has at most: far more than its IDs and numbers take.
+// MaxContent is how many bytes the content of a lease change, of a mode change, of looser
+// settings, of a kill's clearing and of an order has at most: far more than its IDs and numbers take.
 const MaxContent = 4096
 
 // MaxListing is how many bytes every other content has at most, as many as an approval can
@@ -136,7 +136,7 @@ type Amount struct {
 
 // Content is one of the contents.
 type Content interface {
-	NewFief | LeaseChange | ModeChange | RuleChange | Reapproval | KillClear | Order
+	NewFief | LeaseChange | ModeChange | RuleChange | SettingsChange | Reapproval | KillClear | Order
 }
 
 // Encode returns v in the one form its format has.
@@ -157,7 +157,7 @@ func Encode[T Content](v T) ([]byte, error) {
 // maxOf returns how many bytes the content v has at most.
 func maxOf(v any) int {
 	switch v.(type) {
-	case LeaseChange, ModeChange, KillClear, Order:
+	case LeaseChange, ModeChange, SettingsChange, KillClear, Order:
 		return MaxContent
 	}
 	return MaxListing
@@ -186,6 +186,8 @@ func checkAny(v any) error {
 	case Reapproval:
 		return v.check()
 	case RuleChange:
+		return v.check()
+	case SettingsChange:
 		return v.check()
 	case KillClear:
 		return v.check()

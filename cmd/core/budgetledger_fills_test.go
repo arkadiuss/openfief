@@ -51,7 +51,7 @@ func settled(t *testing.T, f *ledgerFixture) execution.IntentID {
 func revoked(t *testing.T, f *ledgerFixture) execution.IntentID {
 	t.Helper()
 	i := settled(t, f)
-	_, err := f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+	_, err := f.ledger.Revoke(t.Context(), revoking("fief-1"))
 	noErr(t, "revoking", err)
 	return i
 }

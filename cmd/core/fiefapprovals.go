@@ -141,6 +141,9 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 		approvals.KindRuleChange: rules(approvals.MaxListing, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, ruleChangeFormat(), f.asking.TakeRuleChange)
 		}),
+		approvals.KindSettingsChange: rules(approvals.MaxContent, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, settingsChangeFormat(), f.asking.TakeSettingsChange)
+		}),
 		approvals.KindReapproval: rules(approvals.MaxListing, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, reapprovalFormat(), f.asking.TakeReapproval)
 		}),

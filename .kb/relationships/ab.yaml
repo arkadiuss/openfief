@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ec533ae1736
+  - type: executable_for
+    from: SYM-m1-views-app-answer-approvals-content-test-settingschange
+    to: TEST-approval-formats
+    created_at: 2026-12-27T09:31:36.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0e7be2992c3

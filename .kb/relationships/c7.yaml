@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dec71d936860
+  - type: executable_for
+    from: SYM-m1-fiefs-app-signedrevocations-test-testafiefisrevokedonitsownsignaturealone
+    to: TEST-fiefs-signed-revocation
+    created_at: 2026-12-27T08:58:44.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67fdb1d3b897

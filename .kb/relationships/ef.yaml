@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9194712d38a2
+  - type: covered_by
+    from: SYM-m1-identity-app-revocationsignature-signedrevocation
+    to: TEST-identity-revocation-signature
+    created_at: 2026-12-27T09:00:08.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9b84f60687f
+  - type: implements
+    from: SYM-m1-identity-app-revocationsignature-signedrevocation
+    to: REQ-identity-revocation-signature
+    created_at: 2026-12-27T09:00:08.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25d0b068daf6

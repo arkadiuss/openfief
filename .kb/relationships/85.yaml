@@ -1259,3 +1259,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fbeb679d289d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefhandover-handsover
+    to: TEST-core-fief-hand-over
+    created_at: 2026-12-27T08:43:43.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87afc999e520
+  - type: implements
+    from: SYM-m1-cmd-core-fiefhandover-handsover
+    to: REQ-core-fief-hand-over
+    created_at: 2026-12-27T08:43:43.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e47ec439cef7
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-revocations-queuerevocation
+    to: TEST-core-owner-revokes
+    created_at: 2026-12-27T08:59:05.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d42420e118c
+  - type: implements
+    from: SYM-m1-fiefs-postgres-revocations-queuerevocation
+    to: REQ-fiefs-revocation-signed
+    created_at: 2026-12-27T08:59:05.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8291ec7d9b87

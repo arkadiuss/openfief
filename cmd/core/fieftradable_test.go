@@ -47,7 +47,7 @@ func TestTradableInstruments(t *testing.T) {
 	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing the agent", err)
 	want("suspended", f.in, other)
-	_, err = f.ledger.Revoke(t.Context(), "fief-3", ownerSessionID)
+	_, err = f.ledger.Revoke(t.Context(), revoking("fief-3"))
 	noErr(t, "revoking", err)
 	want("one revoked", other)
 	f.byHand = true

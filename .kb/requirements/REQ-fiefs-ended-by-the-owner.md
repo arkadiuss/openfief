@@ -1,7 +1,7 @@
 ---
-title: Only the owner, named by their session, revokes or closes a fief, with no passkey approval
+title: Only the owner, named by their session, revokes or closes a fief, and closing takes no passkey signature
 status: open
-semantic_text: A fief is revoked and closed only by the owner, named by the ID of the session they act in, which the step's audit entry carries; either is refused without them, neither needs a passkey approval, and an owner is made only from an ID shaped as a session's.
+semantic_text: A fief is revoked and closed only by the owner, named by the ID of the session they act in, which the step's audit entry carries; either is refused without them, closing one needs no passkey signature and revoking one does, and an owner is made only from an ID shaped as a session's.
 tags:
   - control-plane
   - decision:D-239
@@ -11,11 +11,11 @@ firmness: exploratory
 origin:
   kind: agent
   ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
-  recorded_at: '2026-12-23T14:16:31.989Z'
+  recorded_at: '2026-12-27T08:54:32.471Z'
 rationale: Reason not stated beyond the texts quoted in its source
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 42e23bd28d474ef1f7fdcc0218ffda2b97893584eca4c4d214b958b844bc240f
+semantic_source_hash: af580464a9b92d25fc6209d442ebbb724c939951d5b534565fb837f83406a317
 semantic_inventory:
   - claim_key: CLAIM-07183CA0FF4DBFF2
     claim_text: A fief is revoked and closed only by the owner, named by the ID of the session they act in, which the step's audit entry carries
@@ -26,22 +26,22 @@ semantic_inventory:
       end: 128
     subjects:
       - fiefs.ending_actor
-  - claim_key: CLAIM-47F1DE2F6BD3A4DB
-    claim_text: either is refused without them, neither needs a passkey approval, and an owner is made only from an ID shaped as a session's
+  - claim_key: CLAIM-63E5E0DB89B38961
+    claim_text: either is refused without them, closing one needs no passkey signature and revoking one does, and an owner is made only from an ID shaped as a session's
     role: descriptive
     status: missing
     span:
       start: 130
-      end: 254
+      end: 282
     subjects:
       - fiefs.ending_actor
 logic_claims:
   - CLAIM-07183CA0FF4DBFF2
-  - CLAIM-47F1DE2F6BD3A4DB
+  - CLAIM-63E5E0DB89B38961
 id: REQ-fiefs-ended-by-the-owner
 type: req
 ---
-A fief is revoked and closed only by the owner, named by the ID of the session they act in, which the step's audit entry carries; either is refused without them, neither needs a passkey approval, and an owner is made only from an ID shaped as a session's.
+A fief is revoked and closed only by the owner, named by the ID of the session they act in, which the step's audit entry carries; either is refused without them, closing one needs no passkey signature and revoking one does, and an owner is made only from an ID shaped as a session's.
 
 ## Context
 

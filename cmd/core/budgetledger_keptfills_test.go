@@ -202,7 +202,7 @@ func TestFillKeptAfterTheEndHoldsBackTheFief(t *testing.T) {
 	if err = reapproveIn(fiefs.ModeAutotrade)(t.Context(), t, f, "fief-1", newApproval()); !errors.Is(err, executionapp.ErrFillKept) {
 		t.Errorf("approving again over the kept fill: %v, want ErrFillKept", err)
 	}
-	_, err = f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+	_, err = f.ledger.Revoke(t.Context(), revoking("fief-1"))
 	noErr(t, "revoking", err)
 	if _, err = f.ledger.HandOver(t.Context(), "fief-1"); !errors.Is(err, executionapp.ErrFillKept) {
 		t.Errorf("handing over with the kept fill: %v, want ErrFillKept", err)
@@ -440,7 +440,7 @@ func TestFillKeptElsewhereHoldsItsFiefBack(t *testing.T) {
 			elsewhere.Account = "account-2"
 			_, err = f.ledger.Fill(t.Context(), wrong, &elsewhere, f.fillOf(t, "exec-other", 10))
 			noErr(t, "filling on another account", err)
-			_, err = f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+			_, err = f.ledger.Revoke(t.Context(), revoking("fief-1"))
 			noErr(t, "revoking", err)
 			_, err = f.ledger.Fill(t.Context(), wrong, order, f.fillOf(t, "exec-1", 10))
 			noErr(t, "filling for the wrong intent", err)

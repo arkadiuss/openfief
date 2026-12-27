@@ -127,6 +127,7 @@ type Requests interface {
 	RequestModeChange(ctx context.Context, owner OwnerSessionID, c *ModeChange) (RequestID, error)
 	RequestReapproval(ctx context.Context, owner OwnerSessionID, r *Reapproval) (RequestID, error)
 	RequestRuleChange(ctx context.Context, owner OwnerSessionID, c *RuleChange) (RequestID, error)
+	RequestSettingsChange(ctx context.Context, owner OwnerSessionID, c *SettingsChange) (RequestID, error)
 	// RequestKillClear is for no fief, but for one kill, so it replaces none of another.
 	RequestKillClear(ctx context.Context, owner OwnerSessionID, c *ClearedKill) (RequestID, error)
 }
@@ -143,6 +144,7 @@ type ThesisVersions interface {
 // the execution context does.
 type Ledger interface {
 	ModeChanger
+	SettingsChanger
 	Reactivator
 	KillClearer
 }

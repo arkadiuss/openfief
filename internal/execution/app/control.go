@@ -227,20 +227,23 @@ func (s *step) suspend(why fiefs.Suspension) error {
 
 // Revoke withdraws a fief's authority for good (fiefs.Fief.Revoke). Its
 // holdings pass to the owner once its orders are done and settled (HandOver).
-// Only the owner revokes one: ownerSession is the ID of their session, which the
-// caller authenticated (fiefsapp.OwnerSessionID), and it fails with
-// fiefs.ErrOwnerNeeded without.
-func (l *BudgetLedger) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsapp.OwnerSessionID) (Outcome, error) {
-	by, err := ownerSession.Actor()
+// Only the owner revokes one, with their passkey (D-239): signed names the fief, and it
+// fails with fiefsapp.ErrRevocationUnsigned without a whole signature, which is kept
+// with the fief.
+func (l *BudgetLedger) Revoke(ctx context.Context, signed *fiefsapp.SignedRevocation) (Outcome, error) {
+	if err := signed.Check(); err != nil {
+		return Outcome{}, fmt.Errorf("revoking a fief: %w", err)
+	}
+	by, err := signed.Signature.Session.Actor()
 	if err != nil {
 		return Outcome{}, fmt.Errorf("revoking a fief: %w", err)
 	}
-	return l.change(ctx, fief, func(_ context.Context, s *step) error {
+	return l.change(ctx, signed.Fief, func(_ context.Context, s *step) error {
 		next, err := s.was.Fief.Revoke(by)
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
-		s.next, s.event, s.session = next, string(fiefs.EventRevoke), ownerSession
+		s.next, s.event, s.session, s.revocation = next, string(fiefs.EventRevoke), signed.Signature.Session, signed
 		return nil
 	})
 }

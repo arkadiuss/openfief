@@ -228,7 +228,7 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 			t.Helper()
 			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 			return withoutAnswer(func(ctx context.Context) (executionapp.Outcome, error) {
-				return f.ledger.Revoke(ctx, "fief-1", ownerSessionID)
+				return f.ledger.Revoke(ctx, revoking("fief-1"))
 			})
 		},
 	}
