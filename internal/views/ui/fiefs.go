@@ -421,6 +421,22 @@ func (r *fiefRow) Uncompared() bool {
 	return r.GetMode() == viewsv1.FiefMode_FIEF_MODE_MANUAL && !r.Over
 }
 
+// under reports that x is less than y, both amounts in the fief's currency; one that is no number is not.
+func under(x, y string) bool {
+	a, errA := kernel.ParseDecimal(x)
+	b, errB := kernel.ParseDecimal(y)
+	return errA == nil && errB == nil && a.Cmp(b) < 0
+}
+
+// FeesPastLease reports that fees alone took the usage past the lease: anything else that does suspends
+// the fief (D-236).
+func (r *fiefRow) FeesPastLease() bool {
+	return r.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE && !r.GetUnreadable() && under(r.GetLease().GetAmount(), r.GetUsage().GetTotal().GetAmount())
+}
+
+// AgentSince is since when its agent's plugin runs the image it was seen to run last.
+func (r *fiefRow) AgentSince() string { return stamp(r.GetAgentImageSince()) }
+
 // stamp writes a time as the pages write it; empty for one the core didn't give.
 func stamp(t *timestamppb.Timestamp) string {
 	if t == nil {
