@@ -199,6 +199,7 @@ type server struct {
 	pwa         *pwa
 	today       func() kernel.Date
 	now         func() time.Time
+	killProofs  killProofs
 	log         *slog.Logger
 	settings    valuationv1connect.SettingsServiceClient
 	transfers   ledgerv1connect.TransferServiceClient

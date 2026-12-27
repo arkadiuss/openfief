@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 
@@ -243,6 +244,44 @@ func TestAKillThatDoesntStandIsSaidPlainly(t *testing.T) {
 	wantNoBody(t, rec, "None stands by now.")
 }
 
+// TestAKillWhoseNumberIsntKnownStands has the core record a kill without saying its number: the owner
+// reads that it stands and what isn't known, and gets to its page once the core says which kills stand.
+// A core that says that none stands is believed. While it can't say, an address that the UI didn't give to
+// this very session for this very kill claims nothing.
+func TestAKillWhoseNumberIsntKnownStands(t *testing.T) {
+	t.Parallel()
+	h := killsHarness(t)
+	h.kills.unnumbered, h.kills.listErr = true, codeErr(connect.CodeInternal, nil)
+	to := h.signKill(t)
+	rec := h.ownersPage(t, to)
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "data-kill-ran", `You killed the agent <bdi class="mono ident">agent-forest</bdi>`, "The kill stands.", "can't say yet whether every fief is stopped",
+		`href="/fiefs/kill?id=agent-forest&amp;scope=agent&amp;ran=`)
+	wantNoBody(t, rec, killButton)
+	_, proof, _ := strings.Cut(to, "&ran=")
+	at, mac, _ := strings.Cut(proof, ".")
+	for name, address := range map[string]string{
+		"no proof": killForest + "&ran", "a made-up one": killForest + "&ran=" + at + ".bWFkZS11cA", "another time": killForest + "&ran=" + at + "0." + mac,
+		"another agent": strings.Replace(to, "agent-forest", "agent-other", 1), "every agent": killPath + "?scope=everything&ran=" + proof,
+	} {
+		rec = h.ownersPage(t, address)
+		wantStatus(t, rec, http.StatusOK)
+		if body := rec.Body.String(); strings.Contains(body, "data-kill-ran") || strings.Contains(body, "The kill stands") || !strings.Contains(body, "say yet whether this kill stands") {
+			t.Errorf("%s: the page claims a kill, or doesn't say that it can't tell", name)
+		}
+	}
+	h.kills.listErr = nil
+	rec = h.ownersPage(t, to)
+	wantStatus(t, rec, http.StatusSeeOther)
+	if got := rec.Header().Get("Location"); got != killsPath+"/1" {
+		t.Errorf("once its number is known it leads to %q", got)
+	}
+	h.kills.kills = nil
+	rec = h.ownersPage(t, to)
+	wantBody(t, rec, killButton)
+	wantNoBody(t, rec, "data-kill-ran", "The kill stands.")
+}
+
 // TestTheKillsAnswerSaysWhereItLeads covers the answers a page's script gets that no fake core gives.
 func TestTheKillsAnswerSaysWhereItLeads(t *testing.T) {
 	t.Parallel()
@@ -251,10 +290,10 @@ func TestTheKillsAnswerSaysWhereItLeads(t *testing.T) {
 		did  *viewsv1.KillResponse
 		want string
 	}{
-		"done, its number unknown":   {&viewsv1.KillResponse{Outcome: viewsv1.KillOutcome_KILL_OUTCOME_DONE}, fiefsPath},
+		"done, its number unknown":   {&viewsv1.KillResponse{Outcome: viewsv1.KillOutcome_KILL_OUTCOME_DONE}, "/fiefs/kill?id=agent%26unsure&scope=agent&ran=proof"},
 		"an outcome of a later core": {&viewsv1.KillResponse{Outcome: 99, KillId: 4}, "/fiefs/kill?id=agent%26unsure&scope=agent&unsure"},
 	} {
-		if got := killLeadsTo(tt.did, k); got != tt.want {
+		if got := killLeadsTo(tt.did, k, "proof"); got != tt.want {
 			t.Errorf("%s leads to %q, want %q", name, got, tt.want)
 		}
 	}
@@ -356,5 +395,20 @@ func TestTheNavigationMarksAccountsOnAKillsPages(t *testing.T) {
 	h := killsHarness(t)
 	for _, path := range []string{killPath, killForest} {
 		wantBody(t, h.ownersPage(t, path), `<a href="/accounts" aria-current="page">Accounts</a>`)
+	}
+}
+
+// TestAKillsProofIsOfOneSessionAndForAWhile checks whom and how long a proof is good for.
+func TestAKillsProofIsOfOneSessionAndForAWhile(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 3, 2, 10, 0, 0, 0, time.UTC)
+	var p, other killProofs
+	k, _ := killNamed(killsAgent, "agent-forest")
+	proof := p.of("session-1", k, at)
+	if !p.good(proof, "session-1", k, at) || p.good(proof, "session-2", k, at) || other.good(proof, "session-1", k, at) || p.good("", "session-1", k, at) {
+		t.Error("a proof is good for another session or process, or not for its own")
+	}
+	if p.good(proof, "session-1", k, at.Add(killProofFor)) {
+		t.Error("a proof is still good after its time")
 	}
 }

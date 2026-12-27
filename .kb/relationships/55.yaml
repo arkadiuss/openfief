@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a6cbcb74d59
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-test-testakillsproofisofonesessionandforawhile
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-27T00:26:02.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-874675c1e254

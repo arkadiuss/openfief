@@ -35,6 +35,11 @@ const resumeEvery = 5 * time.Second
 // verifyWithin is how long verifying the owner's signature of a kill may take.
 const verifyWithin = 10 * time.Second
 
+// readWithin is how long reading may take for a page of the kills, or for the answer to one. Changes that
+// wait may hold every connection of the core's pool, and the owner has to get to the kill, and to its
+// answer, all the same.
+const readWithin = 3 * time.Second
+
 // killSwitch is what the owner kills through (D-245, D-275): identity verifies the signature,
 // and the order gateway, or the ledger alone while trading is off, does the kill at once.
 type killSwitch struct {
@@ -108,6 +113,8 @@ func withKills(c *core, pool *pgxpool.Pool, cfg *serveConfig, auth *identityapp.
 
 // Standing returns the kills the owner hasn't cleared.
 func (k *killSwitch) Standing(ctx context.Context) ([]views.StandingKill, error) {
+	ctx, cancel := context.WithTimeout(ctx, readWithin)
+	defer cancel()
 	kills, err := k.fiefs.StandingKills(ctx)
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the store says what it did
@@ -131,6 +138,8 @@ func (k *killSwitch) ClearingServed() bool { return k.asking != nil }
 
 // Preview reads what a kill of the scope would find.
 func (k *killSwitch) Preview(ctx context.Context, scope views.KillScope) (views.KillPreview, error) {
+	ctx, cancel := context.WithTimeout(ctx, readWithin)
+	defer cancel()
 	of, err := fiefsScope(scope)
 	if err != nil {
 		return views.KillPreview{}, err
@@ -192,6 +201,9 @@ func (k *killSwitch) Kill(ctx context.Context, by killing.Caller, ceremony strin
 	}
 	if err != nil {
 		k.failed(ctx, "a kill isn't done", err)
+	}
+	if killed.Unbooked != nil {
+		k.failed(ctx, "what the broker reported during a kill isn't booked yet; the gateway goes on with it", killed.Unbooked)
 	}
 	return k.result(ctx, order.Scope, &killed, err), nil
 }
@@ -277,7 +289,8 @@ func (k *killSwitch) reached(ctx context.Context, id fiefs.ID) (views.KillFief, 
 	return out, !idle || out.Orders != (views.KillOrders{}), nil
 }
 
-// result returns what came of the kill of the scope, which failed with err, if at all.
+// result returns what came of the kill of the scope, which failed with err, if at all. Its number is 0
+// when the kills can't be read soon: it stands all the same.
 func (k *killSwitch) result(ctx context.Context, scope fiefsapp.Scope, killed *executionapp.Killed, err error) views.KillResult {
 	out := views.KillResult{Outcome: views.KillDone, Scope: viewsScope(scope), Trading: k.off == nil}
 	switch {
@@ -298,7 +311,9 @@ func (k *killSwitch) result(ctx context.Context, scope fiefsapp.Scope, killed *e
 	if out.Outcome == views.KillNotRecorded {
 		return out
 	}
-	kills, err := k.fiefs.StandingKills(ctx)
+	rctx, cancel := context.WithTimeout(ctx, readWithin)
+	defer cancel()
+	kills, err := k.fiefs.StandingKills(rctx)
 	if err != nil {
 		k.failed(ctx, "the kill that was just recorded couldn't be read", err)
 	}

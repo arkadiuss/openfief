@@ -9,12 +9,12 @@ tags:
 origin:
   kind: agent
   ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
-  recorded_at: '2026-12-26T22:22:14.152Z'
-semantic_text: The owner opens a kill of one agent, one sleeve or every agent from the Fiefs page, and of its agent from a fief's page; the page says what the kill reaches and that nothing is sold, and opening it stops nothing; one passkey prompt kills; an address that names no scope shows the choice and never a kill of everything; a kill that couldn't be recorded is shown as one that doesn't stand, and one without an answer as unknown; the kills that stand are listed on the Fiefs page; without a passkey for the address, with trading off, or without a trading connection the page says what the owner has to do themselves; a viewer and a demo session get none of the pages.
+  recorded_at: '2026-12-27T00:17:48.623Z'
+semantic_text: The owner opens a kill of one agent, one sleeve or every agent from the Fiefs page, and of its agent from a fief's page; the page says what the kill reaches and that nothing is sold, and opening it stops nothing; one passkey prompt kills; an address that names no scope shows the choice and never a kill of everything; a kill that couldn't be recorded is shown as one that doesn't stand, and one without an answer as unknown; a kill whose number the core can't say is shown as standing only to the session that the core told so; the kills that stand are listed on the Fiefs page; without a passkey for the address, with trading off, or without a trading connection the page says what the owner has to do themselves; a viewer and a demo session get none of the pages.
 rationale: The owner kills in a hurry, so the page has to say in few words what stops and what doesn't, and a kill that seems to have worked but didn't would leave agents trading.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: efef65ea209a04646f80629a78e48dedff0e4eae05a7c7d305e81ba866193c7c
+semantic_source_hash: 8c319f05f6529aa20e511a369f3b3330471976000c4f65129c5fad6b44b64732
 semantic_inventory:
   - claim_key: CLAIM-1E2F209DE05C0489
     claim_text: The owner opens a kill of one agent, one sleeve or every agent from the Fiefs page, and of its agent from a fief's page
@@ -61,13 +61,22 @@ semantic_inventory:
       end: 424
     subjects:
       - ui.owner_kills
+  - claim_key: CLAIM-E55D391EBF7CB565
+    claim_text: a kill whose number the core can't say is shown as standing only to the session that the core told so
+    role: normative
+    status: missing
+    span:
+      start: 426
+      end: 527
+    subjects:
+      - ui.owner_kills
   - claim_key: CLAIM-22F1B7144E51CBF7
     claim_text: the kills that stand are listed on the Fiefs page
     role: descriptive
     status: missing
     span:
-      start: 426
-      end: 475
+      start: 529
+      end: 578
     subjects:
       - ui.owner_kills
   - claim_key: CLAIM-8046118029162CAC
@@ -75,8 +84,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 477
-      end: 611
+      start: 580
+      end: 714
     subjects:
       - ui.owner_kills
   - claim_key: CLAIM-F16A1A0379A39F1B
@@ -84,8 +93,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 613
-      end: 662
+      start: 716
+      end: 765
     subjects:
       - ui.owner_kills
 logic_claims:
@@ -94,13 +103,14 @@ logic_claims:
   - CLAIM-F227218DE75621A2
   - CLAIM-BD9E871DE3F6D7A2
   - CLAIM-FFB35B04E38B8F4E
+  - CLAIM-E55D391EBF7CB565
   - CLAIM-22F1B7144E51CBF7
   - CLAIM-8046118029162CAC
   - CLAIM-F16A1A0379A39F1B
 id: REQ-ui-owner-kills
 type: req
 ---
-The owner opens a kill of one agent, one sleeve or every agent from the Fiefs page, and of its agent from a fief's page; the page says what the kill reaches and that nothing is sold, and opening it stops nothing; one passkey prompt kills; an address that names no scope shows the choice and never a kill of everything; a kill that couldn't be recorded is shown as one that doesn't stand, and one without an answer as unknown; the kills that stand are listed on the Fiefs page; without a passkey for the address, with trading off, or without a trading connection the page says what the owner has to do themselves; a viewer and a demo session get none of the pages.
+The owner opens a kill of one agent, one sleeve or every agent from the Fiefs page, and of its agent from a fief's page; the page says what the kill reaches and that nothing is sold, and opening it stops nothing; one passkey prompt kills; an address that names no scope shows the choice and never a kill of everything; a kill that couldn't be recorded is shown as one that doesn't stand, and one without an answer as unknown; a kill whose number the core can't say is shown as standing only to the session that the core told so; the kills that stand are listed on the Fiefs page; without a passkey for the address, with trading off, or without a trading connection the page says what the owner has to do themselves; a viewer and a demo session get none of the pages.
 
 ## Context
 

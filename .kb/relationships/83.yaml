@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a88f5ec498ca
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-gatewayfixture-verifiedkill
+    to: TEST-core-owner-kills
+    created_at: 2026-12-27T00:21:07.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b771c1628abf

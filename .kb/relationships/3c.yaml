@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-285831b65287
+  - type: executable_for
+    from: SYM-m1-cmd-core-killsintime-test-newtimedfixture
+    to: TEST-core-kills-in-time
+    created_at: 2026-12-27T00:23:00.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5284f2f8a4b7

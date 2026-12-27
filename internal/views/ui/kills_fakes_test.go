@@ -35,6 +35,8 @@ type fakeKills struct {
 	// outcome is what comes of a kill, done when unset. silent has it run and the answer get lost.
 	outcome viewsv1.KillOutcome
 	silent  bool
+	// unnumbered has the answer to a kill name no number.
+	unnumbered bool
 	// refuses is why BeginKill, Kill and AskKillClear do nothing when set, and listErr and
 	// previewErr what the reads answer.
 	refuses             viewsv1.KillRefusalReason
@@ -107,6 +109,9 @@ func (f *fakeKills) Kill(_ context.Context, r *connect.Request[viewsv1.KillReque
 	}
 	if out.GetOutcome() != viewsv1.KillOutcome_KILL_OUTCOME_NOT_RECORDED {
 		out.KillId = f.stands(scope.GetKind(), scope.GetId(), "", out.GetOutcome() == viewsv1.KillOutcome_KILL_OUTCOME_DONE)
+	}
+	if f.unnumbered {
+		out.KillId = 0
 	}
 	if f.silent {
 		return nil, codeErr(connect.CodeUnavailable, nil)

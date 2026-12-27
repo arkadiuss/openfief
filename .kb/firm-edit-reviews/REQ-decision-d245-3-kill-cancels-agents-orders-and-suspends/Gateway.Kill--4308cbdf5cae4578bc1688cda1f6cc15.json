@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/app/cancelling.go",
   "symbol": "Gateway.Kill",
   "verdict": "keeps",
-  "note": "Keeps: at each of the three scopes it still suspends every fief and cancels the agents' working orders, asking the broker at once and once more after the kill stands; it now takes the kill the owner signed and refuses one without a signature first. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the ledger suspends every fief in the scope as before, and every order of an agent's the broker lists for the scope is cancelled, now at once and then each second until a last list after the fiefs are stopped. Intents no order was sent for are withdrawn after that; ResumeKills and CancelOrders go on with what is missed. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:e5e3d61a59e920c812ae99ab62b6e492aade9b5e230ddd14df02c1f152329c36",
-  "codeHash": "sha256:73f27bc453495a3a0513f7cbe8c464182bce92d6d25cfc2498f12412e720eb1d",
-  "startLine": 75,
-  "endLine": 118,
-  "recordedAt": "2026-12-26T21:06:57.597Z"
+  "codeHash": "sha256:6cc4d7e17cfc5deeab928f97bfd9b11cbcca1225cd91e076c2e4c5bf4f1f58ef",
+  "startLine": 85,
+  "endLine": 127,
+  "recordedAt": "2026-12-27T00:33:34.920Z"
 }

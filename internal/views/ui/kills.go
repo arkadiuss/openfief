@@ -27,11 +27,12 @@ const (
 )
 
 // The query parameters of killPath: what to kill, and that the last kill from the page wasn't
-// recorded. Signing in drops them, so a link from elsewhere leads to the choice.
+// recorded, or stands while its number isn't known. Signing in drops them, so a link from elsewhere leads to the choice.
 const (
 	killScopeParam   = "scope"
 	killIDParam      = "id"
 	notRecordedParam = "not-recorded"
+	ranParam         = "ran"
 )
 
 // The scopes as the addresses have them.
@@ -204,6 +205,10 @@ type killData struct {
 	// Unsure reports that the core gave no answer to the last kill from this page, and NotRecorded
 	// that it couldn't record it.
 	Unsure, NotRecorded bool
+	// Unproven reports that the address says that a kill stands, which nothing proves while the core
+	// doesn't say. Again is the address to look again at, of one that is proven.
+	Unproven bool
+	Again    string
 	// StandsUnread reports that the core didn't say just now which kills stand.
 	StandsUnread bool
 }
@@ -341,6 +346,9 @@ func (s *server) killPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.errorPage(w, r, http.StatusNotFound, noKills)
 		return
 	}
+	if s.killRan(w, r, sess, k, &now) {
+		return
+	}
 	data := &killData{Crumbs: killCrumbs("Kill"), StandsUnread: now.Unread, CantClear: !now.Unread && !now.Clearing}
 	if data.killReaches, err = s.killPreview(r, sess, &k); err != nil {
 		s.coreFailed(w, r, "PreviewKill", err)
@@ -353,9 +361,30 @@ func (s *server) killPage(w http.ResponseWriter, r *http.Request, sess session) 
 	}
 	data.Of, data.Stands = &k, now.newestOf(k)
 	data.sameAgent(k)
-	data.Unsure, data.NotRecorded = q.Has(unsureParam), q.Has(notRecordedParam)
+	data.Unsure, data.NotRecorded, data.Unproven = q.Has(unsureParam), q.Has(notRecordedParam), q.Has(ranParam) && now.Unread
 	data.NoPasskey = s.noPasskeyHere(r, sess)
 	s.show(w, r, http.StatusOK, "kill", page{Title: killTitle, OfFiefs: true, Session: &sess, Data: data})
+}
+
+// killRan answers at the address that ranParam names, after a kill of k that stands but whose number the core couldn't say, and reports whether
+// it did: it leads to the kill's page once the core says which kills stand, and says what isn't known
+// while it doesn't. That one stands is said only with the proof that the core told this session so (killProofs):
+// without one, and when none stands any more, the page to kill on answers.
+func (s *server) killRan(w http.ResponseWriter, r *http.Request, sess session, k killOf, now *killsNow) bool {
+	q := r.URL.Query()
+	if !q.Has(ranParam) {
+		return false
+	}
+	if row := now.newestOf(k); row != nil {
+		http.Redirect(w, r, row.Href, http.StatusSeeOther)
+		return true
+	}
+	proof := q.Get(ranParam)
+	if !now.Unread || !s.killProofs.good(proof, sess.Token, k, s.now()) {
+		return false
+	}
+	s.show(w, r, http.StatusOK, "killran", page{Title: killLabel, OfFiefs: true, Session: &sess, Data: &killData{Crumbs: killCrumbs("Kill"), Of: &k, Again: k.Href() + "&" + ranParam + "=" + proof}})
+	return true
 }
 
 // killCrumbs leads back from a page of the kills.
@@ -456,15 +485,16 @@ func (s *server) killFinish(w http.ResponseWriter, r *http.Request, sess session
 		s.killRefused(w, r, "Kill", err)
 		return
 	}
-	s.jsonRedirect(w, r, killLeadsTo(got.Msg, k))
+	s.jsonRedirect(w, r, killLeadsTo(got.Msg, k, s.killProofs.of(sess.Token, k, s.now())))
 }
 
-// killLeadsTo is the page that says what came of the kill of k.
-func killLeadsTo(did *viewsv1.KillResponse, k killOf) string {
+// killLeadsTo is the page that says what came of the kill of k. proof is for one that stands and whose
+// number the core couldn't say.
+func killLeadsTo(did *viewsv1.KillResponse, k killOf, proof string) string {
 	switch did.GetOutcome() {
 	case viewsv1.KillOutcome_KILL_OUTCOME_DONE, viewsv1.KillOutcome_KILL_OUTCOME_UNFINISHED:
 		if did.GetKillId() == 0 {
-			return fiefsPath // the kill stands, and the core couldn't say under which number
+			return k.Href() + "&" + ranParam + "=" + proof // it stands, and the core couldn't say under which number
 		}
 		return killedPath(did.GetKillId())
 	case viewsv1.KillOutcome_KILL_OUTCOME_NOT_RECORDED:

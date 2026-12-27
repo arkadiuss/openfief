@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9835d3e193f4
+  - type: covered_by
+    from: SYM-m1-execution-app-cancelling-gateway-stopsent
+    to: TEST-core-kills-in-time
+    created_at: 2026-12-27T00:24:45.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a559f5475c8
+  - type: implements
+    from: SYM-m1-execution-app-cancelling-gateway-stopsent
+    to: REQ-execution-kill-in-time
+    created_at: 2026-12-27T00:24:45.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb7e120c8c5e

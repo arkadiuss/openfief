@@ -23,6 +23,13 @@ const (
 	// dbPatience is how long a halt waits for the database where it can do without: any
 	// longer only keeps orders open that the broker's own list can cancel.
 	dbPatience = 2 * time.Second
+	// bookPatience is how long a kill books what the broker reported before it answers.
+	bookPatience = 3 * time.Second
+	// askPatience is how long storing that orders are to be cancelled may take: the broker is asked
+	// meanwhile, and Run asks for what isn't stored again.
+	askPatience = time.Second
+	// sweepEvery is how often a kill asks the broker for the open orders while the ledger stops the fiefs.
+	sweepEvery = time.Second
 )
 
 // killTries is how often a kill tries to be recorded, since a connection may just have
@@ -37,6 +44,9 @@ type Killed struct {
 	// Sales are the owner's sales of those fiefs that stay open, for the kill's screen
 	// to list: the kill cancels none of them.
 	Sales []OpenSale
+	// Unbooked says why what the broker reported meanwhile isn't booked yet, nil once it is. It is
+	// nothing the kill has to do, and Run books it.
+	Unbooked error
 }
 
 // OpenSale is an order of the owner's sell-all that may still be filled. Of one the
@@ -81,40 +91,47 @@ func (g *Gateway) Kill(ctx context.Context, k *fiefsapp.SignedKill) (Killed, err
 	var (
 		out   = map[fiefs.ID]Outcome{}
 		sales []execution.ReportedOrder
+		over  = make(chan struct{})
 	)
 	err := together(
 		func() error {
-			var killed error
+			var (
+				killed error
+				unsent []Routed
+			)
 			for range killTries {
-				killed = g.stopAsTold(ctx, func(tell Told) error {
+				var found []Routed
+				found, killed = g.stopAsTold(ctx, func(tell Told) error {
 					return g.ledger.KillEach(ctx, k, func(fief fiefs.ID, o Outcome) {
 						out[fief] = o
 						tell(fief, o)
 					})
 				})
+				unsent = append(unsent, found...)
 				if !errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
 					// It stands, so ResumeKills and CancelOrders go on with it.
 					g.forget(scope, since)
 					break
 				}
 			}
-			return killed
+			close(over)
+			return errors.Join(killed, g.stopUnsent(ctx, unsent))
 		},
 		func() error {
 			var bad error
-			sales, bad = g.cancelScope(ctx, scope)
+			sales, bad = g.sweep(ctx, scope, over)
 			return bad
 		},
 	)
-	// Once more, for what was placed before the kill stood.
-	later, bad := g.cancelScope(ctx, scope)
-	if bad == nil {
-		// It has all that the first list had and still is open.
-		sales = later
-	} else {
-		sales = slices.Concat(sales, later)
-	}
-	return Killed{Fiefs: out, Sales: openSales(out, sales)}, errors.Join(err, bad, g.book(ctx))
+	return Killed{Fiefs: out, Sales: openSales(out, sales), Unbooked: g.bookSoon(ctx)}, err
+}
+
+// bookSoon is book for a kill, which is over by then and has only to say so: changes that wait may hold
+// every connection there is, so it ends after bookPatience. Run books the rest.
+func (g *Gateway) bookSoon(ctx context.Context) error {
+	ctx, cancel := context.WithTimeout(ctx, bookPatience)
+	defer cancel()
+	return g.book(ctx)
 }
 
 // openSales returns the owner's sales that the fiefs' outcomes list, and those the
@@ -147,18 +164,28 @@ func (g *Gateway) quickly(ctx context.Context, fn func(context.Context) error) e
 	return g.fiefs.InTxWithin(ctx, dbPatience, dbPatience, fn) //nolint:wrapcheck // the caller says what failed
 }
 
+// onDatabase runs steps on the database, each for as long as it says.
+type onDatabase func(ctx context.Context, fn func(context.Context) error) error
+
+// patiently runs fn as it is, each step waiting as long as it does by itself.
+func patiently(ctx context.Context, fn func(context.Context) error) error { return fn(ctx) }
+
 // ResumeKills goes on with the kills that stand and didn't stop every fief yet
 // (BudgetLedger.ResumeKills), and has the orders cancelled of the agents of those it
 // stops.
 func (g *Gateway) ResumeKills(ctx context.Context) error {
-	return g.stopAsTold(ctx, func(tell Told) error { return g.ledger.ResumeKills(ctx, tell) })
+	unsent, err := g.stopAsTold(ctx, func(tell Told) error { return g.ledger.ResumeKills(ctx, tell) })
+	return errors.Join(err, g.stopUnsent(ctx, unsent))
 }
 
 // stopAsTold runs kill, and has the orders of the agent of each fief it tells
-// cancelled at once, while it goes on with the other fiefs.
-func (g *Gateway) stopAsTold(ctx context.Context, kill func(Told) error) error {
+// cancelled at once, while it goes on with the other fiefs. It returns their intents
+// that no order was sent for: those can wait (stopUnsent), and must not take a
+// connection that the others are stopped on.
+func (g *Gateway) stopAsTold(ctx context.Context, kill func(Told) error) ([]Routed, error) {
 	var (
 		mu      sync.Mutex
+		unsent  []Routed
 		failed  []error
 		running sync.WaitGroup
 		free    = make(chan struct{}, atOnce)
@@ -167,15 +194,14 @@ func (g *Gateway) stopAsTold(ctx context.Context, kill func(Told) error) error {
 		running.Go(func() {
 			free <- struct{}{}
 			defer func() { <-free }()
-			if bad := g.stopKilled(ctx, fief); bad != nil {
-				mu.Lock()
-				defer mu.Unlock()
-				failed = append(failed, bad)
-			}
+			waiting, bad := g.stopKilled(ctx, fief)
+			mu.Lock()
+			defer mu.Unlock()
+			unsent, failed = append(unsent, waiting...), append(failed, bad)
 		})
 	})
 	running.Wait()
-	return errors.Join(append(failed, err)...)
+	return unsent, errors.Join(append(failed, err)...)
 }
 
 // openOrders are orders the ledger has open: those sent, and the intents none was sent
@@ -212,26 +238,69 @@ func (g *Gateway) working(ctx context.Context, ids []fiefs.ID) (openOrders, erro
 	return out, errors.Join(failed...)
 }
 
-// cancelScope has every order of an agent's cancelled that the broker lists for the
-// scope, and returns the owner's sales that it lists there and leaves.
-func (g *Gateway) cancelScope(ctx context.Context, scope fiefsapp.Scope) ([]execution.ReportedOrder, error) {
+// sweep has every order of an agent's cancelled that the broker lists for the scope, and returns the
+// owner's sales that it lists there and leaves. It asks each account's broker at once and then every
+// sweepEvery, until a sweep that began after over was closed: an order that was on its way reaches the
+// broker while the ledger still stops the fiefs, however long it waits for the database.
+func (g *Gateway) sweep(ctx context.Context, scope fiefsapp.Scope, over <-chan struct{}) ([]execution.ReportedOrder, error) {
 	var (
 		mu    sync.Mutex
 		sales []execution.ReportedOrder
 	)
-	_, err := g.cancelOpen(ctx, execution.EventKill, func(o *execution.ReportedOrder) bool {
-		if !inScope(o.Ref, scope) {
-			return false
-		}
-		if !o.Ref.OwnersSale() {
-			return true
-		}
+	err := all(g.accounts.Trading(), func(account ledger.AccountID) error {
+		left, err := g.sweepAccount(ctx, account, scope, over)
 		mu.Lock()
 		defer mu.Unlock()
-		sales = append(sales, *o)
-		return false
+		sales = append(sales, left...)
+		return err
 	})
 	return sales, err
+}
+
+// sweepAccount is sweep for one account.
+func (g *Gateway) sweepAccount(ctx context.Context, account ledger.AccountID, scope fiefsapp.Scope, over <-chan struct{}) ([]execution.ReportedOrder, error) {
+	var sales []execution.ReportedOrder
+	for {
+		last := isClosed(over)
+		next := time.NewTimer(sweepEvery)
+		var left []execution.ReportedOrder
+		_, err := g.cancelOn(ctx, account, execution.EventKill, func(o *execution.ReportedOrder) bool {
+			if !inScope(o.Ref, scope) {
+				return false
+			}
+			if o.Ref.OwnersSale() {
+				left = append(left, *o)
+				return false
+			}
+			return true
+		})
+		if err == nil {
+			// It has all that the ones before had and still is open.
+			sales = left
+		} else {
+			sales = append(sales, left...)
+		}
+		if last || ctx.Err() != nil {
+			next.Stop()
+			return sales, err
+		}
+		select {
+		case <-over:
+		case <-ctx.Done():
+		case <-next.C:
+		}
+		next.Stop()
+	}
+}
+
+// isClosed says whether c is closed.
+func isClosed(c <-chan struct{}) bool {
+	select {
+	case <-c:
+		return true
+	default:
+		return false
+	}
 }
 
 // Revoke revokes the fief (BudgetLedger.Revoke) and has its agent's orders
@@ -342,7 +411,7 @@ func (g *Gateway) tryEnd(ctx context.Context, e *ending) (bool, error) {
 		return true, err
 	}
 	if !p.over() {
-		err = g.stopIntent(ctx, e.intent, e.why())
+		err = g.stopIntent(ctx, patiently, e.intent, e.why())
 	}
 	return true, err
 }
@@ -475,46 +544,70 @@ func (g *Gateway) stopWorking(ctx context.Context, ids []fiefs.ID) error {
 	return errors.Join(err, g.stopOpen(ctx, open))
 }
 
-// stopKilled is stopWorking for a fief that a kill just stopped. It lists the orders on
+// stopKilled has the orders cancelled of a fief that a kill just stopped, and returns
+// its intents that no order was sent for. It lists them on
 // the kills' own connections, since changes that wait may hold all the others, and on
-// one of those only if that fails.
-func (g *Gateway) stopKilled(ctx context.Context, fief fiefs.ID) error {
+// one of those only if that fails, for as long as a halt waits. Run goes on with what it misses.
+func (g *Gateway) stopKilled(ctx context.Context, fief fiefs.ID) ([]Routed, error) {
 	var open openOrders
 	err := g.quickly(ctx, func(ctx context.Context) error {
 		var bad error
 		open, bad = g.working(ctx, []fiefs.ID{fief})
 		return bad
 	})
-	if err != nil {
-		return errors.Join(g.stopOpen(ctx, open), g.stopWorking(ctx, []fiefs.ID{fief}))
+	stopped := g.stopSent(ctx, open.sent)
+	if err == nil {
+		return open.unsent, stopped
 	}
-	return g.stopOpen(ctx, open)
+	soon, cancel := context.WithTimeout(ctx, dbPatience)
+	defer cancel()
+	again, err := g.working(soon, []fiefs.ID{fief})
+	return append(open.unsent, again.unsent...), errors.Join(err, stopped, g.stopSent(ctx, again.sent))
 }
 
-// stopOpen has the orders cancelled for a kill.
+// stopSent has the orders cancelled for a kill.
+func (g *Gateway) stopSent(ctx context.Context, orders []OrderKey) error {
+	return g.stopAll(ctx, orders, stopped())
+}
+
+// stopUnsent sees to it that no order is placed for the intents of the fiefs a kill stopped. Nothing
+// hurries: the fiefs are suspended, which every attempt checks before it is sent. So all of it together
+// waits for the database only as long as a halt does, and CancelOrders goes on with the rest.
+func (g *Gateway) stopUnsent(ctx context.Context, intents []Routed) error {
+	soon, cancel := context.WithTimeout(ctx, dbPatience)
+	defer cancel()
+	return g.stopRouted(ctx, func(_ context.Context, fn func(context.Context) error) error { return fn(soon) }, intents)
+}
+
+// stopOpen has the orders cancelled of fiefs that are halted.
 func (g *Gateway) stopOpen(ctx context.Context, open openOrders) error {
 	return together(
-		func() error { return g.stopAll(ctx, open.sent, stopped()) },
-		func() error { return g.stopRouted(ctx, open.unsent) },
+		func() error { return g.stopSent(ctx, open.sent) },
+		func() error { return g.stopRouted(ctx, patiently, open.unsent) },
 	)
 }
 
 // stopRouted has the orders of the intents cancelled for a kill, each account's
-// by themselves.
-func (g *Gateway) stopRouted(ctx context.Context, intents []Routed) error {
+// by themselves. What it asks the database it asks through db.
+func (g *Gateway) stopRouted(ctx context.Context, db onDatabase, intents []Routed) error {
 	var failed []error
 	on := map[ledger.AccountID][]Routed{}
 	for _, r := range intents {
 		// One whose account isn't known is tried all the same, and so is one the broker
 		// was to place for a fief that is manual by now.
-		account, err := g.accounts.Account(ctx, r.Fief)
+		var account ledger.AccountID
+		err := db(ctx, func(ctx context.Context) error {
+			var bad error
+			account, bad = g.accounts.Account(ctx, r.Fief)
+			return bad //nolint:wrapcheck // wrapped below
+		})
 		if err != nil && !errors.Is(err, ErrNoConnection) {
 			failed = append(failed, fmt.Errorf("finding the account of fief %q: %w", r.Fief, err))
 		}
 		on[account] = append(on[account], r)
 	}
 	return errors.Join(append(failed, all(slices.Collect(maps.Values(on)), func(of []Routed) error {
-		return each(of, func(r Routed) error { return g.stopIntent(ctx, r.Intent, stopped()) })
+		return each(of, func(r Routed) error { return g.stopIntent(ctx, db, r.Intent, stopped()) })
 	}))...)
 }
 
@@ -528,14 +621,19 @@ func (g *Gateway) stopStray(ctx context.Context, ids []fiefs.ID) error {
 }
 
 // stopIntent has the intent's order cancelled as why asks, or sees to it that none
-// is ever placed when none was tried.
-func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, why asked) error {
-	p, err := g.store.Placement(ctx, id)
-	if errors.Is(err, ErrNoPlacement) {
-		p, err = g.forestall(ctx, id, why)
-	}
+// is ever placed when none was tried. What it asks the database it asks through db.
+func (g *Gateway) stopIntent(ctx context.Context, db onDatabase, id execution.IntentID, why asked) error {
+	var p Placement
+	err := db(ctx, func(ctx context.Context) error {
+		var bad error
+		p, bad = g.store.Placement(ctx, id)
+		if errors.Is(bad, ErrNoPlacement) {
+			p, bad = g.forestall(ctx, id, why)
+		}
+		return bad
+	})
 	if errors.Is(err, ErrReferenceTaken) {
-		return g.giveUp(ctx, id)
+		return db(ctx, func(ctx context.Context) error { return g.giveUp(ctx, id) })
 	}
 	if err != nil {
 		return fmt.Errorf("stopping the order of intent %q: %w", id, err)
@@ -639,7 +737,7 @@ func (g *Gateway) stopAll(ctx context.Context, orders []OrderKey, why asked) err
 // request stores that the orders are to be cancelled. The database is given only so
 // long.
 func (g *Gateway) request(ctx context.Context, orders []OrderKey, why asked) error {
-	quick, cancel := context.WithTimeout(ctx, dbPatience)
+	quick, cancel := context.WithTimeout(ctx, askPatience)
 	defer cancel()
 	return each(orders, func(o OrderKey) error { return g.ask(quick, o, why, g.now().UTC()) })
 }
@@ -746,22 +844,28 @@ func (g *Gateway) forget(scope fiefsapp.Scope, since time.Time) {
 func (g *Gateway) cancelOpen(ctx context.Context, event execution.Event, wanted func(*execution.ReportedOrder) bool) (int, error) {
 	var count atomic.Int64
 	err := all(g.accounts.Trading(), func(account ledger.AccountID) error {
-		open, err := g.listOpen(ctx, account)
-		if err != nil {
-			return err
-		}
-		var found []OrderKey
-		for i := range open {
-			o := &open[i]
-			o.Account = account
-			if o.Ref.Ours() && wanted(o) {
-				found = append(found, OrderKey{Account: account, Ref: o.Ref})
-			}
-		}
-		count.Add(int64(len(found)))
-		return g.stopAll(ctx, found, asked{event: event})
+		n, err := g.cancelOn(ctx, account, event, wanted)
+		count.Add(int64(n))
+		return err
 	})
 	return int(count.Load()), err
+}
+
+// cancelOn is cancelOpen on one account.
+func (g *Gateway) cancelOn(ctx context.Context, account ledger.AccountID, event execution.Event, wanted func(*execution.ReportedOrder) bool) (int, error) {
+	open, err := g.listOpen(ctx, account)
+	if err != nil {
+		return 0, err
+	}
+	var found []OrderKey
+	for i := range open {
+		o := &open[i]
+		o.Account = account
+		if o.Ref.Ours() && wanted(o) {
+			found = append(found, OrderKey{Account: account, Ref: o.Ref})
+		}
+	}
+	return len(found), g.stopAll(ctx, found, asked{event: event})
 }
 
 // listOpen returns the account's open orders at the broker.

@@ -10,11 +10,13 @@ import (
 	"log/slog"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
@@ -25,6 +27,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/webauthn"
+	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app/killing"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -260,27 +263,126 @@ func (v *verified) FinishKill(context.Context, string, string, string, []byte) (
 // errNotStored is why the use of a passkey isn't stored.
 var errNotStored = errors.New("the database is gone")
 
+// verifiedKill returns a kill of everything as identity verified it, each part of its signature being part.
+func (f *gatewayFixture) verifiedKill(t *testing.T, part []byte) *verified {
+	t.Helper()
+	origin, err := identity.ParseOrigin(localUI)
+	noErr(t, "the origin", err)
+	return &verified{kill: identityapp.SignedKill{
+		Order: identity.KillOrder{Session: identity.SessionID(ownerSessionID), Origin: origin, ExpiresAt: f.at.Add(time.Minute), Scope: identity.KillScope{Kind: identity.KillGlobal}},
+		Signature: identity.ApprovalSignature{
+			Origin: origin, Nonce: part, CredentialID: part, PublicKey: part, AuthenticatorData: part, ClientDataJSON: part, Signature: part,
+		},
+	}}
+}
+
+// switchOver returns the owner's kills over killer, whose signature was verified as signed.
+func (f *gatewayFixture) switchOver(signed *verified, killer ownersKiller, log *slog.Logger) *killSwitch {
+	db := joined(f.pool)
+	return &killSwitch{signer: signed, killer: killer, fiefs: fiefspg.New(db), orders: executionpg.New(db), sleeves: portfoliopg.New(db), log: log}
+}
+
+// ownersKiller is what a killSwitch kills through.
+type ownersKiller = killer[executionapp.Killed]
+
+// TestAKillIsAnsweredWithThePoolFull signs a kill and then has something hold every connection of the
+// core's pool: with trading on and off the kill is recorded, stops the fiefs, cancels what is open at the
+// broker, and is answered soon, as one that stands under a number nobody could read. The page before it
+// is told soon too that it can't be read.
+func TestAKillIsAnsweredWithThePoolFull(t *testing.T) {
+	t.Parallel()
+	for _, trading := range []bool{true, false} {
+		t.Run(fmt.Sprintf("trading %t", trading), func(t *testing.T) {
+			t.Parallel()
+			killWithEveryConnectionHeld(t, trading)
+		})
+	}
+}
+
+// killWithEveryConnectionHeld does so with trading on or off.
+func killWithEveryConnectionHeld(t *testing.T, trading bool) {
+	t.Helper()
+	f := newGatewayFixtureOn(t, newLedgerFixtureOf(t, func(cfg *pgxpool.Config) { cfg.MaxConns = fewConns }))
+	f.trading(t, "fief-1")
+	f.placed(t, "buy-1", execution.SideBuy, 10)
+	f.routed(t, "fief-1", "buy-2", execution.SideBuy, 5)
+	var kills ownersKiller = f.gateway
+	if !trading {
+		kills = executionapp.NewKillsOnly(f.fiefStore, f.gatewayStore, f.sources, f.outbox)
+	}
+	k := f.switchOver(f.verifiedKill(t, bytes.Repeat([]byte("n"), 32)), kills, quiet())
+	free := f.holdEveryConnection(t)
+	defer free()
+	k.wantAnswersInTime(t)
+	if !f.within(t, time.Second, "SELECT EXISTS (SELECT FROM fiefs.kill)") {
+		t.Error("the kill isn't recorded")
+	}
+	if trading {
+		f.wantBroker(t, 1, 0)
+	}
+	free()
+	f.run(t)
+	f.wantBroker(t, 1, 0)
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionKill)
+	wantKills(t, k, "global  true")
+}
+
+// wantAnswersInTime kills everything while nothing of the core's pool answers.
+func (k *killSwitch) wantAnswersInTime(t *testing.T) {
+	t.Helper()
+	answersWithin(t, "the preview", 2*readWithin, func() {
+		if _, err := k.Preview(t.Context(), views.KillScope{Kind: views.KillGlobal}); !errors.Is(err, context.DeadlineExceeded) {
+			t.Errorf("the preview: %v, want %v", err, context.DeadlineExceeded)
+		}
+	})
+	answersWithin(t, "the kill", 20*time.Second, func() {
+		got, err := k.Kill(context.WithoutCancel(t.Context()), killing.Caller{}, "", nil)
+		noErr(t, "the kill", err)
+		if got.ID != 0 || got.Outcome == views.KillNotRecorded || len(got.Fiefs) != 1 || got.Fiefs[0].State != "suspended" {
+			t.Errorf("the kill did %+v, want fief-1 suspended by one that stands under no known number", got)
+		}
+	})
+}
+
+// holdEveryConnection takes every connection of the core's pool that is left, and returns what gives them back.
+func (f *gatewayFixture) holdEveryConnection(t *testing.T) func() {
+	t.Helper()
+	held := make([]*pgxpool.Conn, f.pool.Config().MaxConns-f.pool.Stat().AcquiredConns())
+	for i := range held {
+		c, err := f.pool.Acquire(t.Context())
+		noErr(t, "taking a connection", err)
+		held[i] = c
+	}
+	return sync.OnceFunc(func() {
+		for _, c := range held {
+			c.Release()
+		}
+	})
+}
+
+// answersWithin fails the test when do takes longer than within.
+func answersWithin(t *testing.T, what string, within time.Duration, do func()) {
+	t.Helper()
+	began := time.Now()
+	do()
+	took := time.Since(began)
+	t.Logf("%s took %s", what, took.Round(time.Millisecond))
+	if took > within {
+		t.Errorf("%s took %s, want at most %s", what, took, within)
+	}
+}
+
 // TestAKillGoesOnWithoutTheDatabase loses the database once the signature is verified.
 func TestAKillGoesOnWithoutTheDatabase(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	f.placed(t, "buy-1", execution.SideBuy, 10)
-	origin, err := identity.ParseOrigin(localUI)
-	noErr(t, "the origin", err)
 	part := []byte("part-of-a-signature")
 	var log bytes.Buffer
-	db := joined(f.pool)
-	k := &killSwitch{
-		signer: &verified{kill: identityapp.SignedKill{
-			Order: identity.KillOrder{Session: identity.SessionID(ownerSessionID), Origin: origin, ExpiresAt: f.at.Add(time.Minute), Scope: identity.KillScope{Kind: identity.KillGlobal}},
-			Signature: identity.ApprovalSignature{
-				Origin: origin, Nonce: part, CredentialID: part, PublicKey: part, AuthenticatorData: part, ClientDataJSON: part, Signature: part,
-			},
-			Unstored: errNotStored,
-		}},
-		killer: f.gateway, fiefs: fiefspg.New(db), orders: executionpg.New(db), log: slog.New(slog.NewTextHandler(&log, nil)),
-	}
+	signed := f.verifiedKill(t, part)
+	signed.kill.Unstored = errNotStored
+	k := f.switchOver(signed, f.gateway, slog.New(slog.NewTextHandler(&log, nil)))
 	f.closePools()
 	got, err := k.Kill(t.Context(), killing.Caller{}, "", nil)
 	noErr(t, "the kill", err)

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 )
@@ -12,6 +13,10 @@ import (
 // ErrKillNotSigned reports a kill whose signature doesn't verify, or isn't of a passkey the
 // owner has now. Nothing is stopped.
 var ErrKillNotSigned = errors.New("your passkey did not confirm the kill: nothing was stopped, start again")
+
+// killPatience is how long storing the use of the passkey that signed a kill may hold the kill up. One that
+// takes longer is Unstored.
+const killPatience = time.Second
 
 // pendingKill is the scope of a kill until it is signed, and the nonce of the challenge: the
 // state of a CeremonyKillSignature.
@@ -97,7 +102,9 @@ func (a *Auth) FinishKill(ctx context.Context, origin, token, ceremonyID string,
 		return SignedKill{}, fmt.Errorf("%w: %w", ErrKillNotSigned, err)
 	}
 	out.Signature = sig
-	err = a.briefly(ctx, func(ctx context.Context) error { return a.useSigner(ctx, &s, by) })
+	soon, cancel := context.WithTimeout(ctx, killPatience)
+	defer cancel()
+	err = a.briefly(soon, func(ctx context.Context) error { return a.useSigner(ctx, &s, by) })
 	switch {
 	case errors.Is(err, ErrSignatureRefused):
 		return SignedKill{}, fmt.Errorf("%w: %w", ErrKillNotSigned, err)

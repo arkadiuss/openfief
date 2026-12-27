@@ -278103,21 +278103,25 @@ symbols:
       - type: implements
         target: REQ-execution-kill-spares-sales
   - id: SYM-gateway-execution-app-cancelling-gateway-cancelscope
-    title: Gateway.cancelScope
+    title: Gateway.sweep
     status: active
     sourceFile: internal/execution/app/cancelling.go
     origin:
       kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:30:56.539Z
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:20:50.056Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-gateway-kill-sales
       - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-cancel-without-ledger
+      - type: implements
+        target: REQ-execution-kill-in-time
       - type: implements
         target: REQ-execution-kill-spares-sales
   - id: SYM-gateway-execution-app-cancelling-gateway-revoke
@@ -372712,3 +372716,416 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-gatewayfixture-verifiedkill
+    title: gatewayFixture.verifiedKill
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:01.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-gatewayfixture-switchover
+    title: gatewayFixture.switchOver
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:10.444Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-testakillisansweredwiththepoolfull
+    title: TestAKillIsAnsweredWithThePoolFull
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:18.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-killwitheveryconnectionheld
+    title: killWithEveryConnectionHeld
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:27.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-killswitch-wantanswersintime
+    title: killSwitch.wantAnswersInTime
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:37.422Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-gatewayfixture-holdeveryconnection
+    title: gatewayFixture.holdEveryConnection
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:46.541Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-kills-test-answerswithin
+    title: answersWithin
+    status: active
+    sourceFile: cmd/core/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:21:56.551Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-kills
+  - id: SYM-m1-cmd-core-killsintime-test-timedbroker
+    title: timedBroker
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:22:06.703Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-timedbroker-cancel
+    title: timedBroker.Cancel
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:22:16.274Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-timedbroker-openorders
+    title: timedBroker.OpenOrders
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:22:25.996Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-timedbroker-oncelisted
+    title: timedBroker.onceListed
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:22:35.705Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-timedbroker-wantasked
+    title: timedBroker.wantAsked
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:22:45.159Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-newtimedfixture
+    title: newTimedFixture
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:22:54.711Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-gatewayfixture-severalfiefs
+    title: gatewayFixture.severalFiefs
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:23:03.523Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-testakillcancelsintimewiththepoolfull
+    title: TestAKillCancelsInTimeWithThePoolFull
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:23:12.813Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-testakillsweepswhatreachesthebrokerlate
+    title: TestAKillSweepsWhatReachesTheBrokerLate
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:23:22.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-cmd-core-killsintime-test-testakilldoesntwaitforthepasskeysrow
+    title: TestAKillDoesntWaitForThePasskeysRow
+    status: active
+    sourceFile: cmd/core/killsintime_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:23:33.401Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-kills-in-time
+  - id: SYM-m1-execution-app-cancelling-gateway-booksoon
+    title: Gateway.bookSoon
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:23:43.737Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-ondatabase
+    title: onDatabase
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:23:55.669Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-patiently
+    title: patiently
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:24:06.699Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-gateway-sweepaccount
+    title: Gateway.sweepAccount
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:24:17.645Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-isclosed
+    title: isClosed
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:24:28.478Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-gateway-stopsent
+    title: Gateway.stopSent
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:24:38.677Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-gateway-stopunsent
+    title: Gateway.stopUnsent
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:24:48.813Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-execution-app-cancelling-gateway-cancelon
+    title: Gateway.cancelOn
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:24:58.382Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kills-in-time
+      - type: implements
+        target: REQ-execution-kill-in-time
+  - id: SYM-m1-views-ui-killproof-killproofs
+    title: killProofs
+    status: active
+    sourceFile: internal/views/ui/killproof.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:25:08.670Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-killproof-killproofs-of
+    title: killProofs.of
+    status: active
+    sourceFile: internal/views/ui/killproof.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:25:18.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-killproof-killproofs-good
+    title: killProofs.good
+    status: active
+    sourceFile: internal/views/ui/killproof.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:25:28.202Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-killproof-killproofs-mac
+    title: killProofs.mac
+    status: active
+    sourceFile: internal/views/ui/killproof.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:25:37.247Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testakillwhosenumberisntknownstands
+    title: TestAKillWhoseNumberIsntKnownStands
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:25:45.919Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testakillsproofisofonesessionandforawhile
+    title: TestAKillsProofIsOfOneSessionAndForAWhile
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:25:55.375Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killran
+    title: server.killRan
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-248 and D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on kills with a full pool, 2026-12-26
+      recorded_at: 2026-12-27T00:26:05.059Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills

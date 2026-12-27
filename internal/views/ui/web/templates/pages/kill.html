@@ -30,6 +30,7 @@
 </section>
 {{else}}
 {{if .NotRecorded}}<p class="alert alert-error" role="alert" data-kill-not-recorded><strong>The kill doesn't stand.</strong> OpenFief couldn't write it down. It cancelled the open orders it could, but your agents may go on and send new ones. Kill again: it takes your passkey once more.</p>
+{{else if .Unproven}}<p class="alert alert-warn" role="status" data-kill-unproven>OpenFief can't say yet whether this kill stands. Reload the page in a moment, or kill again: a second kill does no harm.</p>
 {{else if .Unsure}}<p class="alert alert-warn" role="status" data-kill-unsure>OpenFief gave no answer to your kill, so nobody can say yet whether it ran. {{if .Stands}}A kill of this stands, as below.{{else}}{{if .StandsUnread}}Nor does it say which kills stand.{{else}}None stands by now.{{end}} Reload the page in a moment, or kill again: a second kill does no harm.{{end}}</p>{{end}}
 <section class="card kill" aria-labelledby="kill-title">
   <h2 id="kill-title">Kill {{template "kill-of" .Of}}?</h2>

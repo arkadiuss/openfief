@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/app/cancelling.go",
   "symbol": "Gateway.Kill",
   "verdict": "keeps",
-  "note": "Keeps: the owner's own sales are still left open and returned; which orders are cancelled didn't change, only that the kill has to be signed. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: each list still passes over the orders of the owner's own sales, cancels none of them, and returns those that stay open for the kill's screen. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:59b53d3abc77f5c5ae4261d149206b8f4ac7eff3178beb1c014942bf1a1e997b",
-  "codeHash": "sha256:73f27bc453495a3a0513f7cbe8c464182bce92d6d25cfc2498f12412e720eb1d",
-  "startLine": 75,
-  "endLine": 118,
-  "recordedAt": "2026-12-26T21:06:57.597Z"
+  "codeHash": "sha256:6cc4d7e17cfc5deeab928f97bfd9b11cbcca1225cd91e076c2e4c5bf4f1f58ef",
+  "startLine": 85,
+  "endLine": 127,
+  "recordedAt": "2026-12-27T00:33:34.920Z"
 }
