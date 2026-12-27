@@ -18,20 +18,24 @@ import (
 	agentv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
 )
 
-// lossyConn is a connection to PostgreSQL that breaks once: after the server has answered the next
-// commit, and before the core has read that.
+// lossyConn is a connection to PostgreSQL that breaks once: after the server has answered the commit
+// that stores an intent, and before the core has read that.
 type lossyConn struct {
 	net.Conn
 
-	// lose says that the next commit's answer is to get lost, for all connections of a pool.
+	// lose says that the answer to the next such commit is to get lost, for all connections of a pool.
 	lose *atomic.Bool
-	lost atomic.Bool
+	// stores is set once the connection's transaction stores an intent, and lost once its commit went out.
+	stores, lost atomic.Bool
 }
 
 // Write sends p, and breaks the connection if it is that commit.
 func (c *lossyConn) Write(p []byte) (int, error) {
+	if bytes.Contains(p, []byte("INSERT INTO execution.intent ")) {
+		c.stores.Store(true)
+	}
 	n, err := c.Conn.Write(p)
-	if err == nil && bytes.Contains(p, []byte("commit\x00")) && c.lose.CompareAndSwap(true, false) {
+	if err == nil && bytes.Contains(p, []byte("commit\x00")) && c.stores.Load() && c.lose.CompareAndSwap(true, false) {
 		c.lost.Store(true)
 	}
 	return n, err //nolint:wrapcheck // pgx reads a connection's own error
@@ -47,7 +51,7 @@ func (c *lossyConn) Read(p []byte) (int, error) {
 }
 
 // losing has the agent's intents taken over a pool of their own, and returns what loses the answer
-// to the next commit on it.
+// to the next commit of an intent on it.
 func (a *awakeAgent) losing(t *testing.T) *atomic.Bool {
 	t.Helper()
 	lose, cfg := &atomic.Bool{}, a.pool.Config()

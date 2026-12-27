@@ -92,7 +92,11 @@ func (o *orderApprovals) kinds() identityapp.ApprovalKinds {
 			if err != nil {
 				return err
 			}
-			return o.gateway.VoidApproval(ctx, id, fiefs.Approval(used.Request.ID))
+			why, err := voidingOf(ctx, o.approvals, used.Request.ID)
+			if err != nil {
+				return err
+			}
+			return o.gateway.VoidApproval(ctx, id, fiefs.Approval(used.Request.ID), why)
 		}),
 		Unacted: o.unsent,
 	}}

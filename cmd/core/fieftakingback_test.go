@@ -147,13 +147,14 @@ func TestTakingBackEndsEveryRequest(t *testing.T) {
 func TestTakingBackStopsAnUnsentOrder(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
-		approved, sent bool
-		took, asked    int
-		state          string
+		approved, sent, fails bool
+		took, asked, voided   int
+		state                 string
 	}{
-		"waiting":  {asked: 2, state: "awaiting_approval"},
-		"approved": {approved: true, asked: 1, state: "released cancelled 0"},
-		"sent":     {approved: true, sent: true, took: 1, asked: 1, state: "routed working 0"},
+		"waiting":                           {asked: 2, state: "awaiting_approval"},
+		"approved":                          {approved: true, asked: 1, voided: 1, state: "released cancelled 0"},
+		"approved, while the voiding fails": {approved: true, fails: true, asked: 1, voided: 1, state: "released cancelled 0"},
+		"sent":                              {approved: true, sent: true, took: 1, asked: 1, state: "routed working 0"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -165,6 +166,9 @@ func TestTakingBackStopsAnUnsentOrder(t *testing.T) {
 			if tt.sent {
 				w.run(t)
 			}
+			if tt.fails {
+				w.orders.gateway = nil // so the voider panics
+			}
 			noErr(t, "taking the approvals back", w.owner.takesBack(t))
 			w.run(t)
 			w.wantBroker(t, tt.took, tt.took)
@@ -173,6 +177,8 @@ func TestTakingBackStopsAnUnsentOrder(t *testing.T) {
 			if n := w.requests(t); n != tt.asked {
 				t.Errorf("there were %d requests, want %d", n, tt.asked)
 			}
+			w.wantVoiding(t, fiefs.VoidingTakenBack, tt.voided)
+			w.wantVoiding(t, fiefs.VoidingPasskeyRemoved, 0)
 		})
 	}
 }

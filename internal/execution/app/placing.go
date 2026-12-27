@@ -615,21 +615,24 @@ func (g *Gateway) void(ctx context.Context, a *attempt) (bool, error) {
 	if !errors.Is(err, fiefsapp.ErrSignerGone) {
 		return false, err //nolint:wrapcheck // the port says what failed
 	}
+	why := fiefs.VoidingPasskeyRemoved
+	if errors.Is(err, fiefsapp.ErrTakenBack) {
+		why = fiefs.VoidingTakenBack
+	}
 	a.expired = true
-	return true, g.expire(ctx, a, asked{event: execution.EventExpire})
+	return true, g.expire(ctx, a, voided(why))
 }
 
 // VoidApproval withdraws the order of the routed intent id that the owner's approval by
 // routed, since the passkey that signed it was removed or the owner took their approvals back
-// (D-276). It ends as an expired one
-// does. An order that was tried already stands, whatever became of it: the approval was
+// (D-276), which why says. It ends as an expired one does, and the event names why. An order that was tried already stands, whatever became of it: the approval was
 // acted on. Run books what comes of it.
-func (g *Gateway) VoidApproval(ctx context.Context, id execution.IntentID, by fiefs.Approval) error {
+func (g *Gateway) VoidApproval(ctx context.Context, id execution.IntentID, by fiefs.Approval, why fiefs.Voiding) error {
 	fief, err := g.intents.Fief(ctx, id)
 	if err != nil {
 		return fmt.Errorf("finding the intent: %w", err)
 	}
-	err = g.inTx(ctx, func(ctx context.Context) error { return g.voidLocked(ctx, fief, id, by) })
+	err = g.inTx(ctx, func(ctx context.Context) error { return g.voidLocked(ctx, fief, id, by, why) })
 	if err != nil {
 		return fmt.Errorf("voiding the approval of an order: %w", err)
 	}
@@ -637,7 +640,7 @@ func (g *Gateway) VoidApproval(ctx context.Context, id execution.IntentID, by fi
 }
 
 // voidLocked does what VoidApproval does under the fief's lock, which it takes.
-func (g *Gateway) voidLocked(ctx context.Context, fief fiefs.ID, id execution.IntentID, by fiefs.Approval) error {
+func (g *Gateway) voidLocked(ctx context.Context, fief fiefs.ID, id execution.IntentID, by fiefs.Approval, why fiefs.Voiding) error {
 	rec, err := g.fiefs.Lock(ctx, fief)
 	if err != nil {
 		return fmt.Errorf("locking the fief: %w", err)
@@ -649,7 +652,7 @@ func (g *Gateway) voidLocked(ctx context.Context, fief fiefs.ID, id execution.In
 	if p.Approval != by || p.Order != nil || p.Intent.State != execution.StateRouted || p.Intent.Route != execution.RouteBroker {
 		return nil
 	}
-	_, err = g.withdrawFirst(ctx, &p.Intent, refOf(&rec, &p.Intent), rec.Fief.Account, asked{event: execution.EventExpire})
+	_, err = g.withdrawFirst(ctx, &p.Intent, refOf(&rec, &p.Intent), rec.Fief.Account, voided(why))
 	return err
 }
 
