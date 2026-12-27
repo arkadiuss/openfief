@@ -1,0 +1,43 @@
+diff --git a/internal/ingest/app/accounts.go b/internal/ingest/app/accounts.go
+--- a/internal/ingest/app/accounts.go
++++ b/internal/ingest/app/accounts.go
+@@ -74,8 +74,8 @@ type AccountTerms interface {
+ 	// TaxWrapper returns account's recorded tax wrapper, and false when
+ 	// none was recorded.
+ 	TaxWrapper(ctx context.Context, account ledger.AccountID) (jurisdiction.Wrapper, bool, error)
+-	// FeeRule returns account's fee rule, the zero rule unless recorded.
+-	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error)
++	// FeeRule returns account's fee rule, the zero rule and false unless recorded.
++	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error)
+ 	// RecordAccountForm records account's form (D-147), one its wrapper w
+ 	// offers.
+ 	RecordAccountForm(ctx context.Context, account ledger.AccountID, w jurisdiction.Wrapper, form jurisdiction.AccountForm) error
+@@ -103,9 +103,10 @@ type AccountEntry struct {
+ 	Sleeve portfolio.SleeveID
+ 	// Payout is the account's payout setting (D-135, D-162); the zero
+ 	// setting keeps its payouts as cash.
+-	Payout          ingest.PayoutSetting
+-	Wrapper         jurisdiction.Wrapper
+-	Fee             jurisdiction.FeeRule
++	Payout  ingest.PayoutSetting
++	Wrapper jurisdiction.Wrapper
++	// Fee is the account's fee rule (D-78), nil until the owner sets one, if only to zero.
++	Fee             *jurisdiction.FeeRule
+ 	Form            jurisdiction.AccountForm
+ 	EarlierPayments *kernel.Money
+ }
+@@ -162,7 +163,7 @@ type NewAccount struct {
+ 	// Wrapper is the account's tax wrapper; empty takes the pack's
+ 	// default.
+ 	Wrapper jurisdiction.Wrapper
+-	// Fee is the account's fee rule; nil for the zero rule.
++	// Fee is the account's fee rule; nil leaves it unset.
+ 	Fee *jurisdiction.FeeRule
+ 	// Payout is the account's payout setting (D-135); nil keeps its
+ 	// payouts as cash.
+@@ -375,7 +376,7 @@ func (a *Accounts) entry(ctx context.Context, acc ledger.Account) (AccountEntry,
+ 	if !recorded {
+ 		w = jurisdiction.DefaultWrapper(a.Pack)
+ 	}
+-	fee, err := a.Terms.FeeRule(ctx, acc.ID)
++	fee, set, err := a.Terms.FeeRule(ctx, acc.ID)

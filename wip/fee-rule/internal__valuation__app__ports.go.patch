@@ -1,0 +1,5 @@
+diff --git a/internal/valuation/app/ports.go b/internal/valuation/app/ports.go
+--- a/internal/valuation/app/ports.go
++++ b/internal/valuation/app/ports.go
+@@ -56,7 +56,7 @@ type AccountTermsReader interface {
+ 	TaxWrapper(ctx context.Context, account ledger.AccountID) (jurisdiction.Wrapper, bool, error)

@@ -1,0 +1,139 @@
+diff --git a/internal/fiefs/fill.go b/internal/fiefs/fill.go
+--- a/internal/fiefs/fill.go
++++ b/internal/fiefs/fill.go
+@@ -63,11 +63,16 @@ const (
+ 	// didn't hold could not be estimated for the same reason
+ 	// (Budget.unreservedExit).
+ 	BreachFeeNotChecked Breach = "fee_not_checked"
++	// BreachPastFeeRule stands for BreachPastFeeSchedule and BreachFeeNotChecked where the
++	// schedule is a rule the owner set (OwnersRule): the fee their import reports is more
++	// than the rule explains. The rule is likely off, so the fee is booked, suspends
++	// nothing, and an attention item tells the owner to check the rule (D-291).
++	BreachPastFeeRule Breach = "past_fee_rule"
+ )
+ 
+ // Breaches returns every breach.
+ func Breaches() []Breach {
+-	return []Breach{BreachPastLimit, BreachPastOrder, BreachPastReservation, BreachFeePastReservation, BreachPastLease, BreachPastHoldings, BreachPastFeeSchedule, BreachFeeNotChecked}
++	return []Breach{BreachPastLimit, BreachPastOrder, BreachPastReservation, BreachFeePastReservation, BreachPastLease, BreachPastHoldings, BreachPastFeeSchedule, BreachFeeNotChecked, BreachPastFeeRule}
+ }
+ 
+ // Valid says whether b is one of the breaches.
+@@ -78,8 +83,8 @@ func (b Breach) Valid() bool { return slices.Contains(Breaches(), b) }
+ // finds and the agent's spending causes, and a reconciliation mismatch for
+ // past_limit, past_order, past_holdings and past_fee_schedule, where the
+ // broker's report disagrees with the intent, the order, the fief's holdings or
+-// the fee schedule, and fee_not_checked, where it may. fee_past_reservation
+-// calls for none, "": the fief stays as it is (D-247). A string outside the set
++// the fee schedule, and fee_not_checked, where it may. fee_past_reservation and
++// past_fee_rule call for none, "": the fief stays as it is (D-247, D-291). A string outside the set
+ // has none either: the fief refuses one, and stored data goes through StoredCause.
+ func (b Breach) Cause() Suspension {
+ 	switch b {
+@@ -87,7 +92,7 @@ func (b Breach) Cause() Suspension {
+ 		return SuspensionLeaseBreach
+ 	case BreachPastLimit, BreachPastOrder, BreachPastHoldings, BreachPastFeeSchedule, BreachFeeNotChecked:
+ 		return SuspensionReconciliation
+-	case BreachFeePastReservation:
++	case BreachFeePastReservation, BreachPastFeeRule:
+ 		return ""
+ 	}
+ 	return ""
+@@ -270,8 +275,8 @@ func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget
+ 		return Budget{}, Booking{}, err
+ 	}
+ 	exit, checked := b.unreservedExit(r, p, fees)
+-	if !checked && !slices.Contains(booking.Breaches, BreachFeeNotChecked) {
+-		booking.Breaches = append(booking.Breaches, BreachFeeNotChecked)
++	if why := unchecked(fees); !checked && !slices.Contains(booking.Breaches, why) {
++		booking.Breaches = append(booking.Breaches, why)
+ 	}
+ 	out.setExit(p.Instrument, sum(out.ExitReserve(p.Instrument), difference(r.Exit, stays), exit))
+ 	r.Notional = difference(r.Notional, used)
+@@ -329,37 +334,63 @@ type overrun struct {
+ // When the schedule fails, there is nothing to judge the fee by. A fill within its
+ // reservation then raises nothing, and of an overrun the part the fee could account
+ // for is BreachFeeNotChecked, whoever's it is, since a fill is always booked (D-247).
++//
++// Where the schedule is a rule the owner set, BreachPastFeeRule stands for both, and what of the
++// overrun is that fee's is in the second result too, since it suspends nothing (D-291).
+ func (b *Budget) feeBreaches(over overrun, f *Filled, o *OrderFees, sale bool, fees FeeSchedule) ([]Breach, kernel.Money) {
+ 	order, err := b.judged(f, o, sale, fees)
+ 	if err != nil {
+-		return b.feeUnchecked(over, f), b.zero()
++		return b.feeUnchecked(over, f, fees)
+ 	}
+ 	var out []Breach
++	told := b.zero()
+ 	if order.beyond.Sign() > 0 {
+-		out = append(out, BreachPastFeeSchedule)
++		out = append(out, unexplained(fees))
++		if out[0].Cause() == "" {
++			told = smaller(over.past, order.beyond)
++		}
+ 	}
+ 	rest := difference(over.past, order.beyond)
+ 	switch {
+ 	case rest.Sign() <= 0:
+-		return out, b.zero()
++		return out, told
+ 	case over.within && difference(rest, order.explained).Sign() <= 0:
+-		return append(out, BreachFeePastReservation), rest
++		return append(out, BreachFeePastReservation), sum(told, rest)
+ 	default:
+-		return append(out, BreachPastReservation), b.zero()
++		return append(out, BreachPastReservation), told
+ 	}
+ }
+ 
++// unexplained is the breach of a fee that fees doesn't explain.
++func unexplained(fees FeeSchedule) Breach {
++	if ownersRule(fees) {
++		return BreachPastFeeRule
++	}
++	return BreachPastFeeSchedule
++}
++
++// unchecked is the breach of a fee that fees can't be asked about.
++func unchecked(fees FeeSchedule) Breach {
++	if ownersRule(fees) {
++		return BreachPastFeeRule
++	}
++	return BreachFeeNotChecked
++}
++
+ // feeUnchecked returns the breaches of what f took past its reservation while no
+-// fee schedule could be read (feeBreaches).
+-func (b *Budget) feeUnchecked(over overrun, f *Filled) []Breach {
+-	switch {
+-	case over.past.Sign() <= 0:
+-		return nil
+-	case difference(over.past, f.Fee).Sign() > 0:
+-		return []Breach{BreachFeeNotChecked, BreachPastReservation}
+-	default:
+-		return []Breach{BreachFeeNotChecked}
++// fee schedule could be read (feeBreaches), and the part that suspends nothing.
++func (b *Budget) feeUnchecked(over overrun, f *Filled, fees FeeSchedule) ([]Breach, kernel.Money) {
++	if over.past.Sign() <= 0 {
++		return nil, b.zero()
++	}
++	out, told := []Breach{unchecked(fees)}, b.zero()
++	if out[0].Cause() == "" {
++		told = smaller(over.past, f.Fee)
++	}
++	if difference(over.past, f.Fee).Sign() > 0 {
++		out = append(out, BreachPastReservation)
+ 	}
++	return out, told
+ }
+ 
+ // checkPurchase checks what Commit cannot book.
+@@ -637,7 +668,7 @@ func (b *Budget) addUnits(in ledger.Instrument, n kernel.Quantity) {
+ 
+ // checkLease adds BreachPastLease to booking when its fill took the usage past
+ // the lease, or further past it, from was, by more than explained, the fees that
+-// BreachFeePastReservation covers. A fill that leaves the usage as it was raises
++// BreachFeePastReservation and BreachPastFeeRule cover. A fill that leaves the usage as it was raises
+ // nothing, though an earlier one's fees took it past the lease. While it is
+ // there nothing is available for a buy, and each holding keeps the fee of its
+ // one complete exit (Available, ReserveSale).

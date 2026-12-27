@@ -1,0 +1,13 @@
+diff --git a/cmd/core/tradingaudit_rebuild_test.go b/cmd/core/tradingaudit_rebuild_test.go
+index c55bc8411..f48c76f57 100644
+--- a/cmd/core/tradingaudit_rebuild_test.go
++++ b/cmd/core/tradingaudit_rebuild_test.go
+@@ -299,7 +299,7 @@ func (f *auditCheck) run(ctx context.Context, t *testing.T) {
+ 		SELECT i.intent_id, i.fief_id,
+ 			CASE WHEN i.origin = 'agent' THEN d.policy_version || CASE d.outcome WHEN 'deny' THEN ' ' || array_to_string(d.rules, ' ') ELSE '' END ELSE '' END,
+ 			COALESCE(r.policy_version || CASE r.outcome WHEN 'deny' THEN ' ' || array_to_string(r.rules, ' ') ELSE '' END, ''),
+-			COALESCE(r.approval_ref, s.approval_id, ''), CASE WHEN i.origin = 'agent' OR s.intent_id IS NOT NULL OR i.state <> 'routed' THEN i.state ELSE '' END, COALESCE(o.state, '')
++			COALESCE(r.approval_ref, s.sale_id, ''), CASE WHEN i.origin = 'agent' OR s.intent_id IS NOT NULL OR i.state <> 'routed' THEN i.state ELSE '' END, COALESCE(o.state, '')
+ 		FROM execution.intent i LEFT JOIN execution.policy_decision d USING (intent_id)
+ 			LEFT JOIN execution.routing_decision r USING (intent_id) LEFT JOIN execution.broker_order o USING (intent_id)
+ 			LEFT JOIN execution.owner_sale s USING (intent_id)

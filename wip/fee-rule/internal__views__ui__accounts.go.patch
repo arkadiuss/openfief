@@ -1,0 +1,34 @@
+diff --git a/internal/views/ui/accounts.go b/internal/views/ui/accounts.go
+--- a/internal/views/ui/accounts.go
++++ b/internal/views/ui/accounts.go
+@@ -413,10 +413,8 @@ type termsForm struct {
+ // The form fields come from terms: a choice of form while acc has none
+ // (D-147), and its earlier payments when its wrapper takes them (D-149).
+ func termsFields(prefix string, wrappers []string, acc *viewsv1.Account, terms wrapperTerms) termsForm {
+-	rule := acc.GetFeeRule()
+ 	f := termsForm{
+ 		Prefix: prefix, Wrappers: wrappers, Wrapper: acc.GetTaxWrapper(),
+-		Rate: toPercent(rule.GetRate()), Conversion: toPercent(rule.GetConversionRate()),
+ 		Bond: acc.GetInstitution() == bondInstitution, PaidOut: acc.GetBondPayout() == viewsv1.BondPayout_BOND_PAYOUT_PAID_OUT,
+ 		OpenedOnSeedingDay: acc.GetOpenedOnSeedingDay(),
+ 		Form:               acc.GetAccountForm(), PaidCurrency: terms.Currency,
+@@ -429,8 +427,18 @@ func termsFields(prefix string, wrappers []string, acc *viewsv1.Account, terms w
+ 			f.EarlierPayments, f.Paid = true, acc.GetEarlierPayments().GetAmount()
+ 		}
+ 	}
++	f.fillFees(acc.GetFeeRule())
++	return f
++}
++
++// fillFees fills in the account's fee rule, nil for one that was never set. One that charges
++// nothing shows a rate of 0, which keeps it apart from that (D-291).
++func (f *termsForm) fillFees(rule *viewsv1.FeeRule) {
++	f.Rate, f.Conversion = toPercent(rule.GetRate()), toPercent(rule.GetConversionRate())
+ 	if !isZero(rule.GetMinimum().GetAmount()) {
+ 		f.Minimum, f.Currency = rule.GetMinimum().GetAmount(), rule.GetMinimum().GetCurrency()
+ 	}
+-	return f
++	if rule != nil && f.Rate == "" && f.Minimum == "" && f.Conversion == "" {
++		f.Rate = "0"
++	}
+ }

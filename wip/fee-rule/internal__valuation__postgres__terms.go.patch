@@ -1,0 +1,38 @@
+diff --git a/internal/valuation/postgres/terms.go b/internal/valuation/postgres/terms.go
+--- a/internal/valuation/postgres/terms.go
++++ b/internal/valuation/postgres/terms.go
+@@ -51,17 +51,18 @@ func (s *Store) SaveTaxWrapper(ctx context.Context, account ledger.AccountID, wr
+ 	return nil
+ }
+ 
+-// FeeRule returns account's fee rule, the zero rule unless one is stored.
+-func (s *Store) FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error) {
++// FeeRule returns account's fee rule, the zero rule and false unless one is stored: a stored rule
++// may charge nothing too.
++func (s *Store) FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error) {
+ 	var rate, minimum, currency, conversion string
+ 	err := s.pool.QueryRow(ctx, `
+ 		SELECT rate::text, minimum::text, coalesce(minimum_currency, ''), conversion_rate::text
+ 		FROM valuation.fee_rules WHERE account_id = $1`, string(account)).Scan(&rate, &minimum, &currency, &conversion)
+ 	if errors.Is(err, pgx.ErrNoRows) {
+-		return jurisdiction.FeeRule{}, nil
++		return jurisdiction.FeeRule{}, false, nil
+ 	}
+ 	if err != nil {
+-		return jurisdiction.FeeRule{}, fmt.Errorf("loading the fee rule of %s: %w", account, err)
++		return jurisdiction.FeeRule{}, false, fmt.Errorf("loading the fee rule of %s: %w", account, err)
+ 	}
+ 	r, err1 := kernel.ParseDecimal(rate)
+ 	m, err2 := kernel.ParseDecimal(minimum)
+@@ -72,9 +73,9 @@ func (s *Store) FeeRule(ctx context.Context, account ledger.AccountID) (jurisdic
+ 		cur, err4 = kernel.ParseCurrency(currency)
+ 	}
+ 	if err := errors.Join(err1, err2, err3, err4); err != nil {
+-		return jurisdiction.FeeRule{}, fmt.Errorf("%w: fee rule of %s: %w", ErrCorrupt, account, err)
++		return jurisdiction.FeeRule{}, false, fmt.Errorf("%w: fee rule of %s: %w", ErrCorrupt, account, err)
+ 	}
+-	return jurisdiction.FeeRule{Rate: r, Minimum: kernel.NewMoney(m, cur), ConversionRate: c}, nil
++	return jurisdiction.FeeRule{Rate: r, Minimum: kernel.NewMoney(m, cur), ConversionRate: c}, true, nil
+ }
+ 
+ // SaveFeeRule records account's fee rule and enqueues revals in one

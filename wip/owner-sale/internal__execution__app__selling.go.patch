@@ -1,0 +1,287 @@
+diff --git a/internal/execution/app/selling.go b/internal/execution/app/selling.go
+index 0c0b573e7..a55f3d840 100644
+--- a/internal/execution/app/selling.go
++++ b/internal/execution/app/selling.go
+@@ -4,7 +4,9 @@ import (
+ 	"context"
+ 	"crypto/sha256"
+ 	"encoding/hex"
++	"errors"
+ 	"fmt"
++	"slices"
+ 	"time"
+ 
+ 	"github.com/arkadiuss/openfief/internal/execution"
+@@ -14,21 +16,72 @@ import (
+ 	"github.com/arkadiuss/openfief/internal/ledger"
+ )
+ 
+-// Sale is the owner's confirmation that everything a suspended or revoked fief holds is to
+-// be sold (D-245, D-246). One that covers several fiefs, as after a kill, is a Sale of each,
+-// on the same approval.
+-type Sale struct {
+-	Fief fiefs.ID
+-	// Approval is the owner's passkey approval of the sale (D-271).
+-	Approval fiefs.Approval
++// ErrSaleUnsigned reports a sale of the owner's without their passkey signature, or without a part
++// of it (D-271). Nothing is sold.
++var ErrSaleUnsigned = errors.New("a sale of what a fief holds needs the owner's passkey")
++
++// SignedSale is the owner's sale of everything that one or more suspended or revoked fiefs hold
++// (D-245, D-246), as they signed it with their passkey: the percentage and what they were shown,
++// not the limit prices worked out from the quotes (D-266). The signature is verified before one of
++// these is made (identity's Auth.FinishSale): nothing here can. It is kept with the sales, so that
++// it can be verified again.
++type SignedSale struct {
+ 	// BelowPercent is how far below the latest quote each order's limit price is (D-266).
+ 	BelowPercent kernel.Decimal
+-	// Confirmed is the limit price the owner confirmed of each holding they were shown
+-	// without a quote.
+-	Confirmed map[ledger.Instrument]kernel.Money
++	// Holdings are the fiefs' holdings in the order they were signed.
++	Holdings  []SignedHolding
++	Signature fiefsapp.OwnerSignature
++}
++
++// SignedHolding is a fief's holding as the owner was shown it and signed its sale.
++type SignedHolding struct {
++	fiefs.ShownHolding
++
++	Fief fiefs.ID
++}
++
++// Check fails with ErrSaleUnsigned for a sale whose signature lacks a part. Whatever sells asks it
++// before it does anything.
++func (s *SignedSale) Check() error {
++	if s == nil {
++		return ErrSaleUnsigned
++	}
++	if err := s.Signature.Check(); err != nil {
++		return fmt.Errorf("%w: %w", ErrSaleUnsigned, err)
++	}
++	return nil
++}
++
++// Approval names the sale, by the nonce that no other signature has.
++func (s *SignedSale) Approval() fiefs.Approval {
++	const short = 16
++	sum := sha256.Sum256(s.Signature.Nonce)
++	return fiefs.Approval(hex.EncodeToString(sum[:short]))
++}
++
++// Fiefs returns the fiefs the sale is of, each once, in the order they were signed.
++func (s *SignedSale) Fiefs() []fiefs.ID {
++	var out []fiefs.ID
++	for i := range s.Holdings {
++		if id := s.Holdings[i].Fief; !slices.Contains(out, id) {
++			out = append(out, id)
++		}
++	}
++	return out
++}
++
++// shown returns what the owner was shown of the fief.
++func (s *SignedSale) shown(fief fiefs.ID) []fiefs.ShownHolding {
++	var out []fiefs.ShownHolding
++	for i := range s.Holdings {
++		if s.Holdings[i].Fief == fief {
++			out = append(out, s.Holdings[i].ShownHolding)
++		}
++	}
++	return out
+ }
+ 
+-// Sold is what came of a Sale.
++// Sold is what came of a SignedSale for one fief.
+ type Sold struct {
+ 	Outcome
+ 
+@@ -42,49 +95,74 @@ type Sold struct {
+ 	Repeated bool
+ }
+ 
+-// SaleApprovals keeps which approval of the owner each sale intent was made on.
+-type SaleApprovals interface {
+-	KeepSale(ctx context.Context, id execution.IntentID, fief fiefs.ID, by fiefs.Approval) error
+-	// SalesOf returns the fief's sale intents made on the approval, in ID order.
+-	SalesOf(ctx context.Context, fief fiefs.ID, by fiefs.Approval) ([]execution.IntentID, error)
++// SignedSales keeps the owner's signed sales, and which one each sale intent was made on.
++type SignedSales interface {
++	// KeepSale stores the sale with its signature, unless it is stored already, and that the
++	// fief's intent id was made on it.
++	KeepSale(ctx context.Context, id execution.IntentID, fief fiefs.ID, sale *SignedSale) error
++	// SalesOf returns the fief's sale intents made on the sale, in ID order.
++	SalesOf(ctx context.Context, fief fiefs.ID, sale fiefs.Approval) ([]execution.IntentID, error)
+ }
+ 
+-// SellAll sells everything the fief holds that no other sale has reserved, on the owner's
+-// confirmation (execution.SellAll). The sales, their reservations and the approval are
+-// stored in one transaction, and placing the orders is the gateway's.
++// PreviewSale returns what a sale of everything the suspended or revoked fief holds would sell now,
++// at which lowest prices for the percentage below the quotes, and which holdings have no price. It
++// changes nothing.
++func (l *BudgetLedger) PreviewSale(ctx context.Context, fief fiefs.ID, below kernel.Decimal) ([]fiefs.SaleHolding, error) {
++	rec, err := l.fiefs.Read(ctx, fief)
++	if err != nil {
++		return nil, fmt.Errorf("previewing a sale: reading the fief: %w", err)
++	}
++	quotes, err := l.saleQuotes(ctx, &rec)
++	if err != nil {
++		return nil, fmt.Errorf("previewing a sale: %w", err)
++	}
++	out, err := rec.Fief.PreviewSale(quotes, below)
++	if err != nil {
++		return nil, fmt.Errorf("previewing a sale: %w", err)
++	}
++	return out, nil
++}
++
++// SellAll sells everything of the fief that no other sale has reserved, on the owner's signed sale
++// (execution.SellAll). The sales, their reservations and the signature are stored in one
++// transaction, and placing the orders is the gateway's. A sale that covers several fiefs is a
++// SellAll of each.
+ //
+ // It is the owner's own action, so the fief's mode and rules don't apply (D-271), a kill
+ // doesn't stop it, and it doesn't wait for a reconciliation: it only sheds risk. It fails
+ // with ErrUnavailable while the audit log can take no entry or the fees can't be read. A
+ // holding whose market data can't be read has no price, and doesn't hold back the rest.
+ //
+-// The same approval of the same fief again changes nothing and returns the sales as they
+-// are now. One that sold nothing, since no holding had a price, isn't used.
++// It fails with fiefs.ErrSaleChanged when the fief no longer holds what the owner was shown
++// (fiefs.CheckShown). The limit prices are worked out from the quotes read now (D-266).
++//
++// The same signed sale of the same fief again changes nothing and returns the sales as they
++// are now.
+ //
+ // Each sale ends at the close of the trading session it is for (D-306), and the owner is told of
+ // one that leaves units unsold (NeedsOwner.UnsoldSales). One whose close can't be told has no end.
+-func (l *BudgetLedger) SellAll(ctx context.Context, sale *Sale) (Sold, error) {
+-	out, err := l.sellAll(ctx, sale)
++func (l *BudgetLedger) SellAll(ctx context.Context, fief fiefs.ID, sale *SignedSale) (Sold, error) {
++	out, err := l.sellAll(ctx, fief, sale)
+ 	if err != nil {
+ 		return Sold{}, fmt.Errorf("selling all of the fief: %w", err)
+ 	}
+ 	return out, nil
+ }
+ 
+-func (l *BudgetLedger) sellAll(ctx context.Context, sale *Sale) (Sold, error) {
+-	if sale.Approval == "" {
+-		return Sold{}, fmt.Errorf("%w: a sell-all", fiefs.ErrApprovalNeeded)
++func (l *BudgetLedger) sellAll(ctx context.Context, fief fiefs.ID, sale *SignedSale) (Sold, error) {
++	if err := sale.Check(); err != nil {
++		return Sold{}, err
+ 	}
+ 	if err := l.sources.AuditLog(ctx); err != nil {
+ 		return Sold{}, fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
+ 	}
+-	p, err := l.priceSale(ctx, sale)
++	p, err := l.priceSale(ctx, fief, sale)
+ 	if err != nil {
+ 		return Sold{}, err
+ 	}
+ 	var out Sold
+-	out.Outcome, err = l.change(ctx, sale.Fief, func(ctx context.Context, s *step) error {
+-		before, bad := l.soldBefore(ctx, sale)
++	out.Outcome, err = l.change(ctx, fief, func(ctx context.Context, s *step) error {
++		before, bad := l.soldBefore(ctx, fief, sale)
+ 		if bad != nil {
+ 			return bad
+ 		}
+@@ -102,62 +180,85 @@ func (l *BudgetLedger) sellAll(ctx context.Context, sale *Sale) (Sold, error) {
+ // salePrices is what a sale is priced with, read before the transaction at the time at.
+ type salePrices struct {
+ 	at      time.Time
++	sale    *SignedSale
++	shown   []fiefs.ShownHolding
+ 	request fiefs.SellAllRequest
+ 	fees    fiefs.FeeSchedule
+-	// asked are the instruments whose quotes were asked for, and closes when their sessions end.
+-	asked  map[ledger.Instrument]bool
++	// closes are when the sessions of the holdings' instruments end.
+ 	closes map[ledger.Instrument]time.Time
+ }
+ 
+ // priceSale reads the fees and the latest quote of each of the fief's holdings.
+-func (l *BudgetLedger) priceSale(ctx context.Context, sale *Sale) (*salePrices, error) {
+-	rec, err := l.fiefs.Read(ctx, sale.Fief)
++func (l *BudgetLedger) priceSale(ctx context.Context, fief fiefs.ID, sale *SignedSale) (*salePrices, error) {
++	rec, err := l.fiefs.Read(ctx, fief)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("reading the fief: %w", err)
+ 	}
+-	p := &salePrices{asked: map[ledger.Instrument]bool{}, closes: map[ledger.Instrument]time.Time{}, request: fiefs.SellAllRequest{
+-		ID: sale.id(), Approval: sale.Approval, BelowPercent: sale.BelowPercent, Confirmed: sale.Confirmed, Quotes: map[ledger.Instrument]fiefs.Quote{},
++	p := &salePrices{sale: sale, shown: sale.shown(fief), closes: map[ledger.Instrument]time.Time{}, request: fiefs.SellAllRequest{
++		ID: saleID(fief, sale.Approval()), Approval: sale.Approval(), BelowPercent: sale.BelowPercent, Confirmed: map[ledger.Instrument]kernel.Money{},
+ 	}}
+-	if p.fees, err = l.sources.Fees(ctx, sale.Fief); err != nil {
++	for i := range p.shown {
++		if h := &p.shown[i]; h.Pricing == fiefs.SaleAtPrice {
++			p.request.Confirmed[h.Instrument] = h.Price
++		}
++	}
++	if p.fees, err = l.sources.Fees(ctx, fief); err != nil {
+ 		return nil, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, err)
+ 	}
+ 	if p.at, err = l.now(ctx); err != nil {
+ 		return nil, err
+ 	}
+-	for i := range rec.Lots {
+-		in := rec.Lots[i].Instrument
+-		if p.asked[in] {
+-			continue
+-		}
+-		p.asked[in] = true
+-		// One that can't be read is one without a price, which the owner is told of.
+-		if m, failed := l.sources.Market(ctx, in); failed == nil && m.Quote != nil {
+-			p.request.Quotes[in] = *m.Quote
+-		}
++	if p.request.Quotes, err = l.saleQuotes(ctx, &rec); err != nil {
++		return nil, err
++	}
++	for _, in := range heldIn(&rec) {
+ 		// While it isn't known the sale goes out all the same, since it only sheds risk.
+ 		if closes, failed := l.sources.SessionCloses(ctx, in); failed == nil {
+ 			p.closes[in] = closes
+ 		}
+ 	}
++	return p, nil
++}
++
++// saleQuotes returns the latest quote of each of the fief's holdings that has one. One that can't
++// be read is one without a price, which the owner is told of.
++func (l *BudgetLedger) saleQuotes(ctx context.Context, rec *fiefsapp.Record) (map[ledger.Instrument]fiefs.Quote, error) {
++	out := map[ledger.Instrument]fiefs.Quote{}
++	for _, in := range heldIn(rec) {
++		if m, failed := l.sources.Market(ctx, in); failed == nil && m.Quote != nil {
++			out[in] = *m.Quote
++		}
++	}
+ 	if err := ctx.Err(); err != nil {
+ 		return nil, fmt.Errorf("asking for the quotes: %w", err)
+ 	}
+-	return p, nil
++	return out, nil
++}
++
++// heldIn returns the instruments of the fief's lots, each once.
++func heldIn(rec *fiefsapp.Record) []ledger.Instrument {
++	var out []ledger.Instrument
++	for i := range rec.Lots {
++		if in := rec.Lots[i].Instrument; !slices.Contains(out, in) {
++			out = append(out, in)
++		}
++	}
++	return out
+ }
+ 
+-// id names the sale, and its intents and reservations with it: the same for the same
+-// approval and fief, and another for any other.
+-func (s *Sale) id() string {
++// saleID names the fief's part of the sale, and its intents and reservations with it: the same for
++// the same signature and fief, and another for any other.
++func saleID(fief fiefs.ID, sale fiefs.Approval) string {
+ 	const short = 16
+-	sum := sha256.Sum256([]byte(string(s.Approval) + "\x00" + string(s.Fief)))

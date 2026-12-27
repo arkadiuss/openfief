@@ -1,0 +1,25 @@
+diff --git a/internal/fiefs/lease.go b/internal/fiefs/lease.go
+--- a/internal/fiefs/lease.go
++++ b/internal/fiefs/lease.go
+@@ -78,6 +78,22 @@ type FeeSchedule interface {
+ 	Fee(units kernel.Quantity, price kernel.Money) (kernel.Money, error)
+ }
+ 
++// OwnersRule is a FeeSchedule that the owner set themselves, for a fief on an account without a
++// trading connection (D-291). A fee above it says more of the rule than of the broker, so it
++// suspends nothing (BreachPastFeeRule).
++type OwnersRule interface {
++	FeeSchedule
++	// SetByOwner says that the owner set it. A schedule that stands for one that can't be read
++	// says so too.
++	SetByOwner() bool
++}
++
++// ownersRule says whether the owner set fees.
++func ownersRule(fees FeeSchedule) bool {
++	rule, ok := fees.(OwnersRule)
++	return ok && rule.SetByOwner()
++}
++
+ // ReservationID names one reservation: in practice the intent it is held for.
+ type ReservationID string
