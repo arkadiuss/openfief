@@ -435,7 +435,7 @@ func TestAccountMigration(t *testing.T) {
 	f.byHand = true
 	ctx := t.Context()
 	// The schema as it was before the migration.
-	f.exec(t, "DROP TABLE fiefs.book, fiefs.day_value, fiefs.rule_set, fiefs.agent_image, fiefs.kill_signature", "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
+	f.exec(t, "DROP TABLE fiefs.book, fiefs.day_value, fiefs.rule_set, fiefs.agent_image, fiefs.kill_signature, fiefs.revocation_signature", "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
 		"ALTER TABLE fiefs.fief DROP COLUMN thesis_version CASCADE, DROP COLUMN thesis_sha256 CASCADE",
 		"ALTER TABLE fiefs.decision DROP COLUMN thesis_version CASCADE, DROP COLUMN agent_uid CASCADE",
 		"DELETE FROM fiefs.schema_migrations WHERE version >= 2",
