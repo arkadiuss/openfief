@@ -1707,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b0cd9726137
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killreaches-reaches
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:29:23.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1e045ae0874
+  - type: implements
+    from: SYM-m1-views-ui-kills-killreaches-reaches
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:29:24.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdd63d6a9c6e

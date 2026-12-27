@@ -1,6 +1,20 @@
+{{define "page-head"}}
+<div class="page-head">
+  <div><h1>{{.Title}}</h1></div>
+  {{if and .Data.Kills.Served .Data.Fiefs}}<div class="actions"><a class="button" href="/fiefs/kill">Kill agents</a></div>{{end}}
+</div>
+{{end}}
 {{define "content"}}
 {{template "accounts-views" "fiefs"}}
 {{with .Data}}
+{{with .Kills.Rows}}
+<section class="banner" aria-labelledby="kills-title">
+  <h2 id="kills-title" class="eyebrow">Kills that stand</h2>
+  <ul>{{range .}}<li><a href="{{.Href}}">A kill of {{template "kill-of" .Of}}</a> since <span class="mono">{{.At}}</span>{{if not .Finished}}, not finished yet{{end}}.</li>{{end}}</ul>
+  <p>The fiefs they reach stay stopped until you clear them.</p>
+</section>
+{{end}}
+{{if .Kills.Unread}}<p class="alert alert-warn" role="status">The core didn't say just now which kills stand. Reload the page to try again.</p>{{end}}
 {{if .Fiefs}}
 <p class="lede">Each fief is one agent's budget for one thesis, inside one account. Text in a frame is the agent's own.</p>
 <ul class="plain fiefs">

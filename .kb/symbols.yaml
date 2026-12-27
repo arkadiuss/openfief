@@ -371794,3 +371794,921 @@ symbols:
         target: TEST-views-kill-service
       - type: implements
         target: REQ-views-owner-kills
+  - id: SYM-m1-views-ui-kills-killof
+    title: killOf
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:22:34.139Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killof-href
+    title: killOf.Href
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:23:00.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killof-agent
+    title: killOf.Agent
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:23:27.545Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killof-sleeve
+    title: killOf.Sleeve
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:23:56.678Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killof-scope
+    title: killOf.scope
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:24:26.106Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killnamed
+    title: killNamed
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:24:59.125Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killwas
+    title: killWas
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:25:30.500Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killrow
+    title: killRow
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:26:06.175Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killsnow
+    title: killsNow
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:26:35.124Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killsnow-newestof
+    title: killsNow.newestOf
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:26:57.214Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreach
+    title: killReach
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:27:26.143Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreaches
+    title: killReaches
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:27:53.559Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreaches-byhand
+    title: killReaches.ByHand
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:28:15.735Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreaches-ownsales
+    title: killReaches.OwnSales
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:28:38.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreaches-reaches
+    title: killReaches.Reaches
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:29:06.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreaches-sameagent
+    title: killReaches.sameAgent
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:29:32.977Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killdata
+    title: killData
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:30:03.704Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killeddata
+    title: killedData
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:30:31.220Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killroutes
+    title: server.killRoutes
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:30:57.074Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killsstanding
+    title: server.killsStanding
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:31:23.084Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killedpath
+    title: killedPath
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:31:51.481Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killpreview
+    title: server.killPreview
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:32:12.771Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killreachof
+    title: killReachOf
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:32:32.946Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killstateword
+    title: killStateWord
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:32:56.374Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killorderwords
+    title: killOrderWords
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:33:18.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killpage
+    title: server.killPage
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:33:40.639Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killcrumbs
+    title: killCrumbs
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:34:04.496Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killchoice
+    title: killChoice
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:34:18.075Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-nopasskeyhere
+    title: server.noPasskeyHere
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:34:32.119Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killstart
+    title: killStart
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:34:46.397Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killend
+    title: killEnd
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:34:59.041Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killbegin
+    title: server.killBegin
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:35:14.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killfinish
+    title: server.killFinish
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:35:28.206Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killleadsto
+    title: killLeadsTo
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:35:43.307Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killrefusalof
+    title: killRefusalOf
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:35:59.484Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-killrefusalwords
+    title: killRefusalWords
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:36:12.701Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killrefused
+    title: server.killRefused
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:36:25.168Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killnumbered
+    title: server.killNumbered
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:36:37.791Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killedpage
+    title: server.killedPage
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:36:50.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-server-killclear
+    title: server.killClear
+    status: active
+    sourceFile: internal/views/ui/kills.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:37:02.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-kills
+      - type: implements
+        target: REQ-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills
+    title: fakeKills
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:37:18.584Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-listkills
+    title: fakeKills.ListKills
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:37:34.371Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-previewkill
+    title: fakeKills.PreviewKill
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:37:49.033Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-beginkill
+    title: fakeKills.BeginKill
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:38:06.423Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-kill
+    title: fakeKills.Kill
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:38:29.352Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-askkillclear
+    title: fakeKills.AskKillClear
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:38:51.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-admit
+    title: fakeKills.admit
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:39:14.134Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-called
+    title: fakeKills.called
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:39:37.373Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-refusal
+    title: fakeKills.refusal
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:39:59.915Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-stands
+    title: fakeKills.stands
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:40:29.751Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-killed
+    title: fakeKills.killed
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:41:07.050Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-fakekills-reached
+    title: fakeKills.reached
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:41:39.638Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-fakes-test-inkill
+    title: inKill
+    status: active
+    sourceFile: internal/views/ui/kills_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:42:05.656Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-killsharness
+    title: killsHarness
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:42:32.150Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-harness-ownerspage
+    title: harness.ownersPage
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:42:57.181Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-harness-signkill
+    title: harness.signKill
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:43:26.767Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-redirectof
+    title: redirectOf
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:43:50.527Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testthefiefspagesleadtokilling
+    title: TestTheFiefsPagesLeadToKilling
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:44:13.485Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testwithoutthekillsnothingoffersone
+    title: TestWithoutTheKillsNothingOffersOne
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:44:35.213Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testtheownerchooseswhattokill
+    title: TestTheOwnerChoosesWhatToKill
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:44:59.077Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testakillisconfirmedonitspage
+    title: TestAKillIsConfirmedOnItsPage
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:45:21.608Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testkillingneedsapasskeyfortheaddress
+    title: TestKillingNeedsAPasskeyForTheAddress
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:45:40.562Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testasignedkillleadstowhatcameofit
+    title: TestASignedKillLeadsToWhatCameOfIt
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:45:53.602Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testakillthatdoesntstandissaidplainly
+    title: TestAKillThatDoesntStandIsSaidPlainly
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:46:06.414Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testthekillsanswersayswhereitleads
+    title: TestTheKillsAnswerSaysWhereItLeads
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:46:21.035Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testarefusedkillstopsnothing
+    title: TestARefusedKillStopsNothing
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:46:34.622Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testtheowneraskstoclearakill
+    title: TestTheOwnerAsksToClearAKill
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:46:51.222Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testkillsaretheownersalone
+    title: TestKillsAreTheOwnersAlone
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:47:12.536Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills
+  - id: SYM-m1-views-ui-kills-test-testthenavigationmarksaccountsonakillspages
+    title: TestTheNavigationMarksAccountsOnAKillsPages
+    status: active
+    sourceFile: internal/views/ui/kills_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T22:47:42.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-kills

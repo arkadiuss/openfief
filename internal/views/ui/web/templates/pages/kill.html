@@ -1,0 +1,66 @@
+{{/* Where the owner kills agents (D-245, D-275): the choice, or one kill to confirm with a passkey. */}}
+{{define "scripts"}}
+<script src="/static/webauthn.js" defer></script>
+{{end}}
+{{define "page-head"}}
+{{template "breadcrumb" .Data.Crumbs}}
+<h1>{{.Title}}</h1>
+{{end}}
+{{define "content"}}
+{{with .Data}}
+{{if not .Of}}
+<p class="lede">A kill stops agents at once. It sells nothing. You see what it reaches, and confirm it with your passkey, on the next page.</p>
+{{if .Unread}}<p class="alert alert-warn" role="status">The core didn't say just now which agents there are. You can still kill every agent.</p>{{end}}
+{{with .Agents}}
+<section class="card" aria-labelledby="agents-title">
+  <h2 id="agents-title">One agent</h2>
+  <ul class="plain kill-choice">{{range .}}<li>{{template "shown-id" .ID}} <a class="button" href="{{.Href}}">Kill<span class="sr-only"> the agent {{template "kill-agent" .ID}}</span></a></li>{{end}}</ul>
+</section>
+{{end}}
+{{with .Sleeves}}
+<section class="card" aria-labelledby="sleeves-title">
+  <h2 id="sleeves-title">Every agent of one sleeve</h2>
+  <ul class="plain kill-choice">{{range .}}<li><bdi>{{.Name}}</bdi> <a class="button" href="{{.Href}}">Kill<span class="sr-only"> the agents of the sleeve <bdi>{{.Name}}</bdi></span></a></li>{{end}}</ul>
+</section>
+{{end}}
+<section class="card" aria-labelledby="everything-title">
+  <h2 id="everything-title">Everything</h2>
+  <p>Every agent of every sleeve{{if and (not .Unread) (not .Agents)}}. None has anything to stop now{{end}}.</p>
+  <div class="actions"><a class="button" href="/fiefs/kill?scope=everything">Kill every agent</a></div>
+</section>
+{{else}}
+{{if .NotRecorded}}<p class="alert alert-error" role="alert" data-kill-not-recorded><strong>The kill doesn't stand.</strong> OpenFief couldn't write it down. It cancelled the open orders it could, but your agents may go on and send new ones. Kill again: it takes your passkey once more.</p>
+{{else if .Unsure}}<p class="alert alert-warn" role="status" data-kill-unsure>OpenFief gave no answer to your kill, so nobody can say yet whether it ran. {{if .Stands}}A kill of this stands, as below.{{else}}{{if .StandsUnread}}Nor does it say which kills stand.{{else}}None stands by now.{{end}} Reload the page in a moment, or kill again: a second kill does no harm.{{end}}</p>{{end}}
+<section class="card kill" aria-labelledby="kill-title">
+  <h2 id="kill-title">Kill {{template "kill-of" .Of}}?</h2>
+  {{with .Stands}}<p class="alert alert-info" data-kill-stands>A kill of this <a href="{{.Href}}">stands already</a>, since <span class="mono">{{.At}}</span>.</p>{{end}}
+  {{if .Unread}}<p class="alert alert-warn" role="status">The core didn't say just now what this reaches. You can kill all the same.</p>
+  {{else if .Fiefs}}<p>It reaches {{.Reaches}}:</p>{{template "kill-fiefs" .Fiefs}}
+  {{else}}<p>No fief here has anything to stop now. The kill holds every fief of {{template "kill-of" .Of}} that comes, until you clear it.</p>{{end}}
+  <h3>What happens</h3>
+  <ul class="bullets">
+    <li>Each active fief is suspended: its agent can't trade and isn't woken.</li>
+    {{if .Trading}}<li>The open orders of these agents are cancelled at the broker.</li>{{end}}
+    <li>Orders and approvals that wait for you are ended.</li>
+    <li>Each fief keeps what it holds. Nothing is sold.</li>
+    {{if .OwnSales}}<li>A sale you ordered yourself stays open.</li>{{end}}
+  </ul>
+  {{if and (not .Unread) (not .Trading)}}{{template "kill-trading-off"}}{{end}}
+  <p>It stands until you clear it with your passkey. After that you approve each fief again.</p>
+  {{if .CantClear}}{{template "kill-cant-clear"}}{{end}}
+  {{if .NoPasskey}}
+  <p class="alert alert-warn" data-kill-no-passkey><strong>Killing needs a passkey for this address.</strong> Without one you can turn agents and models off in <a href="/settings/models">Settings</a>: then no agent is woken. Orders already open stay open, and an agent at work now may still send one. Cancel those at your broker.</p>
+  <div class="actions"><a class="button" href="/fiefs">Cancel</a></div>
+  {{else}}
+  <p>You confirm it with your passkey.</p>
+  <div class="actions">
+    <button type="button" class="danger" data-webauthn="kill" data-scope="{{.Of.Kind}}" data-id="{{.Of.ID}}" data-unsure="{{.Of.Href}}&amp;unsure">{{if .NotRecorded}}Kill again{{else if .Of.Agent}}Kill this agent{{else if .Of.Sleeve}}Kill this sleeve's agents{{else}}Kill every agent{{end}}</button>
+    <a class="button" href="/fiefs">Cancel</a>
+  </div>
+  <p class="alert alert-error" data-webauthn-error role="alert" hidden></p>
+  <noscript><p class="alert alert-warn">Killing takes a passkey, which needs JavaScript. Without it you can turn agents and models off in <a href="/settings/models">Settings</a>.</p></noscript>
+  {{end}}
+</section>
+{{end}}
+{{end}}
+{{end}}

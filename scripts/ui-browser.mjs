@@ -39,6 +39,8 @@
 // prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved; a new fief's page shows its thesis's text above the button.
 // The owner's fiefs (D-239): the Accounts page links to them, and the list and a fief's page can be read without JavaScript in both themes, at
 // 360 px and at desktop width, the meters drawn inside their track; a viewer's pages have no link and the pages are refused them.
+// The owner's kills (D-275): a fief's page leads to the page that confirms the kill of its agent, one passkey prompt kills, the page that follows
+// says what came of it, a cancelled prompt kills nothing, and an answer that is lost is said to be.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -90,6 +92,7 @@ const pages = {
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
   settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', 'approval-new-fief': '/inbox/approvals/00112233445566ee', 'approval-reapproval': '/inbox/approvals/00112233445566ff', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
   fiefs: '/fiefs', 'fief-active': '/fiefs/fief-active', 'fief-suspended': '/fiefs/fief-suspended', 'fief-proposed': '/fiefs/fief-proposed', 'fief-unreadable': '/fiefs/fief-unreadable', 'fief-revoked': '/fiefs/fief-revoked', 'fief-manual': '/fiefs/fief-manual',
+  'kill-choice': '/fiefs/kill', 'kill-agent': '/fiefs/kill?scope=agent&id=agent-forest', 'kill-everything': '/fiefs/kill?scope=everything',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
 const removedPages = ['/attention', '/tickers', '/assertions', '/price-checks', '/transfers'];
@@ -1298,9 +1301,43 @@ async function fiefs(browser) {
   await page.goto(base + '/test/sign-in-viewer', { waitUntil: 'networkidle' });
   await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
   check(await page.locator('a[href="/fiefs"]').count() === 0, "fiefs: a viewer's pages link to them");
-  for (const target of ['/fiefs', '/fiefs/fief-active']) {
+  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/kill']) {
     check((await page.goto(base + target)).status() === 403, `fiefs: a viewer is not refused ${target}`);
   }
+  await ctx.close();
+}
+
+// kills checks the owner's kills (D-275) at 360 px: a fief's page leads to the page that names the agent and what the kill reaches; opening it kills
+// nothing; a signature whose answer is lost opens the page again, which says that nobody knows; one passkey prompt kills, and the kill's page and the
+// list of the fiefs say that it stands.
+async function kills(browser) {
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
+  const page = await ctx.newPage();
+  const { cdp, authenticatorId } = await ownersAuthenticator(ctx, page);
+  const button = page.locator('[data-webauthn="kill"]');
+  await page.goto(base + '/fiefs/fief-active', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/kill?**'), page.click('text=Kill this agent')]);
+  check((await page.textContent('#kill-title')).includes('agent-forest') && (await page.textContent('main')).includes('Nothing is sold.'), 'kills: the page does not name the agent, or say that nothing is sold');
+  check(await page.locator('[data-kill-stands]').count() === 0, 'kills: opening the page killed the agent');
+  await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: false });
+  await button.click();
+  await page.locator('[data-webauthn-error]').waitFor({ state: 'visible', timeout: 90_000 });
+  check(page.url().includes('/fiefs/kill?'), `kills: a prompt that failed leads to ${page.url()}`);
+  await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: true });
+  await page.route('**/sign/finish', (route) => route.abort());
+  await Promise.all([page.waitForURL('**/fiefs/kill?**&unsure'), button.click()]);
+  check(await page.locator('[data-kill-unsure]').isVisible() && await page.locator('[data-kill-stands]').count() === 0, 'kills: a signature nobody answered does not say that its outcome is unknown');
+  check(await sideways(page) <= 0, 'kills: the page of a lost answer scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-kill-unsure.png'), fullPage: true });
+  await page.unroute('**/sign/finish');
+  await Promise.all([page.waitForURL('**/fiefs/kills/*'), button.click()]);
+  check((await page.textContent('#killed-title')).includes('agent-forest'), 'kills: the page of the kill does not name the agent');
+  check(await sideways(page) <= 0, 'kills: the page of a kill scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-killed.png'), fullPage: true });
+  await page.goto(base + '/fiefs', { waitUntil: 'networkidle' });
+  check((await page.textContent('.banner')).includes('agent-forest'), 'kills: the list of the fiefs does not say that a kill stands');
+  check(await sideways(page) <= 0, 'kills: the list of the fiefs with a kill scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fiefs-killed.png'), fullPage: true });
   await ctx.close();
 }
 
@@ -1550,6 +1587,7 @@ try {
   await addPasskey(browser);
   await approvals(browser);
   await fiefs(browser);
+  await kills(browser);
   await returnAfterLogin(browser);
   await people(browser);
   await auditLog(browser);

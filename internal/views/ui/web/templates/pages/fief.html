@@ -1,4 +1,4 @@
-{{/* A fief's page (D-235 to D-250). It only reads; a place for the owner's actions stays free beside the title. */}}
+{{/* A fief's page (D-235 to D-250). It only reads; beside the title is the way to the page that kills its agent. */}}
 {{define "page-head"}}
 {{with .Data}}
 {{template "breadcrumb" .Crumbs}}
@@ -8,6 +8,7 @@
     <p class="pills head-pills"><span class="pill {{.State.Pill}}">{{.State.Label}}</span>{{with .Mode.Label}}<span class="pill pill-neutral">{{.}}</span>{{end}}{{if .HandedOver}}<span class="pill pill-neutral">Handed over</span>{{end}}</p>
     <p class="muted">{{.State.Says}}{{with .Since}} Since <span class="mono">{{.}}</span>.{{end}}{{with .HandedOver}} Its account took over what it held on <span class="mono">{{.}}</span>.{{end}}</p>
   </div>
+  {{with .Kill}}<div class="actions"><a class="button" href="{{.}}">Kill this agent</a></div>{{end}}
 </div>
 {{end}}
 {{end}}

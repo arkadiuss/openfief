@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae6f7c08b954
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killreachof
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:32:48.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cde6bf77e47
+  - type: implements
+    from: SYM-m1-views-ui-kills-killreachof
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:32:48.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9104a359c5

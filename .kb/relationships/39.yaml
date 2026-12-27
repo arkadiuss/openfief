@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f9a90328cdb
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killrow
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:26:28.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a013b8ab7ddb
+  - type: implements
+    from: SYM-m1-views-ui-kills-killrow
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:26:28.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b950d6d0407

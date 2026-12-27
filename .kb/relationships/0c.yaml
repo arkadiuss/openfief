@@ -1476,3 +1476,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2903606eeedc
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killstart
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:34:55.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df5bd0bb68e0
+  - type: implements
+    from: SYM-m1-views-ui-kills-killstart
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:34:55.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d1f63a2221
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-test-testkillsaretheownersalone
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:47:32.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-779ad7cbcfbe

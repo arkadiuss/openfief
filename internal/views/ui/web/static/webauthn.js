@@ -168,6 +168,28 @@
     window.location.assign(done.redirect);
   }
 
+  // kill has a passkey sign the kill the page shows, which the core then does at
+  // once (D-275). When no answer comes to the signature, or one that says
+  // nothing, the kill may have run all the same: the page opens again and says so.
+  async function kill(button) {
+    const scope = { scope: button.dataset.scope, id: button.dataset.id };
+    const begin = await postJSON('/fiefs/kill/sign/begin', scope);
+    const credential = await assertion(begin.options);
+    let done;
+    try {
+      done = await postJSON('/fiefs/kill/sign/finish', { ...scope, ceremonyId: begin.ceremonyId, credential: credential });
+    } catch (err) {
+      if (err.answered) {
+        throw err;
+      }
+      done = {};
+    }
+    if (!done || typeof done.redirect !== 'string' || !done.redirect) {
+      done = { redirect: button.dataset.unsure };
+    }
+    window.location.assign(done.redirect);
+  }
+
   // retry confirms with a passkey, then posts the action the core refused
   // for want of a passkey check again, as it was.
   async function retry(button) {
@@ -187,6 +209,8 @@
         return confirmEnrollment();
       case 'approve':
         return approve(button);
+      case 'kill':
+        return kill(button);
       case 'sign':
         return sign(button);
       default:

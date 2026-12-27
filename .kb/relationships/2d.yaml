@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1a51669e317
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killstateword
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:33:13.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e23799094d
+  - type: implements
+    from: SYM-m1-views-ui-kills-killstateword
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:33:13.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cafddcf92985
