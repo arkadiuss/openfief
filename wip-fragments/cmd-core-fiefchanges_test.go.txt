@@ -1,0 +1,72 @@
+package main
+
+import (
+	"errors"
+	"maps"
+	"slices"
+	"testing"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
+	"github.com/arkadiuss/openfief/internal/views"
+	"github.com/arkadiuss/openfief/internal/views/app/fiefchange"
+)
+
+// newFiefID is the ID of a fief the owner proposes from a page.
+const newFiefID = "00000000000000000000000000000f1e"
+
+// TestAFiefIsNeverProposedWithoutAKill puts a core together that lets the owner propose a fief and has
+// nothing that kills: it doesn't start.
+func TestAFiefIsNeverProposedWithoutAKill(t *testing.T) {
+	t.Parallel()
+	c := &core{trading: &trading{asking: &fiefsapp.Asking{}}}
+	if _, err := withFiefChanges(c, &serveConfig{}, nil, nil, quiet()); !errors.Is(err, errNoKills) {
+		t.Errorf("withFiefChanges: %v, want %v", err, errNoKills)
+	}
+}
+
+// changes returns what the owner changes the world's fiefs through.
+func (w *fiefApprovalWorld) changes() *fiefChanges {
+	db := joined(w.pool)
+	return &fiefChanges{
+		signer: w.auth, asking: w.served.asking, trading: &trading{fiefs: w.fiefs, ledger: w.ledger}, theses: w.theses, log: quiet(),
+		choices: &fiefChoices{fiefs: fiefspg.New(db), orders: executionpg.New(db)},
+	}
+}
+
+// asked are rules as the owner's page sends them, with what the test changes.
+func (w *fiefApprovalWorld) asked(t *testing.T, change func(*views.FiefRules)) *views.FiefRules {
+	t.Helper()
+	out := rulesView(w.rules(t, func(*fiefs.RuleSpec) {}))
+	change(out)
+	return out
+}
+
+// conditions are the owner's terms for a new fief, with what the test changes.
+func (w *fiefApprovalWorld) conditions(t *testing.T, change func(*views.FiefConditions)) *views.FiefConditions {
+	t.Helper()
+	out := &views.FiefConditions{
+		Account: "account-1", Mode: string(fiefs.ModeApproveEach), Rules: *w.asked(t, func(*views.FiefRules) {}),
+		Settings: views.FiefSettings{Gains: string(fiefs.GainsSweep), DrawdownLimit: kernel.NewDecimal(20, 0)},
+	}
+	change(out)
+	return out
+}
+
+func wantRefusedBy(t *testing.T, what string, err error, rule string) {
+	t.Helper()
+	var by *fiefchange.RefusedError
+	if !errors.As(err, &by) || by.Rule != rule {
+		t.Errorf("%s: %v, want it refused by %s", what, err, rule)
+	}
+}
+
+
+// ---- lost: the other tests ----

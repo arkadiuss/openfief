@@ -34,7 +34,7 @@ func TestVerifyRevocation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("FinishRevocation: %v", err)
 	}
-	if err := webauthn.VerifyRevocation(&order, &sig); err != nil {
+	if err = webauthn.VerifyRevocation(&order, &sig); err != nil {
 		t.Fatalf("VerifyRevocation: %v", err)
 	}
 	other, err := identity.ParseOrigin("https://other.example.com")
