@@ -9,6 +9,8 @@
 # - TEST_PG_PACKAGES set (space-separated import paths): test only those, instead of every postgres package, as
 #   task test:race does with -race.
 # Extra arguments go to go test, e.g. task test:pg -- -run TestAppend -v
+# A package may take 16 minutes, unless an extra -timeout says otherwise. cmd/core takes 5 to 7 on CI's machines, and
+# a slow one ran past go test's own limit of 10 with nothing stuck. CI ends the job itself at 20.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,7 +28,7 @@ fi
 
 if [ -n "${OPENFIEF_PG_DSN:-}" ]; then
   echo "test:pg: using OPENFIEF_PG_DSN"
-  exec go test -count=1 "$@" "${pkgs[@]}"
+  exec go test -count=1 -timeout 16m "$@" "${pkgs[@]}"
 fi
 
 bindir=""
@@ -52,4 +54,4 @@ trap '"${as_pg[@]}" "${bindir}pg_ctl" -D "$dir/data" -m immediate stop >/dev/nul
   -o "-k $dir -c listen_addresses='' -c fsync=off -c synchronous_commit=off -c full_page_writes=off" start >/dev/null
 echo "test:pg: started $("${bindir}postgres" --version) in $dir"
 
-OPENFIEF_PG_DSN="host=$dir user=openfief dbname=postgres sslmode=disable" go test -count=1 "$@" "${pkgs[@]}"
+OPENFIEF_PG_DSN="host=$dir user=openfief dbname=postgres sslmode=disable" go test -count=1 -timeout 16m "$@" "${pkgs[@]}"
