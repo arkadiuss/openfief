@@ -147,7 +147,7 @@ func (a *authority) wantStoppedAfter(t *testing.T, scope fiefsapp.Scope) {
 	a.before(t, f)
 	var kill error
 	err := f.holding(t, a.event, func(ctx context.Context) error { return a.do(ctx, t, f) }, func(ctx context.Context) {
-		if _, kill = f.ledger.Kill(ctx, scope, ownerSessionID); kill != nil {
+		if _, kill = ownerKills(ctx, f.ledger, scope); kill != nil {
 			// A slow machine held the change longer than the kill waits.
 			kill = f.resume(ctx)
 		}
@@ -174,7 +174,7 @@ func (a *authority) wantRefusedByTheRecord(t *testing.T, scope fiefsapp.Scope) {
 			t.Errorf("the fief is %s already, so its state may have refused it", got)
 		}
 	}
-	_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, scope)
 	noErr(t, "killing", err)
 	f.wantKilled(t)
 }
@@ -275,7 +275,7 @@ func TestKillStandsUntilTheOwnerClearsIt(t *testing.T) {
 			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 			f.propose(t, "fief-2", "5000")
 			for range 2 {
-				_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+				_, err := ownerKills(t.Context(), f.ledger, scope)
 				noErr(t, "killing", err)
 			}
 			for name, err := range map[string]error{
@@ -339,7 +339,7 @@ func TestOverlappingKillsAreIndependent(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	for _, scope := range killScopes() {
-		_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+		_, err := ownerKills(t.Context(), f.ledger, scope)
 		noErr(t, "killing", err)
 	}
 	reapprove := authorities()["reapprove"].do
@@ -354,7 +354,7 @@ func TestOverlappingKillsAreIndependent(t *testing.T) {
 	}
 	noErr(t, "reapproving with none left", reapprove(t.Context(), t, f))
 	both := fiefsapp.Scope{Agent: "agent-1", Sleeve: "sleeve-1"}
-	_, killed := f.ledger.Kill(t.Context(), both, ownerSessionID)
+	_, killed := ownerKills(t.Context(), f.ledger, both)
 	if cleared := f.clear(t, both, newApproval()); !errors.Is(killed, fiefsapp.ErrInvalidScope) || !errors.Is(cleared, fiefsapp.ErrInvalidScope) {
 		t.Errorf("a kill of an agent and a sleeve: %v, clearing it: %v, want ErrInvalidScope", killed, cleared)
 	}
@@ -370,7 +370,7 @@ func TestOwnersSaleWorksUnderAKill(t *testing.T) {
 			f := newLedgerFixture(t)
 			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 			f.buy(t, "fief-1", "buy-1", 2)
-			_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+			_, err := ownerKills(t.Context(), f.ledger, scope)
 			noErr(t, "killing", err)
 			for _, i := range f.sellAll(t, 1) {
 				_, err = f.ledger.Accept(t.Context(), i.ID, orderOf(&i))
@@ -411,7 +411,7 @@ func (f *ledgerFixture) wantNoneAfterFailures(t *testing.T, scope fiefsapp.Scope
 	kill := func(fails string) {
 		t.Helper()
 		f.outbox.fails = fails
-		if _, err := f.ledger.Kill(t.Context(), scope, ownerSessionID); !errors.Is(err, errOutboxDown) {
+		if _, err := ownerKills(t.Context(), f.ledger, scope); !errors.Is(err, errOutboxDown) {
 			t.Errorf("killing without %s: %v, want errOutboxDown", fails, err)
 		}
 		f.outbox.fails = ""
@@ -428,7 +428,7 @@ func (f *ledgerFixture) wantNoneAfterFailures(t *testing.T, scope fiefsapp.Scope
 	}
 	f.resumeAndReapprove(t, scope)
 	f.exec(t, "ALTER TABLE fiefs.kill ADD CONSTRAINT none CHECK (scope = 'none') NOT VALID")
-	if out, err := f.ledger.Kill(t.Context(), scope, ownerSessionID); err == nil || out["fief-1"].Fief != fiefs.StateSuspended {
+	if out, err := ownerKills(t.Context(), f.ledger, scope); err == nil || out["fief-1"].Fief != fiefs.StateSuspended {
 		t.Errorf("a kill that couldn't be recorded: %v, and left %+v, want an error and the fief suspended", err, out["fief-1"])
 	}
 }
@@ -479,7 +479,7 @@ func TestKillListsEveryOpenOrder(t *testing.T) {
 			f.route(t, "fief-1", "buy-2", execution.SideBuy, 1)
 			f.byHand = true
 			f.exec(t, tt.do...)
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+			out, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 			noErr(t, "killing", err)
 			if diff := cmp.Diff(tt.want, out["fief-1"].OpenOrders); diff != "" {
 				t.Errorf("the open orders (-want +got):\n%s", diff)

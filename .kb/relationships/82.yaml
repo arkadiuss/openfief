@@ -1798,3 +1798,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e978f7016ba
+  - type: covered_by
+    from: SYM-m1-execution-app-killsonly-newkillsonly
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:58:41.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d29a9ebbb6f
+  - type: implements
+    from: SYM-m1-execution-app-killsonly-newkillsonly
+    to: REQ-execution-kill-trading-off
+    created_at: 2026-12-26T18:58:41.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b69d0fce664
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-server-killbegin
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:35:23.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cf42b310e53
+  - type: implements
+    from: SYM-m1-views-ui-kills-server-killbegin
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:35:23.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fd07ddbeff3
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-fakes-test-fakekills-reached
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:41:57.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14d254fa7330

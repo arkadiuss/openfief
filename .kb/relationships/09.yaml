@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b122b229f4e1
+  - type: executable_for
+    from: SYM-m1-fiefs-app-signedkills-test-signedkill
+    to: TEST-fiefs-signed-kill
+    created_at: 2026-12-26T19:01:29.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20a17933316d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-getoutcome
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:13:56.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c5801f83ed4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-getoutcome
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:13:56.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30a74f43f01d

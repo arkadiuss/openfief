@@ -1777,3 +1777,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a83a9201c185
+  - type: covered_by
+    from: SYM-m1-views-kill-killoutcome
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:27:29.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c9f65759287
+  - type: implements
+    from: SYM-m1-views-kill-killoutcome
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:27:29.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16a64d9ddcfd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefusalreason-type
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:32:28.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff9baa3fcbc7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefusalreason-type
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:32:28.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e93880f92673
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-x
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:25:23.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd9624b973fb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-x
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:25:23.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fb8d6e151ed

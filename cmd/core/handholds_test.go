@@ -161,8 +161,8 @@ func TestAnswerAfterTheIntentEnded(t *testing.T) {
 			return err //nolint:wrapcheck // the test reads the use case's own error
 		},
 		"a kill": func(f *handFixture) error {
-			_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
-			return err //nolint:wrapcheck // the test reads the use case's own error
+			_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
+			return err
 		},
 	} {
 		t.Run(name, func(t *testing.T) {

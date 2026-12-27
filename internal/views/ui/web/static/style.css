@@ -576,3 +576,8 @@ textarea {
 .part-next { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .part-next a { display: inline-flex; align-items: center; min-height: 44px; }
 .fiefs .facts { margin-top: var(--space-3); }
+
+/* The agents and sleeves there are to kill: the name, then its button at the end of the row. */
+.kill-choice > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.kill-choice > li:last-child { border-bottom: 0; }
+.kill .bullets { margin-bottom: var(--space-4); }

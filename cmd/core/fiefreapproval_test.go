@@ -536,7 +536,7 @@ func TestReapprovalAsksForTheKillsFirst(t *testing.T) {
 	noErr(t, "reading the kills", err)
 	var killed, asked error
 	var both sync.WaitGroup
-	both.Go(func() { _, killed = w.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID) })
+	both.Go(func() { _, killed = ownerKills(t.Context(), w.ledger, fiefsapp.Scope{}) })
 	w.until(t, fmt.Sprintf(waiting, 1))
 	both.Go(func() { _, asked = askAgain(&fiefsapp.ReapprovalTerms{})(t, w) })
 	w.until(t, fmt.Sprintf(waiting, 2))

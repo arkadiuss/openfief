@@ -1497,3 +1497,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6e68b41d2d2
+  - type: covered_by
+    from: SYM-m1-identity-webauthn-approval-finishevidence
+    to: TEST-identity-kill-evidence
+    created_at: 2026-12-26T19:14:14.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f33ecac804a
+  - type: implements
+    from: SYM-m1-identity-webauthn-approval-finishevidence
+    to: REQ-identity-kill-signature
+    created_at: 2026-12-26T19:14:14.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5584002f6d0e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsresponse
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:40:37.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d215c92d640f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsresponse
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:40:37.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62db5045aba3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-previewkillrequest-getsessiontoken
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:50:09.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35da63a61ff2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-previewkillrequest-getsessiontoken
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:50:09.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db72f42a439d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefused
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:22:57.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0339d6f7bb89
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefused
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:22:57.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2903606eeedc
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killstart
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:34:55.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df5bd0bb68e0
+  - type: implements
+    from: SYM-m1-views-ui-kills-killstart
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:34:55.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d1f63a2221
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-test-testkillsaretheownersalone
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:47:32.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-779ad7cbcfbe
+  - type: executable_for
+    from: SYM-m1-cmd-core-killsintime-test-timedbroker-cancel
+    to: TEST-core-kills-in-time
+    created_at: 2026-12-27T00:22:23.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1e566c7f76d

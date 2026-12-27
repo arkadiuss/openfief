@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dca3dd1f37bc
+  - type: covered_by
+    from: SYM-m1-views-app-killing-killing-kills-checkowner
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:18:06.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a74343537e52
+  - type: implements
+    from: SYM-m1-views-app-killing-killing-kills-checkowner
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:18:06.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20b05db7d61e

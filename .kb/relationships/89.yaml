@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5c309c3ca5c
+  - type: executable_for
+    from: SYM-m1-identity-webauthn-kill-test-testverifykill
+    to: TEST-identity-kill-evidence
+    created_at: 2026-12-26T19:15:18.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c5468df447f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-unimplementedkillservicehandler-previewkill
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:28:27.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29217e75d789
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-unimplementedkillservicehandler-previewkill
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:28:28.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38239fc9f8e9

@@ -1,0 +1,9 @@
+{{/* What a kill stops (D-245). An agent's ID stands in the middle of a sentence here, so it has no frame: it is kept apart by its direction, with a sign for a hidden character. */}}
+{{define "kill-agent"}}<bdi class="mono ident">{{template "shown-parts" shownID .}}</bdi>{{end}}
+{{define "kill-of"}}{{if .Agent}}the agent {{template "kill-agent" .ID}}{{else if .Sleeve}}every agent of the sleeve <bdi>{{.Name}}</bdi>{{else if .Kind}}every agent{{else}}something this UI doesn't know{{end}}{{end}}
+
+{{/* The fiefs a kill reaches or left something open in, each with its state and its open orders. */}}
+{{define "kill-fiefs"}}<ul class="bullets">{{range .}}<li><a href="{{.Href}}">A fief{{with .Sleeve}} in the sleeve <bdi>{{.}}</bdi>{{end}}</a>{{with .Agent}} of {{template "kill-agent" .}}{{end}}: {{.Is}}.{{if .ByHand}} Its account has no trading connection, so cancel its orders at your broker yourself.{{end}}</li>{{end}}</ul>{{end}}
+
+{{define "kill-trading-off"}}<p class="alert alert-warn" data-kill-trading-off>Trading is off, so OpenFief can't cancel anything at the broker. Cancel open orders there.</p>{{end}}
+{{define "kill-cant-clear"}}<p class="alert alert-warn" data-kill-cant-clear>This version of OpenFief can't clear a kill yet. What you kill stays stopped until an update can.</p>{{end}}

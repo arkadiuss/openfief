@@ -384,7 +384,7 @@ func TestKillWaitsForNoFlood(t *testing.T) {
 			f.fillsTables(t, tt.stored)
 			stop := f.floods(t, submitters, tt.change)
 			begun := time.Now()
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+			out, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 			took := time.Since(begun)
 			sent := stop()
 			noErr(t, "killing", err)

@@ -2155,3 +2155,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b889d464223b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearresponse-descriptor
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:22:27.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f997fd055a6c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearresponse-descriptor
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:22:27.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-277b360df30d

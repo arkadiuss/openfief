@@ -103,7 +103,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.buy(t, "fief-1", "buy-1", 10)
 	f.place(t, "fief-1", "buy-2", execution.SideBuy, 5)
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-2"})
 	noErr(t, "killing another agent", err)
 
 	names, err := fiefNames{}.Get(t.Context(), fiefThesis)
@@ -208,7 +208,7 @@ func TestAKillHoldsNoFiefThatIsOver(t *testing.T) {
 	noErr(t, "handing over", second(f.ledger.HandOver(ctx, "handed-over")))
 	f.propose(t, "closed", "1000")
 	noErr(t, "rejecting", f.fiefs.Reject(ctx, "closed", ownerSessionID))
-	noErr(t, "killing everything", second(f.ledger.Kill(ctx, fiefsapp.Scope{}, ownerSessionID)))
+	noErr(t, "killing everything", second(ownerKills(ctx, f.ledger, fiefsapp.Scope{})))
 	got, err := f.pages().List(ctx, "", 10)
 	noErr(t, "listing", err)
 	kills := map[string]int{}
@@ -340,7 +340,7 @@ func TestAFiefsHistoryHasEveryChangeOfState(t *testing.T) {
 	f.propose(t, "fief-1", "5000")
 	f.later()
 	step("approving", f.fiefs.ApproveWithRules(ctx, "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
-	step("killing", second(f.ledger.Kill(ctx, agent, ownerSessionID)))
+	step("killing", second(ownerKills(ctx, f.ledger, agent)))
 	step("clearing", f.clear(t, agent, newApproval()))
 	step("approving again", f.fiefs.ApproveWithRules(ctx, "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
 	step("activating", f.fiefs.Activate(ctx, "fief-1"))

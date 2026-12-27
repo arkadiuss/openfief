@@ -1735,3 +1735,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e492d6850a5
+  - type: executable_for
+    from: SYM-m1-identity-app-killsignature-test-testasignedkillistheonethatwasasked
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:06:56.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e700f417fd
+  - type: executable_for
+    from: SYM-m1-identity-kill-test-testkillorderrefused
+    to: TEST-identity-kill-order
+    created_at: 2026-12-26T19:12:01.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0e8f5284088
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill-descriptor
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:45:39.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a9ea0270c76
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill-descriptor
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:45:39.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c14ed8fbba3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefused-protomessage
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:23:37.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fbdedc1e8da
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefused-protomessage
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:23:37.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-629f55a831c7
+  - type: executable_for
+    from: SYM-m1-views-ui-kills-test-testtheowneraskstoclearakill
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:47:05.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3e077becc80

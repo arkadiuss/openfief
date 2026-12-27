@@ -49,7 +49,7 @@ func startsAFief(t *testing.T) *builtTrading {
 	b := buildTradingOn(t)
 	b.loads(t)
 	noErr(t, "saving the thesis", thesispg.New(joined(b.pool)).Save(t.Context(), fiefThesis, 0, time.Now(), draftSaying(t, "Demand lasts."), nil))
-	b.opens(t, "fief-1", demoBank(t))
+	b.opens(t, demoBank(t))
 	return b
 }
 

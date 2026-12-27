@@ -262,7 +262,7 @@ func TestNoActivationWithoutApprovedRules(t *testing.T) {
 
 	f.approved(t, "fief-2", "agent-2", "sleeve-1")
 	scope := fiefsapp.Scope{Agent: "agent-2"}
-	_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, scope)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	noErr(t, "approving afresh without rules", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeDraftOnly)))

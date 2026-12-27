@@ -68,7 +68,7 @@ func TestTheCoreRepairsWhatSpiceDBLacks(t *testing.T) {
 	t.Parallel()
 	b := buildTradingOn(t)
 	b.loads(t)
-	b.opens(t, "fief-1", demoBank(t))
+	b.opens(t, demoBank(t))
 	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
 	defer cancel()
 	noErr(t, "repairing", b.access.fiefs.repair(ctx, b.access.authorization))

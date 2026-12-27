@@ -345,11 +345,11 @@ func (s *clockedStore) PassBarrier(ctx context.Context, scope fiefsapp.Scope) er
 }
 
 // RecordKill records a kill, unless the test has it fail.
-func (s *clockedStore) RecordKill(ctx context.Context, scope fiefsapp.Scope) (fiefsapp.KillID, error) {
+func (s *clockedStore) RecordKill(ctx context.Context, k *fiefsapp.SignedKill) (fiefsapp.KillID, bool, error) {
 	if s.refusing != nil {
-		return 0, s.refusing
+		return 0, false, s.refusing
 	}
-	return s.Store.RecordKill(ctx, scope) //nolint:wrapcheck // the store's own error
+	return s.Store.RecordKill(ctx, k) //nolint:wrapcheck // the store's own error
 }
 
 // Lock locks a fief, and lets the test act before.
@@ -913,7 +913,7 @@ func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 			f.sources.down = down
 			_, err := f.fill(t, i, f.fillOf(t, "exec-1", 1))
 			noErr(t, "filling", err)
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Sleeve: "sleeve-1"}, ownerSessionID)
+			out, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Sleeve: "sleeve-1"})
 			noErr(t, "killing", err)
 			want := map[fiefs.ID]executionapp.Outcome{"fief-1": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{waiting.ID}, OpenOrders: executionapp.OpenOrders{
 				Cancel: []executionapp.OpenOrder{{Intent: i, Broker: "order-buy-1", Account: "account-1"}},
@@ -960,7 +960,7 @@ func TestSuspendedFiefIsReapproved(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
-	_, err = f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err = ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	if got := f.get(t, "fief-1").Fief.Suspension; got != fiefs.SuspensionDrawdownLimit {
 		t.Errorf("a kill changed the suspension's cause to %s", got)

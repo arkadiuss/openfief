@@ -211,6 +211,8 @@ func TestALapsedApprovalIsClosedWithTradingOff(t *testing.T) {
 	ctx, stop := context.WithCancel(t.Context())
 	defer stop()
 	c := &core{deps: &connectorDeps{outbox: changes, now: time.Now}}
+	c.kills, err = newKillSwitch(f.pool, &serveConfig{}, nil, changes, &c.access, nil, time.Now, quiet())
+	noErr(t, "the kills", err)
 	c.startTrading(ctx, f.pool, quiet())
 	f.until(t, "SELECT count(*) < 2 FROM fiefs.fief WHERE state = 'approved'")
 	stop()

@@ -1,0 +1,15 @@
+{{/* A kill that stands while the core can't say yet what it did (D-275). */}}
+{{define "page-head"}}
+{{template "breadcrumb" .Data.Crumbs}}
+<h1>{{.Title}}</h1>
+{{end}}
+{{define "content"}}
+{{with .Data}}
+<section class="card kill" aria-labelledby="ran-title" data-kill-ran>
+  <h2 id="ran-title">You killed {{template "kill-of" .Of}}</h2>
+  <p><strong>The kill stands.</strong> No fief it reaches can go on until you clear it. Nothing was sold.</p>
+  <p class="alert alert-warn" role="status">OpenFief can't say yet whether every fief is stopped and which orders are still open. It goes on by itself. Look again in a moment.</p>
+  <div class="actions"><a class="button primary" href="{{.Again}}">Look again</a><a class="button" href="/fiefs">Go to the fiefs</a></div>
+</section>
+{{end}}
+{{end}}

@@ -390,7 +390,7 @@ func TestKillCancelsAtTheSimulatedBroker(t *testing.T) {
 				s.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
 				s.run(t)
 				s.lossy.FaultNextCancel(fault)
-				if _, err := s.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID); err != nil && !errors.Is(err, brokertest.ErrLost) {
+				if _, err := ownerKills(t.Context(), s.gateway, fiefsapp.Scope{Agent: "agent-1"}); err != nil && !errors.Is(err, brokertest.ErrLost) {
 					t.Fatalf("the kill: %v", err)
 				}
 				s.settled(t)
@@ -415,7 +415,7 @@ func TestKillCancelsWithoutPrices(t *testing.T) {
 		s.run(t)
 		s.clock.pass(24 * time.Hour)
 		s.closes.down.Store(true)
-		if _, err := s.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID); err != nil && !errors.Is(err, errNoPrices) {
+		if _, err := ownerKills(t.Context(), s.gateway, fiefsapp.Scope{Agent: "agent-1"}); err != nil && !errors.Is(err, errNoPrices) {
 			t.Fatalf("the kill: %v", err)
 		}
 		s.closes.down.Store(false)

@@ -279,7 +279,7 @@ func TestMarkedOrderWaitsForItsTransaction(t *testing.T) {
 	if diff := cmp.Diff([]execution.IntentID{"waits"}, out.Released); diff != "" {
 		t.Errorf("the suspension released (-want +got):\n%s", diff)
 	}
-	_, err = f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
+	_, err = ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
 	noErr(t, "killing", err)
 	f.want(t, "buy-1", "routed")
 	f.at = f.at.AddDate(0, 2, 0)

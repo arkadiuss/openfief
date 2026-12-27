@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a806a403e7d3
+  - type: covered_by
+    from: SYM-m1-cmd-core-kills-killswitch-standing
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:53:42.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b697d339f4d1
+  - type: implements
+    from: SYM-m1-cmd-core-kills-killswitch-standing
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T18:53:42.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55913ffeebf2
+  - type: covered_by
+    from: SYM-kill-service-connect-kill-service-client
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T21:19:26.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f4a0c46b480
+  - type: implements
+    from: SYM-kill-service-connect-kill-service-client
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T21:19:26.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e8ec8596503

@@ -1812,3 +1812,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d48f07e5dda
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-signedkill
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T19:05:44.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b9ed2386bd2
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-signedkill
+    to: REQ-fiefs-kill-signed
+    created_at: 2026-12-26T19:05:44.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c68f9a6ecbe7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearrequest-protoreflect
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:19:21.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0e755f2c9b2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearrequest-protoreflect
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:19:21.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7176dcd42e17
+  - type: covered_by
+    from: SYM-m1-views-ui-kills-killreaches-ownsales
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:28:56.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-218dec480232
+  - type: implements
+    from: SYM-m1-views-ui-kills-killreaches-ownsales
+    to: REQ-ui-owner-kills
+    created_at: 2026-12-26T22:28:56.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5d05f0e828e

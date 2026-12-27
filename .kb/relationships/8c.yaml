@@ -1847,3 +1847,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e02553bb395
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killscope-reset
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:33:35.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f523dbce213e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killscope-reset
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:33:35.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f42b37c7e671
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-reset
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:37:40.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe3f132ca7f5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-reset
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:37:40.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa57c138e0fb

@@ -1679,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3f21a5c0f7e
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownerkills-test-killer
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-26T17:58:06.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38dae1295ccf

@@ -1777,3 +1777,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e41360495ee
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-previewkillresponse-reset
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:50:55.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fa5c5a96a9f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-previewkillresponse-reset
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:50:55.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-483b8aa63ee2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillresponse
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:04:01.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6aca0aa2db1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillresponse
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:04:02.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-046f2967ac0e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-unimplementedkillservicehandler-askkillclear
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:29:08.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a59acd25706e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-unimplementedkillservicehandler-askkillclear
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:29:08.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-322fb5c3b2e2
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-killwitheveryconnectionheld
+    to: TEST-core-owner-kills
+    created_at: 2026-12-27T00:21:34.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c251988064f1

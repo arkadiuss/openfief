@@ -173,7 +173,7 @@ func TestAFiefThatCantBeReadHasItsKills(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "1000", fiefs.ModeAutotrade)
 	for _, s := range []fiefsapp.Scope{{}, {Agent: "agent-7"}, {Sleeve: "sleeve-7"}} {
-		_, err := f.ledger.Kill(t.Context(), s, ownerSessionID)
+		_, err := ownerKills(t.Context(), f.ledger, s)
 		noErr(t, "killing", err)
 	}
 	f.exec(t, "UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
@@ -502,7 +502,7 @@ func TestAnOpenItemOfTheInboxWaitsOnItsFiefsPage(t *testing.T) {
 	pages := f.pages()
 	pages.inbox = attentionpg.New(joined(f.pool))
 	scope := fiefsapp.Scope{Agent: "agent-1"}
-	_, err := f.replica.ledger.Kill(t.Context(), scope, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.replica.ledger, scope)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.replica.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
 	noErr(t, "approving again", f.approveAgain(t, "fief-2"))

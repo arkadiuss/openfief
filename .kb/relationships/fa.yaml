@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e05cfe237093
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-testakillgoesonwithoutthedatabase
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:51:02.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b81eb1ecf353

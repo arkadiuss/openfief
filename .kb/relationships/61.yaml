@@ -1721,3 +1721,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa99777e3935
+  - type: covered_by
+    from: SYM-m1-views-connectapi-kills-killservice-askkillclear
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:23:36.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d93c74ab60f
+  - type: implements
+    from: SYM-m1-views-connectapi-kills-killservice-askkillclear
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:23:36.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a880641b1f02
+  - type: verified_by
+    from: SCEN-ui-owner-kills
+    to: TEST-ui-owner-kills
+    created_at: 2026-12-26T22:22:10.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1150fbe7b27b

@@ -49,6 +49,9 @@ type builtTrading struct {
 	owner  *signingOwner
 	// asking is what the owner's pages will call.
 	asking *fiefsapp.Asking
+	// cfg and changes are what it was built with.
+	cfg     *serveConfig
+	changes *outbox
 }
 
 // buildTradingOn makes the parts over a database without the demo's marker.
@@ -67,7 +70,7 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{
+	b := &builtTrading{cfg: cfg, changes: entries, pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{
 		Instance: "agent-1", UID: "uid-one", Running: "registry.example/agent:1", CreatedAt: time.Now().UTC().Truncate(time.Second),
 	}}}}
 	b.access = &access{
@@ -178,9 +181,10 @@ func dateOf(t *testing.T, at time.Time) kernel.Date {
 	return d
 }
 
-// opens has the owner give an agent 5,000 PLN to buy and sell in with.
-func (b *builtTrading) opens(t *testing.T, id fiefs.ID, in ledger.Instrument) {
+// opens has the owner give an agent 5,000 PLN to buy and sell in with, in fief-1.
+func (b *builtTrading) opens(t *testing.T, in ledger.Instrument) {
 	t.Helper()
+	const id = fiefs.ID("fief-1")
 	b.proposes(t, id)
 	noErr(t, "approving", b.approves(t, id, in))
 	noErr(t, "activating", b.fiefs.Activate(t.Context(), id))
@@ -204,7 +208,7 @@ func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument)
 	}, tradingRules(t, in))
 }
 
-// asks is an agent's intent for two units at the instrument's latest price.
+// asks is an intent of fief-1's agent for two units at the instrument's latest price.
 func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, in ledger.Instrument) *executionapp.Submission {
 	t.Helper()
 	day := dateOf(t, time.Now().UTC())
@@ -235,7 +239,7 @@ func TestTradingAsServeMakesIt(t *testing.T) {
 	t.Parallel()
 	b, ctx, in := buildTradingOn(t), t.Context(), demoBank(t)
 	b.loads(t)
-	b.opens(t, "fief-1", in)
+	b.opens(t, in)
 	if _, err := b.intents.Submit(ctx, b.asks(t, "fief-1", "early", in)); !errors.Is(err, executionapp.ErrNotReconciled) {
 		t.Fatalf("an intent before the account was compared: %v, want ErrNotReconciled", err)
 	}
@@ -254,7 +258,7 @@ func TestTradingAsServeMakesIt(t *testing.T) {
 	}
 	noErr(t, "placing the order", b.gateway.Run(ctx))
 	b.wantOpenOrders(t, 1)
-	killed, err := b.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	killed, err := ownerKills(ctx, b.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "the kill", err)
 	b.wantOpenOrders(t, 0)
 	if len(killed.Fiefs) != 1 {

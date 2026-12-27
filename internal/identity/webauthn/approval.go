@@ -2,6 +2,7 @@ package webauthn
 
 import (
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"slices"
 
@@ -25,6 +26,22 @@ func (c *Ceremonies) BeginApproval(origin identity.Origin, passkeys []identity.P
 // the evidence, which it verifies with VerifyApproval, the function that
 // verifies it again later, over exactly what it returns to be stored.
 func (*Ceremonies) FinishApproval(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, request *identity.ApprovalRequest, nonce, credentialJSON []byte) (app.Assertion, identity.ApprovalSignature, error) {
+	return finishEvidence(origin, owner, passkeys, request, nonce, credentialJSON)
+}
+
+// FinishKill implements app.Ceremonies: FinishApproval for a kill, with VerifyKill.
+func (*Ceremonies) FinishKill(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.KillOrder, nonce, credentialJSON []byte) (app.Assertion, identity.ApprovalSignature, error) {
+	return finishEvidence(origin, owner, passkeys, order, nonce, credentialJSON)
+}
+
+// challenged is what the owner signs, a request for an approval or a kill.
+type challenged interface {
+	Challenge(nonce []byte) ([]byte, error)
+}
+
+// finishEvidence verifies the assertion as a signature of what with nonce, and returns the
+// evidence it verified.
+func finishEvidence(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, what challenged, nonce, credentialJSON []byte) (app.Assertion, identity.ApprovalSignature, error) {
 	parsed, signer, err := ownersAssertion(owner, passkeys, credentialJSON)
 	if err != nil {
 		return app.Assertion{}, identity.ApprovalSignature{}, err
@@ -35,7 +52,7 @@ func (*Ceremonies) FinishApproval(origin identity.Origin, owner *identity.Person
 		CredentialID: slices.Clone(signer.CredentialID), PublicKey: slices.Clone(signer.PublicKey),
 		AuthenticatorData: slices.Clone(raw.AuthenticatorData), ClientDataJSON: slices.Clone(raw.ClientDataJSON), Signature: slices.Clone(raw.Signature),
 	}
-	if err := VerifyApproval(request, &sig); err != nil {
+	if err := verifyEvidence(what, &sig); err != nil {
 		return app.Assertion{}, identity.ApprovalSignature{}, err
 	}
 	return assertionOf(parsed, signer), sig, nil
@@ -54,10 +71,27 @@ func (*Ceremonies) VerifyApproval(request *identity.ApprovalRequest, sig *identi
 // (verifySignature). It doesn't say whose key that is: that is what FinishApproval checked when it
 // was stored.
 func VerifyApproval(request *identity.ApprovalRequest, sig *identity.ApprovalSignature) error {
+	return verifyEvidence(request, sig)
+}
+
+// VerifyKill is VerifyApproval for the signature of a kill, by what is stored with the kill
+// (D-275).
+func VerifyKill(order *identity.KillOrder, sig *identity.ApprovalSignature) error {
+	if order.Origin != sig.Origin {
+		return refused(errOtherOrigin)
+	}
+	return verifyEvidence(order, sig)
+}
+
+// errOtherOrigin reports a signature made on another origin than the kill names.
+var errOtherOrigin = errors.New("the kill was signed on another origin")
+
+// verifyEvidence is VerifyApproval for anything the owner signs that keeps its evidence.
+func verifyEvidence(what challenged, sig *identity.ApprovalSignature) error {
 	if err := sig.Validate(); err != nil {
 		return refused(err)
 	}
-	challenge, err := request.Challenge(sig.Nonce)
+	challenge, err := what.Challenge(sig.Nonce)
 	if err != nil {
 		return refused(err)
 	}

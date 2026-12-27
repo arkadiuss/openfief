@@ -37,6 +37,8 @@ type page struct {
 	Title   string
 	Session *session
 	Data    any
+	// OfFiefs has the navigation mark Accounts, where the fiefs are, on a page with a title of its own.
+	OfFiefs bool
 }
 
 // templateFuncs are the helpers templates format values with, amounts in

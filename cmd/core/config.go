@@ -178,7 +178,7 @@ type serveConfig struct {
 // tradingConfig is which broker the core trades at.
 type tradingConfig struct {
 	Mode tradingMode
-	// Pools are the trading's own connections, which serve sets unless the mode is off.
+	// Pools are the own connections of the trading and of the kills, which serve sets.
 	Pools *tradingPools
 	// Approvals are what the owner is asked to sign of it, which serve sets likewise.
 	Approvals *tradingApprovals

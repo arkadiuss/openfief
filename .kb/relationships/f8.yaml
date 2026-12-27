@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5728ce3ae4d4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefusalreason-number
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:32:40.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35107e24cf4a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefusalreason-number
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:32:40.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63bcbd28e65e

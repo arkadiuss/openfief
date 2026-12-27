@@ -1777,3 +1777,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adea06af389a
+  - type: executable_for
+    from: SYM-m1-identity-app-killsignature-test-killofagent
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:06:11.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eedc99c6aec4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-getotherownsales
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:15:03.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73afdeeb182f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-getotherownsales
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:15:03.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78033fb8dd9f
