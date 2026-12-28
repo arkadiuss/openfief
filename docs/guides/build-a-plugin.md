@@ -406,9 +406,9 @@ Install nbp-dev? [y/N]
 
 Only `y` or `yes` creates the `Plugin` and its `PluginGrant`. The flags are `--name` (default: the last part of the repository, here `nbp-fx`), `--config`, `--trusted-signers FILE` to read the signers from a file instead of the ConfigMap, `--yes` to skip the question, `--print`, and `--kubeconfig` and `--context`.
 
-- **GitOps.** `--print` contacts no cluster. It writes the summary to standard error and the `Plugin` and `PluginGrant` as YAML to standard output, for your repository. It then trusts OpenFief's CI and the catalog only, unless `--trusted-signers` names a file.
+- **GitOps.** `--print` contacts no cluster. It writes the summary to standard error and the `Plugin` and `PluginGrant` as YAML to standard output, for your repository. It then trusts OpenFief's CI and the catalog only, unless `--trusted-signers` names a file. [Manage OpenFief with GitOps](gitops.md) has the whole workflow.
 - **Secrets.** The CLI never creates one. The summary lists each Secret the manifest names, and the pod starts once the owner has created them in `openfief`.
-- **Trust.** The catalog lists no plugin yet, so every plugin, first-party ones included, installs as unverified. A [verified plugin](../glossary.md) is one the author reviewed and pinned in the catalog (D-44).
+- **Trust.** The catalog pins every first-party plugin's released image, so those install as [verified plugins](../glossary.md) (D-44). A plugin of your own isn't in it and installs as unverified.
 
 ### Check, list and remove
 
@@ -421,7 +421,7 @@ openfief plugin uninstall nbp-dev
 
 `kubectl get plugins` shows the `Ready`, `Approval required` and `Signature` conditions. `plugin list` shows each instance's image, `SignedByTrustedSigner` or `Verified`, readiness, grant and anything pending approval. `core connector sync` syncs an instance now instead of waiting for the core's schedule, and prints the batch's counts. `uninstall` deletes the grant, the `Plugin` with its [workload](../glossary.md), and the Secrets no other instance names; the data the instance brought in stays in the ledger (D-58).
 
-Upgrades are manual (D-47), and `openfief plugin upgrade` (D-90) isn't built yet: the owner edits the `Plugin`'s `spec.image` and `spec.manifest` to the new version. If it asks for more than the grant holds, the old version keeps running until the owner adds the [pending approval](../glossary.md) to the grant ([Plugins](../concepts/plugins.md#planning-which-version-runs)).
+Upgrades are manual (D-47): `openfief plugin upgrade nbp-dev <image@sha256:…>` verifies the new image, shows how its permissions differ and applies it with its grant once the owner confirms (D-90). An owner who edits the `Plugin` by hand changes `spec.image` and `spec.manifest` together. If the new version then asks for more than the grant holds, the old version keeps running until the owner adds the [pending approval](../glossary.md) to the grant ([Plugins](../concepts/plugins.md#planning-which-version-runs)).
 
 ## View plugins
 

@@ -1,0 +1,236 @@
+---
+title: Manage OpenFief with GitOps
+weight: 7
+description: Keep an OpenFief install and its plugins in a Git repository that Flux or Argo CD applies, with every plugin's permissions approved in a reviewed commit.
+covers:
+  - internal/plugins/cli/**
+  - internal/plugins/kube/instances.go
+---
+
+OpenFief can be run entirely from Git. A release is a few YAML files, and the `openfief` CLI prints a plugin as YAML instead of applying it when you pass `--print` (D-46). A controller such as [Flux](https://fluxcd.io) or [Argo CD](https://argo-cd.readthedocs.io) applies what you commit. Git doesn't replace the signature check: the operator verifies every plugin image itself, however the `Plugin` reached the cluster (D-56). It doesn't check the release's own files, so verify those before you commit them.
+
+**Committing a plugin's `PluginGrant` approves its permissions.** An interactive install shows them and waits for your `y`. With GitOps that question becomes the review of the commit, so read the grant before you merge it.
+
+If you already installed plugins with the CLI, read [Move plugins you installed with the CLI](#move-plugins-you-installed-with-the-cli) first.
+
+## Lay out the repository
+
+```
+openfief/
+  crds/openfief-crds.yaml          the release's file, unchanged
+  database/openfief-db.yaml        your edited copy
+  install/
+    kustomization.yaml             the file below, and your patches
+    openfief-install.yaml          the release's file, unchanged
+  plugins/
+    kustomization.yaml
+    render.sh                      writes the plugin files below
+    config/ollama.json             a plugin's config, input of render.sh
+    ui.yaml
+    ollama.yaml
+```
+
+Keep `openfief/` outside the directory your controller already applies, such as the `--path` of `flux bootstrap`. That one prunes, and it would own the CRDs and the database too, whatever you set below. Put only the Flux Kustomizations or the Argo CD Applications there.
+
+Download and verify the release's files as in steps 1 to 3 of [Install a release](install.md), then commit them under these names. CloudNativePG comes first, from its Helm chart or the release's manifest, then `crds`, `database`, `install` and `plugins`.
+
+**Never let the controller delete `crds` or `database`.** The CRDs file holds the `openfief` namespace, so deleting it deletes everything in there, and deleting the database's Cluster deletes your record.
+
+### With Flux
+
+Make one Kustomization for each directory. The database's is the one to get right:
+
+```yaml
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: openfief-database
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: openfief-crds
+  interval: 10m
+  path: ./openfief/database
+  prune: false
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: openfief-db
+      namespace: openfief
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+```
+
+| Kustomization | `dependsOn` | `prune` | Health |
+|---|---|---|---|
+| `openfief-crds` | CloudNativePG's | `false` | `wait: true` |
+| `openfief-database` | `openfief-crds` | `false` | `healthChecks` on the Cluster alone, as above |
+| `openfief-install` | `openfief-database` | `true` | `wait: true` |
+| `openfief-plugins` | `openfief-install` | `true` | not needed |
+
+`dependsOn` waits until a Kustomization is healthy only if that one checks its health, hence the last column. Don't set `wait: true` on the database: its second object, the `Database` for SpiceDB, needs a password that a Job in `install` creates, so the two would wait for each other. Pruning `install` clears the credentials Job of the release before, which is named for its version.
+
+### With Argo CD
+
+- Add the annotation `argocd.argoproj.io/sync-options: Prune=false,Delete=false` to everything in `crds` and `database`, with `commonAnnotations` in a `kustomization.yaml` there. `Prune=false` alone doesn't cover deleting the Application.
+- Turn on pruning (`automated.prune: true`) for `install` and `plugins`. Without it, a plugin you delete from Git keeps running with its permissions.
+- Set the sync option `ServerSideApply=true`, as the install guide's commands use server-side apply.
+- Don't make `install` wait until everything in `database` is healthy, for the reason above.
+
+### Change the install
+
+Put your changes in a kustomize patch, so the release's file stays as you verified it. This one adds the origin of your own route ([Expose OpenFief](expose.md)):
+
+```yaml
+# install/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - openfief-install.yaml
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: openfief-core
+        namespace: openfief
+      spec:
+        template:
+          spec:
+            containers:
+              - name: core
+                env:
+                  - name: OPENFIEF_AUTH_ORIGINS
+                    value: http://localhost:8080,https://fief.example.org
+```
+
+A container's `args`, such as `--authz`, can't be patched one by one this way: the patch would replace all of them.
+
+## Add a plugin
+
+`openfief plugin install <name> --version <version> --print` verifies the image and checks your config like any install, then writes the `Plugin` and `PluginGrant` to standard output and the summary of permissions to standard error. It never contacts the cluster. The CLI's catalog is the one of its own release, so use the CLI of the version you install.
+
+Keep the command in a script, since you need the same flags again at every upgrade:
+
+```bash
+#!/usr/bin/env bash
+# plugins/render.sh: writes every plugin's manifests. Run it, then read `git diff`.
+set -euo pipefail
+cd "$(dirname "$0")"
+VERSION=2026.11.0-alpha.3
+
+render() { # <instance> <catalog name> [flags of plugin install]
+  local yaml
+  yaml="$(openfief plugin install "$2" --version "$VERSION" --name "$1" "${@:3}" --print)"
+  printf '%s\n' "$yaml" >"$1.yaml"
+}
+
+render ui ui
+render ollama model-openai --config config/ollama.json --cluster-service ai/ollama:443
+```
+
+A model provider's config, for an Ollama that serves HTTPS in the cluster with a certificate for that host, looks like this:
+
+```json
+{
+  "baseUrl": "https://ollama.ai.svc.cluster.local/v1",
+  "location": "owner_hardware",
+  "retention": {"days": 0, "mayTrain": false},
+  "models": [{"id": "qwen3:32b", "toolCalling": true}]
+}
+```
+
+List the files in `kustomization.yaml`; the config is only the script's input, so it isn't listed:
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ui.yaml
+  - ollama.yaml
+```
+
+Because `--print` doesn't ask anything or read the cluster, pass what an interactive install would have found out:
+
+| Your plugin | Flag |
+|---|---|
+| Calls a service in your cluster, such as Ollama | `--cluster-service <namespace>/<service>:<port>`; without it the plugin gets none, and only the summary's line `In-cluster: none picked` says so |
+| Is signed by a key or workflow you added yourself | `--trusted-signers <file>`, the same file as in the operator's ConfigMap `openfief-trusted-signers`, which belongs in Git too; the operator reads it only when it starts |
+| Must trust a CA of your own | `--extra-ca`, and the [CA bundle](#trust-a-ca-of-your-own) |
+
+`--print` can't compare with what is installed either. Before you merge a connector, check that no other instance has the same `institutions` in its grant, which an interactive install warns about.
+
+For an in-cluster service, the output also holds a Role and a RoleBinding in that service's namespace, so your controller needs the right to create them there. If that namespace has NetworkPolicies, the summary says what to admit.
+
+### What to review
+
+The `PluginGrant` at the end of each file is what you approve: `capabilities`, `egress` hosts, `secrets`, `dataTiers`, in-cluster services and the rest. The `Plugin` above it repeats what the image's signed label declares, `spec.manifest` with its `configSchema` included. Don't edit that part: the operator compares it with the label and refuses a difference as `ManifestMismatch`.
+
+Protect the branch so that a grant can't be merged without you. This matters most when an agent or a bot opens the change: printing the YAML is harmless, merging it is the approval.
+
+### Create its Secrets
+
+The CLI never writes credentials. The summary names each Secret the plugin uses, `<instance>--<role>` in the namespace `openfief`, and the label to put on it. Never commit one in plain text: use what you already use for secrets in Git, such as SOPS, Sealed Secrets or the External Secrets Operator. The plugin's pod starts once every Secret that isn't optional exists.
+
+### Give a view its accounts
+
+A `PluginGrant` says what a plugin may reach, not whose accounts it may read. A view such as [Ghostfolio](../concepts/ghostfolio.md) reads nothing until you grant it accounts on the Access page (D-209). Those grants live in OpenFief's database, as passkeys and script tokens do, so Git doesn't bring them back: your database backup does.
+
+## Trust a CA of your own
+
+`openfief plugin ca-bundle set ollama my-ca.pem --print` writes two documents: the Secret `ollama--ca-bundle`, which holds only public certificates, and a `Plugin` with nothing but `spec.caBundleSha256`. The second is a patch for the `Plugin` you already have, and kustomize refuses it as a duplicate if you list it as a resource. Save the two as separate files, and add `--extra-ca` to the plugin's line in `render.sh`:
+
+```yaml
+resources:
+  - ui.yaml
+  - ollama.yaml
+  - ollama-ca-bundle.yaml      # the Secret
+patches:
+  - path: ollama-ca-checksum.yaml   # the Plugin with spec.caBundleSha256
+```
+
+As a patch, the checksum also survives the next run of `render.sh`. To rotate the CA, replace both files in one commit: the operator never reads the Secret and restarts the plugin only when the checksum changes.
+
+## Upgrade
+
+Read the release notes, back up the database and verify the new files as in the install guide's [Upgrade](install.md#upgrade), which also says how to bring your database file up to date. Then:
+
+1. Commit the new `openfief-crds.yaml`, your updated `openfief-db.yaml` and the new `openfief-install.yaml`, and wait until they are applied and ready.
+2. Install the new release's `openfief` CLI, set `VERSION` in `render.sh`, run it and read `git diff`. A changed digest alone means the plugin asks for nothing new. A change in a `PluginGrant` is a permission you're about to approve or take back.
+3. Commit the plugins.
+
+Don't edit only the image's digest: a version whose manifest differs is refused as `ManifestMismatch`, and the version that ran keeps running. If you commit the new `Plugin` without its new grant, the old version keeps running as well, and the `Plugin`'s `status.pendingApproval` names what is missing.
+
+Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` has no `--print` and changes the cluster directly. Don't use it on a plugin that Git manages, nor `plugin install` or `ca-bundle set` without `--print`: what the CLI wrote into a grant can stay there after Git drops it, as the next section explains.
+
+## Move plugins you installed with the CLI
+
+Render the plugin with the same name, version, config and flags, and commit it. Your controller then takes it over without a restart, as long as the two are the same.
+
+**What you remove later doesn't go away by itself.** With server-side apply Kubernetes remembers who wrote each entry, and an entry the CLI wrote stays even when your file no longer has it. In the `PluginGrant` that is a permission you meant to take away. In the `Plugin` it is an entry the new version's manifest no longer has, so the operator refuses the upgrade as `ManifestMismatch`. So after every upgrade of such a plugin, and whenever you take a permission away, compare both with your file and delete what is left over:
+
+```bash
+kubectl -n openfief get plugin.openfief.io/ui plugingrant.openfief.io/ui -o yaml
+kubectl -n openfief edit plugingrant.openfief.io/ui
+kubectl -n openfief edit plugin.openfief.io/ui
+```
+
+A plugin that Git created from the start doesn't have this problem.
+
+## Remove a plugin
+
+Delete its file and its line in `kustomization.yaml`, and its line in `render.sh`. With pruning on, the controller deletes the `Plugin` and the `PluginGrant`, and Kubernetes then removes everything the operator made for them. Remove its Secrets too, wherever you keep them. The data the plugin brought in stays (D-58), but a view's account grants end with it, and adding the view back doesn't restore them.
+
+## Check
+
+```bash
+kubectl -n openfief get plugins
+openfief plugin list
+```
+
+`READY` alone isn't enough after an upgrade: it stays true while the old version keeps running. In `openfief plugin list`, `SIGNATURE` must be `Verified` (`SignedByTrustedSigner` for a plugin that isn't in the catalog) and `PENDING APPROVAL` must be `no`. Otherwise `kubectl -n openfief describe plugin.openfief.io/<instance>` gives the reason, such as `ManifestMismatch` for a manifest that isn't the image's own or `NoGrant` for a missing `PluginGrant`.
+
+On a new install, create the first passkey once `ui` is ready, with [`openfief enroll`](install.md#7-create-the-first-passkey).
+
+OpenFief's own [demo](../dev/demo.md) is applied by Flux too, plugins and grants included. It takes OpenFief from a signed artifact that CI builds instead of files in Git, and it prunes everything, since its data is synthetic.

@@ -33,7 +33,7 @@ timeout = '120s'
 [[params.nav]]
   title = 'Guides'
   open = true
-  blurb = 'Tasks, step by step: reach OpenFief from your network, and build a plugin of your own.'
+  blurb = 'Tasks, step by step: install OpenFief, keep it in Git, reach it from your network, and build a plugin of your own.'
   section = '/docs/guides'
 [[params.nav]]
   title = 'Concepts'

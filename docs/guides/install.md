@@ -9,7 +9,7 @@ covers:
   - scripts/tests/release-fetch.test.sh
 ---
 
-Every OpenFief release, an alpha included, ships everything an install needs as assets of its GitHub release, its database included, and the first release is an alpha. This guide installs one on a cluster of your own, with synthetic or real data, and checks every file and image it runs against the identity of OpenFief's release pipeline, or against a pinned checksum, before anything reaches the cluster.
+Every OpenFief release, an alpha included, ships everything an install needs as assets of its GitHub release, its database included, and the first release is an alpha. This guide installs one on a cluster of your own, with synthetic or real data, and checks every file and image it runs against the identity of OpenFief's release pipeline, or against a pinned checksum, before anything reaches the cluster. If Flux or Argo CD should apply it from a repository, read steps 1 to 3 here and go on with [Manage OpenFief with GitOps](gitops.md).
 
 An alpha is a GitHub pre-release, so the releases page lists it, but `latest` never points at it: name its version. The examples use `2026.11.0-alpha.3`; use the version you are installing.
 
@@ -154,7 +154,7 @@ The UI is a plugin like any other ([Built-in UI](../concepts/ui.md)), and the pa
 openfief plugin install ui --version "$VERSION"
 ```
 
-It shows what the UI's signed manifest requests and asks you to confirm.
+It shows what the UI's signed manifest requests and asks you to confirm. With `--print` it writes the `Plugin` and `PluginGrant` as YAML instead of applying them, for [GitOps](gitops.md).
 
 The operator then verifies the image again and starts the UI. The passkey pages are the UI's, so wait until it is ready before you enrol:
 
@@ -252,6 +252,7 @@ OpenFief's end-to-end tests run this upgrade, on k3s and on kind, from the publi
 
 - [Expose OpenFief](expose.md): reach the install from your browser and scripts without a port-forward.
 - [Import an XTB account](xtb.md), and the other connectors in the catalog, with `openfief plugin install <name> --version "$VERSION"` ([Plugins](../concepts/plugins.md)).
+- [Manage OpenFief with GitOps](gitops.md): keep the install and its plugins in a repository that Flux or Argo CD applies.
 - [Script the read API](read-api.md).
 
 OpenFief's release pipeline runs these same steps, 1 to 7, against every release it publishes, on a fresh kind cluster with the release's own assets ([Delivery pipeline](../dev/pipeline.md#releases)).
