@@ -126,7 +126,7 @@ func wakesAnAgent(t *testing.T) *awakeAgent {
 	return a
 }
 
-// buys is an intent for two units of in at its latest price.
+// buys is an intent for two units of in 2% below its latest price, so its order stays open.
 func (a *awakeAgent) buys(t *testing.T, id string, in ledger.Instrument) *agentv1.SubmitIntentRequest {
 	t.Helper()
 	limit := a.asks(t, "fief-1", execution.IntentID(id), in).Request.Limit

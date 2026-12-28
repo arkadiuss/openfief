@@ -391616,3 +391616,14 @@ symbols:
         target: TEST-ui-fief-looser-settings
       - type: implements
         target: REQ-fiefs-looser-settings-approval
+  - id: SYM-m1-cmd-core-trading-test-belowmarket
+    title: belowMarket
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-248 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's fix of the tests that passed only at a weekend, 2026-12-28
+      recorded_at: 2026-12-28T13:11:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join

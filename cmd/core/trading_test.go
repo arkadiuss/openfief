@@ -207,7 +207,13 @@ func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument)
 	}, tradingRules(t, in))
 }
 
-// asks is an intent of fief-1's agent for two units at the instrument's latest price.
+// belowMarket is a buy's limit 2% below the latest price, so that its order stays open on every day:
+// at the latest price it fills at once on a day the venue trades, and waits only at a weekend.
+func belowMarket(latest kernel.Money) kernel.Money {
+	return latest.Mul(kernel.NewDecimal(98, -2)).MinorDown()
+}
+
+// asks is an intent of fief-1's agent for two units, whose order stays open.
 func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, in ledger.Instrument) *executionapp.Submission {
 	t.Helper()
 	day := dateOf(t, time.Now().UTC())
@@ -216,7 +222,7 @@ func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, 
 	prices, err := vstore.PricesBetween(t.Context(), in.String(), day.AddDays(-10), day)
 	noErr(t, "the prices", err)
 	s, err := executionapp.FromAgent(b.agents.records[0].UID, &execution.Request{
-		ID: id, Fief: fief, Instrument: in, Side: execution.SideBuy, Quantity: quantity(2), Limit: prices[len(prices)-1].Close, ThesisVersion: 1,
+		ID: id, Fief: fief, Instrument: in, Side: execution.SideBuy, Quantity: quantity(2), Limit: belowMarket(prices[len(prices)-1].Close), ThesisVersion: 1,
 	}, zloty(t, "5"), time.Time{})
 	noErr(t, "the agent's intent", err)
 	return s

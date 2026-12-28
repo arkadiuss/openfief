@@ -20,6 +20,7 @@ import (
 
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	ingestkube "github.com/arkadiuss/openfief/internal/ingest/kube"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	orchestrationrpc "github.com/arkadiuss/openfief/internal/orchestration/connectrpc"
 	agentv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
@@ -88,7 +89,7 @@ func (b *builtTrading) wakesUp(t *testing.T) (orchestrationapp.Wake, error) {
 // once more for that wake it starts nothing, since the core doesn't let it read it.
 func TestTheCoreWakesAnAgentThatTrades(t *testing.T) {
 	t.Parallel()
-	in, works := demoBank(t), 0
+	in, pln, works := demoBank(t), zloty(t, "0").Currency(), 0
 	b := withAnAgent(t, func(ctx context.Context, w *openfief.Wake) error {
 		works++
 		fief, err := w.Fief(ctx)
@@ -100,8 +101,12 @@ func TestTheCoreWakesAnAgentThatTrades(t *testing.T) {
 		if err != nil {
 			return err //nolint:wrapcheck // as above
 		}
+		latest, err := kernel.ParseMoney(closes[len(closes)-1].GetClose().GetAmount(), pln)
+		if err != nil {
+			return err //nolint:wrapcheck // as above
+		}
 		_, err = w.Submit(ctx, &openfief.NewIntent{
-			ID: "buy-1", Instrument: fief.GetInstruments()[0], Side: agentv1.Side_SIDE_BUY, Quantity: "2", LimitPrice: closes[len(closes)-1].GetClose(), ThesisVersion: 1,
+			ID: "buy-1", Instrument: fief.GetInstruments()[0], Side: agentv1.Side_SIDE_BUY, Quantity: "2", LimitPrice: &agentv1.Money{Amount: belowMarket(latest).Amount().String(), Currency: "PLN"}, ThesisVersion: 1,
 		})
 		return err //nolint:wrapcheck // as above
 	})
