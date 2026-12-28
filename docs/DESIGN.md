@@ -334,6 +334,11 @@ Few plugins are expected. Anyone can write and run their own; the ones the autho
 - **[D-73]** First-run setup happens in the built-in UI. After the owner creates the first passkey (D-60), a first-run wizard walks them through creating accounts (D-72), sleeves, and binding the connector instances already installed. Installing plugins stays in the CLI (D-46), whose last step points to the wizard.
 - **[D-47]** Plugin upgrades are always manual, even when the permissions are unchanged.
 - **[D-90]** The CLI refuses a catalog name that matches several versions and lists them instead of picking one, and refuses to install over an existing instance. `openfief plugin upgrade <instance> <version>` verifies the new image, shows how its requested permissions differ, and applies the upgrade only when the owner confirms.
+- **[D-308]** GitOps gets four improvements after M1:
+  1. The CLI's flag that writes a plugin's YAML for Git instead of applying it (D-46) is `--export`. Its first name, `--print`, keeps working.
+  2. `openfief plugin upgrade` (D-90) takes `--export` too, and shows how the plugin's settings change.
+  3. A `Plugin` no longer needs to repeat the schema of the plugin's settings: the CLI stops writing it, and the operator checks the config against the schema in the image's signed manifest (D-42). A `Plugin` that still holds the schema keeps working.
+  4. An instance installed with the CLI can be handed over to Git: a permission deleted in Git is then removed from the cluster too, also when the CLI wrote it.
 - **[D-48]** Each install is a separately named instance with its own config, secrets, grant and egress allow-list. The same image can be installed more than once, such as one instance per IBKR account.
 - **[D-89]** A manifest names each Secret by its role, such as `flex-token`, and the operator mounts the Secret named `<instance>--<role>`, so two instances of one image never share a Secret. Neither an instance name nor a role may contain `--`, so a Secret's name reads only one way.
 - **[D-49]** The core calls connectors: a connector serves a Connect service for syncing and for importing files, and the core owns the schedules, retries and import batches. Views are clients of the read API. File uploads and manual bond-lot entries in the built-in UI go to the core, which hands them to the right connector.
