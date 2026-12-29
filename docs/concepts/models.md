@@ -151,10 +151,10 @@ flowchart LR
 
 Many models write hidden thinking before their answer, and it counts as output tokens. One that thinks by default, such as Gemma on Ollama, can spend all 800 tokens of a question on it and return nothing, even to "how are you?". The Ask box then says that the model didn't finish. Turn the thinking off in the model's entry, or give a question more room:
 
-- `"reasoning": "off"` in the entry. A model without an off switch keeps thinking: Ollama reads it as `low` for gpt-oss. A server that doesn't know `reasoning_effort` may refuse the request; leave `reasoning` out there. Answers can get worse without thinking, so try your own questions.
-- `--ask-output-tokens` on the core, up to 16000. If the entry sets `maxOutputTokens`, that must be at least as high, since the plugin refuses a request above it.
+- `"reasoning": "off"` in the entry. A model without an off switch keeps thinking: Ollama reads it as `low` for gpt-oss. A server that doesn't know `reasoning_effort` may refuse the request or ignore the setting; leave `reasoning` out there. The `model-openai` plugin of `2026.11.0-alpha.3` and earlier refuses `reasoning` for any server but OpenRouter and doesn't start with it, so upgrade the plugin first. Answers can get worse without thinking, so try your own questions.
+- `--ask-output-tokens` on the core, up to 16000. If the entry sets `maxOutputTokens`, that must be at least as high, since the plugin refuses a request above it. The server's own context size bounds the answer too: Ollama's default can be small, and a reply it cuts off shows as `last_reply_cut_off=true` in the core's log.
 
-A model that the server loads on first use can take longer than one call may. Raise `--ask-call-timeout` on the core and `timeout` in the plugin's config together, since the shorter one ends the call; the plugin's is one minute by default and two at most.
+A model that the server loads on first use can take longer than one call may. Raise `--ask-call-timeout` on the core and `timeout` in the plugin's config together, since the shorter one ends the call; the plugin's is one minute by default and two at most, so more than two on the core changes nothing. `--ask-deadline`, two minutes by default, ends the whole question, so raise it too when loading takes most of it.
 
 ## Decisions
 

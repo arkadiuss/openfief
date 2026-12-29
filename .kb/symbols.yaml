@@ -391663,3 +391663,15 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-ask-out-of-tokens-card
+  - id: SYM-m1-ask-app-ask-test-testthecalltimeoutendsacall
+    title: TestTheCallTimeoutEndsACall
+    status: active
+    sourceFile: internal/ask/app/ask_test.go
+    origin:
+      kind: agent
+      ref: The review of the alpha.4 Ask fix, 2026-12-29
+      recorded_at: 2026-12-29T22:27:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ask-core-limits

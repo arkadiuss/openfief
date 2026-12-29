@@ -4,10 +4,10 @@
   "sourceFile": "internal/ask/app/ask.go",
   "symbol": "Asker.Run",
   "verdict": "keeps",
-  "note": "The loop still runs here in the core; the change only logs an ending without an answer.",
+  "note": "The conversation still runs in the core; a question that failed now also leaves the log line.",
   "statementHash": "sha256:911da58aa3250ba2a28b78f5ed63522803505f2c274ed22486b4943f821e9484",
-  "codeHash": "sha256:fb39f9c04f63e999d298a7ba30e790af5e17dd40fdccd75b811fb28034f10b61",
+  "codeHash": "sha256:feef1376fb30ab45a0207c8ee643d5cb7c096e3cac46b39620884e3ad3fe80ec",
   "startLine": 100,
-  "endLine": 131,
-  "recordedAt": "2026-12-29T18:53:55.306Z"
+  "endLine": 134,
+  "recordedAt": "2026-12-29T22:15:43.529Z"
 }

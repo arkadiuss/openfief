@@ -141,7 +141,7 @@ A model provider's config, for an Ollama that serves HTTPS in the cluster with a
 }
 ```
 
-`"reasoning": "off"` turns off the hidden thinking that would otherwise use up what the model may write for one question ([A model that thinks](../concepts/models.md#a-model-that-thinks)).
+`"reasoning": "off"` turns off the hidden thinking that would otherwise use up what the model may write for one question; the plugin takes it for Ollama from the first release after `2026.11.0-alpha.3` on, so leave it out with an earlier one ([A model that thinks](../concepts/models.md#a-model-that-thinks)).
 
 List the files in `kustomization.yaml`; the config is only the script's input, so it isn't listed:
 

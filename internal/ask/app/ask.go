@@ -124,6 +124,9 @@ func (a *Asker) Run(ctx context.Context, q *Question) (Run, error) {
 	out, err := c.loop(ctx)
 	if err != nil {
 		failed, failErr := a.failed(ctx, err)
+		if failErr == nil {
+			c.logUnanswered(ctx, failed.Outcome)
+		}
 		return c.traced(&failed.Answer), failErr
 	}
 	c.logUnanswered(ctx, out.Outcome)
@@ -244,7 +247,7 @@ func (a *Asker) failed(ctx context.Context, err error) (Run, error) {
 	if errors.Is(ctx.Err(), context.DeadlineExceeded) { // the question's time is up, whichever call noticed
 		return ended(ask.OutcomeModelDown), nil
 	}
-	a.log.WarnContext(ctx, "the Ask box's question failed", "error", kernel.LogSafe(err, context.DeadlineExceeded))
+	a.log.WarnContext(ctx, "the Ask box's question failed", "error", kernel.LogSafe(err, context.DeadlineExceeded, modelsapp.ErrProviderRejected))
 	return ended(ask.OutcomeFailed), nil
 }
 

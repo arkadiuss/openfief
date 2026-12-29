@@ -191,7 +191,7 @@ func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, fi
 // ended and what it used, never a word of it (GR-12). Each of its calls may have
 // succeeded, so without this line nothing says that the question failed.
 func (c *conversation) logUnanswered(ctx context.Context, o ask.Outcome) {
-	if o == ask.OutcomeAnswered {
+	if o == ask.OutcomeAnswered || c.rounds == 0 {
 		return
 	}
 	c.a.log.InfoContext(ctx, "the model gave no answer to an Ask box question", "outcome", string(o), "calls", c.rounds,
