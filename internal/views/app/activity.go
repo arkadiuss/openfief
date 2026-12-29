@@ -106,10 +106,14 @@ func (v *Views) batchActivity(ctx context.Context, b views.ActivityBound, fetch 
 	if err != nil {
 		return nil, fmt.Errorf("loading import batches: %w", err)
 	}
+	stored, err := v.storedAccounts(ctx)
+	if err != nil {
+		return nil, err
+	}
 	out := make([]views.Activity, len(batches))
 	for i := range batches {
 		booked := batches[i].Accounts
-		viewable, viewErr := v.viewableIDs(ctx, booked)
+		viewable, viewErr := v.viewableIDs(ctx, stored, booked)
 		if viewErr != nil {
 			return nil, viewErr
 		}
@@ -126,12 +130,30 @@ func (v *Views) batchActivity(ctx context.Context, b views.ActivityBound, fetch 
 	return out, nil
 }
 
-// viewableIDs returns those of accounts the caller in ctx may view, in
-// their order (D-163); none for none.
-func (v *Views) viewableIDs(ctx context.Context, accounts []ledger.AccountID) ([]ledger.AccountID, error) {
+// storedAccounts returns the IDs of every account the ledger holds. Records
+// other contexts keep, such as import batches, may name an account deleted
+// since (D-120), which is in none of them.
+func (v *Views) storedAccounts(ctx context.Context) (map[ledger.AccountID]bool, error) {
+	accounts, err := v.ledger.Accounts(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("loading accounts: %w", err)
+	}
+	out := make(map[ledger.AccountID]bool, len(accounts))
+	for i := range accounts {
+		out[accounts[i].ID] = true
+	}
+	return out, nil
+}
+
+// viewableIDs returns those of accounts that are stored and that the caller
+// in ctx may view, in their order (D-163); none for none.
+func (v *Views) viewableIDs(ctx context.Context, stored map[ledger.AccountID]bool, accounts []ledger.AccountID) ([]ledger.AccountID, error) {
 	caller := identityapp.CallerFrom(ctx)
 	var out []ledger.AccountID
 	for _, a := range accounts {
+		if !stored[a] {
+			continue
+		}
 		ok, err := v.authz.MayAct(ctx, caller, identity.ActionView, string(a))
 		if err != nil {
 			return nil, fmt.Errorf("authorizing a view of %s: %w", a, err)
@@ -287,8 +309,12 @@ func (v *Views) bookedBy(ctx context.Context, attempts []ingest.SyncAttempt) (ma
 	if err != nil {
 		return nil, fmt.Errorf("loading the attempts' batches: %w", err)
 	}
+	stored, err := v.storedAccounts(ctx)
+	if err != nil {
+		return nil, err
+	}
 	for i := range batches {
-		viewable, viewErr := v.viewableIDs(ctx, batches[i].Accounts)
+		viewable, viewErr := v.viewableIDs(ctx, stored, batches[i].Accounts)
 		if viewErr != nil {
 			return nil, viewErr
 		}

@@ -38454,7 +38454,7 @@ symbols:
       - type: implements
         target: REQ-ingest-connector-binding
   - id: SYM-ingest-sched-app-account-registry
-    title: AccountRegistry
+    title: AccountHolder
     sourceFile: internal/ingest/app/bindings.go
     status: active
     symbol_role: type-shape
@@ -39097,12 +39097,13 @@ symbols:
       - type: executable_for
         target: TEST-ingest-app-scheduler
   - id: SYM-ingest-sched-app-test-helper-registry-account
-    title: registry.Account
+    title: registry.HoldAccount
     sourceFile: internal/ingest/app/scheduler_test.go
     status: active
     origin:
       kind: agent
       recorded_at: 2026-10-28T16:54:53.158Z
+    symbol_role: behavioral
     relationships:
       - type: executable_for
         target: TEST-ingest-app-scheduler
@@ -79563,7 +79564,7 @@ symbols:
       - type: implements
         target: REQ-ingest-account-service
   - id: SYM-ingest-app-has-account
-    title: hasAccount
+    title: Accounts.hold
     sourceFile: internal/ingest/app/accounts.go
     status: active
     symbol_role: behavioral
@@ -79575,6 +79576,8 @@ symbols:
         target: TEST-ingest-app-accounts
       - type: implements
         target: REQ-ingest-account-service
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
   - id: SYM-ingest-app-test-helper-mem-accounts
     title: memAccounts
     sourceFile: internal/ingest/app/accounts_test.go
@@ -391627,3 +391630,866 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-join
+  - id: SYM-removed-account-cmd-core-checkledger-ledgerremovedcount
+    title: ledgerRemovedCount
+    status: active
+    sourceFile: cmd/core/checkledger.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:08.625Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-check-ledger
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-attention-app-items-items-withaccounts
+    title: Items.WithAccounts
+    status: active
+    sourceFile: internal/attention/app/items.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:22.864Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-app-items-items-endgone
+    title: Items.endGone
+    status: active
+    sourceFile: internal/attention/app/items.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:38.932Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-app-items-accountlister
+    title: AccountLister
+    status: active
+    sourceFile: internal/attention/app/items.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:52.395Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-rules-goneaccounts
+    title: GoneAccounts
+    status: active
+    sourceFile: internal/attention/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:48:04.010Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-rules-endgone
+    title: EndGone
+    status: active
+    sourceFile: internal/attention/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:48:17.287Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-ingest-app-accounts-accounts-newid
+    title: Accounts.newID
+    status: active
+    sourceFile: internal/ingest/app/accounts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:48:30.334Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-accounts
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-app-deletions-ledger-newaccountid
+    title: Ledger.NewAccountID
+    status: active
+    sourceFile: internal/ledger/app/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:49:25.168Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-app-deletions
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-app-deletions-ledger-holdaccount
+    title: Ledger.HoldAccount
+    status: active
+    sourceFile: internal/ledger/app/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:49:39.934Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-app-deletions
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-inuse-accountinuseerror
+    title: AccountInUseError
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:49:51.565Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-accountinuseerror-error
+    title: AccountInUseError.Error
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:03.303Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-accountinuseerror-unwrap
+    title: AccountInUseError.Unwrap
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:14.484Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-decideremoval
+    title: DecideRemoval
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:26.535Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-removal
+    title: Removal
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:39.097Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-newaccountid
+    title: NewAccountID
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:55.132Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-inuse-accountid-named
+    title: AccountID.Named
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:51:13.282Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-logcheck-logcheck-setapart
+    title: LogCheck.SetApart
+    status: active
+    sourceFile: internal/ledger/logcheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:51:34.092Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-logcheck-removedlogcount
+    title: RemovedLogCount
+    status: active
+    sourceFile: internal/ledger/logcheck.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:51:48.223Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-postgres-deletions-removelocked
+    title: removeLocked
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:02.335Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-account-removal-race
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-postgres-deletions-store-removedaccounts
+    title: Store.RemovedAccounts
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:17.665Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-postgres-deletions-store-holdaccount
+    title: Store.HoldAccount
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:33.604Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-account-removal-race
+  - id: SYM-removed-account-ledger-postgres-deletions-accountgone
+    title: accountGone
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:48.980Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-account-removal-race
+  - id: SYM-removed-account-views-app-activity-views-storedaccounts
+    title: Views.storedAccounts
+    status: active
+    sourceFile: internal/views/app/activity.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:05.935Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-uiv2
+      - type: implements
+        target: REQ-views-deleted-account-nowhere
+  - id: SYM-removed-account-views-ghostfolio-plan-leftovers
+    title: Leftovers
+    status: active
+    sourceFile: internal/views/ghostfolio/plan.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:21.416Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-ghostfolio-sync
+      - type: implements
+        target: REQ-views-ghostfolio-deleted-account-emptied
+  - id: SYM-removed-account-views-ghostfolio-plan-derived
+    title: derived
+    status: active
+    sourceFile: internal/views/ghostfolio/plan.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:36.930Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-ghostfolio-sync
+      - type: implements
+        target: REQ-views-ghostfolio-deleted-account-emptied
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-testmistypedlotaccount
+    title: TestMistypedLotAccount
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:50.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner
+    title: lotOwner
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:54:07.239Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-create
+    title: lotOwner.create
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:54:23.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-addlot
+    title: lotOwner.addLot
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:54:43.556Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-deleteaccount
+    title: lotOwner.deleteAccount
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:02.401Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-named
+    title: lotOwner.named
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:19.560Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-attention-app-items-test-testsweependsitemsofdeletedaccounts
+    title: TestSweepEndsItemsOfDeletedAccounts
+    status: active
+    sourceFile: internal/attention/app/items_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:40.992Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-items
+  - id: SYM-removed-account-ingest-app-accounts-test-memaccounts-newaccountid
+    title: memAccounts.NewAccountID
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:56.269Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-memaccounts-holdaccount
+    title: memAccounts.HoldAccount
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:11.592Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-testaccountscreateagain
+    title: TestAccountsCreateAgain
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:24.720Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-goneledger
+    title: goneLedger
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:36.476Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-goneledger-holdaccount
+    title: goneLedger.HoldAccount
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:48.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-testaccountdeletedmeanwhile
+    title: TestAccountDeletedMeanwhile
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:00.909Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-connectapi-accounts-test-memregistry-newaccountid
+    title: memRegistry.NewAccountID
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:12.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-accounts
+  - id: SYM-removed-account-ingest-connectapi-accounts-test-memregistry-holdaccount
+    title: memRegistry.HoldAccount
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:29.095Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-accounts
+  - id: SYM-removed-account-ledger-app-deletions-test-memstore-removedaccounts
+    title: memStore.RemovedAccounts
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:44.558Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-app-deletions-test-memstore-holdaccount
+    title: memStore.HoldAccount
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:00.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-app-deletions-test-deleted
+    title: deleted
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:14.847Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-app-deletions-test-testremovedaccount
+    title: TestRemovedAccount
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:29.834Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-deletionof
+    title: deletionOf
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:40.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-removedfixture
+    title: removedFixture
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:54.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-checkin
+    title: checkIn
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:09.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-testremovedaccountkeepsthelog
+    title: TestRemovedAccountKeepsTheLog
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:22.665Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-testdeleteaccountwithchecksonly
+    title: TestDeleteAccountWithChecksOnly
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:33.789Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-waitforlock
+    title: waitForLock
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:44.931Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-testdeleteaccountraces
+    title: TestDeleteAccountRaces
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:55.768Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-checkbooked
+    title: checkBooked
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:08.975Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-removal-test-testdecideremoval
+    title: TestDecideRemoval
+    status: active
+    sourceFile: internal/ledger/removal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:23.771Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-removal
+  - id: SYM-removed-account-ledger-removal-test-testnewaccountid
+    title: TestNewAccountID
+    status: active
+    sourceFile: internal/ledger/removal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:35.625Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-removal
+  - id: SYM-removed-account-ledger-removal-test-testlogchecksetapart
+    title: TestLogCheckSetApart
+    status: active
+    sourceFile: internal/ledger/removal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:46.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-removal
+  - id: SYM-removed-account-views-app-uiv2-test-testdeletedaccountisnamednowhere
+    title: TestDeletedAccountIsNamedNowhere
+    status: active
+    sourceFile: internal/views/app/uiv2_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:59.601Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-uiv2
+  - id: SYM-removed-account-views-connectapi-uiv2-test-uiv2apiwith
+    title: uiv2APIWith
+    status: active
+    sourceFile: internal/views/connectapi/uiv2_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:01:12.283Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-connectapi-uiv2
+  - id: SYM-removed-account-views-ghostfolio-sync-test-testsyncemptiesdeletedaccounts
+    title: TestSyncEmptiesDeletedAccounts
+    status: active
+    sourceFile: internal/views/ghostfolio/sync_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:01:23.454Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ghostfolio-sync
+  - id: SYM-removed-account-views-ghostfolio-sync-test-testleftovers
+    title: TestLeftovers
+    status: active
+    sourceFile: internal/views/ghostfolio/sync_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:01:34.419Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ghostfolio-sync
+  - id: SYM-removed-account-ingest-app-accountchanges-accounts-applyremap
+    title: Accounts.applyRemap
+    status: active
+    sourceFile: internal/ingest/app/accountchanges.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:20:34.917Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-accounts
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-views-app-attention-shownto
+    title: shownTo
+    status: active
+    sourceFile: internal/views/app/attention.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:20:59.182Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-uiv2
+      - type: implements
+        target: REQ-views-deleted-account-nowhere
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-newlotowner
+    title: newLotOwner
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:21:22.776Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-deletemistyped
+    title: lotOwner.deleteMistyped
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:21:51.842Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-ledger-app-deletions-test-checknewids
+    title: checkNewIDs
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:22:18.904Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-checkunlisted
+    title: checkUnlisted
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:22:47.694Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-onewaits
+    title: oneWaits
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:23:11.933Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-views-app-uiv2-test-batchaccounts
+    title: batchAccounts
+    status: active
+    sourceFile: internal/views/app/uiv2_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:23:37.290Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-uiv2

@@ -99,6 +99,36 @@ func Reconcile(kind Kind, items []Item, conds []Condition, at time.Time) ([]Step
 	return out, nil
 }
 
+// GoneAccounts returns the accounts items are scoped to (ScopeOf) that
+// stored doesn't hold: they were deleted (D-120).
+func GoneAccounts(items []Item, stored []string) []string {
+	var out []string
+	for i := range items {
+		if a := ScopeOf(&items[i]).Account; a != "" && !slices.Contains(stored, a) && !slices.Contains(out, a) {
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+// EndGone returns the steps that resolve, as cleared, the open and
+// acknowledged ones of items that are scoped to an account in gone, deleted
+// ones: nobody can do anything about them, and what raised them no longer
+// looks at the account.
+func EndGone(items []Item, gone []string, at time.Time) []Step {
+	var out []Step
+	for i := range items {
+		it := &items[i]
+		if !slices.Contains(gone, ScopeOf(it).Account) {
+			continue
+		}
+		if ch, ok := Observe(it, &Condition{Kind: it.Kind, Subject: it.Subject}, false, at); ok {
+			out = append(out, Step{Kind: it.Kind, Subject: it.Subject, ItemID: it.ID, Change: ch})
+		}
+	}
+	return out
+}
+
 // StepsAfter returns those of steps, in order, that directly continue the
 // history of their item in seen, or raise an item seen doesn't hold. The
 // others' items changed after seen was read, so a check that started then

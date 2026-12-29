@@ -22,7 +22,7 @@ type Ghostfolio interface {
 	// before the sync reads or changes anything (D-188).
 	Version(ctx context.Context) (string, error)
 	User(ctx context.Context) (User, error)
-	Accounts(ctx context.Context) ([]string, error)
+	Accounts(ctx context.Context) ([]Account, error)
 	CreateAccount(ctx context.Context, a Account) error
 	Activities(ctx context.Context, accounts []string) ([]Activity, error)
 	Import(ctx context.Context, b *Batch, dryRun bool) ([]ImportedActivity, error)
@@ -78,7 +78,8 @@ type Report struct {
 //     on;
 //  2. read the record and project it (Project);
 //  3. read the owned accounts' activities and cash balances, and plan
-//     (MakePlan);
+//     (MakePlan); an owned account whose account the record no longer has
+//     (Leftovers) is to hold nothing, so steps 7 and 8 empty it;
 //  4. create the missing owned accounts with their derived UUIDs;
 //  5. delete the stale activities an import would skip as duplicates
 //     (Plan.PreDelete), the one exception to importing first (D-64);
@@ -123,19 +124,24 @@ func (s *Syncer) Sync(ctx context.Context) (Report, error) {
 }
 
 // actual reads which accounts exist, and the activities and cash balances
-// in the owned ones.
+// in the owned ones, those left over from accounts the record no longer has
+// among them.
 func (s *Syncer) actual(ctx context.Context, desired *Desired) (Actual, error) {
-	ids, err := s.ghostfolio.Accounts(ctx)
+	existing, err := s.ghostfolio.Accounts(ctx)
 	if err != nil {
 		return Actual{}, fmt.Errorf("listing Ghostfolio accounts: %w", err)
 	}
+	act := Actual{Leftover: Leftovers(s.instance, existing, desired)}
+	for i := range existing {
+		act.Accounts = append(act.Accounts, existing[i].ID)
+	}
 	var owned []string
 	for _, a := range desired.Accounts {
-		if slices.Contains(ids, a.ID) {
+		if slices.Contains(act.Accounts, a.ID) {
 			owned = append(owned, a.ID)
 		}
 	}
-	act := Actual{Accounts: ids}
+	owned = append(owned, act.Leftover...)
 	if len(owned) == 0 {
 		return act, nil
 	}

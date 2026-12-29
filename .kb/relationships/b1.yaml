@@ -1497,3 +1497,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-891ac1fb95c8
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-deletionof
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:58:48.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc05f0a9771c

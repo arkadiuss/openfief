@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb9767ed2590
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-waitforlock
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:59:51.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c96d3bf63897

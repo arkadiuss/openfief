@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74d0826e5481
+  - type: constrains
+    from: REQ-ledger-account-removal-race
+    to: FACT-SUBJECT-LEDGER-ACCOUNT-REMOVAL-ORDER
+    created_at: 2026-12-29T18:46:34.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f0e9165d4be
+  - type: specified_by
+    from: REQ-ledger-account-removal-race
+    to: SCEN-ledger-account-removal-race
+    created_at: 2026-12-29T18:46:34.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8904496e58f

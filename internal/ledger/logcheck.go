@@ -1,6 +1,7 @@
 package ledger
 
 import (
+	"slices"
 	"sort"
 	"strings"
 
@@ -16,6 +17,9 @@ import (
 type LogCheck struct {
 	// Accounts counts the log per account, in ID order.
 	Accounts []AccountLogCount
+	// Removed adds up the counts of the removed accounts, which Accounts and
+	// Logged leave out (SetApart).
+	Removed RemovedLogCount
 	// Transactions, Versions and Superseded count the whole log: the
 	// transactions by key, every stored version, and the versions a later
 	// one superseded.
@@ -62,6 +66,30 @@ func (c *LogCheck) Balanced() bool {
 type AccountLogCount struct {
 	Account                            AccountID
 	Transactions, Versions, Superseded int
+}
+
+// RemovedLogCount is the removed accounts' part of the log (D-120): how many
+// accounts have a part, and its transactions, versions and superseded ones.
+type RemovedLogCount struct {
+	Accounts, Transactions, Versions, Superseded int
+}
+
+// SetApart moves the counts of the accounts removed out of c.Accounts, into
+// c.Removed, and their versions out of c.Logged: a removed account is listed
+// nowhere, while its history stays in the log and is checked with the rest.
+// An unbalanced version of one stays listed, since the log is wrong there.
+func (c *LogCheck) SetApart(removed []AccountID) {
+	c.Accounts = slices.DeleteFunc(c.Accounts, func(a AccountLogCount) bool {
+		if !slices.Contains(removed, a.Account) {
+			return false
+		}
+		c.Removed.Accounts++
+		c.Removed.Transactions += a.Transactions
+		c.Removed.Versions += a.Versions
+		c.Removed.Superseded += a.Superseded
+		return true
+	})
+	c.Logged = slices.DeleteFunc(c.Logged, func(v LoggedVersion) bool { return slices.Contains(removed, v.Account) })
 }
 
 // UnbalancedVersion is one version of a transaction whose postings sum to

@@ -38,7 +38,8 @@ VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`
 // surrounding transaction usable. A version
 // its key already has fails with an error wrapping app.ErrVersionConflict;
 // the database's unique (source, external_id, version) decides which of two
-// racing appends wins.
+// racing appends wins. An account deleted meanwhile fails with an error
+// wrapping app.ErrUnknownAccount (D-120).
 func (s *Store) Append(ctx context.Context, v *ledger.VersionedTransaction) error {
 	t := &v.Transaction
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
@@ -64,6 +65,9 @@ func (s *Store) Append(ctx context.Context, v *ledger.VersionedTransaction) erro
 	})
 	if pgErr, ok := errors.AsType[*pgconn.PgError](err); ok && pgErr.Code == uniqueViolation && pgErr.ConstraintName == keyVersionConstraint {
 		return fmt.Errorf("%s version %d: %w", t.Key, v.Version, app.ErrVersionConflict)
+	}
+	if accountGone(err) {
+		return fmt.Errorf("appending %s version %d: %w: %s", t.Key, v.Version, app.ErrUnknownAccount, t.Account)
 	}
 	if err != nil {
 		return fmt.Errorf("appending %s version %d: %w", t.Key, v.Version, err)

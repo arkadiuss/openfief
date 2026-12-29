@@ -179,7 +179,9 @@ func compareKeys(a, b TransactionKey) int {
 // no current transaction among txs, the current transactions, or the two
 // current versions are not one possible transfer (CheckTransfer). A broken
 // link stops counting: both legs are cash flows again until the owner
-// rejects the pair or a correction makes the legs match. Links come in the
+// rejects the pair or a correction makes the legs match. A link with neither
+// leg left, whose transactions were all deleted, joins nothing and is not
+// broken: there is no cash flow for the owner to look at. Links come in the
 // order of current.
 func BrokenTransferLinks(current []TransferLink, txs []Transaction) []TransferLink {
 	byKey := make(map[TransactionKey]*Transaction, len(txs))
@@ -192,6 +194,9 @@ func BrokenTransferLinks(current []TransferLink, txs []Transaction) []TransferLi
 			continue
 		}
 		w, d := byKey[l.Pair.Withdrawal], byKey[l.Pair.Deposit]
+		if w == nil && d == nil {
+			continue
+		}
 		if w == nil || d == nil || CheckTransfer(w, d) != nil {
 			out = append(out, l)
 		}

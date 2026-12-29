@@ -6,14 +6,20 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/portfolio"
 )
 
 // Actual is what Ghostfolio holds now, as far as the view looks.
 type Actual struct {
 	// Accounts are the IDs of every account the Ghostfolio user has.
 	Accounts []string
+	// Leftover are the IDs of those the view created for an account the
+	// record no longer has (Leftovers); they are to hold nothing.
+	Leftover []string
 	// Activities are the activities in owned accounts. Any other is left
 	// out of the plan.
 	Activities []Activity
@@ -62,8 +68,9 @@ func (p *Plan) IsEmpty() bool {
 }
 
 // MakePlan compares desired with actual and returns what to change (D-4,
-// D-64). Only accounts in desired are owned: an activity anywhere else is
-// never touched. An activity is kept when one in actual agrees with it in
+// D-64). Only accounts in desired, and those left over from an account the
+// record no longer has, are owned: an activity anywhere else is never
+// touched. An activity is kept when one in actual agrees with it in
 // every field, comment included; a desired activity nothing agrees with is
 // imported, and an activity in an owned account that matches no desired
 // one is stale and deleted. So a manual edit is reverted: the edited
@@ -73,6 +80,9 @@ func MakePlan(desired *Desired, actual *Actual) Plan {
 	owned := map[string]bool{}
 	for _, a := range desired.Accounts {
 		owned[a.ID] = true
+	}
+	for _, id := range actual.Leftover {
+		owned[id] = true
 	}
 	p := Plan{Assets: desired.Assets}
 	for _, a := range desired.Accounts {
@@ -99,6 +109,48 @@ func MakePlan(desired *Desired, actual *Actual) Plan {
 	p.splitStale(acts, kept, wanted)
 	p.balances(desired.Balances, actual.Balances, owned)
 	return p
+}
+
+// maxLeftoverRounds is how many accounts of one name, each created after the
+// one before it was removed, Leftovers looks for.
+const maxLeftoverRounds = 20
+
+// Leftovers returns the IDs of those of existing that the view instance named
+// instance created for an account that is no longer in the record, such as
+// one the owner deleted (D-120): desired doesn't have it, and its ID is the
+// one the view derives for the account of its name (portfolio.KeyFromName,
+// ledger.NewAccountID), alone or for its cash in the account's currency. No
+// account of the owner's own has such an ID. One whose name was changed, in
+// OpenFief before the view created it or in Ghostfolio after, is not found.
+func Leftovers(instance string, existing []Account, desired *Desired) []string {
+	var out []string
+	for i := range existing {
+		e := &existing[i]
+		wanted := slices.ContainsFunc(desired.Accounts, func(d Account) bool { return d.ID == e.ID })
+		if !wanted && derived(instance, e) {
+			out = append(out, e.ID)
+		}
+	}
+	return out
+}
+
+// derived reports whether the view instance named instance derives a's ID for
+// the account a's name makes the ID of.
+func derived(instance string, a *Account) bool {
+	name, cash := strings.CutSuffix(a.Name, " ("+a.Currency.String()+")")
+	key, err := portfolio.KeyFromName(name)
+	if err != nil {
+		return false
+	}
+	var rounds []ledger.AccountID
+	for range maxLeftoverRounds {
+		id := ledger.NewAccountID(ledger.AccountID(key), rounds)
+		if a.ID == AccountUUID(instance, id) || cash && a.ID == CashAccountUUID(instance, id, a.Currency) {
+			return true
+		}
+		rounds = append(rounds, id)
+	}
+	return false
 }
 
 // balances plans the cash balances: a desired balance no actual one agrees

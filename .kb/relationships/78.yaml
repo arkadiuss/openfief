@@ -1945,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-702d8013c0f4
+  - type: implements
+    from: SYM-removed-account-ingest-app-accounts-accounts-newid
+    to: REQ-ingest-recreated-account-own-id
+    created_at: 2026-12-29T18:48:38.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3490f19f6b17
+  - type: covered_by
+    from: SYM-removed-account-ingest-app-accounts-accounts-newid
+    to: TEST-ingest-app-accounts
+    created_at: 2026-12-29T18:48:38.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3e75605c213

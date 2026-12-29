@@ -68,20 +68,27 @@ func (s *Store) WithTx(fn func(tx pgx.Tx) error) error {
 }
 
 // SaveAccount creates a or replaces the account with its ID, with the
-// owner's mark that it was opened on its seeding day (D-168).
+// owner's mark that it was opened on its seeding day (D-168). A removed
+// account stays removed: saving one fails with an error wrapping
+// app.ErrUnknownAccount.
 func (s *Store) SaveAccount(ctx context.Context, a ledger.Account) error {
-	_, err := s.db.Exec(ctx, `
-		INSERT INTO ledger.accounts (id, institution, name, opened_on_seeding_day) VALUES ($1, $2, $3, $4)
+	tag, err := s.db.Exec(ctx, `
+		INSERT INTO ledger.account_records AS stored (id, institution, name, opened_on_seeding_day) VALUES ($1, $2, $3, $4)
 		ON CONFLICT (id) DO UPDATE SET institution = EXCLUDED.institution, name = EXCLUDED.name,
-		    opened_on_seeding_day = EXCLUDED.opened_on_seeding_day`,
+		    opened_on_seeding_day = EXCLUDED.opened_on_seeding_day
+		    WHERE stored.removed_at IS NULL`,
 		string(a.ID), a.Institution, a.Name, a.OpenedOnSeedingDay)
 	if err != nil {
 		return fmt.Errorf("saving account %s: %w", a.ID, err)
 	}
+	if tag.RowsAffected() == 0 {
+		return fmt.Errorf("saving account %s: %w", a.ID, app.ErrUnknownAccount)
+	}
 	return nil
 }
 
-// selectAccounts lists accounts; callers add WHERE and ORDER BY.
+// selectAccounts lists accounts; callers add WHERE and ORDER BY. The view
+// ledger.accounts holds no removed account (D-120).
 const selectAccounts = `SELECT id, institution, name, opened_on_seeding_day FROM ledger.accounts`
 
 // Account returns the account with id, or an error wrapping app.ErrNotFound.

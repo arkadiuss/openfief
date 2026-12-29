@@ -1658,3 +1658,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7507b796fa9
+  - type: constrains
+    from: REQ-ledger-removed-account-keeps-log
+    to: FACT-SUBJECT-LEDGER-REMOVED-ACCOUNT
+    created_at: 2026-12-29T18:46:27.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46c733435722
+  - type: specified_by
+    from: REQ-ledger-removed-account-keeps-log
+    to: SCEN-ledger-removed-account
+    created_at: 2026-12-29T18:46:27.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f0f6c4c9fb5
+  - type: constrains
+    from: REQ-views-deleted-account-nowhere
+    to: FACT-SUBJECT-VIEWS-DELETED-ACCOUNT
+    created_at: 2026-12-29T18:46:57.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c9e1d564cc1
+  - type: specified_by
+    from: REQ-views-deleted-account-nowhere
+    to: SCEN-views-deleted-account
+    created_at: 2026-12-29T18:46:57.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1279edaa8d

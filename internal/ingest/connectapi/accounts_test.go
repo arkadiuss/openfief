@@ -21,6 +21,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
@@ -32,6 +33,7 @@ import (
 // imported, for a payout change (D-162).
 type memRegistry struct {
 	accounts []ledger.Account
+	removed  []ledger.AccountID
 	in       map[ledger.AccountID]portfolio.SleeveID
 	payouts  map[ledger.AccountID]ingest.PayoutSetting
 	current  []ledger.Transaction
@@ -80,6 +82,17 @@ func (m *memRegistry) Sleeves(context.Context) ([]portfolio.Sleeve, error) {
 func (m *memRegistry) SaveAccount(_ context.Context, a ledger.Account) error {
 	m.accounts = append(slices.DeleteFunc(m.accounts, func(o ledger.Account) bool { return o.ID == a.ID }), a)
 	return nil
+}
+
+func (m *memRegistry) NewAccountID(_ context.Context, named ledger.AccountID) (ledger.AccountID, error) {
+	return ledger.NewAccountID(named, m.removed), nil
+}
+
+func (m *memRegistry) HoldAccount(_ context.Context, id ledger.AccountID) error {
+	if slices.ContainsFunc(m.accounts, func(a ledger.Account) bool { return a.ID == id }) {
+		return nil
+	}
+	return ledgerapp.ErrUnknownAccount
 }
 
 // memLinks keeps connector bindings and the synthetic broker accounts

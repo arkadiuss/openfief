@@ -126,7 +126,14 @@ func (fakePrices) SourceOf(_ context.Context, s valuation.Series) (valuation.Ser
 // stored terms.
 func uiv2API(t *testing.T) api {
 	t.Helper()
+	return uiv2APIWith(t)
+}
+
+// uiv2APIWith is uiv2API over the accounts more too.
+func uiv2APIWith(t *testing.T, more ...ledger.Account) api {
+	t.Helper()
 	l := newLedger(t)
+	l.accounts = append(l.accounts, more...)
 	coupon, err := ledger.NewInterest(ledger.TransactionHeader{Key: ledger.TransactionKey{Source: "test", ExternalID: "coupon-1"}, Account: "acc-1", Date: date(t, "2026-03-02")},
 		instrument(t, isinPL, "EDO0334"), money(t, "12.50", "PLN"), money(t, "2.38", "PLN"))
 	if err != nil {
@@ -247,7 +254,7 @@ func TestRESTActivity(t *testing.T) {
 // class, a coupon's instrument and cash.
 func TestConnectActivityDetails(t *testing.T) {
 	t.Parallel()
-	srv := httptest.NewServer(uiv2API(t).handler)
+	srv := httptest.NewServer(uiv2APIWith(t, ledger.Account{ID: "acc-2", Institution: "broker-b", Name: "Synthetic B"}).handler)
 	t.Cleanup(srv.Close)
 	c := viewsv1connect.NewReadServiceClient(srv.Client(), srv.URL)
 	page, err := c.ListActivity(t.Context(), authed(goodToken, &viewsv1.ListActivityRequest{}))

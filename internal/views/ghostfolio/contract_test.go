@@ -238,17 +238,17 @@ func addOwnActivity(t *testing.T, hc *http.Client, c *ghostfolio.Client) (ghostf
 		t.Fatalf("Login: %v", err)
 	}
 	send(t, hc, http.MethodPut, "/api/v1/user/setting", map[string]any{"baseCurrency": "PLN"})
-	ids, err := c.Accounts(ctx)
-	if err != nil || len(ids) != 1 {
-		t.Fatalf("Accounts = %v, %v; want the new user's own account", ids, err)
+	accounts, err := c.Accounts(ctx)
+	if err != nil || len(accounts) != 1 {
+		t.Fatalf("Accounts = %v, %v; want the new user's own account", accounts, err)
 	}
 	own := activity(t, "own", "1", ghostfolio.TypeFee, "2025-01-02", "PLN", ghostfolio.DataSourceManual, ownAsset, "0", "0", "3")
-	own.AccountID, own.Comment = ids[0], "a fee of my own"
+	own.AccountID, own.Comment = accounts[0].ID, "a fee of my own"
 	asset := ghostfolio.AssetProfile{Symbol: own.Symbol, Name: "My own fees", Currency: cur(t, "PLN")}
 	if _, err := c.Import(ctx, &ghostfolio.Batch{Activities: []ghostfolio.Activity{own}, Assets: []ghostfolio.AssetProfile{asset}}, false); err != nil {
 		t.Fatalf("importing the owner's own activity: %v", err)
 	}
-	return own, setBalance(t, c, ids[0], "2025-01-02", "42")
+	return own, setBalance(t, c, accounts[0].ID, "2025-01-02", "42")
 }
 
 // legacyBondSymbol is the symbol an earlier version of the view gave the

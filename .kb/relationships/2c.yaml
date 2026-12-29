@@ -1959,3 +1959,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-15625b7ff814
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-testdeleteaccountwithchecksonly
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:59:40.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0119b8e3c48

@@ -12,9 +12,10 @@
 // (D-79). The read API (D-6) stays read-only: it lists accounts and
 // connector bindings. Broker account numbers are listed only here, for
 // setting up accounts, so read sessions, script tokens and plugins never
-// see one (D-121). The owner can delete an account with no transactions,
-// and remap a broker account whose account has no transactions from it
-// (D-120); nothing the ledger holds is ever deleted (D-18).
+// see one (D-121). The owner can delete an account with no current
+// transactions, and remap a broker account whose account has no
+// transactions from it (D-120); nothing the ledger holds is ever deleted
+// (D-18).
 //
 // Calling conventions are the AuthService's
 // (proto/openfief/identity/v1/auth.proto), as in bond_lots.proto:
@@ -114,9 +115,11 @@ type AccountServiceClient interface {
 	// is mapped to, for setting up accounts. Only the owner sees them
 	// (D-121).
 	ListBrokerAccounts(context.Context, *connect.Request[v1.ListBrokerAccountsRequest]) (*connect.Response[v1.ListBrokerAccountsResponse], error)
-	// DeleteAccount deletes an account that holds no transactions, with its
-	// connector bindings, its broker account mappings and its tax wrapper
-	// and fee rule (D-120). An account with transactions stays.
+	// DeleteAccount deletes an account that has no current transactions, such
+	// as one whose bond lots were all deleted, with its connector bindings,
+	// its broker account mappings and its tax wrapper and fee rule (D-120).
+	// Its history stays in the ledger and shows nowhere, and a new account
+	// may have its name. An account with current transactions stays.
 	DeleteAccount(context.Context, *connect.Request[v1.DeleteAccountRequest]) (*connect.Response[v1.DeleteAccountResponse], error)
 	// RemapBrokerAccount maps a broker account to another account, or
 	// leaves it unmapped, while the account it is mapped to holds no
@@ -234,9 +237,11 @@ type AccountServiceHandler interface {
 	// is mapped to, for setting up accounts. Only the owner sees them
 	// (D-121).
 	ListBrokerAccounts(context.Context, *connect.Request[v1.ListBrokerAccountsRequest]) (*connect.Response[v1.ListBrokerAccountsResponse], error)
-	// DeleteAccount deletes an account that holds no transactions, with its
-	// connector bindings, its broker account mappings and its tax wrapper
-	// and fee rule (D-120). An account with transactions stays.
+	// DeleteAccount deletes an account that has no current transactions, such
+	// as one whose bond lots were all deleted, with its connector bindings,
+	// its broker account mappings and its tax wrapper and fee rule (D-120).
+	// Its history stays in the ledger and shows nowhere, and a new account
+	// may have its name. An account with current transactions stays.
 	DeleteAccount(context.Context, *connect.Request[v1.DeleteAccountRequest]) (*connect.Response[v1.DeleteAccountResponse], error)
 	// RemapBrokerAccount maps a broker account to another account, or
 	// leaves it unmapped, while the account it is mapped to holds no

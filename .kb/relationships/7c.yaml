@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c90308c2e7e9
+  - type: executable_for
+    from: SYM-removed-account-ledger-removal-test-testdecideremoval
+    to: TEST-ledger-removal
+    created_at: 2026-12-29T19:00:30.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa135f89407

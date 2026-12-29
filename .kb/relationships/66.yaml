@@ -1602,3 +1602,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ade8d9919859
+  - type: implements
+    from: SYM-removed-account-ledger-inuse-accountid-named
+    to: REQ-ingest-recreated-account-own-id
+    created_at: 2026-12-29T18:51:26.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc0874f8b941
+  - type: covered_by
+    from: SYM-removed-account-ledger-inuse-accountid-named
+    to: TEST-ledger-removal
+    created_at: 2026-12-29T18:51:26.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26efa4123445
+  - type: implements
+    from: SYM-removed-account-ledger-logcheck-removedlogcount
+    to: REQ-ledger-removed-account-keeps-log
+    created_at: 2026-12-29T18:51:55.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25ee60bdc139
+  - type: covered_by
+    from: SYM-removed-account-ledger-logcheck-removedlogcount
+    to: TEST-ledger-removal
+    created_at: 2026-12-29T18:51:56.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a473fae028e5

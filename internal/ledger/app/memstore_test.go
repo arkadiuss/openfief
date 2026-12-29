@@ -28,6 +28,8 @@ type memStore struct {
 	versions map[ledger.TransactionKey][]ledger.VersionedTransaction
 	accounts map[ledger.AccountID]ledger.Account
 	checks   map[checkKey]*app.AssertionCheck
+	// removed are the accounts deleted with history (D-120).
+	removed []ledger.AccountID
 	// beforeAppend, when set, runs at the start of every Append, standing in
 	// for another import that appends between this one's read and write.
 	beforeAppend func(s *memStore, v *ledger.VersionedTransaction) error

@@ -577,11 +577,11 @@ var errUnknownAccount = errors.New("unknown account")
 // registry stores the listed accounts.
 type registry []ledger.AccountID
 
-func (r registry) Account(_ context.Context, id ledger.AccountID) (ledger.Account, error) {
+func (r registry) HoldAccount(_ context.Context, id ledger.AccountID) error {
 	if slices.Contains(r, id) {
-		return ledger.Account{ID: id}, nil
+		return nil
 	}
-	return ledger.Account{}, errUnknownAccount
+	return errUnknownAccount
 }
 
 // memBindings is app.BindingStore in memory, for one instance.

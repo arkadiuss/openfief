@@ -11,13 +11,14 @@ import (
 	"github.com/arkadiuss/openfief/internal/jurisdiction"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 )
 
 // Errors of the owner's account entries.
 var (
-	// ErrAccountExists reports an account whose ID, made from its name, is
-	// taken.
+	// ErrAccountExists reports an account whose ID, made from its name,
+	// another account has.
 	ErrAccountExists = errors.New("an account with this ID exists")
 	// ErrNoAccount reports an account to change that is not stored.
 	ErrNoAccount = errors.New("no such account")
@@ -35,6 +36,10 @@ type AccountLedger interface {
 	Accounts(ctx context.Context) ([]ledger.Account, error)
 	// SaveAccount creates a or replaces the account with its ID.
 	SaveAccount(ctx context.Context, a ledger.Account) error
+	// NewAccountID returns the ID of a new account whose name makes the ID
+	// named: one no removed account had (D-120).
+	NewAccountID(ctx context.Context, named ledger.AccountID) (ledger.AccountID, error)
+	AccountHolder
 }
 
 // AccountSleeves is what the owner's account entries read from and write
@@ -183,7 +188,8 @@ type NewAccount struct {
 // changing accounts, with their tax wrapper and fee rule (D-76, D-78), and
 // binding the connector instances that feed them, each for an
 // owner-scoped session only (D-79). The wrappers are Pack's. An account's ID is made
-// from its name (portfolio.KeyFromName) and never changes. Each step is
+// from its name (portfolio.KeyFromName, ledger.NewAccountID) and never
+// changes. Each step is
 // checked before anything is stored, and each store is idempotent, so a
 // failure between them leaves nothing a retry can't finish.
 type Accounts struct {
@@ -221,22 +227,19 @@ func (a *Accounts) Create(ctx context.Context, origin, sessionToken string, n *N
 	if err := a.Owners.CheckOwner(ctx, origin, sessionToken); err != nil {
 		return AccountEntry{}, fmt.Errorf("creating an account: %w", err)
 	}
-	id, err := portfolio.KeyFromName(n.Name)
+	key, err := portfolio.KeyFromName(n.Name)
 	if err != nil {
 		return AccountEntry{}, fmt.Errorf("creating an account: %w: %w", ledger.ErrInvalidAccount, err)
 	}
+	id := ledger.AccountID(key)
 	entry, err := a.newEntry(n)
 	if err != nil {
 		return AccountEntry{}, fmt.Errorf("creating account %s: %w", id, err)
 	}
-	accounts, err := a.Ledger.Accounts(ctx)
-	if err != nil {
-		return AccountEntry{}, fmt.Errorf("creating an account: %w", err)
+	if id, err = a.newID(ctx, id); err != nil {
+		return AccountEntry{}, err
 	}
-	if hasAccount(accounts, ledger.AccountID(id)) {
-		return AccountEntry{}, fmt.Errorf("creating account %s: %w", id, ErrAccountExists)
-	}
-	broker, err := a.brokerAccount(ctx, n.Instance, n.BrokerAccount, ledger.AccountID(id))
+	broker, err := a.brokerAccount(ctx, n.Instance, n.BrokerAccount, id)
 	if err != nil {
 		return AccountEntry{}, fmt.Errorf("creating account %s: %w", id, err)
 	}
@@ -245,13 +248,13 @@ func (a *Accounts) Create(ctx context.Context, origin, sessionToken string, n *N
 		institution = broker.Institution
 	}
 	entry.Account = ledger.Account{
-		ID: ledger.AccountID(id), Institution: string(institution), Name: n.Name, OpenedOnSeedingDay: n.OpenedOnSeedingDay,
+		ID: id, Institution: string(institution), Name: n.Name, OpenedOnSeedingDay: n.OpenedOnSeedingDay,
 	}
 	entry.Sleeve = n.Sleeve
 	if entry.Payout, err = a.firstPayout(institution, n.Payout); err != nil {
 		return AccountEntry{}, fmt.Errorf("creating account %s: %w", id, err)
 	}
-	err = audited(ctx, a.Audit, origin, sessionToken, auditAccountCreated, createdRefs(ledger.AccountID(id), n.Instance), func(ctx context.Context) error {
+	err = audited(ctx, a.Audit, origin, sessionToken, auditAccountCreated, createdRefs(id, n.Instance), func(ctx context.Context) error {
 		return a.storeNew(ctx, &entry, n)
 	})
 	if err != nil {
@@ -312,6 +315,9 @@ func (a *Accounts) Bind(ctx context.Context, origin, sessionToken string, id led
 		return fmt.Errorf("binding account %s: %w", id, err)
 	}
 	err := audited(ctx, a.Audit, origin, sessionToken, auditAccountBound, []string{accountRef(id), instanceRef(instance)}, func(ctx context.Context) error {
+		if err := a.hold(ctx, id); err != nil {
+			return err
+		}
 		return a.connect(ctx, id, instance, broker)
 	})
 	if err != nil {
@@ -324,6 +330,9 @@ func (a *Accounts) Bind(ctx context.Context, origin, sessionToken string, id led
 // tax details, and supersedes the payouts its new payout setting no longer
 // makes, from the day from.
 func (a *Accounts) applyChange(ctx context.Context, entry *AccountEntry, c *AccountChange, newForm jurisdiction.AccountForm, from kernel.Date) error {
+	if err := a.hold(ctx, entry.ID); err != nil {
+		return err
+	}
 	if err := a.save(ctx, entry, c.Payout != nil); err != nil {
 		return err
 	}
@@ -584,9 +593,36 @@ func (a *Accounts) connect(ctx context.Context, account ledger.AccountID, instan
 	return nil
 }
 
-// hasAccount reports whether accounts hold id.
-func hasAccount(accounts []ledger.Account, id ledger.AccountID) bool {
-	return slices.ContainsFunc(accounts, func(acc ledger.Account) bool { return acc.ID == id })
+// newID returns the ID of a new account whose name makes the ID named, or an
+// error wrapping ErrAccountExists while an account of that name's ID is
+// stored.
+func (a *Accounts) newID(ctx context.Context, named ledger.AccountID) (ledger.AccountID, error) {
+	accounts, err := a.Ledger.Accounts(ctx)
+	if err != nil {
+		return "", fmt.Errorf("creating an account: %w", err)
+	}
+	if slices.ContainsFunc(accounts, func(acc ledger.Account) bool { return acc.ID.Named() == named }) {
+		return "", fmt.Errorf("creating account %s: %w", named, ErrAccountExists)
+	}
+	id, err := a.Ledger.NewAccountID(ctx, named)
+	if err != nil {
+		return "", fmt.Errorf("creating account %s: %w", named, err)
+	}
+	return id, nil
+}
+
+// hold keeps the account id from being deleted until the change that calls it
+// ends, so nothing is stored about an account deleted meanwhile, which fails
+// with ErrNoAccount.
+func (a *Accounts) hold(ctx context.Context, id ledger.AccountID) error {
+	err := a.Ledger.HoldAccount(ctx, id)
+	if errors.Is(err, ledgerapp.ErrUnknownAccount) {
+		return fmt.Errorf("%w: %s", ErrNoAccount, id)
+	}
+	if err != nil {
+		return fmt.Errorf("changing account %s: %w", id, err)
+	}
+	return nil
 }
 
 // supersedePayouts imports the deletions of the payout withdrawals of acc dated

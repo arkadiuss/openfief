@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-views-ghostfolio-checks-version-before-writes",
+  "sourceFile": "internal/views/ghostfolio/sync.go",
+  "symbol": "Ghostfolio",
+  "verdict": "keeps",
+  "note": "Accounts returns names too; the version is still checked before anything is written.",
+  "statementHash": "sha256:f1d1a10a9325099f8c6308afbb5f24596fd69e7f981788218dc03b7f379ac301",
+  "codeHash": "sha256:807cfe1c83ca707fd3a26758491b1b22f10371543e418b02f0e13e33ff42442d",
+  "startLine": 19,
+  "endLine": 32,
+  "recordedAt": "2026-12-29T19:51:23.163Z"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-owner-creates-accounts",
+  "sourceFile": "internal/ingest/app/accounts.go",
+  "symbol": "Accounts.Create",
+  "verdict": "keeps",
+  "note": "The owner still creates accounts by name; only a name whose account was removed gets a new ID.",
+  "statementHash": "sha256:c7585009d473ed1c20c442b245c7572787da84519ab230734d95a777c6a2ca1a",
+  "codeHash": "sha256:8f95479305b1e849e40d856e918fee9e84ff53c7e325e9f439b1a0e5f9bc0d10",
+  "startLine": 226,
+  "endLine": 264,
+  "recordedAt": "2026-12-29T19:50:54.098Z"
+}

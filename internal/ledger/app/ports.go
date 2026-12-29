@@ -21,7 +21,9 @@ var ErrNotFound = errors.New("not found")
 type TransactionLog interface {
 	// Append stores v as version v.Version of its key, with its postings. It
 	// fails with an error wrapping ErrVersionConflict when the key already
-	// has that version, so two imports can never both append it.
+	// has that version, so two imports can never both append it, and with
+	// one wrapping ErrUnknownAccount when v's account is not stored, such as
+	// one deleted since the import began.
 	Append(ctx context.Context, v *ledger.VersionedTransaction) error
 	// Versions returns every stored version of key, in version order, or none
 	// for a key never imported.
@@ -34,11 +36,13 @@ type TransactionLog interface {
 
 // Registry stores accounts.
 type Registry interface {
-	// SaveAccount creates a or replaces the stored account with its ID.
+	// SaveAccount creates a or replaces the stored account with its ID. It
+	// fails with an error wrapping ErrUnknownAccount for a removed one.
 	SaveAccount(ctx context.Context, a ledger.Account) error
 	// Account returns the account with id, or an error wrapping ErrNotFound.
 	Account(ctx context.Context, id ledger.AccountID) (ledger.Account, error)
-	// Accounts returns every account, in ID order.
+	// Accounts returns every account, in ID order. A removed account is in
+	// neither (D-120).
 	Accounts(ctx context.Context) ([]ledger.Account, error)
 }
 
@@ -46,7 +50,8 @@ type Registry interface {
 // check.
 type AssertionStore interface {
 	// SaveAssertionCheck creates c or replaces the stored check of the same
-	// assertion: the same account, date and ledger account.
+	// assertion: the same account, date and ledger account. It fails with an
+	// error wrapping ErrUnknownAccount when the account is not stored.
 	SaveAssertionCheck(ctx context.Context, c *AssertionCheck) error
 	// AssertionChecks returns account's checks, in date then ledger account
 	// order.

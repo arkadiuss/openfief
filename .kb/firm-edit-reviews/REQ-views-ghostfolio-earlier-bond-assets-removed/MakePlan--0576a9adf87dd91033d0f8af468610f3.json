@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-views-ghostfolio-earlier-bond-assets-removed",
+  "sourceFile": "internal/views/ghostfolio/plan.go",
+  "symbol": "MakePlan",
+  "verdict": "keeps",
+  "note": "The handling of assets is unchanged.",
+  "statementHash": "sha256:92adf5a53d8a667d888c38be1b041a04b7c0d7cbd76302b50f4fee6d512ea1cb",
+  "codeHash": "sha256:c7bb4237fcbd7d33dc8938f3c584dc561a74578af0e1f0ea2e8fad7d0b01f3ca",
+  "startLine": 79,
+  "endLine": 112,
+  "recordedAt": "2026-12-29T19:51:17.173Z"
+}
