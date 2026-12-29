@@ -25,8 +25,11 @@ spec:
         login: true
         passwordSecret:
           name: openfief-db-spicedb
+  # The two log settings are deploy/database's: no failed row in the log.
   postgresql:
     parameters:
+      log_min_messages: log
+      log_min_error_statement: panic
       shared_buffers: 64MB
       max_connections: '50'
   resources:

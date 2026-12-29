@@ -133994,12 +133994,15 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-03T03:24:29.861Z
+      ref: Author decision D-309 in section 3.5 of docs/DESIGN.md, from the author's answer about the database's log of 2026-12-29
+      recorded_at: 2026-12-29T18:43:10.000Z
     relationships:
       - type: covered_by
         target: TEST-kernel-logsafe
       - type: implements
         target: REQ-core-logs-carry-no-values
+      - type: implements
+        target: REQ-core-logs-sqlstate
       - type: implements
         target: REQ-ingest-logs-carry-no-values
   - id: SYM-kernel-innermost
@@ -391627,3 +391630,63 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-approvals-test-testdatabasemanifestslognorow
+    title: TestDatabaseManifestsLogNoRow
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-309 in section 3.5 of docs/DESIGN.md, from the author's answer about the database's log of 2026-12-29
+      recorded_at: 2026-12-29T18:43:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-database-manifests-log
+  - id: SYM-m1-kernel-logsafe-sqlstate
+    title: sqlState
+    status: active
+    sourceFile: internal/kernel/logsafe.go
+    origin:
+      kind: agent
+      ref: Author decision D-309 in section 3.5 of docs/DESIGN.md, from the author's answer about the database's log of 2026-12-29
+      recorded_at: 2026-12-29T18:43:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-logsafe
+      - type: implements
+        target: REQ-core-logs-sqlstate
+  - id: SYM-m1-kernel-logsafe-test-databaseerror
+    title: databaseError
+    status: active
+    sourceFile: internal/kernel/logsafe_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-309 in section 3.5 of docs/DESIGN.md, from the author's answer about the database's log of 2026-12-29
+      recorded_at: 2026-12-29T18:49:47.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-logsafe
+  - id: SYM-m1-kernel-logsafe-test-databaseerror-error
+    title: databaseError.Error
+    status: active
+    sourceFile: internal/kernel/logsafe_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-309 in section 3.5 of docs/DESIGN.md, from the author's answer about the database's log of 2026-12-29
+      recorded_at: 2026-12-29T18:43:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-logsafe
+  - id: SYM-m1-kernel-logsafe-test-databaseerror-sqlstate
+    title: databaseError.SQLState
+    status: active
+    sourceFile: internal/kernel/logsafe_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-309 in section 3.5 of docs/DESIGN.md, from the author's answer about the database's log of 2026-12-29
+      recorded_at: 2026-12-29T18:43:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-logsafe

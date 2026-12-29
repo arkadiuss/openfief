@@ -489,6 +489,24 @@ func TestDatabaseManifestsPinTheMajor(t *testing.T) {
 	}
 }
 
+// TestDatabaseManifestsLogNoRow checks that every database cluster we ship logs no
+// failed statement, with the row it failed on, and still logs what the server says of
+// itself, which "fatal" would leave out (D-309).
+func TestDatabaseManifestsLogNoRow(t *testing.T) {
+	t.Parallel()
+	for _, path := range []string{"deploy/database/openfief-db.yaml", "deploy/demo/database/cluster.yaml"} {
+		manifest, err := fs.ReadFile(os.DirFS("../.."), path)
+		if err != nil {
+			t.Fatalf("reading: %v", err)
+		}
+		for _, setting := range []string{"log_min_messages: log", "log_min_error_statement: panic"} {
+			if !strings.Contains(string(manifest), "\n      "+setting+"\n") {
+				t.Errorf("%s doesn't set %s", path, setting)
+			}
+		}
+	}
+}
+
 // TestCorePoolGrowsWithTheKinds checks that however many kinds of approval are
 // configured, each has a call of its own, and that they leave the rest of the core
 // connections. No database is asked.
