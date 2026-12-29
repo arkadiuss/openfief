@@ -1,0 +1,129 @@
+---
+title: Guidance
+description: "How every page tells the person what is missing, why and what to do next: the five reasons a place has nothing to show, their look and texts, and how the rule is kept."
+---
+
+# Guidance
+
+Anything a person sees or sets up guides them: it says what is missing, why, and what they can do next. That rule is the author's. Everything else on this page is a Claude Code proposal awaiting the author's approval **(P)**: the pattern, the texts, and the checks that would keep the rule (P-114 to P-123 in [proposals/platform.md](../proposals/platform.md)). None of it is built; [Built-in UI](../concepts/ui.md) describes what is.
+
+## The rule in practice
+
+Before a feature that people see is done, walk it twice with nothing set up: once as the owner, once as a viewer.
+
+- Every place that can be empty names one of the five reasons below, and never shows a bare empty table or a figure that says "missing".
+- Every reason carries the next step for the person reading: a link or a button for the owner, a sentence for a viewer, who can change nothing.
+- A link leads to a place that can do what the link promised. A page that sends someone to install a plugin where plugins can't be installed is a dead end.
+- A step that happens outside the UI, such as installing a plugin with the CLI (D-46), is printed as the command to copy.
+- The core and the UI name no plugin. What a page says about a connector comes from what the connector declares (P-120).
+
+## The five reasons
+
+| Reason | It means | Pill and mark | Who acts |
+|---|---|---|---|
+| Loading | Work is under way and ends by itself. | Neutral pill with three dots, *Loading*, and the day the data has reached; `role="status"` | Nobody. The text says so. |
+| Off | A switch is off, by choice or by default (D-212). | Neutral pill *Off* | The owner gets a link to the exact setting. A viewer reads that only the owner can change it. |
+| Not set up | A step is missing before anything can show. | Warn pill *Not set up* or *No data yet*; Kasztan asleep in a block; one primary button | The owner, with one named next step. |
+| Needs you | Something stopped and won't recover by itself. | Danger pill *Stopped*; Kasztan at the drawbridge in a block | The owner. It is also an attention item in the Inbox (D-130). |
+| Empty | There is nothing, and that is fine. | No pill; one muted line. Kasztan asleep only for good news, such as *Nothing needs you.* | Nobody. |
+
+Each reason comes in three sizes: a block when a whole card, tab or page has nothing; a line beside other content; a pill in a row or a page head. A block is a title that says what is missing, one or two sentences that say why, and the next step. Status is never color alone: every pill carries its word.
+
+## Words
+
+- The title says what is missing in the person's words: *No statement uploaded yet.*, not *No data*.
+- A loading text ends with what to do, which is nothing: *Nothing to do: this clears by itself.*
+- A button names what happens next: *Create account and add its lots*, not *Save*.
+- Kinds of data get plain names: an index reading is *inflation data*, an FX rate is an *exchange rate*; *prices*, *bond terms* and *statements* keep their names. The glossary's terms stay in tables and on the pages about them.
+- Dates are written as the page writes them elsewhere.
+- A plugin's own words (P-120) show in a framed box labelled *From the {name} plugin*, as plain text.
+
+## Loading
+
+A connector delivers history from its start to today. The core knows its state and the day delivered through and no total, so the pages show the day reached and no percentage. Loading becomes *needs you* after three failed syncs in a row, or when a sync is an hour overdue.
+
+| Place | Text |
+|---|---|
+| Overview, status sentence | *One account is still loading its history. Everything else is valued through {day}. Nothing needs you.* |
+| Overview, total | Eyebrow *Total on {day} · gross · without one account*. Under the figures, a Loading pill and *Leaves out {account}: its {kind} is still loading, and it is valued through {day} so far. Nothing to do: the total takes it in by itself.* |
+| Overview, chart caption | *The line leaves out {account} after {day} while its data loads, and is redrawn by itself.* |
+| Overview, *Needs you* | Under the list or the empty state: *In progress: {kind} is still loading. It clears by itself.* |
+| Overview, account row | A Loading pill and *through {day}* in place of the value; the sleeve's total reads *still loading*. |
+| Account, head | Pill *Loading · valued through {day}* |
+| Account, above the figures | *{Kind} is still loading, so this account is valued through {day} for now. Nothing to do: the figures move to today by themselves.* and a link *What is happening* to the Inbox item. |
+| Account, figure cards | Under each figure: *on {day}, not today* |
+| Inbox, group *In progress* | *Work that is under way and ends by itself. It is not counted beside Inbox, and there is nothing to do.* An item: title *{Kind} is still loading*; *{connector} has delivered {kind} through {day}. Until it reaches today, {account} is valued through that day.*; *Nothing to do: this clears by itself, usually within minutes.*; a disclosure *What is happening: loading since {time}, last delivery {time}*. No acknowledge, no resolve. |
+| Inbox, once stopped | Title *{Kind} stopped arriving*, pill *Stopped*; *Three syncs of {connector} failed in a row since {day}: {reason}. Your holdings stay valued through {day}.*; *Retry now*, *Open the plugin*. |
+
+## Plugins page
+
+Each row says what the plugin brings in a sentence, which accounts it feeds, its trust (D-56, D-87), and one status with its next step.
+
+| Status | Text | Next step |
+|---|---|---|
+| *Loading history* | *{Kind} delivered through {day}. Loading since {time}; it ends by itself.* | none |
+| *Up to date*, a connector that syncs | *Synced {time}. Next sync {time}.* | none |
+| *Up to date*, files only | *Last statement {day}. It reads files only, so it never syncs by itself.* | none |
+| *Not set up* | *No account uses it yet, so it has nothing to fill.* | *Create its account* |
+| *Stopped* | *Three syncs failed in a row since {day}: {reason}. Next try {time}.* | *Open it in the Inbox* |
+| *Off* | *Agents and models are off, so nothing calls it.* | *Open Settings: Models* |
+| *Waits for your approval* | *It runs once you approve what it asks for:* | the command `openfief plugin approve {name}` |
+
+Under the table: *Looking for another institution? The plugin catalog lists the connectors there are, each with its install command.* Wherever a page says a plugin is missing, it prints the install command and links to the catalog.
+
+## The Ask box
+
+Under the field, while no model answers, one muted line: *Answers commands from your own record. AI answers are off.* and, for the owner, *Turn them on in Settings*. A viewer reads *Answers commands from the record shared with you. AI answers are off.*
+
+A free question that no model can take gets a card titled *That question needs an AI model*, the reason, and then *Commands still work:* with commands drawn from the person's own accounts and open items, never fixed examples.
+
+| Reason | The owner reads | Link, on `/settings/models` |
+|---|---|---|
+| Agents and models are off | *Agents and models are off on this install, which is how every install starts. While they are off, the box answers commands from your own record and sends nothing anywhere.* | *Turn them on in Settings: Models*, the switch |
+| The Ask toggle is off | *Models are on, and AI answers in the Ask box are switched off.* | *Switch them on in Settings: Models*, the switch's toggles |
+| No model plugin | *Models are on, but no model plugin is installed, so there is no model to ask.* | *See how to install one*, the providers card, which prints the command |
+| No model on the route | *Models are on and {plugin} runs, but no model is chosen for the Ask box.* | *Choose one in Settings: Models*, the Ask route |
+| Tier not allowed | *The model chosen for the Ask box is in a tier this install doesn't allow.* | *Allow the tier or choose another model*, the tiers card |
+| The model failed | Title *The model can't answer right now*. *{model} on {plugin} didn't answer: {reason}.* | *Open the plugin* |
+| The budget is used up | Title *The model can't answer right now*. *{model} on {plugin} has used up today's token budget. It answers again from {time}.* | *Change the budget in Settings: Models* |
+
+A viewer reads the same fact without the plugin's or the model's name, and *Only the owner can change this.* in place of the link.
+
+Two commands guide, and both answer from the install's own state with no model (P-117):
+
+- *What's next?* lists the steps this install still lacks, the done ones ticked, the next one with its button: sleeves, accounts, then per account its first data, then what is optional.
+- *How do I {task}?* gives the steps of one task the same way, and ends with a link to its guide. The tasks are a fixed list, one per journey (below).
+
+## Getting data in
+
+An account gets its data in one of three ways, and the pages on the way say the next step.
+
+- **Add an account** starts with *Where does its data come from?*: one card per installed connector that can feed an account, with the name and the sentence it declares, and *Nothing yet: Create the account now and connect it later. It stays empty until then.* Then name, sleeve and tax wrapper; the rest is folded under *Fees and other details: optional now, changeable later*. The button names the next step: *Create account and add its lots*, *Create account and upload a statement* or *Create account*. A block *Don't see your institution?* explains that a connector plugin brings each institution's data in, prints `openfief plugin install <name>` and links to the catalog.
+- **The setup wizard's** steps are *Sleeves*, *Accounts*, *First data*. The last one lists each account with its next step, in place of *OpenFief is set up.*
+- **An empty account's first tab** shows one block by how its data arrives:
+
+| Its data arrives | Title | Text | Next step |
+|---|---|---|---|
+| By hand, bond lots | *No bonds entered yet.* | *This account's lots are entered by hand: OpenFief has no connection to the bond registry. Each lot takes three fields, and you can enter them in any order.* | *Add your first lot* |
+| By statement files | *No statement uploaded yet.* | *This account's data comes from files you export at your broker. The first one seeds the account; later ones add what came after.* | *Upload a statement* |
+| By sync, before the first one | *Nothing has arrived yet.*, pill *Waiting for the first sync* | *{connector} fills this account by itself. Its first sync is due at {time}. Nothing to do, or start it now.* | *Sync now* |
+| No connector | *Nothing brings data into this account.*, pill *Not set up* | *No connector is connected to it, so it stays empty.* | *Connect a connector*; *Enter a cash balance instead* |
+
+- **The entry action sits in the account's head**, beside *Enter cash balance*: *Add bond lot* or *Upload statement*, whichever the account takes.
+- **Lots in a row.** After a lot is added the form stays open as *Add the next lot* and keeps the purchase day; its buttons are *Add and enter another* and *Add and finish*. The notice reads *Added {series}: {n} bonds bought on {day}. It is valued after the connector's next sync, in a few minutes.* The new row carries a pill *Waiting for its first valuation* and *after the next sync* in place of its value. Later, *Many lots at once*: one lot a line (series, number of bonds, purchase day), shown as a table to confirm before anything is booked.
+- **The Overview on day one**, with accounts and no data: the status sentence is *Nothing is valued yet: {n} accounts wait for their first data.* and a card *Get your data in* takes the place of the total and the charts: *{m} of {n} accounts have data*, then each account with its next step from the table above, then *The total, the charts and the Inbox fill in as each account gets its data.* *Needs you* reads *Nothing yet. Checks start once an account has data.*
+
+## Pages that are off
+
+- **Fiefs.** The *Accounts · Fiefs* switch always shows for the owner. With agents off: pill *Off*, *Agents are off.*, *A fief is capital you lease to one AI agent for one thesis, under hard limits you set, and you can revoke it. Every install starts with agents off.*, then one sentence on what this release can do, a button to the agents guide and a link *Open Settings: Models*. With agents on and no fief: *No fiefs yet.* and who proposes one.
+- **Model portfolio.** While it is off its page says so, with pill *Off* and a link to the setting, in place of an error page.
+- **Error pages** keep the navigation.
+
+## Keeping the rule
+
+Docs stay current because a page lists the code it covers and a check fails when that code changes without it ([docs.md](docs.md)). Guidance gets the same treatment.
+
+- **One journey for each feature people see.** A journey is a kibi scenario ([kibi.md](kibi.md)) named *first use from a fresh install*. It lists every precondition the feature has and, for each one not met, what the page says to the owner and to a viewer. That table is the page's state block, the Ask box's answer to *How do I {task}?*, the script of a browser test, and the outline of the feature's guide page.
+- **A template check.** A test over the UI's templates fails on an empty branch that doesn't use the shared state block, the way `design_test.go` fails on a color outside `tokens.css`.
+- **A journey test.** A browser test starts from a fresh install and reaches the feature's first result by following only links and buttons the pages offer. It may run a CLI command only when a page printed it.
+- **A manifest check.** A connector that feeds accounts must declare its name and its way in (P-120), or the plugin's own tests fail.
