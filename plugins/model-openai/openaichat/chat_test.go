@@ -452,7 +452,9 @@ func TestCompleteKeyErrorIsUnavailable(t *testing.T) {
 	}
 }
 
-func TestReasoningAndCostOptionsReachOpenRouterOnly(t *testing.T) {
+// TestReasoningAndCostOptions checks what each server is told of a client's
+// reasoning setting, and that only OpenRouter is asked for the cost.
+func TestReasoningAndCostOptions(t *testing.T) {
 	t.Parallel()
 	req := &Request{Model: "m", Messages: []Message{{Role: "user", Content: "hi"}}}
 	const openRouter, other = "https://openrouter.ai/api/v1", "https://api.openai.com/v1"
@@ -460,6 +462,7 @@ func TestReasoningAndCostOptionsReachOpenRouterOnly(t *testing.T) {
 		name          string
 		client        Client
 		wantReasoning any
+		wantEffort    any
 		wantUsage     any
 	}{
 		{name: "unset sends nothing", client: Client{BaseURL: openRouter}},
@@ -473,7 +476,10 @@ func TestReasoningAndCostOptionsReachOpenRouterOnly(t *testing.T) {
 			name: "both", client: Client{BaseURL: openRouter, Reasoning: ReasoningLow, IncludeCost: true},
 			wantReasoning: map[string]any{"effort": "low"}, wantUsage: map[string]any{"include": true},
 		},
-		{name: "another server is told nothing", client: Client{BaseURL: other, Reasoning: ReasoningOff, IncludeCost: true}},
+		{name: "off on another server", client: Client{BaseURL: other, Reasoning: ReasoningOff, IncludeCost: true}, wantEffort: "none"},
+		{name: "low on another server", client: Client{BaseURL: other, Reasoning: ReasoningLow}, wantEffort: "low"},
+		{name: "an unknown value sends nothing to another server", client: Client{BaseURL: other, Reasoning: "extreme"}},
+		{name: "unset sends nothing to another server", client: Client{BaseURL: other}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -481,6 +487,9 @@ func TestReasoningAndCostOptionsReachOpenRouterOnly(t *testing.T) {
 			body := onTheWire(t, tt.client.RequestBody(req))
 			if diff := cmp.Diff(tt.wantReasoning, body["reasoning"]); diff != "" {
 				t.Errorf("reasoning (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(tt.wantEffort, body["reasoning_effort"]); diff != "" {
+				t.Errorf("reasoning effort (-want +got):\n%s", diff)
 			}
 			if diff := cmp.Diff(tt.wantUsage, body["usage"]); diff != "" {
 				t.Errorf("usage (-want +got):\n%s", diff)

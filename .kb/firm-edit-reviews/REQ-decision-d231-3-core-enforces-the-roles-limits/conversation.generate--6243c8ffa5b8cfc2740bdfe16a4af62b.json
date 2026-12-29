@@ -4,10 +4,10 @@
   "sourceFile": "internal/ask/app/conversation.go",
   "symbol": "conversation.generate",
   "verdict": "keeps",
-  "note": "Caps each call at the output tokens the question has left and at 45 seconds, and counts what the call used. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "The core still bounds each call by the tokens left and by a time, now one of its own limits instead of a constant.",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:c42ab98552c46ff8a8e2a94dbdc9a5943e1caa4be33486edaa22fbfa3c4c56dc",
-  "startLine": 111,
-  "endLine": 131,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "codeHash": "sha256:0c0ba894de9fdf882084e7327d4a611049dd0cf805082250766e725e350fbcd7",
+  "startLine": 113,
+  "endLine": 134,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
 }

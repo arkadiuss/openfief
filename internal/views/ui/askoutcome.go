@@ -159,7 +159,8 @@ func modelFailureCard(question string, o modelsv1.AskOutcome) answerCard {
 		},
 		modelsv1.AskOutcome_ASK_OUTCOME_OUT_OF_TOKENS: {
 			"The model didn't finish",
-			"It used up the words one question may take before it answered. Ask something narrower, or use a command.",
+			"It used up what it may write for one question before it answered. A model's hidden thinking counts too, so a simple question can end this way. " +
+				"Whoever runs this OpenFief can turn the model's thinking off or raise the limit. The commands still answer from your own record.",
 		},
 		modelsv1.AskOutcome_ASK_OUTCOME_UNFINISHED: {
 			"The model didn't finish",

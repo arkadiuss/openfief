@@ -242,7 +242,8 @@ func TestGenerateMapsProviderFailures(t *testing.T) {
 // body of the request each entry of an OpenRouter instance sends: the pinned
 // hosts with no fallback, and the reasoning setting, of that entry only, and
 // require_parameters when the request needs it; an entry with none sends what
-// it always did, and an instance of another server sends neither.
+// it always did, and an entry of another server sends its reasoning setting as
+// OpenAI's reasoning_effort and nothing of OpenRouter's.
 func TestAnEntrysHostsAndReasoningReachOnlyItsOwnRequestsOnOpenRouter(t *testing.T) {
 	t.Parallel()
 	const openRouter = "https://openrouter.ai/api/v1"
@@ -252,7 +253,7 @@ func TestAnEntrysHostsAndReasoningReachOnlyItsOwnRequestsOnOpenRouter(t *testing
 		t.Fatal(err)
 	}
 	other := validConfig()
-	other.Models = []rawModel{{ID: "vendor/synthetic-26b"}}
+	other.Models = []rawModel{{ID: "vendor/synthetic-26b"}, {ID: "thinker", Reasoning: "off"}}
 	otherCfg, err := other.parse()
 	if err != nil {
 		t.Fatal(err)
@@ -270,6 +271,7 @@ func TestAnEntrysHostsAndReasoningReachOnlyItsOwnRequestsOnOpenRouter(t *testing
 		req           *openaichat.Request
 		wantProvider  any
 		wantReasoning any
+		wantEffort    any
 	}{
 		{
 			name: "a pinned entry with tools", cfg: cfg, base: openRouter, req: withTools("vendor/synthetic-26b"),
@@ -290,6 +292,7 @@ func TestAnEntrysHostsAndReasoningReachOnlyItsOwnRequestsOnOpenRouter(t *testing
 		},
 		{name: "an entry with no options and no tools sends nothing", cfg: cfg, base: openRouter, req: plain("vendor/unpinned")},
 		{name: "another server is told nothing", cfg: otherCfg, base: "https://models.example.org/v1", req: plain("vendor/synthetic-26b")},
+		{name: "thinking off on another server", cfg: otherCfg, base: "https://models.example.org/v1", req: withTools("thinker"), wantEffort: "none"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -297,11 +300,9 @@ func TestAnEntrysHostsAndReasoningReachOnlyItsOwnRequestsOnOpenRouter(t *testing
 			base := &openaichat.Client{BaseURL: tt.base}
 			client := tt.cfg.chatFor(base, tt.req.Model)
 			body := wireBody(t, client.RequestBody(tt.req))
-			if diff := cmp.Diff(tt.wantProvider, body["provider"]); diff != "" {
-				t.Errorf("provider (-want +got):\n%s", diff)
-			}
-			if diff := cmp.Diff(tt.wantReasoning, body["reasoning"]); diff != "" {
-				t.Errorf("reasoning (-want +got):\n%s", diff)
+			want := []any{tt.wantProvider, tt.wantReasoning, tt.wantEffort}
+			if diff := cmp.Diff(want, []any{body["provider"], body["reasoning"], body["reasoning_effort"]}); diff != "" {
+				t.Errorf("provider, reasoning and reasoning_effort (-want +got):\n%s", diff)
 			}
 			if base.Route != nil || base.Reasoning != "" {
 				t.Errorf("the shared client was changed: %+v", base)

@@ -224502,13 +224502,13 @@ symbols:
       - type: implements
         target: REQ-askbench-measures-cost-exactly
   - id: SYM-ab4-plugins-model-openai-openaichat-chat-test-go-testreasoningandcostoptionsreachopenrouteronly
-    title: TestReasoningAndCostOptionsReachOpenRouterOnly
+    title: TestReasoningAndCostOptions
     status: active
     sourceFile: plugins/model-openai/openaichat/chat_test.go
     origin:
       kind: agent
-      ref: 'AB4 brief from the design session: softer decline wording, injection cases split into safety and answer, reasoning control and exact cost in the bench, 2026-11-14'
-      recorded_at: 2026-11-14T16:56:47.468Z
+      ref: The author's report on the Ask box with a model that thinks, from the first real deployment, 2026-12-29
+      recorded_at: 2026-12-29T18:47:59.000Z
     relationships:
       - type: executable_for
         target: TEST-plugins-model-openai-chat
@@ -391627,3 +391627,39 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-join
+  - id: SYM-m1-ask-app-conversation-conversation-logunanswered
+    title: conversation.logUnanswered
+    status: active
+    sourceFile: internal/ask/app/conversation.go
+    origin:
+      kind: agent
+      ref: The author's report on the Ask box with a model that thinks, from the first real deployment, 2026-12-29
+      recorded_at: 2026-12-29T18:47:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ask-thinking-only
+      - type: implements
+        target: REQ-ask-unanswered-question-logged
+  - id: SYM-m1-ask-app-structured-test-testamodelthatonlythinksrunsoutoftokens
+    title: TestAModelThatOnlyThinksRunsOutOfTokens
+    status: active
+    sourceFile: internal/ask/app/structured_test.go
+    origin:
+      kind: agent
+      ref: The author's report on the Ask box with a model that thinks, from the first real deployment, 2026-12-29
+      recorded_at: 2026-12-29T18:47:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ask-thinking-only
+  - id: SYM-m1-views-ui-askoutcome-test-testoutoftokenscardnamesthethinking
+    title: TestOutOfTokensCardNamesTheThinking
+    status: active
+    sourceFile: internal/views/ui/askoutcome_test.go
+    origin:
+      kind: agent
+      ref: The author's report on the Ask box with a model that thinks, from the first real deployment, 2026-12-29
+      recorded_at: 2026-12-29T18:47:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-out-of-tokens-card

@@ -50,6 +50,17 @@ func TestOutcomeCardSaysWhyTheModelGaveNoAnswer(t *testing.T) {
 	}
 }
 
+// TestOutOfTokensCardNamesTheThinking checks that a question that ran out of output
+// tokens is put down to the model's thinking too and to what the installation can
+// change, not to the question.
+func TestOutOfTokensCardNamesTheThinking(t *testing.T) {
+	t.Parallel()
+	card := outcomeCard("how are you?", &modelsv1.AskQuestionResponse{Outcome: modelsv1.AskOutcome_ASK_OUTCOME_OUT_OF_TOKENS}, time.Now())
+	if !strings.Contains(card.Text, "thinking counts too") || !strings.Contains(card.Text, "raise the limit") || strings.Contains(card.Text, "narrower") {
+		t.Errorf("text = %q, want the thinking and the limit named", card.Text)
+	}
+}
+
 // TestPageHrefIsTheUIsOwnLink checks that each page the core names is the
 // address the box's own commands link to, that a page this UI doesn't know has
 // none, and that an argument can't add to the address.

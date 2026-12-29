@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/config.go",
+  "symbol": "rawModel",
+  "verdict": "keeps",
+  "note": "A model entry holds the same fields; reasoning is now allowed on any server.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:483c81d0ec91b35e15320cf6571afbe70f68e8d6074c237e392a942d3710dc35",
+  "startLine": 59,
+  "endLine": 78,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
+}

@@ -68,8 +68,10 @@ func guardFlags(fs *flag.FlagSet, g *guardConfig) {
 		"the most rounds of one Ask box question that may call tools, before one last round without (D-208), from 1 to 10")
 	fs.IntVar(&g.Question.ToolCalls, "ask-tool-calls", question.ToolCalls, "the most tool calls one Ask box question runs in all (D-208), from 1 to 50")
 	fs.Int64Var(&g.Question.OutputTokens, "ask-output-tokens", question.OutputTokens,
-		"the most output tokens the model may write for one Ask box question, all its calls together (D-208), from 1 to 4000")
+		"the most output tokens the model may write for one Ask box question, all its calls and its thinking together (D-208), from 1 to 16000")
 	fs.DurationVar(&g.Question.Deadline, "ask-deadline", question.Deadline, "the longest one Ask box question may take (D-208), from 10s to 5m")
+	fs.DurationVar(&g.Question.CallTimeout, "ask-call-timeout", question.CallTimeout,
+		"the longest one call to the model may take within an Ask box question, from 10s to 5m; raise it for a model that is loaded on first use, with the provider's own timeout")
 	fs.IntVar(&g.AskCalls, "ask-concurrent-calls", 0, "the most calls of the Ask box's role in flight at once in this process (D-208); 0 is no limit")
 	fs.DurationVar(&g.QueueWait, "ask-queue-wait", modelsapp.DefaultQueueWait, "how long an Ask box call waits for a free one of --ask-concurrent-calls before it is refused as busy")
 	fs.StringVar(&g.ClientIPHeader, "client-ip-header", "",
@@ -93,7 +95,7 @@ func (g *guardConfig) validate() error {
 		return fmt.Errorf("%w: --ask-viewer-questions-per-hour and --ask-viewer-questions-per-day: %w", errGuards, err)
 	}
 	if err := g.Question.Validate(); err != nil {
-		return fmt.Errorf("%w: --ask-tool-rounds, --ask-tool-calls, --ask-output-tokens and --ask-deadline: %w", errGuards, err)
+		return fmt.Errorf("%w: --ask-tool-rounds, --ask-tool-calls, --ask-output-tokens, --ask-deadline and --ask-call-timeout: %w", errGuards, err)
 	}
 	if g.AskCalls < 0 {
 		return fmt.Errorf("%w: --ask-concurrent-calls is not negative", errGuards)

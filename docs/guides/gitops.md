@@ -137,9 +137,11 @@ A model provider's config, for an Ollama that serves HTTPS in the cluster with a
   "baseUrl": "https://ollama.ai.svc.cluster.local/v1",
   "location": "owner_hardware",
   "retention": {"days": 0, "mayTrain": false},
-  "models": [{"id": "qwen3:32b", "toolCalling": true}]
+  "models": [{"id": "qwen3:32b", "toolCalling": true, "reasoning": "off"}]
 }
 ```
+
+`"reasoning": "off"` turns off the hidden thinking that would otherwise use up what the model may write for one question ([A model that thinks](../concepts/models.md#a-model-that-thinks)).
 
 List the files in `kustomization.yaml`; the config is only the script's input, so it isn't listed:
 

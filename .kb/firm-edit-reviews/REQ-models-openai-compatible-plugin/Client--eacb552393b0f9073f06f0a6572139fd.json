@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/openaichat/chat.go",
+  "symbol": "Client",
+  "verdict": "keeps",
+  "note": "It still speaks the OpenAI-compatible chat API; reasoning_effort is a member of that API.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:1fe4ffa5610767b3c379bf57b9791356bcc71edae3c318623b4e0402fc790e9c",
+  "startLine": 67,
+  "endLine": 100,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
+}

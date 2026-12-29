@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log/slog"
 	"strings"
-	"time"
 	"unicode/utf8"
 
 	"connectrpc.com/connect"
@@ -18,10 +17,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
-
-// callTimeout bounds one call to the model router, which may try several
-// models.
-const callTimeout = 45 * time.Second
 
 // Config is what an Asker needs.
 type Config struct {
@@ -131,6 +126,7 @@ func (a *Asker) Run(ctx context.Context, q *Question) (Run, error) {
 		failed, failErr := a.failed(ctx, err)
 		return c.traced(&failed.Answer), failErr
 	}
+	c.logUnanswered(ctx, out.Outcome)
 	return c.traced(&out), nil
 }
 

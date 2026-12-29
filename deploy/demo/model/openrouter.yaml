@@ -102,7 +102,7 @@ spec:
                   "type": "string"
                 },
                 "reasoning": {
-                  "description": "OpenRouter only: the reasoning effort of the model, or off; unset leaves its own default",
+                  "description": "How much the model thinks before it answers, or off; its thinking counts as output tokens. Unset leaves the default of the model",
                   "enum": [
                     "off",
                     "low",

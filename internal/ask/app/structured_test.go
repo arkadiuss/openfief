@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"log/slog"
 	"slices"
 	"strings"
 	"testing"
@@ -140,7 +141,7 @@ func TestPlainTextInARoundWithToolsIsAskedForAgainAsTheAnswer(t *testing.T) {
 func TestAnInvalidFinalAnswerGetsOneRetryWithTheReason(t *testing.T) {
 	t.Parallel()
 	f := newLoopFixture(t, tierT0, tierT2)
-	f.a.limits = ask.Limits{ToolRounds: 1, ToolCalls: 10, OutputTokens: 800, Deadline: ask.DefaultLimits().Deadline}
+	f.a.limits = ask.Limits{ToolRounds: 1, ToolCalls: 10, OutputTokens: 800, Deadline: ask.DefaultLimits().Deadline, CallTimeout: ask.DefaultLimits().CallTimeout}
 	f.port.replies = []modelrouter.Result{
 		calling(modelrouter.ToolCall{ID: "1", Name: "value", ArgumentsJSON: `{}`}),
 		{Content: `{"kind":"answer","text":"x","cards":["c7"],"suggestions":[],"candidates":[]}`, Model: testModel()},
@@ -213,7 +214,7 @@ func TestTwoInvalidAnswersAreAnErrorTheBoxCallsCouldNotAnswer(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			f := newLoopFixture(t, tierT0, tierT2)
-			f.a.limits = ask.Limits{ToolRounds: tt.toolRound, ToolCalls: 10, OutputTokens: 800, Deadline: ask.DefaultLimits().Deadline}
+			f.a.limits = ask.Limits{ToolRounds: tt.toolRound, ToolCalls: 10, OutputTokens: 800, Deadline: ask.DefaultLimits().Deadline, CallTimeout: ask.DefaultLimits().CallTimeout}
 			f.port.replies = tt.replies
 			got, conv, err := f.askConv("secret " + secretAsk)
 			if err != nil {
@@ -280,6 +281,38 @@ func TestTheRetryIsSpentFromTheQuestionsTokens(t *testing.T) {
 	}
 	if got.Outcome != ask.OutcomeOutOfTokens {
 		t.Errorf("answer = %+v, want the card of a model that spent its tokens before the retry", got)
+	}
+}
+
+// TestAModelThatOnlyThinksRunsOutOfTokens checks a model whose hidden thinking takes the
+// question's last tokens and leaves an empty reply, as a tool round's and as the retry's:
+// the question ends for want of tokens, not for a bad form, and a log line says so with
+// nothing of the question (GR-12).
+func TestAModelThatOnlyThinksRunsOutOfTokens(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		used    int64
+		replies int
+		want    string
+	}{
+		"in its first reply": {800, 1, "outcome=out-of-tokens calls=1 output_tokens=800 output_token_limit=800 last_reply_cut_off=true"},
+		"in the last retry":  {267, 3, "outcome=out-of-tokens calls=3 output_tokens=801 output_token_limit=800 last_reply_cut_off=true"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLoopFixture(t, tierT0, tierT2)
+			var logged strings.Builder
+			f.a.log = slog.New(slog.NewTextHandler(&logged, nil))
+			f.port.used = tt.used
+			f.port.replies = slices.Repeat([]modelrouter.Result{{Model: testModel(), Finish: modelrouter.FinishLength}}, tt.replies)
+			got, err := f.ask("how are you?")
+			if err != nil || got.Outcome != ask.OutcomeOutOfTokens {
+				t.Fatalf("answer = %+v, %v, want out of tokens", got, err)
+			}
+			if line := logged.String(); !strings.Contains(line, tt.want) || strings.Contains(line, "how are you") {
+				t.Errorf("log = %q, want %q and nothing of the question", line, tt.want)
+			}
+		})
 	}
 }
 

@@ -4,10 +4,10 @@
   "sourceFile": "internal/ask/app/ask.go",
   "symbol": "Asker.Run",
   "verdict": "keeps",
-  "note": "Admits the question and runs its whole loop in the core; the bench drives this same method. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "The loop still runs here in the core; the change only logs an ending without an answer.",
   "statementHash": "sha256:911da58aa3250ba2a28b78f5ed63522803505f2c274ed22486b4943f821e9484",
-  "codeHash": "sha256:cc6003f58b845577ee7326cda2fadd740f204fab8386d8722c037fe15654ffb3",
-  "startLine": 105,
-  "endLine": 135,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "codeHash": "sha256:fb39f9c04f63e999d298a7ba30e790af5e17dd40fdccd75b811fb28034f10b61",
+  "startLine": 100,
+  "endLine": 131,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
 }
