@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-core-owns-schedules",
+  "sourceFile": "internal/ingest/app/connectors.go",
+  "symbol": "Connectors.syncBatch",
+  "verdict": "keeps",
+  "note": "The connector only says it has more; the core compares the watermarks and decides.",
+  "statementHash": "sha256:6c5fe7cf1125cfae0e12ffd7410cc19cb4ba86ee68df3a8440640750320f0c9e",
+  "codeHash": "sha256:f4aa25b7cc98e953582e3cbcbc0e9e12e9bfb1544521a643ddd4123e963f34f4",
+  "startLine": 497,
+  "endLine": 507,
+  "recordedAt": "2026-12-29T19:49:52.756Z"
+}

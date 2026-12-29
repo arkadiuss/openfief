@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45bbbcaf13b8
+  - type: verified_by
+    from: SCEN-ingest-catch-up-at-once
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:39:57.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aca02515140a
+  - type: verified_by
+    from: SCEN-ingest-catch-up-at-once
+    to: TEST-treasurybonds-indices
+    created_at: 2026-12-29T18:39:57.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fb723d9dd03

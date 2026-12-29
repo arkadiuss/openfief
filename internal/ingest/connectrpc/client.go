@@ -58,7 +58,8 @@ func H2CClient() *http.Client {
 // Sync asks instance for its data since the call's watermark as the call's
 // batch, with what a market-data connector is to price (D-93), what the
 // instance's bound accounts hold (D-117) and the instruments they post to
-// under a provisional ISIN (D-214).
+// under a provisional ISIN (D-214). The delivery says whether the connector
+// has more to deliver.
 func (c *Client) Sync(ctx context.Context, instance string, sc *app.SyncCall) (app.Delivery, error) {
 	call, err := c.service(ctx, instance)
 	if err != nil {
@@ -80,7 +81,12 @@ func (c *Client) Sync(ctx context.Context, instance string, sc *app.SyncCall) (a
 	if err != nil {
 		return app.Delivery{}, fmt.Errorf("connector %s: %w", instance, syncError(err))
 	}
-	return deliveryFrom(resp.Msg.GetDelivery(), sc.ID, resp.Msg.GetWatermark())
+	d, err := deliveryFrom(resp.Msg.GetDelivery(), sc.ID, resp.Msg.GetWatermark())
+	if err != nil {
+		return app.Delivery{}, err
+	}
+	d.More = resp.Msg.GetMore()
+	return d, nil
 }
 
 // ImportFile streams file to instance as batch id: a header, with the

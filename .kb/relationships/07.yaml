@@ -1462,3 +1462,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4a40cc496e4
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-pause
+    to: REQ-ingest-catch-up-at-once
+    created_at: 2026-12-29T18:41:15.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50160699797a
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-pause
+    to: REQ-ingest-catch-up-ends
+    created_at: 2026-12-29T18:41:15.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6ad651863c9
+  - type: covered_by
+    from: SYM-m1-ingest-app-scheduler-pause
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:41:16.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4569ad9b1957

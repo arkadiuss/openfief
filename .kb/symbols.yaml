@@ -391627,3 +391627,210 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-join
+  - id: SYM-m1-ingest-app-scheduler-scheduler-catchup
+    title: Scheduler.catchUp
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-at-once
+      - type: implements
+        target: REQ-ingest-catch-up-ends
+  - id: SYM-m1-ingest-app-scheduler-scheduler-goeson
+    title: Scheduler.goesOn
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-at-once
+      - type: implements
+        target: REQ-ingest-catch-up-ends
+  - id: SYM-m1-ingest-app-scheduler-scheduler-stop
+    title: Scheduler.stop
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-at-once
+      - type: implements
+        target: REQ-ingest-catch-up-ends
+  - id: SYM-m1-ingest-app-scheduler-pause
+    title: pause
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-at-once
+      - type: implements
+        target: REQ-ingest-catch-up-ends
+  - id: SYM-m1-ingest-app-scheduler-follow
+    title: follow
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-at-once
+  - id: SYM-m1-ingest-app-catchup-test-pauses
+    title: pauses
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-batches
+    title: batches
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-testschedulercatchesup
+    title: TestSchedulerCatchesUp
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-testschedulercatchupfails
+    title: TestSchedulerCatchUpFails
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-testschedulercatchupyields
+    title: TestSchedulerCatchUpYields
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-testschedulersyncnowcatchesup
+    title: TestSchedulerSyncNowCatchesUp
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-testschedulercatchupstops
+    title: TestSchedulerCatchUpStops
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T18:39:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-batchrow
+    title: batchRow
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T18:48:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-connectrpc-client-test-testclientsyncsaysmore
+    title: TestClientSyncSaysMore
+    status: active
+    sourceFile: internal/ingest/connectrpc/client_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T18:48:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-client
+  - id: SYM-m1-ingest-treasurybonds-indices-indexdelivery
+    title: IndexDelivery
+    status: active
+    sourceFile: internal/ingest/treasurybonds/indices.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T18:48:13.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-treasurybonds-indices
+      - type: implements
+        target: REQ-ingest-catch-up-at-once
+  - id: SYM-m1-sdk-go-gen-openfief-connector-v1-connector-pb-syncresponse-getmore
+    title: SyncResponse.GetMore
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T19:45:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-client
+      - type: implements
+        target: REQ-ingest-catch-up-at-once

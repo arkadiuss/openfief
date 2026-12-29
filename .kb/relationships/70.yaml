@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-584144d7d8db
+  - type: specified_by
+    from: REQ-ingest-catch-up-at-once
+    to: SCEN-ingest-catch-up-at-once
+    created_at: 2026-12-29T18:40:03.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8eedbc583966

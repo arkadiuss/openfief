@@ -732,6 +732,13 @@ message SyncResponse {
   // Where the next sync continues from; the core stores it once the
   // delivery is imported.
   string watermark = 2;
+  // Whether the source holds more already, which this delivery left out to
+  // stay within the source's limits, such as the later years of a long
+  // history. The core then syncs again at once, from watermark, instead of
+  // after its sync interval, as long as each sync moves the watermark, and
+  // for a bounded number of syncs in a row. Unset means that the delivery
+  // holds everything there is now.
+  bool more = 3;
 }
 
 // FileHeader describes the file an ImportFile call carries.

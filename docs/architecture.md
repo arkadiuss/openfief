@@ -94,7 +94,7 @@ The CLI checks the image's signature the same way the operator will, shows the c
 
 ## A statement comes in
 
-Every six hours by default, and at once for a new instance, the core syncs each running connector, one at a time unless you raise its sync workers together with its memory limit (D-189). Here is one sync of the Interactive Brokers connector:
+Every six hours by default, and at once for a new instance or one that says it has more to deliver, the core syncs each running connector, one at a time unless you raise its sync workers together with its memory limit (D-189). Here is one sync of the Interactive Brokers connector:
 
 ```mermaid
 sequenceDiagram

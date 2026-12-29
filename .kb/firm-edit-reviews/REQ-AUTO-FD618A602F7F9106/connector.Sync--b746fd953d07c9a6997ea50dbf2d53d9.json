@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-FD618A602F7F9106",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "connector.Sync",
+  "verdict": "keeps",
+  "note": "The treasury bond connector delivers what it did and adds the field more.",
+  "statementHash": "sha256:aa767a3df6bc50c94c6e5e5da972927c90ac5d96ef044407fc306317c21ecabc",
+  "codeHash": "sha256:9a215d481756b45708422c4b9919c509f6cb2444cc22cf4970b629647e217b99",
+  "startLine": 49,
+  "endLine": 71,
+  "recordedAt": "2026-12-29T19:49:47.657Z"
+}

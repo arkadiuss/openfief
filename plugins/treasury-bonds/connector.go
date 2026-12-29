@@ -31,7 +31,9 @@ type connector struct {
 }
 
 // Sync delivers the CPI and reference-rate readings for the months after
-// the watermark, and the watermark of the last of each, the terms of any
+// the watermark, the watermark of the last of each, and whether later
+// years of CPI are left for the next sync, which the core then runs at
+// once, the terms of any
 // held series the core stores none of that the ministry's data now lists,
 // and the registry's ISIN of each series the request names as provisional
 // that the data now lists (fromPublished, D-97, D-214). It also books each
@@ -46,14 +48,14 @@ type connector struct {
 // batch.
 func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.SyncRequest]) (*connect.Response[connectorv1.SyncResponse], error) {
 	today := c.today()
-	readings, watermark, err := c.indices.Readings(ctx, req.Msg.GetWatermark(), today)
+	index, err := c.indices.Readings(ctx, req.Msg.GetWatermark(), today)
 	if errors.Is(err, treasurybonds.ErrBadWatermark) {
 		return nil, status(connect.CodeInvalidArgument, err)
 	}
 	if err != nil {
 		return nil, status(connect.CodeUnavailable, fmt.Errorf("treasury-bonds: %w", err))
 	}
-	msgs, err := delivery.IndexReadings(readings)
+	msgs, err := delivery.IndexReadings(index.Readings)
 	if err != nil {
 		return nil, status(connect.CodeInternal, fmt.Errorf("treasury-bonds: %w", err))
 	}
@@ -65,7 +67,7 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 		return nil, status(connect.CodeInvalidArgument, err)
 	}
 	d.BondTerms, d.RegistryIsins = fromPublished(ctx, c.published, req.Msg)
-	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: d, Watermark: watermark}), nil
+	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: d, Watermark: index.Watermark, More: index.More}), nil
 }
 
 // fromPublished returns what the published data now lists for req

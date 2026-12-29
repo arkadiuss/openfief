@@ -195,6 +195,7 @@ func TestIndexSyncReadings(t *testing.T) {
 		wantWatermark string
 		wantYears     []int
 		wantNBPCalls  int
+		wantMore      bool
 	}{
 		{
 			name: "a first sync delivers both from the start", start: "2024-11-01", today: "2026-10-29",
@@ -210,6 +211,17 @@ func TestIndexSyncReadings(t *testing.T) {
 			name: "CPI history arrives four years a sync", start: "2013-01-01", today: "2026-10-29",
 			wantCPI: "48 from 2013-01 to 2016-12", wantRates: "37 from 2023-11 to 2026-11",
 			wantWatermark: "cpi=2016-12;reference-rate=2026-11", wantYears: []int{2013, 2014, 2015, 2016}, wantNBPCalls: 1,
+			wantMore: true,
+		},
+		{
+			name: "the last four years leave nothing", start: "2013-01-01", watermark: "cpi=2022-12;reference-rate=2026-11", today: "2026-10-29",
+			wantCPI: "45 from 2023-01 to 2026-09", wantRates: "0 from  to ",
+			wantWatermark: "cpi=2026-09;reference-rate=2026-11", wantYears: []int{2023, 2024, 2025, 2026},
+		},
+		{
+			name: "four full years with this year left", start: "2013-01-01", watermark: "cpi=2021-12;reference-rate=2026-11", today: "2026-10-29",
+			wantCPI: "48 from 2022-01 to 2025-12", wantRates: "0 from  to ",
+			wantWatermark: "cpi=2025-12;reference-rate=2026-11", wantYears: []int{2022, 2023, 2024, 2025}, wantMore: true,
 		},
 		{
 			name: "a new year continues after December", start: "2013-01-01", watermark: "cpi=2025-12;reference-rate=2026-11", today: "2026-11-20",
@@ -222,7 +234,7 @@ func TestIndexSyncReadings(t *testing.T) {
 			t.Parallel()
 			cpi, rates := &fakeCPI{}, &fakeRates{changes: changes(t)}
 			s := treasurybonds.IndexSync{CPI: cpi, Rates: rates, Start: mustDate(t, tt.start)}
-			got, watermark, err := s.Readings(context.Background(), tt.watermark, mustDate(t, tt.today))
+			got, err := s.Readings(context.Background(), tt.watermark, mustDate(t, tt.today))
 			if err != nil {
 				t.Fatalf("Readings: %v", err)
 			}
@@ -230,11 +242,12 @@ func TestIndexSyncReadings(t *testing.T) {
 				CPI, Rates, Watermark string
 				Years                 []int
 				NBPCalls              int
+				More                  bool
 			}
-			want := result{CPI: tt.wantCPI, Rates: tt.wantRates, Watermark: tt.wantWatermark, Years: tt.wantYears, NBPCalls: tt.wantNBPCalls}
+			want := result{CPI: tt.wantCPI, Rates: tt.wantRates, Watermark: tt.wantWatermark, Years: tt.wantYears, NBPCalls: tt.wantNBPCalls, More: tt.wantMore}
 			gotResult := result{
-				CPI: span(got, valuation.CPI), Rates: span(got, valuation.ReferenceRate),
-				Watermark: watermark, Years: cpi.years, NBPCalls: rates.calls,
+				CPI: span(got.Readings, valuation.CPI), Rates: span(got.Readings, valuation.ReferenceRate),
+				Watermark: got.Watermark, Years: cpi.years, NBPCalls: rates.calls, More: got.More,
 			}
 			if diff := cmp.Diff(want, gotResult); diff != "" {
 				t.Errorf("(-want +got):\n%s", diff)
@@ -265,7 +278,7 @@ func TestIndexSyncReadingsFails(t *testing.T) {
 			s := treasurybonds.IndexSync{
 				CPI: &fakeCPI{err: tt.cpiErr}, Rates: &fakeRates{changes: changes(t), err: tt.ratesErr}, Start: mustDate(t, "2025-01-01"),
 			}
-			_, _, err := s.Readings(context.Background(), tt.watermark, mustDate(t, "2026-10-29"))
+			_, err := s.Readings(context.Background(), tt.watermark, mustDate(t, "2026-10-29"))
 			if diff := cmp.Diff(tt.wantErr, err, cmpopts.EquateErrors()); diff != "" {
 				t.Errorf("error (-want +got):\n%s", diff)
 			}

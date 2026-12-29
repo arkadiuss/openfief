@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a40ccd5d84c
+  - type: executable_for
+    from: SYM-m1-ingest-app-catchup-test-batches
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:41:57.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48e7d5af11d0
+  - type: executable_for
+    from: SYM-m1-ingest-app-catchup-test-testschedulersyncnowcatchesup
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:42:49.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a69223b935a
