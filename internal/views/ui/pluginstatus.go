@@ -31,6 +31,8 @@ const (
 	approveStep
 	// detailsStep shows the operator's message.
 	detailsStep
+	// podStep shows what keeps the plugin's pod from starting, which the operator doesn't say.
+	podStep
 )
 
 // command is what the owner types for the step about p.
@@ -40,6 +42,8 @@ func (s ownerStep) command(p *viewsv1.Plugin) string {
 		return "openfief plugin upgrade " + p.GetInstance() + " " + p.GetImage()
 	case detailsStep:
 		return "kubectl -n openfief describe plugin.openfief.io/" + p.GetInstance()
+	case podStep:
+		return "kubectl -n openfief describe pods -l openfief.io/plugin=" + p.GetInstance()
 	case noStep:
 	}
 	return ""
@@ -60,12 +64,13 @@ func pluginPhases() map[string]phaseWords {
 	return map[string]phaseWords{
 		"Running":                {"Running", toneOK, "", noStep},
 		"RunningPreviousVersion": {"Running the version before", toneWarn, "Something keeps its new version from running, so the version before it runs on. See what:", detailsStep},
-		"Progressing":            {"Starting", toneNeutral, "It isn't ready yet. Nothing to do: this ends by itself.", noStep},
+		"Progressing":            {"Starting", toneNeutral, "It isn't ready yet. This usually ends by itself within a few minutes. If it doesn't, see what keeps it from starting:", podStep},
 		"Pending":                {"Waiting to be checked", toneNeutral, "OpenFief hasn't checked it yet. Nothing to do: this ends by itself.", noStep},
 		"Removing":               {"Being removed", toneNeutral, "Nothing to do: this ends by itself.", noStep},
-		"ClusterUnavailable":     {"Can't be checked now", toneWarn, "OpenFief couldn't read what it needs from the cluster, and tries again by itself.", noStep},
+		"ClusterUnavailable":     {"Can't run now", toneWarn, "It doesn't run, because OpenFief couldn't find or read something it needs in the cluster. OpenFief tries again by itself. See what:", detailsStep},
 		"AwaitingApproval":       approval,
-		"NoGrant":                approval,
+		// Upgrading can't approve it: that needs the grant it replaces.
+		"NoGrant":                {"Waits for approval", toneWarn, "Nothing is approved for it, because it has no PluginGrant. Apply one with its name that approves what it asks for. See what that is:", detailsStep},
 		"NothingGranted":         approval,
 		"SignatureNotVerified":   {"Blocked", toneDanger, "OpenFief couldn't verify the signature of its image, so it doesn't run. See why:", detailsStep},
 		"InvalidConfig":          {"Config refused", toneDanger, "Its config isn't what the plugin accepts, so it doesn't run. See what is wrong:", detailsStep},

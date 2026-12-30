@@ -68,6 +68,8 @@ Each row says what the plugin brings in a sentence, which accounts it feeds, its
 | *Stopped* | *Three syncs failed in a row since {day}: {reason}. Next try {time}.* | *Open it in the Inbox* |
 | *Off* | *Agents and models are off, so nothing calls it.* | *Open Settings: Models* |
 | *Waits for your approval* | *It runs once what it asks for is approved. See what that is and approve it:* | the command `openfief plugin upgrade {instance} {image}` with the image it already names |
+| *Waits for approval*, without a PluginGrant | *Nothing is approved for it, because it has no PluginGrant. Apply one with its name that approves what it asks for. See what that is:* | `kubectl -n openfief describe plugin.openfief.io/{instance}` |
+| *Starting* | *It isn't ready yet. This usually ends by itself within a few minutes. If it doesn't, see what keeps it from starting:* | `kubectl -n openfief describe pods -l openfief.io/plugin={instance}`, which names a missing Secret or an image that can't be pulled |
 
 Under the table: *Looking for another institution? The plugin catalog lists the connectors there are, each with its install command.* Wherever a page says a plugin is missing, it prints the install command and links to the catalog.
 

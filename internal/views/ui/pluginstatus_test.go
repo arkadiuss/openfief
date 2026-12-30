@@ -15,16 +15,17 @@ func TestPluginStatusOf(t *testing.T) {
 		none    = ""
 		approve = "openfief plugin upgrade xtb-main registry.example.com/xtb@sha256:a1"
 		details = "kubectl -n openfief describe plugin.openfief.io/xtb-main"
+		pod     = "kubectl -n openfief describe pods -l openfief.io/plugin=xtb-main"
 	)
 	tests := []struct{ phase, label, tone, command string }{
 		{"Running", "Running", "ok", none},
 		{"RunningPreviousVersion", "Running the version before", "warn", details},
-		{"Progressing", "Starting", "neutral", none},
+		{"Progressing", "Starting", "neutral", pod},
 		{"Pending", "Waiting to be checked", "neutral", none},
 		{"Removing", "Being removed", "neutral", none},
-		{"ClusterUnavailable", "Can't be checked now", "warn", none},
+		{"ClusterUnavailable", "Can't run now", "warn", details},
 		{"AwaitingApproval", "Waits for approval", "warn", approve},
-		{"NoGrant", "Waits for approval", "warn", approve},
+		{"NoGrant", "Waits for approval", "warn", details},
 		{"NothingGranted", "Waits for approval", "warn", approve},
 		{"SignatureNotVerified", "Blocked", "danger", details},
 		{"InvalidConfig", "Config refused", "danger", details},
