@@ -2148,3 +2148,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ded82ccd5ecd
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testtheownerssignaturesells
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:34:16.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2345aa10ef38
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salerow
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:05:35.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0b1e3d27ab6
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salerow
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:05:36.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e6280a17f0
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:27:06.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c120bc8767c5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:27:06.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26efbedc8075

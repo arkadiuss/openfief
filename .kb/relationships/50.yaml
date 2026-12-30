@@ -1672,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c6dfd7f2984
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getholdings
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:39:27.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47938b81a36f
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getholdings
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:39:27.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7122779ad40

@@ -1889,3 +1889,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c70f9cabbfca
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-salepricing
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:49:59.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18a958066892
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-salepricing
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:50:00.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b1fc49347e
+  - type: implements
+    from: SYM-ownsale-views-app-selling-selling-core
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:58:22.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11d54fa0842a
+  - type: covered_by
+    from: SYM-ownsale-views-app-selling-selling-core
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:58:23.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a425dd97c2d

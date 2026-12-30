@@ -1749,3 +1749,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4fdbf598110
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:15:45.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c19bdd7caa1c
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:15:45.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2254fa8ece9
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:15:45.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0ab0edbe17
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-getceremonyid
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:48:44.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5450e3600f0
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-getceremonyid
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:48:44.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ea0b424e666

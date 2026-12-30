@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-account-opened-on-seeding-day",
+  "sourceFile": "internal/views/connectapi/convert.go",
+  "symbol": "pbAccount",
+  "verdict": "keeps",
+  "note": "The mark of being opened on the seeding day is read, kept and written as before; only the fee rule can now be not set.",
+  "statementHash": "sha256:7b34ade5b9383377cd6511c77c75eac6c246e2be4245f49ac44296b22c6f8e1f",
+  "codeHash": "sha256:ba6ae7c43d96f807091916836535ea18b1bf25bed61b215951d209ca000a8fbd",
+  "startLine": 78,
+  "endLine": 95,
+  "recordedAt": "2026-12-30T11:41:46.027Z"
+}

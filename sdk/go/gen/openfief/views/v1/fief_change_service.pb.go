@@ -196,7 +196,10 @@ type GetFiefChoicesResponse struct {
 	// Set when it isn't known which agents are installed.
 	AgentsUnknown bool `protobuf:"varint,3,opt,name=agents_unknown,json=agentsUnknown,proto3" json:"agents_unknown,omitempty"`
 	// The offensive sleeves (GR-6), by name.
-	Sleeves       []*FiefChoiceSleeve `protobuf:"bytes,4,rep,name=sleeves,proto3" json:"sleeves,omitempty"`
+	Sleeves []*FiefChoiceSleeve `protobuf:"bytes,4,rep,name=sleeves,proto3" json:"sleeves,omitempty"`
+	// Whether a fief can get manual mode, in which the owner places the orders by
+	// hand (D-291). No form offers it otherwise. Set with served_only too.
+	ServesManual  bool `protobuf:"varint,5,opt,name=serves_manual,json=servesManual,proto3" json:"serves_manual,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -257,6 +260,13 @@ func (x *GetFiefChoicesResponse) GetSleeves() []*FiefChoiceSleeve {
 		return x.Sleeves
 	}
 	return nil
+}
+
+func (x *GetFiefChoicesResponse) GetServesManual() bool {
+	if x != nil {
+		return x.ServesManual
+	}
+	return false
 }
 
 type FiefChoiceThesis struct {
@@ -2115,12 +2125,13 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
 	"\vserved_only\x18\x03 \x01(\bR\n" +
-	"servedOnly\"\xd8\x01\n" +
+	"servedOnly\"\xfd\x01\n" +
 	"\x16GetFiefChoicesResponse\x12;\n" +
 	"\x06theses\x18\x01 \x03(\v2#.openfief.views.v1.FiefChoiceThesisR\x06theses\x12\x1b\n" +
 	"\tagent_ids\x18\x02 \x03(\tR\bagentIds\x12%\n" +
 	"\x0eagents_unknown\x18\x03 \x01(\bR\ragentsUnknown\x12=\n" +
-	"\asleeves\x18\x04 \x03(\v2#.openfief.views.v1.FiefChoiceSleeveR\asleeves\"@\n" +
+	"\asleeves\x18\x04 \x03(\v2#.openfief.views.v1.FiefChoiceSleeveR\asleeves\x12#\n" +
+	"\rserves_manual\x18\x05 \x01(\bR\fservesManual\"@\n" +
 	"\x10FiefChoiceThesis\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tstatement\x18\x02 \x01(\tR\tstatement\"x\n" +

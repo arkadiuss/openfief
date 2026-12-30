@@ -1749,3 +1749,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2522295a58c6
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:50:25.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bf877928e5f
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:50:25.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0bdadea8b8b
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:53:52.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-261d696c9855
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:53:52.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d974f9c48ed

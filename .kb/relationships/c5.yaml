@@ -1791,3 +1791,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5f886c7e1bc
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-newsales
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:59:44.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75de960ee9ac
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-newsales
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:59:44.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed5489b7e10b
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-begin
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:02:57.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83b02808c1ca
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-begin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:02:57.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41d939b0c528
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-saledesk-begin
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:02:57.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46224c9c3960
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:28:54.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-861927b01894
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:28:54.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4c6a29112eb
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getquantity
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:44:21.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4908ee521c85
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getquantity
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:44:21.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-785ab7c64100

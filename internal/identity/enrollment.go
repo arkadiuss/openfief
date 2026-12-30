@@ -216,41 +216,38 @@ const (
 	CeremonyKillSignature
 	// CeremonyRevocationSignature signs the revoking of one fief (RevocationOrder, D-239).
 	CeremonyRevocationSignature
+	// CeremonySaleSignature signs one sale of what fiefs hold (SaleOrder, D-271).
+	CeremonySaleSignature
 )
 
 // String returns the kind's name, such as "registration".
 func (k CeremonyKind) String() string {
-	switch k {
-	case CeremonyRegistration:
-		return "registration"
-	case CeremonyLogin:
-		return "login"
-	case CeremonyPasskeyCheck:
-		return "passkey-check"
-	case CeremonyApproval:
-		return "approval"
-	case CeremonyPasskeyEnrollment:
-		return "passkey-enrollment"
-	case CeremonyPasskeySignature:
-		return "passkey-signature"
-	case CeremonyLinkSignature:
-		return "link-signature"
-	case CeremonyKillSignature:
-		return "kill-signature"
-	case CeremonyRevocationSignature:
-		return "revocation-signature"
+	if name, known := ceremonyNames()[k]; known {
+		return name
 	}
 	return fmt.Sprintf("CeremonyKind(%d)", int(k))
 }
 
+// ceremonyNames are the kinds' names.
+func ceremonyNames() map[CeremonyKind]string {
+	return map[CeremonyKind]string{
+		CeremonyRegistration:        "registration",
+		CeremonyLogin:               "login",
+		CeremonyPasskeyCheck:        "passkey-check",
+		CeremonyApproval:            "approval",
+		CeremonyPasskeyEnrollment:   "passkey-enrollment",
+		CeremonyPasskeySignature:    "passkey-signature",
+		CeremonyLinkSignature:       "link-signature",
+		CeremonyKillSignature:       "kill-signature",
+		CeremonyRevocationSignature: "revocation-signature",
+		CeremonySaleSignature:       "sale-signature",
+	}
+}
+
 // ParseCeremonyKind parses a kind as String writes it.
 func ParseCeremonyKind(s string) (CeremonyKind, error) {
-	for _, k := range []CeremonyKind{
-		CeremonyRegistration, CeremonyLogin, CeremonyPasskeyCheck,
-		CeremonyPasskeyEnrollment, CeremonyPasskeySignature, CeremonyLinkSignature, CeremonyApproval, CeremonyKillSignature,
-		CeremonyRevocationSignature,
-	} {
-		if s == k.String() {
+	for k, name := range ceremonyNames() {
+		if s == name {
 			return k, nil
 		}
 	}

@@ -60,23 +60,32 @@ type proposeData struct {
 	// Unsaid are accounts whose free cash nobody can say now, and Hand and NoHand those with and
 	// without a trading connection.
 	Unsaid, Hand, NoHand []string
+	// Manual is whether the core serves manual mode, so that an account without one takes more than
+	// draft-only.
+	Manual bool
 }
 
 // takesChanges reports whether the core takes changes of fiefs from the owner. One that fails to
 // answer now may, so what leads to them stays.
 func (s *server) takesChanges(r *http.Request, sess session) bool {
+	takes, _ := s.changesServed(r, sess)
+	return takes
+}
+
+// changesServed is takesChanges, and whether a form may offer manual mode: only once the core said so.
+func (s *server) changesServed(r *http.Request, sess session) (takes, manual bool) { //nolint:nonamedreturns // the names tell the two apart
 	if s.fiefChanges == nil || !sess.Owner() {
-		return false
+		return false, false
 	}
-	_, err := s.fiefChanges.GetFiefChoices(r.Context(), connect.NewRequest(&viewsv1.GetFiefChoicesRequest{Origin: sess.Origin, SessionToken: sess.Token, ServedOnly: true}))
+	got, err := s.fiefChanges.GetFiefChoices(r.Context(), connect.NewRequest(&viewsv1.GetFiefChoicesRequest{Origin: sess.Origin, SessionToken: sess.Token, ServedOnly: true}))
 	if err == nil {
-		return true
+		return true, got.Msg.GetServesManual()
 	}
 	if connect.CodeOf(err) == connect.CodeUnimplemented || changeReason(err) == viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED {
-		return false
+		return false, false
 	}
 	s.log.WarnContext(r.Context(), "asking whether fiefs can be changed", "code", connect.CodeOf(err).String())
-	return true
+	return true, false
 }
 
 // changeHandler answers a page that changes the fief its address names.
@@ -86,7 +95,8 @@ type changeHandler func(w http.ResponseWriter, r *http.Request, sess session, f 
 // states has nothing to change there, so its own page answers, which says what it is.
 func (s *server) withFief(h changeHandler, states ...viewsv1.FiefState) http.HandlerFunc {
 	return s.withOwner(func(w http.ResponseWriter, r *http.Request, sess session) {
-		if s.fiefs == nil || !s.takesChanges(r, sess) {
+		takes, manual := s.changesServed(r, sess)
+		if s.fiefs == nil || !takes {
 			s.errorPage(w, r, http.StatusNotFound, changesOff)
 			return
 		}
@@ -99,6 +109,7 @@ func (s *server) withFief(h changeHandler, states ...viewsv1.FiefState) http.Han
 			http.Redirect(w, r, row.Href, http.StatusSeeOther)
 			return
 		}
+		row.Manual = manual
 		h(w, r, sess, row)
 	})
 }
@@ -197,19 +208,20 @@ func proposeOf(from *viewsv1.GetFiefChoicesResponse, f *fiefRow, form *fiefForm,
 		data.Crumbs = changeCrumbs(f, fiefTermsTitle)
 	}
 	data.offerAccounts(form.Account)
-	connected := len(data.Hand) > 0
+	offer := offerFor(len(data.Hand) > 0, from.GetServesManual())
+	offer.ByHand, data.Manual = offer.Manual && len(data.NoHand) > 0, offer.Manual
 	currency, rules := oneCurrency(accounts), (*viewsv1.FiefRules)(nil)
 	if f != nil {
 		rules = f.GetRules()
 		currency = f.GetLease().GetCurrency()
 		if f.GetAccountId() != "" {
-			connected = f.GetConnected()
+			offer = offerFor(f.GetConnected(), offer.Manual)
 			data.keepsAccount(f)
 		}
 	} else if currency == "" {
 		nameCurrencies(data.Accounts)
 	}
-	data.Form = termsFormOf(form, currency, modeOptions(form.Mode, connected), rules)
+	data.Form = termsFormOf(form, currency, modeOptions(form.Mode, offer), rules)
 	return data
 }
 
@@ -404,14 +416,14 @@ func (s *server) proposalOf(from *viewsv1.GetFiefChoicesResponse, form *fiefForm
 		f.say(leaseLabel, "only "+format.money(accounts[i].Free)+" is free there.")
 	}
 	// An account that isn't offered is the one thing wrong with it.
-	on := f.conditions(i < 0 || accounts[i].Connected, lease, nil)
+	on := f.conditions(offerFor(i < 0 || accounts[i].Connected, from.GetServesManual()), lease, nil)
 	on.AccountId = account
 	return &viewsv1.ProposeFiefRequest{FiefId: form.ID, AgentId: form.Agent, SleeveId: form.Sleeve, ThesisId: form.Thesis, Lease: lease, Conditions: on}, f.wrong
 }
 
 // conditions reads the owner's terms for a fief with this lease.
-func (f *fiefFields) conditions(connected bool, lease *viewsv1.Money, was *viewsv1.FiefRules) *viewsv1.FiefConditions {
-	return &viewsv1.FiefConditions{Mode: f.mode(modeOptions("", connected), connected), Settings: f.settings(lease), Rules: f.rules(was)}
+func (f *fiefFields) conditions(o modeOffer, lease *viewsv1.Money, was *viewsv1.FiefRules) *viewsv1.FiefConditions {
+	return &viewsv1.FiefConditions{Mode: f.mode(o), Settings: f.settings(lease), Rules: f.rules(was)}
 }
 
 // fiefTermsPage shows the form that sets the terms of a fief that is only proposed.
@@ -468,7 +480,7 @@ func (s *server) termsOf(from *viewsv1.GetFiefChoicesResponse, f *fiefRow, form 
 			connected, account = accounts[i].Connected, accounts[i].ID
 		}
 	}
-	on := in.conditions(connected, f.GetLease(), f.GetRules())
+	on := in.conditions(offerFor(connected, from.GetServesManual()), f.GetLease(), f.GetRules())
 	on.AccountId = account
 	return on, in.wrong
 }

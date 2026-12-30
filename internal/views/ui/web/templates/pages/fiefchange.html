@@ -33,9 +33,9 @@
   <h2 id="mode-title">Mode</h2>
   <form method="post" action="{{.Action}}/mode">
     {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
-    {{if and (not .Fief.GetConnected) (not .Less)}}<p class="help">OpenFief can't trade in this account yet, so it stays draft-only.</p>
+    {{if and (not .Fief.GetConnected) (not .Less) (not .Fief.Manual)}}<p class="help">OpenFief can't trade in this account yet, so it stays draft-only.</p>
     {{else}}
-    {{if not .Fief.GetConnected}}<p class="help">The account has no trading connection now, so draft-only is the only mode the fief can change to.</p>{{end}}
+    {{if not (or .Fief.GetConnected .Fief.Manual)}}<p class="help">The account has no trading connection now, so draft-only is the only mode the fief can change to.</p>{{end}}
     {{if and .More (not .Suspended)}}<p><strong>More on its own</strong> than now takes your passkey, on the next page. It holds for orders the agent sends from then on.</p>{{end}}
     {{if .Less}}<p><strong>Less on its own</strong> holds at once. Going to draft-only ends the orders that wait for you{{with .Waits}}: {{.}}{{end}}.</p>
     {{else if .Suspended}}<p>It is in the strictest mode already.</p>{{end}}

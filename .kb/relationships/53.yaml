@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2257815297a7
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:57:39.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ad7fa5ed3f4
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:57:39.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64acc28f6df1

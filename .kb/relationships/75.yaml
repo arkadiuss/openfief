@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7f7f04c7871
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-init
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:00:16.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dfbf2ab74de
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-init
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:00:17.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3c9a9673f58

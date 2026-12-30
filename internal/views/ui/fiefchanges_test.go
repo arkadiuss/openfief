@@ -668,6 +668,31 @@ func TestTheNavigationMarksAccountsOnThePagesThatChangeAFief(t *testing.T) {
 	}
 }
 
+func TestManualIsOfferedOnceTheCoreServesIt(t *testing.T) {
+	t.Parallel()
+	const manual = `value="manual"`
+	h := changesHarness(t)
+	h.changes.choices.ServesManual = true
+	fief := h.changes.fiefOf(activeFiefID)
+	wantNoBody(t, h.ownersPage(t, changeActive), manual) // its account has a trading connection
+	fief.Connected, fief.Mode = false, viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY
+	rec := h.ownersPage(t, changeActive)
+	wantBody(t, rec, manual, "Change the mode")
+	wantNoBody(t, rec, "stays draft-only", `value="approve-each"`)
+	wantStatus(t, h.post(t, changeActive+"/mode", url.Values{"mode": {"manual"}}), http.StatusSeeOther)
+	h.wantAsked(t, &viewsv1.ChangeFiefModeRequest{FiefId: activeFiefID, Mode: viewsv1.FiefMode_FIEF_MODE_MANUAL})
+	rec = h.post(t, changeActive+"/mode", url.Values{"mode": {modeEach}})
+	wantStatus(t, rec, http.StatusBadRequest)
+	wantSaid(t, rec, "without one the agent places none")
+	h.changes.fiefOf(suspendedFiefID).Connected, h.changes.fiefOf(suspendedFiefID).Kills = false, nil
+	wantBody(t, h.ownersPage(t, againSuspended), manual)
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/new"), manual)
+	for _, a := range h.changes.choices.GetSleeves()[0].GetAccounts() {
+		a.Connected = false
+	}
+	wantBody(t, h.ownersPage(t, fiefsPath+"/new"), manual)
+}
+
 func TestManualIsNotOffered(t *testing.T) {
 	t.Parallel()
 	h := changesHarness(t)

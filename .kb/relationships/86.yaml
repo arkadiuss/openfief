@@ -1581,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9741b0fa864
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-enum
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:23:06.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a609df5283
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-enum
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:23:06.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d88226524d97
+  - type: executable_for
+    from: SYM-regroup-cmd-core-handorders-test-testmanualmodewitheveryanswer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-30T17:22:13.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f85689ed53a

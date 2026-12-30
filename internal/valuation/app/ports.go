@@ -54,9 +54,9 @@ type AccountTermsReader interface {
 	// TaxWrapper returns account's recorded tax wrapper, and false when none
 	// was recorded: the pack's default wrapper applies then.
 	TaxWrapper(ctx context.Context, account ledger.AccountID) (jurisdiction.Wrapper, bool, error)
-	// FeeRule returns account's fee rule: the zero rule unless one was
-	// recorded.
-	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error)
+	// FeeRule returns account's fee rule, the zero rule and false unless one
+	// was recorded.
+	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error)
 }
 
 // SettingsReader reads the owner's settings.

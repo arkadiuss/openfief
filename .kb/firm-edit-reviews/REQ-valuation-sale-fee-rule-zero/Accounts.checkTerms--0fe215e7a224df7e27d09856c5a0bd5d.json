@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-sale-fee-rule-zero",
+  "sourceFile": "internal/ingest/app/accounts.go",
+  "symbol": "Accounts.checkTerms",
+  "verdict": "keeps",
+  "note": "An account without a stored rule still values with the zero rule; the store now also says that none was set.",
+  "statementHash": "sha256:e08264a8da8b5f2d4bc1fdb7b3ffcf9d7a1942890ccc527bf8596ae720e9277e",
+  "codeHash": "sha256:cfb0a84a7787dba78b628ff6a711842ed57aacde50fcc9d11d7aecce6f3ca2aa",
+  "startLine": 492,
+  "endLine": 503,
+  "recordedAt": "2026-12-30T11:42:13.121Z"
+}

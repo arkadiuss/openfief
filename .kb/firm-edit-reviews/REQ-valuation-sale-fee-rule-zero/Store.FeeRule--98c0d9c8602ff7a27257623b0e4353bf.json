@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-sale-fee-rule-zero",
+  "sourceFile": "internal/valuation/postgres/terms.go",
+  "symbol": "Store.FeeRule",
+  "verdict": "keeps",
+  "note": "An account without a stored rule still values with the zero rule; the store now also says that none was set.",
+  "statementHash": "sha256:e08264a8da8b5f2d4bc1fdb7b3ffcf9d7a1942890ccc527bf8596ae720e9277e",
+  "codeHash": "sha256:6ac9899caa494d97d1bb5a257a0f1f36e1b99bcb2b80dfd82d3807b3cff02121",
+  "startLine": 56,
+  "endLine": 79,
+  "recordedAt": "2026-12-30T11:42:15.708Z"
+}

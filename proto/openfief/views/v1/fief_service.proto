@@ -668,6 +668,10 @@ enum FiefBreachKind {
   // It took more than its order held by fees the broker's fee table explains,
   // as when each part of an order is charged the minimum. It suspends nothing.
   FIEF_BREACH_KIND_FEE_PAST_RESERVATION = 8;
+  // Its fee was above what the owner's fee rule for the account explains, or
+  // the rule couldn't be used, on an account without a trading connection
+  // (D-291). It suspends nothing: the owner checks the rule.
+  FIEF_BREACH_KIND_PAST_FEE_RULE = 9;
 }
 
 // FiefBreach is a breach a fill raised.
@@ -814,4 +818,8 @@ message GetFiefWaitingResponse {
   // The open items of the Inbox that are about the fief or an order of it,
   // then those about its whole account. One the owner acknowledged isn't open.
   repeated FiefInboxItem inbox_items = 9;
+  // The sales the owner ordered of what the fief holds that may still be filled
+  // (D-271), which CancelSale cancels. They wait for nobody, and have no
+  // submitted_at.
+  repeated FiefOrder own_sales = 50;
 }

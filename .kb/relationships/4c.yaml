@@ -1763,13 +1763,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f00069daea5a
-  - type: implements
-    from: SYM-m1-execution-order-order-remaining
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:03:07.307Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f43aaa469d25
   - type: covered_by
     from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
     to: TEST-core-fief-order-expiry
@@ -1896,3 +1889,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7e619ba2ed0
+  - type: implements
+    from: SYM-m1-execution-order-order-remaining
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:47:50.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10876db2ade5

@@ -100,7 +100,7 @@ func (s *server) showChange(w http.ResponseWriter, r *http.Request, sess session
 	data := &changeData{
 		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modes, f.GetRules()),
 		Crumbs: changeCrumbs(f, "Change it"), Errors: wrong, Sent: sent, Action: fiefChangePath + "/" + url.PathEscape(f.GetId()), Again: againPathOf(f.GetId()),
-		More: f.GetConnected() && modes[len(modes)-1].mode != f.GetMode(), Less: f.GetMode() != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY, Waits: waitsNow(&waiting),
+		More: len(modes) > 1 && modes[len(modes)-1].mode != f.GetMode(), Less: f.GetMode() != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY, Waits: waitsNow(&waiting),
 		Fallen: !isZero(f.Worth.Fall), Unvalued: f.Worth.Fall == "", Compounds: f.GetGains() == viewsv1.FiefGains_FIEF_GAINS_COMPOUND,
 	}
 	s.show(w, r, status, "fiefchange", page{Title: fiefChangeTitle, OfFiefs: true, Session: &sess, Data: data})
@@ -108,7 +108,7 @@ func (s *server) showChange(w http.ResponseWriter, r *http.Request, sess session
 
 // changeModes are the modes the fief can have: a suspended one none with more than it has.
 func changeModes(f *fiefRow) []fiefOption {
-	all := modeOptions("", f.GetConnected())
+	all := modeOptions("", f.offer())
 	if f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED {
 		return upTo(f.GetMode(), all)
 	}
@@ -192,6 +192,7 @@ func (s *server) showChangedSince(w http.ResponseWriter, r *http.Request, sess s
 		http.Redirect(w, r, now.Href, http.StatusSeeOther) // its page says what became of it
 		return
 	}
+	now.Manual = f.Manual
 	form := formNow(now)
 	s.showChange(w, r, sess, http.StatusBadRequest, now, &form, []string{why}, sentBeside(&form, sent, now))
 }
@@ -232,7 +233,7 @@ func (s *server) leaseChange(r *http.Request, sess session, f *fiefRow, in *fief
 
 // modeChange reads another mode, and returns the call that sets it or asks for it.
 func (s *server) modeChange(r *http.Request, sess session, f *fiefRow, in *fiefFields) func() (*viewsv1.FiefChanged, error) {
-	mode := in.mode(modeOptions("", f.GetConnected()), f.GetConnected())
+	mode := in.mode(f.offer())
 	return func() (*viewsv1.FiefChanged, error) {
 		got, err := s.fiefChanges.ChangeFiefMode(r.Context(), connect.NewRequest(&viewsv1.ChangeFiefModeRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: f.GetId(), Mode: mode}))
 		if err != nil {
@@ -368,8 +369,9 @@ type againData struct {
 	// NeedsLost reports that Left is enough only once the fief gets back what it lost, and TooLittle
 	// that it isn't even then.
 	NeedsLost, TooLittle bool
-	// End is the page that ends the fief.
-	End string
+	// End is the page that ends the fief, and Sell the one that sells what it holds, which makes what
+	// it lacks go away; Sell is empty where the core sells nothing.
+	End, Sell string
 }
 
 // DraftOnly reports whether the fief's agent only drafts orders now.
@@ -395,11 +397,14 @@ func (d *againData) putsBack() {
 const (
 	feesNeedLost  = "The fief has too little available for the fees of selling. Give it back what it lost as well."
 	feesTooLittle = "The fief has too little available for the fees of selling, so it can't be approved again. You can end it."
+	feesNeedSale  = "The fief has too little available for the fees of selling, so it can't be approved again now. You can sell what it holds, or end it."
 )
 
 // lacksFor says what keeps the approval from putting back the fees of selling; empty when nothing does.
 func (d *againData) lacksFor(restore bool) string {
 	switch {
+	case d.TooLittle && d.Sell != "":
+		return feesNeedSale
 	case d.TooLittle:
 		return feesTooLittle
 	case d.NeedsLost && !restore:
@@ -421,15 +426,15 @@ func (s *server) fiefAgainPage(w http.ResponseWriter, r *http.Request, sess sess
 }
 
 func (s *server) showAgain(w http.ResponseWriter, r *http.Request, sess session, status int, f *fiefRow, form *fiefForm, wrong []string) {
-	data := againOf(f, form, wrong)
+	data := s.againOf(f, form, wrong)
 	s.show(w, r, status, "fiefagain", page{Title: fiefAgainTitle, OfFiefs: true, Session: &sess, Data: data})
 }
 
-func againOf(f *fiefRow, form *fiefForm, wrong []string) *againData {
+func (s *server) againOf(f *fiefRow, form *fiefForm, wrong []string) *againData {
 	data := &againData{
-		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modeOptions(form.Mode, f.GetConnected()), nil),
+		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modeOptions(form.Mode, f.offer()), nil),
 		Crumbs: changeCrumbs(f, "Approve it again"), Errors: wrong, Action: againPathOf(f.GetId()), Why: whyHeld(f.Fief), Killed: len(f.GetKills()) > 0,
-		End: fiefEndPath + "/" + url.PathEscape(f.GetId()),
+		End: fiefEndPath + "/" + url.PathEscape(f.GetId()), Sell: s.ownSalesOf(f.Fief, nil).Sell,
 	}
 	if lost := f.GetUsage().GetShortfall(); !isZero(lost.GetAmount()) {
 		data.Lost = lost
@@ -446,11 +451,11 @@ func (s *server) askFiefAgain(w http.ResponseWriter, r *http.Request, sess sessi
 		return
 	}
 	in := &fiefFields{form: form, currency: f.GetLease().GetCurrency(), today: s.today()}
-	mode, limit := in.mode(modeOptions("", f.GetConnected()), f.GetConnected()), in.drawdown()
+	mode, limit := in.mode(f.offer()), in.drawdown()
 	if limit != "" && f.Worth.Fall != "" && !under(f.Worth.Fall, limit) {
 		in.wrong = append(in.wrong, changeRuleWords(ruleDrawdownLimit, ""))
 	}
-	if why := againOf(f, form, nil).lacksFor(form.Restore); why != "" {
+	if why := s.againOf(f, form, nil).lacksFor(form.Restore); why != "" {
 		in.wrong = append(in.wrong, why)
 	}
 	again := func(wrong ...string) { s.showAgain(w, r, sess, http.StatusBadRequest, f, form, wrong) }

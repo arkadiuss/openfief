@@ -98,6 +98,9 @@ message GetFiefChoicesResponse {
   bool agents_unknown = 3;
   // The offensive sleeves (GR-6), by name.
   repeated FiefChoiceSleeve sleeves = 4;
+  // Whether a fief can get manual mode, in which the owner places the orders by
+  // hand (D-291). No form offers it otherwise. Set with served_only too.
+  bool serves_manual = 5;
 }
 
 message FiefChoiceThesis {

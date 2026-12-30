@@ -44,13 +44,13 @@ func (s *fiefChangeService) GetFiefChoices(ctx context.Context, req *connect.Req
 		if err := s.changes.Served(ctx, changerOf(req.Msg)); err != nil {
 			return nil, s.fail(ctx, err)
 		}
-		return connect.NewResponse(&viewsv1.GetFiefChoicesResponse{}), nil
+		return connect.NewResponse(&viewsv1.GetFiefChoicesResponse{ServesManual: s.changes.ServesManual()}), nil
 	}
 	got, err := s.changes.Choices(ctx, changerOf(req.Msg))
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	out := &viewsv1.GetFiefChoicesResponse{AgentIds: got.Agents, AgentsUnknown: got.AgentsUnknown}
+	out := &viewsv1.GetFiefChoicesResponse{AgentIds: got.Agents, AgentsUnknown: got.AgentsUnknown, ServesManual: s.changes.ServesManual()}
 	for _, t := range got.Theses {
 		out.Theses = append(out.Theses, &viewsv1.FiefChoiceThesis{Id: t.ID, Statement: t.Statement})
 	}

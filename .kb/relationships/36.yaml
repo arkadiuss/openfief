@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3f419890ee2
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-fief-priceas
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:51:24.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37ca9e8d524e
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-fief-priceas
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:51:24.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd9931129f47

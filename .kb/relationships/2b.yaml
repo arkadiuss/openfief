@@ -1805,3 +1805,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b9ab912a0a0
+  - type: constrains
+    from: REQ-ui-owner-sales
+    to: FACT-SUBJECT-UI-OWNER-SALES
+    created_at: 2026-12-30T13:33:10.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f790c221ee5
+  - type: specified_by
+    from: REQ-ui-owner-sales
+    to: SCEN-ui-owner-sells
+    created_at: 2026-12-30T13:33:11.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f739911c7e5
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-enumdescriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:23:59.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cb33292c0c8
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-enumdescriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:23:59.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-035748018368
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-againof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T18:13:28.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e459b91edf25
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-againof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T18:13:28.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea5e9811617

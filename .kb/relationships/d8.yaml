@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7dc3934987a6
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice-refused
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:02:03.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e873b9586a1e
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice-refused
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:02:04.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50c52aaf0f5e

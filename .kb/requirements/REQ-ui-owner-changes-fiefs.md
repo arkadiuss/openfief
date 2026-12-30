@@ -11,12 +11,12 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-  recorded_at: '2026-12-30T15:57:31.525Z'
-semantic_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; a mode that nothing serves is never offered; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
+  recorded_at: '2026-12-30T17:59:38.528Z'
+semantic_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; manual mode is offered only where the core says that it serves it and the account has no trading connection; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
 rationale: The owner decides about money on these pages, so they must know what a click does before they make it, and what became of it after.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: d2684473ffa0295db06dbb99926783d4f76dfcc0b7bb22f8c3ef3071f3ae28e9
+semantic_source_hash: de38960283fad0bc83f6884dcba107e4923e3b70b0d62cce3395ee9f31e07e19
 semantic_inventory:
   - claim_key: CLAIM-A8799625DB222904
     claim_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches
@@ -90,13 +90,13 @@ semantic_inventory:
       end: 565
     subjects:
       - ui.fief_changes
-  - claim_key: CLAIM-81BAEBA9340B545C
-    claim_text: a mode that nothing serves is never offered
+  - claim_key: CLAIM-A6A4C211D0A4A5BA
+    claim_text: manual mode is offered only where the core says that it serves it and the account has no trading connection
     role: descriptive
     status: missing
     span:
       start: 567
-      end: 610
+      end: 674
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-0543C4A773223860
@@ -104,8 +104,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 612
-      end: 662
+      start: 676
+      end: 726
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-21AB2537485056D9
@@ -113,8 +113,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 664
-      end: 704
+      start: 728
+      end: 768
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-CF89DC8F6C9C0695
@@ -122,8 +122,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 706
-      end: 737
+      start: 770
+      end: 801
     subjects:
       - ui.fief_changes
 logic_claims:
@@ -135,14 +135,14 @@ logic_claims:
   - CLAIM-B885568EF7025235
   - CLAIM-67A85F960242FE39
   - CLAIM-98E4FB7D41D8318D
-  - CLAIM-81BAEBA9340B545C
+  - CLAIM-A6A4C211D0A4A5BA
   - CLAIM-0543C4A773223860
   - CLAIM-21AB2537485056D9
   - CLAIM-CF89DC8F6C9C0695
 id: REQ-ui-owner-changes-fiefs
 type: req
 ---
-The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; a mode that nothing serves is never offered; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
+The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; manual mode is offered only where the core says that it serves it and the account has no trading connection; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
 
 ## Context
 

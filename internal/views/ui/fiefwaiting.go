@@ -26,6 +26,8 @@ type fiefWaits struct {
 	// AccountInbox is what the Inbox has about the fief's whole account.
 	AccountInbox []fiefInboxRow
 	More         bool
+	// OwnSales are the owner's own sales that are open. They wait for nobody.
+	OwnSales []*viewsv1.FiefOrder
 	// Connection is whether the core trades on the fief's account.
 	Connection viewsv1.FiefTradingConnection
 	// none is None.
@@ -42,13 +44,13 @@ type fiefInboxRow struct {
 func (w *fiefWaits) None() bool { return w.none }
 
 // waitsOf puts the core's answer in words. Nothing waits only by an answer that has nothing else
-// than the trading connection, so whatever a later core adds to it counts, known here or not.
+// than the trading connection and the owner's own open sales, so whatever a later core adds to it counts, known here or not.
 func waitsOf(got *viewsv1.GetFiefWaitingResponse) fiefWaits {
 	out := fiefWaits{
-		Missing: got.GetMissingTransactions(), Changed: got.GetChangedTransactions(), More: got.GetMore(), Connection: got.GetTradingConnection(),
+		Missing: got.GetMissingTransactions(), Changed: got.GetChangedTransactions(), More: got.GetMore(), Connection: got.GetTradingConnection(), OwnSales: got.GetOwnSales(),
 		Older: got.GetTradingConnection() == viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_UNSPECIFIED,
 	}
-	out.none = !out.Older && viewsv1.FiefTradingConnection_name[int32(out.Connection)] != "" && proto.Equal(got, &viewsv1.GetFiefWaitingResponse{TradingConnection: out.Connection})
+	out.none = !out.Older && viewsv1.FiefTradingConnection_name[int32(out.Connection)] != "" && proto.Equal(got, &viewsv1.GetFiefWaitingResponse{TradingConnection: out.Connection, OwnSales: out.OwnSales})
 	for _, k := range got.GetKeptFills() {
 		row := fiefKeptRow{FiefKeptFill: k, Why: keptWords(k.GetReason()), At: stamp(k.GetFilledAt())}
 		if k.GetSide() != viewsv1.TradeSide_TRADE_SIDE_UNSPECIFIED {

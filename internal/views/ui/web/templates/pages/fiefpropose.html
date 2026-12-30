@@ -60,7 +60,7 @@
   <h2 id="mode-title">What the agent may do on its own</h2>
   {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
   {{range .Hand}}<p class="help">{{.}} has a trading connection, so you place no order by hand there.</p>{{end}}
-  {{if .Hand}}{{range .NoHand}}<p class="help">OpenFief can't trade in {{.}} yet, so choose draft-only for a fief there.</p>{{end}}
+  {{if .Manual}}{{else if .Hand}}{{range .NoHand}}<p class="help">OpenFief can't trade in {{.}} yet, so choose draft-only for a fief there.</p>{{end}}
   {{else if .NoHand}}<p class="help">OpenFief can't trade in this account yet, so choose draft-only.</p>{{end}}
 </section>
 <section class="card" aria-labelledby="gains-title">

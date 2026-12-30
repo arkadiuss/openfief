@@ -136,6 +136,8 @@ type Owners interface {
 type Core interface {
 	// Served says whether the others work.
 	Served() bool
+	// ServesManual says whether a fief can get manual mode, in which the owner places the orders.
+	ServesManual() bool
 	Proposing
 	Changing
 	Ending
@@ -187,6 +189,9 @@ func (c *Changes) Served(ctx context.Context, by Caller) error {
 	_, err := c.session(ctx, by)
 	return err
 }
+
+// ServesManual says whether a form may offer manual mode.
+func (c *Changes) ServesManual() bool { return c.core.ServesManual() }
 
 // Choices returns what a new fief can be made of.
 func (c *Changes) Choices(ctx context.Context, by Caller) (views.FiefChoices, error) {

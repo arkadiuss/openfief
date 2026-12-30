@@ -30,6 +30,11 @@ type Fiefs struct {
 	// installs says which install an approval leases a fief to; without it none is approved.
 	installs AgentInstalls
 	evals    AgentEvals
+	// feeRules say what the broker of an account without a trading connection charges; without
+	// it no fief is approved there.
+	feeRules FeeRules
+	// manual says that the orders placed by hand are served.
+	manual bool
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
@@ -133,6 +138,9 @@ func (s *Fiefs) AccountFor(ctx context.Context, id fiefs.ID, mode fiefs.Mode) (l
 	if !mode.Valid() {
 		return "", fmt.Errorf("%w: unknown mode", fiefs.ErrInvalidFief)
 	}
+	if bad := s.ServesMode(mode); bad != nil {
+		return "", bad
+	}
 	on, err := s.choose(ctx, r.Sleeve, r.Fief.Account, mode)
 	return on.ID, err
 }
@@ -147,7 +155,8 @@ func (s *Fiefs) AccountFor(ctx context.Context, id fiefs.ID, mode fiefs.Mode) (l
 // The terms name the account, one of the sleeve's, and terms.Connection is ignored: the
 // account's own is asked for (Accounts). A mode it doesn't allow fails with
 // fiefs.ErrModeConnection (D-269), and one that isn't known with
-// fiefs.ErrUnknownConnection. Any mode but draft_only fails with ErrNotEvaluated for an agent
+// fiefs.ErrUnknownConnection. Manual fails with ErrManualNotServed in a core that doesn't serve
+// it. Any mode but draft_only fails with ErrNotEvaluated for an agent
 // whose version hasn't passed the agent eval (D-256). While a
 // kill stands over the fief it fails with ErrKilled, also for an approval that
 // was under way when the kill began (D-275).
@@ -164,9 +173,15 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 	}
 	return s.fund(ctx, id, terms.Account, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		asked := *terms
+		if err := s.ServesMode(asked.Mode); err != nil {
+			return fiefs.Fief{}, nil, err
+		}
 		if asked.Account != "" {
 			on, err := s.choose(ctx, r.Sleeve, asked.Account, asked.Mode)
 			if err != nil {
+				return fiefs.Fief{}, nil, err
+			}
+			if err := s.feesKnown(ctx, &on, r.Fief.Budget.Lease().Currency()); err != nil {
 				return fiefs.Fief{}, nil, err
 			}
 			asked.Connection, d.Connection = on.Connection, on.Connection
@@ -350,9 +365,12 @@ func (s *Fiefs) LockCash(ctx context.Context, id fiefs.ID) error {
 // lost, so what the leases may hold together covers every top-up of theirs. The caller
 // holds the locks of both (LockCash). The fief becomes active again, so it fails with
 // ErrAgentsOff while agents are off (D-212), and with ErrNotEvaluated in a mode that the version its
-// agent runs may not trade in (D-256).
+// agent runs may not trade in (D-256), or the core doesn't serve (ServesMode).
 func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fief, toppedUp bool) error {
 	if err := s.mayActivate(ctx); err != nil {
+		return err
+	}
+	if err := s.ServesMode(next.Mode); err != nil {
 		return err
 	}
 	if err := s.MayTrade(ctx, was, next.Mode); err != nil {

@@ -1602,3 +1602,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4eb0ace2478
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-fief-previewsale
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:50:57.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f1049dc5bea
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-fief-previewsale
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:50:57.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96ed49197e88
+  - type: implements
+    from: SYM-ownsale-identity-webauthn-approval-verifysale
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T14:11:02.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9021b32c81cd
+  - type: covered_by
+    from: SYM-ownsale-identity-webauthn-approval-verifysale
+    to: TEST-identity-sale-evidence
+    created_at: 2026-12-30T14:11:02.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-014d66885c97
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:15.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e15681854f
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:15.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82f7538b3ce0

@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc3f20fa7647
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-any
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:06:50.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-068d3533d999
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-any
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:06:50.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6fd1e1fc9d0

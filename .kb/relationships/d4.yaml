@@ -1686,3 +1686,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-258eac32f7c6
+  - type: executable_for
+    from: SYM-ownsale-identity-webauthn-sale-test-testverifysale
+    to: TEST-identity-sale-evidence
+    created_at: 2026-12-30T13:41:04.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6c352941342
+  - type: implements
+    from: SYM-ownsale-identity-app-salesignature-signedsale
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:53:13.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06fe4b6aae0b
+  - type: covered_by
+    from: SYM-ownsale-identity-app-salesignature-signedsale
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:53:13.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c49980fd031
+  - type: implements
+    from: SYM-ownsale-views-app-selling-selling-sales-begin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:59:05.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf307e4ac05
+  - type: covered_by
+    from: SYM-ownsale-views-app-selling-selling-sales-begin
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:59:05.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e160a9e2e40
+  - type: executable_for
+    from: SYM-feerule-cmd-core-budgetledger-fills-test-testfillwaitswhileitsfiefisunread
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-30T16:48:39.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e397f48c1920

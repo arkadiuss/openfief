@@ -201,6 +201,44 @@
     window.location.assign(done.redirect);
   }
 
+  // shownSale is the sale as the page shows it: each holding's units, and the price
+  // the owner typed for one without a latest price.
+  function shownSale(below) {
+    const holdings = Array.from(document.querySelectorAll('[data-sale-holding]'), function (row) {
+      const typed = row.querySelector('[data-sale-price]');
+      return {
+        fief: row.dataset.fief, isin: row.dataset.isin, symbol: row.dataset.symbol, units: row.dataset.units,
+        currency: row.dataset.currency, quoted: 'quoted' in row.dataset, price: typed ? typed.value : '',
+      };
+    });
+    return { below: below, holdings: holdings };
+  }
+
+  // sell has a passkey sign the percentage and the units the page shows, which the
+  // core then sells (D-271). A percentage typed since the prices were worked out
+  // has none on the page, so it is refused. No answer means what it does for a kill.
+  async function sell(button) {
+    const typed = document.getElementById('sale-below');
+    if (typed && typed.value.trim().replace(',', '.') !== button.dataset.below) {
+      throw new Error('You changed the percentage. Show the prices for it first.');
+    }
+    const begin = await postJSON('/fiefs/sell/sign/begin', shownSale(button.dataset.below));
+    const credential = await assertion(begin.options);
+    let done;
+    try {
+      done = await postJSON('/fiefs/sell/sign/finish', { ceremonyId: begin.ceremonyId, credential: credential });
+    } catch (err) {
+      if (err.answered) {
+        throw err;
+      }
+      done = {};
+    }
+    if (!done || typeof done.redirect !== 'string' || !done.redirect) {
+      done = { redirect: button.dataset.unsure };
+    }
+    window.location.assign(done.redirect);
+  }
+
   // retry confirms with a passkey, then posts the action the core refused
   // for want of a passkey check again, as it was.
   async function retry(button) {
@@ -224,6 +262,8 @@
         return kill(button);
       case 'revoke':
         return revoke(button);
+      case 'sell':
+        return sell(button);
       case 'sign':
         return sign(button);
       default:

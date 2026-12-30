@@ -1567,3 +1567,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0aca4b1d4d04
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-of
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:02:17.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0351c3ee62b
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-of
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:02:18.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aec3f974bb7
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-of
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:02:18.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c24cd7299851
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:27:25.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae46a9a0f515
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:27:25.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a26bbf6dcc0

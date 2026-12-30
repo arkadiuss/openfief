@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42a93128801e
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-beginsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:03:01.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cac50eb6979
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-beginsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:03:01.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-392f5ba62cd2

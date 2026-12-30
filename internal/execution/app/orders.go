@@ -534,7 +534,10 @@ func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution
 		unbooked *UnbookedFill
 		err      error
 	)
-	fees := l.feesOrNone(ctx, fief)
+	fees, err := l.feesOrNone(ctx, fief)
+	if err != nil {
+		return Booked{}, err
+	}
 	booked.Outcome, err = l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		s.by = fiefsapp.PartyBroker
 		if failed := l.bookIntent(ctx, s, id, o, f, fees, &booked); failed != nil {
@@ -769,13 +772,18 @@ func dayOf(at time.Time) (kernel.Date, error) {
 
 // feesOrNone returns the fief's fee schedule, or one that fails whenever it is
 // asked: a fill that needs it is then booked with its fee unchecked
-// (fiefs.BreachFeeNotChecked).
-func (l *BudgetLedger) feesOrNone(ctx context.Context, fief fiefs.ID) fiefs.FeeSchedule { //nolint:ireturn // the port's own type
+// (fiefs.BreachFeeNotChecked). It fails with ErrFiefUnread, for the caller to try again: a fee
+// that nobody can say is by the owner's rule or not must not suspend the fief (D-291). A fief whose
+// rows are gone or corrupt fails with that as well, so Fill keeps the fill and the owner is told of it.
+func (l *BudgetLedger) feesOrNone(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
 	fees, err := l.sources.Fees(ctx, fief)
-	if err != nil {
-		return noFees{err: err}
+	if errors.Is(err, ErrFiefUnread) {
+		return nil, err //nolint:wrapcheck // it says what failed
 	}
-	return fees
+	if err != nil {
+		return noFees{err: err, owners: errors.Is(err, ErrOwnersFees)}, nil
+	}
+	return fees, nil
 }
 
 // feesOfIntent is feesOrNone for the fief of the intent id, before it is locked. It fails when
@@ -785,11 +793,18 @@ func (l *BudgetLedger) feesOfIntent(ctx context.Context, id execution.IntentID) 
 	if err != nil {
 		return nil, fmt.Errorf("finding the intent: %w", err)
 	}
-	return l.feesOrNone(ctx, fief), nil
+	return l.feesOrNone(ctx, fief)
 }
 
-// noFees is the schedule of a broker whose fees can't be read.
-type noFees struct{ err error }
+// noFees is the schedule of a broker whose fees can't be read. owners says that the owner's own
+// rule tells them, so that what it can't explain suspends nothing (fiefs.OwnersRule).
+type noFees struct {
+	err    error
+	owners bool
+}
+
+// SetByOwner says whether the owner's own rule tells the fees.
+func (n noFees) SetByOwner() bool { return n.owners }
 
 // Fee fails.
 func (n noFees) Fee(kernel.Quantity, kernel.Money) (kernel.Money, error) {

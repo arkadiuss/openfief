@@ -224,6 +224,8 @@ type killedData struct {
 	// CanClear reports that the owner can ask to clear it now.
 	CanClear  bool
 	CantClear bool
+	// SellHref sells what the fiefs it reached hold (D-245); empty with a core that serves no sales.
+	SellHref string
 }
 
 // killRoutes maps the owner's kills, every one the owner's alone.
@@ -575,6 +577,9 @@ func (s *server) killedPage(w http.ResponseWriter, r *http.Request, sess session
 	}
 	if newest := now.newestOf(row.Of); newest != nil && !row.Newest {
 		data.Newer = newest.Href
+	}
+	if s.sales != nil {
+		data.SellHref = sellKilledHref(row.Of)
 	}
 	var err error
 	if data.killReaches, err = s.killPreview(r, sess, &data.Of); err != nil {

@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1afa2bb3060a
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-enumdescriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:28:36.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec0d63b239d2
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-enumdescriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:28:36.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f17e5995b253

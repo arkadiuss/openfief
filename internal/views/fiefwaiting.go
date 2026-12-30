@@ -22,6 +22,9 @@ type FiefWaiting struct {
 	// Unwatched are the other orders that may be open at a broker the core has no trading
 	// connection to: nothing cancels them or books what fills.
 	Unwatched []FiefOrder
+	// OwnSales are the sales the owner ordered that may still be filled, which they can cancel. They
+	// wait for nobody.
+	OwnSales []FiefOrder
 	// Inbox are the open attention items about the fief or an order of it, then those of its account.
 	Inbox []FiefInboxItem
 	// Connected says that the core trades on the fief's account.

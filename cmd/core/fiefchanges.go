@@ -45,10 +45,10 @@ var _ fiefchange.Core = (*fiefChanges)(nil)
 // errNoKills reports a core put together so that the owner could start an agent and not stop it.
 var errNoKills = errors.New("fiefs can be proposed, and nothing serves the kills")
 
-// withFiefsOwner mounts what the owner does about their fiefs on c's plugin port: the kills first, and
-// then the changes.
+// withFiefsOwner mounts what the owner does about their fiefs on c's plugin port: the kills and
+// the owner's own sales first, and then the changes.
 func withFiefsOwner(c *core, pool *pgxpool.Pool, cfg *serveConfig, auth *identityapp.Auth, browser identityconnect.Callers, now func() time.Time, log *slog.Logger) (*core, error) {
-	c, err := withKills(c, pool, cfg, auth, browser, now, log)
+	c, err := withKillsAndSales(c, pool, cfg, auth, browser, now, log)
 	if err != nil {
 		return nil, err
 	}
@@ -80,6 +80,11 @@ func withFiefChanges(c *core, cfg *serveConfig, auth *identityapp.Auth, browser 
 
 // Served says whether the core takes any change.
 func (f *fiefChanges) Served() bool { return f.asking != nil && f.trading != nil }
+
+// ServesManual says whether a fief can get manual mode here.
+func (f *fiefChanges) ServesManual() bool {
+	return f.Served() && f.trading.fiefs.ServesMode(fiefs.ModeManual) == nil
+}
 
 // Choices returns what a new fief can be made of.
 func (f *fiefChanges) Choices(ctx context.Context) (views.FiefChoices, error) {

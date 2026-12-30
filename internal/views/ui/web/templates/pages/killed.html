@@ -27,5 +27,12 @@
   {{else if .CanClear}}<form method="post" action="{{.Href}}/clear"><div class="actions"><button type="submit">Ask to clear this kill</button></div></form>
   {{else}}<p class="muted">You can clear it once it is finished.</p>{{end}}
 </section>
+{{if and .SellHref .Finished}}
+<section class="card" aria-labelledby="sell-title">
+  <h2 id="sell-title">What its fiefs still hold</h2>
+  <p>A kill sells nothing. If you want out, you can sell what these fiefs hold.</p>
+  <p><a class="button" href="{{.SellHref}}">Sell what they hold</a></p>
+</section>
+{{end}}
 {{end}}
 {{end}}

@@ -1861,3 +1861,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-238b1d5dca7d
+  - type: implements
+    from: SYM-feerule-fiefs-lease-ownersrule
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2026-12-30T11:06:13.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd5ee2566ea3
+  - type: covered_by
+    from: SYM-feerule-fiefs-lease-ownersrule
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:06:13.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e55e0fba21bb
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-saleholding-priced
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:50:44.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5998c07844c0
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-saleholding-priced
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:50:44.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ee6b2d1d4ee
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:23:26.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-636e7266228c
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:23:26.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcb0929a9389
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:42:49.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5efafa1e3d0
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:42:49.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aee84304b9f2
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-lot
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:16:41.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86f32793bcb2

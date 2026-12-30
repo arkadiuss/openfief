@@ -32,6 +32,7 @@ import (
 // what is set, or with the error every call returns.
 type changePorts struct {
 	unserved bool
+	manual   bool
 	choices  views.FiefChoices
 	changed  views.FiefChanged
 	err      error
@@ -54,6 +55,8 @@ func (p *changePorts) OwnerSession(_ context.Context, _, token string) (string, 
 }
 
 func (p *changePorts) Served() bool { return !p.unserved }
+
+func (p *changePorts) ServesManual() bool { return p.manual }
 
 func (p *changePorts) Choices(context.Context) (views.FiefChoices, error) {
 	return p.choices, p.took("choices")
@@ -427,7 +430,7 @@ func changeRefusedAs(t *testing.T, err error) *viewsv1.FiefChangeRefused {
 // TestWhatAFiefCanBeIsSaid checks every field of the choices, and of the rules a fief has.
 func TestWhatAFiefCanBeIsSaid(t *testing.T) {
 	t.Parallel()
-	p := &changePorts{choices: views.FiefChoices{
+	p := &changePorts{manual: true, choices: views.FiefChoices{
 		Theses: []views.FiefChoiceThesis{{ID: "thesis-1", Statement: "Demand lasts."}}, Agents: []string{"agent-1"}, AgentsUnknown: true,
 		Sleeves: []views.FiefChoiceSleeve{{ID: "s", Name: "Satellite", Accounts: []views.FiefChoiceAccount{
 			{ID: "account-1", Name: "Broker", Connected: true, Free: []kernel.Money{money(t, "5000.5", "PLN")}}, {ID: "account-2", Name: "Bank", FreeUnknown: true},
@@ -438,13 +441,20 @@ func TestWhatAFiefCanBeIsSaid(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := &viewsv1.GetFiefChoicesResponse{
-		Theses: []*viewsv1.FiefChoiceThesis{{Id: "thesis-1", Statement: "Demand lasts."}}, AgentIds: []string{"agent-1"}, AgentsUnknown: true,
+		Theses: []*viewsv1.FiefChoiceThesis{{Id: "thesis-1", Statement: "Demand lasts."}}, AgentIds: []string{"agent-1"}, AgentsUnknown: true, ServesManual: true,
 		Sleeves: []*viewsv1.FiefChoiceSleeve{{Id: "s", Name: "Satellite", Accounts: []*viewsv1.FiefChoiceAccount{
 			{Id: "account-1", Name: "Broker", Connected: true, Free: []*viewsv1.Money{zlotys("5000.5")}}, {Id: "account-2", Name: "Bank", FreeUnknown: true},
 		}}},
 	}
 	if diff := cmp.Diff(want, got.Msg, protocmp.Transform()); diff != "" {
 		t.Errorf("the choices (-want +got):\n%s", diff)
+	}
+	for _, manual := range []bool{true, false} {
+		p.manual = manual
+		got, err = changeClient(t, p, &bytes.Buffer{}).GetFiefChoices(t.Context(), connect.NewRequest(&viewsv1.GetFiefChoicesRequest{SessionToken: "owner", ServedOnly: true}))
+		if err != nil || got.Msg.GetServesManual() != manual {
+			t.Errorf("a form that asks for no choices is told that manual mode is served: %t, %v, want %t", got.Msg.GetServesManual(), err, manual)
+		}
 	}
 
 	rules, pln := coreRules(t), money(t, "5000", "PLN")

@@ -21,10 +21,6 @@ const (
 	noPasskeyToRevoke = "Revoking needs a passkey for this address, and you have none here."
 )
 
-// servesManual reports whether the core serves manual mode: no core says so yet (D-305), and no form
-// offers the mode before one does.
-func servesManual() bool { return false }
-
 // detailOf returns the detail of err that is a T, none when it has none.
 func detailOf[T proto.Message](err error) T { //nolint:ireturn // T is the detail's own type
 	var none T
@@ -88,7 +84,7 @@ func changeRuleWords(rule, later string) string {
 		ruleSleeveCash:        "Lease: the sleeve has less cash free than that.",
 		ruleAccountCash:       "Lease: this account has less cash free than that.",
 		"account":             "Account: choose one of the fief's sleeve. A fief that has an account keeps it.",
-		ruleAccountConnection: accountModeWords(),
+		ruleAccountConnection: accountModeWords(false),
 		"lease_ceiling":       "Lease: it is above the ceiling. Raise the ceiling first.",
 		"lease_usage":         "Lease: the fief uses more than that.",
 		ruleDrawdownLimit:     "Drawdown limit: it has to be wider than what the fief is down now.",
@@ -114,9 +110,10 @@ func changeRuleWords(rule, later string) string {
 	return "The rule “" + rule + "” refused it."
 }
 
-// accountModeWords says what it means that a mode doesn't fit the account's trading connection.
-func accountModeWords() string {
-	if servesManual() {
+// accountModeWords says what it means that a mode doesn't fit the account's trading connection, where
+// the core serves manual mode or doesn't.
+func accountModeWords(manual bool) string {
+	if manual {
 		return "Mode: it doesn't fit the account. With a trading connection you place no order by hand, and without one the agent places none."
 	}
 	return "Mode: " + onlyDraft

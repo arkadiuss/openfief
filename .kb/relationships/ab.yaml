@@ -1896,3 +1896,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0715027565e
+  - type: executable_for
+    from: SYM-feerule-views-ui-values-test-testfeefieldstellnorulefromzero
+    to: TEST-views-ui-fee-rule-set
+    created_at: 2026-12-30T11:08:57.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e226af0cbf8d
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-saleof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:04:42.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc1491b1897a
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-saleof
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:04:42.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fe211dd8d96
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-fiefsale-test-testonesignaturesellsonce
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T14:21:39.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4288cbf6bbd

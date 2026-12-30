@@ -2099,3 +2099,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d8f60605873
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-budgetledger-salequotes
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:55:02.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c57ada16d9c9
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-salequotes
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:55:02.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6f43fce5aaf
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-salequotes
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:55:02.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd4dc54c78cf
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-sell
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:03:08.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d740a69707f
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-sell
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:03:09.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b0e00d8798e
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-saledesk-sell
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:03:09.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31857d91d939

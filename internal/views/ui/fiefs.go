@@ -63,6 +63,8 @@ type fiefRow struct {
 	Meter     []meterPart
 	// Used is the usage in percent of the lease; empty when the core gave none.
 	Used string
+	// Manual is whether the core serves manual mode; only the pages that change a fief ask.
+	Manual bool
 	// Worth is what it is worth, as far as that is known.
 	Worth fiefWorth
 	// Over reports a fief that is no more: closed, revoked or handed over.
@@ -172,7 +174,9 @@ type fiefData struct {
 	// Asks is what it and what is over it wait for from the owner, or that nothing waits.
 	Asks fiefAsks
 	// Waits is what else of it waits for the owner.
-	Waits   fiefWaits
+	Waits fiefWaits
+	// Sales are the owner's own sales of it that are open, and the way to sell what it holds.
+	Sales   ownSales
 	Thesis  fiefThesis
 	Waiting fiefList[fiefOrderRow]
 	Orders  fiefList[fiefOrderRow]
@@ -220,6 +224,7 @@ func (s *server) fiefRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withOwner(s.fiefPage))
 	s.killRoutes(mux)
 	s.changeRoutes(mux)
+	s.saleRoutes(mux)
 }
 
 // hasFiefs reports whether the Accounts page links to the fiefs: to the owner, once
@@ -300,6 +305,7 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.fiefsFailed(w, r, "GetFief", err)
 		return
 	}
+	data.Sales = s.ownSalesOf(f, data.Waits.OwnSales)
 	data.Asks = asksOf(f, &data.Waits, &data.Waiting)
 	s.show(w, r, http.StatusOK, "fief", page{Title: fiefTitle, Session: &sess, Data: data})
 }
@@ -492,6 +498,9 @@ func (r *fiefRow) AgentIs() string {
 
 // AgentSince is since when its agent's plugin runs the image it was seen to run last.
 func (r *fiefRow) AgentSince() string { return stamp(r.GetAgentImageSince()) }
+
+// offer is which modes a form may offer for the fief.
+func (r *fiefRow) offer() modeOffer { return offerFor(r.GetConnected(), r.Manual) }
 
 // stamp writes a time as the pages write it; empty for one the core didn't give.
 func stamp(t *timestamppb.Timestamp) string {

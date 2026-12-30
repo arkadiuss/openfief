@@ -230,14 +230,14 @@ func (f *fiefFields) drawdown() string {
 }
 
 // mode reads what the agent may do on its own, of the modes offered.
-func (f *fiefFields) mode(offered []fiefOption, connected bool) viewsv1.FiefMode {
+func (f *fiefFields) mode(o modeOffer) viewsv1.FiefMode {
 	mode := modeOf(f.form.Mode)
 	switch {
 	case mode == viewsv1.FiefMode_FIEF_MODE_UNSPECIFIED:
 		f.wrong = append(f.wrong, "Choose what the agent may do on its own.")
-	case !connected && mode != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY:
-		f.wrong = append(f.wrong, accountModeWords())
-	case !slices.ContainsFunc(offered, func(o fiefOption) bool { return o.Key == f.form.Mode }):
+	case !o.has(mode) && (o.Manual || !o.Connected):
+		f.wrong = append(f.wrong, accountModeWords(o.Manual))
+	case !o.has(mode):
 		f.wrong = append(f.wrong, "Choose what the agent may do on its own.")
 	}
 	return mode
@@ -400,6 +400,7 @@ func rateLabel(window time.Duration) string {
 // The modes and gains settings as the forms have them.
 const (
 	modeDraft     = "draft-only"
+	modeManual    = "manual"
 	modeEach      = "approve-each"
 	modeAuto      = "autotrade"
 	gainsSweep    = "sweep"
@@ -413,16 +414,50 @@ type fiefOption struct {
 	mode             viewsv1.FiefMode
 }
 
-// modeOptions are the modes a form offers, from what an agent does least in to what it does most in.
-// Without a trading connection only the first works. Manual isn't among them (servesManual).
-func modeOptions(chosen string, connected bool) []fiefOption {
-	out := []fiefOption{
+// allModes are the modes from what an agent does least in to what it does most in.
+func allModes() []fiefOption {
+	return []fiefOption{
 		{Key: modeDraft, Label: "Draft-only", Says: "The agent writes up what it would do. Nothing is placed.", mode: viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY},
+		{Key: modeManual, Label: "Manual", Says: "You place each order by hand at the institution.", mode: viewsv1.FiefMode_FIEF_MODE_MANUAL},
 		{Key: modeEach, Label: "Approve-each", Says: "Every order waits for your approval.", mode: viewsv1.FiefMode_FIEF_MODE_APPROVE_EACH},
 		{Key: modeAuto, Label: "Autotrade", Says: "Orders within the lease and the rules go straight to the broker, without asking you.", mode: viewsv1.FiefMode_FIEF_MODE_AUTOTRADE},
 	}
-	if !connected {
-		out, chosen = out[:1], modeDraft
+}
+
+// modeOffer is what decides which modes a form offers.
+type modeOffer struct {
+	// Connected is whether an account of the form has a trading connection, and ByHand whether the
+	// owner may place the orders in one that has none.
+	Connected, ByHand bool
+	// Manual is whether the core serves manual mode (GetFiefChoicesResponse.serves_manual).
+	Manual bool
+}
+
+// offerFor is what decides the modes in one account.
+func offerFor(connected, manual bool) modeOffer {
+	return modeOffer{Connected: connected, ByHand: manual && !connected, Manual: manual}
+}
+
+// has reports whether a fief can have the mode m. With a trading connection the owner places no order
+// by hand, and without one the agent places none (D-291).
+func (o modeOffer) has(m viewsv1.FiefMode) bool {
+	switch m {
+	case viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY:
+		return true
+	case viewsv1.FiefMode_FIEF_MODE_MANUAL:
+		return o.ByHand
+	case viewsv1.FiefMode_FIEF_MODE_APPROVE_EACH, viewsv1.FiefMode_FIEF_MODE_AUTOTRADE:
+		return o.Connected
+	case viewsv1.FiefMode_FIEF_MODE_UNSPECIFIED:
+	}
+	return false
+}
+
+// modeOptions are the modes a form offers, with chosen on, or the only one there is.
+func modeOptions(chosen string, o modeOffer) []fiefOption {
+	out := slices.DeleteFunc(allModes(), func(m fiefOption) bool { return !o.has(m.mode) })
+	if len(out) == 1 {
+		chosen = out[0].Key
 	}
 	for i := range out {
 		out[i].On = out[i].Key == chosen
@@ -441,7 +476,7 @@ func upTo(m viewsv1.FiefMode, all []fiefOption) []fiefOption {
 }
 
 func modeOf(key string) viewsv1.FiefMode {
-	for _, o := range modeOptions("", true) {
+	for _, o := range allModes() {
 		if o.Key == key {
 			return o.mode
 		}
@@ -450,7 +485,7 @@ func modeOf(key string) viewsv1.FiefMode {
 }
 
 func modeKey(m viewsv1.FiefMode) string {
-	for _, o := range modeOptions("", true) {
+	for _, o := range allModes() {
 		if o.mode == m {
 			return o.Key
 		}

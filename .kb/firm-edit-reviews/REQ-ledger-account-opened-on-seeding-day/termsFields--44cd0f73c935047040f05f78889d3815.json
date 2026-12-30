@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-account-opened-on-seeding-day",
+  "sourceFile": "internal/views/ui/accounts.go",
+  "symbol": "termsFields",
+  "verdict": "keeps",
+  "note": "The mark of being opened on the seeding day is read, kept and written as before; only the fee rule can now be not set.",
+  "statementHash": "sha256:7b34ade5b9383377cd6511c77c75eac6c246e2be4245f49ac44296b22c6f8e1f",
+  "codeHash": "sha256:9a21837f2b3a67320b82727554b125d6a3e986634862b5ffb98c637ec8ce6277",
+  "startLine": 415,
+  "endLine": 432,
+  "recordedAt": "2026-12-30T11:41:48.822Z"
+}

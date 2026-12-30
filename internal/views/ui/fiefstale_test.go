@@ -89,15 +89,18 @@ func TestTheFeesOfSellingArePutBackOpenly(t *testing.T) {
 	fief.Usage.Total, fief.Usage.Left, fief.Usage.Shortfall = eur("504.00"), eur("0.00"), eur("13.00")
 	wantSaid(t, h.ownersPage(t, againSuspended), "so give it back what it lost as well.")
 	fief.Usage.Shortfall = eur("12.99")
-	wantSaid(t, h.ownersPage(t, againSuspended), "so it can't be approved again.")
+	wantSaid(t, h.ownersPage(t, againSuspended), "so it can't be approved again now.")
 
 	fief.Usage.Total, fief.Usage.Left, fief.Usage.Shortfall = eur("496.00"), eur("4.00"), eur("4.99")
 	rec = h.ownersPage(t, againSuspended)
-	wantSaid(t, rec, "so it can't be approved again. You can <a href=\""+fiefEndPath+"/"+suspendedFiefID+"\">end it</a>.")
+	wantSaid(t, rec, "so it can't be approved again now. You can <a href=\""+sellFiefHref(suspendedFiefID)+"\">sell what it holds</a>, or <a href=\""+fiefEndPath+"/"+suspendedFiefID+"\">end it</a>.")
 	wantNoBody(t, rec, "Go on to your approval")
 	rec = h.post(t, againSuspended, typed)
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantSaid(t, rec, feesTooLittle)
+	wantSaid(t, rec, feesNeedSale)
+	if words := (&againData{TooLittle: true}).lacksFor(true); words != feesTooLittle {
+		t.Errorf("where the core sells nothing the page says %q", words)
+	}
 }
 
 // TestAFiefThatLostItsConnectionIsNotDraftOnly shows a fief in approve-each whose account has no trading

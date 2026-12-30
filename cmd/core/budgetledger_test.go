@@ -116,7 +116,7 @@ type ledgerSources struct {
 	// onBesides is called once, after it is read, if set. Two replicas may read at once.
 	onBesides func()
 	reading   sync.Mutex
-	// down is the source that fails, if any: policy, market, fees,
+	// down is the source that fails, if any: policy, market, fees, fee rule,
 	// reconciliation, audit, cash, accounts, account cash, account ledger, calendar or value.
 	down string
 	// worth is what a fief is worth now, when it isn't its lease.
@@ -254,10 +254,21 @@ func (s *ledgerSources) Symbols(_ context.Context, isin ledger.ISIN) ([]string, 
 }
 
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	if why := map[string]error{"fief": errSourceDown, "fief gone": fiefsapp.ErrUnknownFief}[s.down]; why != nil {
+		return nil, fmt.Errorf("%w: %w", executionapp.ErrFiefUnread, why)
+	}
+	if _, ok := s.schedule.(fiefs.OwnersRule); ok && s.down == "fees" {
+		return nil, fmt.Errorf("%w: %w", executionapp.ErrOwnersFees, errSourceDown)
+	}
 	if s.schedule != nil {
 		return s.schedule, s.check("fees")
 	}
 	return brokertest.FlatFee{Amount: s.fee}, s.check("fees")
+}
+
+// FeesKnown answers for the owner's fee rule on every account.
+func (s *ledgerSources) FeesKnown(context.Context, ledger.AccountID, kernel.Currency) error {
+	return s.check("fee rule")
 }
 
 func (s *ledgerSources) Reconciled(context.Context, fiefs.ID) error { return s.check("reconciliation") }
@@ -490,7 +501,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
 	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).
-		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources)
+		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	return f
 }

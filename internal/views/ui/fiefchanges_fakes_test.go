@@ -79,7 +79,7 @@ func (f *fakeChanges) GetFiefChoices(_ context.Context, r *connect.Request[views
 		return nil, f.servedErr
 	}
 	if r.Msg.GetServedOnly() {
-		return connect.NewResponse(&viewsv1.GetFiefChoicesResponse{}), nil
+		return connect.NewResponse(&viewsv1.GetFiefChoicesResponse{ServesManual: f.choices.GetServesManual()}), nil
 	}
 	return connect.NewResponse(f.choices), nil
 }

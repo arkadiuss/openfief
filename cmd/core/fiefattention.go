@@ -81,19 +81,14 @@ func (f *fiefAttention) OutsideFiefFills(ctx context.Context) ([]attentionapp.Ou
 	return outsideTrades(found), nil
 }
 
-// FeesPastReserved returns the fiefs' orders whose fees passed their reservations. A
-// reservation has its intent's ID.
+// FeesPastReserved returns the fiefs' orders whose fees passed their reservations.
 func (f *fiefAttention) FeesPastReserved(ctx context.Context) ([]attentionapp.FeesPastReserved, error) {
-	found, err := f.fiefs.FeesPastReserved(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("reading the orders with fees past their reservations: %w", err)
-	}
-	out := make([]attentionapp.FeesPastReserved, 0, len(found))
-	for i := range found {
-		o := &found[i]
-		out = append(out, attentionapp.FeesPastReserved{Account: o.Account, Fief: string(o.Fief), Order: string(o.Reservation), Sold: o.Sold, Symbol: o.Symbol})
-	}
-	return out, nil
+	return f.oddFees(ctx, f.fiefs.FeesPastReserved)
+}
+
+// FeesPastRule returns the fiefs' orders with a fee that the owner's rule doesn't explain.
+func (f *fiefAttention) FeesPastRule(ctx context.Context) ([]attentionapp.FeesPastReserved, error) {
+	return f.oddFees(ctx, f.fiefs.FeesPastRule)
 }
 
 // UnsoldSales returns the owner's sales that ended with units unsold.
@@ -436,6 +431,23 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 			continue
 		}
 		out = append(out, attentionapp.EventsSetAside{Fief: string(a.Fief), Events: a.Events, Latest: a.Latest})
+	}
+	return out, nil
+}
+
+// oddFees returns the orders that read finds as the attention context has them. A reservation has
+// its intent's ID.
+func (f *fiefAttention) oddFees(ctx context.Context, read func(context.Context) ([]fiefsapp.FeesPastReserved, error)) ([]attentionapp.FeesPastReserved, error) {
+	found, err := read(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the orders with fees nobody expected: %w", err)
+	}
+	out := make([]attentionapp.FeesPastReserved, 0, len(found))
+	for i := range found {
+		o := &found[i]
+		out = append(out, attentionapp.FeesPastReserved{
+			Account: o.Account, Fief: string(o.Fief), Order: string(o.Reservation), Sold: o.Sold, Symbol: o.Symbol,
+		})
 	}
 	return out, nil
 }

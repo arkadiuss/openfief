@@ -126,8 +126,9 @@ func HeldWhys() []HeldWhy {
 // aren't compared: they are the institution's, and the fill is booked under the intent's own
 // instrument.
 //
-// A trade that may be a fill the import lost is held for that intent (returned, mayMerge), and
-// until the owner has answered none is matched to its order, or to another that may be of it.
+// Every trade that may have units of a fill the import lost is held for that intent as such
+// (returned), and until the owner has answered none is matched to its order, or to another that may
+// be of it.
 //
 // Any other trade of an order's instrument and side, dated on or after the first day the order can
 // have been placed on, is held for the owner's answer (HeldWhy), however little it looks like the

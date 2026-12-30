@@ -2106,3 +2106,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72e7f58a971e
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:48:13.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fc7cd335456
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:48:13.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36a1f7cc32cb
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-books-tell
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:57.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48a43264520c

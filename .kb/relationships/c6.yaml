@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36b59214a018
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefused-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:58:20.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d787200e588
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefused-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:58:20.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bac3bad598e8

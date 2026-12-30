@@ -1609,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49dd82db0720
+  - type: constrains
+    from: REQ-identity-sale-signature
+    to: FACT-SUBJECT-IDENTITY-SALE-SIGNATURE
+    created_at: 2026-12-30T13:33:03.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15168efb173
+  - type: specified_by
+    from: REQ-identity-sale-signature
+    to: SCEN-identity-sale-signed
+    created_at: 2026-12-30T13:33:03.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d10d09f1ee8e
+  - type: executable_for
+    from: SYM-ownsale-fiefs-salepreview-test-testpriceshown
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:37:44.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68015dd78668

@@ -1708,13 +1708,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9580fb49d79d
   - type: implements
-    from: SYM-m1-fiefs-fill-booking
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:03:55.827Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a81dee047324
-  - type: implements
     from: SYM-m1-execution-app-replacedagent-budgetledger-endreplaced
     to: REQ-execution-orders-of-lost-install
     created_at: 2026-12-27T01:34:20.495Z
@@ -1805,3 +1798,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e20d658c9851
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:46:52.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12c93ba695d
+  - type: executable_for
+    from: SYM-ownsale-identity-sale-test-testsaleorderrefused
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:38:59.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5b799c7211c
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-server-ownsalesof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:10:28.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceea65accf68
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-server-ownsalesof
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:10:28.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba0afb86ed5b
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleoutcome-enumdescriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:26:06.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ad317bbabc5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleoutcome-enumdescriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:26:06.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c8714cdebb7

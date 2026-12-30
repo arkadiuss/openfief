@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5859da03d3d0
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fieffeerule-test-testimportedfeeabovetheownersrule
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:03:25.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-204b2a7b3a90

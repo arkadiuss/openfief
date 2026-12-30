@@ -1791,3 +1791,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a5dd85b0a08
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:36:19.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3bb4a9519a0
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:36:19.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abfe9003faf2
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:40:17.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32dd25830ffc
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:40:17.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-596db41cfce8
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-check
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:21:06.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4704dc624b2

@@ -2029,3 +2029,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abafbe99f1cc
+  - type: executable_for
+    from: SYM-feerule-fiefs-orderfee-test-byowner
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:16:15.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b986942c704

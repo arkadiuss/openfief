@@ -15,7 +15,7 @@ func sentBeside(now, sent *fiefForm, f *fiefRow) []sentValue {
 	var out []sentValue
 	for _, v := range []struct{ label, now, sent, unit string }{
 		{"New lease", now.Lease, sent.Lease, currency},
-		{"Mode", labelOf(now.Mode, modeOptions("", true)), labelOf(sent.Mode, modeOptions("", true)), ""},
+		{"Mode", labelOf(now.Mode, allModes()), labelOf(sent.Mode, allModes()), ""},
 		{listedLabel, oneLine(now.Instruments), oneLine(sent.Instruments), ""},
 		{largestLabel, now.Largest, sent.Largest, currency},
 		{bandLabel, now.Band, sent.Band, "%"},

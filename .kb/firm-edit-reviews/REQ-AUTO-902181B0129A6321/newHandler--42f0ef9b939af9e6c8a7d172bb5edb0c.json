@@ -4,10 +4,10 @@
   "sourceFile": "plugins/ui/main.go",
   "symbol": "newHandler",
   "verdict": "keeps",
-  "note": "It only gives the UI one more client, for the owner's changes of a fief, over the same connection and token; the UI still ships as the default view plugin.",
+  "note": "Read the merged diff. The handler gets the clients of both new services, the fief changes and the sales; it is still the same built-in UI, built and served as the default view plugin.",
   "statementHash": "sha256:ecf0d99e061995859065836be190afe9726a21751e10f52d98e2fb7702410965",
-  "codeHash": "sha256:181b25aa02edd834da58cbab977ca06f20631b21683fc225480fd8f6676167d4",
+  "codeHash": "sha256:f088047cf36b0cf0d7fa6407ff3774f7883bf2f8eea956cda4e70aefd69a2c1c",
   "startLine": 118,
-  "endLine": 170,
-  "recordedAt": "2026-12-30T14:03:28.290Z"
+  "endLine": 171,
+  "recordedAt": "2026-12-30T19:02:06.071Z"
 }

@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec301f8573eb
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-saleline
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:35:01.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1647e645a992

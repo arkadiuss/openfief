@@ -1392,3 +1392,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59102ea478b7
+  - type: executable_for
+    from: SYM-ownsale-identity-sale-test-saleorder
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:38:20.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9332056c795b
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-signedsale-shown
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:33.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ab7595a78f4
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-shown
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:33.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12aa51d21007
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-shown
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:33.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e2980b9dd45

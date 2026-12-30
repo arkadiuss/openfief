@@ -20,7 +20,8 @@ import (
 // Only for draft_only it isn't asked for, since every account allows that: lowering a
 // fief to it waits for no account.
 // A more autonomous mode is only for the agent the fief is leased to
-// (fiefsapp.Fiefs.SameAgent).
+// (fiefsapp.Fiefs.SameAgent). A core that doesn't serve manual refuses it with
+// fiefsapp.ErrManualNotServed.
 // In manual the owner places by hand what waits, so the requests to approve those orders end.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
@@ -57,6 +58,9 @@ func (l *BudgetLedger) changeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if d.Connection, err = l.connectionFor(ctx, s.was, to); err != nil {
 			return err
 		}
+		if bad := l.serves(s.was, to); bad != nil {
+			return bad
+		}
 		next, moved, err := execution.ChangeMode(&s.was.Fief, to, d.Connection, by, intentsOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
@@ -86,6 +90,14 @@ func (l *BudgetLedger) connectionFor(ctx context.Context, was *fiefsapp.Record, 
 		return "", fmt.Errorf("asking for the account's connection: %w", err)
 	}
 	return c, nil
+}
+
+// serves fails when to is another mode than the fief of was has, and one this core doesn't serve.
+func (l *BudgetLedger) serves(was *fiefsapp.Record, to fiefs.Mode) error {
+	if was.Fief.Mode == to {
+		return nil
+	}
+	return l.money.ServesMode(to) //nolint:wrapcheck // the fiefs say why
 }
 
 // trusts fails when to is more autonomous than the mode of the fief of was and its agent isn't

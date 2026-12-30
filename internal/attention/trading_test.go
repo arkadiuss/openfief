@@ -14,7 +14,7 @@ import (
 // once and stays so is the owner's to resolve.
 func TestTradingKinds(t *testing.T) {
 	t.Parallel()
-	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindFeesPastReserved: true, attention.KindSaleUnsold: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true, attention.KindBrokerDifferenceLeft: true, attention.KindFiefNotStarted: true}
+	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindFeesPastReserved: true, attention.KindFeesPastRule: true, attention.KindSaleUnsold: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true, attention.KindBrokerDifferenceLeft: true, attention.KindFiefNotStarted: true}
 	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing, attention.KindAgentNotWoken, attention.KindOrderNotAsked}
 	groups := map[attention.Kind]attention.Group{
 		attention.KindComparisonLate:   attention.GroupDataComingIn,
@@ -41,8 +41,8 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
 		}
 	}
-	if len(seen) != 24 {
-		t.Errorf("%d kinds are listed, want 24", len(seen))
+	if len(seen) != 25 {
+		t.Errorf("%d kinds are listed, want 25", len(seen))
 	}
 }
 
@@ -74,6 +74,7 @@ func TestEachTradingItemNamesItsFief(t *testing.T) {
 		attention.KindOutsideFiefFill:      {"account-1/intent-1", order},
 		attention.KindOrderUnaccounted:     {"account-1/intent-1", order},
 		attention.KindFeesPastReserved:     {"account-1/intent-1", order},
+		attention.KindFeesPastRule:         {"account-1/intent-1", order},
 		attention.KindSaleUnsold:           {"account-1/intent-1", order},
 		attention.KindFillKept:             {"account-1/fill-1", neither},
 		attention.KindDirectTrade:          {"account-1/order-1", neither},

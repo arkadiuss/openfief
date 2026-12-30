@@ -44,12 +44,15 @@ type NeedsOwner interface {
 	// more than its reservation held by its fee alone (fiefs.BreachFeePastReservation), in the
 	// order of when the first did.
 	FeesPastReserved(ctx context.Context) ([]FeesPastReserved, error)
+	// FeesPastRule returns such orders whose fee the owner's rule for the account doesn't explain
+	// (fiefs.BreachPastFeeRule, D-291).
+	FeesPastRule(ctx context.Context) ([]FeesPastReserved, error)
 	// AnyIn reports whether a fief is in one of the states.
 	AnyIn(ctx context.Context, states ...fiefs.State) (bool, error)
 }
 
-// FeesPastReserved is an order of a fief whose fees came to more than was reserved for it:
-// its reservation, whether it is a sale, and the instrument's symbol.
+// FeesPastReserved is an order of a fief whose fees came to more than was reserved for it, or
+// than the owner's fee rule explains: its reservation, whether it is a sale, and the instrument's symbol.
 type FeesPastReserved struct {
 	Account     ledger.AccountID
 	Fief        fiefs.ID

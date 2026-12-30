@@ -1693,3 +1693,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7cf7675616d5
+  - type: constrains
+    from: REQ-fiefs-owners-fee-rule
+    to: FACT-SUBJECT-FIEFS-OWNERS-FEE-RULE
+    created_at: 2026-12-30T10:43:33.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e1fb3891f23
+  - type: specified_by
+    from: REQ-fiefs-owners-fee-rule
+    to: SCEN-fiefs-fee-rule-needed
+    created_at: 2026-12-30T10:43:33.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6e8aabdfad0
+  - type: executable_for
+    from: SYM-feerule-fiefs-orderfee-test-testlaterpartsafterafeepasttheownersrule
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:07:04.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-639034fbd43f
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-soldfief-says
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:06:18.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a22fde6c8bde
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-soldfief-says
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:06:18.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e051dc24d7b7

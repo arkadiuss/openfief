@@ -21,7 +21,7 @@
 <section class="card" aria-labelledby="mode-title">
   <h2 id="mode-title">What the agent may do on its own</h2>
   {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
-  {{if not .Fief.GetConnected}}<p class="help">{{if .DraftOnly}}OpenFief can't trade in this account yet, so it stays draft-only.{{else}}The account has no trading connection now, so the fief can only go on as draft-only.{{end}}</p>{{end}}
+  {{if not (or .Fief.GetConnected .Fief.Manual)}}<p class="help">{{if .DraftOnly}}OpenFief can't trade in this account yet, so it stays draft-only.{{else}}The account has no trading connection now, so the fief can only go on as draft-only.{{end}}</p>{{end}}
 </section>
 <section class="card" aria-labelledby="limit-title">
   <h2 id="limit-title">Drawdown limit</h2>
@@ -43,7 +43,7 @@
   <h2 id="fees-title">Fees of selling</h2>
   <p>The fief keeps money for the fees of selling what it holds, and <span class="mono">{{money .}}</span> of that is missing: a sale that was filled only in part used it up. The fief can't go on without it, so your approval puts it back, from what the fief has available.</p>
   {{if $.Data.NeedsLost}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so give it back what it lost as well.</p>
-  {{else if $.Data.TooLittle}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so it can't be approved again. You can <a href="{{$.Data.End}}">end it</a>.</p>{{end}}
+  {{else if $.Data.TooLittle}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so it can't be approved again{{if $.Data.Sell}} now. You can <a href="{{$.Data.Sell}}">sell what it holds</a>, or <a href="{{$.Data.End}}">end it</a>.{{else}}. You can <a href="{{$.Data.End}}">end it</a>.{{end}}</p>{{end}}
 </section>
 {{end}}
 <div class="actions">{{if not .TooLittle}}<button type="submit" class="primary">Go on to your approval</button>{{end}}<a class="button" href="{{.Fief.Href}}">Cancel</a></div>

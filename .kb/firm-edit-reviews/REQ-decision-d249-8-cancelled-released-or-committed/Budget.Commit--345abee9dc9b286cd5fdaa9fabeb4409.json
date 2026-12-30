@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "Keeps: the filled part still becomes the cost of lots and what the reservation holds stays until its release; the change is in the breaches alone. The author allowed checked reviews on 2026-12-24.",
+  "note": "What stays reserved and what is committed is untouched; only which breach is raised changed.",
   "statementHash": "sha256:076de95582cab65dd67cc3ecf18ce21453dcc28d70a68a77885eddac8322ff9a",
-  "codeHash": "sha256:fe0182d78d3a3c7cfebadd904c556ef6368cd31dd2230f4c8603ff1f23ee5c20",
-  "startLine": 248,
-  "endLine": 285,
-  "recordedAt": "2026-12-26T15:22:10.633Z"
+  "codeHash": "sha256:0be876009271a14772fc3ce4be3d1a302ab3ce76ccd034721a31209a286c8740",
+  "startLine": 253,
+  "endLine": 290,
+  "recordedAt": "2026-12-30T11:41:31.423Z"
 }

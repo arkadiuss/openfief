@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-027dfe01fb42
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-salecalls
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:43:47.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42522c875eac
+  - type: constrains
+    from: REQ-execution-hand-regrouped
+    to: FACT-SUBJECT-EXECUTION-HAND-REGROUPED
+    created_at: 2026-12-30T17:16:30.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-365ee567728e
+  - type: specified_by
+    from: REQ-execution-hand-regrouped
+    to: SCEN-execution-hand-regrouped
+    created_at: 2026-12-30T17:16:30.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb936af64bf

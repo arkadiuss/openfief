@@ -148,7 +148,10 @@ func (f *fakeFiefs) GetFiefWaiting(_ context.Context, r *connect.Request[viewsv1
 	if f.waitsErr != nil {
 		return nil, f.waitsErr
 	}
-	if got := f.waits[r.Msg.GetFiefId()]; got != nil {
+	f.mu.Lock()
+	got := f.waits[r.Msg.GetFiefId()]
+	f.mu.Unlock()
+	if got != nil {
 		return connect.NewResponse(got), nil
 	}
 	return connect.NewResponse(quietWaits()), nil

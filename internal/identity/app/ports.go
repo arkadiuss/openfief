@@ -183,6 +183,8 @@ type OwnerSignatures interface {
 	FinishKill(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.KillOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
 	// FinishRevocation is FinishKill for the revoking of a fief (identity.RevocationOrder.Challenge).
 	FinishRevocation(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.RevocationOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
+	// FinishSale is FinishKill for a sale of what fiefs hold (identity.SaleOrder.Challenge).
+	FinishSale(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.SaleOrder, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
 }
 
 // Ceremonies runs the WebAuthn side of passkey ceremonies for one origin at

@@ -25,8 +25,9 @@ const FeeRulePlaces = 2
 // FeeRule is how an account's broker charges a sale (D-78): Rate of the
 // value sold, at least Minimum, plus ConversionRate of the value for an
 // instrument in a foreign currency, which the sale's proceeds are converted
-// from. Rates are fractions: 0.29% is 0.0029. The zero rule, which every
-// account has until the owner sets one, charges nothing.
+// from. Rates are fractions: 0.29% is 0.0029. The zero rule charges nothing.
+// An account whose rule the owner never set is valued with it too, but a fief
+// there isn't approved (D-291), so a store says whether a rule is set.
 type FeeRule struct {
 	Rate           kernel.Decimal
 	Minimum        kernel.Money
@@ -63,6 +64,36 @@ func (r *FeeRule) Validate() error {
 // knows the rates. Nothing is charged on a gross value that is not
 // positive, and the zero rule charges nothing.
 func (r *FeeRule) SaleCost(gross, minimum kernel.Money, foreign bool) (kernel.Money, error) {
+	exact, err := r.charge(gross, minimum, foreign)
+	if err != nil {
+		return kernel.Money{}, err
+	}
+	cost, err := exact.Amount().Round(FeeRulePlaces, kernel.RoundHalfUp)
+	if err != nil {
+		return kernel.Money{}, fmt.Errorf("sale cost: %w", err)
+	}
+	return kernel.NewMoney(cost, gross.Currency()), nil
+}
+
+// In fails with ErrFeeCurrency unless r can charge a value in the currency: its minimum, if it
+// has one, is in it.
+func (r *FeeRule) In(currency kernel.Currency) error {
+	if !r.Minimum.IsZero() && !r.Minimum.Currency().Equal(currency) {
+		return fmt.Errorf("%w: %s, not %s", ErrFeeCurrency, r.Minimum, currency)
+	}
+	return nil
+}
+
+// OrderFee returns what executing an order worth notional costs under r, a buy or a sale (D-291):
+// what SaleCost charges with the rule's own minimum, which has to be in notional's currency, since the
+// rate the broker would convert it at isn't known. It isn't rounded: a broker may round its fee up, so
+// whoever compares it with one rounds it up as well.
+func (r *FeeRule) OrderFee(notional kernel.Money, foreign bool) (kernel.Money, error) {
+	return r.charge(notional, r.Minimum, foreign)
+}
+
+// charge returns what SaleCost rounds.
+func (r *FeeRule) charge(gross, minimum kernel.Money, foreign bool) (kernel.Money, error) {
 	zero := kernel.NewMoney(kernel.Decimal{}, gross.Currency())
 	if gross.Sign() <= 0 || r.IsZero() {
 		return zero, nil
@@ -77,9 +108,5 @@ func (r *FeeRule) SaleCost(gross, minimum kernel.Money, foreign bool) (kernel.Mo
 	if foreign {
 		commission = commission.Add(gross.Amount().Mul(r.ConversionRate))
 	}
-	cost, err := commission.Round(FeeRulePlaces, kernel.RoundHalfUp)
-	if err != nil {
-		return kernel.Money{}, fmt.Errorf("sale cost: %w", err)
-	}
-	return kernel.NewMoney(cost, gross.Currency()), nil
+	return kernel.NewMoney(commission, gross.Currency()), nil
 }

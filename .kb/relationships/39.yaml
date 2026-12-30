@@ -1630,3 +1630,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16b38904d2b4
+  - type: supersedes
+    from: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+    created_at: 2026-12-30T11:42:53.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2de5bf85b3e
+  - type: specified_by
+    from: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    to: SCEN-fiefs-fee-breach-one-rule
+    created_at: 2026-12-30T11:42:53.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e76c174a893
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answer
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:27.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af4df1546d59
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answered
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:37.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba3f4e8fced3
