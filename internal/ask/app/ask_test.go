@@ -95,22 +95,24 @@ func TestTheRoutersErrorsAreOutcomes(t *testing.T) {
 	t.Parallel()
 	resets := time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC)
 	tests := []struct {
-		name    string
-		err     error
-		want    ask.Answer
-		wantLog bool
+		name string
+		err  error
+		want ask.Answer
+		// wantLog is the line's words for an error of no outcome of its own.
+		wantLog string
 	}{
-		{"no model may see the question", modelrouter.ErrDataTierDenied, ask.Answer{Outcome: ask.OutcomeTierDenied}, false},
-		{"no model can do it", modelrouter.ErrNoCapableModel, ask.Answer{Outcome: ask.OutcomeTierDenied}, false},
-		{"every model is down", modelsapp.ErrProviderUnavailable, ask.Answer{Outcome: ask.OutcomeModelDown}, false},
-		{"no model answered", modelsapp.ErrNoAnswer, ask.Answer{Outcome: ask.OutcomeModelDown}, false},
-		{"the model timed out", context.DeadlineExceeded, ask.Answer{Outcome: ask.OutcomeModelDown}, false},
-		{"the switch went off", modelrouter.ErrSwitchOff, ask.Answer{Outcome: ask.OutcomeNoModel}, false},
-		{"the toggle went off", modelrouter.ErrFeatureOff, ask.Answer{Outcome: ask.OutcomeNoModel}, false},
-		{"the route was cleared", modelrouter.ErrNoRoute, ask.Answer{Outcome: ask.OutcomeNoModel}, false},
-		{"the budget ran out", &modelrouter.BudgetSpentError{ResetsAt: resets}, ask.Answer{Outcome: ask.OutcomeBudgetSpent, ResetsAt: resets}, false},
-		{"the calls at once were taken", modelsapp.ErrBusy, ask.Answer{Outcome: ask.OutcomeBusy}, false},
-		{"anything else", errSecret, ask.Answer{Outcome: ask.OutcomeFailed}, true},
+		{"no model may see the question", modelrouter.ErrDataTierDenied, ask.Answer{Outcome: ask.OutcomeTierDenied}, ""},
+		{"no model can do it", modelrouter.ErrNoCapableModel, ask.Answer{Outcome: ask.OutcomeTierDenied}, ""},
+		{"every model is down", modelsapp.ErrProviderUnavailable, ask.Answer{Outcome: ask.OutcomeModelDown}, ""},
+		{"no model answered", modelsapp.ErrNoAnswer, ask.Answer{Outcome: ask.OutcomeModelDown}, ""},
+		{"the model timed out", context.DeadlineExceeded, ask.Answer{Outcome: ask.OutcomeModelDown}, ""},
+		{"the switch went off", modelrouter.ErrSwitchOff, ask.Answer{Outcome: ask.OutcomeNoModel}, ""},
+		{"the toggle went off", modelrouter.ErrFeatureOff, ask.Answer{Outcome: ask.OutcomeNoModel}, ""},
+		{"the route was cleared", modelrouter.ErrNoRoute, ask.Answer{Outcome: ask.OutcomeNoModel}, ""},
+		{"the budget ran out", &modelrouter.BudgetSpentError{ResetsAt: resets}, ask.Answer{Outcome: ask.OutcomeBudgetSpent, ResetsAt: resets}, ""},
+		{"the calls at once were taken", modelsapp.ErrBusy, ask.Answer{Outcome: ask.OutcomeBusy}, ""},
+		{"the model's server refused the request", modelsapp.ErrProviderRejected, ask.Answer{Outcome: ask.OutcomeFailed}, modelsapp.ErrProviderRejected.Error()},
+		{"anything else", errSecret, ask.Answer{Outcome: ask.OutcomeFailed}, "unclassified"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -124,8 +126,12 @@ func TestTheRoutersErrorsAreOutcomes(t *testing.T) {
 			if diff := cmp.Diff(tt.want, got); diff != "" {
 				t.Errorf("answer (-want +got):\n%s", diff)
 			}
-			if logged := f.logs.String(); strings.Contains(logged, secretAsk) || tt.wantLog != (logged != "") {
-				t.Errorf("log = %q, want a line: %v, and never the question or the error's text", logged, tt.wantLog)
+			logged := f.logs.String()
+			if strings.Contains(logged, secretAsk) || (tt.wantLog != "") != strings.Contains(logged, "question failed") || !strings.Contains(logged, tt.wantLog) {
+				t.Errorf("log = %q, want a failure %q, and never the question or the error's text", logged, tt.wantLog)
+			}
+			if !strings.Contains(logged, "gave no answer") || !strings.Contains(logged, string(tt.want.Outcome)) {
+				t.Errorf("log = %q, want the line of a question the model didn't answer, with %s", logged, tt.want.Outcome)
 			}
 		})
 	}
@@ -179,6 +185,18 @@ func TestTheDeadlineEndsTheQuestion(t *testing.T) {
 	f.port.replies = []modelrouter.Result{calling(modelrouter.ToolCall{ID: "1", Name: "value", ArgumentsJSON: `{}`})}
 	if got, err := f.ask("q"); err != nil || got.Outcome != ask.OutcomeModelDown {
 		t.Errorf("answer = %+v, %v, want model-down", got, err)
+	}
+}
+
+// TestTheCallTimeoutEndsACall checks that a model still loading when one call's
+// time is up ends the question long before the question's own deadline.
+func TestTheCallTimeoutEndsACall(t *testing.T) {
+	t.Parallel()
+	f := newLoopFixture(t, tierT0, tierT2)
+	f.a.limits.Deadline, f.a.limits.CallTimeout = time.Hour, time.Millisecond
+	f.port.hangs = true
+	if got, err := f.ask("q"); err != nil || got.Outcome != ask.OutcomeModelDown || len(f.port.requests) != 1 {
+		t.Errorf("answer = %+v, %v after %d calls, want model-down after one", got, err, len(f.port.requests))
 	}
 }
 

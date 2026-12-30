@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65c58a889367
+  - type: verified_by
+    from: SCEN-models-entry-hosts-reasoning
+    to: TEST-plugins-model-openai-chat
+    created_at: 2026-12-29T18:48:16.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-445044d44ec3

@@ -24,14 +24,17 @@ const (
 	defaultToolCalls    = 10
 	defaultOutputTokens = 800
 	defaultDeadline     = 2 * time.Minute
+	defaultCallTimeout  = 45 * time.Second
 )
 
 // The most an installation may let one question take: well above D-208's
-// numbers, and below what would let a question run a tool loop without end.
+// numbers, and below what would let a question run a tool loop without end. The
+// tokens leave room for a model that thinks before it answers, since its
+// thinking counts as output.
 const (
 	maxToolRounds   = 10
 	maxToolCalls    = 50
-	maxOutputTokens = 4000
+	maxOutputTokens = 16000
 	minDeadline     = 10 * time.Second
 	maxDeadline     = 5 * time.Minute
 )
@@ -55,14 +58,19 @@ type Limits struct {
 	OutputTokens int64
 	// Deadline bounds the whole question.
 	Deadline time.Duration
+	// CallTimeout bounds one call to the model router within the question, which
+	// may try several models. A model that has to be loaded first may need more
+	// than the default.
+	CallTimeout time.Duration
 }
 
 // DefaultLimits returns the limits D-208 sets: five rounds that may call
 // tools then a final one without, ten tool calls, 800 output tokens and two
-// minutes.
+// minutes, 45 seconds of them for one call.
 func DefaultLimits() Limits {
 	return Limits{
 		ToolRounds: defaultToolRounds, ToolCalls: defaultToolCalls, OutputTokens: defaultOutputTokens, Deadline: defaultDeadline,
+		CallTimeout: defaultCallTimeout,
 	}
 }
 
@@ -82,12 +90,15 @@ func (l Limits) WithDefaults() Limits {
 	if l.Deadline <= 0 {
 		l.Deadline = d.Deadline
 	}
+	if l.CallTimeout <= 0 {
+		l.CallTimeout = d.CallTimeout
+	}
 	return l
 }
 
 // Validate returns an error wrapping ErrLimits unless each limit is at least one
-// and at most ten rounds, fifty tool calls and 4000 output tokens, and the
-// deadline is from ten seconds to five minutes.
+// and at most ten rounds, fifty tool calls and 16000 output tokens, and the
+// deadline and the time of one call are from ten seconds to five minutes.
 func (l Limits) Validate() error {
 	for _, c := range []struct {
 		name     string
@@ -103,6 +114,9 @@ func (l Limits) Validate() error {
 	}
 	if l.Deadline < minDeadline || l.Deadline > maxDeadline {
 		return fmt.Errorf("%w: a deadline from %s to %s", ErrLimits, minDeadline, maxDeadline)
+	}
+	if l.CallTimeout < minDeadline || l.CallTimeout > maxDeadline {
+		return fmt.Errorf("%w: a call from %s to %s", ErrLimits, minDeadline, maxDeadline)
 	}
 	return nil
 }

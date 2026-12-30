@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log/slog"
 	"strings"
-	"time"
 	"unicode/utf8"
 
 	"connectrpc.com/connect"
@@ -18,10 +17,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
-
-// callTimeout bounds one call to the model router, which may try several
-// models.
-const callTimeout = 45 * time.Second
 
 // Config is what an Asker needs.
 type Config struct {
@@ -129,8 +124,12 @@ func (a *Asker) Run(ctx context.Context, q *Question) (Run, error) {
 	out, err := c.loop(ctx)
 	if err != nil {
 		failed, failErr := a.failed(ctx, err)
+		if failErr == nil {
+			c.logUnanswered(ctx, failed.Outcome)
+		}
 		return c.traced(&failed.Answer), failErr
 	}
+	c.logUnanswered(ctx, out.Outcome)
 	return c.traced(&out), nil
 }
 
@@ -248,7 +247,7 @@ func (a *Asker) failed(ctx context.Context, err error) (Run, error) {
 	if errors.Is(ctx.Err(), context.DeadlineExceeded) { // the question's time is up, whichever call noticed
 		return ended(ask.OutcomeModelDown), nil
 	}
-	a.log.WarnContext(ctx, "the Ask box's question failed", "error", kernel.LogSafe(err, context.DeadlineExceeded))
+	a.log.WarnContext(ctx, "the Ask box's question failed", "error", kernel.LogSafe(err, context.DeadlineExceeded, modelsapp.ErrProviderRejected))
 	return ended(ask.OutcomeFailed), nil
 }
 

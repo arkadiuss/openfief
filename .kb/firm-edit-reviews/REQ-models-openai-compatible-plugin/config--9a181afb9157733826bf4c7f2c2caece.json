@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/config.go",
+  "symbol": "config",
+  "verdict": "keeps",
+  "note": "The three layers are unchanged; only the comment on the entries' options changed.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:260a0e2e9db3804da6f5d82254b955f7a56909c0177ffd598e47e7dd6efa1462",
+  "startLine": 81,
+  "endLine": 89,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
+}

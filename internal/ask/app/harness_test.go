@@ -72,15 +72,17 @@ type scriptedPort struct {
 	allowed     tierList
 	replies     []modelrouter.Result
 	generateErr error
-	permitErr   error
-	requests    [][]modelrouter.Message
-	tiers       []modelrouter.DataTierSet
-	offered     []int
-	answers     []bool
-	maxTokens   []int64
-	used        int64
-	refused     int
-	permitted   []modelrouter.DataTierSet
+	// hangs makes each call last until its context ends.
+	hangs     bool
+	permitErr error
+	requests  [][]modelrouter.Message
+	tiers     []modelrouter.DataTierSet
+	offered   []int
+	answers   []bool
+	maxTokens []int64
+	used      int64
+	refused   int
+	permitted []modelrouter.DataTierSet
 	// flips makes the route stop allowing anything after its first check.
 	flips bool
 	// admitted are the browser addresses of the questions admitted.
@@ -138,7 +140,7 @@ func (p *scriptedPort) Opinions(_ context.Context, _, token string) (modelrouter
 	return p.opinionsAre, p.opinionsErr
 }
 
-func (p *scriptedPort) Generate(_ context.Context, _, token string, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Result, error) {
+func (p *scriptedPort) Generate(ctx context.Context, _, token string, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Result, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.tokens = append(p.tokens, token)
@@ -153,6 +155,10 @@ func (p *scriptedPort) Generate(_ context.Context, _, token string, tiers modelr
 	if !p.allowed.receives(tiers) {
 		p.refused++
 		return modelrouter.Result{}, modelrouter.ErrDataTierDenied
+	}
+	if p.hangs {
+		<-ctx.Done()
+		return modelrouter.Result{}, fmt.Errorf("the call ended: %w", ctx.Err())
 	}
 	if p.generateErr != nil {
 		return modelrouter.Result{}, p.generateErr

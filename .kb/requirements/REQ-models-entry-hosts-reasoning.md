@@ -1,42 +1,39 @@
 ---
-title: An entry of a model-openai instance at OpenRouter may pin its model to hosts, in order and with no fallback to others, and set its reasoning to off, low, medium or high; the plugin sends each only with that entry's requests and only to OpenRouter, and refuses a config that sets one for another server.
+title: An entry of a model-openai instance may set its reasoning to off, low, medium or high on any server and may pin its model to hosts, in order and with no fallback, on OpenRouter only.
 status: open
 firmness: default
-semantic_text: An entry of a model-openai instance at OpenRouter may pin its model to hosts, in order and with no fallback to others, and set its reasoning to off, low, medium or high; the plugin sends each only with that entry's requests and only to OpenRouter, and refuses a config that sets one for another server.
+semantic_text: An entry of a model-openai instance may set its reasoning to off, low, medium or high on any server and may pin its model to hosts, in order and with no fallback, on OpenRouter only.
 origin:
   kind: agent
-  ref: 'M4 prep brief from the design session: the demo''s model behind the switch (D-207 amended, D-205, D-208, D-212, D-203), 2026-11-14'
-  recorded_at: '2026-11-14T17:59:13.666Z'
+  ref: The author's report on the Ask box with a model that thinks, from the first real deployment, 2026-12-29
+  recorded_at: '2026-12-29T18:47:59.000Z'
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: fade5624526c4dbc00b67c35cd43a98fa8aec11083878c4051037b2d308462ff
+semantic_source_hash: 877e19a10e07427258886a8c9171aa7de7b22dc0840cc20a57b9d14a1af403b8
 semantic_inventory:
-  - claim_key: CLAIM-6FEA4BE5A6EEA67B
-    claim_text: An entry of a model-openai instance at OpenRouter may pin its model to hosts, in order and with no fallback to others, and set its reasoning to off, low, medium or high
+  - claim_key: CLAIM-72C3327B567CC5BD
+    claim_text: An entry of a model-openai instance may set its reasoning to off, low, medium or high on any server and may pin its model to hosts, in order and with no fallback, on OpenRouter only
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 168
-  - claim_key: CLAIM-E66A51B216A49AC9
-    claim_text: the plugin sends each only with that entry's requests and only to OpenRouter, and refuses a config that sets one for another server
-    role: descriptive
-    status: missing
-    span:
-      start: 170
-      end: 301
+      end: 181
+    subjects:
+      - models.entry_request_options
 logic_claims:
-  - CLAIM-6FEA4BE5A6EEA67B
-  - CLAIM-E66A51B216A49AC9
+  - CLAIM-72C3327B567CC5BD
 id: REQ-models-entry-hosts-reasoning
 type: req
+tags:
+  - models
+rationale: 'The plugin sends each option only with that entry''s requests. OpenRouter gets its own reasoning member; any other server gets OpenAI''s reasoning_effort, with none for off, which Ollama reads too. Reasoning was OpenRouter''s alone until the author found that a local model spent every output token of a question on hidden thinking and that nothing in the config could stop it. Hosts stay OpenRouter''s: other servers refuse the member, so a config that sets them there is refused at start. The demo''s model is pinned to one host because the eval passed on that host only (D-207, D-221).'
 ---
-An entry of a model-openai instance at OpenRouter may pin its model to hosts, in order and with no fallback to others, and set its reasoning to off, low, medium or high; the plugin sends each only with that entry's requests and only to OpenRouter, and refuses a config that sets one for another server.
+An entry of a model-openai instance may set its reasoning to off, low, medium or high on any server and may pin its model to hosts, in order and with no fallback, on OpenRouter only.
 
 ## Context
 
-The demo's model is pinned to one host, deepinfra/bf16, with reasoning low, because the Ask box's eval passed on that host only (D-207, D-217, D-221; bench runs 16-2 and 17, scorer version 3; its terms are R-33). The route has no fallback model until a second host is a D-221 member. The chat client already had optional Route and Reasoning fields that only the bench set; the plugin now sets them from the entry. A pin has no fallback to other hosts, so a pinned host that is down fails the call and, with no further model on the route, the Ask box says the model is unavailable while still answering its fixed commands (D-203). Hosts and reasoning are OpenRouter's request members and OpenAI's own API refuses unknown ones, so another base URL is refused at start instead of silently ignored.
+The plugin sends each option only with that entry's requests. OpenRouter gets its own reasoning member; any other server gets OpenAI's reasoning_effort, with none for off, which Ollama reads too. Reasoning was OpenRouter's alone until the author found that a local model spent every output token of a question on hidden thinking and that nothing in the config could stop it. Hosts stay OpenRouter's: other servers refuse the member, so a config that sets them there is refused at start. The demo's model is pinned to one host because the eval passed on that host only (D-207, D-221).
 
 ## Source
 
-> The author's M4 brief: model entries with `google/gemma-4-26b-a4b-it`, host pinning `order: ["nextbit/bf16"]`, `allow_fallbacks: false`, and a fallback `openai/gpt-oss-120b` with reasoning low pinned to one host; per-model-entry host pinning and a per-entry reasoning setting in the model-openai plugin's entry config, sent only to OpenRouter (M4 prep brief from the design session, 2026-11-14).
+The author's report on the Ask box with a model that thinks, from the first real deployment, 2026-12-29.
