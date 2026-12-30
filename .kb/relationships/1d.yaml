@@ -2281,3 +2281,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2be083a0e97a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefupgrades-test-testafiefspagetellsanuninstalledagent
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-30T17:39:23.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef8a41b69cc

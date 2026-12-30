@@ -154,31 +154,46 @@ func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 	wantStatus(t, rec, http.StatusNotFound)
 }
 
-// TestAFiefsPageNamesTheAgentsVersion shows the image that the agent's plugin runs, and says so when none was
-// seen; a fief that is only proposed has none to name (D-307).
+// TestAFiefsPageNamesTheAgentsVersion shows the image that the agent's plugin runs, or ran last once it was
+// uninstalled, claims neither while the core can't tell, and says so when none was seen; a fief that is
+// only proposed has none to name (D-307).
 func TestAFiefsPageNamesTheAgentsVersion(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	h.fiefs.useFiefs()
-	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), "made-up/agent-forest:1.2.0", " since <span")
+	const image = `<span class="shown-text mono ident">made-up/agent-forest:1.2.0</span>`
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), `<p class="help">Runs `, image+" since <span")
+	h.fiefs.fiefs[0].AgentInstalled = new(false)
+	rec := h.ownersPage(t, fiefsPath+"/"+activeFiefID)
+	wantBody(t, rec, `<p class="help">Last ran `, image+".</p>")
+	wantNoBody(t, rec, `<p class="help">Runs `)
+	h.fiefs.fiefs[0].AgentInstalled = nil
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), image+"</p>")
 	const unseen = "OpenFief hasn't seen it run yet."
 	wantBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), unseen)
 	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+proposedFiefID), unseen)
 }
 
-// TestAFiefsPageSaysThatFeesTookItPastItsLease says it of an active fief alone: anything else that takes the
-// usage past the lease suspends the fief, and its page says why (D-236).
-func TestAFiefsPageSaysThatFeesTookItPastItsLease(t *testing.T) {
+// TestAFiefsPageSaysThatItUsesMoreThanItsLease says it of an active fief alone, since the page of a suspended
+// one says why it is suspended (D-236). In draft-only it promises no sale, since nothing is placed.
+func TestAFiefsPageSaysThatItUsesMoreThanItsLease(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	h.fiefs.useFiefs()
-	const words = "Fees took this fief past its lease, so nothing is available for a buy. It can still sell what it holds."
+	const (
+		words = "This fief uses more than its lease, so nothing is available for a buy."
+		sells = "It can still sell what it holds."
+	)
 	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
 	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), words)
 	h.fiefs.fiefs[0].Usage.Total = eur("1000.00")
 	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
 	h.fiefs.fiefs[0].Usage.Total = eur("1000.01")
-	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words+" "+sells)
+	h.fiefs.fiefs[0].Mode = viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY
+	rec := h.ownersPage(t, fiefsPath+"/"+activeFiefID)
+	wantBody(t, rec, words)
+	wantNoBody(t, rec, sells)
 }
 
 func TestAFiefsPageSaysWhyItIsHeld(t *testing.T) {

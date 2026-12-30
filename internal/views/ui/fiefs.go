@@ -466,10 +466,28 @@ func under(x, y string) bool {
 	return errA == nil && errB == nil && a.Cmp(b) < 0
 }
 
-// FeesPastLease reports that fees alone took the usage past the lease: anything else that does suspends
-// the fief (D-236).
-func (r *fiefRow) FeesPastLease() bool {
+// PastLease reports that an active fief uses more than its lease: fees took it there (D-236), or an
+// order filled at a worse price, after which the owner approved the fief again without giving that back.
+func (r *fiefRow) PastLease() bool {
 	return r.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE && !r.GetUnreadable() && under(r.GetLease().GetAmount(), r.GetUsage().GetTotal().GetAmount())
+}
+
+// DraftOnly reports whether the fief's agent only drafts orders now.
+func (r *fiefRow) DraftOnly() bool {
+	return r.GetMode() == viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY
+}
+
+// AgentIs says what the page knows of the image its agent was seen to run last: that it runs, or once
+// its plugin was uninstalled that it did. It is empty, and the page claims neither, while the core can't
+// tell.
+func (r *fiefRow) AgentIs() string {
+	switch {
+	case r.AgentInstalled == nil:
+		return ""
+	case r.GetAgentInstalled():
+		return "Runs"
+	}
+	return "Last ran"
 }
 
 // AgentSince is since when its agent's plugin runs the image it was seen to run last.

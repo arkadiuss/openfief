@@ -62,6 +62,8 @@ type fiefPages struct {
 	values fiefValuer
 	// connections are the trading connections the core has, none while its trading is off.
 	connections tradingConnections
+	// agents tell whether a fief's agent is still installed, nil where nobody can say.
+	agents *fiefAccess
 	// closes tells which of the instruments a fief may trade have a price today.
 	closes ingestapp.StoredCloses
 	today  func() kernel.Date
@@ -79,12 +81,12 @@ var (
 
 // newFiefPages returns the owner's pages of their fiefs over the core's database. They value a
 // fief just as the check of its drawdown limit does, which runs with t alone: t is nil while the
-// trading is off.
-func newFiefPages(d *connectorDeps, t *trading) *fiefPages {
+// trading is off. agents is nil outside a cluster.
+func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 	db := joined(d.pool)
 	out := &fiefPages{
 		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves, imports: d.ledger,
-		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db),
+		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db), agents: agents,
 	}
 	if t != nil {
 		out.values, out.connections = t.worth, t.connections
@@ -158,12 +160,8 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if failed := p.withRules(ctx, listed.ID, &out); failed != nil {
 		return views.Fief{}, failed
 	}
-	of, err := p.fiefs.AccessOf(ctx, listed.ID)
-	if err != nil {
-		return views.Fief{}, err //nolint:wrapcheck // the store says what it did
-	}
-	if of.Leased() {
-		out.AgentImage, out.AgentImageSince = of.Runs.Image, of.Runs.At
+	if failed := p.withAgent(ctx, listed.ID, &out); failed != nil {
+		return views.Fief{}, failed
 	}
 	return out, nil
 }
@@ -294,6 +292,30 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 		out = append(out, o)
 	}
 	return out, nil
+}
+
+// withAgent adds to out what the agent of the fief id was seen to run last, and whether the install
+// that ran it is still there.
+func (p *fiefPages) withAgent(ctx context.Context, id fiefs.ID, out *views.Fief) error {
+	of, err := p.fiefs.AccessOf(ctx, id)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	if !of.Leased() || of.Runs.Image == "" {
+		return nil
+	}
+	out.AgentImage, out.AgentImageSince = of.Runs.Image, of.Runs.At
+	if p.agents == nil {
+		return nil
+	}
+	now, err := p.agents.AgentInstall(ctx, of.Agent)
+	if err != nil {
+		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's page can't say whether its agent is installed", slog.String("error", kernel.LogSafe(err)))
+		return nil
+	}
+	there := now.UID == of.AgentUID
+	out.AgentInstalled = &there
+	return nil
 }
 
 // order reads the intent id with its order, or returns it as unreadable when its rows make none.

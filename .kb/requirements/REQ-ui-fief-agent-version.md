@@ -1,5 +1,5 @@
 ---
-title: A fief's page names the image its agent runs and since when, or that none was seen running
+title: A fief's page names the image its agent runs or ran last, or that none was seen running
 status: open
 firmness: exploratory
 tags:
@@ -8,20 +8,29 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-  recorded_at: '2026-12-30T15:01:36.578Z'
-semantic_text: A fief's page names the image its agent runs and since when; while no image was seen, the page of an open fief says so.
+  recorded_at: '2026-12-30T17:25:25.437Z'
+semantic_text: A fief's page names the image its agent runs and since when, or once the agent was uninstalled the image it ran last; while nobody can tell whether it was, the page names the image and claims neither; while no image was seen, the page of an open fief says so.
 rationale: An upgrade needs no new approval, so the page is where the owner sees which agent holds the fief.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 18507f450527aff3b3d389c157e85cedd7367c8904595061a253db45df819ea2
+semantic_source_hash: eadd043cd0c7dc3dc4eaf5588d65afe57a1c917a10ffd68ece5ac7e5d44c46e0
 semantic_inventory:
-  - claim_key: CLAIM-1159DC6135219D9C
-    claim_text: A fief's page names the image its agent runs and since when
+  - claim_key: CLAIM-7B195DE684E37F65
+    claim_text: A fief's page names the image its agent runs and since when, or once the agent was uninstalled the image it ran last
     role: normative
     status: ontology_gap
     span:
       start: 0
-      end: 59
+      end: 116
+    subjects:
+      - ui.fief_agent_version
+  - claim_key: CLAIM-8E4174197D472BB6
+    claim_text: while nobody can tell whether it was, the page names the image and claims neither
+    role: descriptive
+    status: missing
+    span:
+      start: 118
+      end: 199
     subjects:
       - ui.fief_agent_version
   - claim_key: CLAIM-4C0E643B36278AF0
@@ -29,17 +38,18 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 61
-      end: 118
+      start: 201
+      end: 258
     subjects:
       - ui.fief_agent_version
 logic_claims:
-  - CLAIM-1159DC6135219D9C
+  - CLAIM-7B195DE684E37F65
+  - CLAIM-8E4174197D472BB6
   - CLAIM-4C0E643B36278AF0
 id: REQ-ui-fief-agent-version
 type: req
 ---
-A fief's page names the image its agent runs and since when; while no image was seen, the page of an open fief says so.
+A fief's page names the image its agent runs and since when, or once the agent was uninstalled the image it ran last; while nobody can tell whether it was, the page names the image and claims neither; while no image was seen, the page of an open fief says so.
 
 ## Context
 

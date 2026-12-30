@@ -351,6 +351,11 @@ message Fief {
   // part; unset for nothing. Approving a suspended fief again puts it back, from
   // what the fief has available.
   Money exit_reserve_lacks = 33;
+  // Whether the install of its agent's plugin that the owner leased the fief to is
+  // still there: false once it was uninstalled, also when another was installed
+  // since. Only GetFief says it; unset while nobody can say, and with agent_image
+  // unset.
+  optional bool agent_installed = 34;
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).

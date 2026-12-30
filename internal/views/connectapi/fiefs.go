@@ -218,7 +218,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 		out.Value = &viewsv1.FiefValue{Value: pbMoney(v.Value), Peak: pbMoney(v.Peak), FallPercentOfPeak: v.Fall.String()}
 	}
 	out.LatestValue, out.ValueUnknown, out.DisputedPrices = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued), pbDisputed(f.Disputed)
-	out.AgentImage, out.AgentImageSince = f.AgentImage, pbStamp(f.AgentImageSince)
+	out.AgentImage, out.AgentImageSince, out.AgentInstalled = f.AgentImage, pbStamp(f.AgentImageSince), f.AgentInstalled
 	out.Rules, out.RulesVersion, out.Connected = pbRules(f.Rules), pbCount(f.RulesVersion), f.Connected
 	out.Thesis = pbFiefThesis(&f.Thesis)
 	for i := range f.Holdings {

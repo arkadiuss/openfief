@@ -75,6 +75,8 @@ type Fief struct {
 	// only a fief read alone has them, while it is leased.
 	AgentImage      string
 	AgentImageSince time.Time
+	// AgentInstalled is whether the install that ran it is still there, nil while nobody can say.
+	AgentInstalled *bool
 	// Rules are the rules that hold and RulesVersion which of the fief's rule sets they are, nil
 	// and 0 while it has none; Connected is whether its account has a trading connection. Only a
 	// fief read alone has them.

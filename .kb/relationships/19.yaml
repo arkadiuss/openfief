@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-246cfeda130d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getagentinstalled
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T17:40:19.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-831104ea8a88
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getagentinstalled
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T17:40:19.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba3958a8e91

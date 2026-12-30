@@ -613,10 +613,10 @@ func TestOnlyACoreThatTradesValuesFiefs(t *testing.T) {
 	t.Parallel()
 	b := buildTradingOn(t)
 	deps := &connectorDeps{pool: b.pool, ledger: b.books, log: slog.New(slog.DiscardHandler)}
-	if got := newFiefPages(deps, nil); got.values != nil || len(got.connections) != 0 {
+	if got := newFiefPages(deps, nil, nil); got.values != nil || len(got.connections) != 0 {
 		t.Error("a core that doesn't trade values fiefs or has a connection")
 	}
-	if got := newFiefPages(deps, b.trading); b.worth == nil || got.values != fiefValuer(b.worth) || len(got.connections) != 1 {
+	if got := newFiefPages(deps, b.trading, nil); b.worth == nil || got.values != fiefValuer(b.worth) || len(got.connections) != 1 {
 		t.Error("the pages don't value fiefs as the check of the limit does, or lack the connection")
 	}
 }

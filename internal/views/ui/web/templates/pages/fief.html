@@ -73,7 +73,7 @@
     {{if .Runs}}<div><dt>Peak</dt><dd>{{with .Worth.Peak}}<span class="mono">{{money .}}</span>{{else}}Not known yet{{end}}</dd></div>{{end}}
     {{if .Runs}}<div><dt>Fall from the peak</dt><dd>{{template "fief-fall" .}}</dd></div>{{end}}
   </dl>
-  {{if .FeesPastLease}}<p class="alert alert-warn">Fees took this fief past its lease, so nothing is available for a buy. It can still sell what it holds.</p>{{end}}
+  {{if .PastLease}}<p class="alert alert-warn">This fief uses more than its lease, so nothing is available for a buy.{{if not .DraftOnly}} It can still sell what it holds.{{end}}</p>{{end}}
   {{if .Runs}}{{with .Worth.Says}}<p class="help">{{.}}</p>{{end}}{{if and .Worth.Unchecked (not .Suspended)}}<p class="alert alert-warn">While its value isn't known, its drawdown limit isn't checked.</p>{{end}}{{end}}
   {{if .Uses}}
   {{with .GetUsage}}
@@ -115,7 +115,7 @@
     <div><dt>Drawdown limit</dt><dd>{{with .Limit}}<span class="mono">{{amount .}}%</span> below its peak{{else}}Not set yet{{end}}</dd></div>
     <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}{{if .Uncompared}}<br><span class="muted">OpenFief doesn't compare this account with a broker. It doesn't check whether your own trades there leave the fief short.</span>{{end}}</dd></div>
     <div><dt>Sleeve</dt><dd>{{or .GetSleeveName .GetSleeveId}}</dd></div>
-    <div><dt>Agent</dt><dd>{{template "shown-id" .Agent}}{{if .GetAgentImage}}<p class="help">Runs {{template "shown-id" .GetAgentImage}}{{with .AgentSince}} since <span class="mono">{{.}}</span>{{end}}.</p>{{else if .Runs}}<p class="help">OpenFief hasn't seen it run yet.</p>{{end}}</dd></div>
+    <div><dt>Agent</dt><dd>{{template "shown-id" .Agent}}{{if .GetAgentImage}}<p class="help">{{with .AgentIs}}{{.}} {{end}}{{template "shown-id" .GetAgentImage}}{{if .GetAgentInstalled}}{{with .AgentSince}} since <span class="mono">{{.}}</span>{{end}}{{end}}{{if .AgentIs}}.{{end}}</p>{{else if .Runs}}<p class="help">OpenFief hasn't seen it run yet.</p>{{end}}</dd></div>
     <div><dt>Fief</dt><dd class="mono ident">{{template "shown-parts" shownID .GetId}}</dd></div>
   </dl>
 </section>

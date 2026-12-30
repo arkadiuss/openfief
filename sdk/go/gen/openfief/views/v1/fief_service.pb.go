@@ -1883,8 +1883,13 @@ type Fief struct {
 	// part; unset for nothing. Approving a suspended fief again puts it back, from
 	// what the fief has available.
 	ExitReserveLacks *Money `protobuf:"bytes,33,opt,name=exit_reserve_lacks,json=exitReserveLacks,proto3" json:"exit_reserve_lacks,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Whether the install of its agent's plugin that the owner leased the fief to is
+	// still there: false once it was uninstalled, also when another was installed
+	// since. Only GetFief says it; unset while nobody can say, and with agent_image
+	// unset.
+	AgentInstalled *bool `protobuf:"varint,34,opt,name=agent_installed,json=agentInstalled,proto3,oneof" json:"agent_installed,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Fief) Reset() {
@@ -2146,6 +2151,13 @@ func (x *Fief) GetExitReserveLacks() *Money {
 		return x.ExitReserveLacks
 	}
 	return nil
+}
+
+func (x *Fief) GetAgentInstalled() bool {
+	if x != nil && x.AgentInstalled != nil {
+		return *x.AgentInstalled
+	}
+	return false
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).
@@ -4468,7 +4480,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\n" +
 	"unfinished\x18\x03 \x01(\bR\n" +
 	"unfinished\x12\x1c\n" +
-	"\tuncertain\x18\x04 \x01(\bR\tuncertain\"\xa7\r\n" +
+	"\tuncertain\x18\x04 \x01(\bR\tuncertain\"\xe9\r\n" +
 	"\x04Fief\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x122\n" +
 	"\x05state\x18\x02 \x01(\x0e2\x1c.openfief.views.v1.FiefStateR\x05state\x12;\n" +
@@ -4511,7 +4523,9 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x05rules\x18\x1e \x01(\v2\x1c.openfief.views.v1.FiefRulesR\x05rules\x12#\n" +
 	"\rrules_version\x18\x1f \x01(\x05R\frulesVersion\x12\x1c\n" +
 	"\tconnected\x18  \x01(\bR\tconnected\x12F\n" +
-	"\x12exit_reserve_lacks\x18! \x01(\v2\x18.openfief.views.v1.MoneyR\x10exitReserveLacks\"\xa8\x03\n" +
+	"\x12exit_reserve_lacks\x18! \x01(\v2\x18.openfief.views.v1.MoneyR\x10exitReserveLacks\x12,\n" +
+	"\x0fagent_installed\x18\" \x01(\bH\x00R\x0eagentInstalled\x88\x01\x01B\x12\n" +
+	"\x10_agent_installed\"\xa8\x03\n" +
 	"\tFiefRules\x12?\n" +
 	"\vinstruments\x18\x01 \x03(\v2\x1d.openfief.views.v1.InstrumentR\vinstruments\x12\x17\n" +
 	"\amay_buy\x18\x02 \x01(\bR\x06mayBuy\x12\x19\n" +
@@ -5053,6 +5067,7 @@ func file_openfief_views_v1_fief_service_proto_init() {
 		return
 	}
 	file_openfief_views_v1_read_service_proto_init()
+	file_openfief_views_v1_fief_service_proto_msgTypes[9].OneofWrappers = []any{}
 	file_openfief_views_v1_fief_service_proto_msgTypes[23].OneofWrappers = []any{
 		(*FiefHistoryEntry_Transition)(nil),
 		(*FiefHistoryEntry_Terms)(nil),

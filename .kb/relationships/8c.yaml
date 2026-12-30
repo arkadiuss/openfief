@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6007e8990602
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-draftonly
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T17:39:55.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a59602424710
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-draftonly
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T17:39:55.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd57be62d8fb

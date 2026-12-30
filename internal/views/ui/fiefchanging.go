@@ -383,9 +383,11 @@ func (d *againData) putsBack() {
 	if d.Lacks == nil || !under(d.Left.GetAmount(), d.Lacks.GetAmount()) {
 		return
 	}
-	left, errLeft := kernel.ParseDecimal(d.Left.GetAmount())
+	// What it uses past its lease comes off first, which Left, never below zero, doesn't say.
+	lease, errLease := kernel.ParseDecimal(d.Fief.GetLease().GetAmount())
+	used, errUsed := kernel.ParseDecimal(d.Fief.GetUsage().GetTotal().GetAmount())
 	lost, errLost := kernel.ParseDecimal(d.Lost.GetAmount())
-	d.NeedsLost = errLeft == nil && errLost == nil && !under(left.Add(lost).String(), d.Lacks.GetAmount())
+	d.NeedsLost = errLease == nil && errUsed == nil && errLost == nil && !under(lease.Sub(used).Add(lost).String(), d.Lacks.GetAmount())
 	d.TooLittle = !d.NeedsLost
 }
 

@@ -405471,32 +405471,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-fief-version
-  - id: SYM-m1-views-ui-fiefs-test-testafiefspagesaysthatfeestookitpastitslease
-    title: TestAFiefsPageSaysThatFeesTookItPastItsLease
-    status: active
-    sourceFile: internal/views/ui/fiefs_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-      recorded_at: 2026-12-30T15:06:09.067Z
-    symbol_role: behavioral
-    relationships:
-      - type: executable_for
-        target: TEST-ui-fief-version
-  - id: SYM-m1-views-ui-fiefs-fiefrow-feespastlease
-    title: fiefRow.FeesPastLease
-    status: active
-    sourceFile: internal/views/ui/fiefs.go
-    origin:
-      kind: agent
-      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-      recorded_at: 2026-12-30T15:06:20.392Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-ui-fief-version
-      - type: implements
-        target: REQ-ui-fief-agent-version
   - id: SYM-m1-views-ui-fiefs-fiefrow-agentsince
     title: fiefRow.AgentSince
     status: active
@@ -405946,3 +405920,111 @@ symbols:
         target: TEST-fief-changes-limits
       - type: implements
         target: REQ-views-owner-changes-fiefs
+  - id: SYM-m1-cmd-core-fiefaccess-fiefaccess-installs
+    title: fiefAccess.installs
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:38:52.876Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-cmd-core-fiefpages-fiefpages-withagent
+    title: fiefPages.withAgent
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:39:03.990Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-cmd-core-fiefupgrades-test-testafiefspagetellsanuninstalledagent
+    title: TestAFiefsPageTellsAnUninstalledAgent
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:39:15.140Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+  - id: SYM-m1-views-ui-fiefs-test-testafiefspagesaysthatitusesmorethanitslease
+    title: TestAFiefsPageSaysThatItUsesMoreThanItsLease
+    status: active
+    sourceFile: internal/views/ui/fiefs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:39:26.366Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fiefs
+  - id: SYM-m1-views-ui-fiefs-fiefrow-pastlease
+    title: fiefRow.PastLease
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:39:37.680Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-views-ui-fiefs-fiefrow-draftonly
+    title: fiefRow.DraftOnly
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:39:48.379Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-views-ui-fiefs-fiefrow-agentis
+    title: fiefRow.AgentIs
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:39:59.452Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getagentinstalled
+    title: Fief.GetAgentInstalled
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236 and D-307 in section 4 of docs/DESIGN.md with the two sentences the author approved and the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T17:40:10.863Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version

@@ -1,10 +1,10 @@
 ---
-title: Given an active fief whose fees took it past its lease, when the owner opens it, then the page says why it can't buy
+title: Given an active fief that uses more than its lease, when the owner opens it, then the page says why it can't buy
 status: active
 origin:
   kind: agent
   ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-  recorded_at: '2026-12-30T15:01:43.108Z'
+  recorded_at: '2026-12-30T17:25:31.000Z'
 id: SCEN-ui-fief-fees-past-lease
 type: scenario
 ---

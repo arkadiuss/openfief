@@ -77,7 +77,7 @@ func TestTheFeesOfSellingArePutBackOpenly(t *testing.T) {
 	typed := url.Values{"mode": {modeEach}, "drawdown": {"30"}}
 	wantLocation(t, h.post(t, againSuspended, typed), approvalPath(waitingID))
 
-	fief.Usage.Left, fief.Usage.Shortfall = eur("4.00"), eur("5.00")
+	fief.Usage.Total, fief.Usage.Left, fief.Usage.Shortfall = eur("496.00"), eur("4.00"), eur("5.00")
 	wantSaid(t, h.ownersPage(t, againSuspended), "It has only <span class=\"mono\">4,00 EUR</span> available, so give it back what it lost as well.")
 	rec = h.post(t, againSuspended, typed)
 	wantStatus(t, rec, http.StatusBadRequest)
@@ -85,7 +85,13 @@ func TestTheFeesOfSellingArePutBackOpenly(t *testing.T) {
 	typed.Set("restore", "1")
 	wantLocation(t, h.post(t, againSuspended, typed), approvalPath(waitingID))
 
-	fief.Usage.Shortfall = eur("4.99")
+	// It uses 4 past its lease, so only 13 given back leave the 9 it lacks.
+	fief.Usage.Total, fief.Usage.Left, fief.Usage.Shortfall = eur("504.00"), eur("0.00"), eur("13.00")
+	wantSaid(t, h.ownersPage(t, againSuspended), "so give it back what it lost as well.")
+	fief.Usage.Shortfall = eur("12.99")
+	wantSaid(t, h.ownersPage(t, againSuspended), "so it can't be approved again.")
+
+	fief.Usage.Total, fief.Usage.Left, fief.Usage.Shortfall = eur("496.00"), eur("4.00"), eur("4.99")
 	rec = h.ownersPage(t, againSuspended)
 	wantSaid(t, rec, "so it can't be approved again. You can <a href=\""+fiefEndPath+"/"+suspendedFiefID+"\">end it</a>.")
 	wantNoBody(t, rec, "Go on to your approval")
