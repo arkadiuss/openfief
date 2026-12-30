@@ -1686,3 +1686,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5977010e8996
+  - type: verified_by
+    from: SCEN-execution-resent-intent-told-taken
+    to: TEST-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:43:27.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-503a388b6e19

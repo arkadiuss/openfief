@@ -64,7 +64,8 @@ func FromAgent(install string, r *execution.Request, maxFee kernel.Money, expire
 //
 // An agent that keeps sending over its rate limit is stopped before it takes the fief's
 // lock, with ErrRateLimited, and leaves nothing (Attempts.Attempt). An intent sent again
-// under an ID that is taken still fails with ErrIntentExists then.
+// under an ID that is taken still fails with ErrIntentExists then, as it does in a fief that
+// takes no intent any more: the answer to one that was lost has to say that it was kept.
 //
 // An intent that can't be judged is an error and leaves nothing but the attempt, which
 // the rate limit counts from then on, unless the rules can't be read: one that is
@@ -94,11 +95,43 @@ func (l *BudgetLedger) Submit(ctx context.Context, s *Submission) (execution.Int
 	return out, nil
 }
 
-// submit judges the intent of j and stores it with the decision.
+// submit judges the intent of j and stores it with the decision. One whose ID is taken fails with
+// ErrIntentExists, whatever the fief would say to a new one.
 func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, error) {
 	if err := j.submission.check(); err != nil {
 		return execution.Intent{}, err
 	}
+	out, err := l.decide(ctx, j)
+	if err != nil {
+		return execution.Intent{}, l.unlessTaken(ctx, &j.submission.Request, err)
+	}
+	return out, nil
+}
+
+// unlessTaken returns why, which refused the intent r, or ErrIntentExists when the fief has an
+// intent of its ID: that one was taken before, and why is about a new one alone, such as a kill
+// since. An agent told why would think that nothing is kept (ForAgent). It fails with
+// ErrUnavailable while nobody can tell. The other errors promise nothing, so they stay.
+func (l *BudgetLedger) unlessTaken(ctx context.Context, r *execution.Request, why error) error {
+	switch agentCode(why) { //nolint:exhaustive // the codes that say nothing is kept
+	case AgentKilled, AgentDraftOnly, AgentNotActive, AgentInvalid:
+	default:
+		return why
+	}
+	fief, err := l.store.Fief(ctx, r.ID)
+	switch {
+	case errors.Is(err, ErrUnknownIntent):
+		return why
+	case err != nil:
+		return fmt.Errorf("%w: looking for the intent's ID: %w", ErrUnavailable, err)
+	case fief != r.Fief:
+		return why
+	}
+	return ErrIntentExists
+}
+
+// decide is submit for an intent that is well-formed.
+func (l *BudgetLedger) decide(ctx context.Context, j *judge) (execution.Intent, error) {
 	if err := l.prepare(ctx, j); err != nil {
 		return execution.Intent{}, err
 	}

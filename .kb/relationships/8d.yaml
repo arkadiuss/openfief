@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d89dfcc313
+  - type: specified_by
+    from: REQ-execution-resent-intent-told-taken
+    to: SCEN-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:43:32.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3edd1eaa38b
