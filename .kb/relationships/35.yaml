@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46c2e25240b7
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testrevokingneedsapasskeyfortheaddress
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:15.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e690e862ffd0
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-changeposts
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:37.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06002bb17c23

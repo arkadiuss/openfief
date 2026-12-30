@@ -403116,3 +403116,2360 @@ symbols:
         target: TEST-core-fief-changes
       - type: implements
         target: REQ-views-owner-changes-fiefs
+  - id: SYM-m1-views-ui-browser-test-browserfiefchanges
+    title: browserFiefChanges
+    status: active
+    sourceFile: internal/views/ui/browser_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:03:03.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-browser-checks
+  - id: SYM-m1-views-ui-fiefchanges-test-changesharness
+    title: changesHarness
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:03:14.864Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-harness-post
+    title: harness.post
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:03:25.529Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-said
+    title: said
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:03:35.241Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-wantsaid
+    title: wantSaid
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:03:45.813Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-wantlocation
+    title: wantLocation
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:03:55.843Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-harness-wantasked
+    title: harness.wantAsked
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:04:05.917Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-termstyped
+    title: termsTyped
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:04:15.934Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-proposaltyped
+    title: proposalTyped
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:04:24.885Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-conditionsasked
+    title: conditionsAsked
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:04:34.102Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testtheownerproposesafief
+    title: TestTheOwnerProposesAFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:04:43.849Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testawrongfieldissaid
+    title: TestAWrongFieldIsSaid
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:04:53.570Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testseveralaccountsarenamedwithwhattheyhavefree
+    title: TestSeveralAccountsAreNamedWithWhatTheyHaveFree
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:05:02.811Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testwhatafiefneedsfirstissaid
+    title: TestWhatAFiefNeedsFirstIsSaid
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:05:13.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testafiefisproposedonce
+    title: TestAFiefIsProposedOnce
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:05:22.851Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-fiefidof
+    title: fiefIDOf
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:05:32.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testaproposedfiefgetsitstermsorisrejected
+    title: TestAProposedFiefGetsItsTermsOrIsRejected
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:05:41.539Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testanapprovalcanbetakenbackbeforethefiefopens
+    title: TestAnApprovalCanBeTakenBackBeforeTheFiefOpens
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:05:50.789Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testanactivefiefischanged
+    title: TestAnActiveFiefIsChanged
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:00.490Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testthechangepageshowswhatholds
+    title: TestTheChangePageShowsWhatHolds
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:09.663Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testasuspendedfiefisonlymadestricter
+    title: TestASuspendedFiefIsOnlyMadeStricter
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:19.759Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testasuspendedfiefisapprovedagain
+    title: TestASuspendedFiefIsApprovedAgain
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:29.477Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testanemptyfiefisclosedwithaclick
+    title: TestAnEmptyFiefIsClosedWithAClick
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:38.833Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-harness-signrevocation
+    title: harness.signRevocation
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:48.686Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testafiefwithholdingsisrevokedwiththepasskey
+    title: TestAFiefWithHoldingsIsRevokedWithThePasskey
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:06:58.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testrevokingneedsapasskeyfortheaddress
+    title: TestRevokingNeedsAPasskeyForTheAddress
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:07:08.257Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-changepages
+    title: changePages
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:07:19.132Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-changeposts
+    title: changePosts
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:07:30.394Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testonlytheownerreachesthepagesthatchangeafief
+    title: TestOnlyTheOwnerReachesThePagesThatChangeAFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:07:41.408Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testwithoutchangesnothingoffersone
+    title: TestWithoutChangesNothingOffersOne
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:07:51.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testeveryrefusalofachangehaswords
+    title: TestEveryRefusalOfAChangeHasWords
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:08:01.399Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testeveryrulethatrefusesachangehaswords
+    title: TestEveryRuleThatRefusesAChangeHasWords
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:08:10.939Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testthelogofachangehasnoamount
+    title: TestTheLogOfAChangeHasNoAmount
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:08:21.221Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testthenavigationmarksaccountsonthepagesthatchangeafief
+    title: TestTheNavigationMarksAccountsOnThePagesThatChangeAFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:08:31.925Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testmanualisnotoffered
+    title: TestManualIsNotOffered
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:08:43.054Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testatypednumbermeansonething
+    title: TestATypedNumberMeansOneThing
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:08:52.970Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-test-testanisinhasitscheckdigit
+    title: TestAnISINHasItsCheckDigit
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:09:02.757Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchangewords-servesmanual
+    title: servesManual
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:09:13.104Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-detailof
+    title: detailOf
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:09:23.316Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-changereason
+    title: changeReason
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:09:33.129Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-changerefusal
+    title: changeRefusal
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:09:43.553Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-changerulewords
+    title: changeRuleWords
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:09:53.759Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-accountmodewords
+    title: accountModeWords
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:10:04.079Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-laterrulewords
+    title: laterRuleWords
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:10:13.801Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchangewords-server-changefailed
+    title: server.changeFailed
+    status: active
+    sourceFile: internal/views/ui/fiefchangewords.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:10:23.160Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-changedata
+    title: changeData
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:10:32.264Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-changedata-suspended
+    title: changeData.Suspended
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:10:41.676Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-fiefchangepage
+    title: server.fiefChangePage
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:10:51.755Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-formnow
+    title: formNow
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:11:02.084Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-showchange
+    title: server.showChange
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:11:12.309Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-changemodes
+    title: changeModes
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:11:22.636Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-waitsnow
+    title: waitsNow
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:11:32.902Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-changefief
+    title: server.changeFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:11:42.265Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-changeleadsto
+    title: changeLeadsTo
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:11:52.854Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-leasechange
+    title: server.leaseChange
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:03.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-modechange
+    title: server.modeChange
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:13.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-ruleschange
+    title: server.rulesChange
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:22.264Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-settingschange
+    title: server.settingsChange
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:31.385Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-changesof
+    title: changesOf
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:40.588Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-changedwordsof
+    title: changedWordsOf
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:49.471Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-holdsnowwords
+    title: holdsNowWords
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:12:57.926Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-endedwords
+    title: endedWords
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:13:06.803Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-againdata
+    title: againData
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:13:16.633Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-againpathof
+    title: againPathOf
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:13:27.624Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-fiefagainpage
+    title: server.fiefAgainPage
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:13:37.691Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-showagain
+    title: server.showAgain
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:13:47.632Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-askfiefagain
+    title: server.askFiefAgain
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:13:58.268Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-enddata
+    title: endData
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:14:06.956Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-server-fiefendpage
+    title: server.fiefEndPage
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:14:16.676Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-server-closefief
+    title: server.closeFief
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:14:25.070Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-server-revokebegin
+    title: server.revokeBegin
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:14:34.316Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-revokeend
+    title: revokeEnd
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:14:44.566Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-server-revokefinish
+    title: server.revokeFinish
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:14:55.751Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefending-server-revokerefused
+    title: server.revokeRefused
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:15:07.196Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefform
+    title: fiefForm
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:15:17.546Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-newfiefform
+    title: newFiefForm
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:15:27.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-postedfiefform
+    title: postedFiefForm
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:15:37.379Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefform-withtermsof
+    title: fiefForm.withTermsOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:15:47.422Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefform-withsettingsof
+    title: fiefForm.withSettingsOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:15:56.928Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefform-withrules
+    title: fiefForm.withRules
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:16:06.733Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-dayof
+    title: dayOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:16:15.844Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-typedas
+    title: typedAs
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:16:25.184Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-typednumber
+    title: typedNumber
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:16:34.211Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields
+    title: fiefFields
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:16:43.498Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-say
+    title: fiefFields.say
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:16:53.076Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-number
+    title: fiefFields.number
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:17:02.509Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-amount
+    title: fiefFields.amount
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:17:13.467Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-percent
+    title: fiefFields.percent
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:17:24.356Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-hundredpercent
+    title: hundredPercent
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:17:34.632Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-drawdown
+    title: fiefFields.drawdown
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:17:45.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-mode
+    title: fiefFields.mode
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:17:54.052Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-settings
+    title: fiefFields.settings
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:18:02.912Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-rules
+    title: fiefFields.rules
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:18:13.178Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-turnover
+    title: fiefFields.turnover
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:18:22.979Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-rate
+    title: fiefFields.rate
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:18:33.068Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-until
+    title: fiefFields.until
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:18:42.866Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieffields-instruments
+    title: fiefFields.instruments
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:18:52.611Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-isisin
+    title: isISIN
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:02.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-isindigits
+    title: isinDigits
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:13.263Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-rulewindow
+    title: ruleWindow
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:22.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-ratelabel
+    title: rateLabel
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:31.233Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefoption
+    title: fiefOption
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:40.122Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-modeoptions
+    title: modeOptions
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:49.094Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-upto
+    title: upTo
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:19:57.263Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-modeof
+    title: modeOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:20:05.743Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-modekey
+    title: modeKey
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:20:14.669Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-gainsoptions
+    title: gainsOptions
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:20:24.846Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fieftermsform
+    title: fiefTermsForm
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:20:34.428Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-termsformof
+    title: termsFormOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:20:44.025Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-typedone
+    title: typedOne
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:20:54.138Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-typedfield
+    title: typedField
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:04.636Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-pickone
+    title: pickOne
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:14.528Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-pickof
+    title: pickOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:23.618Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-formerrors
+    title: formErrors
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:32.503Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-formerrorsof
+    title: formErrorsOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:40.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-fiefneed
+    title: fiefNeed
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:50.224Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-textoption
+    title: textOption
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:21:59.333Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-fiefaccount
+    title: fiefAccount
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:22:08.018Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-proposedata
+    title: proposeData
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:22:16.860Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-takeschanges
+    title: server.takesChanges
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:22:25.289Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-changehandler
+    title: changeHandler
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:22:33.629Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-withfief
+    title: server.withFief
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:22:41.887Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-changeroutes
+    title: server.changeRoutes
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:22:51.233Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-changecrumbs
+    title: changeCrumbs
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:00.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-readchoices
+    title: server.readChoices
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:10.047Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-proposepage
+    title: server.proposePage
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:18.645Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-showpropose
+    title: server.showPropose
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:28.866Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-proposeof
+    title: proposeOf
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:38.318Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-proposedata-keepsaccount
+    title: proposeData.keepsAccount
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:47.516Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-proposedata-offeraccounts
+    title: proposeData.offerAccounts
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:23:59.045Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-proposedata-offer
+    title: proposeData.offer
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:24:11.090Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-plainshown
+    title: plainShown
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:24:27.333Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-accountsin
+    title: accountsIn
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:24:46.249Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-freein
+    title: freeIn
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:25:02.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-onecurrency
+    title: oneCurrency
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:25:18.019Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-namecurrencies
+    title: nameCurrencies
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:25:32.598Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-firstneeds
+    title: firstNeeds
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:25:48.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-propose
+    title: server.propose
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:26:04.400Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-fiefpathof
+    title: fiefPathOf
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:26:22.895Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-proposalof
+    title: server.proposalOf
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:26:39.625Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-fieffields-conditions
+    title: fiefFields.conditions
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:26:56.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-fieftermspage
+    title: server.fiefTermsPage
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:27:10.916Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-askfiefterms
+    title: server.askFiefTerms
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:27:27.432Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-termsof
+    title: server.termsOf
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:27:47.213Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-rejectfief
+    title: server.rejectFief
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:28:10.914Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    title: server.takeBackFief
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:28:29.387Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-fiefclicked
+    title: server.fiefClicked
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:28:47.378Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefs-fiefchanges
+    title: fiefChanges
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:29:00.141Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefs-server-readfief
+    title: server.readFief
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:29:19.362Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefs-under
+    title: under
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:29:43.534Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges
+    title: fakeChanges
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:40:06.032Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-refusedchange
+    title: refusedChange
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:40:25.370Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-rulerefuses
+    title: ruleRefuses
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:40:40.036Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-reasonrefuses
+    title: reasonRefuses
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:40:53.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-madeuprules
+    title: madeUpRules
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:41:06.284Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-getfiefchoices
+    title: fakeChanges.GetFiefChoices
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:41:21.657Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-proposefief
+    title: fakeChanges.ProposeFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:41:35.731Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-askfiefapproval
+    title: fakeChanges.AskFiefApproval
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:41:49.739Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-rejectfief
+    title: fakeChanges.RejectFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:42:01.193Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-takebackfiefapproval
+    title: fakeChanges.TakeBackFiefApproval
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:42:12.049Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefieflease
+    title: fakeChanges.ChangeFiefLease
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:42:23.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefiefmode
+    title: fakeChanges.ChangeFiefMode
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:42:34.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefiefrules
+    title: fakeChanges.ChangeFiefRules
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:42:46.721Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefiefsettings
+    title: fakeChanges.ChangeFiefSettings
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:42:57.801Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-askfiefreapproval
+    title: fakeChanges.AskFiefReapproval
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:43:09.010Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-beginfiefrevocation
+    title: fakeChanges.BeginFiefRevocation
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:43:20.464Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-revokefief
+    title: fakeChanges.RevokeFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:43:31.780Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-closefief
+    title: fakeChanges.CloseFief
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:43:43.065Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-usechanges
+    title: fakeChanges.useChanges
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:43:53.967Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-ofowner
+    title: ofOwner
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:44:05.333Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-take
+    title: fakeChanges.take
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:44:17.240Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-admit
+    title: fakeChanges.admit
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:44:28.500Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-did
+    title: fakeChanges.did
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:44:38.842Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-fiefof
+    title: fakeChanges.fiefOf
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:44:48.851Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-becomes
+    title: fakeChanges.becomes
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:44:58.981Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-last
+    title: fakeChanges.last
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_fakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T14:45:09.313Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes

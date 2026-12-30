@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e14841aa733b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-dayof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:16:22.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f282c00833bf
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-dayof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:16:22.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-894b20f50776

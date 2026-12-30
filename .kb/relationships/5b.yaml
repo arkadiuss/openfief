@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c898f480da9
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-waitsnow
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:39.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02f699d75b6
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-waitsnow
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:39.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c046500541d3

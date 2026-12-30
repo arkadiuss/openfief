@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6b2108d2efb
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-modeof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:20:11.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0abd333443
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-modeof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:20:11.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6878eb682f05

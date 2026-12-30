@@ -4,10 +4,10 @@
   "sourceFile": "plugins/ui/main.go",
   "symbol": "newHandler",
   "verdict": "keeps",
-  "note": "Keeps: the built-in UI still ships as the default view plugin; its handler also gets the client of the core's kill service, beside the pages for the approvals the core can serve. The author allowed checked reviews on 2026-12-24.",
+  "note": "It only gives the UI one more client, for the owner's changes of a fief, over the same connection and token; the UI still ships as the default view plugin.",
   "statementHash": "sha256:ecf0d99e061995859065836be190afe9726a21751e10f52d98e2fb7702410965",
-  "codeHash": "sha256:343e79fa0716618f42269a74d36483a3447139869b1b17840f852f4e2cf17122",
+  "codeHash": "sha256:181b25aa02edd834da58cbab977ca06f20631b21683fc225480fd8f6676167d4",
   "startLine": 118,
-  "endLine": 169,
-  "recordedAt": "2026-12-27T01:41:46.186Z"
+  "endLine": 170,
+  "recordedAt": "2026-12-30T14:03:28.290Z"
 }

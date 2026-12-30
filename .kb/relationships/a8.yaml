@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-857dab46e45d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-turnover
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:18:29.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e97e32d00fcc
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-turnover
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:18:29.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-281ac9ca6b26

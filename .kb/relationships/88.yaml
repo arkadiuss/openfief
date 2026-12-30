@@ -1777,3 +1777,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff5d1315f36f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-showchange
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:19.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-812733851011
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-showchange
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:19.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7178f51cacd7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:15:24.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c83c681b7a35
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:15:24.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c0e126e14a

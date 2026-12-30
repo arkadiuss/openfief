@@ -1742,3 +1742,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a963d839a92d
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-fiefidof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:05:38.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c442dc3aa10
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-pickof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:29.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d976ed837ec8
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-pickof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:29.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3df7303362a8

@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efb1594150a5
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testawrongfieldissaid
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:04:59.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9a1701b0b17
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testthelogofachangehasnoamount
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:08:28.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddc90de97c4b

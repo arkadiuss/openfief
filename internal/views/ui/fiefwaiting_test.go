@@ -127,7 +127,7 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 		"a revoked fief's holdings": {func(_ *fakeFiefs, f *viewsv1.Fief) {
 			f.State = viewsv1.FiefState_FIEF_STATE_REVOKED
 			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
-		}, "Sell them or hand them over"},
+		}, "What it holds is yours once"},
 		"a record nobody can read": {func(_ *fakeFiefs, f *viewsv1.Fief) { f.Unreadable = true }, "can't say all that waits for you"},
 		"a core that doesn't say it trades": {func(f *fakeFiefs, _ *viewsv1.Fief) {
 			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{}

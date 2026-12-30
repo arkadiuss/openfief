@@ -1763,3 +1763,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af22156c71fc
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-newfiefform
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:15:34.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-815c2feb026d
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-newfiefform
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:15:34.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb383d3791d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-upto
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:20:03.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4323cdcc9361
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-upto
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:20:03.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5f886c7e1bc

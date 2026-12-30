@@ -15,13 +15,14 @@ import (
 
 // fiefsPath is the owner's page of their fiefs, a view of the Accounts place, since
 // each fief lives inside an account (D-192, D-285). A fief's own page is under it,
-// by its ID. The pages only read: nothing on them changes a fief. Killing agents has pages
-// of its own (kills.go), which these lead to.
+// by its ID. Changing a fief (fiefproposing.go, fiefchanging.go, fiefending.go) and killing agents
+// (kills.go) have pages of their own, which these lead to.
 const fiefsPath = "/fiefs"
 
 const (
 	// fiefsTitle is the list's title.
 	fiefsTitle = "Fiefs"
+	fiefTitle  = "Fief"
 	// fiefPart is how many orders and how many entries of the history a fief's
 	// page shows at a time.
 	fiefPart = 20
@@ -81,6 +82,8 @@ type fiefsData struct {
 	Next string
 	// Kills are the kills that stand.
 	Kills killsNow
+	// Propose is the page a fief is proposed on; empty when the core takes none.
+	Propose string
 }
 
 // fiefThesis is the thesis on a fief's page, all of it the agent's text.
@@ -182,6 +185,17 @@ type fiefData struct {
 	Approvals bool
 	// Kill is the page that kills the fief's agent; empty when there is none to kill.
 	Kill string
+	// Changes are the pages that change the fief; none when the core takes no change.
+	Changes fiefChanges
+	// Changed says what holds since the change the owner just made, and Unsure reports one that
+	// the core gave no answer to.
+	Changed string
+	Unsure  bool
+}
+
+// fiefChanges are the pages that change a fief as its state allows, each empty when it doesn't.
+type fiefChanges struct {
+	Terms, TakeBack, Again, Change, End string
 }
 
 // Suspended reports whether the fief is suspended now.
@@ -205,10 +219,11 @@ func (s *server) fiefRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+fiefsPath, s.withOwner(s.fiefsPage))
 	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withOwner(s.fiefPage))
 	s.killRoutes(mux)
+	s.changeRoutes(mux)
 }
 
 // hasFiefs reports whether the Accounts page links to the fiefs: to the owner, once
-// there is one. A core that is older than fiefs has none; one that fails to answer
+// there is one or one can be proposed. A core that is older than fiefs has none; one that fails to answer
 // now may, so the link stays.
 func (s *server) hasFiefs(r *http.Request, sess session) bool {
 	if s.fiefs == nil || !sess.Owner() {
@@ -222,7 +237,7 @@ func (s *server) hasFiefs(r *http.Request, sess session) bool {
 		s.log.WarnContext(r.Context(), "looking for fiefs", "code", connect.CodeOf(err).String())
 		return true
 	}
-	return got.Msg.GetAny()
+	return got.Msg.GetAny() || s.takesChanges(r, sess)
 }
 
 // fiefsPage lists the fiefs, those that are over last.
@@ -243,6 +258,9 @@ func (s *server) fiefsPage(w http.ResponseWriter, r *http.Request, sess session)
 		s.fiefsFailed(w, r, "ListKills", err)
 		return
 	}
+	if s.takesChanges(r, sess) {
+		data.Propose = proposePath
+	}
 	if next := got.Msg.GetNextPageToken(); next != "" {
 		data.Next = fiefsPath + "?after=" + url.QueryEscape(next)
 	}
@@ -259,16 +277,18 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.errorPage(w, r, http.StatusNotFound, noFiefs)
 		return
 	}
-	id := r.PathValue("id")
-	got, err := s.fiefs.GetFief(r.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: id}))
-	if err != nil {
-		s.fiefsFailed(w, r, "GetFief", err)
+	id, unsure := r.PathValue("id"), r.URL.Query().Has(unsureParam)
+	f := s.readFief(w, r, sess, id, unsure)
+	if f == nil {
 		return
 	}
-	f := got.Msg.GetFief()
 	data := &fiefData{
-		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: "Fief"}},
+		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: fiefTitle}},
 		Why: whyHeld(f), Kills: killsOf(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
+		Unsure: unsure, Changed: changedWordsOf(r.URL.Query(), f),
+	}
+	if !f.GetUnreadable() && s.takesChanges(r, sess) {
+		data.Changes = changesOf(f)
 	}
 	if k, named := killNamed(killsAgent, f.GetAgentId()); named && s.kills != nil && !data.Over {
 		data.Kill = k.Href()
@@ -276,12 +296,27 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 	if unpriced(f) {
 		data.NoPrice = s.fiefPrices(r, sess).Says
 	}
-	if err = s.fiefParts(r, sess, id, data); err != nil {
+	if err := s.fiefParts(r, sess, id, data); err != nil {
 		s.fiefsFailed(w, r, "GetFief", err)
 		return
 	}
 	data.Asks = asksOf(f, &data.Waits, &data.Waiting)
-	s.show(w, r, http.StatusOK, "fief", page{Title: "Fief", Session: &sess, Data: data})
+	s.show(w, r, http.StatusOK, "fief", page{Title: fiefTitle, Session: &sess, Data: data})
+}
+
+// readFief reads the fief id for its page, nil when it has answered already. unsure is set when the page
+// follows a proposal that nobody can say of whether it was taken.
+func (s *server) readFief(w http.ResponseWriter, r *http.Request, sess session, id string, unsure bool) *viewsv1.Fief {
+	got, err := s.fiefs.GetFief(r.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: id}))
+	switch {
+	case err == nil:
+		return got.Msg.GetFief()
+	case unsure && connect.CodeOf(err) == connect.CodeNotFound:
+		s.errorPage(w, r, http.StatusNotFound, neverProposed)
+	default:
+		s.fiefsFailed(w, r, "GetFief", err)
+	}
+	return nil
 }
 
 // fiefParts reads the parts of a fief's page that the core gives apart.
@@ -409,6 +444,9 @@ func fiefRowOf(f *viewsv1.Fief) fiefRow {
 	}
 	out.Runs = f.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE || f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED
 	out.Uses = out.Runs || (f.GetState() == viewsv1.FiefState_FIEF_STATE_REVOKED && f.GetHandedOverAt() == nil)
+	if f.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE && f.GetMode() == viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY {
+		out.State.Says = "Its agent writes up what it would do, and nothing is placed."
+	}
 	if f.GetThesis().GetVersion() != 0 {
 		out.Statement = shownText(preview(f.GetThesis().GetStatement()))
 	}
@@ -419,6 +457,13 @@ func fiefRowOf(f *viewsv1.Fief) fiefRow {
 // orders of a fief in manual mode at an institution OpenFief has no trading connection to (D-291).
 func (r *fiefRow) Uncompared() bool {
 	return r.GetMode() == viewsv1.FiefMode_FIEF_MODE_MANUAL && !r.Over
+}
+
+// under reports that x is less than y, both amounts in one currency; one that is no number is not.
+func under(x, y string) bool {
+	a, errA := kernel.ParseDecimal(x)
+	b, errB := kernel.ParseDecimal(y)
+	return errA == nil && errB == nil && a.Cmp(b) < 0
 }
 
 // stamp writes a time as the pages write it; empty for one the core didn't give.

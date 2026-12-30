@@ -1777,3 +1777,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-973c8c39569a
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testafiefwithholdingsisrevokedwiththepasskey
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:04.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60939e087d78

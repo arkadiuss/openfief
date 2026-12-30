@@ -2085,3 +2085,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5919d55364f
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testwithoutchangesnothingoffersone
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:58.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d38ff4fdac6c
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-accountmodewords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:10:10.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b9c241b97a3
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-accountmodewords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:10:10.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e7f58a971e

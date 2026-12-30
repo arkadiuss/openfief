@@ -2022,3 +2022,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9a11483816d5
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-formnow
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:09.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7300e6d3bebd
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-formnow
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:09.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3957d7f7670
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefending-server-revokebegin
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:14:41.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1acaf80aeaad
+  - type: implements
+    from: SYM-m1-views-ui-fiefending-server-revokebegin
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:14:41.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc290135a6d8
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-typednumber
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:16:40.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c39a463f12cb
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-typednumber
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:16:40.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f291cd1aa91f

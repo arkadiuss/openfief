@@ -1,4 +1,4 @@
-{{/* A fief's page (D-235 to D-250). It only reads; beside the title is the way to the page that kills its agent. */}}
+{{/* A fief's page (D-235 to D-250). Beside the title are the ways to the pages that change it and kill its agent. */}}
 {{define "page-head"}}
 {{with .Data}}
 {{template "breadcrumb" .Crumbs}}
@@ -8,13 +8,21 @@
     <p class="pills head-pills"><span class="pill {{.State.Pill}}">{{.State.Label}}</span>{{with .Mode.Label}}<span class="pill pill-neutral">{{.}}</span>{{end}}{{if .HandedOver}}<span class="pill pill-neutral">Handed over</span>{{end}}</p>
     <p class="muted">{{.State.Says}}{{with .Since}} Since <span class="mono">{{.}}</span>.{{end}}{{with .HandedOver}} Its account took over what it held on <span class="mono">{{.}}</span>.{{end}}</p>
   </div>
-  {{with .Kill}}<div class="actions"><a class="button" href="{{.}}">Kill this agent</a></div>{{end}}
+  {{if or .Kill .Changes.Terms .Changes.Change}}<div class="actions">
+    {{with .Changes.Terms}}<a class="button primary" href="{{.}}">Set its terms</a>{{end}}
+    {{with .Changes.Again}}<a class="button" href="{{.}}">Approve it again</a>{{end}}
+    {{with .Changes.Change}}<a class="button" href="{{.}}">Change it</a>{{end}}
+    {{with .Changes.End}}<a class="button" href="{{.}}">End it</a>{{end}}
+    {{with .Kill}}<a class="button" href="{{.}}">Kill this agent</a>{{end}}
+  </div>{{end}}
 </div>
 {{end}}
 {{end}}
 {{define "part-next"}}{{if or .Next .Later}}<p class="part-next">{{if .Later}}<a href="{{.First}}">Back to the latest</a>{{end}}{{if .Next}}<a href="{{.Next}}" rel="next">Earlier ones</a>{{end}}</p>{{end}}{{end}}
 {{define "content"}}
 {{with .Data}}
+{{if .Unsure}}<p class="alert alert-warn" role="status" data-fief-unsure>OpenFief gave no answer to what you sent, so nobody can say yet whether it was done. This page shows the fief as it is now. Reload it in a moment before you send it again.</p>
+{{else}}{{with .Changed}}<p class="alert alert-info" role="status" data-fief-changed>{{.}}</p>{{end}}{{end}}
 {{if .GetUnreadable}}
 <p class="alert alert-warn">The core can't read this fief's record, so its terms, thesis and budget aren't here. The log says why. Its orders and history below come from records of their own.</p>
 {{end}}
@@ -47,6 +55,10 @@
   {{else if .Waiting.Rows}}<ul class="plain fief-orders">{{range .Waiting.Rows}}{{template "fief-order" .}}{{end}}</ul>{{template "part-next" .Waiting}}
   {{else if .Asks.Nothing}}<p class="muted">Nothing waits for you.</p>{{end}}
   {{if .ToApprove}}<p><a href="/inbox/approvals">Open your approvals</a></p>{{end}}
+  {{with .Changes.TakeBack}}<form method="post" action="{{.}}">
+    <p>Changed your mind? Take your approval back. The fief is then only proposed again.</p>
+    <div class="actions"><button type="submit">Take your approval back</button></div>
+  </form>{{end}}
 </section>
 
 {{if not .GetUnreadable}}

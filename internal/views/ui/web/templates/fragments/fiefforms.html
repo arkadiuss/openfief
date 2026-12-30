@@ -1,0 +1,28 @@
+{{/* The parts of the forms about a fief (D-239, D-250). Each takes the fiefTermsForm of its page. */}}
+{{define "form-errors"}}<div class="alert alert-error" role="alert" data-form-errors><p><strong>{{.Head}}</strong></p><ul class="bullets">{{range .Errors}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+
+{{define "fief-pick"}}<label class="pick"><input type="radio" name="{{.Name}}" value="{{.Of.Key}}"{{if .Of.On}} checked{{end}}><span><strong>{{.Of.Label}}</strong><br><span class="muted">{{.Of.Says}}</span></span></label>{{end}}
+
+{{define "fief-money"}}<div class="unit"><input id="{{.Name}}" name="{{.Name}}" inputmode="decimal" autocomplete="off" value="{{.Value}}" aria-describedby="{{.Name}}-help">{{with .Unit}}<span>{{.}}</span>{{end}}</div>{{end}}
+
+{{define "fief-rules"}}
+<div class="field"><label for="instruments">Instruments it may buy</label>
+  <textarea id="instruments" name="instruments" class="mono" rows="3" autocomplete="off" spellcheck="false" aria-describedby="instruments-help">{{.Instruments}}</textarea>
+  <p class="help" id="instruments-help">One to a line: the ISIN, then the symbol. It can always sell what it holds.</p></div>
+<div class="fields">
+  <div class="field"><label for="largest">Largest purchase</label>{{template "fief-money" typed "largest" .Largest .Currency}}
+    <p class="help" id="largest-help">The most one order may buy for, at its limit price.</p></div>
+  <div class="field"><label for="band">Limit price</label>{{template "fief-money" typed "band" .Band "%"}}
+    <p class="help" id="band-help">At most this far from the latest price.</p></div>
+  <div class="field"><label for="rate">{{.RateLabel}}</label>
+    <input id="rate" name="rate" class="mono" inputmode="numeric" autocomplete="off" value="{{.Rate}}" aria-describedby="rate-help">
+    <p class="help" id="rate-help">Counted over the last {{.RateOver}}.</p></div>
+  <div class="field"><label for="turnover">Least turnover of an instrument</label>{{template "fief-money" typed "turnover" .Turnover .Currency}}
+    <p class="help" id="turnover-help">A day, on average over 20 trading days. 0 switches this off.</p></div>
+  <div class="field"><label for="until">The rules end</label>
+    <input id="until" name="until" type="date" value="{{.Until}}" aria-describedby="until-help">
+    <p class="help" id="until-help">From that day on the agent can send no orders, until you give it new rules.</p></div>
+</div>
+<label class="check"><input type="checkbox" name="buy" value="1"{{if .MayBuy}} checked{{end}}>It may buy</label>
+<label class="check"><input type="checkbox" name="sell" value="1"{{if .MaySell}} checked{{end}}>It may sell</label>
+{{end}}

@@ -998,6 +998,7 @@ type harness struct {
 	// fiefs is the core's FiefService (D-239), without a fief until a test says.
 	fiefs     *fakeFiefs
 	kills     *fakeKills
+	changes   *fakeChanges
 	handler   http.Handler
 	tokenFile string
 }
@@ -1040,11 +1041,13 @@ func newHarnessWith(t *testing.T, log *slog.Logger, mod func(*Config)) *harness 
 	h.approvals = &fakeApprovals{}
 	h.fiefs = &fakeFiefs{}
 	h.kills = &fakeKills{fiefs: h.fiefs}
+	h.changes = &fakeChanges{fiefs: h.fiefs}
 	mux := http.NewServeMux()
 	mux.Handle(thesisv1connect.NewThesisServiceHandler(h.theses))
 	mux.Handle(identityv1connect.NewApprovalServiceHandler(h.approvals))
 	mux.Handle(viewsv1connect.NewFiefServiceHandler(h.fiefs))
 	mux.Handle(viewsv1connect.NewKillServiceHandler(h.kills))
+	mux.Handle(viewsv1connect.NewFiefChangeServiceHandler(h.changes))
 	mux.Handle(modelsv1connect.NewModelSettingsServiceHandler(h.modelSettings))
 	mux.Handle(portfoliov1connect.NewMaintainerServiceHandler(h.maintainer))
 	mux.Handle(identityv1connect.NewAuthServiceHandler(h.auth))
@@ -1084,6 +1087,7 @@ func newHarnessWith(t *testing.T, log *slog.Logger, mod func(*Config)) *harness 
 		Approvals:       identityv1connect.NewApprovalServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
 		Fiefs:           viewsv1connect.NewFiefServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
 		Kills:           viewsv1connect.NewKillServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
+		FiefChanges:     viewsv1connect.NewFiefChangeServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
 		Read:            viewsv1connect.NewReadServiceClient(core.Client(), core.URL),
 		Today:           func() kernel.Date { return mustDate(t, "2026-04-01") },
 		Settings:        valuationv1connect.NewSettingsServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),

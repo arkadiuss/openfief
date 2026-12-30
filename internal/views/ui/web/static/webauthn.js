@@ -171,13 +171,24 @@
   // kill has a passkey sign the kill the page shows, which the core then does at
   // once (D-275). When no answer comes to the signature, or one that says
   // nothing, the kill may have run all the same: the page opens again and says so.
-  async function kill(button) {
-    const scope = { scope: button.dataset.scope, id: button.dataset.id };
-    const begin = await postJSON('/fiefs/kill/sign/begin', scope);
+  function kill(button) {
+    return signed(button, '/fiefs/kill', { scope: button.dataset.scope, id: button.dataset.id });
+  }
+
+  // revoke has a passkey sign that the fief ends, which the core then does at once
+  // (D-239). When no answer comes, the fief's page opens and says so.
+  function revoke(button) {
+    return signed(button, button.dataset.action, {});
+  }
+
+  // signed has a passkey sign what the page under path shows, scope naming it, and
+  // opens where the answer leads, or the button's own address when there is none.
+  async function signed(button, path, scope) {
+    const begin = await postJSON(path + '/sign/begin', scope);
     const credential = await assertion(begin.options);
     let done;
     try {
-      done = await postJSON('/fiefs/kill/sign/finish', { ...scope, ceremonyId: begin.ceremonyId, credential: credential });
+      done = await postJSON(path + '/sign/finish', { ...scope, ceremonyId: begin.ceremonyId, credential: credential });
     } catch (err) {
       if (err.answered) {
         throw err;
@@ -211,6 +222,8 @@
         return approve(button);
       case 'kill':
         return kill(button);
+      case 'revoke':
+        return revoke(button);
       case 'sign':
         return sign(button);
       default:

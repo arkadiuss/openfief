@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-317df10db69d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-fiefneed
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:56.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22984f2312ea
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-fiefneed
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:56.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aca4b1d4d04

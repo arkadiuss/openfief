@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-968d4ebabda2
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-plainshown
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:24:39.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ee9f2776350
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-plainshown
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:24:39.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651a1c47fbf3

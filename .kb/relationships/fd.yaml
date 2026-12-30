@@ -1994,3 +1994,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ac0f2c9754a
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testatypednumbermeansonething
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:08:59.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cf2aded5e47
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-askfiefagain
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:14:04.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35f6ff00686e
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-askfiefagain
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:14:04.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e03b765abda

@@ -1966,3 +1966,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e218e2e35284
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-changemodes
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:29.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-137980f7b800
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-changemodes
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:29.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68a22230148f
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-proposefief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:41:45.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0198e2e634b

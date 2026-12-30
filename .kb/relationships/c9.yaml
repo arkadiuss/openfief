@@ -2022,3 +2022,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f1346bed502
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-number
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:17:10.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a000605d67e7
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-number
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:17:10.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40ec8cdcb61e

@@ -1707,3 +1707,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7fb12d6ca57a
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-wantsaid
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:03:52.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12dab69456d4
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-servesmanual
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:09:19.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bf4fc6a2fe5
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-servesmanual
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:09:20.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea918a96ca40
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-namecurrencies
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:25:44.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbecc0d4fa43
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-namecurrencies
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:25:44.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7fe172531e7

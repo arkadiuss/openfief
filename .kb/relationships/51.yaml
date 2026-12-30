@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-939781c3054a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-askfiefterms
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:27:41.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb7d7779a760
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-askfiefterms
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:27:41.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20a84cfe63d6

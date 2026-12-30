@@ -2078,3 +2078,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-134c2b7fa833
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-postedfiefform
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:15:43.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd0fd9a27b8
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-postedfiefform
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:15:44.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-626b7c512cd7

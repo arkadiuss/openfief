@@ -1672,3 +1672,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d7589814f1c
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefending-revokeend
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:14:51.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-414b62bc701f
+  - type: implements
+    from: SYM-m1-views-ui-fiefending-revokeend
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:14:51.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0577ff1ba59
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-propose
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:26:17.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3405c2c0921f
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-propose
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:26:17.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a979b7ec772

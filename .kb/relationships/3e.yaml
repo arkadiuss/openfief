@@ -1784,3 +1784,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-120117302fda
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-changesharness
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:03:22.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5b45b5a369b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-readchoices
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:15.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4ad548b4c41
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-readchoices
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:15.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ce11caa83b7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:28:41.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15b9e077577c
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:28:41.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635ebce9d0ff

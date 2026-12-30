@@ -1665,3 +1665,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adcab8f0a7cd
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-endedwords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:13:13.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef7e965df870
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-endedwords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:13:13.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51bbf2a279a2
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-admit
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:44:35.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a32c6ec6db01

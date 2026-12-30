@@ -1770,3 +1770,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63a8921b9e5a
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-harness-signrevocation
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:06:55.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adaa6aec1a3b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-isindigits
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:19:19.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a67e36b3b379
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-isindigits
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:19:19.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a5dd85b0a08

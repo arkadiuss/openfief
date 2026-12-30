@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7957294b47e3
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-againdata
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:13:23.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c24f5944755c
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-againdata
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:13:24.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-994d6a29db0b

@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c01fabd104d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-onecurrency
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:25:28.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd68884c654
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-onecurrency
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:25:28.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba53fe1230a4

@@ -1826,3 +1826,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77de9b74993a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-formerrorsof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:47.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6877d069248e
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-formerrorsof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:47.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d1136a5e46
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-changecrumbs
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:07.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c8cbdb57886
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-changecrumbs
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:07.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-088aa19e268c

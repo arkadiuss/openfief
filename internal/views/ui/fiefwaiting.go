@@ -123,7 +123,7 @@ func fiefNeeds(f *viewsv1.Fief) string {
 		return "This fief is suspended. It goes on only when you approve it again."
 	case viewsv1.FiefState_FIEF_STATE_REVOKED:
 		if f.GetHandedOverAt() == nil && len(f.GetHoldings()) > 0 {
-			return "You revoked this fief, and it still has holdings. Sell them or hand them over to its account. No page does that yet."
+			return "You revoked this fief. What it holds is yours once each of its orders is done and booked. Nothing is sold."
 		}
 		return ""
 	case viewsv1.FiefState_FIEF_STATE_APPROVED, viewsv1.FiefState_FIEF_STATE_ACTIVE, viewsv1.FiefState_FIEF_STATE_CLOSED:
@@ -140,7 +140,7 @@ func unreadableNeeds(s viewsv1.FiefState) string {
 		viewsv1.FiefState_FIEF_STATE_APPROVED:  "You approved it, and it can't open before that.",
 		viewsv1.FiefState_FIEF_STATE_ACTIVE:    "It is active, and nothing checks its drawdown limit before that.",
 		viewsv1.FiefState_FIEF_STATE_SUSPENDED: "It is suspended, and goes on only when you approve it again.",
-		viewsv1.FiefState_FIEF_STATE_REVOKED:   "You revoked it. If it still has holdings, they wait for you to sell them or hand them over.",
+		viewsv1.FiefState_FIEF_STATE_REVOKED:   "You revoked it. If it still holds something, that is yours once each of its orders is done and booked.",
 		viewsv1.FiefState_FIEF_STATE_CLOSED:    "It is closed.",
 	}[s]
 	if state == "" {

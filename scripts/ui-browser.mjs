@@ -41,6 +41,8 @@
 // 360 px and at desktop width, the meters drawn inside their track; a viewer's pages have no link and the pages are refused them.
 // The owner's kills (D-275): a fief's page leads to the page that confirms the kill of its agent, one passkey prompt kills, the page that follows
 // says what came of it, a cancelled prompt kills nothing, and an answer that is lost is said to be.
+// What the owner changes of their fiefs (D-239, D-250): a new one is typed, corrected and asked for, a lower mode holds at once, and one is revoked with
+// one passkey prompt.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -92,6 +94,8 @@ const pages = {
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
   settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', 'approval-new-fief': '/inbox/approvals/00112233445566ee', 'approval-reapproval': '/inbox/approvals/00112233445566ff', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
   fiefs: '/fiefs', 'fief-active': '/fiefs/fief-active', 'fief-suspended': '/fiefs/fief-suspended', 'fief-proposed': '/fiefs/fief-proposed', 'fief-unreadable': '/fiefs/fief-unreadable', 'fief-revoked': '/fiefs/fief-revoked', 'fief-manual': '/fiefs/fief-manual',
+  'fief-approved': '/fiefs/fief-approved', 'fief-propose': '/fiefs/new', 'fief-terms': '/fiefs/terms/fief-proposed', 'fief-change': '/fiefs/change/fief-active', 'fief-change-suspended': '/fiefs/change/fief-suspended',
+  'fief-again-killed': '/fiefs/again/fief-suspended', 'fief-again': '/fiefs/again/fief-fallen', 'fief-end': '/fiefs/end/fief-active', 'fief-end-empty': '/fiefs/end/fief-empty',
   'kill-choice': '/fiefs/kill', 'kill-agent': '/fiefs/kill?scope=agent&id=agent-forest', 'kill-everything': '/fiefs/kill?scope=everything',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
@@ -1301,7 +1305,7 @@ async function fiefs(browser) {
   await page.goto(base + '/test/sign-in-viewer', { waitUntil: 'networkidle' });
   await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
   check(await page.locator('a[href="/fiefs"]').count() === 0, "fiefs: a viewer's pages link to them");
-  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/kill']) {
+  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/kill', '/fiefs/new', '/fiefs/change/fief-active', '/fiefs/end/fief-active']) {
     check((await page.goto(base + target)).status() === 403, `fiefs: a viewer is not refused ${target}`);
   }
   await ctx.close();
@@ -1338,6 +1342,58 @@ async function kills(browser) {
   check((await page.textContent('.banner')).includes('agent-forest'), 'kills: the list of the fiefs does not say that a kill stands');
   check(await sideways(page) <= 0, 'kills: the list of the fiefs with a kill scrolls sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-fiefs-killed.png'), fullPage: true });
+  await ctx.close();
+}
+
+// fiefChanges checks what the owner changes (D-239, D-250) at 360 px: a new fief is typed and corrected without losing a field, and leads to the
+// request to approve; a mode the agent does less in holds at once, and the fief's page says what it ended; revoking takes one passkey prompt, a
+// cancelled one revokes nothing, and an answer that is lost is said to be.
+async function fiefChanges(browser) {
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
+  const page = await ctx.newPage();
+  const { cdp, authenticatorId } = await ownersAuthenticator(ctx, page);
+  const said = async () => (await page.textContent('main')).replace(/\s+/g, ' ');
+  await page.goto(base + '/fiefs', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/new'), page.click('text=Propose a fief')]);
+  await page.fill('#lease', '3 000');
+  await page.fill('#instruments', 'XS0000000009 SYNF\nSYNB');
+  await page.fill('#largest', '500');
+  await page.fill('#turnover', '20 000,00');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('text=Go on to your approval')]);
+  const wrong = page.locator('[data-form-errors] li');
+  check(await wrong.count() === 3, `fief changes: the page names ${await wrong.count()} wrong fields, want the lease, line 2 and the end`);
+  check(await page.inputValue('#largest') === '500' && await page.inputValue('#instruments') === 'XS0000000009 SYNF\nSYNB', 'fief changes: a field was lost with the ones that are wrong');
+  check(await sideways(page) <= 0, 'fief changes: the form with errors scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fief-propose-wrong.png'), fullPage: true });
+  await page.fill('#lease', '1 000');
+  await page.fill('#instruments', 'XS0000000009 SYNF');
+  await page.fill('#until', '2099-09-30');
+  await Promise.all([page.waitForURL('**/inbox/approvals/*'), page.click('text=Go on to your approval')]);
+
+  await page.goto(base + '/fiefs/change/fief-active', { waitUntil: 'networkidle' });
+  await page.check('input[name="mode"][value="draft-only"]');
+  await Promise.all([page.waitForURL('**/fiefs/fief-active?changed=mode*'), page.click('text=Change the mode')]);
+  check((await said()).includes('The mode is draft-only now. 1 order that waited for you has ended.'), 'fief changes: the page does not say what a lower mode did');
+  check((await said()).includes('nothing is placed'), 'fief changes: a draft-only fief is said to trade');
+  check(await sideways(page) <= 0, 'fief changes: the page of a changed fief scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fief-changed.png'), fullPage: true });
+
+  const button = page.locator('[data-webauthn="revoke"]');
+  await Promise.all([page.waitForURL('**/fiefs/end/fief-active'), page.click('text=End it')]);
+  await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: false });
+  await button.click();
+  await page.locator('[data-webauthn-error]').waitFor({ state: 'visible', timeout: 90_000 });
+  check(page.url().endsWith('/fiefs/end/fief-active'), `fief changes: a prompt that failed leads to ${page.url()}`);
+  await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: true });
+  await page.route('**/sign/finish', (route) => route.abort());
+  await Promise.all([page.waitForURL('**/fiefs/fief-active?unsure'), button.click()]);
+  check(await page.locator('[data-fief-unsure]').isVisible() && !(await said()).includes('You revoked it'), 'fief changes: a signature nobody answered does not say that its outcome is unknown');
+  await page.unroute('**/sign/finish');
+  await page.goto(base + '/fiefs/end/fief-active', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/fief-active?changed=revoked'), button.click()]);
+  check((await said()).includes('You revoked it. Nothing was sold.') && await page.locator('[data-fief-unsure]').count() === 0, 'fief changes: the page of a revoked fief does not say that nothing was sold');
+  check(await sideways(page) <= 0, 'fief changes: the page of a revoked fief scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fief-revoked-now.png'), fullPage: true });
   await ctx.close();
 }
 
@@ -1588,6 +1644,7 @@ try {
   await approvals(browser);
   await fiefs(browser);
   await kills(browser);
+  await fiefChanges(browser);
   await returnAfterLogin(browser);
   await people(browser);
   await auditLog(browser);

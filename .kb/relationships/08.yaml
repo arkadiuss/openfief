@@ -2008,3 +2008,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a27bb7e1fed9
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testseveralaccountsarenamedwithwhattheyhavefree
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:05:09.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dd7c01380a5
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-typedas
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:16:31.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10904b4c5d44
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-typedas
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:16:31.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba603eaacec8
