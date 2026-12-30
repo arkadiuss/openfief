@@ -80,6 +80,7 @@ func refusals() []refused {
 		{fiefs.ErrAccountSleeve, Refusal{Rule: ruleAccount}},
 		{fiefs.ErrAccountFixed, Refusal{Rule: ruleAccount}},
 		{fiefs.ErrModeConnection, Refusal{Rule: ruleAccountConnection}},
+		{ErrManualNotServed, Refusal{Rule: "manual_mode"}},
 		{ErrNoFeeRule, Refusal{Rule: ruleFeeRule}},
 		{ErrFeeRuleCurrency, Refusal{Rule: "fee_rule_currency"}},
 		{fiefs.ErrAboveCeiling, Refusal{Rule: "lease_ceiling"}},

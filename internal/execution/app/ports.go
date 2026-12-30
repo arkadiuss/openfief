@@ -356,6 +356,7 @@ type Requests interface {
 // Money is what the use cases ask about a fief's money of the fiefs' own
 // (fiefsapp.Fiefs).
 type Money interface {
+	FiefModes
 	// Valuation returns the fief's peak and value now, or fails with
 	// fiefsapp.ErrFlowUnvalued.
 	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
@@ -376,17 +377,23 @@ type Money interface {
 	// fief is leased to and is there now: with fiefsapp.ErrAgentReplaced or
 	// fiefsapp.ErrAgentNotInstalled, or with fiefsapp.ErrAgentUnknown while that can't be told.
 	SentBy(ctx context.Context, r *fiefsapp.Record, install string) error
-	// MayTrade fails with fiefsapp.ErrNotEvaluated unless the version that the fief's agent runs
-	// now may trade in mode, and with fiefsapp.ErrAgentUnknown while that can't be told.
-	MayTrade(ctx context.Context, r *fiefsapp.Record, mode fiefs.Mode) error
 	// AgentsOn fails with fiefsapp.ErrAgentsOff while agents are off, or while that can't be told
 	// (D-212). It makes no network call.
 	AgentsOn(ctx context.Context) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
-	// sleeve can't afford the top-up in it, if there is one (D-238). It fails as MayTrade does
-	// for the mode of next.
+	// sleeve can't afford the top-up in it, if there is one (D-238). It fails as ServesMode
+	// and MayTrade do for the mode of next.
 	CheckReapproval(ctx context.Context, was *fiefsapp.Record, next *fiefs.Fief, toppedUp bool) error
+}
+
+// FiefModes says which modes a fief may have beside what its account allows (D-269).
+type FiefModes interface {
+	// MayTrade fails with fiefsapp.ErrNotEvaluated unless the version that the fief's agent runs
+	// now may trade in mode, and with fiefsapp.ErrAgentUnknown while that can't be told.
+	MayTrade(ctx context.Context, r *fiefsapp.Record, mode fiefs.Mode) error
+	// ServesMode fails with fiefsapp.ErrManualNotServed for a mode this core doesn't serve.
+	ServesMode(mode fiefs.Mode) error
 }
 
 // Policy is what the owner set for a fief's rules (D-242): the parameters of

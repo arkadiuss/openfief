@@ -8,8 +8,8 @@ tags:
   - decision:D-78
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:43:33.070Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:16:07.909Z'
 rationale: D-291 has the owner's rule stand for the broker's fee table. A minimum in another currency isn't converted, since the rate the broker would take isn't known.
 semantic_text: A fief on an account without a trading connection isn't approved while the owner has set no fee rule on the account, or one whose minimum is in another currency than the fief's lease; while the rule can't be read the approval waits and the request isn't ended; the fee of an order of such a fief, a buy's and a sale's, is estimated as the rule's rate of what the order is worth, at least the rule's minimum, plus the rule's conversion rate when the price isn't in the reporting currency, rounded half up to the minor unit; a fief on an account with a trading connection takes its fees from the connection's schedule and needs no rule.
 semantic_inventory_version: kibi.semantic-inventory.v1
@@ -68,4 +68,4 @@ The rates, minimums and accounts of the tests are synthetic.
 
 ## Source
 
-D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them.
+D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them.

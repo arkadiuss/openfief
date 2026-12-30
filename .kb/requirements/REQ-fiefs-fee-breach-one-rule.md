@@ -84,8 +84,8 @@ logic_claims:
   - CLAIM-9E3AFBC71B930FEB
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:51:21.284Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:15:54.455Z'
 rationale: One rule explains every fee breach. A broker may charge the whole order's fee with the first fill, or a fee with each, and none of these is an overcharge. The agent names the fee it expects, so judging a fee against the reservation alone would let a large estimate hide what the broker charged. A reservation holds one fee, so a minimum on each part, or each part's fee rounded up, passes it with nobody at fault; the bound keeps anything else from passing as a fee. Settling judges once more since the fee of a whole order explains a fill's until its rest is cancelled; a short outage of the schedule then must not suspend every fief with an order that ends in it.
 id: REQ-fiefs-fee-breach-one-rule
 type: req
@@ -102,4 +102,4 @@ One rule explains every fee breach. A broker may charge the whole order's fee wi
 >
 > "Suspends nothing" is for the overrun by explained fees alone. Say in the code where the bound is (the overrun is no more than the order's explained fees), and test one grosz above it: that suspends.
 
-D-247, docs/DESIGN.md; the coordinator session's rulings on the plan for it, 2026-12-26. And D-291 with the sentences of 2026-12-30 in D-247 and D-236.
+D-247, docs/DESIGN.md; the coordinator session's rulings on the plan for it, 2026-12-26. And D-291 with the sentences of 2026-12-27 in D-247 and D-236.

@@ -549,6 +549,7 @@ func refusalWords() map[string]string {
 		"account_connection": "The account's connection to its broker doesn't allow the mode this request asks for. Nothing was done. Ask again with a mode it allows.",
 		ruleFees:             "OpenFief can't trade on this fief's account, so it needs to know what your broker charges, and the account has no fee rule. Nothing was done. Set one on the account, 0 if your broker charges nothing, and ask again.",
 		"fee_rule_currency":  "The minimum in the account's fee rule is in another currency than the fief's lease, so OpenFief can't tell the fief's fees by it. Nothing was done. Set the minimum in the lease's currency, and ask again.",
+		"manual_mode":        "This version of OpenFief can't run a fief in manual mode yet, in which you place the orders yourself. Nothing was done. Ask again with draft-only.",
 		"lease_ceiling":      "This is more than the ceiling you set for the fief's lease. Nothing was done. Ask again for less, or raise the ceiling with it.",
 		"lease_usage":        "The fief already uses more than this would leave it. Nothing was done. Ask again with a larger lease, or once the fief has sold something.",
 		"open_orders":        "The fief still has orders that aren't settled. Nothing was done. Wait until each of them is, and then ask again.",

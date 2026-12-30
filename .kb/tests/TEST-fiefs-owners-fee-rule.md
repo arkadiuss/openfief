@@ -5,8 +5,8 @@ sourceFile: internal/fiefs/orderfee_test.go
 verification_scope: unit
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:43:01.650Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:16:55.983Z'
 id: TEST-fiefs-owners-fee-rule
 type: test
 ---

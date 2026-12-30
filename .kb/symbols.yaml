@@ -395781,8 +395781,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T10:59:37.142Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:15.055Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fees-by-rule
@@ -395793,8 +395793,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T10:59:54.131Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:30.732Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fees-by-rule
@@ -395805,8 +395805,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:00:11.437Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:44.638Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fees-by-rule
@@ -395817,8 +395817,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:00:29.487Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:58.449Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fees-by-rule
@@ -395829,8 +395829,8 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:00:48.005Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:03:15.573Z
   - id: SYM-feerule-cmd-core-fiefconnections-ownersrules
     title: ownersRules
     status: active
@@ -395838,8 +395838,8 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:15:36.881Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:03:33.511Z
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
@@ -395855,8 +395855,8 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:15:53.619Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:03:48.413Z
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
@@ -395872,8 +395872,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:01:45.950Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:03.842Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -395888,8 +395888,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:02:03.557Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:21.457Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -395904,8 +395904,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:02:27.631Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:39.712Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -395920,8 +395920,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:02:52.158Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:57.033Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -395936,8 +395936,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:03:06.765Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:05:15.448Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fee-rule
@@ -395948,8 +395948,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:03:18.750Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:05:31.882Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fee-rule
@@ -395960,8 +395960,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:03:31.173Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:05:49.677Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fee-rule
@@ -395972,8 +395972,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:03:43.229Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:06.613Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-fee-rule
@@ -395984,8 +395984,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:03:55.131Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:21.882Z
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
@@ -395996,8 +395996,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:04:06.800Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:38.040Z
     relationships:
       - type: covered_by
         target: TEST-attention-app-trading
@@ -396012,8 +396012,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:04:18.994Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:56.913Z
     relationships:
       - type: covered_by
         target: TEST-attention-app-trading
@@ -396028,8 +396028,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:04:31.112Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:07:14.856Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -396042,8 +396042,8 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:04:41.758Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:07:31.296Z
   - id: SYM-feerule-fiefs-app-feerule-fiefs-withfeerules
     title: Fiefs.WithFeeRules
     status: active
@@ -396051,8 +396051,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:04:53.065Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:07:47.950Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -396065,8 +396065,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:05:05.397Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:06.316Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -396079,8 +396079,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:05:17.531Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:22.654Z
     relationships:
       - type: covered_by
         target: TEST-fiefs-owners-fee-rule
@@ -396093,8 +396093,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:05:28.762Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:39.548Z
     relationships:
       - type: covered_by
         target: TEST-fiefs-owners-fee-rule
@@ -396107,8 +396107,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:05:40.081Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:56.724Z
     relationships:
       - type: covered_by
         target: TEST-fiefs-owners-fee-rule
@@ -396121,8 +396121,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:06:05.568Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:09:17.363Z
     relationships:
       - type: covered_by
         target: TEST-fiefs-owners-fee-rule
@@ -396135,8 +396135,8 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:16:07.981Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:09:38.683Z
     granularity_reason: module-level-behavior
     relationships:
       - type: executable_for
@@ -396148,8 +396148,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:06:29.087Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:10:12.208Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-owners-fee-rule
@@ -396160,8 +396160,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:06:41.481Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:10:46.029Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-owners-fee-rule
@@ -396172,8 +396172,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:06:56.116Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:11:06.808Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-owners-fee-rule
@@ -396184,8 +396184,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:07:09.313Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:11:35.656Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-owners-fee-rule
@@ -396196,8 +396196,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:07:20.054Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:12:02.304Z
     relationships:
       - type: covered_by
         target: TEST-fiefs-owners-fee-rule
@@ -396210,8 +396210,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:07:31.900Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:12:31.446Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -396224,8 +396224,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:07:44.226Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:12:59.450Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
@@ -396238,8 +396238,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:07:56.745Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:13:25.964Z
     relationships:
       - type: executable_for
         target: TEST-ingest-fee-rule-set
@@ -396250,8 +396250,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:08:09.123Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:13:51.486Z
     relationships:
       - type: executable_for
         target: TEST-jurisdiction-order-fee
@@ -396262,8 +396262,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:08:19.084Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:14:09.049Z
     relationships:
       - type: covered_by
         target: TEST-jurisdiction-order-fee
@@ -396276,8 +396276,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:08:30.260Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:14:29.721Z
     relationships:
       - type: covered_by
         target: TEST-jurisdiction-order-fee
@@ -396290,8 +396290,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:08:40.516Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:14:47.815Z
     relationships:
       - type: covered_by
         target: TEST-views-ui-fee-rule-set
@@ -396304,8 +396304,8 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:08:51.678Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:15:05.291Z
     relationships:
       - type: executable_for
         target: TEST-views-ui-fee-rule-set
@@ -396316,5 +396316,82 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:16:20.679Z
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:15:20.874Z
+  - id: SYM-feerule-cmd-core-manualmode-test-testmanualmodenotserved
+    title: TestManualModeNotServed
+    status: active
+    sourceFile: cmd/core/manualmode_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:17:51.519Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-manual-not-served
+  - id: SYM-feerule-fiefs-app-manual-fiefs-withmanualorders
+    title: Fiefs.WithManualOrders
+    status: active
+    sourceFile: internal/fiefs/app/manual.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:18:11.978Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-fiefs-app-manual-fiefs-servesmode
+    title: Fiefs.ServesMode
+    status: active
+    sourceFile: internal/fiefs/app/manual.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:18:31.194Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-execution-app-control-budgetledger-serves
+    title: BudgetLedger.serves
+    status: active
+    sourceFile: internal/execution/app/control.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:18:51.261Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-execution-app-killsonly-nomoney-servesmode
+    title: noMoney.ServesMode
+    status: active
+    sourceFile: internal/execution/app/killsonly.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:19:09.779Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-execution-app-ports-fiefmodes-shape
+    title: FiefModes
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:19:24.015Z

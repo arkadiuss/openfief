@@ -2211,3 +2211,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-290e18497b09
+  - type: implements
+    from: SYM-feerule-execution-app-killsonly-nomoney-servesmode
+    to: REQ-fiefs-manual-mode-served
+    created_at: 2026-12-30T13:19:19.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e431fa58515
+  - type: covered_by
+    from: SYM-feerule-execution-app-killsonly-nomoney-servesmode
+    to: TEST-core-fief-manual-not-served
+    created_at: 2026-12-30T13:19:19.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92bb5618e971

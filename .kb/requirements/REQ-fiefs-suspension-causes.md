@@ -8,8 +8,8 @@ tags:
   - decision:D-247
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:44:00.095Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:16:15.873Z'
 semantic_text: A booking that raises past_lease or past_reservation suspends an active fief for a lease breach, and one that raises past_limit, past_order, past_holdings, past_fee_schedule or fee_not_checked suspends it for a reconciliation mismatch, as does settling an order that raises past_fee_schedule; fee_past_reservation and past_fee_rule suspend nothing; past_lease is raised by a fill that takes the usage past the lease, or further past it, by more than its fee_past_reservation and past_fee_rule cover; when breaches of both kinds are raised, the reconciliation mismatch is the headline, and a fief suspended for a lease breach takes the mismatch as its cause when a later booking raises one; the fief appends every breach, with its kind, its cause and the fill that raised it, to its history in every state; the breach kinds are a closed set whose cause, or none, is given by an exhaustive switch, and only a breach kind read from stored data falls back to a reconciliation mismatch when it is unknown.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
@@ -94,4 +94,4 @@ The owner clears a lease breach with a top-up, and can't clear a disagreement wi
 >
 > A fill that passes its reservation by its fee alone, as when a broker charges its minimum fee on each part of an order, doesn't suspend the fief where the fee schedule explains the fee of each part: it is booked, and an attention item (D-130) tells the owner.
 
-Design session ruling (e) on reserving the round trip and its two refinements on breaches, 2026-12-23, as the coordinator session relayed them; D-247, docs/DESIGN.md; the coordinator session's rulings on the plan for it, 2026-12-26. And D-291 with the sentences of 2026-12-30 in D-247 and D-236.
+Design session ruling (e) on reserving the round trip and its two refinements on breaches, 2026-12-23, as the coordinator session relayed them; D-247, docs/DESIGN.md; the coordinator session's rulings on the plan for it, 2026-12-26. And D-291 with the sentences of 2026-12-27 in D-247 and D-236.

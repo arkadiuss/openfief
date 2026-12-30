@@ -7,7 +7,7 @@ func RefusalRules() []string {
 	return []string{
 		"account", "account_cash", "account_connection", "agent_eval", "agent_installed", "agent_replaced",
 		"changed_since", "drawdown_limit", "exit_reserve", "fee_rule", "fee_rule_currency", "fief_state", "fief_value", "kept_fill",
-		"kill", "lease_ceiling", "lease_usage", "open_orders", "order_expired", "order_state",
+		"kill", "lease_ceiling", "lease_usage", "manual_mode", "open_orders", "order_expired", "order_state",
 		"rule_set", "rule_set_expired", "sleeve_cash", "thesis_version", "too_many_rules",
 		"too_much_by_hand",
 	}

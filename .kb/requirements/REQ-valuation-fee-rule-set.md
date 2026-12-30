@@ -8,8 +8,8 @@ tags:
   - decision:D-291
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:43:21.836Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:16:23.139Z'
 rationale: D-291 needs the owner to have set the rule, if only to zero, so zero can't stand for never set.
 semantic_text: An account's fee rule is unset until the owner sets one, and a rule that charges nothing counts as set; the store, the account service, the read API and the account's page tell an unset rule from a rule that charges nothing; a sale on an account whose rule is unset is estimated to cost nothing.
 semantic_inventory_version: kibi.semantic-inventory.v1
@@ -58,4 +58,4 @@ The rule was already stored only when it was set; readers got the zero rule for 
 
 ## Source
 
-D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them.
+D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them.

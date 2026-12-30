@@ -5,8 +5,8 @@ fact_kind: subject
 subject_key: jurisdiction.fee_rule_set
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:43:14.408Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:15:47.853Z'
 id: FACT-SUBJECT-JURISDICTION-FEE-RULE-SET
 type: fact
 ---

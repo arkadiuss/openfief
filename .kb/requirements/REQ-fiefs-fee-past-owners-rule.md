@@ -9,8 +9,8 @@ tags:
   - decision:D-236
 origin:
   kind: agent
-  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them
-  recorded_at: '2026-12-30T10:43:42.083Z'
+  ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+  recorded_at: '2026-12-30T13:16:01.094Z'
 rationale: The owner placed the order themselves and set the rule, so a fee above it most likely means that the rule is off.
 semantic_text: On an account without a trading connection, a fill whose fee the owner's fee rule doesn't explain, or whose fee takes it past its reservation while the rule can't be read, is booked with that fee and raises past_fee_rule; past_fee_rule suspends nothing, whatever the size of the fee, also when the fee takes the usage past the lease; the later parts of an order whose fees used up its reservation don't suspend the fief either; while the usage is past the lease nothing is available for a buy; an attention item, one for each order, tells the owner to check the account's fee rule; a fill priced past its limit, or of more units than its order had left, suspends the fief there as on any account.
 semantic_inventory_version: kibi.semantic-inventory.v1
@@ -89,4 +89,4 @@ On a connected account the same fee stays past_fee_schedule, which suspends the 
 
 ## Source
 
-D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-30 on fees past the owner's fee rule, as the coordinator session relayed them.
+D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them.

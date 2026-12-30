@@ -71,6 +71,9 @@ func (noMoney) AgentInstall(context.Context, *fiefsapp.Record, string) (fiefsapp
 // AgentsOn fails.
 func (noMoney) AgentsOn(context.Context) error { return errKillsOnly }
 
+// ServesMode fails.
+func (noMoney) ServesMode(fiefs.Mode) error { return errKillsOnly }
+
 // MayTrade fails.
 func (noMoney) MayTrade(context.Context, *fiefsapp.Record, fiefs.Mode) error { return errKillsOnly }
 

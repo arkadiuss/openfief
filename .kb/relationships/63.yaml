@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9de92156142
+  - type: implements
+    from: SYM-feerule-execution-app-control-budgetledger-serves
+    to: REQ-fiefs-manual-mode-served
+    created_at: 2026-12-30T13:19:02.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd0fe77bf63
+  - type: covered_by
+    from: SYM-feerule-execution-app-control-budgetledger-serves
+    to: TEST-core-fief-manual-not-served
+    created_at: 2026-12-30T13:19:02.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff8899199ebb
