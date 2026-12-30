@@ -1931,3 +1931,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd21ba6061d0
+  - type: implements
+    from: SYM-m1-demo-history-historyfief-atlimit
+    to: REQ-demo-history-script
+    created_at: 2026-12-30T11:40:01.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-131747f350ab
+  - type: covered_by
+    from: SYM-m1-demo-history-historyfief-atlimit
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:40:01.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3077d7ee6be

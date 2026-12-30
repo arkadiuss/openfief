@@ -1833,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cefff5965c6d
+  - type: specified_by
+    from: REQ-demo-history-script
+    to: SCEN-demo-history-script
+    created_at: 2026-12-30T11:38:45.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c3c59cd82b3

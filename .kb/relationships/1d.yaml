@@ -2218,3 +2218,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e2e364d7a8b
+  - type: executable_for
+    from: SYM-m1-demo-history-test-testthehistoryssteps
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:43:04.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635b9c9d69ad

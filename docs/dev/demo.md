@@ -204,6 +204,20 @@ The dataset also carries synthetic cross-check prices, one of them beyond the th
 
 The only real figures are public ones: the published terms of the EDO1133, COI0128 and TOS0128 series, GUS consumer price index readings from January 2023 to September 2026 (recorded, like the series' terms, with the `treasury-bonds` instance as their source, D-179, D-186), and NBP table A exchange rates. Every balance assertion in the history matches the balance its transactions give.
 
+**The agent's history.** D-300 has the demo open with a year of an agent's trading. Its script is in [history.go](../../internal/demo/history.go): what the owner does and what the [scripted agent](../concepts/agents.md) plays, by trading day from go-live. Nothing plays it yet: the seed run will, through the core's own use cases, so the script says nothing of what is filled or denied. The fief leases 5,000 PLN of `demo-agents` for the demo's three instruments in PLN, with at most 1,000 PLN a buy, a price band of 5%, six intents an hour and a drawdown limit of 20%.
+
+| Trading day | What happens |
+|---|---|
+| 3 | The owner approves the fief, in approve-each mode. The agent then plays `trade` after each close, and the owner approves its orders. |
+| 30 | The agent plays `refusals` instead: one intent for each rule it can break in this fief. |
+| 45 | The owner buys five units at the broker itself, from the account's cash outside the fief. |
+| 70, 100, 125 and 150 | The owner narrows the drawdown limit to 4%, 3%, 2% and 1%, until the fief falls that far and is suspended. |
+| 3 after that | The owner approves the fief again, with a limit of 20%. |
+| 175 | The owner kills the agent, clears the kill 2 days later and approves the fief again a day after. |
+| 200 | The owner raises the fief to autotrade. |
+
+The prices of the year depend on the day the demo is loaded, so when the limit is reached does too, and later steps leave a gap after it. A test sketches the history for days over two years, with the agent's real script and a simple book ([demoyear_test.go](../../cmd/core/demoyear_test.go)): on each, every step has its turn and at least ten orders fill.
+
 **The loader.** `demo-seed` reads the database URL from `OPENFIEF_DEMO_DSN` and loads the dataset through the paths real data takes. It exits once every account is valued through today.
 
 ```mermaid

@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0283f567adcd
+  - type: implements
+    from: SYM-m1-demo-history-historyfief
+    to: REQ-demo-history-script
+    created_at: 2026-12-30T11:39:39.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78ca66e0a529
+  - type: covered_by
+    from: SYM-m1-demo-history-historyfief
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:39:39.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2090b0d350a1
