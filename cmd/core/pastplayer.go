@@ -57,6 +57,8 @@ type pastConfig struct {
 	// Scripted are the digests of the scripted agent's image, the one agent this history is of.
 	Scripted digestList
 	Wait     time.Duration
+	// Now is the real clock, which the history never gets ahead of.
+	Now func() time.Time
 }
 
 // pastPlayer returns what plays the demo's past (D-300): the seed run's own build of the core, with
@@ -77,7 +79,7 @@ func pastPlayer() func(ctx context.Context, args []string, getenv func(string) s
 
 // parsePast reads the arguments.
 func parsePast(args []string, getenv func(string) string) (pastConfig, error) {
-	cfg := pastConfig{DSN: getenv(demoDSNEnv)}
+	cfg := pastConfig{DSN: getenv(demoDSNEnv), Now: time.Now}
 	fs := flag.NewFlagSet("demo-history", flag.ContinueOnError)
 	fs.StringVar(&cfg.Agent, "agent", "", "the name of the Plugin that is the demo's agent")
 	fs.Var(&cfg.Scripted, "scripted-agent-digests", "digests (sha256:...), comma-separated, of the images of OpenFief's scripted agent, one of which that Plugin has to run")
@@ -170,7 +172,7 @@ func playsOut(ctx context.Context, cfg *pastConfig, install *views.PluginRecord,
 		return fmt.Errorf("the demo's time zone: %w", err)
 	}
 	from := time.Now()
-	y, closeAll, err := newPlayedYear(ctx, cfg.DSN, cfg.Scripted, install, today, loc, log)
+	y, closeAll, err := newPlayedYear(ctx, cfg, install, today, cfg.Now(), loc, log)
 	if err != nil {
 		return fmt.Errorf("preparing the demo's history: %w", err)
 	}
