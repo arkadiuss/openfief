@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"io/fs"
 	"os"
@@ -9,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -16,13 +18,16 @@ import (
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 )
 
-// beginLoad checks the database and migrates it as a load does, unless that breaks off in
-// between.
+// beginLoad checks the database, migrates it and notes the load as complete, as a load does that
+// has nothing to load, unless that breaks off after the check.
 func beginLoad(t *testing.T, pool *pgxpool.Pool, cfg *config, breaksOff bool) {
 	t.Helper()
 	action, bare, err := prepare(t.Context(), pool, cfg)
 	if err == nil && !breaksOff {
 		err = migrate(t.Context(), pool, action, bare)
+		if err == nil {
+			err = completes(t.Context(), pool)
+		}
 	}
 	if err != nil {
 		t.Fatalf("reset %v: %v", cfg.Reset, err)
@@ -74,6 +79,59 @@ func TestResetEmptiesTheCoresSchemas(t *testing.T) {
 	begin(true)
 	want("migrated after a reset", migrated, len(names))
 	want("outlived the reset", left, 0)
+	// The core that starts next must take no token of the new demo for one from before the grants.
+	if n := count(t, pool, "SELECT count(*) FROM identity.grant_cutover"); n != 1 {
+		t.Errorf("the grants' cutover is noted %d times after a reset, want once", n)
+	}
+}
+
+// waitsForLock returns once a statement on pool's database waits for a lock.
+func waitsForLock(t *testing.T, pool *pgxpool.Pool) {
+	t.Helper()
+	ctx, stop := context.WithTimeout(t.Context(), 10*time.Second)
+	defer stop()
+	for waits := false; !waits; {
+		if err := pool.QueryRow(ctx, "SELECT EXISTS (SELECT FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock')").Scan(&waits); err != nil {
+			t.Errorf("waiting until something waits for a lock: %v", err)
+			return
+		}
+	}
+}
+
+// TestAResetFindsASchemaMadeWhileItWaits creates one of the core's schemas while the reset waits for
+// the marker: the reset drops it, so it has to create its tables again.
+func TestAResetFindsASchemaMadeWhileItWaits(t *testing.T) {
+	t.Parallel()
+	pool, ctx := emptyPool(t), t.Context()
+	cfg := testConfig(t, "2026-10-28", false)
+	beginLoad(t, pool, cfg, false)
+	core, err := pool.Begin(ctx)
+	if err != nil {
+		t.Fatalf("Begin: %v", err)
+	}
+	if _, err = core.Exec(ctx, "SELECT FROM demo.marker FOR UPDATE"); err != nil {
+		t.Fatalf("locking the marker: %v", err)
+	}
+	cfg.Reset = true
+	type outcome struct {
+		bare []coreSchema
+		err  error
+	}
+	reset := make(chan outcome, 1)
+	go func() {
+		_, bare, resetErr := prepare(ctx, pool, cfg)
+		reset <- outcome{bare, resetErr}
+	}()
+	waitsForLock(t, pool)
+	if _, err = core.Exec(ctx, "CREATE SCHEMA thesis"); err != nil {
+		t.Fatalf("creating a schema: %v", err)
+	}
+	if err = core.Commit(ctx); err != nil {
+		t.Fatalf("Commit: %v", err)
+	}
+	if got := <-reset; got.err != nil || len(got.bare) != 1 || got.bare[0].name != "thesis" {
+		t.Errorf("the reset leaves %d schemas to migrate, %v; want thesis alone", len(got.bare), got.err)
+	}
 }
 
 // dropped returns the schemas that the first DROP SCHEMA of text drops.
@@ -164,7 +222,7 @@ func TestTheDocumentedWayToEmptyADemo(t *testing.T) {
 
 // TestAResetThatBreaksOff ends a reset once it has dropped the schemas, before it migrates
 // them, as when the loader's process dies. The next load creates their tables again,
-// whether it is a reset too or not, so the core that still runs has them.
+// whether it was asked for a reset or not, so the core that still runs has them.
 func TestAResetThatBreaksOff(t *testing.T) {
 	t.Parallel()
 	for name, reset := range map[string]bool{"then a reset": true, "then a load": false} {

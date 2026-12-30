@@ -185,24 +185,25 @@ func playsOut(ctx context.Context, cfg *pastConfig, install *views.PluginRecord,
 	return nil
 }
 
-// waitsForAgent returns the agent's install once the operator runs its image.
+// waitsForAgent returns the agent's install once the operator runs the scripted agent's image. An
+// image of another digest may be the one before, until the operator has rolled the new one out, so
+// that is waited for too: a run that stopped at once would have the next try load the demo again.
 func waitsForAgent(ctx context.Context, agent agentLookup, cfg *pastConfig, log *slog.Logger) (*views.PluginRecord, error) {
 	ctx, cancel := context.WithTimeout(ctx, cfg.Wait)
 	defer cancel()
 	tick := time.NewTicker(agentEvery)
 	defer tick.Stop()
 	for {
-		r, waiting := runningAgent(ctx, agent)
+		r, waiting := runningAgent(ctx, agent, cfg.Scripted)
 		if waiting == nil {
-			ref, err := plugins.ParseImageRef(r.Running)
-			if err != nil || !slices.Contains(cfg.Scripted, ref.Digest()) {
-				return nil, fmt.Errorf("Plugin %q: %w", cfg.Agent, errOtherAgent)
-			}
 			return r, nil
 		}
 		log.Info("waiting for the demo's agent", "plugin", cfg.Agent, "why", waiting.Error())
 		select {
 		case <-ctx.Done():
+			if errors.Is(waiting, errOtherAgent) {
+				return nil, fmt.Errorf("Plugin %q after %s: %w", cfg.Agent, cfg.Wait, waiting)
+			}
 			return nil, fmt.Errorf("Plugin %q after %s: %w (%w)", cfg.Agent, cfg.Wait, errNoAgentRuns, waiting)
 		case <-tick.C:
 		}
@@ -216,8 +217,8 @@ var (
 	errNoImageRuns  = errors.New("the operator runs no image of it yet")
 )
 
-// runningAgent returns the agent's install, or why it doesn't run.
-func runningAgent(ctx context.Context, agent agentLookup) (*views.PluginRecord, error) {
+// runningAgent returns the agent's install, or why it doesn't run as one of the scripted images.
+func runningAgent(ctx context.Context, agent agentLookup, scripted digestList) (*views.PluginRecord, error) {
 	r, found, err := agent.Plugin(ctx)
 	switch {
 	case err != nil:
@@ -228,6 +229,9 @@ func runningAgent(ctx context.Context, agent agentLookup) (*views.PluginRecord, 
 		return nil, errPluginLeaves
 	case r.Running == "":
 		return nil, errNoImageRuns
+	}
+	if ref, err := plugins.ParseImageRef(r.Running); err != nil || !slices.Contains(scripted, ref.Digest()) {
+		return nil, errOtherAgent
 	}
 	return &r, nil
 }

@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-182f8f55facb
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-lockmarker
+    to: REQ-demo-reset-keeps-cutover
+    created_at: 2026-12-30T17:27:43.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88e6ec42f62d
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-lockmarker
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:27:43.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af344e73e39d

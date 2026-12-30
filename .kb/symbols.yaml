@@ -397658,3 +397658,165 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-seed-unit
+  - id: SYM-m1-cmd-demo-seed-guard-alone
+    title: alone
+    status: active
+    sourceFile: cmd/demo-seed/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-broken-off
+      - type: implements
+        target: REQ-demo-broken-load-starts-over
+  - id: SYM-m1-cmd-demo-seed-guard-completes
+    title: completes
+    status: active
+    sourceFile: cmd/demo-seed/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-broken-off
+      - type: implements
+        target: REQ-demo-broken-load-starts-over
+  - id: SYM-m1-cmd-demo-seed-coreschemas-migrateidentity
+    title: migrateIdentity
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-once-written
+      - type: implements
+        target: REQ-demo-reset-keeps-cutover
+  - id: SYM-m1-cmd-demo-seed-coreschemas-lockmarker
+    title: lockMarker
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-once-written
+      - type: implements
+        target: REQ-demo-reset-keeps-cutover
+  - id: SYM-m1-cmd-demo-seed-load-loader-dataset
+    title: loader.dataset
+    status: active
+    sourceFile: cmd/demo-seed/load.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-broken-off
+      - type: implements
+        target: REQ-demo-broken-load-starts-over
+  - id: SYM-m1-cmd-demo-seed-load-test-testaloadthatbreaksoffstartsover
+    title: TestALoadThatBreaksOffStartsOver
+    status: active
+    sourceFile: cmd/demo-seed/load_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-broken-off
+  - id: SYM-m1-cmd-demo-seed-load-test-testloaderstaketurns
+    title: TestLoadersTakeTurns
+    status: active
+    sourceFile: cmd/demo-seed/load_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-broken-off
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-waitsforlock
+    title: waitsForLock
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-once-written
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-testaresetfindsaschemamadewhileitwaits
+    title: TestAResetFindsASchemaMadeWhileItWaits
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-once-written
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-outcome
+    title: outcome
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-once-written
+  - id: SYM-m1-cmd-core-playedyear-test-rollsout
+    title: rollsOut
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-rollsout-plugin
+    title: rollsOut.Plugin
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-testtherunwaitsforarollout
+    title: TestTheRunWaitsForARollOut
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161, D-209 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's review of the demo's reseed, 2026-12-30
+      recorded_at: 2026-12-30T17:26:41.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played

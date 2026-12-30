@@ -1903,3 +1903,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-992f614f838f
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-rollsout
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T17:29:23.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a47e83f443fa

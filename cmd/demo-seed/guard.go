@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"strconv"
 
 	"github.com/jackc/pgx/v5"
@@ -16,8 +17,8 @@ import (
 // errBadMarker reports a demo marker whose seed or day doesn't parse.
 var errBadMarker = errors.New("malformed demo marker")
 
-// guardLock is the advisory lock key that serializes demo loaders on one
-// database: "demo" in ASCII.
+// guardLock is the advisory lock key that serializes demo loaders, and the run
+// that plays the agent's history, on one database: "demo" in ASCII.
 const guardLock int64 = 0x64656d6f
 
 // dataTables are the tables whose rows count as ledger, valuation or sleeve data:
@@ -34,7 +35,9 @@ func dataTables() []string {
 // at most one row, demo = true, and only this loader writes it, but for
 // history_complete, which the run that plays the agent's history sets to true.
 // That column is false from a load that a history follows, and null from one
-// that none does. The column loader holds demo.Version; before the versions it
+// that none does. load_complete is false from the start of a load until the
+// whole dataset is in, and null in a marker from before it was recorded, whose
+// load is taken as complete. The column loader holds demo.Version; before the versions it
 // held the build of the loader.
 const markerSQL = `
 CREATE SCHEMA IF NOT EXISTS demo;
@@ -45,7 +48,8 @@ CREATE TABLE IF NOT EXISTS demo.marker (
     loaded_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE demo.marker ADD COLUMN IF NOT EXISTS loader text NOT NULL DEFAULT '';
-ALTER TABLE demo.marker ADD COLUMN IF NOT EXISTS history_complete boolean;`
+ALTER TABLE demo.marker ADD COLUMN IF NOT EXISTS history_complete boolean;
+ALTER TABLE demo.marker ADD COLUMN IF NOT EXISTS load_complete boolean;`
 
 // resetSQL drops everything a demo holds: the ledger, valuation and portfolio
 // schemas, and all of the core's own (coreSchemas), the owner's passkey, the
@@ -61,20 +65,43 @@ DO $$ BEGIN
     END IF;
 END $$;`
 
-// prepare decides, under the guard lock and before anything is written,
+// alone runs do while no other loader, and no run that plays the agent's
+// history, works on the database: it holds the guard lock on a connection of its
+// own until do returns, and waits for whoever has it.
+func alone(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger, do func(ctx context.Context) error) error {
+	conn, err := pgx.ConnectConfig(ctx, pool.Config().ConnConfig)
+	if err != nil {
+		return fmt.Errorf("connecting for the demo lock: %w", err)
+	}
+	// Closing the connection gives the lock back.
+	defer func() {
+		if closeErr := conn.Close(context.WithoutCancel(ctx)); closeErr != nil {
+			log.Warn("closing the connection with the demo lock", "error", kernel.LogSafe(closeErr, context.Canceled, context.DeadlineExceeded))
+		}
+	}()
+	var free bool
+	if err = conn.QueryRow(ctx, "SELECT pg_try_advisory_lock($1)", guardLock).Scan(&free); err == nil && !free {
+		log.Info("another run loads this demo or plays its history; waiting until it ends")
+		_, err = conn.Exec(ctx, "SELECT pg_advisory_lock($1)", guardLock)
+	}
+	if err != nil {
+		return fmt.Errorf("taking the demo lock: %w", err)
+	}
+	return do(ctx)
+}
+
+// prepare decides, before anything is written,
 // what to do with the database (demo.DecideLoad), and does its part: it
 // marks an empty database as a demo database, or empties a marked one for
 // a reset. A refused database is left untouched. It also returns the schemas of the
-// core that are bare then, whose tables migrate has to create.
+// core that are bare then, whose tables migrate has to create. It is called with
+// the guard lock held (alone).
 func prepare(ctx context.Context, pool *pgxpool.Pool, cfg *config) (demo.LoadAction, []coreSchema, error) {
 	var (
 		action demo.LoadAction
 		bare   []coreSchema
 	)
 	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock($1)", guardLock); err != nil {
-			return fmt.Errorf("taking the demo lock: %w", err)
-		}
 		st, err := inspect(ctx, tx)
 		if err != nil {
 			return err
@@ -104,8 +131,9 @@ func inspect(ctx context.Context, tx pgx.Tx) (demo.DatabaseState, error) {
 	if exists {
 		// to_jsonb reads a marker written before it had these columns too.
 		err := tx.QueryRow(ctx, `SELECT count(*) > 0, coalesce(max(to_jsonb(m) ->> 'loader'), ''),
-				coalesce(bool_and((to_jsonb(m) ->> 'history_complete')::boolean), false)
-			FROM demo.marker m WHERE demo`).Scan(&st.Marked, &st.Version, &st.HistoryComplete)
+				coalesce(bool_and((to_jsonb(m) ->> 'history_complete')::boolean), false),
+				coalesce(bool_or(NOT (to_jsonb(m) ->> 'load_complete')::boolean), false)
+			FROM demo.marker m WHERE demo`).Scan(&st.Marked, &st.Version, &st.HistoryComplete, &st.Incomplete)
 		if err != nil {
 			return st, fmt.Errorf("reading the demo marker: %w", err)
 		}
@@ -139,6 +167,7 @@ func tableExists(ctx context.Context, tx pgx.Tx, table string) (bool, error) {
 
 // mark does action's part in tx: it writes the demo marker for a fresh
 // load, and for a reset also drops the demo's data, leaving the schemas had bare.
+// The marker says that the load isn't complete, until completes says that it is.
 func mark(ctx context.Context, tx pgx.Tx, action demo.LoadAction, had []coreSchema, cfg *config) error {
 	switch action {
 	case demo.LoadAgain:
@@ -153,12 +182,21 @@ func mark(ctx context.Context, tx pgx.Tx, action demo.LoadAction, had []coreSche
 		return fmt.Errorf("creating the demo marker: %w", err)
 	}
 	_, err := tx.Exec(ctx, `
-		INSERT INTO demo.marker (demo, seed, loaded_on, loader, history_complete) VALUES (true, $1, $2, $3, CASE WHEN $4 THEN false END)
+		INSERT INTO demo.marker (demo, seed, loaded_on, loader, history_complete, load_complete) VALUES (true, $1, $2, $3, CASE WHEN $4 THEN false END, false)
 		ON CONFLICT (demo) DO UPDATE SET seed = EXCLUDED.seed, loaded_on = EXCLUDED.loaded_on, loader = EXCLUDED.loader,
-		    history_complete = EXCLUDED.history_complete, loaded_at = now()`,
+		    history_complete = EXCLUDED.history_complete, load_complete = false, loaded_at = now()`,
 		strconv.FormatUint(cfg.Seed, 10), cfg.Today.String(), cfg.Version, cfg.History)
 	if err != nil {
 		return fmt.Errorf("writing the demo marker: %w", err)
+	}
+	return nil
+}
+
+// completes notes in the marker that the whole dataset is in. Without it the next
+// run of the loader empties the demo and loads it again.
+func completes(ctx context.Context, pool *pgxpool.Pool) error {
+	if _, err := pool.Exec(ctx, "UPDATE demo.marker SET load_complete = true WHERE demo"); err != nil {
+		return fmt.Errorf("noting that the demo is loaded: %w", err)
 	}
 	return nil
 }

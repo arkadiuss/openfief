@@ -34,7 +34,7 @@ var errAlreadyLoaded = errors.New("the demo database holds another dataset, of a
 
 // run connects to the database, waits for it to accept connections, at most
 // cfg.DBWait, and loads the demo dataset into it, then stores the demo's model
-// settings when cfg names a file of them.
+// settings when cfg names a file of them. All of it is done alone.
 func run(ctx context.Context, cfg *config, log *slog.Logger) error {
 	pool, err := pgxpool.New(ctx, cfg.DSN)
 	if err != nil {
@@ -44,13 +44,12 @@ func run(ctx context.Context, cfg *config, log *slog.Logger) error {
 	if err := waitForDatabase(ctx, pool.Ping, sleepCtx, cfg.DBWait); err != nil {
 		return err
 	}
-	if err := load(ctx, pool, cfg, log); err != nil {
-		return err
-	}
-	if cfg.ModelSettings == "" {
-		return nil
-	}
-	return applyModelSettings(ctx, pool, cfg.ModelSettings, log)
+	return alone(ctx, pool, log, func(ctx context.Context) error {
+		if err := load(ctx, pool, cfg, log); err != nil || cfg.ModelSettings == "" {
+			return err
+		}
+		return applyModelSettings(ctx, pool, cfg.ModelSettings, log)
+	})
 }
 
 // loader holds the wired use cases of one load.
@@ -67,7 +66,8 @@ type loader struct {
 
 // load checks the database (prepare), migrates it, and loads the dataset
 // for cfg: the registry, the IBKR statements, the direct accounts and the
-// valuation inputs, then waits until every account is valued.
+// valuation inputs, notes in the marker that all of it is in, then waits until
+// every account is valued.
 func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger) error {
 	ds, err := demo.Generate(cfg.Seed, cfg.Today)
 	if err != nil {
@@ -92,6 +92,20 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 	if err != nil {
 		return err
 	}
+	if err := l.dataset(ctx, rates); err != nil {
+		return err
+	}
+	// A load again finds a complete one, in a marker that may not have the column yet.
+	if action != demo.LoadAgain {
+		if err := completes(ctx, pool); err != nil {
+			return err
+		}
+	}
+	return revalue(ctx, pool, l, cfg)
+}
+
+// dataset loads the whole dataset, with rates as its FX rates.
+func (l *loader) dataset(ctx context.Context, rates []valuation.FXRate) error {
 	steps := []func(context.Context) error{l.registry, l.ibkr, l.direct, func(ctx context.Context) error { return l.inputs(ctx, rates) }}
 	for _, step := range steps {
 		if err := step(ctx); err != nil {
@@ -101,7 +115,7 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 			return err
 		}
 	}
-	return revalue(ctx, pool, l, cfg)
+	return nil
 }
 
 // migrate migrates the ledger, valuation and portfolio schemas, after a reset with

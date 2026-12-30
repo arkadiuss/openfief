@@ -231,6 +231,7 @@ func TestDecideLoad(t *testing.T) {
 	}
 	same := loaded(func(*demo.DatabaseState) {})
 	played := loaded(func(st *demo.DatabaseState) { st.HistoryComplete = true })
+	brokeOff := loaded(func(st *demo.DatabaseState) { st.Incomplete = true })
 	unnamed := loaded(func(st *demo.DatabaseState) { st.Version = "" })
 	theirs := demo.DatabaseState{Rows: 1}
 	tests := []struct {
@@ -248,6 +249,7 @@ func TestDecideLoad(t *testing.T) {
 		{name: "a demo of another version", state: same, request: demo.LoadRequest{Version: "2"}, want: demo.ResetAndLoad},
 		{name: "a demo of another version with its history", state: played, request: demo.LoadRequest{Version: "2", History: true}, want: demo.ResetAndLoad},
 		{name: "a demo that names no version", state: unnamed, want: demo.ResetAndLoad},
+		{name: "a demo whose load broke off", state: brokeOff, want: demo.ResetAndLoad},
 		{name: "a demo with its history", state: played, request: demo.LoadRequest{History: true}, want: demo.LoadAgain},
 		{name: "a demo without its history", state: same, request: demo.LoadRequest{History: true}, want: demo.ResetAndLoad},
 		{name: "someone's database", state: theirs, wantErr: demo.ErrNotDemoDatabase},

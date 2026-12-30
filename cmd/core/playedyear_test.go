@@ -8,6 +8,7 @@ import (
 	"io"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -203,6 +204,32 @@ func TestNoPastIsPlayed(t *testing.T) {
 			}
 		})
 	}
+}
+
+// rollsOut is a cluster whose operator still runs the agent's image before when it is first asked, and
+// the scripted one from then on.
+type rollsOut struct{ asked int }
+
+func (r *rollsOut) Plugin(ctx context.Context) (views.PluginRecord, bool, error) {
+	r.asked++
+	if r.asked == 1 {
+		return views.PluginRecord{Instance: "agent-1", Running: "registry.example/agent@" + otherDigest}, true, nil
+	}
+	return installed{}.Plugin(ctx)
+}
+
+// TestTheRunWaitsForARollOut checks that the run waits while the operator still runs another image,
+// and doesn't end for it before its time is over.
+func TestTheRunWaitsForARollOut(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		agent := &rollsOut{}
+		cfg := &pastConfig{Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: defaultAgentWait}
+		r, err := waitsForAgent(t.Context(), agent, cfg, quiet())
+		if err != nil || r.UID != "uid-one" || agent.asked != 2 {
+			t.Errorf("asked %d times: %+v, %v; want the install of the second", agent.asked, r, err)
+		}
+	})
 }
 
 // TestAPastIsPlayedOnce checks that a run doesn't go on from where another stopped, whose owner has

@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-014eaa7fcfe3
+  - type: specified_by
+    from: REQ-demo-broken-load-starts-over
+    to: SCEN-demo-broken-load
+    created_at: 2026-12-30T17:26:49.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35c615c072f7

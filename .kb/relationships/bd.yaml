@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-18f48a62a126
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-load-test-testloaderstaketurns
+    to: TEST-demo-seed-broken-off
+    created_at: 2026-12-30T17:28:16.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-151f365f5808

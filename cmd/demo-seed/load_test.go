@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"os"
 	"strconv"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -141,6 +142,76 @@ func TestLoadEndToEnd(t *testing.T) {
 	checkLoaded(t, pool, rebuilt.Today)
 	if got := count(t, pool, "SELECT count(*) FROM demo.marker WHERE loader = 'another' AND loaded_on = '2026-10-30'"); got != 1 {
 		t.Errorf("the demo marker names the version on 2026-10-30 %d times, want once", got)
+	}
+}
+
+// TestALoadThatBreaksOffStartsOver ends a load after it marked the database and before it loaded
+// anything, as when the loader's process dies. The next day's load doesn't take the demo for a loaded
+// one that lacks the prices since: it loads all of it. A marker that says nothing of its load, as one
+// from before that was recorded, is no reason to empty the demo.
+func TestALoadThatBreaksOffStartsOver(t *testing.T) {
+	t.Parallel()
+	pool := emptyPool(t)
+	beginLoad(t, pool, testConfig(t, "2026-10-28", false), true)
+	next := testConfig(t, "2026-10-29", false)
+	if err := load(t.Context(), pool, next, quiet()); err != nil {
+		t.Fatalf("the load after the one that broke off: %v", err)
+	}
+	checkLoaded(t, pool, next.Today)
+
+	if _, err := pool.Exec(t.Context(), "ALTER TABLE demo.marker DROP COLUMN load_complete"); err != nil {
+		t.Fatalf("making the marker an older one: %v", err)
+	}
+	versions := count(t, pool, "SELECT count(*) FROM ledger.transaction_versions")
+	for _, day := range []string{"2026-10-29", "2026-10-30"} {
+		cfg := testConfig(t, day, false)
+		action, _, err := prepare(t.Context(), pool, cfg)
+		if err != nil || action != demo.LoadAgain {
+			t.Errorf("a demo with an older marker, on %s: %s, %v; want %s", day, action, err, demo.LoadAgain)
+		}
+		if err := load(t.Context(), pool, cfg, quiet()); err != nil {
+			t.Errorf("loading a demo with an older marker on %s: %v", day, err)
+		}
+	}
+	if again := count(t, pool, "SELECT count(*) FROM ledger.transaction_versions"); again != versions {
+		t.Errorf("%d transaction versions, want %d unchanged", again, versions)
+	}
+}
+
+// TestLoadersTakeTurns checks that a loader waits for whoever has the demo, and has it for as long as
+// it works.
+func TestLoadersTakeTurns(t *testing.T) {
+	t.Parallel()
+	pool, ctx := emptyPool(t), t.Context()
+	other, err := pool.Acquire(ctx)
+	if err != nil {
+		t.Fatalf("Acquire: %v", err)
+	}
+	defer other.Release()
+	if _, err = other.Exec(ctx, "SELECT pg_advisory_lock($1)", guardLock); err != nil {
+		t.Fatalf("taking the demo: %v", err)
+	}
+	var released atomic.Bool
+	done := make(chan error, 1)
+	go func() {
+		done <- alone(ctx, pool, quiet(), func(ctx context.Context) error {
+			if !released.Load() {
+				t.Error("the loader works while another has the demo")
+			}
+			var free bool
+			if tryErr := pool.QueryRow(ctx, "SELECT pg_try_advisory_lock($1)", guardLock).Scan(&free); tryErr != nil || free {
+				t.Errorf("another can take the demo while the loader works: %t, %v", free, tryErr)
+			}
+			return nil
+		})
+	}()
+	waitsForLock(t, pool)
+	released.Store(true)
+	if _, err = other.Exec(ctx, "SELECT pg_advisory_unlock($1)", guardLock); err != nil {
+		t.Fatalf("giving the demo back: %v", err)
+	}
+	if err = <-done; err != nil {
+		t.Errorf("the loader that waited: %v", err)
 	}
 }
 

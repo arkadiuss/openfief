@@ -21,6 +21,10 @@ type DatabaseState struct {
 	// Version is the Version a marked database was loaded with, as the marker
 	// records it; empty when the marker doesn't say.
 	Version string
+	// Incomplete reports that the marker says a load of the dataset began and
+	// didn't end. A marker that says nothing of it, as one from before it
+	// recorded that, is of a complete load.
+	Incomplete bool
 	// HistoryComplete reports that the marker says the agent's history was
 	// played to its end.
 	HistoryComplete bool
@@ -70,12 +74,12 @@ type LoadRequest struct {
 // database with ledger or valuation data and no demo marker is refused,
 // with or without reset. Only a marked demo database is ever reset: when
 // asked to, when it holds another version's data, which is loaded again
-// rather than migrated (D-161), or when a history is to follow that isn't
-// complete: that starts from a fresh load alone (D-300). An empty database is
-// loaded fresh.
+// rather than migrated (D-161), when an earlier load of it broke off, or when a
+// history is to follow that isn't complete: that starts from a fresh load alone
+// (D-300). An empty database is loaded fresh.
 func DecideLoad(st DatabaseState, r LoadRequest) (LoadAction, error) {
 	switch {
-	case st.Marked && (r.Reset || st.Version != r.Version || (r.History && !st.HistoryComplete)):
+	case st.Marked && (r.Reset || st.Version != r.Version || st.Incomplete || (r.History && !st.HistoryComplete)):
 		return ResetAndLoad, nil
 	case st.Marked:
 		return LoadAgain, nil

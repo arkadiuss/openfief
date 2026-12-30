@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -32,7 +33,7 @@ type coreSchema struct {
 // would name holdings that are gone, and the audit log holds the new demo's history alone.
 func coreSchemas() []coreSchema {
 	return []coreSchema{
-		{name: "identity", migrate: identitypg.Migrate},
+		{name: "identity", migrate: migrateIdentity},
 		{name: "ingest", migrate: ingestpg.Migrate},
 		{name: "attention", migrate: attentionpg.Migrate},
 		{name: "modelrouter", migrate: modelspg.Migrate},
@@ -44,10 +45,31 @@ func coreSchemas() []coreSchema {
 	}
 }
 
+// migrateIdentity creates identity's tables again and notes that the grants' cutover is done
+// (D-209). The core gives every script token and view plugin without a grant the household's once,
+// at its first start: after a reset under a running core, its next start would take the new demo for
+// one from before the grants, and give it to a token that was issued without any. An emptied demo has
+// no token that it is owed to.
+func migrateIdentity(ctx context.Context, pool *pgxpool.Pool) error {
+	if err := identitypg.Migrate(ctx, pool); err != nil {
+		return fmt.Errorf("identity: %w", err)
+	}
+	if _, err := identitypg.New(pool).MarkGrantCutover(ctx, time.Now().UTC()); err != nil {
+		return fmt.Errorf("identity: %w", err)
+	}
+	return nil
+}
+
 // coreSchemasToMigrate returns those the loader creates the tables of: for a reset, which
 // drops them, all the database has, and otherwise those that are bare, as a reset leaves
-// them that ended before it migrated them (dropAll).
+// them that ended before it migrated them (dropAll). For a reset it locks the marker first, so
+// a schema that whoever had the marker creates until then is among them.
 func coreSchemasToMigrate(ctx context.Context, tx pgx.Tx, action demo.LoadAction) ([]coreSchema, error) {
+	if action == demo.ResetAndLoad {
+		if err := lockMarker(ctx, tx); err != nil {
+			return nil, err
+		}
+	}
 	var out []coreSchema
 	for _, s := range coreSchemas() {
 		var exists bool
@@ -65,16 +87,20 @@ func coreSchemasToMigrate(ctx context.Context, tx pgx.Tx, action demo.LoadAction
 	return out, nil
 }
 
-// dropAll drops the demo's data (resetSQL), and leaves the core's schemas
-// that the database had bare: whatever becomes of this loader, the next one then knows
-// that a core uses them.
-func dropAll(ctx context.Context, tx pgx.Tx, had []coreSchema) error {
-	// The simulated broker of a running core locks the marker's row before its own tables, so
-	// the reset locks the marker first too: the other way round, each could wait for the other.
-	// It takes the whole table, since writing the marker may change that.
+// lockMarker locks the marker for a reset. The simulated broker of a running core locks the
+// marker's row before its own tables, so the reset locks the marker first too: the other way round,
+// each could wait for the other. It takes the whole table, since writing the marker may change that.
+func lockMarker(ctx context.Context, tx pgx.Tx) error {
 	if _, err := tx.Exec(ctx, "LOCK TABLE demo.marker IN ACCESS EXCLUSIVE MODE"); err != nil {
 		return fmt.Errorf("locking the demo marker: %w", err)
 	}
+	return nil
+}
+
+// dropAll drops the demo's data (resetSQL), with the marker locked (lockMarker), and leaves the core's schemas
+// that the database had bare: whatever becomes of this loader, the next one then knows
+// that a core uses them.
+func dropAll(ctx context.Context, tx pgx.Tx, had []coreSchema) error {
 	if _, err := tx.Exec(ctx, resetSQL); err != nil {
 		return fmt.Errorf("resetting the demo database: %w", err)
 	}

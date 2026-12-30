@@ -1742,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-debeb9b930a4
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-testaresetfindsaschemamadewhileitwaits
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:28:44.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1804e80b5e28
