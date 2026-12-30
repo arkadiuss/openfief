@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-127c296204ee
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:20:32.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-402721d8a3a9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:20:32.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30b6af09ed3c

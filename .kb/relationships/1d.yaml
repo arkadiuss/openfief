@@ -2218,3 +2218,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e2e364d7a8b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:08:28.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db47d165a869
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:08:28.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12206899eb0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-getceremonyid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:52.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa0bc9e0931f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-getceremonyid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:52.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91397aca1091
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:31:15.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9bf7aa0fb52
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:31:15.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17ae977fdd5e

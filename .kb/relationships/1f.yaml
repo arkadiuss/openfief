@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba02d6577113
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-sleeveids
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:29.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e322b39f0f8

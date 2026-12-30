@@ -28,6 +28,7 @@ syntax = "proto3";
 
 package openfief.views.v1;
 
+import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 import "openfief/views/v1/read_service.proto";
 
@@ -338,6 +339,36 @@ message Fief {
   // a new approval.
   string agent_image = 28;
   google.protobuf.Timestamp agent_image_since = 29;
+  // The rules that hold (D-240, D-242), and which of the fief's rule sets they
+  // are, counted from 1. A change of the rules names the one the owner saw. Only
+  // GetFief gives them; unset while the fief has none or is over.
+  FiefRules rules = 30;
+  int32 rules_version = 31;
+  // Whether its account has a trading connection, so that OpenFief can place its
+  // orders (D-269). Only GetFief says it.
+  bool connected = 32;
+}
+
+// FiefRules bound what a fief's agent may do (D-240, D-242).
+message FiefRules {
+  // The instruments the agent may buy, each its ISIN and the symbol of one
+  // listing. What the fief holds may be sold also when it isn't among them.
+  repeated Instrument instruments = 1;
+  bool may_buy = 2;
+  bool may_sell = 3;
+  // The most one buy may be worth, in the lease's currency.
+  Money largest_buy = 4;
+  // The first moment the agent's orders are no longer taken.
+  google.protobuf.Timestamp expires_at = 5;
+  // How far from the latest quote a limit price may be, in percent of it: above
+  // 0 and under 100 (D-243).
+  string band_percent = 6;
+  // How many orders the agent may send in the window.
+  int32 max_orders = 7;
+  google.protobuf.Duration window = 8;
+  // The lowest average daily turnover of an instrument, in the lease's currency;
+  // zero switches the rule off (D-273).
+  Money min_turnover = 9;
 }
 
 // FiefDisputedPrice is the price of an instrument on a day, as 2026-03-02.

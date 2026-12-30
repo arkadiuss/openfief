@@ -1707,3 +1707,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74febbfb638b
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-close
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:09:10.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d87041f331b1
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-close
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:09:10.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ebf73aacb2b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-changefiefsettings
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:43:46.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-572f2125733a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-changefiefsettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:43:46.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0056ce832748

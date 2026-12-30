@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d8491627c91
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-getname
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:46:36.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0f1cc51c86d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-getname
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:46:36.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79155c662c79

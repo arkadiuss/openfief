@@ -1595,3 +1595,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4455b4539a53
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:39:21.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9496ffec0a0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:39:21.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50e45a3b6386
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-getsuspended
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:11:37.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2549d987d09
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-getsuspended
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:11:37.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe13aa74e977
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getmaysell
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:36:53.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2df4b6744781
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getmaysell
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:36:53.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f13bec58570d

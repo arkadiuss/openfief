@@ -1504,3 +1504,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cceadf6da0af
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testonlyaninstalledagentisoffered
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:06:22.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d17c22532b89
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-changesettings
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:19:32.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0880cbc97fe5
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-changesettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:19:32.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-646aeaa15681
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-changefiefmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:39:38.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f164068bbccb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-changefiefmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:39:38.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f36deb776973

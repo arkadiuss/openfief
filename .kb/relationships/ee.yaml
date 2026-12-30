@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b980ea423a2e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:41:20.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3bd06f78d32
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:41:20.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2522295a58c6

@@ -1721,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc179b11ca90
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-fiefcash-held
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:00:50.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f45c1a0004a0
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-fiefcash-held
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:00:50.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f37f8ee5fee8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:03:01.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96dd58824952
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:03:01.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07bbe2da4d24

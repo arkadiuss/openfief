@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2624839a89e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:12:02.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a6e622bddc
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:12:02.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d601163f60d5

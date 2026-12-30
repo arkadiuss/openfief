@@ -1896,3 +1896,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2917cdadf328
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getdrawdownlimitpercent
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:23:03.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84a7b3c2148b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getdrawdownlimitpercent
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:23:03.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62543785223a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-changefieflease
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:42:49.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e56d45a6487d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-changefieflease
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:42:49.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-857dab46e45d

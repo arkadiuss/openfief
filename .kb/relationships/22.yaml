@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faad7743fb97
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:09:12.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1465fabe3ed0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:09:12.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e33be0975c93

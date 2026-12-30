@@ -64,7 +64,8 @@ type step struct {
 	// owner's approval of it.
 	event    string
 	approval fiefs.Approval
-	// session is the owner's session behind a revoke or a settling.
+	// session is the owner's session behind a revoke, a settling, or a change of the fief that
+	// needs no approval.
 	session fiefsapp.OwnerSessionID
 	// by is who made the change, when no session of the owner's did, and swept are the
 	// intents that stopping the fief released, which the core did.

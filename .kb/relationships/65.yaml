@@ -1756,3 +1756,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9e7e316c1d1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:52:47.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a737d45214b7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:52:47.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-243687b4b752
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaseresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:09:30.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53ed729b7d75
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaseresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:09:30.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13148a38634a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:10:36.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ffbbe70b891
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:10:36.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-075c595fce8d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getlargestbuy
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:37:04.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da598ec6c6a1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getlargestbuy
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:37:04.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdb07565183d

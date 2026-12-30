@@ -1847,3 +1847,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-160c103eacb7
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-tightensettings
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:38.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f823f9720009
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-tightensettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:38.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf659893d568
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:43:44.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60b31a394a64
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:43:44.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-224191af658f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-getdrawdownlimitpercent
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:51:36.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b990ef473112
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-getdrawdownlimitpercent
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:51:36.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7435c98cd139
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:54:44.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a18c83d8df
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:54:44.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7af95da20cf3

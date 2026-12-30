@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ee3bb1cd456
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-proposefief
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:29:29.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5925236e744
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-proposefief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:29:29.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01fc850dece1

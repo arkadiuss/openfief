@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6f70bd1d9d4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:08:36.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1538c3801d28
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:08:36.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b588576acf15

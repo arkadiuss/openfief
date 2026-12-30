@@ -1511,3 +1511,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fe419691808
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testfreeforanewfief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:09.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-823e2ae9b0b1
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-withoutaccount-accounts
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:59.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6430247516be
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangerefusals
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:33:55.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc983c10e6a3
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangerefusals
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:33:55.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d0f3c9d9028
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:46:00.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c1c8e6342d9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:46:00.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-317df10db69d

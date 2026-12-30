@@ -1763,3 +1763,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ac5afd11ffb
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-beginrevocation
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:08:52.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11fac222232a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-beginrevocation
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:08:52.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e48bd55101bf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:03:53.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4043c9df31cd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:03:53.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6fe25b77816
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:11:53.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16cb222be5e3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:11:53.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7945a008b4d

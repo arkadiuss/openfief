@@ -1882,3 +1882,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5afd62e59df5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:06:31.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b929b033afe
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:06:31.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d086463bdbed
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-core
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:16:20.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42df51821a0d
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-core
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:16:20.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fffd593e695f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getsleeves
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:43:18.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3669cdf9d1a6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getsleeves
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:43:18.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c694ad49227
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:17:52.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49870160f91c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:17:52.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cee2f7787f8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:27.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d31de8d550b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:27.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6007e8990602

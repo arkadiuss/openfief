@@ -1917,3 +1917,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-924c9ac18690
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:02:08.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e200010c2906
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:02:08.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b66cf6ae30c9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-getendedorders
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:11:28.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eac9c44aea5f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-getendedorders
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:11:28.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dc35ac2d6af
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:26:23.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8faaf4058d01
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:26:23.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93b7ba1212eb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-beginfiefrevocation
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:40:22.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54e2c84c1b12
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-beginfiefrevocation
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:40:22.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8336dfdcb0fd

@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cdb5875dbcca
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-testwhatafiefcanbeissaid
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:28:10.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f62c9694e8d4

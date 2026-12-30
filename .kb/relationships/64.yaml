@@ -2008,3 +2008,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-271e50ee1f20
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changecall
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:26:08.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48fa40384d92
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-getseenversion
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:16:06.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cca3a75e4ce4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-getseenversion
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:16:06.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bfb6f540e8b

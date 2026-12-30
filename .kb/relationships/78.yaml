@@ -1994,3 +1994,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a1d7a674fb2
+  - type: verified_by
+    from: SCEN-views-owner-changes-fiefs
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T10:55:00.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d35dc8279b3f
+  - type: verified_by
+    from: SCEN-views-owner-changes-fiefs
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T10:55:00.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8462212eb85
+  - type: verified_by
+    from: SCEN-views-owner-changes-fiefs
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T10:55:01.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe5e072cf05
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-changelease
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:22:16.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfcfe149208c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:47:03.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb1270964f2c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:47:03.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff1ada53519e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:26:13.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b324298af95
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:26:13.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-085958b608dd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getbandpercent
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:37:26.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be3803d9676
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getbandpercent
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:37:26.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1044c6c7423b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-revokefief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:44:16.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08b25db02992
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-revokefief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:44:16.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-134c2b7fa833

@@ -1847,3 +1847,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2feea849f7b
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-withrules
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:12:29.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e833b8f06ec
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-withrules
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:12:29.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e56ff5f9aaf0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:45:49.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80c0f9d58011
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:45:49.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bfec7af71a6

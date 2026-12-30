@@ -1770,3 +1770,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b4e0ab61075
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-revoke
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:23:38.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd4af193363
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:02:48.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbce67a14073
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:02:48.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a71f792138ac
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:29:29.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e9e5d6e0a98
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:29:29.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-280fcb30d57a

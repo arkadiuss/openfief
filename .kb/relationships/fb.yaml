@@ -1980,3 +1980,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d496de774fe1
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-askreapproval
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:23:11.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f084be2f27
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-getreason
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:33:46.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98048ab5ecf5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-getreason
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:33:46.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc3f20fa7647

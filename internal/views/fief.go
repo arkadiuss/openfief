@@ -75,6 +75,12 @@ type Fief struct {
 	// only a fief read alone has them, while it is leased.
 	AgentImage      string
 	AgentImageSince time.Time
+	// Rules are the rules that hold and RulesVersion which of the fief's rule sets they are, nil
+	// and 0 while it has none; Connected is whether its account has a trading connection. Only a
+	// fief read alone has them.
+	Rules        *FiefRules
+	RulesVersion int
+	Connected    bool
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
 	// voided; empty otherwise.

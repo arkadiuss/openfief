@@ -1889,3 +1889,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-822d85f420fd
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changelease
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:08:05.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-532f8a40830d
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changelease
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:08:05.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86fce0f96cdb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-type
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:39:31.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73d24bd84114
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-type
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:39:31.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e27336cca92
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:12:54.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f775d996876d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:12:54.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cee993cbcfd

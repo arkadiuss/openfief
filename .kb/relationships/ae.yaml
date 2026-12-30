@@ -1924,3 +1924,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cbc25b1b84e
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-close
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:23:53.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f4d9f3a5ce7
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-rulesof
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:36:48.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45ed1ade2ff9
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-rulesof
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:36:48.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad98521c7dc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:14:13.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4bf640d7f56
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:14:13.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d4ab3b40dc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:23:46.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a03ae4ade2a0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:23:46.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66cd9478baf4

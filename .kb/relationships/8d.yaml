@@ -1826,3 +1826,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d89dfcc313
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-lowermode
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:17.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee2e90ee2267
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-lowermode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:17.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d54e002c6a3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:31:05.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-429aa3719368
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:31:05.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c59631ecbc6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-closefief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:40:45.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4443686e7d19
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-closefief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:40:45.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca3928cd2f72

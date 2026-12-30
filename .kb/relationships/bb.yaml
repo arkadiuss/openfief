@@ -1812,3 +1812,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d3f26c3a194
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changemode-x
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:28.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb637743527a
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changemode-x
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:28.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd57574aeeee
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:13:15.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33d1dc1c5fd8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:13:15.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f91a64bc8b49

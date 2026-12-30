@@ -1623,3 +1623,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78d5254249b3
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-session
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:21.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c47d3c3d3749
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-session
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:20:21.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04ffd7244042
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:14:54.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14abd0451428
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:14:54.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c33ae862511
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-getexpiresat
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:27:33.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fb0c17279fa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-getexpiresat
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:27:33.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-149f8fe0857f

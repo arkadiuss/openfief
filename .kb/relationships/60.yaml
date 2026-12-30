@@ -1903,3 +1903,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e083156b65e0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:45:07.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f8c9cc3ac6d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:45:07.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de476a65d131
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:57:44.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1077a06be45e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:57:44.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9553934ac056
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:20:01.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1a8f38c5f81
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:20:01.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d3763db523
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:35.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97189bfeab0c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:35.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b970264c9ae3

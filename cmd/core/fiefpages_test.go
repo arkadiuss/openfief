@@ -123,11 +123,16 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			// them. The fee paid is a loss, not a cost.
 			Reserved: zloty(t, "502"), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1"), Shortfall: zloty(t, "1"), Total: zloty(t, "1504"), Left: zloty(t, "3496"),
 		},
-		Value:        &views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall},
-		Latest:       &views.FiefLatestValue{FiefValue: views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall}},
-		Thesis:       views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2},
-		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
-		Tradable:     []views.FiefTradable{{Instrument: f.in}},
+		Value:    &views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall},
+		Latest:   &views.FiefLatestValue{FiefValue: views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall}},
+		Thesis:   views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2},
+		Holdings: []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
+		Tradable: []views.FiefTradable{{Instrument: f.in}},
+		Rules: &views.FiefRules{
+			Instruments: []ledger.Instrument{f.in}, MayBuy: true, MaySell: true, LargestBuy: zloty(t, "2000"), Expires: f.at.Add(30 * 24 * time.Hour),
+			BandPercent: kernel.NewDecimal(10, 0), MaxOrders: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
+		},
+		RulesVersion: 1, Connected: true,
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 		AgentImage:   "registry.example/agent-1:1", AgentImageSince: f.at,
 	}

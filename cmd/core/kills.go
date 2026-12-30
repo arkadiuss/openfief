@@ -53,8 +53,7 @@ type killSwitch struct {
 	// off goes on with the kills while trading is off, nil while the gateway does.
 	off    *executionapp.KillsOnly
 	owners *ownerSessions
-	// asking puts clearing a kill before the owner. Nothing sets it yet: the core serves no
-	// approval that clears a kill.
+	// asking puts clearing a kill before the owner, nil while the core serves no approval of it.
 	asking interface {
 		AskKillClear(ctx context.Context, owner fiefsapp.OwnerSessionID, scope fiefsapp.Scope, seen fiefsapp.KillID) (fiefsapp.RequestID, error)
 	}
@@ -78,6 +77,9 @@ func newKillSwitch(pool *pgxpool.Pool, cfg *serveConfig, auth *identityapp.Auth,
 	}
 	if t != nil {
 		out.killer, out.connections = t.gateway, t.connections
+		if t.asking != nil {
+			out.asking = t.asking
+		}
 		return out, nil
 	}
 	asked, err := newApprovals(pool, nil, nil, now)

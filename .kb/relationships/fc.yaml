@@ -1707,3 +1707,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8ff530a830f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testlessholdsatonceandmoreisaskedfor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:03:47.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdee1d007db6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:01:38.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bba3f0c77cc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:01:38.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e7f57352e6e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:22:23.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8743c39f7b6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:22:23.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7e528a1a1dd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-changefiefrules
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:39:50.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bfd79e9d505
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-changefiefrules
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:39:50.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ae0fa406897

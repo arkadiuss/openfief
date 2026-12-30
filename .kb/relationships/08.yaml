@@ -1980,3 +1980,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50e87912eabe
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:05:47.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fb475446d08
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:05:47.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05c1f5f3f08a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-getoptionsjson
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:27:25.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fc31eef383b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-getoptionsjson
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:27:25.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a27bb7e1fed9

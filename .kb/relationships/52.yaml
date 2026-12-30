@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9203714075a1
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-revoke
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:03.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed6c007058a2
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-revoke
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:20:03.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-235b99d5e033

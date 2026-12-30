@@ -1784,3 +1784,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c98f93d65ca9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:41:06.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c0a66d8823
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:41:06.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2e6d419c1ca
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:06:10.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31549ed68780
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:06:10.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96eca32ef1c6

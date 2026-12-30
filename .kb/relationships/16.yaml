@@ -1819,3 +1819,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ca123d90a41
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-caller
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:15:40.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e936259e69c
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-caller
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:15:40.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66bc416ef993
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-askfiefapproval
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:29:44.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14a368bf0302
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-askfiefapproval
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:29:44.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f55ace026ad4

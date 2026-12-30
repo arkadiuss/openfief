@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-25924538b837
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getmaybuy
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:36:42.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28716f111e2c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getmaybuy
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:36:42.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07eab6d00af8

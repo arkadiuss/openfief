@@ -1812,3 +1812,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b487d53e379c
+  - type: covered_by
+    from: SYM-m1-views-fiefchange-fiefsettings
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:37:16.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54d3a0e1dbf7
+  - type: implements
+    from: SYM-m1-views-fiefchange-fiefsettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:37:16.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b59aacb0e4ce
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:22:48.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c45f56ea3ed
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:22:48.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a570f194cb6a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-rejectfief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:42:14.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e36d08e56bb4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-rejectfief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:42:14.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c4a4c65f582

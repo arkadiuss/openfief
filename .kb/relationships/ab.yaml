@@ -1882,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0e7be2992c3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-getceremonyid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:27:16.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1bf6f189657
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-getceremonyid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:27:16.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0715027565e

@@ -154,8 +154,9 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if err != nil || out.Unreadable || out.Over() {
 		return out, err
 	}
-	if out.Tradable, err = p.tradable(ctx, listed.ID); err != nil {
-		return views.Fief{}, err
+	out.Connected = p.connections.has(out.Account)
+	if failed := p.withRules(ctx, listed.ID, &out); failed != nil {
+		return views.Fief{}, failed
 	}
 	of, err := p.fiefs.AccessOf(ctx, listed.ID)
 	if err != nil {
@@ -294,21 +295,27 @@ func (p *fiefPages) order(ctx context.Context, id execution.IntentID) (views.Fie
 	return orderView(&placed), nil
 }
 
-// tradable returns the instruments the fief id may trade and whether each has a price. A
+// withRules gives out the rules of the fief id that hold, and the instruments it may trade by them. A
 // rule set that can't be read gives none: its fief still shows.
-func (p *fiefPages) tradable(ctx context.Context, id fiefs.ID) ([]views.FiefTradable, error) {
+func (p *fiefPages) withRules(ctx context.Context, id fiefs.ID, out *views.Fief) error {
 	set, err := p.fiefs.RuleSet(ctx, id)
 	switch {
 	case errors.Is(err, fiefsapp.ErrNoRuleSet) || (err == nil && set.Voided):
-		return nil, nil
+		return nil
 	case errors.Is(err, fiefsapp.ErrCorrupt):
 		p.log.LogAttrs(ctx, slog.LevelError, "a fief's rule set can't be read", slog.String("error", kernel.LogSafe(err, fiefsapp.ErrCorrupt)))
-		return nil, nil
+		return nil
 	case err != nil:
-		return nil, err //nolint:wrapcheck // the store says what it did
+		return err //nolint:wrapcheck // the store says what it did
 	}
+	out.Rules, out.RulesVersion = rulesView(&set.Rules), set.Version
+	out.Tradable, err = p.tradable(ctx, out.Rules.Instruments)
+	return err
+}
+
+// tradable says of each of the instruments whether it has a price.
+func (p *fiefPages) tradable(ctx context.Context, instruments []ledger.Instrument) ([]views.FiefTradable, error) {
 	today := p.today()
-	instruments := set.Rules.Spec().Instruments
 	out := make([]views.FiefTradable, 0, len(instruments))
 	for _, in := range instruments {
 		priced, err := p.closes.HasCloseBetween(ctx, in, today.AddDays(-tradablePriceDays), today)

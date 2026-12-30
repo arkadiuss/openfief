@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23727e558789
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-getfree
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:49:00.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f643dec4e52
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-getfree
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:49:01.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47e3848aacb2

@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ad33deda2fc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:55:21.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-511c71e4bc4e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:55:21.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c42c693dd574

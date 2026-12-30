@@ -281,7 +281,7 @@ func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, 
 	)
 	err := s.store.InTx(ctx, func(ctx context.Context) error {
 		for _, id := range ids {
-			switch err := s.voidApproval(ctx, id, fiefs.VoidingPasskeyRemoved); {
+			switch err := s.voidApproval(ctx, id, fiefs.VoidingPasskeyRemoved, ""); {
 			case err == nil:
 				voided = append(voided, id)
 			case !errors.Is(err, fiefs.ErrTransition):
@@ -366,10 +366,11 @@ func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fi
 	return s.backed(ctx, next)
 }
 
-// voidApproval voids the approval of one fief for the cause why.
-func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID, why fiefs.Voiding) error {
+// voidApproval voids the approval of one fief for the cause why, by the owner in their session, or by
+// the core when there is none.
+func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID, why fiefs.Voiding, session OwnerSessionID) error {
 	return s.inTx(ctx, fiefs.EventVoidApproval, func(ctx context.Context) error {
-		e := &Event{Kind: "fief." + string(fiefs.EventVoidApproval), Voiding: why}
+		e := &Event{Kind: "fief." + string(fiefs.EventVoidApproval), Voiding: why, Session: session}
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := r.Fief.VoidApproval(why)
 			return next, nil, err //nolint:wrapcheck // the caller says which change failed

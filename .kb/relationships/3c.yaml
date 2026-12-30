@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-303d5824cd0f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testclosingafief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:04:38.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c2b7246f7e6
