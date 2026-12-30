@@ -101,20 +101,30 @@ func (s *Store) NotStarted(ctx context.Context, before time.Time) ([]app.NotStar
 	return out, nil
 }
 
-// FeesPastReserved reads the orders by the breaches of their fills. A fief books an execution
-// ID once, so a breach has one booking.
+// FeesPastReserved reads the orders with a fill whose fee took it past its reservation.
 func (s *Store) FeesPastReserved(ctx context.Context) ([]app.FeesPastReserved, error) {
+	return s.ordersWith(ctx, fiefs.BreachFeePastReservation)
+}
+
+// FeesPastRule reads the orders with a fill whose fee the owner's rule doesn't explain.
+func (s *Store) FeesPastRule(ctx context.Context) ([]app.FeesPastReserved, error) {
+	return s.ordersWith(ctx, fiefs.BreachPastFeeRule)
+}
+
+// ordersWith reads the orders by the breaches of their fills. A fief books an execution
+// ID once, so a breach has one booking.
+func (s *Store) ordersWith(ctx context.Context, kind fiefs.Breach) ([]app.FeesPastReserved, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT k.account_id, k.fief_id, r.reservation_id, r.side = 'sell', r.symbol
 		FROM fiefs.breach b JOIN fiefs.booking k USING (fief_id, execution_id) JOIN fiefs.reservation r USING (reservation_id)
 		WHERE b.kind = $1
-		GROUP BY k.account_id, k.fief_id, r.reservation_id ORDER BY min(b.raised_at), r.reservation_id`, fiefs.BreachFeePastReservation)
+		GROUP BY k.account_id, k.fief_id, r.reservation_id ORDER BY min(b.raised_at), r.reservation_id`, kind)
 	if err != nil {
-		return nil, fmt.Errorf("listing the orders with fees past their reservations: %w", err)
+		return nil, fmt.Errorf("listing the orders with a breach: %w", err)
 	}
 	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.FeesPastReserved])
 	if err != nil {
-		return nil, fmt.Errorf("listing the orders with fees past their reservations: %w", err)
+		return nil, fmt.Errorf("listing the orders with a breach: %w", err)
 	}
 	return out, nil
 }

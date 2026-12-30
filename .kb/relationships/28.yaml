@@ -1917,3 +1917,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-291620977a40
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:01:55.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-120cb91c6cbc
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:01:55.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e83d5ae1ad2
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:01:55.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4edf85eeea73

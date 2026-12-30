@@ -1777,3 +1777,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44c06699b4f4
+  - type: executable_for
+    from: SYM-feerule-fiefs-orderfee-test-byowner-setbyowner
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:06:35.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b128fea5af0
+  - type: executable_for
+    from: SYM-feerule-fiefs-orderfee-test-testsettlingbytheownersrule
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:07:15.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f171c25ea15
+  - type: implements
+    from: SYM-feerule-fiefs-postgres-needsowner-store-feespastrule
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2026-12-30T11:07:38.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-becd8f62b697
+  - type: covered_by
+    from: SYM-feerule-fiefs-postgres-needsowner-store-feespastrule
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:07:38.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2950bd0f2a4
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersfees
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:16:01.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6faed2395a0a
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersfees
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:16:01.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2aa017b7f7e
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersfees
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:16:01.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c868e16742fc

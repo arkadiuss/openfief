@@ -1581,13 +1581,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee159cecb727
-  - type: implements
-    from: SYM-m1-execution-order-fill
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:02:13.910Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bd267c2f1c17
   - type: covered_by
     from: SYM-honest-fiefs-app-worth-disputedin
     to: TEST-core-fief-waiting
@@ -1700,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61dcf9231d17
+  - type: implements
+    from: SYM-m1-execution-order-fill
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:49:48.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec43bfe233f1

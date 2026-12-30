@@ -7,6 +7,7 @@ const (
 	KindDirectTrade          = "direct-trade"
 	KindOutsideFiefFill      = "fill-outside-fief"
 	KindFeesPastReserved     = "fees-past-reserved"
+	KindFeesPastRule         = "fees-past-rule"
 	KindSaleUnsold           = "sale-unsold"
 	KindFiefSuspended        = "fief-suspended"
 	KindOrderUnaccounted     = "order-unaccounted"
@@ -36,6 +37,7 @@ func tradingTitles() map[string]string {
 		KindDirectTrade:          "Somebody traded directly at your broker",
 		KindOutsideFiefFill:      "An order filled after its fief had ended",
 		KindFeesPastReserved:     "An order's fees came to more than was reserved",
+		KindFeesPastRule:         "A fee is above the account's fee rule",
 		KindSaleUnsold:           "Your sale for a fief left units unsold",
 		KindFiefSuspended:        "A fief is suspended",
 		KindOrderUnaccounted:     "Nobody can say what became of an order",

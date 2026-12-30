@@ -1708,13 +1708,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9580fb49d79d
   - type: implements
-    from: SYM-m1-fiefs-fill-booking
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:03:55.827Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a81dee047324
-  - type: implements
     from: SYM-m1-execution-app-replacedagent-budgetledger-endreplaced
     to: REQ-execution-orders-of-lost-install
     created_at: 2026-12-27T01:34:20.495Z
@@ -1756,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f249c3b61e1
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:46:52.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12c93ba695d

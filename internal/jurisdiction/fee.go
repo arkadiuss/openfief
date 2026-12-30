@@ -25,8 +25,9 @@ const FeeRulePlaces = 2
 // FeeRule is how an account's broker charges a sale (D-78): Rate of the
 // value sold, at least Minimum, plus ConversionRate of the value for an
 // instrument in a foreign currency, which the sale's proceeds are converted
-// from. Rates are fractions: 0.29% is 0.0029. The zero rule, which every
-// account has until the owner sets one, charges nothing.
+// from. Rates are fractions: 0.29% is 0.0029. The zero rule charges nothing.
+// An account whose rule the owner never set is valued with it too, but a fief
+// there isn't approved (D-291), so a store says whether a rule is set.
 type FeeRule struct {
 	Rate           kernel.Decimal
 	Minimum        kernel.Money
@@ -82,4 +83,20 @@ func (r *FeeRule) SaleCost(gross, minimum kernel.Money, foreign bool) (kernel.Mo
 		return kernel.Money{}, fmt.Errorf("sale cost: %w", err)
 	}
 	return kernel.NewMoney(cost, gross.Currency()), nil
+}
+
+// In fails with ErrFeeCurrency unless r can charge a value in the currency: its minimum, if it
+// has one, is in it.
+func (r *FeeRule) In(currency kernel.Currency) error {
+	if !r.Minimum.IsZero() && !r.Minimum.Currency().Equal(currency) {
+		return fmt.Errorf("%w: %s, not %s", ErrFeeCurrency, r.Minimum, currency)
+	}
+	return nil
+}
+
+// OrderFee returns what executing an order worth notional costs under r, a buy or a sale (D-291):
+// SaleCost with the rule's own minimum, which has to be in notional's currency, since the rate the
+// broker would convert it at isn't known.
+func (r *FeeRule) OrderFee(notional kernel.Money, foreign bool) (kernel.Money, error) {
+	return r.SaleCost(notional, r.Minimum, foreign)
 }

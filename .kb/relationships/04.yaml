@@ -1756,3 +1756,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-748394787f74
+  - type: implements
+    from: SYM-feerule-attention-app-trading-saypastrule
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2026-12-30T11:04:25.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31aaa1e19283
+  - type: covered_by
+    from: SYM-feerule-attention-app-trading-saypastrule
+    to: TEST-attention-app-trading
+    created_at: 2026-12-30T11:04:26.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43fe01cf1673
+  - type: covered_by
+    from: SYM-feerule-attention-app-trading-saypastrule
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:04:26.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06f4d4d127d
+  - type: implements
+    from: SYM-feerule-jurisdiction-fee-feerule-orderfee
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:08:36.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a430bb2bc727
+  - type: covered_by
+    from: SYM-feerule-jurisdiction-fee-feerule-orderfee
+    to: TEST-jurisdiction-order-fee
+    created_at: 2026-12-30T11:08:36.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-102db6b9100e

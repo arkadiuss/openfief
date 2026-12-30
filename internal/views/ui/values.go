@@ -113,10 +113,14 @@ func isZero(s string) bool {
 
 // feeRule describes an account's sale fee rule (D-78) with its minimum in
 // the format: "0.29%, at least 5,00 PLN, plus 0.5% to convert a foreign
-// currency", or that it is zero, as it is until the owner sets it.
+// currency". One that charges nothing isn't one that was never set, nil: a
+// fief may need it set (D-291).
 func (f numberFormat) feeRule(r *viewsv1.FeeRule) string {
 	if isZero(r.GetRate()) && isZero(r.GetMinimum().GetAmount()) && isZero(r.GetConversionRate()) {
-		return "none set, so sales cost nothing"
+		if r == nil {
+			return "none set, so sales are taken to cost nothing"
+		}
+		return "nothing is charged"
 	}
 	out := cmp.Or(percent(r.GetRate()), "0%")
 	if !isZero(r.GetMinimum().GetAmount()) {

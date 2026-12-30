@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a473fae028e5
+  - type: executable_for
+    from: SYM-feerule-ingest-connectapi-accounts-test-testaccountservicezerofeerule
+    to: TEST-ingest-fee-rule-set
+    created_at: 2026-12-30T11:08:03.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62176503da20
+  - type: supersedes
+    from: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-fees-alone
+    to: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
+    created_at: 2026-12-30T11:43:10.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8a8f72c5e58
+  - type: specified_by
+    from: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-fees-alone
+    to: SCEN-fiefs-fee-breach-one-rule
+    created_at: 2026-12-30T11:43:10.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0b17d69842

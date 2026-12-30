@@ -772,7 +772,7 @@ func TestSuspensionFor(t *testing.T) {
 }
 
 // TestEveryBreachHasACause checks that every breach of the closed set calls
-// for a cause of a suspension, but for fee_past_reservation, which suspends nothing, and is valid, as Breach.Cause's exhaustive
+// for a cause of a suspension, but for fee_past_reservation and past_fee_rule, which suspend nothing, and is valid, as Breach.Cause's exhaustive
 // switch makes the linter check for a new one, and that only stored data
 // falls back: StoredCause reads an unknown kind as a reconciliation mismatch,
 // while Breach.Cause gives it none.
@@ -787,6 +787,7 @@ func TestEveryBreachHasACause(t *testing.T) {
 		fiefs.BreachPastHoldings:       fiefs.SuspensionReconciliation,
 		fiefs.BreachPastFeeSchedule:    fiefs.SuspensionReconciliation,
 		fiefs.BreachFeeNotChecked:      fiefs.SuspensionReconciliation,
+		fiefs.BreachPastFeeRule:        "",
 	}
 	if len(fiefs.Breaches()) != len(want) {
 		t.Errorf("Breaches() = %v; want the %d of this test", fiefs.Breaches(), len(want))

@@ -1980,13 +1980,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85a0e8121a98
-  - type: implements
-    from: SYM-m1-execution-order-fill-cost
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:02:26.064Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-edf1b3da61ad
   - type: executable_for
     from: SYM-honest-cmd-core-fiefwaiting-test-handfixture-byhand
     to: TEST-core-fief-waiting
@@ -2141,3 +2134,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-218726665e6e
+  - type: implements
+    from: SYM-m1-execution-order-fill-cost
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:46:27.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1f060b8f5ee

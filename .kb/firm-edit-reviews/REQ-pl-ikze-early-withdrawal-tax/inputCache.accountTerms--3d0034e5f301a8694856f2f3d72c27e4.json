@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-pl-ikze-early-withdrawal-tax",
+  "sourceFile": "internal/valuation/app/revalue.go",
+  "symbol": "inputCache.accountTerms",
+  "verdict": "keeps",
+  "note": "The wrapper and the settings behind the tax are read as before; the code only ignores whether the fee rule was set.",
+  "statementHash": "sha256:2cb31cdc60be1bb8daff431ee6618407ad0a3d1fe8e7873b4dbb9479021a1410",
+  "codeHash": "sha256:dac6dd08d1837cc2174a5ae592cd464cbada0f3f119e3586c04d865de02d62fe",
+  "startLine": 228,
+  "endLine": 245,
+  "recordedAt": "2026-12-30T11:42:10.670Z"
+}

@@ -30,6 +30,9 @@ type Fiefs struct {
 	// installs says which install an approval leases a fief to; without it none is approved.
 	installs AgentInstalls
 	evals    AgentEvals
+	// feeRules say what the broker of an account without a trading connection charges; without
+	// it no fief is approved there.
+	feeRules FeeRules
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
@@ -167,6 +170,9 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 		if asked.Account != "" {
 			on, err := s.choose(ctx, r.Sleeve, asked.Account, asked.Mode)
 			if err != nil {
+				return fiefs.Fief{}, nil, err
+			}
+			if err := s.feesKnown(ctx, &on, r.Fief.Budget.Lease().Currency()); err != nil {
 				return fiefs.Fief{}, nil, err
 			}
 			asked.Connection, d.Connection = on.Connection, on.Connection

@@ -249,7 +249,8 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
 	signed := d.approvals.fiefs
 	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
-	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).
+	rules := &ownersRules{store: market.prices, home: jurisdictionPack().ReportingCurrency()}
+	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithFeeRules(rules).
 		WithAgentEvals(agentEvals{scripted: d.scripted, connections: connections}).WithAgentSwitch(gate)
 	wakes, err := newAgentWakes(d, f, market, gate)
 	if err != nil {
@@ -257,7 +258,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	}
 	told.wakes = wakes
 	l := executionapp.New(store, intents, &tradingSources{
-		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
+		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections, rules: rules},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
 		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)}, followedVersions: d.access.fiefs,
 	}, f, signed, outbox)

@@ -114,7 +114,7 @@ func newPlacedFixture(t *testing.T) *placedFixture {
 	intents := executionpg.New(joined(f.pool))
 	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1"}}}
 	f.access = fiefAccess{store: f.store, theses: thesispg.New(joined(f.pool)), agents: f.agents, log: quiet()}
-	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access).WithAgentEvals(f.sources)
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access).WithAgentEvals(f.sources).WithFeeRules(f.sources)
 	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.sources, placing)
 	f.az = authorization{syncer: spicedb.NewSyncer(f.model)}
 	return f

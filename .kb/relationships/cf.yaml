@@ -2155,3 +2155,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c95fb794e06b
+  - type: implements
+    from: SYM-feerule-fiefs-app-feerule-fiefs-withfeerules
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:04:59.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70328240db7
+  - type: covered_by
+    from: SYM-feerule-fiefs-app-feerule-fiefs-withfeerules
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:04:59.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-533654f40e88

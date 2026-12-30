@@ -78,11 +78,14 @@ func pbSleeve(s *portfolio.Sleeve) *viewsv1.Sleeve {
 func pbAccount(a *ledger.Account, terms *app.AccountTerms, settings *app.AccountSettings) *viewsv1.Account {
 	out := &viewsv1.Account{
 		Id: string(a.ID), Institution: a.Institution, Name: a.Name, Sleeve: string(settings.Sleeve),
-		TaxWrapper: string(terms.Wrapper), FeeRule: pbFeeRule(&terms.Fee), BondPayout: pbPayout(settings.Payout.Payout),
+		TaxWrapper: string(terms.Wrapper), BondPayout: pbPayout(settings.Payout.Payout),
 		OpenedOnSeedingDay: a.OpenedOnSeedingDay,
 	}
 	if since := settings.Payout.Since; !since.IsZero() {
 		out.BondPayoutSince = since.String()
+	}
+	if terms.Fee != nil {
+		out.FeeRule = pbFeeRule(terms.Fee)
 	}
 	out.AccountForm = string(terms.Form)
 	if terms.EarlierPayments != nil {

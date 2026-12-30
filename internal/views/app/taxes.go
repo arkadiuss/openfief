@@ -250,7 +250,7 @@ func (v *Views) taxedAccount(ctx context.Context, account ledger.AccountID, to k
 	if err != nil {
 		return views.TaxedAccount{}, fmt.Errorf("sales of %s: %w", account, err)
 	}
-	acct := valuation.AccountTerms{Pack: v.pack, Wrapper: terms.Wrapper, Fee: terms.Fee}
+	acct := valuation.AccountTerms{Pack: v.pack, Wrapper: terms.Wrapper}
 	gains, missing, err := acct.RealizedGains(sales, rates)
 	if err != nil {
 		return views.TaxedAccount{}, fmt.Errorf("realized gains of %s: %w", account, err)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-account-tax-wrapper",
+  "sourceFile": "internal/views/app/values.go",
+  "symbol": "AccountTerms",
+  "verdict": "keeps",
+  "note": "The tax wrapper and its default are read and checked as before; only the fee rule can now be not set.",
+  "statementHash": "sha256:37c2d37f15f2305e8c93c36981f263c9dc0659f48d7efa46cc76ee219935ae10",
+  "codeHash": "sha256:52ff99d23b964f451c76dce68aec9b9afe89d6eee3eb5c544b7beb0edb3e5db7",
+  "startLine": 51,
+  "endLine": 60,
+  "recordedAt": "2026-12-30T11:42:02.558Z"
+}

@@ -140,11 +140,14 @@ func (s *accountService) RemapBrokerAccount(ctx context.Context, req *connect.Re
 func pbAccount(a *app.AccountEntry) *ingestv1.Account {
 	out := &ingestv1.Account{
 		Id: string(a.ID), Institution: a.Institution, Name: a.Name, Sleeve: string(a.Sleeve),
-		TaxWrapper: string(a.Wrapper), FeeRule: pbFeeRule(&a.Fee), BondPayout: pbPayout(a.Payout.Payout),
+		TaxWrapper: string(a.Wrapper), BondPayout: pbPayout(a.Payout.Payout),
 		OpenedOnSeedingDay: a.OpenedOnSeedingDay,
 	}
 	if since := a.Payout.Since; !since.IsZero() {
 		out.BondPayoutSince = since.String()
+	}
+	if a.Fee != nil {
+		out.FeeRule = pbFeeRule(a.Fee)
 	}
 	out.AccountForm = string(a.Form)
 	if a.EarlierPayments != nil {

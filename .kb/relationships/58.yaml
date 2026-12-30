@@ -1938,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7861f75e4cb3
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fiefconnections-test-testfeesknownintheleasescurrency
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:00:39.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fd3db6cb227
