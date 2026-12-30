@@ -172,8 +172,8 @@ type tradingDeps struct {
 	// runner wakes the agents; nil wakes none.
 	runner orchestrationapp.Runner
 	// played is the clock of a past that is played through the trading; nil, as in every core that
-	// serves, has all of it go by the database's. The simulated broker alone goes by it so far: the
-	// stores still ask the database.
+	// serves, has all of it go by the database's. The simulated broker goes by it and so do the
+	// stores of the fiefs and of the wakes; now has to be the same clock then.
 	played func() time.Time
 	// history says whether a demo's past is complete, which the loops wait for; nil never waits.
 	history func(ctx context.Context) (bool, error)
@@ -233,7 +233,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		return nil, err
 	}
 	db := joined(d.pool)
-	store := fiefspg.New(db, fiefspg.WithKillPools(joined(d.pools.kills.recording), joined(d.pools.kills.stopping)))
+	store := fiefspg.New(db, fiefspg.WithKillPools(joined(d.pools.kills.recording), joined(d.pools.kills.stopping)), fiefspg.WithClock(d.played))
 	intents := executionpg.New(db)
 	connections := tradingConnections{{account: market.terms.account, fees: simbroker.FlatFee{Amount: market.terms.fee}, simulated: true}}
 	accounts, err := executionapp.NewStoredAccounts(store, connections.accounts)

@@ -395823,3 +395823,71 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-resent-intent-told-taken
+  - id: SYM-m1-fiefs-postgres-store-withclock
+    title: WithClock
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:08:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-clock
+  - id: SYM-m1-fiefs-postgres-store-store-played
+    title: Store.played
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:08:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-clock
+  - id: SYM-m1-orchestration-postgres-store-option
+    title: Option
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:08:22.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-clock
+  - id: SYM-m1-orchestration-postgres-store-withclock
+    title: WithClock
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:08:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-clock
+  - id: SYM-m1-cmd-core-demohistory-test-testthestoresofapast
+    title: TestTheStoresOfAPast
+    status: active
+    sourceFile: cmd/core/demohistory_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:08:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past

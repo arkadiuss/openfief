@@ -25,6 +25,8 @@ type Store struct {
 	// recording is what the transaction that records a kill begins on, and stopping
 	// what a kill's others do, db unless WithKillPools.
 	recording, stopping DB
+	// clock is the clock of a past that is played, nil unless WithClock: the database's counts.
+	clock func() time.Time
 }
 
 // Option sets up a Store.
@@ -37,6 +39,13 @@ type Option func(*Store)
 // recorded. Its statements join them as they join db's.
 func WithKillPools(recording, stopping DB) Option {
 	return func(s *Store) { s.recording, s.stopping = recording, stopping }
+}
+
+// WithClock has the store go by now in place of the database's clock, for a past that is played
+// day by day. A nil now keeps the database's, which every core that serves goes by: its replicas
+// have no other clock in common.
+func WithClock(now func() time.Time) Option {
+	return func(s *Store) { s.clock = now }
 }
 
 // DB is what Store runs its statements on: a pool that joins the transaction a
@@ -133,8 +142,12 @@ func (s *Store) InTxToRecord(ctx context.Context, wait, all time.Duration, fn fu
 	return s.inTxWithin(ctx, s.recording, wait, all, fn)
 }
 
-// Now returns the database's clock, which goes on within a transaction.
+// Now returns the database's clock, which goes on within a transaction, or that of a past that is
+// played (WithClock).
 func (s *Store) Now(ctx context.Context) (time.Time, error) {
+	if s.clock != nil {
+		return s.clock().UTC(), nil
+	}
 	var at time.Time
 	if err := s.db.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&at); err != nil {
 		return time.Time{}, fmt.Errorf("asking the database for its time: %w", err)
@@ -378,4 +391,14 @@ func (s *Store) inTxWithin(ctx context.Context, db DB, wait, all time.Duration, 
 		}
 		return fn(ctx)
 	})
+}
+
+// played returns the time of a past that is played, or nil, for which a statement takes the
+// database's clock.
+func (s *Store) played() *time.Time {
+	if s.clock == nil {
+		return nil
+	}
+	at := s.clock().UTC()
+	return &at
 }

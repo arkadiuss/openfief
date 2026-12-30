@@ -42,7 +42,7 @@ func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, trades *demoMarket, gate a
 	store, theses := fiefspg.New(db), thesispg.New(db)
 	market := &fiefMarkets{fiefs: store, prices: trades.prices, venue: trades.venue}
 	wakes, err := orchestrationapp.New(&orchestrationapp.Setup{
-		Store: orchestrationpg.New(db), Kills: f, Switches: gate, Calendar: market, Prices: market, Runner: runner,
+		Store: orchestrationpg.New(db, orchestrationpg.WithClock(d.played)), Kills: f, Switches: gate, Calendar: market, Prices: market, Runner: runner,
 		Fiefs: &followedFiefs{fiefs: store, theses: theses, agents: f, rights: identityapp.FiefRights(d.access.authorizer)},
 		Queue: jobs.Queued{Client: d.changes.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 			tx, ok := txOf(ctx)
