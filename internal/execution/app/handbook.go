@@ -36,23 +36,14 @@ type noteKey struct {
 
 // match matches what isn't matched yet.
 func (b *handBook) match() execution.HandMatches {
-	book := execution.HandBook{Orders: b.open, Lost: b.lost()}
-	taken := map[fiefs.FillID]bool{}
-	for i := range b.fills {
-		for _, id := range b.names(&b.fills[i]) {
-			taken[id] = true
-		}
-	}
-	for id, t := range b.trades {
-		if !taken[id] {
-			book.Trades = append(book.Trades, *t)
-		}
-	}
+	book := execution.HandBook{Orders: b.open, Trades: b.unmatched(), Lost: b.lost()}
 	for i := range b.answers {
 		switch a := &b.answers[i]; {
 		case a.Is:
 		case a.Lost:
-			book.NotLost = append(book.NotLost, a.HandMatch)
+			if b.deniesAll(a) {
+				book.NotLost = append(book.NotLost, a.HandMatch)
+			}
 		default:
 			book.Denied = append(book.Denied, a.HandMatch)
 		}
@@ -60,39 +51,88 @@ func (b *handBook) match() execution.HandMatches {
 	return book.Match()
 }
 
-// lost returns what the import lost of the matched transactions, for each intent the units that
-// it has under no name any more. A bank may bring back several as one, or one as several.
-func (b *handBook) lost() []execution.LostTrade {
-	var out []execution.LostTrade
-	// One transaction can be the other name of several fills.
-	counted := map[execution.HandMatch]bool{}
+// unmatched returns the transactions of the import that are no fill, under any name.
+func (b *handBook) unmatched() []execution.ImportedTrade {
+	taken := map[fiefs.FillID]bool{}
 	for i := range b.fills {
-		f := &b.fills[i]
-		if b.has(f.Trade) {
-			continue
-		}
-		j := slices.IndexFunc(out, func(l execution.LostTrade) bool { return l.Intent == f.Intent })
-		if j < 0 {
-			j = len(out)
-			out = append(out, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
-			out[j].Trade.Quantity = kernel.Quantity{}
-		}
-		units, named := out[j].Trade.Quantity.Add(f.Import.Quantity), false
-		for _, id := range b.names(f) {
-			t, as := b.trades[id], execution.HandMatch{Intent: f.Intent, Trade: id}
-			if t == nil {
-				continue
-			}
-			if named = true; !counted[as] {
-				units, counted[as] = units.Sub(t.Quantity), true
-			}
-		}
-		out[j].Trade.Quantity = units
-		if !named {
-			out[j].Fills = append(out[j].Fills, f.Import)
+		for _, id := range b.names(&b.fills[i]) {
+			taken[id] = true
 		}
 	}
-	return slices.DeleteFunc(out, func(l execution.LostTrade) bool { return l.Trade.Quantity.Sign() <= 0 })
+	var out []execution.ImportedTrade
+	for id, t := range b.trades {
+		if !taken[id] {
+			out = append(out, *t)
+		}
+	}
+	return out
+}
+
+// lost returns what the import lost of the matched transactions, for each intent what it has
+// under no name any more. A bank may bring back several as one, or one as several, also with
+// more of the order.
+func (b *handBook) lost() []execution.LostTrade {
+	var out []execution.LostTrade
+	seen := map[execution.IntentID]bool{}
+	for i := range b.fills {
+		id := b.fills[i].Intent
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		if l, some := execution.LostOf(id, b.gone(id), b.renamed(id)); some {
+			out = append(out, l)
+		}
+	}
+	return out
+}
+
+// gone returns the fills of the intent id that the import doesn't have under their own name.
+func (b *handBook) gone(id execution.IntentID) []execution.ImportedTrade {
+	var out []execution.ImportedTrade
+	for i := range b.fills {
+		if f := &b.fills[i]; f.Intent == id && !b.has(f.Trade) {
+			out = append(out, f.Import)
+		}
+	}
+	return out
+}
+
+// renamed returns what the import has that the owner said is lost fills of the intent id.
+func (b *handBook) renamed(id execution.IntentID) []execution.RenamedTrade {
+	var out []execution.RenamedTrade
+	for i := range b.answers {
+		a := &b.answers[i]
+		if !a.Is || a.Intent != id || len(a.InsteadOf) == 0 || !b.has(a.Trade) {
+			continue
+		}
+		r := execution.RenamedTrade{Trade: *b.trades[a.Trade]}
+		if j := slices.IndexFunc(b.fills, func(f HandFill) bool { return f.HandMatch == a.HandMatch }); j >= 0 {
+			r.More = &b.fills[j].Import
+		}
+		out = append(out, r)
+	}
+	return out
+}
+
+// about returns which lost transactions a, an answer to whether its transaction is one, is about:
+// for a yes those it stands for, and for a no all of them.
+func (b *handBook) about(a *HandAnswer) []fiefs.FillID {
+	if a.Is {
+		return b.lostLike(&a.HandMatch)
+	}
+	var out []fiefs.FillID
+	for i := range b.fills {
+		if f := &b.fills[i]; f.Intent == a.Intent && !b.has(f.Trade) {
+			out = append(out, f.Trade)
+		}
+	}
+	return out
+}
+
+// deniesAll says whether a, a no to being a lost transaction, is about each that is lost now.
+func (b *handBook) deniesAll(a *HandAnswer) bool {
+	return len(a.InsteadOf) == 0 || !slices.ContainsFunc(b.about(a), func(id fiefs.FillID) bool { return !slices.Contains(a.InsteadOf, id) })
 }
 
 // lostLike returns which lost transactions of m's intent m's stands for: one of its units, or

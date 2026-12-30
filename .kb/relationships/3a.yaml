@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97a11f1ae24d
+  - type: implements
+    from: SYM-regroup-execution-handlost-losttrade-dated
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:23:12.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6321b7885c
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-losttrade-dated
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:23:12.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eb4e79bf20f
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-losttrade-dated
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:23:12.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-610a815f824f

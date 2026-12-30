@@ -147,7 +147,7 @@ func (s *Store) KeepHandAnswer(ctx context.Context, a *app.HandAnswer) error {
 // HandAnswers reads the owner's answers.
 func (s *Store) HandAnswers(ctx context.Context, account ledger.AccountID) ([]app.HandAnswer, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, trade_id, is_the_order, session_id, answered_at, COALESCE(instead_of, '{}'), lost FROM execution.hand_answer WHERE account_id = $1 ORDER BY answered_at, trade_id, intent_id`,
+		SELECT intent_id, trade_id, is_the_order, session_id, answered_at, COALESCE(instead_of, '{}'), lost FROM execution.hand_answer WHERE account_id = $1 ORDER BY seq`,
 		string(account))
 	if err != nil {
 		return nil, fmt.Errorf("listing the answers: %w", err)
@@ -209,10 +209,11 @@ func (s *Store) HeldByHand(ctx context.Context, id execution.IntentID) (bool, er
 	err := s.db.QueryRow(ctx, `
 		SELECT EXISTS (
 			SELECT FROM (
-				SELECT DISTINCT ON (trade_id) account_id, trade_id, says FROM execution.hand_told
+				SELECT DISTINCT ON (trade_id) account_id, trade_id, says, told_at FROM execution.hand_told
 				WHERE intent_id = $1 AND kind = 'by_hand.held' ORDER BY trade_id, seq DESC) t
 			WHERE t.says <> '' AND NOT EXISTS (
-				SELECT FROM execution.hand_answer a WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = $1 AND (NOT a.lost OR t.says IN ('lost', 'merged'))))`,
+				SELECT FROM execution.hand_answer a WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = $1
+					AND (NOT a.lost OR (t.says IN ('lost', 'merged') AND (a.is_the_order OR a.answered_at >= t.told_at)))))`,
 		string(id)).Scan(&held)
 	if err != nil {
 		return false, fmt.Errorf("looking for a transaction held for the intent: %w", err)

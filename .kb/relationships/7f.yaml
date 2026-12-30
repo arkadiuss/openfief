@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a80811799d4d
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-trade
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:35.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a7e358c1f3

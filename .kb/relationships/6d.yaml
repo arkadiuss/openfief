@@ -2204,3 +2204,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b08964196cf6
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-present
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:20:07.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71e7c55dc285

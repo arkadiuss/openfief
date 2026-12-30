@@ -1868,3 +1868,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b31ac13e5d4b
+  - type: implements
+    from: SYM-regroup-execution-handlost-lostof
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:25.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca453ca59854
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-lostof
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:25.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5422d6520ecc
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-lostof
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:25.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292b773200f0
+  - type: implements
+    from: SYM-regroup-execution-handlost-importedtrade-less
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:48.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4466c6eaeb9
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-less
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:48.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce8c0d8783f
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-less
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:48.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64e8ec788f9a

@@ -1651,3 +1651,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e57b3e27e579
+  - type: implements
+    from: SYM-regroup-execution-handlost-sumof
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:58.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8111c6eb8192
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-sumof
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:58.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f05acc497787
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-sumof
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:58.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75f39cb72ea2

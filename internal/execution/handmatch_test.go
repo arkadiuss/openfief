@@ -42,6 +42,13 @@ func handTrade(t *testing.T, id fiefs.FillID, day int) execution.ImportedTrade {
 	return execution.ImportedTrade{ID: id, Instrument: instrument(t), Side: execution.SideBuy, Quantity: units(10), Total: money(t, 1000, "PLN"), Date: march(t, day)}
 }
 
+// lostFill is what the import lost of the intent z: all of its one fill.
+func lostFill(t *testing.T, day int, n int64) execution.LostTrade {
+	t.Helper()
+	f := handPart(t, "old", day, n)
+	return execution.LostTrade{Intent: "z", Trade: f, Fills: []execution.ImportedTrade{f}}
+}
+
 func TestMatchByHand(t *testing.T) {
 	t.Parallel()
 	pairs := func(ids ...string) []execution.HandMatch {
@@ -149,27 +156,27 @@ func TestMatchByHand(t *testing.T) {
 			execution.HandMatches{Held: append(held(execution.HeldPart, "a", "t").Held, held(execution.HeldSeveral, "b", "t").Held...)},
 		},
 		"it may be the lost one": {
-			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}}, held(execution.HeldLost, "z", "t"),
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{lostFill(t, 4, 10)}}, held(execution.HeldLost, "z", "t"),
 		},
 		"the lost one was five days later": {
-			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 9)}}}, held(execution.HeldLost, "z", "t"),
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{lostFill(t, 9, 10)}}, held(execution.HeldLost, "z", "t"),
 		},
 		"the lost one was five days earlier": {
-			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 9)}, Trades: []execution.ImportedTrade{handTrade(t, "t", 9)}, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}},
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 9)}, Trades: []execution.ImportedTrade{handTrade(t, "t", 9)}, Lost: []execution.LostTrade{lostFill(t, 4, 10)}},
 			held(execution.HeldLost, "z", "t"),
 		},
 		"the lost one was six days later": {
-			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 10)}}}, fills("a", "t"),
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{lostFill(t, 10, 10)}}, fills("a", "t"),
 		},
 		"it may be a part of the lost one": {
-			execution.HandBook{Orders: []execution.HandOrder{order("a", 4, func(o *execution.HandOrder) { o.Quantity = units(4) })}, Trades: four, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}},
+			execution.HandBook{Orders: []execution.HandOrder{order("a", 4, func(o *execution.HandOrder) { o.Quantity = units(4) })}, Trades: four, Lost: []execution.LostTrade{lostFill(t, 4, 10)}},
 			held(execution.HeldLost, "z", "t"),
 		},
 		"the lost one had fewer units": {
-			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: four[0]}}}, fills("a", "t"),
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{lostFill(t, 4, 4)}}, fills("a", "t"),
 		},
 		"the owner said it isn't the lost one": {
-			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}, Denied: pairs("z", "t")}, fills("a", "t"),
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{lostFill(t, 4, 10)}, Denied: pairs("z", "t")}, fills("a", "t"),
 		},
 		"the owner said it isn't":     {execution.HandBook{Orders: marked, Trades: one, Denied: pairs("a", "t")}, execution.HandMatches{}},
 		"another intent's was denied": {execution.HandBook{Orders: marked, Trades: one, Denied: pairs("b", "t")}, fills("a", "t")},

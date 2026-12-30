@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d88226524d97
+  - type: executable_for
+    from: SYM-regroup-cmd-core-handorders-test-testmanualmodewitheveryanswer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-30T17:22:13.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f85689ed53a

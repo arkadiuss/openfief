@@ -1847,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-621536b90fd0
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-settle
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:18:47.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9448a43a7588

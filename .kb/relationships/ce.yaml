@@ -2197,3 +2197,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0722d2e36e1
+  - type: implements
+    from: SYM-regroup-execution-handlost-importedtrade-add
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:37.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac25e5e37e60
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-add
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:37.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2970535353fb
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-add
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:37.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31507876288a

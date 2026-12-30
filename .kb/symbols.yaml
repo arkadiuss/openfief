@@ -367841,38 +367841,6 @@ symbols:
         target: TEST-execution-hand-lost
       - type: implements
         target: REQ-execution-hand-lost-part
-  - id: SYM-approval-execution-handlost-matching-lostones
-    title: matching.lostOnes
-    status: active
-    sourceFile: internal/execution/handlost.go
-    origin:
-      kind: agent
-      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
-      recorded_at: 2026-12-26T17:33:52.524Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-parts
-      - type: covered_by
-        target: TEST-execution-hand-lost
-      - type: implements
-        target: REQ-execution-hand-lost-part
-  - id: SYM-approval-execution-handlost-losttrade-fillbyfill
-    title: LostTrade.fillByFill
-    status: active
-    sourceFile: internal/execution/handlost.go
-    origin:
-      kind: agent
-      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
-      recorded_at: 2026-12-26T17:34:26.743Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-parts
-      - type: covered_by
-        target: TEST-execution-hand-lost
-      - type: implements
-        target: REQ-execution-hand-lost-part
   - id: SYM-approval-execution-handlost-losttrade-rest
     title: LostTrade.Rest
     status: active
@@ -401434,3 +401402,553 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
+  - id: SYM-regroup-execution-app-handregroup-test-lot
+    title: lot
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:16:34.905Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-lot-string
+    title: lot.String
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:16:45.778Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping
+    title: regrouping
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:16:56.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-newregrouping
+    title: newRegrouping
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:17:08.087Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-money
+    title: regrouping.money
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:17:19.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-trade
+    title: regrouping.trade
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:17:29.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-books
+    title: books
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:17:39.349Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-books-clone
+    title: books.clone
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:17:49.454Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-books-booked
+    title: books.booked
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:17:59.840Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-book
+    title: regrouping.book
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:18:12.646Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-take
+    title: regrouping.take
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:18:25.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-settle
+    title: regrouping.settle
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:18:38.995Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-lotof
+    title: lotOf
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:18:53.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-truth
+    title: truth
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:19:09.006Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-answer
+    title: regrouping.answer
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:19:21.622Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-answered
+    title: regrouping.answered
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:19:31.575Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-answers
+    title: regrouping.answers
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:19:41.348Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-books-tell
+    title: books.tell
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:19:51.315Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-present
+    title: regrouping.present
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:20:01.619Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-wrong
+    title: regrouping.wrong
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:20:11.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-sum
+    title: regrouping.sum
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:20:21.742Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-run
+    title: regrouping.run
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:20:31.692Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-groupings
+    title: groupings
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:20:41.345Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-testregroupedparts
+    title: TestRegroupedParts
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:20:50.965Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-regrouping-check
+    title: regrouping.check
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:21:00.805Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handregroup-test-testregroupedpartsthatwerebookedtwice
+    title: TestRegroupedPartsThatWereBookedTwice
+    status: active
+    sourceFile: internal/execution/app/handregroup_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:21:10.339Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-regrouped
+  - id: SYM-regroup-execution-handlost-test-testlostof
+    title: TestLostOf
+    status: active
+    sourceFile: internal/execution/handlost_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:21:20.755Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-lost
+  - id: SYM-regroup-execution-handmatch-test-lostfill
+    title: lostFill
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:21:33.817Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-regroup-cmd-core-handparts-test-testmergedwithafeeinanothercurrency
+    title: TestMergedWithAFeeInAnotherCurrency
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:21:46.746Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-regroup-cmd-core-handparts-test-testanoisaboutthefillslostbythen
+    title: TestANoIsAboutTheFillsLostByThen
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:21:58.140Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-regroup-cmd-core-handorders-test-testmanualmodewitheveryanswer
+    title: TestManualModeWithEveryAnswer
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:22:07.440Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-regroup-execution-handlost-lostof
+    title: LostOf
+    status: active
+    sourceFile: internal/execution/handlost.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:22:18.474Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-handlost-importedtrade-add
+    title: ImportedTrade.add
+    status: active
+    sourceFile: internal/execution/handlost.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:22:30.533Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-handlost-importedtrade-less
+    title: ImportedTrade.less
+    status: active
+    sourceFile: internal/execution/handlost.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:22:42.577Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-handlost-sumof
+    title: sumOf
+    status: active
+    sourceFile: internal/execution/handlost.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:22:53.225Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-handlost-losttrade-dated
+    title: LostTrade.dated
+    status: active
+    sourceFile: internal/execution/handlost.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:23:03.946Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-handlost-renamedtrade
+    title: RenamedTrade
+    status: active
+    sourceFile: internal/execution/handlost.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:23:16.692Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handbook-handbook-unmatched
+    title: handBook.unmatched
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:23:27.509Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handbook-handbook-gone
+    title: handBook.gone
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:23:38.277Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handbook-handbook-renamed
+    title: handBook.renamed
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:23:49.184Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handbook-handbook-about
+    title: handBook.about
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:24:00.666Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped
+  - id: SYM-regroup-execution-app-handbook-handbook-deniesall
+    title: handBook.deniesAll
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+      recorded_at: 2026-12-30T17:24:11.097Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-regrouped
+      - type: implements
+        target: REQ-execution-hand-regrouped

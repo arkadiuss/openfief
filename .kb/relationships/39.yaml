@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e76c174a893
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answer
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:27.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af4df1546d59
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answered
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:37.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba3f4e8fced3

@@ -1,13 +1,13 @@
 ---
-title: Given a manual fief's intent, when it is reserved, then it awaits the owner, is placed by hand and its order, handed in, books its fill
+title: Given a manual fief's intents, when the owner places, confirms, denies or leaves them, then the import's transactions are their fills or the owner's own
 status: active
 origin:
   kind: agent
-  ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-  recorded_at: '2026-12-23T08:49:09.621Z'
+  ref: D-291 and D-305 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 on imports that regroup an order's lost parts
+  recorded_at: '2026-12-30T17:16:33.714Z'
 id: SCEN-execution-manual-mode
 type: scenario
 ---
-Given a manual fief with a 5,000 PLN lease and an intent to buy 10 units at a 100 PLN limit, when it is reserved, then it awaits the owner; marked placed by hand, it is routed; its order handed in with the intent's quantity and limit starts working, and one with another quantity or no ID is refused; a fill of 10 units at 99 PLN with a 1 PLN fee is booked to the fief, whose usage is then 990 PLN at cost. No imported transaction is matched. In draft_only no intent is submitted; in approve_each and autotrade a manual placement is refused.
+Given a manual fief with a 5,000 PLN lease and an intent to buy 10 units, when it is taken, then it awaits the owner; marked as placed, it is routed and keeps its reservation; and the import's purchase of 10 units at 99 PLN with a fee of 1 PLN is its fill, once however often it is imported. A purchase imported before the marking is held: when the owner says that it is the intent's, it is the fill, and when they say no, it stays their own trade and the intent waits on. An intent nobody placed ends as the next session opens and frees what it reserved. A sale placed by hand is filled by the import's sale. The fief is active throughout, and at the end holds and reserves nothing. In draft_only no intent is submitted, and in approve_each and autotrade none is marked as placed by hand.
 
 Amounts and instruments are synthetic, and the fee schedules are test fakes, no broker's fee table.

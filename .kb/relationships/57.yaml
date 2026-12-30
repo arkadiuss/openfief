@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b25180b0ada
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-books-booked
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:18:06.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf54a2407b64
