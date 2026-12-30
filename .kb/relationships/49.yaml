@@ -1588,13 +1588,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e5d561d2698
-  - type: constrains
-    from: REQ-fiefs-fee-past-owners-rule
-    to: FACT-SUBJECT-FIEFS-FEE-PAST-OWNERS-RULE
-    created_at: 2026-12-30T10:43:42.106Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1cd41af36fb1
   - type: specified_by
     from: REQ-fiefs-fee-past-owners-rule
     to: SCEN-fiefs-fee-past-rule
@@ -1602,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57820e141301
+  - type: constrains
+    from: REQ-fiefs-fee-past-owners-rule
+    to: FACT-SUBJECT-FIEFS-UNEXPLAINED-FILL-FEE
+    created_at: 2026-12-30T17:43:07.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04ca84a1a8c0

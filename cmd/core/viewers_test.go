@@ -81,7 +81,7 @@ func TestViewerSeesOnlyWhatTheyAreGranted(t *testing.T) {
 	c := authClient(srv.URL, srv.Client(), uiCaller)
 	ownerKey := passkeyEnroll(t, c, ownerCode)
 	ownerSession := passkeyLogin(t, c, ownerKey)
-	all := []string{string(demo.BondsAccount), string(demo.IBKRAccount), string(demo.XTBAccount)}
+	all := []string{string(demo.AgentsAccount), string(demo.BondsAccount), string(demo.IBKRAccount), string(demo.XTBAccount)}
 	if got := accountIDs(t, srv, ownerSession); !slices.Equal(got, all) {
 		t.Fatalf("the owner sees %v, want %v", got, all)
 	}
