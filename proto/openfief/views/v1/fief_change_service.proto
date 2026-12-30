@@ -241,6 +241,9 @@ message ChangeFiefSettingsRequest {
   string session_token = 2;
   string fief_id = 3;
   FiefSettings settings = 4;
+  // The fief's settings as the owner saw them. Other ones that hold by now fail
+  // with the rule "changed_since", unless they are the settings asked for.
+  FiefSettings seen = 5;
 }
 
 message ChangeFiefSettingsResponse {
@@ -255,7 +258,9 @@ message AskFiefReapprovalRequest {
   // rules stay.
   FiefMode mode = 4;
   string drawdown_limit_percent = 5;
-  // Whether to add to the lease just what losses and fees took from it.
+  // Whether to add to the lease just what losses and fees took from it. What the
+  // exit-fee reserves of its holdings lack (Fief.exit_reserve_lacks) is put back
+  // either way, since no fief goes on without it, and the owner's approval says so.
   bool restore_lease = 6;
 }
 
@@ -323,6 +328,11 @@ enum FiefChangeRefusalReason {
   FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER = 7;
   // A rule of the fiefs refuses it, which FiefChangeRefused names.
   FIEF_CHANGE_REFUSAL_REASON_RULE = 8;
+  // The owner asked for as many approvals of the kind for the fief in the last hour
+  // as they may.
+  FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN = 9;
+  // As many requests of the kind wait for the owner as may, over all fiefs.
+  FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT = 10;
 }
 
 // FiefChangeRefused is the detail of a FAILED_PRECONDITION of this service.

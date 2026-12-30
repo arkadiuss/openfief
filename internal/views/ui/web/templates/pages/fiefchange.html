@@ -6,6 +6,13 @@
 {{define "content"}}
 {{with .Data}}
 {{if .Errors}}{{template "form-errors" formErrors "Nothing was changed:" .Errors}}{{end}}
+{{with .Sent}}
+<section class="card" aria-labelledby="sent-title">
+  <h2 id="sent-title">What you sent</h2>
+  <p>The forms below show what holds now. This is what you sent, where it differs:</p>
+  <dl class="facts">{{range .}}<div><dt>{{.Label}}</dt><dd>{{.Text}}</dd></div>{{end}}</dl>
+</section>
+{{end}}
 {{if .Suspended}}<p class="alert alert-warn" data-fief-stricter>The fief is suspended, so it can only be made stricter here. For more, <a href="{{.Again}}">approve it again</a>.</p>
 {{else}}
 <section class="card" aria-labelledby="lease-title">
@@ -26,8 +33,9 @@
   <h2 id="mode-title">Mode</h2>
   <form method="post" action="{{.Action}}/mode">
     {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
-    {{if not .Fief.GetConnected}}<p class="help">OpenFief can't trade in this account yet, so it stays draft-only.</p>
+    {{if and (not .Fief.GetConnected) (not .Less)}}<p class="help">OpenFief can't trade in this account yet, so it stays draft-only.</p>
     {{else}}
+    {{if not .Fief.GetConnected}}<p class="help">The account has no trading connection now, so draft-only is the only mode the fief can change to.</p>{{end}}
     {{if and .More (not .Suspended)}}<p><strong>More on its own</strong> than now takes your passkey, on the next page. It holds for orders the agent sends from then on.</p>{{end}}
     {{if .Less}}<p><strong>Less on its own</strong> holds at once. Going to draft-only ends the orders that wait for you{{with .Waits}}: {{.}}{{end}}.</p>
     {{else if .Suspended}}<p>It is in the strictest mode already.</p>{{end}}
@@ -39,7 +47,7 @@
   <h2 id="rules-title">Rules for its orders</h2>
   <p>{{if .Suspended}}Tighter rules hold at once.{{else}}Looser rules take your passkey, on the next page. Tighter ones hold at once.{{end}}</p>
   <form method="post" action="{{.Action}}/rules">
-    <input type="hidden" name="seen" value="{{.Fief.GetRulesVersion}}">
+    <input type="hidden" name="seen" value="{{.Form.SeenRules}}">
     {{template "fief-rules" .Form}}
     <div class="actions"><button type="submit">Change the rules</button></div>
   </form>
@@ -48,6 +56,7 @@
   <h2 id="gains-title">Gains and losses</h2>
   <p>{{if .Suspended}}Tighter settings hold at once.{{else}}Looser settings take your passkey, on the next page: compound instead of sweep, a higher ceiling, a wider drawdown limit. Tighter ones hold at once.{{end}}</p>
   <form method="post" action="{{.Action}}/settings">
+    <input type="hidden" name="seen-gains" value="{{.Form.SeenGains}}"><input type="hidden" name="seen-ceiling" value="{{.Form.SeenCeiling}}"><input type="hidden" name="seen-drawdown" value="{{.Form.SeenDrawdown}}">
     {{range .Form.Growth}}{{template "fief-pick" pick "gains" .}}{{end}}
     <div class="fields">
       <div class="field"><label for="ceiling">Ceiling, for compound</label>{{template "fief-money" typed "ceiling" .Form.Ceiling .Form.Currency}}
@@ -56,7 +65,7 @@
         <p class="help" id="drawdown-help">How far below its highest value the fief may fall.</p></div>
     </div>
     {{if .Fallen}}<p class="alert alert-warn"><strong>The fief is {{amount .Fief.Worth.Fall}}% below its highest value now.</strong>{{if not .Suspended}} A drawdown limit of {{amount .Fief.Worth.Fall}}% or less suspends it as soon as you send this. Nothing is sold by itself.{{end}}</p>
-    {{else if .Unvalued}}<p class="alert alert-warn">Nobody can say now how far the fief is below its highest value. Its page says why.{{if not .Suspended}} A drawdown limit it has fallen to already suspends it as soon as its value is known. Nothing is sold by itself.{{end}}</p>{{end}}
+    {{else if .Unvalued}}<p class="alert alert-warn">Nobody can say now how far the fief is below its highest value. Its page says why. Until that is known, {{if not .Suspended}}the lease can't change and {{end}}the drawdown limit can't be made narrower. You can change everything else here as always.</p>{{end}}
     <div class="actions"><button type="submit">Change these settings</button></div>
   </form>
 </section>

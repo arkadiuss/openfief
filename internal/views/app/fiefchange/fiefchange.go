@@ -60,6 +60,17 @@ var (
 		Text:   "a suspended fief is only made stricter",
 		Public: "The fief is suspended, so it can only be made stricter here. For more, approve it again.",
 	}
+	// ErrAskedTooOften reports as many requests of a kind for one fief in the last hour as
+	// there may be. Only time helps.
+	ErrAskedTooOften error = &kernel.RefusalError{
+		Text:   "too many requests for a fief within an hour",
+		Public: "You asked for this too often within the last hour, so nothing was asked for now. Try again in an hour.",
+	}
+	// ErrTooManyWait reports as many requests of a kind that wait for the owner as may.
+	ErrTooManyWait error = &kernel.RefusalError{
+		Text:   "too many requests of a kind wait for the owner",
+		Public: "Too many requests of this kind wait for you, so nothing was asked for now. Decide on some of them first.",
+	}
 	// ErrNoPasskey reports an owner without a passkey on the origin's host.
 	ErrNoPasskey error = &kernel.RefusalError{
 		Text:   "no passkey on this host",
@@ -146,7 +157,9 @@ type Changing interface {
 	ChangeMode(ctx context.Context, session, fief, to string) (views.FiefChanged, error)
 	// ChangeRules changes the rules of the version seen.
 	ChangeRules(ctx context.Context, session, fief string, seen int, to *views.FiefRules) (views.FiefChanged, error)
-	ChangeSettings(ctx context.Context, session, fief string, to *views.FiefSettings) (views.FiefChanged, error)
+	// ChangeSettings changes the settings seen to to.
+	ChangeSettings(ctx context.Context, session, fief string, seen, to *views.FiefSettings) (views.FiefChanged, error)
+	// AskReapproval asks to put back what the exit-fee reserves lack too, whatever on says.
 	AskReapproval(ctx context.Context, session, fief string, on *views.FiefReapproval) (string, error)
 }
 
@@ -217,10 +230,10 @@ func (c *Changes) ChangeRules(ctx context.Context, by Caller, fief string, seen 
 	})
 }
 
-// ChangeSettings tightens the settings, or asks for the approval of looser ones.
-func (c *Changes) ChangeSettings(ctx context.Context, by Caller, fief string, to *views.FiefSettings) (views.FiefChanged, error) {
+// ChangeSettings tightens the settings seen, or asks for the approval of looser ones.
+func (c *Changes) ChangeSettings(ctx context.Context, by Caller, fief string, seen, to *views.FiefSettings) (views.FiefChanged, error) {
 	return in(ctx, c, by, "changing a fief's settings", func(session string) (views.FiefChanged, error) {
-		return c.core.ChangeSettings(ctx, session, fief, to)
+		return c.core.ChangeSettings(ctx, session, fief, seen, to)
 	})
 }
 

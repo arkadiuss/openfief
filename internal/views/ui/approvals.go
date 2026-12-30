@@ -514,6 +514,7 @@ const (
 	ruleAccountCash       = "account_cash"
 	ruleAccountConnection = "account_connection"
 	ruleDrawdownLimit     = "drawdown_limit"
+	ruleChangedSince      = "changed_since"
 	ruleFiefValue         = "fief_value"
 	ruleFiefState         = "fief_state"
 )
@@ -531,7 +532,7 @@ func refusedWords(rule string) string {
 // an order before its fief's own rules are asked (approvals.RefusalRules).
 func refusalWords() map[string]string {
 	return map[string]string{
-		"changed_since":    "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again.",
+		ruleChangedSince:   "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again.",
 		ruleAgentInstalled: "The fief's agent isn't installed, so nobody would be there to use its money. Nothing was done. Install the agent's plugin, and ask again.",
 		"agent_replaced": "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
 			"Nothing was done. The new one can do nothing with the fief unless you approve a request that names it. " +

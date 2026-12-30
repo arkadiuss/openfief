@@ -10,6 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -173,19 +174,20 @@ func (f *fiefChanges) ChangeRules(ctx context.Context, session, fief string, see
 	})
 }
 
-// ChangeSettings tightens the settings, or asks for the approval of looser ones, whole.
-func (f *fiefChanges) ChangeSettings(ctx context.Context, session, fief string, to *views.FiefSettings) (views.FiefChanged, error) {
+// ChangeSettings tightens the settings seen, or asks for the approval of looser ones, whole. The ones
+// the fief has change nothing.
+func (f *fiefChanges) ChangeSettings(ctx context.Context, session, fief string, seen, to *views.FiefSettings) (views.FiefChanged, error) {
 	id, by := fiefs.ID(fief), fiefsapp.OwnerSessionID(session)
 	r, err := f.trading.fiefs.Get(ctx, id)
 	if err != nil {
 		return views.FiefChanged{}, changeRefused(err)
 	}
 	next, was := settingsOf(to), r.Fief.Settings()
-	if sameSettings(&was, next) {
+	if was.Same(next) {
 		return views.FiefChanged{}, nil
 	}
 	return f.orAsk(&r, func() (executionapp.Outcome, error) {
-		out, _, tightened := f.trading.ledger.TightenSettings(ctx, id, next, by)
+		out, _, tightened := f.trading.ledger.TightenSettings(ctx, id, settingsOf(seen), next, by)
 		return out, tightened //nolint:wrapcheck // orAsk maps it
 	}, func() (fiefsapp.RequestID, error) {
 		return f.asking.AskSettingsChange(ctx, by, id, next)
@@ -193,18 +195,18 @@ func (f *fiefChanges) ChangeSettings(ctx context.Context, session, fief string, 
 }
 
 // AskReapproval asks for the approval that lets a suspended fief go on, and to restore it, for a
-// top-up of just what losses and fees took from its lease.
+// top-up of just what losses and fees took from its lease. What its exit-fee reserves lack is
+// restored whatever the owner chose, since the fief can't go on without it: their approval says so.
 func (f *fiefChanges) AskReapproval(ctx context.Context, session, fief string, on *views.FiefReapproval) (string, error) {
 	id := fiefs.ID(fief)
 	terms := &fiefsapp.ReapprovalTerms{Mode: fiefs.Mode(on.Mode), DrawdownLimit: on.DrawdownLimit}
-	if on.Restore {
-		r, err := f.trading.fiefs.Get(ctx, id)
-		if err != nil {
-			return "", changeRefused(err)
-		}
-		if lost := r.Fief.Budget.Usage().Shortfall; lost.Sign() > 0 {
-			terms.TopUp, terms.Restore = lost, true
-		}
+	r, err := f.trading.fiefs.Get(ctx, id)
+	if err != nil {
+		return "", changeRefused(err)
+	}
+	terms.Restore = len(r.Fief.Budget.ExitShortfalls()) > 0
+	if lost := r.Fief.Budget.Usage().Shortfall; on.Restore && lost.Sign() > 0 {
+		terms.TopUp, terms.Restore = lost, true
 	}
 	request, err := f.asking.AskReapproval(ctx, fiefsapp.OwnerSessionID(session), id, terms)
 	return string(request), changeRefused(err)
@@ -306,11 +308,6 @@ func settingsOf(s *views.FiefSettings) *fiefs.Settings {
 	return &fiefs.Settings{Gains: fiefs.Gains(s.Gains), Ceiling: s.Ceiling, DrawdownLimit: s.DrawdownLimit}
 }
 
-// sameSettings reports whether a and b set the same.
-func sameSettings(a, b *fiefs.Settings) bool {
-	return a.Gains == b.Gains && a.DrawdownLimit.Equal(b.DrawdownLimit) && (a.Gains != fiefs.GainsCompound || a.Ceiling.Equal(b.Ceiling))
-}
-
 // rulesAsked returns r as a rule set of a fief whose lease is in c, or fails with
 // fiefs.ErrInvalidRuleSet.
 func rulesAsked(r *views.FiefRules, c kernel.Currency) (fiefs.RuleSet, error) {
@@ -355,6 +352,9 @@ func changeRefused(err error) error {
 		{fiefsapp.ErrRevocationUnsigned, fiefchange.ErrNotSigned},
 		{identityapp.ErrCeremony, fiefchange.ErrCeremonyOver},
 		{identityapp.ErrInvalidRequest, fiefchange.ErrUnknownFief},
+		// The first is one of the second.
+		{identityapp.ErrAskedTooOften, fiefchange.ErrAskedTooOften},
+		{identityapp.ErrTooManyApprovals, fiefchange.ErrTooManyWait},
 		{fiefsapp.ErrUnknownFief, fiefchange.ErrUnknownFief},
 		{fiefsapp.ErrFiefExists, fiefchange.ErrExists},
 		{fiefs.ErrInvalidRuleSet, fiefchange.ErrInvalid},
@@ -365,6 +365,9 @@ func changeRefused(err error) error {
 		if errors.Is(err, r.of) {
 			return fmt.Errorf("%w: %w", r.is, err)
 		}
+	}
+	if errors.Is(err, execution.ErrIntentWaits) {
+		err = fmt.Errorf("%w: %w", fiefsapp.ErrIntentsWait, err)
 	}
 	if by, ok := fiefsapp.RefusalOf(err); ok {
 		return fmt.Errorf("%w: %w", &fiefchange.RefusedError{Rule: by.Rule, Later: by.Reason}, err)

@@ -66,6 +66,7 @@ func refusals() []refused {
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
 		{ErrRulesChanged, Refusal{Rule: ruleChangedSince}},
+		{ErrSettingsChanged, Refusal{Rule: ruleChangedSince}},
 		{ErrNoRuleSet, Refusal{Rule: "rule_set"}},
 		{ErrRuleSetExpired, Refusal{Rule: "rule_set_expired"}},
 		{ErrTooManyRules, Refusal{Rule: "too_many_rules"}},

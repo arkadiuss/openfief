@@ -21,6 +21,9 @@ var (
 	// ErrRulesChanged reports a change of a rule set decided on another version than the
 	// one that holds now. The owner has to see that one and decide again.
 	ErrRulesChanged = errors.New("not the rule set that holds now")
+	// ErrSettingsChanged is ErrRulesChanged for the gains setting, the ceiling and the
+	// drawdown limit.
+	ErrSettingsChanged = errors.New("not the settings that hold now")
 )
 
 // EventChangeRules is the event of a decision on a fief's rule set. It is no event of

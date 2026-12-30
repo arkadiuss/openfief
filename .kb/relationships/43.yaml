@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a10e46a7dec3
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform-seen
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:29:10.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be8a0a417bd7
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform-seen
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:29:11.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-479dc1280e54

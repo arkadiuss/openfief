@@ -396359,20 +396359,6 @@ symbols:
         target: TEST-core-fief-changes
       - type: implements
         target: REQ-views-owner-changes-fiefs
-  - id: SYM-m1-cmd-core-fiefchanges-samesettings
-    title: sameSettings
-    status: active
-    sourceFile: cmd/core/fiefchanges.go
-    origin:
-      kind: agent
-      ref: Author decisions D-239, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-      recorded_at: 2026-12-30T11:10:01.176Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-changes
-      - type: implements
-        target: REQ-views-owner-changes-fiefs
   - id: SYM-m1-cmd-core-fiefchanges-rulesasked
     title: rulesAsked
     status: active
@@ -405537,3 +405523,426 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-theses
+  - id: SYM-m1-cmd-core-fiefchanges-test-sweeps
+    title: sweeps
+    status: active
+    sourceFile: cmd/core/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:25:41.181Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-changes
+  - id: SYM-m1-cmd-core-fiefchangeslimits-test-fiefapprovalworld-sellsinpart
+    title: fiefApprovalWorld.sellsInPart
+    status: active
+    sourceFile: cmd/core/fiefchangeslimits_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:25:53.863Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fief-changes-limits
+  - id: SYM-m1-cmd-core-fiefchangeslimits-test-fiefapprovalworld-wantshowntolack
+    title: fiefApprovalWorld.wantShownToLack
+    status: active
+    sourceFile: cmd/core/fiefchangeslimits_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:26:07.031Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fief-changes-limits
+  - id: SYM-m1-cmd-core-fiefchangeslimits-test-testafiefthatonlylacksitsexitreservegoeson
+    title: TestAFiefThatOnlyLacksItsExitReserveGoesOn
+    status: active
+    sourceFile: cmd/core/fiefchangeslimits_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:26:22.405Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fief-changes-limits
+  - id: SYM-m1-cmd-core-fiefchangeslimits-test-testwithoutavalueonlyanarrowerlimitandtheleasewait
+    title: TestWithoutAValueOnlyANarrowerLimitAndTheLeaseWait
+    status: active
+    sourceFile: cmd/core/fiefchangeslimits_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:26:35.797Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fief-changes-limits
+  - id: SYM-m1-cmd-core-fiefchangeslimits-test-testtoomanyrequestsarenofailure
+    title: TestTooManyRequestsAreNoFailure
+    status: active
+    sourceFile: cmd/core/fiefchangeslimits_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:26:48.425Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fief-changes-limits
+  - id: SYM-m1-cmd-core-fiefchangeslimits-test-testawaitingorderisnofailure
+    title: TestAWaitingOrderIsNoFailure
+    status: active
+    sourceFile: cmd/core/fiefchangeslimits_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:27:01.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fief-changes-limits
+  - id: SYM-m1-cmd-core-fiefpages-exitlacks
+    title: exitLacks
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:27:14.311Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fief-changes-limits
+      - type: implements
+        target: REQ-views-owner-changes-fiefs
+  - id: SYM-m1-fiefs-tuning-settings-same
+    title: Settings.Same
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:27:28.357Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fief-changes-limits
+      - type: implements
+        target: REQ-views-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-server-showchangedsince
+    title: server.showChangedSince
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:27:41.131Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-againdata-draftonly
+    title: againData.DraftOnly
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:27:54.712Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-againdata-putsback
+    title: againData.putsBack
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:28:07.480Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-againdata-lacksfor
+    title: againData.lacksFor
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:28:20.514Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefchanging-againof
+    title: againOf
+    status: active
+    sourceFile: internal/views/ui/fiefchanging.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:28:36.301Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefform-seesnow
+    title: fiefForm.seesNow
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:28:48.614Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-fiefform-seen
+    title: fiefForm.seen
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:29:02.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefforms-gainsof
+    title: gainsOf
+    status: active
+    sourceFile: internal/views/ui/fiefforms.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:29:14.849Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefproposing-server-fiefnow
+    title: server.fiefNow
+    status: active
+    sourceFile: internal/views/ui/fiefproposing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:29:26.878Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefsent-sentvalue
+    title: sentValue
+    status: active
+    sourceFile: internal/views/ui/fiefsent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:29:40.323Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefsent-sentbeside
+    title: sentBeside
+    status: active
+    sourceFile: internal/views/ui/fiefsent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:29:52.708Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefsent-sametyped
+    title: sameTyped
+    status: active
+    sourceFile: internal/views/ui/fiefsent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:30:06.653Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefsent-oneline
+    title: oneLine
+    status: active
+    sourceFile: internal/views/ui/fiefsent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:30:21.603Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefsent-yesno
+    title: yesNo
+    status: active
+    sourceFile: internal/views/ui/fiefsent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:30:35.796Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefsent-labelof
+    title: labelOf
+    status: active
+    sourceFile: internal/views/ui/fiefsent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:30:47.518Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-views-ui-fiefstale-test-testastalepageshowswhatholdsnow
+    title: TestAStalePageShowsWhatHoldsNow
+    status: active
+    sourceFile: internal/views/ui/fiefstale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:30:58.464Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-stale
+  - id: SYM-m1-views-ui-fiefstale-test-testawrongfieldkeepswhattheownersaw
+    title: TestAWrongFieldKeepsWhatTheOwnerSaw
+    status: active
+    sourceFile: internal/views/ui/fiefstale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:31:10.494Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-stale
+  - id: SYM-m1-views-ui-fiefstale-test-testastalepageofafiefthatissuspendednow
+    title: TestAStalePageOfAFiefThatIsSuspendedNow
+    status: active
+    sourceFile: internal/views/ui/fiefstale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:31:21.626Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-stale
+  - id: SYM-m1-views-ui-fiefstale-test-testthefeesofsellingareputbackopenly
+    title: TestTheFeesOfSellingArePutBackOpenly
+    status: active
+    sourceFile: internal/views/ui/fiefstale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:31:33.958Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-stale
+  - id: SYM-m1-views-ui-fiefstale-test-testafiefthatlostitsconnectionisnotdraftonly
+    title: TestAFiefThatLostItsConnectionIsNotDraftOnly
+    status: active
+    sourceFile: internal/views/ui/fiefstale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:31:47.177Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-stale
+  - id: SYM-m1-views-ui-fiefstale-test-testtoomanyrequestssaywhathelps
+    title: TestTooManyRequestsSayWhatHelps
+    status: active
+    sourceFile: internal/views/ui/fiefstale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:31:59.911Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-stale
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getseen
+    title: ChangeFiefSettingsRequest.GetSeen
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:32:13.933Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fief-changes-limits
+      - type: implements
+        target: REQ-views-owner-changes-fiefs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getexitreservelacks
+    title: Fief.GetExitReserveLacks
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-236, D-241, D-250, D-265 and D-270 in section 4 of docs/DESIGN.md with the coordinator session's brief on the review of the fief pages, 2026-12-30
+      recorded_at: 2026-12-30T16:32:27.988Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fief-changes-limits
+      - type: implements
+        target: REQ-views-owner-changes-fiefs

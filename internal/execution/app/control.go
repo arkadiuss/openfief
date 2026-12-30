@@ -130,26 +130,31 @@ func awaiting(open []Placed) []execution.IntentID {
 // read here (fiefsapp.ErrFlowUnvalued while they can't be): a fief already past it is
 // suspended at once, and the check says to raise an attention item. A repeated change has no check.
 func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval) (Outcome, fiefs.DrawdownCheck, error) {
-	return l.changeSettings(ctx, fief, to, by, "")
+	return l.changeSettings(ctx, fief, nil, to, by, "")
 }
 
 // TightenSettings is ChangeSettings by the owner in their session ownerSession, which the audit
 // entry names (D-250), for a change that loosens nothing: any other fails with
-// fiefs.ErrApprovalNeeded.
-func (l *BudgetLedger) TightenSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, ownerSession fiefsapp.OwnerSessionID) (Outcome, fiefs.DrawdownCheck, error) {
+// fiefs.ErrApprovalNeeded. seen are the settings the owner decided on: other ones that hold by
+// now fail with fiefsapp.ErrSettingsChanged, so an old page undoes nothing decided since.
+func (l *BudgetLedger) TightenSettings(ctx context.Context, fief fiefs.ID, seen, to *fiefs.Settings, ownerSession fiefsapp.OwnerSessionID) (Outcome, fiefs.DrawdownCheck, error) {
 	if _, err := ownerSession.Actor(); err != nil {
 		return Outcome{}, fiefs.DrawdownCheck{}, fmt.Errorf("tightening a fief's settings: %w", err)
 	}
-	return l.changeSettings(ctx, fief, to, "", ownerSession)
+	return l.changeSettings(ctx, fief, seen, to, "", ownerSession)
 }
 
-// changeSettings changes the settings on the approval by, or in the owner's session.
-func (l *BudgetLedger) changeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval, session fiefsapp.OwnerSessionID) (Outcome, fiefs.DrawdownCheck, error) {
+// changeSettings changes the settings on the approval by, or in the owner's session. seen is nil on
+// an approval, which names the ones it was given over.
+func (l *BudgetLedger) changeSettings(ctx context.Context, fief fiefs.ID, seen, to *fiefs.Settings, by fiefs.Approval, session fiefsapp.OwnerSessionID) (Outcome, fiefs.DrawdownCheck, error) {
 	var check fiefs.DrawdownCheck
 	d := &fiefsapp.Decision{Event: fiefs.EventChangeSettings, Approval: by, Asked: askedSettings(to)}
 	out, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		if done, err := l.decided(ctx, s, d); done != nil || err != nil {
 			return err
+		}
+		if was := s.was.Fief.Settings(); seen != nil && !was.Same(seen) {
+			return fiefsapp.ErrSettingsChanged
 		}
 		// Without them the domain still takes every change that doesn't need them.
 		var now *fiefs.Valuation

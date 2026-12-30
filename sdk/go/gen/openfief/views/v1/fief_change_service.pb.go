@@ -60,20 +60,27 @@ const (
 	FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER FiefChangeRefusalReason = 7
 	// A rule of the fiefs refuses it, which FiefChangeRefused names.
 	FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_RULE FiefChangeRefusalReason = 8
+	// The owner asked for as many approvals of the kind for the fief in the last hour
+	// as they may.
+	FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN FiefChangeRefusalReason = 9
+	// As many requests of the kind wait for the owner as may, over all fiefs.
+	FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT FiefChangeRefusalReason = 10
 )
 
 // Enum value maps for FiefChangeRefusalReason.
 var (
 	FiefChangeRefusalReason_name = map[int32]string{
-		0: "FIEF_CHANGE_REFUSAL_REASON_UNSPECIFIED",
-		1: "FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED",
-		2: "FIEF_CHANGE_REFUSAL_REASON_EXISTS",
-		3: "FIEF_CHANGE_REFUSAL_REASON_LOOSER_WHILE_SUSPENDED",
-		4: "FIEF_CHANGE_REFUSAL_REASON_NOT_EMPTY",
-		5: "FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY",
-		6: "FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED",
-		7: "FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER",
-		8: "FIEF_CHANGE_REFUSAL_REASON_RULE",
+		0:  "FIEF_CHANGE_REFUSAL_REASON_UNSPECIFIED",
+		1:  "FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED",
+		2:  "FIEF_CHANGE_REFUSAL_REASON_EXISTS",
+		3:  "FIEF_CHANGE_REFUSAL_REASON_LOOSER_WHILE_SUSPENDED",
+		4:  "FIEF_CHANGE_REFUSAL_REASON_NOT_EMPTY",
+		5:  "FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY",
+		6:  "FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED",
+		7:  "FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER",
+		8:  "FIEF_CHANGE_REFUSAL_REASON_RULE",
+		9:  "FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN",
+		10: "FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT",
 	}
 	FiefChangeRefusalReason_value = map[string]int32{
 		"FIEF_CHANGE_REFUSAL_REASON_UNSPECIFIED":            0,
@@ -85,6 +92,8 @@ var (
 		"FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED":             6,
 		"FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER":          7,
 		"FIEF_CHANGE_REFUSAL_REASON_RULE":                   8,
+		"FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN":        9,
+		"FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT":          10,
 	}
 )
 
@@ -1441,11 +1450,14 @@ func (x *ChangeFiefRulesResponse) GetChanged() *FiefChanged {
 }
 
 type ChangeFiefSettingsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
-	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	FiefId        string                 `protobuf:"bytes,3,opt,name=fief_id,json=fiefId,proto3" json:"fief_id,omitempty"`
-	Settings      *FiefSettings          `protobuf:"bytes,4,opt,name=settings,proto3" json:"settings,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	FiefId       string                 `protobuf:"bytes,3,opt,name=fief_id,json=fiefId,proto3" json:"fief_id,omitempty"`
+	Settings     *FiefSettings          `protobuf:"bytes,4,opt,name=settings,proto3" json:"settings,omitempty"`
+	// The fief's settings as the owner saw them. Other ones that hold by now fail
+	// with the rule "changed_since", unless they are the settings asked for.
+	Seen          *FiefSettings `protobuf:"bytes,5,opt,name=seen,proto3" json:"seen,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1508,6 +1520,13 @@ func (x *ChangeFiefSettingsRequest) GetSettings() *FiefSettings {
 	return nil
 }
 
+func (x *ChangeFiefSettingsRequest) GetSeen() *FiefSettings {
+	if x != nil {
+		return x.Seen
+	}
+	return nil
+}
+
 type ChangeFiefSettingsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Changed       *FiefChanged           `protobuf:"bytes,1,opt,name=changed,proto3" json:"changed,omitempty"`
@@ -1561,7 +1580,9 @@ type AskFiefReapprovalRequest struct {
 	// rules stay.
 	Mode                 FiefMode `protobuf:"varint,4,opt,name=mode,proto3,enum=openfief.views.v1.FiefMode" json:"mode,omitempty"`
 	DrawdownLimitPercent string   `protobuf:"bytes,5,opt,name=drawdown_limit_percent,json=drawdownLimitPercent,proto3" json:"drawdown_limit_percent,omitempty"`
-	// Whether to add to the lease just what losses and fees took from it.
+	// Whether to add to the lease just what losses and fees took from it. What the
+	// exit-fee reserves of its holdings lack (Fief.exit_reserve_lacks) is put back
+	// either way, since no fief goes on without it, and the owner's approval says so.
 	RestoreLease  bool `protobuf:"varint,6,opt,name=restore_lease,json=restoreLease,proto3" json:"restore_lease,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2184,12 +2205,13 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"\fseen_version\x18\x04 \x01(\x05R\vseenVersion\x122\n" +
 	"\x05rules\x18\x05 \x01(\v2\x1c.openfief.views.v1.FiefRulesR\x05rules\"S\n" +
 	"\x17ChangeFiefRulesResponse\x128\n" +
-	"\achanged\x18\x01 \x01(\v2\x1e.openfief.views.v1.FiefChangedR\achanged\"\xae\x01\n" +
+	"\achanged\x18\x01 \x01(\v2\x1e.openfief.views.v1.FiefChangedR\achanged\"\xe3\x01\n" +
 	"\x19ChangeFiefSettingsRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\afief_id\x18\x03 \x01(\tR\x06fiefId\x12;\n" +
-	"\bsettings\x18\x04 \x01(\v2\x1f.openfief.views.v1.FiefSettingsR\bsettings\"V\n" +
+	"\bsettings\x18\x04 \x01(\v2\x1f.openfief.views.v1.FiefSettingsR\bsettings\x123\n" +
+	"\x04seen\x18\x05 \x01(\v2\x1f.openfief.views.v1.FiefSettingsR\x04seen\"V\n" +
 	"\x1aChangeFiefSettingsResponse\x128\n" +
 	"\achanged\x18\x01 \x01(\v2\x1e.openfief.views.v1.FiefChangedR\achanged\"\xfc\x01\n" +
 	"\x18AskFiefReapprovalRequest\x12\x16\n" +
@@ -2228,7 +2250,7 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"\x11FiefChangeRefused\x12B\n" +
 	"\x06reason\x18\x01 \x01(\x0e2*.openfief.views.v1.FiefChangeRefusalReasonR\x06reason\x12\x12\n" +
 	"\x04rule\x18\x02 \x01(\tR\x04rule\x12\x14\n" +
-	"\x05later\x18\x03 \x01(\tR\x05later*\xa1\x03\n" +
+	"\x05later\x18\x03 \x01(\tR\x05later*\xff\x03\n" +
 	"\x17FiefChangeRefusalReason\x12*\n" +
 	"&FIEF_CHANGE_REFUSAL_REASON_UNSPECIFIED\x10\x00\x12)\n" +
 	"%FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED\x10\x01\x12%\n" +
@@ -2238,7 +2260,10 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"%FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY\x10\x05\x12)\n" +
 	"%FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED\x10\x06\x12,\n" +
 	"(FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER\x10\a\x12#\n" +
-	"\x1fFIEF_CHANGE_REFUSAL_REASON_RULE\x10\b2\xdd\n" +
+	"\x1fFIEF_CHANGE_REFUSAL_REASON_RULE\x10\b\x12.\n" +
+	"*FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN\x10\t\x12,\n" +
+	"(FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT\x10\n" +
+	"2\xdd\n" +
 	"\n" +
 	"\x11FiefChangeService\x12e\n" +
 	"\x0eGetFiefChoices\x12(.openfief.views.v1.GetFiefChoicesRequest\x1a).openfief.views.v1.GetFiefChoicesResponse\x12\\\n" +
@@ -2332,41 +2357,42 @@ var file_openfief_views_v1_fief_change_service_proto_depIdxs = []int32{
 	37, // 15: openfief.views.v1.ChangeFiefRulesRequest.rules:type_name -> openfief.views.v1.FiefRules
 	18, // 16: openfief.views.v1.ChangeFiefRulesResponse.changed:type_name -> openfief.views.v1.FiefChanged
 	6,  // 17: openfief.views.v1.ChangeFiefSettingsRequest.settings:type_name -> openfief.views.v1.FiefSettings
-	18, // 18: openfief.views.v1.ChangeFiefSettingsResponse.changed:type_name -> openfief.views.v1.FiefChanged
-	36, // 19: openfief.views.v1.AskFiefReapprovalRequest.mode:type_name -> openfief.views.v1.FiefMode
-	38, // 20: openfief.views.v1.BeginFiefRevocationResponse.expires_at:type_name -> google.protobuf.Timestamp
-	0,  // 21: openfief.views.v1.FiefChangeRefused.reason:type_name -> openfief.views.v1.FiefChangeRefusalReason
-	1,  // 22: openfief.views.v1.FiefChangeService.GetFiefChoices:input_type -> openfief.views.v1.GetFiefChoicesRequest
-	8,  // 23: openfief.views.v1.FiefChangeService.ProposeFief:input_type -> openfief.views.v1.ProposeFiefRequest
-	10, // 24: openfief.views.v1.FiefChangeService.AskFiefApproval:input_type -> openfief.views.v1.AskFiefApprovalRequest
-	12, // 25: openfief.views.v1.FiefChangeService.RejectFief:input_type -> openfief.views.v1.RejectFiefRequest
-	14, // 26: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:input_type -> openfief.views.v1.TakeBackFiefApprovalRequest
-	16, // 27: openfief.views.v1.FiefChangeService.ChangeFiefLease:input_type -> openfief.views.v1.ChangeFiefLeaseRequest
-	19, // 28: openfief.views.v1.FiefChangeService.ChangeFiefMode:input_type -> openfief.views.v1.ChangeFiefModeRequest
-	21, // 29: openfief.views.v1.FiefChangeService.ChangeFiefRules:input_type -> openfief.views.v1.ChangeFiefRulesRequest
-	23, // 30: openfief.views.v1.FiefChangeService.ChangeFiefSettings:input_type -> openfief.views.v1.ChangeFiefSettingsRequest
-	25, // 31: openfief.views.v1.FiefChangeService.AskFiefReapproval:input_type -> openfief.views.v1.AskFiefReapprovalRequest
-	27, // 32: openfief.views.v1.FiefChangeService.BeginFiefRevocation:input_type -> openfief.views.v1.BeginFiefRevocationRequest
-	29, // 33: openfief.views.v1.FiefChangeService.RevokeFief:input_type -> openfief.views.v1.RevokeFiefRequest
-	31, // 34: openfief.views.v1.FiefChangeService.CloseFief:input_type -> openfief.views.v1.CloseFiefRequest
-	2,  // 35: openfief.views.v1.FiefChangeService.GetFiefChoices:output_type -> openfief.views.v1.GetFiefChoicesResponse
-	9,  // 36: openfief.views.v1.FiefChangeService.ProposeFief:output_type -> openfief.views.v1.ProposeFiefResponse
-	11, // 37: openfief.views.v1.FiefChangeService.AskFiefApproval:output_type -> openfief.views.v1.AskFiefApprovalResponse
-	13, // 38: openfief.views.v1.FiefChangeService.RejectFief:output_type -> openfief.views.v1.RejectFiefResponse
-	15, // 39: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:output_type -> openfief.views.v1.TakeBackFiefApprovalResponse
-	17, // 40: openfief.views.v1.FiefChangeService.ChangeFiefLease:output_type -> openfief.views.v1.ChangeFiefLeaseResponse
-	20, // 41: openfief.views.v1.FiefChangeService.ChangeFiefMode:output_type -> openfief.views.v1.ChangeFiefModeResponse
-	22, // 42: openfief.views.v1.FiefChangeService.ChangeFiefRules:output_type -> openfief.views.v1.ChangeFiefRulesResponse
-	24, // 43: openfief.views.v1.FiefChangeService.ChangeFiefSettings:output_type -> openfief.views.v1.ChangeFiefSettingsResponse
-	26, // 44: openfief.views.v1.FiefChangeService.AskFiefReapproval:output_type -> openfief.views.v1.AskFiefReapprovalResponse
-	28, // 45: openfief.views.v1.FiefChangeService.BeginFiefRevocation:output_type -> openfief.views.v1.BeginFiefRevocationResponse
-	30, // 46: openfief.views.v1.FiefChangeService.RevokeFief:output_type -> openfief.views.v1.RevokeFiefResponse
-	32, // 47: openfief.views.v1.FiefChangeService.CloseFief:output_type -> openfief.views.v1.CloseFiefResponse
-	35, // [35:48] is the sub-list for method output_type
-	22, // [22:35] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	6,  // 18: openfief.views.v1.ChangeFiefSettingsRequest.seen:type_name -> openfief.views.v1.FiefSettings
+	18, // 19: openfief.views.v1.ChangeFiefSettingsResponse.changed:type_name -> openfief.views.v1.FiefChanged
+	36, // 20: openfief.views.v1.AskFiefReapprovalRequest.mode:type_name -> openfief.views.v1.FiefMode
+	38, // 21: openfief.views.v1.BeginFiefRevocationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	0,  // 22: openfief.views.v1.FiefChangeRefused.reason:type_name -> openfief.views.v1.FiefChangeRefusalReason
+	1,  // 23: openfief.views.v1.FiefChangeService.GetFiefChoices:input_type -> openfief.views.v1.GetFiefChoicesRequest
+	8,  // 24: openfief.views.v1.FiefChangeService.ProposeFief:input_type -> openfief.views.v1.ProposeFiefRequest
+	10, // 25: openfief.views.v1.FiefChangeService.AskFiefApproval:input_type -> openfief.views.v1.AskFiefApprovalRequest
+	12, // 26: openfief.views.v1.FiefChangeService.RejectFief:input_type -> openfief.views.v1.RejectFiefRequest
+	14, // 27: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:input_type -> openfief.views.v1.TakeBackFiefApprovalRequest
+	16, // 28: openfief.views.v1.FiefChangeService.ChangeFiefLease:input_type -> openfief.views.v1.ChangeFiefLeaseRequest
+	19, // 29: openfief.views.v1.FiefChangeService.ChangeFiefMode:input_type -> openfief.views.v1.ChangeFiefModeRequest
+	21, // 30: openfief.views.v1.FiefChangeService.ChangeFiefRules:input_type -> openfief.views.v1.ChangeFiefRulesRequest
+	23, // 31: openfief.views.v1.FiefChangeService.ChangeFiefSettings:input_type -> openfief.views.v1.ChangeFiefSettingsRequest
+	25, // 32: openfief.views.v1.FiefChangeService.AskFiefReapproval:input_type -> openfief.views.v1.AskFiefReapprovalRequest
+	27, // 33: openfief.views.v1.FiefChangeService.BeginFiefRevocation:input_type -> openfief.views.v1.BeginFiefRevocationRequest
+	29, // 34: openfief.views.v1.FiefChangeService.RevokeFief:input_type -> openfief.views.v1.RevokeFiefRequest
+	31, // 35: openfief.views.v1.FiefChangeService.CloseFief:input_type -> openfief.views.v1.CloseFiefRequest
+	2,  // 36: openfief.views.v1.FiefChangeService.GetFiefChoices:output_type -> openfief.views.v1.GetFiefChoicesResponse
+	9,  // 37: openfief.views.v1.FiefChangeService.ProposeFief:output_type -> openfief.views.v1.ProposeFiefResponse
+	11, // 38: openfief.views.v1.FiefChangeService.AskFiefApproval:output_type -> openfief.views.v1.AskFiefApprovalResponse
+	13, // 39: openfief.views.v1.FiefChangeService.RejectFief:output_type -> openfief.views.v1.RejectFiefResponse
+	15, // 40: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:output_type -> openfief.views.v1.TakeBackFiefApprovalResponse
+	17, // 41: openfief.views.v1.FiefChangeService.ChangeFiefLease:output_type -> openfief.views.v1.ChangeFiefLeaseResponse
+	20, // 42: openfief.views.v1.FiefChangeService.ChangeFiefMode:output_type -> openfief.views.v1.ChangeFiefModeResponse
+	22, // 43: openfief.views.v1.FiefChangeService.ChangeFiefRules:output_type -> openfief.views.v1.ChangeFiefRulesResponse
+	24, // 44: openfief.views.v1.FiefChangeService.ChangeFiefSettings:output_type -> openfief.views.v1.ChangeFiefSettingsResponse
+	26, // 45: openfief.views.v1.FiefChangeService.AskFiefReapproval:output_type -> openfief.views.v1.AskFiefReapprovalResponse
+	28, // 46: openfief.views.v1.FiefChangeService.BeginFiefRevocation:output_type -> openfief.views.v1.BeginFiefRevocationResponse
+	30, // 47: openfief.views.v1.FiefChangeService.RevokeFief:output_type -> openfief.views.v1.RevokeFiefResponse
+	32, // 48: openfief.views.v1.FiefChangeService.CloseFief:output_type -> openfief.views.v1.CloseFiefResponse
+	36, // [36:49] is the sub-list for method output_type
+	23, // [23:36] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_fief_change_service_proto_init() }

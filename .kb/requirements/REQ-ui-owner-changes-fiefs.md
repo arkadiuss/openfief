@@ -11,12 +11,12 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-  recorded_at: '2026-12-30T13:58:56.838Z'
-semantic_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; a mode that nothing serves is never offered; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
+  recorded_at: '2026-12-30T15:57:31.525Z'
+semantic_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; a mode that nothing serves is never offered; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
 rationale: The owner decides about money on these pages, so they must know what a click does before they make it, and what became of it after.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: fea4d6302ed100a40e27ff994ba5aa448d29aec69ab27a62571dc69b638a1889
+semantic_source_hash: d2684473ffa0295db06dbb99926783d4f76dfcc0b7bb22f8c3ef3071f3ae28e9
 semantic_inventory:
   - claim_key: CLAIM-A8799625DB222904
     claim_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches
@@ -45,13 +45,31 @@ semantic_inventory:
       end: 258
     subjects:
       - ui.fief_changes
+  - claim_key: CLAIM-0EF537F58890D91E
+    claim_text: a page that is out of date changes nothing and shows what holds beside what was sent
+    role: descriptive
+    status: missing
+    span:
+      start: 260
+      end: 344
+    subjects:
+      - ui.fief_changes
+  - claim_key: CLAIM-5C39BF828D60366D
+    claim_text: what an approval puts back into the exit-fee reserve is shown with its amount
+    role: descriptive
+    status: missing
+    span:
+      start: 346
+      end: 423
+    subjects:
+      - ui.fief_changes
   - claim_key: CLAIM-B885568EF7025235
     claim_text: a proposal sent twice makes one fief
     role: descriptive
     status: missing
     span:
-      start: 260
-      end: 296
+      start: 425
+      end: 461
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-67A85F960242FE39
@@ -59,8 +77,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 298
-      end: 346
+      start: 463
+      end: 511
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-98E4FB7D41D8318D
@@ -68,8 +86,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 348
-      end: 400
+      start: 513
+      end: 565
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-81BAEBA9340B545C
@@ -77,8 +95,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 402
-      end: 445
+      start: 567
+      end: 610
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-0543C4A773223860
@@ -86,8 +104,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 447
-      end: 497
+      start: 612
+      end: 662
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-21AB2537485056D9
@@ -95,8 +113,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 499
-      end: 539
+      start: 664
+      end: 704
     subjects:
       - ui.fief_changes
   - claim_key: CLAIM-CF89DC8F6C9C0695
@@ -104,14 +122,16 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 541
-      end: 572
+      start: 706
+      end: 737
     subjects:
       - ui.fief_changes
 logic_claims:
   - CLAIM-A8799625DB222904
   - CLAIM-C343B1CC5989A97C
   - CLAIM-57ECFE4CA809C420
+  - CLAIM-0EF537F58890D91E
+  - CLAIM-5C39BF828D60366D
   - CLAIM-B885568EF7025235
   - CLAIM-67A85F960242FE39
   - CLAIM-98E4FB7D41D8318D
@@ -122,7 +142,7 @@ logic_claims:
 id: REQ-ui-owner-changes-fiefs
 type: req
 ---
-The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; a mode that nothing serves is never offered; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
+The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; a mode that nothing serves is never offered; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
 
 ## Context
 

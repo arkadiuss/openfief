@@ -39,6 +39,7 @@ func TestRefusalOf(t *testing.T) {
 		{fmt.Errorf("naming the agent: %w", app.ErrAgentUnknown), app.Refusal{Rule: "agent_installed", Reason: "unknown"}, true},
 		{app.ErrAgentReplaced, app.Refusal{Rule: "agent_replaced"}, true},
 		{app.ErrNotEvaluated, app.Refusal{Rule: "agent_eval"}, true},
+		{fmt.Errorf("tightening: %w", app.ErrSettingsChanged), app.Refusal{Rule: "changed_since"}, true},
 		{app.ErrFlowUnvalued, app.Refusal{Rule: "fief_value", Reason: "unvalued"}, true},
 		{&fiefs.TransitionError{}, app.Refusal{Rule: "fief_state"}, true},
 		// Waiting for a lock too long is no denial, whatever the change would have said.

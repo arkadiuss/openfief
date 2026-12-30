@@ -90,18 +90,27 @@ func (s *server) withFief(h changeHandler, states ...viewsv1.FiefState) http.Han
 			s.errorPage(w, r, http.StatusNotFound, changesOff)
 			return
 		}
-		got, err := s.fiefs.GetFief(r.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: r.PathValue("id")}))
+		row, err := s.fiefNow(r, sess, r.PathValue("id"))
 		if err != nil {
 			s.fiefsFailed(w, r, "GetFief", err)
 			return
 		}
-		row := fiefRowOf(got.Msg.GetFief())
 		if row.GetUnreadable() || !slices.Contains(states, row.GetState()) {
 			http.Redirect(w, r, row.Href, http.StatusSeeOther)
 			return
 		}
-		h(w, r, sess, &row)
+		h(w, r, sess, row)
 	})
+}
+
+// fiefNow reads the fief id.
+func (s *server) fiefNow(r *http.Request, sess session, id string) (*fiefRow, error) {
+	got, err := s.fiefs.GetFief(r.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: id}))
+	if err != nil {
+		return nil, err //nolint:wrapcheck // fiefsFailed answers by its code
+	}
+	row := fiefRowOf(got.Msg.GetFief())
+	return &row, nil
 }
 
 // changeRoutes maps the pages that propose, change and end a fief, every one the owner's.
@@ -482,5 +491,5 @@ func (s *server) fiefClicked(w http.ResponseWriter, r *http.Request, method stri
 		s.changeFailed(w, r, method, f.Href, err, func(why string) { s.errorPage(w, r, http.StatusConflict, why) })
 		return
 	}
-	http.Redirect(w, r, f.Href+"?"+changedParam+"="+did, http.StatusSeeOther)
+	http.Redirect(w, r, f.Href+"?"+changedParam+"="+did, http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
 }

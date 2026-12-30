@@ -87,8 +87,8 @@ func (p *changePorts) ChangeRules(_ context.Context, session, fief string, seen 
 	return p.changed, p.took("rules", session, fief, seen, *to)
 }
 
-func (p *changePorts) ChangeSettings(_ context.Context, session, fief string, to *views.FiefSettings) (views.FiefChanged, error) {
-	return p.changed, p.took("settings", session, fief, *to)
+func (p *changePorts) ChangeSettings(_ context.Context, session, fief string, seen, to *views.FiefSettings) (views.FiefChanged, error) {
+	return p.changed, p.took("settings", session, fief, *seen, *to)
 }
 
 func (p *changePorts) AskReapproval(_ context.Context, session, fief string, on *views.FiefReapproval) (string, error) {
@@ -220,8 +220,8 @@ func changeCalls(t *testing.T) map[string]changeCall {
 		"ChangeFiefRules": {asks: "rules", given: []any{by, fief, 3, coreRules(t)}, says: &viewsv1.ChangeFiefRulesResponse{Changed: changed}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
 			return msgOf(c.ChangeFiefRules(ctx, connect.NewRequest(&viewsv1.ChangeFiefRulesRequest{Origin: "o", SessionToken: s, FiefId: fief, SeenVersion: 3, Rules: someRules()})))
 		}},
-		"ChangeFiefSettings": {asks: "settings", given: []any{by, fief, coreSettings(t)}, says: &viewsv1.ChangeFiefSettingsResponse{Changed: changed}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
-			return msgOf(c.ChangeFiefSettings(ctx, connect.NewRequest(&viewsv1.ChangeFiefSettingsRequest{Origin: "o", SessionToken: s, FiefId: fief, Settings: someSettings()})))
+		"ChangeFiefSettings": {asks: "settings", given: []any{by, fief, views.FiefSettings{Gains: "sweep", DrawdownLimit: kernel.NewDecimal(20, 0)}, coreSettings(t)}, says: &viewsv1.ChangeFiefSettingsResponse{Changed: changed}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
+			return msgOf(c.ChangeFiefSettings(ctx, connect.NewRequest(&viewsv1.ChangeFiefSettingsRequest{Origin: "o", SessionToken: s, FiefId: fief, Settings: someSettings(), Seen: &viewsv1.FiefSettings{Gains: viewsv1.FiefGains_FIEF_GAINS_SWEEP, DrawdownLimitPercent: "20"}})))
 		}},
 		"AskFiefReapproval": {
 			asks: "again", says: &viewsv1.AskFiefReapprovalResponse{ApprovalId: "approval"},
@@ -348,6 +348,10 @@ func TestAValueThatIsNoneIsRefused(t *testing.T) {
 			t.Errorf("%s: %v, and the core was asked %q; want %s", name, err, p.asked, connect.CodeInvalidArgument)
 		}
 	}
+	unseen := &viewsv1.ChangeFiefSettingsRequest{SessionToken: "owner", FiefId: "fief-1", Settings: someSettings()}
+	if _, err := changeClient(t, &changePorts{}, &bytes.Buffer{}).ChangeFiefSettings(t.Context(), connect.NewRequest(unseen)); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("settings without the ones the owner saw: %v, want %s", err, connect.CodeInvalidArgument)
+	}
 	// Whether a rule set without an end is one is the fiefs' to say, and it isn't 1970.
 	p, req := &changePorts{}, &viewsv1.ChangeFiefRulesRequest{SessionToken: "owner", FiefId: "fief-1", Rules: someRules()}
 	req.Rules.ExpiresAt = nil
@@ -377,6 +381,8 @@ func TestWhatARefusedChangeSays(t *testing.T) {
 		{fiefchange.ErrInvalid, connect.CodeInvalidArgument, nil},
 		{fiefchange.ErrExists, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_EXISTS)},
 		{fiefchange.ErrNotEmpty, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_EMPTY)},
+		{fiefchange.ErrAskedTooOften, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN)},
+		{fiefchange.ErrTooManyWait, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT)},
 		{fiefchange.ErrLooserWhileSuspended, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_LOOSER_WHILE_SUSPENDED)},
 		{fiefchange.ErrNoPasskey, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY)},
 		{fiefchange.ErrNotSigned, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED)},

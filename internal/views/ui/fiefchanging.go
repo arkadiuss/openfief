@@ -8,6 +8,7 @@ import (
 
 	"connectrpc.com/connect"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -48,6 +49,9 @@ type changeData struct {
 
 	Crumbs []crumb
 	Errors []string
+	// Sent is what the owner sent, where the fief has something else by now: it changed after they
+	// opened the page, so the forms show what holds.
+	Sent []sentValue
 	// Action is the address each form is sent under, and Again the page that approves a suspended
 	// fief again.
 	Action, Again string
@@ -70,7 +74,7 @@ func (d *changeData) Suspended() bool {
 // fiefChangePage shows what the owner can change of a fief.
 func (s *server) fiefChangePage(w http.ResponseWriter, r *http.Request, sess session, f *fiefRow) {
 	form := formNow(f)
-	s.showChange(w, r, sess, http.StatusOK, f, &form, nil)
+	s.showChange(w, r, sess, http.StatusOK, f, &form, nil, nil)
 }
 
 // formNow is the form with everything as the fief has it.
@@ -78,10 +82,12 @@ func formNow(f *fiefRow) fiefForm {
 	out := newFiefForm()
 	out.Lease = typedAs(f.GetLease().GetAmount())
 	out.withTermsOf(f.Fief)
+	out.seesNow(f.Fief)
 	return out
 }
 
-func (s *server) showChange(w http.ResponseWriter, r *http.Request, sess session, status int, f *fiefRow, form *fiefForm, wrong []string) {
+// showChange shows the forms as form has them, with what is wrong and what the owner sent before.
+func (s *server) showChange(w http.ResponseWriter, r *http.Request, sess session, status int, f *fiefRow, form *fiefForm, wrong []string, sent []sentValue) {
 	modes := changeModes(f)
 	waiting, err := s.fiefOrders(r, sess, f.GetId(), waitingParam)
 	if err != nil {
@@ -93,8 +99,8 @@ func (s *server) showChange(w http.ResponseWriter, r *http.Request, sess session
 	}
 	data := &changeData{
 		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modes, f.GetRules()),
-		Crumbs: changeCrumbs(f, "Change it"), Errors: wrong, Action: fiefChangePath + "/" + url.PathEscape(f.GetId()), Again: againPathOf(f.GetId()),
-		More: modes[len(modes)-1].mode != f.GetMode(), Less: f.GetMode() != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY, Waits: waitsNow(&waiting),
+		Crumbs: changeCrumbs(f, "Change it"), Errors: wrong, Sent: sent, Action: fiefChangePath + "/" + url.PathEscape(f.GetId()), Again: againPathOf(f.GetId()),
+		More: f.GetConnected() && modes[len(modes)-1].mode != f.GetMode(), Less: f.GetMode() != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY, Waits: waitsNow(&waiting),
 		Fallen: !isZero(f.Worth.Fall), Unvalued: f.Worth.Fall == "", Compounds: f.GetGains() == viewsv1.FiefGains_FIEF_GAINS_COMPOUND,
 	}
 	s.show(w, r, status, "fiefchange", page{Title: fiefChangeTitle, OfFiefs: true, Session: &sess, Data: data})
@@ -145,25 +151,49 @@ func (s *server) changeFief(w http.ResponseWriter, r *http.Request, sess session
 	case changedRules:
 		form.Instruments, form.Largest, form.Band, form.Rate = typed.Instruments, typed.Largest, typed.Band, typed.Rate
 		form.Turnover, form.Until, form.MayBuy, form.MaySell = typed.Turnover, typed.Until, typed.MayBuy, typed.MaySell
+		form.SeenRules = typed.SeenRules
 		method, send = "ChangeFiefRules", s.rulesChange(r, sess, f, in)
 	case changedSettings:
 		form.Gains, form.Ceiling, form.Drawdown = typed.Gains, typed.Ceiling, typed.Drawdown
+		form.SeenGains, form.SeenCeiling, form.SeenDrawdown = typed.SeenGains, typed.SeenCeiling, typed.SeenDrawdown
 		method, send = "ChangeFiefSettings", s.settingsChange(r, sess, f, in)
 	default:
 		s.errorPage(w, r, http.StatusNotFound, "There is nothing here.")
 		return
 	}
-	again := func(wrong ...string) { s.showChange(w, r, sess, http.StatusBadRequest, f, &form, wrong) }
+	again := func(wrong ...string) { s.showChange(w, r, sess, http.StatusBadRequest, f, &form, wrong, nil) }
 	if len(in.wrong) > 0 {
 		again(in.wrong...)
 		return
 	}
 	did, err := send()
 	if err != nil {
-		s.changeFailed(w, r, method, f.Href, err, func(why string) { again(why) })
+		s.changeFailed(w, r, method, f.Href, err, func(why string) {
+			if detailOf[*viewsv1.FiefChangeRefused](err).GetRule() == ruleChangedSince {
+				s.showChangedSince(w, r, sess, f, &form, why)
+				return
+			}
+			again(why)
+		})
 		return
 	}
-	http.Redirect(w, r, changeLeadsTo(f, what, did), http.StatusSeeOther)
+	http.Redirect(w, r, changeLeadsTo(f, what, did), http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
+}
+
+// showChangedSince shows the fief as it is now, after a change that the owner decided on what holds no
+// more, with what they sent beside it: sending the forms again changes only what they see.
+func (s *server) showChangedSince(w http.ResponseWriter, r *http.Request, sess session, f *fiefRow, sent *fiefForm, why string) {
+	now, err := s.fiefNow(r, sess, f.GetId())
+	switch {
+	case err != nil:
+		s.fiefsFailed(w, r, "GetFief", err)
+		return
+	case now.GetUnreadable() || now.GetState() != f.GetState():
+		http.Redirect(w, r, now.Href, http.StatusSeeOther) // its page says what became of it
+		return
+	}
+	form := formNow(now)
+	s.showChange(w, r, sess, http.StatusBadRequest, now, &form, []string{why}, sentBeside(&form, sent, now))
 }
 
 // changeLeadsTo is the request to approve, or the fief's page, which says what holds now.
@@ -216,7 +246,7 @@ func (s *server) modeChange(r *http.Request, sess session, f *fiefRow, in *fiefF
 // version the page showed.
 func (s *server) rulesChange(r *http.Request, sess session, f *fiefRow, in *fiefFields) func() (*viewsv1.FiefChanged, error) {
 	rules := in.rules(f.GetRules())
-	seen, err := strconv.ParseInt(r.PostForm.Get("seen"), 10, 32)
+	seen, err := strconv.ParseInt(in.form.SeenRules, 10, 32)
 	if err != nil {
 		in.wrong = append(in.wrong, invalidChange)
 	}
@@ -232,11 +262,11 @@ func (s *server) rulesChange(r *http.Request, sess session, f *fiefRow, in *fief
 }
 
 // settingsChange reads the gains setting, the ceiling and the drawdown limit, and returns the call that
-// sets them or asks for them.
+// sets them or asks for them. They change the ones the page showed.
 func (s *server) settingsChange(r *http.Request, sess session, f *fiefRow, in *fiefFields) func() (*viewsv1.FiefChanged, error) {
-	settings := in.settings(f.GetLease())
+	settings, seen := in.settings(f.GetLease()), in.form.seen(in.currency)
 	return func() (*viewsv1.FiefChanged, error) {
-		got, err := s.fiefChanges.ChangeFiefSettings(r.Context(), connect.NewRequest(&viewsv1.ChangeFiefSettingsRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: f.GetId(), Settings: settings}))
+		got, err := s.fiefChanges.ChangeFiefSettings(r.Context(), connect.NewRequest(&viewsv1.ChangeFiefSettingsRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: f.GetId(), Settings: settings, Seen: seen}))
 		if err != nil {
 			return nil, err //nolint:wrapcheck // changeFailed answers by its code
 		}
@@ -332,6 +362,48 @@ type againData struct {
 	Killed bool
 	// Lost is what losses and fees took from its lease, nil for nothing.
 	Lost *viewsv1.Money
+	// Lacks is what is missing of the money kept for the fees of selling its holdings, nil for
+	// nothing. The approval puts it back from Left, what the fief has available.
+	Lacks, Left *viewsv1.Money
+	// NeedsLost reports that Left is enough only once the fief gets back what it lost, and TooLittle
+	// that it isn't even then.
+	NeedsLost, TooLittle bool
+	// End is the page that ends the fief.
+	End string
+}
+
+// DraftOnly reports whether the fief's agent only drafts orders now.
+func (d *againData) DraftOnly() bool {
+	return d.Fief.GetMode() == viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY
+}
+
+// putsBack fills in what the approval puts back of the money kept for the fees of selling.
+func (d *againData) putsBack() {
+	d.Lacks, d.Left = d.Fief.GetExitReserveLacks(), d.Fief.GetUsage().GetLeft()
+	if d.Lacks == nil || !under(d.Left.GetAmount(), d.Lacks.GetAmount()) {
+		return
+	}
+	left, errLeft := kernel.ParseDecimal(d.Left.GetAmount())
+	lost, errLost := kernel.ParseDecimal(d.Lost.GetAmount())
+	d.NeedsLost = errLeft == nil && errLost == nil && !under(left.Add(lost).String(), d.Lacks.GetAmount())
+	d.TooLittle = !d.NeedsLost
+}
+
+// The fief has too little for what it has to keep for the fees of selling.
+const (
+	feesNeedLost  = "The fief has too little available for the fees of selling. Give it back what it lost as well."
+	feesTooLittle = "The fief has too little available for the fees of selling, so it can't be approved again. You can end it."
+)
+
+// lacksFor says what keeps the approval from putting back the fees of selling; empty when nothing does.
+func (d *againData) lacksFor(restore bool) string {
+	switch {
+	case d.TooLittle:
+		return feesTooLittle
+	case d.NeedsLost && !restore:
+		return feesNeedLost
+	}
+	return ""
 }
 
 // againPathOf is the page that approves the fief id again.
@@ -347,14 +419,21 @@ func (s *server) fiefAgainPage(w http.ResponseWriter, r *http.Request, sess sess
 }
 
 func (s *server) showAgain(w http.ResponseWriter, r *http.Request, sess session, status int, f *fiefRow, form *fiefForm, wrong []string) {
+	data := againOf(f, form, wrong)
+	s.show(w, r, status, "fiefagain", page{Title: fiefAgainTitle, OfFiefs: true, Session: &sess, Data: data})
+}
+
+func againOf(f *fiefRow, form *fiefForm, wrong []string) *againData {
 	data := &againData{
 		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modeOptions(form.Mode, f.GetConnected()), nil),
 		Crumbs: changeCrumbs(f, "Approve it again"), Errors: wrong, Action: againPathOf(f.GetId()), Why: whyHeld(f.Fief), Killed: len(f.GetKills()) > 0,
+		End: fiefEndPath + "/" + url.PathEscape(f.GetId()),
 	}
 	if lost := f.GetUsage().GetShortfall(); !isZero(lost.GetAmount()) {
 		data.Lost = lost
 	}
-	s.show(w, r, status, "fiefagain", page{Title: fiefAgainTitle, OfFiefs: true, Session: &sess, Data: data})
+	data.putsBack()
+	return data
 }
 
 // askFiefAgain asks for the approval that lets a suspended fief go on.
@@ -368,6 +447,9 @@ func (s *server) askFiefAgain(w http.ResponseWriter, r *http.Request, sess sessi
 	mode, limit := in.mode(modeOptions("", f.GetConnected()), f.GetConnected()), in.drawdown()
 	if limit != "" && f.Worth.Fall != "" && !under(f.Worth.Fall, limit) {
 		in.wrong = append(in.wrong, changeRuleWords(ruleDrawdownLimit, ""))
+	}
+	if why := againOf(f, form, nil).lacksFor(form.Restore); why != "" {
+		in.wrong = append(in.wrong, why)
 	}
 	again := func(wrong ...string) { s.showAgain(w, r, sess, http.StatusBadRequest, f, form, wrong) }
 	if len(in.wrong) > 0 {

@@ -21,7 +21,7 @@
 <section class="card" aria-labelledby="mode-title">
   <h2 id="mode-title">What the agent may do on its own</h2>
   {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
-  {{if not .Fief.GetConnected}}<p class="help">OpenFief can't trade in this account yet, so it stays draft-only.</p>{{end}}
+  {{if not .Fief.GetConnected}}<p class="help">{{if .DraftOnly}}OpenFief can't trade in this account yet, so it stays draft-only.{{else}}The account has no trading connection now, so the fief can only go on as draft-only.{{end}}</p>{{end}}
 </section>
 <section class="card" aria-labelledby="limit-title">
   <h2 id="limit-title">Drawdown limit</h2>
@@ -38,7 +38,15 @@
   <p class="help">The lease itself stays <span class="mono">{{money $.Data.Fief.GetLease}}</span>.</p>
 </section>
 {{end}}
-<div class="actions"><button type="submit" class="primary">Go on to your approval</button><a class="button" href="{{.Fief.Href}}">Cancel</a></div>
+{{with .Lacks}}
+<section class="card" aria-labelledby="fees-title" data-fief-fees>
+  <h2 id="fees-title">Fees of selling</h2>
+  <p>The fief keeps money for the fees of selling what it holds, and <span class="mono">{{money .}}</span> of that is missing: a sale that was filled only in part used it up. The fief can't go on without it, so your approval puts it back, from what the fief has available.</p>
+  {{if $.Data.NeedsLost}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so give it back what it lost as well.</p>
+  {{else if $.Data.TooLittle}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so it can't be approved again. You can <a href="{{$.Data.End}}">end it</a>.</p>{{end}}
+</section>
+{{end}}
+<div class="actions">{{if not .TooLittle}}<button type="submit" class="primary">Go on to your approval</button>{{end}}<a class="button" href="{{.Fief.Href}}">Cancel</a></div>
 </form>
 {{end}}
 {{end}}

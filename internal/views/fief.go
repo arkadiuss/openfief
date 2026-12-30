@@ -81,6 +81,8 @@ type Fief struct {
 	Rules        *FiefRules
 	RulesVersion int
 	Connected    bool
+	// ExitLacks is what the exit-fee reserves of its holdings lack, nil for nothing.
+	ExitLacks *kernel.Money
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
 	// voided; empty otherwise.

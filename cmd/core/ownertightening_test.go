@@ -21,7 +21,7 @@ func TestTighteningNamesTheOwnersSession(t *testing.T) {
 			return errOf(f.ledger.LowerMode(ctx, "fief-1", fiefs.ModeDraftOnly, by))
 		},
 		"change_settings": func(by fiefsapp.OwnerSessionID) error {
-			_, _, err := f.ledger.TightenSettings(ctx, "fief-1", limitOf(15)(t), by)
+			_, _, err := f.ledger.TightenSettings(ctx, "fief-1", limitOf(20)(t), limitOf(15)(t), by)
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 		"change_rules": func(by fiefsapp.OwnerSessionID) error { return f.fiefs.TightenRules(ctx, "fief-1", tighter, by) },
@@ -39,7 +39,10 @@ func TestTighteningNamesTheOwnersSession(t *testing.T) {
 	if _, err := f.ledger.LowerMode(ctx, "fief-1", fiefs.ModeAutotrade, ownerSessionID); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("a more autonomous mode: %v, want %v", err, fiefs.ErrApprovalNeeded)
 	}
-	if _, _, err := f.ledger.TightenSettings(ctx, "fief-1", limitOf(30)(t), ownerSessionID); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+	if _, _, err := f.ledger.TightenSettings(ctx, "fief-1", limitOf(15)(t), limitOf(30)(t), ownerSessionID); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("a wider limit: %v, want %v", err, fiefs.ErrApprovalNeeded)
+	}
+	if _, _, err := f.ledger.TightenSettings(ctx, "fief-1", limitOf(20)(t), limitOf(10)(t), ownerSessionID); !errors.Is(err, fiefsapp.ErrSettingsChanged) {
+		t.Errorf("settings the owner didn't see: %v, want %v", err, fiefsapp.ErrSettingsChanged)
 	}
 }

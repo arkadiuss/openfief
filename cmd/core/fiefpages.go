@@ -194,6 +194,7 @@ func fiefView(r *fiefsapp.Record) views.Fief {
 	if !f.DrawdownLimit.IsZero() {
 		out.DrawdownLimit = &f.DrawdownLimit
 	}
+	out.ExitLacks = exitLacks(&f.Budget)
 	for i := range budget.Holdings {
 		h := &budget.Holdings[i]
 		out.Holdings = append(out.Holdings, views.FiefHolding{Instrument: h.Instrument, Quantity: h.Units, Cost: costOf(r.Lots, h.Instrument, budget.Lease.Currency()), ExitReserve: h.Exit})
@@ -203,6 +204,19 @@ func fiefView(r *fiefsapp.Record) views.Fief {
 		out.Reservations = append(out.Reservations, views.FiefReservation{ID: string(s.ID), Sale: s.Sale, Instrument: s.Instrument, Quantity: s.Units, Limit: s.Limit, Held: s.Uses()})
 	}
 	return out
+}
+
+// exitLacks is what the exit-fee reserves of all the holdings of b lack, nil for nothing.
+func exitLacks(b *fiefs.Budget) *kernel.Money {
+	var lacks kernel.Decimal
+	for _, s := range b.ExitShortfalls() {
+		lacks = lacks.Add(s.Lacks.Amount())
+	}
+	if lacks.IsZero() {
+		return nil
+	}
+	all := kernel.NewMoney(lacks, b.Lease().Currency())
+	return &all
 }
 
 // costOf is what the lots of an instrument cost. The store read them in the

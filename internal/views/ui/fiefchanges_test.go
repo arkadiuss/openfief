@@ -362,10 +362,12 @@ func TestAnActiveFiefIsChanged(t *testing.T) {
 	wantSaid(t, h.ownersPage(t, rec.Header().Get("Location")), "The new rules hold now")
 
 	h.changes.holds = &viewsv1.FiefChanged{Suspended: true}
-	rec = h.post(t, changeActive+"/settings", url.Values{"gains": {gainsCompound}, "ceiling": {"1200"}, "drawdown": {"4,5"}})
+	rec = h.post(t, changeActive+"/settings", url.Values{
+		"gains": {gainsCompound}, "ceiling": {"1200"}, "drawdown": {"4,5"}, "seen-gains": {gainsCompound}, "seen-ceiling": {"1500.00"}, "seen-drawdown": {"20"},
+	})
 	h.wantAsked(t, &viewsv1.ChangeFiefSettingsRequest{FiefId: activeFiefID, Settings: &viewsv1.FiefSettings{
 		Gains: viewsv1.FiefGains_FIEF_GAINS_COMPOUND, Ceiling: eur("1200"), DrawdownLimitPercent: "4.5",
-	}})
+	}, Seen: &viewsv1.FiefSettings{Gains: viewsv1.FiefGains_FIEF_GAINS_COMPOUND, Ceiling: eur("1500.00"), DrawdownLimitPercent: "20"}})
 	wantSaid(t, h.ownersPage(t, rec.Header().Get("Location")), "so it is suspended. Nothing was sold.")
 
 	wantStatus(t, h.post(t, changeActive+"/thesis", nil), http.StatusNotFound)
@@ -384,7 +386,7 @@ func TestTheChangePageShowsWhatHolds(t *testing.T) {
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantSaid(t, rec, "Nothing was changed:", "Ceiling, for compound: it has to be at least the lease.", `value="900"`, `value="30"`, `name="lease" inputmode="decimal" autocomplete="off" value="1000.00"`)
 	h.changes.fiefOf(activeFiefID).LatestValue, h.changes.fiefOf(activeFiefID).Value = nil, nil
-	wantSaid(t, h.ownersPage(t, changeActive), "Nobody can say now how far the fief is below its highest value.")
+	wantSaid(t, h.ownersPage(t, changeActive), "Nobody can say now how far the fief is below its highest value. Its page says why. Until that is known, the lease can't change and the drawdown limit can't be made narrower. You can change everything else here as always.")
 	h.changes.fiefOf(activeFiefID).Connected = false
 	h.changes.fiefOf(activeFiefID).Mode = viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY
 	rec = h.ownersPage(t, changeActive)
@@ -413,6 +415,8 @@ func TestASuspendedFiefIsOnlyMadeStricter(t *testing.T) {
 	rec = h.post(t, changeSuspended+"/settings", url.Values{"gains": {gainsSweep}, "drawdown": {"40"}})
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantSaid(t, rec, "For more, approve it again.", `value="40"`)
+	fief.LatestValue, fief.Value = nil, nil
+	wantSaid(t, h.ownersPage(t, changeSuspended), "Until that is known, the drawdown limit can't be made narrower. You can change everything else here as always.")
 }
 
 func TestASuspendedFiefIsApprovedAgain(t *testing.T) {

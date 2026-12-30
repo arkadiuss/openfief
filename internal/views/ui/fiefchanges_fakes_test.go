@@ -36,6 +36,8 @@ type fakeChanges struct {
 	holds *viewsv1.FiefChanged
 	// refuses is what every change answers when set, and servedErr what asking whether it serves does.
 	refuses, servedErr error
+	// meanwhile is the state the fief of a refused change came to, unspecified for the one it has.
+	meanwhile viewsv1.FiefState
 	// revoking is the fief of the ceremony that is open.
 	revoking string
 }
@@ -131,6 +133,9 @@ func (f *fakeChanges) ChangeFiefMode(_ context.Context, r *connect.Request[views
 
 func (f *fakeChanges) ChangeFiefRules(_ context.Context, r *connect.Request[viewsv1.ChangeFiefRulesRequest]) (*connect.Response[viewsv1.ChangeFiefRulesResponse], error) {
 	if err := f.take(r.Header(), r.Msg); err != nil {
+		if f.meanwhile != viewsv1.FiefState_FIEF_STATE_UNSPECIFIED {
+			f.becomes(r.Msg.GetFiefId(), f.meanwhile)
+		}
 		return nil, err
 	}
 	return connect.NewResponse(&viewsv1.ChangeFiefRulesResponse{Changed: f.did()}), nil

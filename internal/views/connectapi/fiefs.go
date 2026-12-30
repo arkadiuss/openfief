@@ -210,7 +210,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	out.AgentId, out.SleeveId, out.SleeveName = f.Agent, f.Sleeve, f.SleeveName
 	out.AccountId, out.AccountName = string(f.Account), f.AccountName
 	out.Mode, out.Gains = pbMode(f.Mode), pbGains(f.Gains)
-	out.Lease, out.Ceiling, out.Usage = pbMoney(f.Lease), pbOptional(f.Ceiling), usage
+	out.Lease, out.Ceiling, out.Usage, out.ExitReserveLacks = pbMoney(f.Lease), pbOptional(f.Ceiling), usage, pbOptional(f.ExitLacks)
 	if f.DrawdownLimit != nil {
 		out.DrawdownLimitPercentOfPeak = f.DrawdownLimit.String()
 	}

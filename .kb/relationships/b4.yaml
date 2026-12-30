@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54e2bb44f6db
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefsent-labelof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:30:55.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d405c28e8b92
+  - type: implements
+    from: SYM-m1-views-ui-fiefsent-labelof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:30:55.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f351075702d5

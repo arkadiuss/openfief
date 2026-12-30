@@ -58,6 +58,11 @@ func (w *fiefApprovalWorld) proposal(t *testing.T, change func(*views.FiefPropos
 	return out
 }
 
+// sweeps are settings with this drawdown limit, whose gains are swept.
+func sweeps(limit int64) *views.FiefSettings {
+	return &views.FiefSettings{Gains: string(fiefs.GainsSweep), DrawdownLimit: kernel.NewDecimal(limit, 0)}
+}
+
 func wantRefusedBy(t *testing.T, what string, err error, rule string) {
 	t.Helper()
 	var by *fiefchange.RefusedError
@@ -181,13 +186,13 @@ func TestLessHoldsAtOnceAndMoreIsAskedFor(t *testing.T) {
 	got, err = c.ChangeMode(ctx, by, "fief-1", string(fiefs.ModeAutotrade))
 	w.wantAsked(t, "a more autonomous mode", got, err)
 
-	settings := &views.FiefSettings{Gains: string(fiefs.GainsSweep), DrawdownLimit: kernel.NewDecimal(15, 0)}
-	got, err = c.ChangeSettings(ctx, by, "fief-1", settings)
+	got, err = c.ChangeSettings(ctx, by, "fief-1", sweeps(20), sweeps(15))
 	w.wantHolds(t, "a narrower limit", got, err)
-	got, err = c.ChangeSettings(ctx, by, "fief-1", settings)
+	got, err = c.ChangeSettings(ctx, by, "fief-1", sweeps(20), sweeps(15))
 	w.wantHolds(t, "the settings it has", got, err)
-	settings.DrawdownLimit = kernel.NewDecimal(30, 0)
-	got, err = c.ChangeSettings(ctx, by, "fief-1", settings)
+	_, err = c.ChangeSettings(ctx, by, "fief-1", sweeps(20), sweeps(12))
+	wantRefusedBy(t, "settings that the owner didn't see", err, "changed_since")
+	got, err = c.ChangeSettings(ctx, by, "fief-1", sweeps(15), sweeps(30))
 	w.wantAsked(t, "a wider limit", got, err)
 
 	got, err = c.ChangeRules(ctx, by, "fief-1", 1, w.asked(t, func(r *views.FiefRules) { r.LargestBuy, r.MayBuy = zloty(t, "500"), false }))
@@ -217,12 +222,9 @@ func TestASuspendedFiefGetsNoMoreFromAPage(t *testing.T) {
 	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
 	suspends(fiefs.SuspensionReconciliation)(t, w)
 	c, by, ctx := w.changes(), string(ownerSessionID), t.Context()
-	limit := func(percent int64) *views.FiefSettings {
-		return &views.FiefSettings{Gains: string(fiefs.GainsSweep), DrawdownLimit: kernel.NewDecimal(percent, 0)}
-	}
 	for name, more := range map[string]func() error{
 		"mode":     func() error { return errOf(c.ChangeMode(ctx, by, "fief-1", string(fiefs.ModeAutotrade))) },
-		"settings": func() error { return errOf(c.ChangeSettings(ctx, by, "fief-1", limit(30))) },
+		"settings": func() error { return errOf(c.ChangeSettings(ctx, by, "fief-1", sweeps(20), sweeps(30))) },
 		"rules": func() error {
 			return errOf(c.ChangeRules(ctx, by, "fief-1", 1, w.asked(t, func(r *views.FiefRules) { r.MaxOrders = 500 })))
 		},
@@ -237,7 +239,7 @@ func TestASuspendedFiefGetsNoMoreFromAPage(t *testing.T) {
 
 	got, err := c.ChangeMode(ctx, by, "fief-1", string(fiefs.ModeDraftOnly))
 	w.wantHolds(t, "a less autonomous mode", got, err)
-	got, err = c.ChangeSettings(ctx, by, "fief-1", limit(15))
+	got, err = c.ChangeSettings(ctx, by, "fief-1", sweeps(20), sweeps(15))
 	w.wantHolds(t, "a narrower limit", got, err)
 	got, err = c.ChangeRules(ctx, by, "fief-1", 1, w.asked(t, func(r *views.FiefRules) { r.MaxOrders = 5 }))
 	w.wantHolds(t, "tighter rules", got, err)
@@ -248,7 +250,7 @@ func TestALimitTheFiefIsPastSuspendsIt(t *testing.T) {
 	t.Parallel()
 	w := newFiefApprovalWorld(t)
 	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
-	got, err := w.changes().ChangeSettings(t.Context(), string(ownerSessionID), "fief-1", &views.FiefSettings{Gains: string(fiefs.GainsSweep), DrawdownLimit: kernel.NewDecimal(10, 0)})
+	got, err := w.changes().ChangeSettings(t.Context(), string(ownerSessionID), "fief-1", sweeps(20), sweeps(10))
 	noErr(t, "narrowing the limit", err)
 	if want := (views.FiefChanged{Suspended: true}); got != want || w.get(t, "fief-1").Fief.State != fiefs.StateSuspended {
 		t.Errorf("the change says %+v and the fief is %s, want %+v and suspended", got, w.get(t, "fief-1").Fief.State, want)

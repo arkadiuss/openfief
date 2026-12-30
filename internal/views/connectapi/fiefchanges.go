@@ -159,7 +159,11 @@ func (s *fiefChangeService) ChangeFiefSettings(ctx context.Context, req *connect
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	got, err := s.changes.ChangeSettings(ctx, changerOf(req.Msg), req.Msg.GetFiefId(), to)
+	seen, err := settingsOf(req.Msg.GetSeen())
+	if err != nil {
+		return nil, s.fail(ctx, err)
+	}
+	got, err := s.changes.ChangeSettings(ctx, changerOf(req.Msg), req.Msg.GetFiefId(), seen, to)
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
@@ -251,6 +255,8 @@ func fiefChangeRefusals() []fiefChangeRefusal {
 		{fiefchange.ErrNotServed, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED},
 		{fiefchange.ErrExists, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_EXISTS},
 		{fiefchange.ErrLooserWhileSuspended, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_LOOSER_WHILE_SUSPENDED},
+		{fiefchange.ErrAskedTooOften, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN},
+		{fiefchange.ErrTooManyWait, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT},
 		{fiefchange.ErrNotEmpty, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_EMPTY},
 		{fiefchange.ErrNoPasskey, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY},
 		{fiefchange.ErrNotSigned, viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED},

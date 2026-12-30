@@ -70,6 +70,8 @@ func changeRefusal(err error) string {
 		viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY:             noPasskeyToRevoke,
 		viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED:             "What came back isn't a signature of this by a passkey you have now. Try again.",
 		viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER:          "The passkey prompt was too old, or used already. Try again.",
+		viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN:        "You asked for this too often within the last hour, so OpenFief takes no more requests for it now. Try again in an hour.",
+		viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT:          "Too many requests of this kind wait for your approval. Decide on some of them in the Inbox, then send this again.",
 	}[why.GetReason()]; words != "" {
 		return words
 	}
@@ -93,7 +95,7 @@ func changeRuleWords(rule, later string) string {
 		"rule_set":            "The fief has no rules that hold. Set its terms again.",
 		"rule_set_expired":    laterDay,
 		"too_many_rules":      "Instruments it may buy: there are more than one request can hold.",
-		"changed_since":       "Something of the fief changed after you opened this page. Look at it as it is now, and send it again.",
+		ruleChangedSince:      "Something of the fief changed after you opened this page. Look at it as it is now, and send it again.",
 		ruleAgentInstalled:    "Agent: it isn't installed. Install its plugin first.",
 		"agent_replaced":      "Agent: its plugin was installed again, so it is another agent than the one this fief is leased to.",
 		ruleKill:              "A kill over this fief stands. Clear it first.",
@@ -160,5 +162,5 @@ func (s *server) changeFailed(w http.ResponseWriter, r *http.Request, method, to
 		return
 	}
 	s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", connect.CodeOf(err).String())
-	http.Redirect(w, r, to+"?"+unsureParam, http.StatusSeeOther)
+	http.Redirect(w, r, to+"?"+unsureParam, http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
 }

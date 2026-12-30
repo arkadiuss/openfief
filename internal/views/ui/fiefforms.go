@@ -38,6 +38,10 @@ type fiefForm struct {
 	Mode, Gains, Ceiling, Drawdown                    string
 	Instruments, Largest, Band, Rate, Turnover, Until string
 	MayBuy, MaySell, Restore                          bool
+
+	// SeenRules is the version of the rules the page showed, and the others the settings it showed,
+	// as the core writes them: what the owner decided on.
+	SeenRules, SeenGains, SeenCeiling, SeenDrawdown string
 }
 
 // newFiefForm is the form of a new fief as it opens: the values the author chose, and nothing where
@@ -57,7 +61,33 @@ func postedFiefForm(r *http.Request) *fiefForm {
 		Mode: f.Get("mode"), Gains: f.Get("gains"), Ceiling: f.Get("ceiling"), Drawdown: f.Get("drawdown"),
 		Instruments: f.Get("instruments"), Largest: f.Get("largest"), Band: f.Get("band"), Rate: f.Get("rate"), Turnover: f.Get("turnover"), Until: f.Get("until"),
 		MayBuy: f.Has("buy"), MaySell: f.Has("sell"), Restore: f.Has("restore"),
+		SeenRules: f.Get("seen"), SeenGains: f.Get("seen-gains"), SeenCeiling: f.Get("seen-ceiling"), SeenDrawdown: f.Get("seen-drawdown"),
 	}
+}
+
+// seesNow has the form say that the owner saw the fief as it is now.
+func (f *fiefForm) seesNow(fief *viewsv1.Fief) {
+	f.SeenRules, f.SeenGains = strconv.Itoa(int(fief.GetRulesVersion())), f.Gains
+	f.SeenCeiling, f.SeenDrawdown = fief.GetCeiling().GetAmount(), fief.GetDrawdownLimitPercentOfPeak()
+}
+
+// seen are the settings the page showed, for a fief whose lease is in currency.
+func (f *fiefForm) seen(currency string) *viewsv1.FiefSettings {
+	out := &viewsv1.FiefSettings{Gains: gainsOf(f.SeenGains), DrawdownLimitPercent: f.SeenDrawdown}
+	if f.SeenCeiling != "" {
+		out.Ceiling = &viewsv1.Money{Amount: f.SeenCeiling, Currency: currency}
+	}
+	return out
+}
+
+func gainsOf(key string) viewsv1.FiefGains {
+	switch key {
+	case gainsSweep:
+		return viewsv1.FiefGains_FIEF_GAINS_SWEEP
+	case gainsCompound:
+		return viewsv1.FiefGains_FIEF_GAINS_COMPOUND
+	}
+	return viewsv1.FiefGains_FIEF_GAINS_UNSPECIFIED
 }
 
 // withTermsOf fills in what the fief has already.

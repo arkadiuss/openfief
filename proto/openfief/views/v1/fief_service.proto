@@ -347,6 +347,10 @@ message Fief {
   // Whether its account has a trading connection, so that OpenFief can place its
   // orders (D-269). Only GetFief says it.
   bool connected = 32;
+  // What the exit-fee reserves of its holdings lack after a sale that was filled in
+  // part; unset for nothing. Approving a suspended fief again puts it back, from
+  // what the fief has available.
+  Money exit_reserve_lacks = 33;
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).
