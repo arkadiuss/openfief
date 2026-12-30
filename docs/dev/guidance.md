@@ -5,7 +5,7 @@ description: "How every page tells the person what is missing, why and what to d
 
 # Guidance
 
-Anything a person sees or sets up guides them: it says what is missing, why, and what they can do next. That rule is the author's. Everything else on this page is a Claude Code proposal awaiting the author's approval **(P)**: the pattern, the texts, and the checks that would keep the rule (P-114 to P-123 in [proposals/platform.md](../proposals/platform.md)). None of it is built; [Built-in UI](../concepts/ui.md) describes what is.
+Anything a person sees or sets up guides them: it says what is missing, why, and what they can do next. The author decided the rule, the pattern and the checks on this page (D-310 to D-317). The texts are the design as drawn. Most of it isn't built yet: [Built-in UI](../concepts/ui.md) describes what is, and the last section here lists what the pages still have to be told.
 
 ## The rule in practice
 
@@ -15,7 +15,7 @@ Before a feature that people see is done, walk it twice with nothing set up: onc
 - Every reason carries the next step for the person reading: a link or a button for the owner, a sentence for a viewer, who can change nothing.
 - A link leads to a place that can do what the link promised. A page that sends someone to install a plugin where plugins can't be installed is a dead end.
 - A step that happens outside the UI, such as installing a plugin with the CLI (D-46), is printed as the command to copy.
-- The core and the UI name no plugin. What a page says about a connector comes from what the connector declares (P-120).
+- The core and the UI name no plugin. What a page says about a connector comes from what the connector declares (D-316).
 
 ## The five reasons
 
@@ -36,11 +36,11 @@ Each reason comes in three sizes: a block when a whole card, tab or page has not
 - A button names what happens next: *Create account and add its lots*, not *Save*.
 - Kinds of data get plain names: an index reading is *inflation data*, an FX rate is an *exchange rate*; *prices*, *bond terms* and *statements* keep their names. The glossary's terms stay in tables and on the pages about them.
 - Dates are written as the page writes them elsewhere.
-- A plugin's own words (P-120) show in a framed box labelled *From the {name} plugin*, as plain text.
+- A plugin's own words (D-316) show in a framed box labelled *From the {name} plugin*, as plain text.
 
 ## Loading
 
-A connector delivers history from its start to today. The core knows its state and the day delivered through and no total, so the pages show the day reached and no percentage. Loading becomes *needs you* after three failed syncs in a row, or when a sync is an hour overdue.
+A connector delivers history from its start to today. The core knows its state and the day delivered through and no total, so the pages show the day reached and no percentage (D-311). Loading becomes *needs you* when the connector's sync keeps failing (D-198) or is an hour overdue.
 
 | Place | Text |
 |---|---|
@@ -89,9 +89,9 @@ A free question that no model can take gets a card titled *That question needs a
 
 A viewer reads the same fact without the plugin's or the model's name, and *Only the owner can change this.* in place of the link.
 
-Two commands guide, and both answer from the install's own state with no model (P-117):
+Two commands guide, and both answer from the installation's own state with no model (D-313):
 
-- *What's next?* lists the steps this install still lacks, the done ones ticked, the next one with its button: sleeves, accounts, then per account its first data, then what is optional.
+- *What's next?* lists the steps the installation still lacks, the done ones ticked, the next one with its button: sleeves, accounts, then per account its first data, then what is optional.
 - *How do I {task}?* gives the steps of one task the same way, and ends with a link to its guide. The tasks are a fixed list, one per journey (below).
 
 ## Getting data in
@@ -116,14 +116,26 @@ An account gets its data in one of three ways, and the pages on the way say the 
 ## Pages that are off
 
 - **Fiefs.** The *Accounts · Fiefs* switch always shows for the owner. With agents off: pill *Off*, *Agents are off.*, *A fief is capital you lease to one AI agent for one thesis, under hard limits you set, and you can revoke it. Every install starts with agents off.*, then one sentence on what this release can do, a button to the agents guide and a link *Open Settings: Models*. With agents on and no fief: *No fiefs yet.* and who proposes one.
-- **Model portfolio.** While it is off its page says so, with pill *Off* and a link to the setting, in place of an error page.
+- **Model portfolio.** Proposed, not decided (P-122) **(P)**: while it is off, its address says so with pill *Off* and a link to the setting, in place of an error page.
 - **Error pages** keep the navigation.
 
 ## Keeping the rule
 
-Docs stay current because a page lists the code it covers and a check fails when that code changes without it ([docs.md](docs.md)). Guidance gets the same treatment.
+Docs stay current because a page lists the code it covers and a check fails when that code changes without it ([docs.md](docs.md)). Guidance gets the same treatment. The template check comes first, with the shared state block; journeys and their tests follow feature by feature.
 
 - **One journey for each feature people see.** A journey is a kibi scenario ([kibi.md](kibi.md)) named *first use from a fresh install*. It lists every precondition the feature has and, for each one not met, what the page says to the owner and to a viewer. That table is the page's state block, the Ask box's answer to *How do I {task}?*, the script of a browser test, and the outline of the feature's guide page.
 - **A template check.** A test over the UI's templates fails on an empty branch that doesn't use the shared state block, the way `design_test.go` fails on a color outside `tokens.css`.
 - **A journey test.** A browser test starts from a fresh install and reaches the feature's first result by following only links and buttons the pages offer. It may run a CLI command only when a page printed it.
-- **A manifest check.** A connector that feeds accounts must declare its name and its way in (P-120), or the plugin's own tests fail.
+- **A manifest check.** A connector that feeds accounts must declare its name and its way in (D-316), or the plugin's own tests fail.
+
+## What the pages must be told
+
+A page can only say what it knows. The read API ([Read API](../concepts/read-api.md)) already says why an account's valuations stop where they do: each holding without a value, its first day without one, the reason (a price, an exchange rate or an index reading) and whether the connector it comes from is still loading. An attention item says the same of itself: nothing is wrong yet, and it clears by itself. The rest is still to add:
+
+- For each connector instance: whether it is loading, current or stopped, the day delivered through and since when.
+- For a total: the accounts it leaves out, and why.
+- For the Ask box: why no model answers, as a fixed value, and when a used-up budget resets.
+- For each account: how its data arrives (D-316) and whether anything has arrived.
+- For the Fiefs view: whether agents are on.
+- For the Inbox: which items are in progress, so they are listed and not counted.
+

@@ -24,6 +24,7 @@ kibi counts a requirement as *tested* only when an end-to-end test of one of its
 - End-to-end tests in `test/e2e` carry a `kibi.proof-contract.v1` for the end-to-end integration, which `kibi proof inspect` proposes and `.kb/proof/integrations.json` holds; nobody hand-writes either. CI's end-to-end job runs `kibi prove`, and the requirements report the site publishes from `main` shows that run's receipts.
 - An agent may add scenarios and tests that verify a firm requirement, and link them to it, without the author; it never changes a firm requirement's statement.
 - A behavior the owner relies on gets an end-to-end scenario. Each milestone's acceptance criteria (D-200 for M0) become scenarios verified end to end, so *tested* grows where it matters, not by count.
+- A feature people see gets a journey scenario, *first use from a fresh install*: every precondition it has and, for each one not met, what the page says to the owner and to a viewer ([guidance.md](guidance.md)).
 
 ## Setup notes
 

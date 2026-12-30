@@ -97,7 +97,7 @@ The pattern library, as drawn. M0 needs only the first group; the rest belong to
 - **Navigation.** On a phone it folds behind a *Menu* button in the top bar and opens as a full-width list **(P)**.
 - **Inputs.** A label above every field, a 1.5 px `--border-strong` border with the 2 px input radius, a currency suffix inside amount fields, and help text under the field in `--muted`.
 - **Charts.** The allocation and value-over-time charts (D-30) use vert, then or, kasztan, a grey and the vert tint, in that order, with direct labels where they fit.
-- **Empty states.** Kasztan asleep, one line saying what's missing, and the action that fills it. [Guidance](guidance.md) proposes the fuller pattern, with five reasons a place has nothing to show **(P)**.
+- **Empty states.** Every place that can be empty names one of five reasons (loading, off, not set up, needs you, empty), each with its pill, its mark and its next step: [Guidance](guidance.md) has the pattern and the texts (D-310). Kasztan asleep marks *not set up* and good news; Kasztan at the drawbridge marks *needs you*.
 
 **M0 screens (D-192 to D-196):**
 
