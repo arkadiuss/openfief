@@ -335,6 +335,6 @@ func newDemoMarket(d *tradingDeps) (*demoMarket, error) {
 	return &demoMarket{
 		terms: simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}, venue: venue, closes: closes, prices: prices,
 		data: executionapp.NewMarketData(&storedLatest{prices: prices, lists: trades, today: today}, venue,
-			&storedTurnovers{prices: prices, days: venue, today: today}, fiefspg.New(joined(d.pool))),
+			&storedTurnovers{prices: prices, days: venue, today: today}, fiefspg.New(joined(d.pool), fiefspg.WithClock(d.played))),
 	}, nil
 }

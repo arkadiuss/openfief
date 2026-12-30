@@ -396287,30 +396287,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-history-sketched
-  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-fill
-    title: sketchedYear.fill
-    status: active
-    sourceFile: cmd/core/demoyear_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-300 and D-305 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
-      recorded_at: 2026-12-30T11:38:34.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-history-sketched
   - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-trade
     title: sketchedYear.trade
-    status: active
-    sourceFile: cmd/core/demoyear_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-300 and D-305 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
-      recorded_at: 2026-12-30T11:38:34.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-history-sketched
-  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-check
-    title: sketchedYear.check
     status: active
     sourceFile: cmd/core/demoyear_test.go
     origin:
@@ -396436,3 +396414,91 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-agents-account
+  - id: SYM-m1-cmd-core-demohistory-test-testthemarketofapast
+    title: TestTheMarketOfAPast
+    status: active
+    sourceFile: cmd/core/demohistory_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-morning
+    title: sketchedYear.morning
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-evening
+    title: sketchedYear.evening
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-trades
+    title: sketchedYear.trades
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-tradeslate
+    title: sketchedYear.tradesLate
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-sweep
+    title: sketchedYear.sweep
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-value
+    title: sketchedYear.value
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-ended
+    title: sketchedYear.ended
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T12:59:01.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-sketched

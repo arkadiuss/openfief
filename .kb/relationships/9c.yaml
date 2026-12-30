@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8447e15b47f
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-sweep
+    to: TEST-demo-history-sketched
+    created_at: 2026-12-30T13:00:21.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-113b877f5a65

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"testing"
@@ -29,10 +30,11 @@ type yearOrder struct {
 	limit kernel.Decimal
 }
 
-// sketchedYear plays the demo's history with the scripted agent over a book of its own: orders
-// fill as the simulated broker fills them and the fief is valued at each close, with no gateway,
-// no fees reserved and no gain swept out. It is there to try the script on many years of prices
-// in a moment; what really happens the seed run finds out.
+// sketchedYear plays the demo's history with the scripted agent over a book of its own, in the
+// order of the seed run: on a trading day the owner approves what waits and does their step, the
+// orders trade at the day's price or lapse after it, which wakes the agent, the fief is valued at
+// the day's end and the agent is woken again for the next day. Gains are swept out as the core
+// sweeps them. It is there to try the script on many years of prices in a moment.
 type sketchedYear struct {
 	t      *testing.T
 	terms  demo.FiefTerms
@@ -43,11 +45,20 @@ type sketchedYear struct {
 	progress demo.HistoryProgress
 	limit    kernel.Decimal
 	cash     kernel.Decimal
-	peak     kernel.Decimal
+	worth    fiefs.Valuation
 	units    map[ledger.Instrument]kernel.Decimal
-	open     []yearOrder
+	// costs are what the units held were bought for, without the fees.
+	costs map[ledger.Instrument]kernel.Decimal
+	open  []yearOrder
+	// sent are the IDs of the intents taken so far: the core takes each once.
+	sent map[string]bool
+	auto bool
 
-	acts    []demo.HistoryAct
+	acts []demo.HistoryAct
+	// on are the trading days of the acts.
+	on []int
+	// ends are what the fief was worth at the end of the trading days it was active on.
+	ends    map[int]fiefs.Valuation
 	fills   int
 	refused *script.Plan
 }
@@ -60,7 +71,7 @@ func newSketchedYear(t *testing.T, today kernel.Date) *sketchedYear {
 	goLive := demo.GoLive(today)
 	prices, err := demo.Prices(yearSeed, goLive.AddDays(-7), today)
 	noErr(t, "the prices", err)
-	y := &sketchedYear{t: t, terms: terms, closes: map[ledger.Instrument]map[kernel.Date]kernel.Decimal{}, units: map[ledger.Instrument]kernel.Decimal{}}
+	y := &sketchedYear{t: t, terms: terms, closes: map[ledger.Instrument]map[kernel.Date]kernel.Decimal{}, units: map[ledger.Instrument]kernel.Decimal{}, costs: map[ledger.Instrument]kernel.Decimal{}, ends: map[int]fiefs.Valuation{}, sent: map[string]bool{}}
 	for _, in := range terms.Rules.Spec().Instruments {
 		of := map[kernel.Date]kernel.Decimal{}
 		for i := range prices {
@@ -78,105 +89,169 @@ func newSketchedYear(t *testing.T, today kernel.Date) *sketchedYear {
 	return y
 }
 
-// play plays every day: what fills, what the fief is worth, what the owner does and what the agent
-// sends.
+// play plays every day: what the owner does, what trades, what the fief is worth and what the agent
+// sends for the next day.
 func (y *sketchedYear) play() error {
 	for n, day := range y.days {
-		y.fill(day)
-		y.check(n, day)
 		step, next, err := y.progress.Next(n, &y.fief)
 		if err != nil {
 			return fmt.Errorf("on %s: %w", day, err)
 		}
 		y.progress = next
 		if step != nil {
-			y.acts = append(y.acts, step.Act)
-			y.act(n, day, step)
+			y.acts, y.on = append(y.acts, step.Act), append(y.on, n)
+			y.act(n, step)
 		}
-		if y.fief.State == fiefs.StateActive {
-			if err := y.wake(n, day); err != nil {
-				return fmt.Errorf("the agent on %s: %w", day, err)
-			}
+		if y.fief.State != fiefs.StateActive {
+			continue
+		}
+		woken := step != nil && (step.Act == demo.ActOpen || step.Act == demo.ActReapprove)
+		if err := errors.Join(y.morning(n, woken), y.evening(n)); err != nil {
+			return fmt.Errorf("the agent on %s: %w", day, err)
 		}
 	}
 	return nil
 }
 
-// fill fills the open orders the day's close reaches.
-func (y *sketchedYear) fill(day kernel.Date) {
+// morning trades what the owner approved, or what needs no approval. A trade wakes the agent, as
+// the fief's activation does, and what it sends then waits for an owner who has already looked.
+func (y *sketchedYear) morning(n int, woken bool) error {
+	for woken = y.trades(n) || woken; woken; woken = y.auto && y.trades(n) {
+		waits := y.open
+		if err := y.wake(n); err != nil {
+			return err
+		}
+		if !y.auto {
+			y.open = waits
+		}
+	}
+	return nil
+}
+
+// evening ends the day n and wakes the agent, unless the fief is suspended by then.
+func (y *sketchedYear) evening(n int) error {
+	fell := y.ended(n)
+	y.tradesLate(n)
+	if fell {
+		y.suspend(n, fiefs.SuspensionDrawdownLimit)
+		return nil
+	}
+	return y.wake(n)
+}
+
+// trades fills the open orders that the price of the day n reaches, and says whether any did.
+func (y *sketchedYear) trades(n int) bool {
+	before := y.fills
 	y.open = slices.DeleteFunc(y.open, func(o yearOrder) bool {
-		at := y.closes[o.in][day]
+		at := y.closes[o.in][y.days[n]]
 		if (o.buy && at.Cmp(o.limit) > 0) || (!o.buy && at.Cmp(o.limit) < 0) {
 			return false
 		}
 		y.trade(&o, at)
+		y.sweep(n)
 		return true
 	})
+	return y.fills > before
 }
 
-// trade books the order at the price, with the broker's fee.
+// tradesLate trades what is still open at the end of the day n and ends the rest. The simulated
+// venue opens as it closes when the next day is a trading day too, so the next day's price is there
+// before the core has cancelled an order whose day is over.
+func (y *sketchedYear) tradesLate(n int) {
+	if n+1 < len(y.days) && y.days[n+1] == y.days[n].AddDays(1) {
+		y.trades(n + 1)
+	}
+	y.open = nil
+}
+
+// trade books the order at the price, with the broker's fee. The agent sells all it holds.
 func (y *sketchedYear) trade(o *yearOrder, at kernel.Decimal) {
 	_, fee, err := demo.AgentsTerms()
 	noErr(y.t, "the fee", err)
 	worth := o.units.Mul(at)
 	if o.buy {
-		y.cash, y.units[o.in] = y.cash.Sub(worth), y.units[o.in].Add(o.units)
+		y.cash, y.units[o.in], y.costs[o.in] = y.cash.Sub(worth), y.units[o.in].Add(o.units), y.costs[o.in].Add(worth)
 	} else {
-		y.cash, y.units[o.in] = y.cash.Add(worth), y.units[o.in].Sub(o.units)
+		if o.units.Cmp(y.units[o.in]) != 0 {
+			y.t.Fatalf("the agent sells %s of %s units, want all", o.units, y.units[o.in])
+		}
+		y.cash = y.cash.Add(worth)
+		delete(y.units, o.in)
+		delete(y.costs, o.in)
 	}
 	y.cash = y.cash.Sub(fee.Amount())
 	y.fills++
 }
 
-// check values the fief at the day's closes and suspends it at its drawdown limit.
-func (y *sketchedYear) check(n int, day kernel.Date) {
-	if y.fief.State != fiefs.StateActive {
+// sweep takes what the fief has over its lease out of it. That is valued at the last closes before
+// the day n, and scales the peak.
+func (y *sketchedYear) sweep(n int) {
+	over := y.cash.Sub(y.terms.Lease.Amount().Amount())
+	for _, cost := range y.costs {
+		over = over.Add(cost)
+	}
+	if over.Sign() <= 0 {
 		return
 	}
-	value := y.cash
-	for in, units := range y.units {
-		value = value.Add(units.Mul(y.closes[in][day]))
-	}
-	if value.Cmp(y.peak) > 0 {
-		y.peak = value
-	}
-	hundred := kernel.NewDecimal(100, 0)
-	if value.Mul(hundred).Cmp(y.peak.Mul(hundred.Sub(y.limit))) <= 0 {
-		y.suspend(n, fiefs.SuspensionDrawdownLimit)
-	}
+	pln := y.terms.Lease.Amount().Currency()
+	before := fiefs.Valuation{Peak: y.worth.Peak, Value: y.value(n - 1)}
+	after, err := before.Flow(kernel.NewMoney(over.Neg(), pln))
+	noErr(y.t, "the sweep", err)
+	y.worth, y.cash = after, y.cash.Sub(over)
 }
 
-// suspend suspends the fief, whose orders are cancelled.
+// value is what the fief has at the closes of the day n.
+func (y *sketchedYear) value(n int) kernel.Money {
+	value := y.cash
+	for in, units := range y.units {
+		value = value.Add(units.Mul(y.closes[in][y.days[n]]))
+	}
+	return kernel.NewMoney(value, y.terms.Lease.Amount().Currency())
+}
+
+// ended values the fief at the end of the day n, and says whether it is at its drawdown limit.
+func (y *sketchedYear) ended(n int) bool {
+	next, err := y.worth.At(y.value(n))
+	noErr(y.t, "the day's value", err)
+	y.worth, y.ends[n] = next, next
+	fall, err := next.FallPercent()
+	noErr(y.t, "the fall", err)
+	return fall.Cmp(y.limit) >= 0
+}
+
+// suspend suspends the fief, whose orders are cancelled. The owner sees it on the next trading day.
 func (y *sketchedYear) suspend(n int, why fiefs.Suspension) {
-	y.fief, y.open = demo.HistoryFief{State: fiefs.StateSuspended, Suspension: why, SuspendedOn: n}, nil
+	y.fief, y.open = demo.HistoryFief{State: fiefs.StateSuspended, Suspension: why, SuspendedOn: n + 1}, nil
 }
 
 // act does the owner's step.
-func (y *sketchedYear) act(n int, day kernel.Date, s *demo.HistoryStep) {
+func (y *sketchedYear) act(n int, s *demo.HistoryStep) {
 	switch s.Act {
 	case demo.ActOpen:
-		y.cash = y.terms.Lease.Amount().Amount()
-		y.peak, y.limit, y.fief = y.cash, y.terms.DrawdownLimit, demo.HistoryFief{State: fiefs.StateActive}
+		lease := y.terms.Lease.Amount()
+		y.cash, y.worth = lease.Amount(), fiefs.Valuation{Peak: lease, Value: lease}
+		y.limit, y.fief = y.terms.DrawdownLimit, demo.HistoryFief{State: fiefs.StateActive}
 	case demo.ActNarrow:
 		y.limit = kernel.NewDecimal(s.DrawdownLimit, 0)
-		y.check(n, day)
 	case demo.ActReapprove:
 		y.limit, y.fief = y.terms.DrawdownLimit, demo.HistoryFief{State: fiefs.StateActive}
 	case demo.ActKill:
 		y.suspend(n, fiefs.SuspensionKill)
-	case demo.ActTradeDirectly, demo.ActClearKill, demo.ActAutotrade:
+	case demo.ActAutotrade:
+		y.auto = true
+	case demo.ActTradeDirectly, demo.ActClearKill:
 	}
 }
 
 // wake has the agent send its intents of the day.
-func (y *sketchedYear) wake(n int, day kernel.Date) error {
+func (y *sketchedYear) wake(n int) error {
 	cfg := &script.Config{Script: script.Trade}
 	if demo.HistoryPlaysRefusals(n) {
 		in, limit, err := demo.HistoryUnlisted()
 		noErr(y.t, "the unlisted instrument", err)
 		cfg = &script.Config{Script: script.Refusals, Unlisted: &script.Unlisted{Instrument: namedToAgent(in), LimitPrice: limit.Amount().String()}}
 	}
-	plan, err := script.Decide(cfg, y.view(day))
+	plan, err := script.Decide(cfg, y.view(y.days[n]))
 	if err != nil {
 		return err //nolint:wrapcheck // play says of which day it is
 	}
@@ -185,35 +260,37 @@ func (y *sketchedYear) wake(n int, day kernel.Date) error {
 		return nil
 	}
 	for _, in := range plan.Intents {
-		y.takes(day, in)
+		y.takes(in)
 	}
 	return nil
 }
 
-// takes keeps the intent's order open, or fills it at once at the day's close.
-func (y *sketchedYear) takes(day kernel.Date, in *openfief.NewIntent) {
+// takes keeps the intent's order open, unless it was sent before.
+func (y *sketchedYear) takes(in *openfief.NewIntent) {
+	if y.sent[in.ID] {
+		return
+	}
+	y.sent[in.ID] = true
 	isin, err := ledger.ParseISIN(in.Instrument.GetIsin())
 	noErr(y.t, "the ISIN", err)
-	o := yearOrder{
+	y.open = append(y.open, yearOrder{
 		in: ledger.Instrument{ISIN: isin, Symbol: in.Instrument.GetSymbol()}, buy: in.Side == agentv1.Side_SIDE_BUY,
 		units: decimal(y.t, in.Quantity), limit: decimal(y.t, in.LimitPrice.GetAmount()),
-	}
-	y.open = append(y.open, o)
-	y.fill(day)
+	})
 }
 
-// view is what the core would tell the agent.
+// view is what the core would tell the agent once the day's close is known. An order that is still
+// open is one that needs no approval.
 func (y *sketchedYear) view(day kernel.Date) *script.View {
 	spec := y.terms.Rules.Spec()
 	pln := func(d kernel.Decimal) *agentv1.Money { return &agentv1.Money{Amount: d.String(), Currency: "PLN"} }
-	free := y.cash
-	v := &script.View{WakeID: "wake-" + day.String(), At: time.Date(day.Year(), day.Month(), day.Day(), 18, 0, 0, 0, time.UTC), Due: true, ThesisVersion: 1}
+	v := &script.View{WakeID: "wake-" + day.String(), At: time.Date(day.Year(), day.Month(), day.Day()+1, 0, 10, 0, 0, time.UTC), Due: true, ThesisVersion: 1}
 	v.Fief = &agentv1.Fief{Lease: pln(y.terms.Lease.Amount().Amount()), Limits: &agentv1.FiefLimits{
 		MaxBuy: pln(spec.MaxNotional.Amount()), ExpiresAt: timestamppb.New(spec.Expires), PriceBandPercent: spec.BandPercent.String(),
 		RateLimit: &agentv1.RateLimit{MaxIntents: int32(spec.MaxIntents)}, //nolint:gosec // a small number of the demo's
 		Sides:     []agentv1.Side{agentv1.Side_SIDE_BUY, agentv1.Side_SIDE_SELL},
 	}}
-	sold := map[ledger.Instrument]kernel.Decimal{}
+	free, sold := y.cash, map[ledger.Instrument]kernel.Decimal{}
 	for _, o := range y.open {
 		v.Open = append(v.Open, &agentv1.Intent{Instrument: namedToAgent(o.in)})
 		if o.buy {

@@ -217,7 +217,7 @@ The only real figures are public ones: the published terms of the EDO1133, COI01
 | 175 | The owner kills the agent, clears the kill 2 days later and approves the fief again a day after. |
 | 200 | The owner raises the fief to autotrade. |
 
-The prices of the year depend on the day the demo is loaded, so when the limit is reached does too, and later steps leave a gap after it. A test sketches the history for days over two years, with the agent's real script and a simple book ([demoyear_test.go](../../cmd/core/demoyear_test.go)): on each, every step has its turn and at least ten orders fill.
+The prices of the year depend on the day the demo is loaded, so when the limit is reached does too, and later steps leave a gap after it. A test sketches the history for days over two years, with the agent's real script and a simple book that sweeps gains, lets orders lapse and wakes the agent as the core does ([demoyear_test.go](../../cmd/core/demoyear_test.go)): on each, every step has its turn and at least ten orders fill.
 
 **The loader.** `demo-seed` reads the database URL from `OPENFIEF_DEMO_DSN` and loads the dataset through the paths real data takes. It exits once every account is valued through today.
 
