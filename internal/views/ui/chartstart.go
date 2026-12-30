@@ -43,26 +43,43 @@ type chartStartView struct {
 	AccountID string
 	// Owner reports a session that may save the start.
 	Owner bool
-	// DefaultLink is the page with the charts on their default start:
-	// without a start in its URL, or, over a saved one, previewing the
-	// default. SavedLink is the page on the start the owner saved, or on
-	// the default without one: its URL without a start.
-	DefaultLink, SavedLink string
+	// Keep is the date the links and forms keep in the page's URL; empty
+	// for none, so the page goes on choosing its own.
+	Keep string
+}
+
+// DefaultLink is the page with the charts on their default start: without a
+// start in its URL, or, over a saved one, previewing the default.
+func (v *chartStartView) DefaultLink() string {
+	if v.Stored == "" {
+		return v.SavedLink()
+	}
+	return v.link(url.Values{startParam: {v.Default}})
+}
+
+// SavedLink is the page on the start the owner saved, or on the default
+// without one: its URL without a start.
+func (v *chartStartView) SavedLink() string { return v.link(url.Values{}) }
+
+// link is the page with q and the date it keeps.
+func (v *chartStartView) link(q url.Values) string {
+	if v.Keep != "" {
+		q.Set(dateParam, v.Keep)
+	}
+	if len(q) == 0 {
+		return v.Action
+	}
+	return v.Action + "?" + q.Encode()
 }
 
 // newChartStart returns the start control of the page action on date for
 // sess, whose charts start on from, by default on def, with the start the
 // owner saved and the one the URL previews, zero for none.
 func newChartStart(sess session, action string, date kernel.Date, from, def, stored string, preview kernel.Date) chartStartView {
-	saved := url.Values{dateParam: {date.String()}}
-	toDefault := url.Values{dateParam: {date.String()}}
-	if stored != "" {
-		toDefault.Set(startParam, def)
-	}
 	return chartStartView{
 		Action: action, Date: date.String(), From: from, Default: def, Stored: stored,
 		Preview: !preview.IsZero(), Chosen: stored != "" || !preview.IsZero(), Owner: sess.Owner(),
-		DefaultLink: action + "?" + toDefault.Encode(), SavedLink: action + "?" + saved.Encode(),
+		Keep: date.String(),
 	}
 }
 

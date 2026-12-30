@@ -1896,3 +1896,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-721abecebec2
+  - type: implements
+    from: SYM-m1-attention-item-item-opened
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:20:53.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3db2098f638
+  - type: covered_by
+    from: SYM-m1-attention-item-item-opened
+    to: TEST-attention-rules-loading
+    created_at: 2026-12-29T22:20:53.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cda5a3b0c0ea
+  - type: implements
+    from: SYM-m1-cmd-core-valuationattention-catchups
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:31:01.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01c307bbedcc
+  - type: covered_by
+    from: SYM-m1-cmd-core-valuationattention-catchups
+    to: TEST-core-fresh-install-catches-up
+    created_at: 2026-12-29T22:31:01.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a405294f153d
+  - type: executable_for
+    from: SYM-m1-valuation-gus-pace-test-testclientpacesrequests
+    to: TEST-valuation-gus-pace
+    created_at: 2026-12-29T22:36:04.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3065431352a4
+  - type: implements
+    from: SYM-m1-valuation-app-loadinggaps-loadinggaps-revalue
+    to: REQ-valuation-loading-item-ends
+    created_at: 2026-12-30T00:11:38.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d2dab4bedaa
+  - type: covered_by
+    from: SYM-m1-valuation-app-loadinggaps-loadinggaps-revalue
+    to: TEST-valuation-app-loading-gaps
+    created_at: 2026-12-30T00:11:38.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faafed752cee
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-scheduler-due
+    to: REQ-ingest-catch-up-gives-way
+    created_at: 2026-12-30T01:13:08.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4812b04f1bad
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-scheduler-due
+    to: REQ-ingest-unplanned-sync-waits
+    created_at: 2026-12-30T01:13:08.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e5d18007e4f
+  - type: covered_by
+    from: SYM-m1-ingest-app-scheduler-scheduler-due
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-30T01:13:08.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba02d6577113

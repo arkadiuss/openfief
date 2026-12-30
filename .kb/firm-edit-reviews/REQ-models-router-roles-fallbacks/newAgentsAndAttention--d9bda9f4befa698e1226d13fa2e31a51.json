@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/modelrouter.go",
   "symbol": "newAgentsAndAttention",
   "verdict": "keeps",
-  "note": "Only hands the auth service on to the attention checks. The router's wiring is unchanged. Agent's review, not shown to the author.",
+  "note": "Only passes the time zone on to newAttention; routes and fallbacks are untouched.",
   "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
-  "codeHash": "sha256:3eae1874ce21e3fe643a36f9cafa58d1280486b64920d7da28db191f35a6d307",
+  "codeHash": "sha256:6f38fc3c877bbe932936b25a48ad2382f5b22fedd8d737decc5df200d5ffd8af",
   "startLine": 357,
   "endLine": 370,
-  "recordedAt": "2026-12-23T21:21:19.385Z"
+  "recordedAt": "2026-12-30T00:53:58.429Z"
 }

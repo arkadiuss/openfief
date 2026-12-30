@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-core-owns-schedules",
+  "sourceFile": "internal/ingest/app/scheduler.go",
+  "symbol": "Scheduler.attempt",
+  "verdict": "keeps",
+  "note": "Only hands catchUp the check whether another instance waits; the core still owns the schedule, retries and batches.",
+  "statementHash": "sha256:6c5fe7cf1125cfae0e12ffd7410cc19cb4ba86ee68df3a8440640750320f0c9e",
+  "codeHash": "sha256:0fc1f96a6f2644a2d9c639bad45708e4a713f8955dcfd8702790919b25d84e44",
+  "startLine": 400,
+  "endLine": 406,
+  "recordedAt": "2026-12-30T00:53:53.908Z"
+}

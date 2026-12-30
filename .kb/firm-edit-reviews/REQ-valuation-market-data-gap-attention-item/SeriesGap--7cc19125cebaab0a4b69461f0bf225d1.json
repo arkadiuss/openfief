@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-gap-attention-item",
+  "sourceFile": "internal/valuation/series.go",
+  "symbol": "SeriesGap",
+  "verdict": "keeps",
+  "note": "Every gap still raises the item. While the source loads its history the item only says so, and it changes to stopped if the gap stays.",
+  "statementHash": "sha256:b0fc9aa9dcbe2ca90550dac88416889f3b3c6224ee6b87b7226af78b7f9560cb",
+  "codeHash": "sha256:435d8b28fb2963859fc6752634193cc751c849bb945e0a9fffcd80d2b73b2355",
+  "startLine": 215,
+  "endLine": 225,
+  "recordedAt": "2026-12-29T23:29:46.211Z"
+}

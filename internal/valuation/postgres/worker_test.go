@@ -125,15 +125,15 @@ func valuedDays(t *testing.T, store *postgres.Store) []string {
 	return out
 }
 
-// checkStatus compares acc-1's valuation status with an idle one valued
-// through through.
-func checkStatus(t *testing.T, store *postgres.Store, through, when string) {
+// checkStatus compares acc-1's valuation status with an idle one whose
+// valued-through date is through and whose holdings lack missing.
+func checkStatus(t *testing.T, store *postgres.Store, through, when string, missing ...app.MissingInput) {
 	t.Helper()
 	got, err := store.Status(t.Context(), acc1)
 	if err != nil {
 		t.Fatalf("Status: %v", err)
 	}
-	if diff := cmp.Diff(app.ValuationStatus{Account: acc1, ValuedThrough: date(t, through)}, got); diff != "" {
+	if diff := cmp.Diff(app.ValuationStatus{Account: acc1, ValuedThrough: date(t, through), Missing: missing}, got); diff != "" {
 		t.Errorf("status %s (-want +got):\n%s", when, diff)
 	}
 }
@@ -167,7 +167,8 @@ func TestWorkerRevaluesEndToEnd(t *testing.T) {
 	if diff := cmp.Diff(want, valuedDays(t, store)); diff != "" {
 		t.Errorf("valuations (-want +got):\n%s", diff)
 	}
-	checkStatus(t, store, "2026-03-01", "after the run")
+	checkStatus(t, store, "2026-03-01", "after the run",
+		app.MissingInput{Instrument: instrument(t, etfISIN, "SYNTH"), Date: date(t, "2026-03-02"), Reason: valuation.MissingPrice})
 	checkPending(t, pool, nil, nil)
 
 	// The missing price arrives: its own revaluation closes the gap.

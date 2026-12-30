@@ -115,7 +115,7 @@ func newLotOwner(t *testing.T) (*lotOwner, *pgxpool.Pool) {
 	}, staticTokens{}))
 	c.deps.entries.setDiscovery(bondsDiscovery{})
 	return &lotOwner{
-		srv: srv, session: passkeyLogin(t, ac, passkeyEnroll(t, ac, enrollCode(t, out))), lots: bondLotClient(srv, uiCaller),
+		srv: srv, session: passkeyLogin(t, ac, passkeyEnroll(t, ac, enrollCode(t, out))), lots: bondLotClient(srv),
 		accounts: ingestv1connect.NewAccountServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(viewBearer(uiCaller))),
 	}, pool
 }

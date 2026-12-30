@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8f03897b97c
+  - type: implements
+    from: SYM-m1-valuation-index-periodreading
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:22:12.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7a792584f3
+  - type: covered_by
+    from: SYM-m1-valuation-index-periodreading
+    to: TEST-valuation-revaluation
+    created_at: 2026-12-29T22:22:12.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5644696657af

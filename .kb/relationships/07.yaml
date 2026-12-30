@@ -1462,3 +1462,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4a40cc496e4
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-pause
+    to: REQ-ingest-catch-up-at-once
+    created_at: 2026-12-29T18:41:15.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50160699797a
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-pause
+    to: REQ-ingest-catch-up-ends
+    created_at: 2026-12-29T18:41:15.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6ad651863c9
+  - type: covered_by
+    from: SYM-m1-ingest-app-scheduler-pause
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:41:16.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4569ad9b1957
+  - type: implements
+    from: SYM-m1-valuation-app-gaps-revaluer-markloading
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:19:26.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a6d97c44489
+  - type: covered_by
+    from: SYM-m1-valuation-app-gaps-revaluer-markloading
+    to: TEST-valuation-app-series
+    created_at: 2026-12-29T22:19:26.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abee772f86fc
+  - type: implements
+    from: SYM-m1-views-ui-chartstart-chartstartview-savedlink
+    to: REQ-ui-lots-open-today
+    created_at: 2026-12-29T22:26:40.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3db5d8901494
+  - type: covered_by
+    from: SYM-m1-views-ui-chartstart-chartstartview-savedlink
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:26:40.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad33deda2fc

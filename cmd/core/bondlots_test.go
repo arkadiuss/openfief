@@ -66,10 +66,10 @@ type bondLotAPI struct {
 
 // bondLotClient returns a BondLotService client of srv that presents token
 // as the view plugin's.
-func bondLotClient(srv *httptest.Server, token string) bondLotAPI {
+func bondLotClient(srv *httptest.Server) bondLotAPI {
 	bearer := connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
-			req.Header().Set("Authorization", "Bearer "+token)
+			req.Header().Set("Authorization", "Bearer "+uiCaller)
 			return next(ctx, req)
 		}
 	})
@@ -113,7 +113,7 @@ func TestBondLotService(t *testing.T) {
 	if _, err := connectorCmd(t, dsn, nil, "bind", "--instance=bonds-main", "--account="+string(demo.BondsAccount)); err != nil {
 		t.Fatalf("connector bind: %v", err)
 	}
-	lots := bondLotClient(srv, uiCaller)
+	lots := bondLotClient(srv)
 	if _, err := lots.AddBondLot(t.Context(), edoRequest(session, string(demo.BondsAccount))); connect.CodeOf(err) != connect.CodeUnavailable {
 		t.Fatalf("AddBondLot before the core found any connector = %v, want Unavailable", err)
 	}

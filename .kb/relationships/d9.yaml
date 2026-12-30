@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d878e4020b1
+  - type: executable_for
+    from: SYM-m1-valuation-app-series-test-catchingup
+    to: TEST-valuation-app-series
+    created_at: 2026-12-29T22:20:24.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e27fe66b7f5

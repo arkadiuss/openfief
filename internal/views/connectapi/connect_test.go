@@ -13,6 +13,7 @@ import (
 	"google.golang.org/genproto/googleapis/api/annotations"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/testing/protocmp"
 	"google.golang.org/protobuf/types/descriptorpb"
 
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -67,6 +68,12 @@ func TestConnectValuation(t *testing.T) {
 	status, err := c.GetValuationStatus(ctx, authed(goodToken, &viewsv1.GetValuationStatusRequest{AccountId: "acc-1"}))
 	if err != nil || status.Msg.GetStatus().GetValuedThrough() != "2026-03-02" || !status.Msg.GetStatus().GetRunning() {
 		t.Errorf("GetValuationStatus() = %v, %v, want valued through 2026-03-02, running", status, err)
+	}
+	want := []*viewsv1.MissingInput{{
+		Instrument: &viewsv1.Instrument{Symbol: "EDO0932"}, Date: "2026-03-03", Reason: "index_reading", Index: "cpi", Month: "2026-01", Loading: true,
+	}}
+	if diff := cmp.Diff(want, status.Msg.GetStatus().GetMissingInputs(), protocmp.Transform()); diff != "" {
+		t.Errorf("missing inputs (-want +got):\n%s", diff)
 	}
 	alloc, err := c.GetAllocation(ctx, authed(goodToken, &viewsv1.GetAllocationRequest{Date: "2026-03-02", By: viewsv1.AllocationDimension_ALLOCATION_DIMENSION_CURRENCY}))
 	// 1043.21 PLN bond + 126.00 PLN for the USD ETF + 400.00 PLN for 100 USD cash.

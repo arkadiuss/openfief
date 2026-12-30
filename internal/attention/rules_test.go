@@ -303,3 +303,50 @@ func TestNames(t *testing.T) {
 		})
 	}
 }
+
+// TestObserveLoading follows an item about data that is still loading: found
+// again it stays acknowledged, it opens again as the same item once the data
+// isn't loading any more and is still missing, but, acknowledged as missing, not
+// because the data loads now, and when it clears its last
+// change still says what it was about.
+func TestObserveLoading(t *testing.T) {
+	t.Parallel()
+	const kind = attention.Kind("market-data-gap")
+	loading := attention.Condition{Kind: kind, Subject: "s", Detail: "d", Loading: true}
+	it := attention.Item{Kind: kind, Subject: "s"}
+	see := func(cond attention.Condition, present, wantOK bool) {
+		t.Helper()
+		ch, ok := attention.Observe(&it, &cond, present, t0())
+		if ok != wantOK {
+			t.Fatalf("Observe(%+v, %t) after %+v: changed = %t, want %t", cond, present, it.Current(), ok, wantOK)
+		}
+		if ok {
+			it.Changes = append(it.Changes, ch)
+		}
+	}
+	see(loading, true, true)
+	ack, _, err := attention.Acknowledge(&it, t0())
+	if err != nil {
+		t.Fatalf("Acknowledge: %v", err)
+	}
+	it.Changes = append(it.Changes, ack)
+	see(loading, true, false)
+	cleared, ok := attention.Observe(&it, &loading, false, t1())
+	want := attention.Change{Seq: 3, State: attention.StateResolved, Reason: attention.ReasonCleared, Detail: "d", Loading: true, At: t1()}
+	if diff := cmp.Diff(want, cleared); diff != "" || !ok {
+		t.Errorf("cleared while loading (-want +got):\n%s", diff)
+	}
+	stopped := loading
+	stopped.Loading = false
+	see(stopped, true, true)
+	want = attention.Change{Seq: 3, State: attention.StateOpen, Reason: attention.ReasonChanged, Detail: "d", At: t0()}
+	if diff := cmp.Diff(want, it.Current()); diff != "" {
+		t.Errorf("no longer loading (-want +got):\n%s", diff)
+	}
+	ack, _, err = attention.Acknowledge(&it, t0())
+	if err != nil {
+		t.Fatalf("Acknowledge: %v", err)
+	}
+	it.Changes = append(it.Changes, ack)
+	see(loading, true, false)
+}

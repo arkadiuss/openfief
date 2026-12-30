@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-stored-currency-never-assumed-pln",
+  "sourceFile": "internal/valuation/postgres/codec.go",
+  "symbol": "decodeValuation",
+  "verdict": "keeps",
+  "note": "The currency is read from the row as before.",
+  "statementHash": "sha256:d9ecd66173e9e8961e37ee0096c1ba2804280505a7112e6c483e9cb53b81074f",
+  "codeHash": "sha256:75b7cc552a1b2683edf25cc40d62fb1648f673b1efda1fd916335178ddcff027",
+  "startLine": 60,
+  "endLine": 101,
+  "recordedAt": "2026-12-29T23:29:50.680Z"
+}

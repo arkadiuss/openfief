@@ -240,7 +240,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		return nil, err
 	}
 	names, entries := ledgerNames(pool, l, ledgerOwners(auth, cfg.Auth.Origins, authz)), &entryCaller{}
-	opts := append(viewOptions(models, checks, installed), viewsapp.WithConnections(ingestpg.New(joined(pool))), viewsapp.WithInstrumentNames(names),
+	opts := append(viewOptions(models, checks, installed), viewsapp.WithConnections(ingestpg.New(joined(pool))), viewsapp.WithInstrumentNames(names), viewsapp.WithCatchUps(catchUps{store: ingestpg.New(joined(pool)), now: now}),
 		viewsapp.WithJurisdiction(jurisdictionPack(), vstore), viewsapp.WithAttention(attn.items), viewsapp.WithAuthorizer(authz),
 		viewsapp.WithPortfolio(acc.sleeves), viewsapp.WithPayoutSettings(ingestpg.New(joined(pool))), viewsapp.WithChartStarts(vstore), historyOptions(pool, vstore), marketQuoteOption(cfg, entries, vstore, now))
 	views, apis, err := newViews(l, vstore, cfg, auth, acc.swept.keepOut(callers), log, opts, agents.ask)

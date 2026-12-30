@@ -54,6 +54,9 @@ type Config struct {
 	// Attention raises and clears the attention items revaluations find,
 	// such as a gap in a series' market data (D-94); nil raises none.
 	Attention app.AttentionRaiser
+	// CatchUps tells which sources are still delivering their history, whose
+	// gaps' items say that data is still loading; nil says it of none.
+	CatchUps app.CatchUps
 	// Plugins are River plugins the client installs, such as the core's
 	// job tracing; none by default.
 	Plugins []rivertype.Plugin
@@ -142,6 +145,9 @@ func NewClient(pool *pgxpool.Pool, store *Store, l Ledger, cfg *Config) (*river.
 	revaluer := app.NewRevaluer(l, store, cfg.Pack, cfg.Today)
 	if cfg.Attention != nil {
 		revaluer.WithAttention(cfg.Attention)
+	}
+	if cfg.CatchUps != nil {
+		revaluer.WithCatchUps(cfg.CatchUps)
 	}
 	workers := river.NewWorkers()
 	eod := &EndOfDayWorker{store: store, recorder: app.NewInputRecorder(app.NewPlanner(l, l), store, cfg.Pack)}

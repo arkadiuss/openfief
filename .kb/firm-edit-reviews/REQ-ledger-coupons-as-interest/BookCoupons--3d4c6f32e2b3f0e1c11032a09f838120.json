@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-coupons-as-interest",
+  "sourceFile": "internal/ingest/treasurybonds/coupons.go",
+  "symbol": "BookCoupons",
+  "verdict": "keeps",
+  "note": "Only the text of the problem for a missing index reading changed; coupons are still booked as interest.",
+  "statementHash": "sha256:0a81888f36d2125219e682c284f3fc9eefa53cd574ff9b990753f5e3143e7fbc",
+  "codeHash": "sha256:009438a2e17bc18ff56b9fe698b869cfb83387830ceaeebf2e5616459ecd4421",
+  "startLine": 145,
+  "endLine": 150,
+  "recordedAt": "2026-12-30T00:53:56.272Z"
+}

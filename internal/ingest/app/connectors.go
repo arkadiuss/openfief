@@ -56,6 +56,9 @@ type Delivery struct {
 	// got no new prices of, by reason.
 	MissingPrices []ingest.MissingPrices
 	Watermark     string
+	// More says the connector left some of what its source holds already for
+	// the next sync.
+	More bool
 }
 
 // InstrumentNamer records the display names connectors deliver for
@@ -254,6 +257,10 @@ type ConnectorBindings interface {
 type SyncResult struct {
 	Batch     ingest.Batch
 	Watermark string
+	// CatchingUp says the connector has more to deliver and the sync brought
+	// it further: it moved the watermark. A connector that says it has more
+	// without moving is not catching up.
+	CatchingUp bool
 }
 
 // Connectors runs connector plugins' ingest paths (D-7, D-49): the core
@@ -508,7 +515,7 @@ func (c *Connectors) syncBatch(ctx context.Context, instance string, call *SyncC
 	if err != nil {
 		return SyncResult{}, err
 	}
-	return SyncResult{Batch: batch, Watermark: d.Watermark}, nil
+	return SyncResult{Batch: batch, Watermark: d.Watermark, CatchingUp: d.More && d.Watermark != call.Watermark}, nil
 }
 
 // prepareFileBatch is PrepareFile without its span.

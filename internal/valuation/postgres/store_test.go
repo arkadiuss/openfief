@@ -221,7 +221,13 @@ func TestReplaceValuations(t *testing.T) {
 	noLots.NetMissing, noLots.LiquidationMissing = valuation.MissingLots, valuation.MissingLots
 	// Without a net value, no cost basis or sale cost is stored (D-128).
 	noLots.TaxCost, noLots.SaleCost = kernel.Money{}, kernel.Money{}
-	all := []valuation.HoldingValuation{row("2026-03-02"), row("2026-03-03"), ikze, noLots, gap}
+	// A bond without the CPI of July 2023 names that reading.
+	noCPI := valuation.HoldingValuation{
+		Account: acc1, Instrument: instrument(t, otherISIN, "EDO0932"), Date: date(t, "2026-03-04"), Basis: valuation.GrossAccrued,
+		Quantity: kernel.NewQuantity(dec(t, "10")), Source: valuation.StatutorySource, Missing: valuation.MissingIndexReading,
+		Reading: valuation.ReadingMonth{Kind: valuation.CPI, Year: 2023, Month: time.July}, Detail: "no index reading",
+	}
+	all := []valuation.HoldingValuation{row("2026-03-02"), row("2026-03-03"), ikze, noLots, gap, noCPI}
 	err := store.ReplaceValuations(ctx, acc1, date(t, "2026-03-02"), all, date(t, "2026-03-03"))
 	if err != nil {
 		t.Fatalf("ReplaceValuations: %v", err)

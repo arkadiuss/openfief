@@ -246,7 +246,16 @@ func pbTotals(ts []views.DateTotal) []*viewsv1.DateTotal {
 // pbStatus converts an account's valuation status; a never-valued account
 // has no valued-through date.
 func pbStatus(s *valuationapp.ValuationStatus) *viewsv1.ValuationStatus {
-	return &viewsv1.ValuationStatus{AccountId: string(s.Account), ValuedThrough: pbDate(s.ValuedThrough), Pending: s.Pending, Running: s.Running}
+	out := &viewsv1.ValuationStatus{AccountId: string(s.Account), ValuedThrough: pbDate(s.ValuedThrough), Pending: s.Pending, Running: s.Running}
+	for i := range s.Missing {
+		m := &s.Missing[i]
+		in := &viewsv1.MissingInput{Instrument: pbInstrument(m.Instrument), Date: pbDate(m.Date), Reason: m.Reason.String(), Loading: m.Loading}
+		if !m.Reading.IsZero() {
+			in.Index, in.Month = m.Reading.Kind.String(), fmt.Sprintf("%04d-%02d", m.Reading.Year, int(m.Reading.Month))
+		}
+		out.MissingInputs = append(out.MissingInputs, in)
+	}
+	return out
 }
 
 // pbAllocation converts an allocation on a date with its unvalued holdings.

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-30FD669113CEFE3B",
+  "sourceFile": "internal/valuation/gus/client.go",
+  "symbol": "Client.CPI",
+  "verdict": "keeps",
+  "note": "The client only waits before a request; the CPI readings are the same.",
+  "statementHash": "sha256:64cf6dbd25be92de2978ee407451db23f14956055d2c9dff1e9d64d218f8826f",
+  "codeHash": "sha256:d7c9d91ebda4609c57c00405d0db417b131fcd7b2493aaa6bc4267db544f5c8b",
+  "startLine": 132,
+  "endLine": 156,
+  "recordedAt": "2026-12-29T23:28:51.279Z"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-gap-attention-item",
+  "sourceFile": "internal/valuation/app/gaps.go",
+  "symbol": "Revaluer.raiseGaps",
+  "verdict": "keeps",
+  "note": "Still raises an item for every gap over the owner's threshold; it now clears all of the account's other gap items, not only those of series it read.",
+  "statementHash": "sha256:b0fc9aa9dcbe2ca90550dac88416889f3b3c6224ee6b87b7226af78b7f9560cb",
+  "codeHash": "sha256:292b69a00802fd064daaa8143c3cdf02c49f8eb8cc327dca51e39cdd5fb2247f",
+  "startLine": 64,
+  "endLine": 86,
+  "recordedAt": "2026-12-30T00:54:06.939Z"
+}

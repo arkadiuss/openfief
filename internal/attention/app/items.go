@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"time"
 
@@ -66,6 +67,16 @@ func (s *Items) List(ctx context.Context) ([]attention.Item, error) {
 		return nil, fmt.Errorf("loading attention items: %w", err)
 	}
 	return items, nil
+}
+
+// Standing returns the items of kind that are open or acknowledged, in ID
+// order, with their history.
+func (s *Items) Standing(ctx context.Context, kind attention.Kind) ([]attention.Item, error) {
+	items, err := s.store.Items(ctx, kind)
+	if err != nil {
+		return nil, fmt.Errorf("attention items of %s: loading: %w", kind, err)
+	}
+	return slices.DeleteFunc(items, func(it attention.Item) bool { return it.State() == attention.StateResolved }), nil
 }
 
 // ErrUndecided reports a check that can't say now what holds, since what it asks

@@ -73,6 +73,8 @@ func passkeyWayText(w identity.PasskeyWay) string {
 type attention struct {
 	items *attentionapp.Items
 	relay *attentionapp.Relay
+	// loading ends the items about data that no longer loads (D-94).
+	loading *valuationapp.LoadingGaps
 }
 
 // attentionOwners is ownerSessions answering with the attention context's
@@ -91,7 +93,7 @@ func attentionOwners(auth *identityapp.Auth, origins identity.Origins) *ownerSes
 // routes in use (D-196) and the connectors' syncs (syncChecks), and hands the items to l, which raises a mismatched
 // cash checkpoint's at once. Its events go to a log publisher.
 func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.Store, checks *valuationapp.CrossChecks,
-	auth *identityapp.Auth, owners *ownerSessions, now func() time.Time, log *slog.Logger, extra ...attentionapp.Check,
+	auth *identityapp.Auth, owners *ownerSessions, zone *time.Location, now func() time.Time, log *slog.Logger, extra ...attentionapp.Check,
 ) *attention {
 	store := attentionpg.New(joined(pool))
 	imports := ingestpg.New(joined(pool))
@@ -115,15 +117,20 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 	}
 	items := attentionapp.New(store, owners, now, slices.Concat(all, extra)...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth}).WithAccounts(l)
 	l.WithAttention(ledgerAttention{items: items})
-	return &attention{items: items, relay: &attentionapp.Relay{Outbox: store, Publisher: attentionapp.LogPublisher{Log: log}, Now: now}}
+	loading := valuationapp.NewLoadingGaps(valuationAttention{items: items}, vstore, catchUps{store: imports, now: now}, valuationpg.TodayIn(zone, now))
+	return &attention{items: items, loading: loading, relay: &attentionapp.Relay{Outbox: store, Publisher: attentionapp.LogPublisher{Log: log}, Now: now}}
 }
 
-// tick runs every check once and publishes what the outbox holds; a
+// tick runs every check once, ends the items about data that no longer
+// loads, and publishes what the outbox holds; a
 // failure is logged by its kind only, never its text, which may name an
 // ISIN or an amount (GR-12), and the next tick tries again.
 func (a *attention) tick(ctx context.Context, log *slog.Logger) {
 	if err := a.items.Sweep(ctx); err != nil {
 		log.Warn("an attention check failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
+	}
+	if err := a.loading.Check(ctx); err != nil {
+		log.Warn("checking the items about data still loading failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
 	}
 	if _, err := a.relay.Publish(ctx); err != nil {
 		log.Warn("publishing attention events failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))

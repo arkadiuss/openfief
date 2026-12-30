@@ -168,7 +168,9 @@ type syncCall struct {
 
 // scriptedCaller answers Sync with a delivery whose watermark names the
 // batch, or with the next error of errs; with block set, it waits for
-// release or the call's context first.
+// release or the call's context first. While more is above 0, a delivery
+// says the connector has more to deliver and counts it down; with stuck set
+// its watermark stays the one the call carried.
 type scriptedCaller struct {
 	mu      sync.Mutex
 	calls   []syncCall
@@ -177,6 +179,8 @@ type scriptedCaller struct {
 	started chan struct{}
 	release chan struct{}
 	base    app.Delivery
+	more    int
+	stuck   bool
 }
 
 func (f *scriptedCaller) Sync(ctx context.Context, instance string, call *app.SyncCall) (app.Delivery, error) {
@@ -184,8 +188,13 @@ func (f *scriptedCaller) Sync(ctx context.Context, instance string, call *app.Sy
 	f.mu.Lock()
 	f.calls = append(f.calls, syncCall{instance, id, call.Mode, call.Watermark})
 	var err error
+	more := false
 	if len(f.errs) > 0 {
 		err, f.errs = f.errs[0], f.errs[1:]
+	}
+	if err == nil && f.more > 0 {
+		more = true
+		f.more--
 	}
 	f.mu.Unlock()
 	if f.block {
@@ -200,7 +209,10 @@ func (f *scriptedCaller) Sync(ctx context.Context, instance string, call *app.Sy
 		return app.Delivery{}, err
 	}
 	d := f.base
-	d.Watermark = "after-" + string(id)
+	d.Watermark, d.More = "after-"+string(id), more
+	if f.stuck {
+		d.Watermark = call.Watermark
+	}
 	return d, nil
 }
 

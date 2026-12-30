@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42a2cce2fa32
+  - type: implements
+    from: SYM-m1-valuation-app-gaps-standingitem
+    to: REQ-valuation-gap-items-of-account-cleared
+    created_at: 2026-12-30T00:10:40.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b48713a5e28c
+  - type: covered_by
+    from: SYM-m1-valuation-app-gaps-standingitem
+    to: TEST-valuation-app-series
+    created_at: 2026-12-30T00:10:40.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b980ea423a2e

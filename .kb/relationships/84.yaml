@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff68fbdd02d6
+  - type: implements
+    from: SYM-m1-views-app-loading-catchups
+    to: REQ-views-missing-input-loading
+    created_at: 2026-12-29T22:32:27.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292ec70e9a5b
+  - type: covered_by
+    from: SYM-m1-views-app-loading-catchups
+    to: TEST-views-app-loading
+    created_at: 2026-12-29T22:32:27.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4cc614c9288

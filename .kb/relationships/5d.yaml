@@ -1616,3 +1616,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-259af03d7bb6
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-scheduler-stop
+    to: REQ-ingest-catch-up-at-once
+    created_at: 2026-12-29T18:40:57.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbce7f979dad
+  - type: implements
+    from: SYM-m1-ingest-app-scheduler-scheduler-stop
+    to: REQ-ingest-catch-up-ends
+    created_at: 2026-12-29T18:40:57.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb95b90db0f9
+  - type: covered_by
+    from: SYM-m1-ingest-app-scheduler-scheduler-stop
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:40:58.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de1565d35243

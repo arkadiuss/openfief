@@ -107,6 +107,9 @@ type HoldingValuation struct {
 	RateDate  kernel.Date
 	Missing   MissingReason
 	Detail    string
+	// Reading is the index reading a MissingIndexReading row lacks; none for
+	// any other row, or one stored before the store kept it.
+	Reading ReadingMonth
 	// Net and Liquidation are the holding's net and liquidation values in
 	// Reporting's currency, set when the gross value is and nothing they need is missing.
 	Net                kernel.Money
@@ -246,6 +249,7 @@ func ValueBondHolding(h *ledger.Holding, b *BondHolding) (HoldingValuation, erro
 	for i := range b.Lots {
 		v, err := valueBondLot(h, &b.Lots[i], b, wrapper)
 		if missingIndex, ok := errors.AsType[*pl.MissingIndexError](err); ok {
+			row.Reading = lackedReading(missingIndex)
 			return missing(&row, MissingIndexReading, missingIndex), nil
 		}
 		if err != nil {

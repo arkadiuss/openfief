@@ -158,6 +158,32 @@ func checkOutbox(t *testing.T, s *postgres.Store, id int64, step, ack *attention
 	}
 }
 
+// TestStoreKeepsLoading checks that a change says whether its data was still
+// loading when it is read back.
+func TestStoreKeepsLoading(t *testing.T) {
+	t.Parallel()
+	s := postgres.New(newPool(t))
+	step := raise("market-data-gap", "acc-1/index_readings/cpi")
+	step.Change.Loading = true
+	id, err := s.Append(t.Context(), &step)
+	if err != nil {
+		t.Fatalf("Append: %v", err)
+	}
+	stopped := attention.Step{Kind: step.Kind, Subject: step.Subject, ItemID: id, Change: attention.Change{
+		Seq: 2, State: attention.StateOpen, Reason: attention.ReasonChanged, Detail: "stopped", At: at(),
+	}}
+	if _, err = s.Append(t.Context(), &stopped); err != nil {
+		t.Fatalf("Append: %v", err)
+	}
+	got, _, err := s.Item(t.Context(), id)
+	if err != nil {
+		t.Fatalf("Item: %v", err)
+	}
+	if diff := cmp.Diff([]attention.Change{step.Change, stopped.Change}, got.Changes); diff != "" {
+		t.Errorf("changes (-want +got):\n%s", diff)
+	}
+}
+
 func TestChangeAndEventCommitTogether(t *testing.T) {
 	t.Parallel()
 	pool := newPool(t)

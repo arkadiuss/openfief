@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-30FD669113CEFE3B",
+  "sourceFile": "internal/ingest/treasurybonds/indices.go",
+  "symbol": "IndexSync.Readings",
+  "verdict": "keeps",
+  "note": "The readings and the watermark that bond lots are valued with are unchanged; it adds whether more is left.",
+  "statementHash": "sha256:64cf6dbd25be92de2978ee407451db23f14956055d2c9dff1e9d64d218f8826f",
+  "codeHash": "sha256:262df799e13d6a9c554c31f4928f2d212603908dbe4f72e3a67e0d7b09e03f6c",
+  "startLine": 179,
+  "endLine": 201,
+  "recordedAt": "2026-12-29T19:49:45.163Z"
+}

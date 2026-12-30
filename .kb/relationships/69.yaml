@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42c83d91dc7d
+  - type: implements
+    from: SYM-m1-views-ui-chartstart-chartstartview-link
+    to: REQ-ui-lots-open-today
+    created_at: 2026-12-29T22:26:55.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb25ae845f2c
+  - type: covered_by
+    from: SYM-m1-views-ui-chartstart-chartstartview-link
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:26:55.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc4e18e8782b

@@ -176,6 +176,9 @@ type Condition struct {
 	// more of them too. The detail then has it as the first number in parentheses, such as "5
 	// instruments (2 held or targeted) ...".
 	Part int
+	// Loading says that nothing is wrong yet: data the condition misses is
+	// still loading, and it clears by itself once that is done.
+	Loading bool
 }
 
 // Validate reports whether c has a valid kind, a subject of at most
@@ -210,10 +213,15 @@ func (c *Condition) noMoreThan(detail string) bool {
 	return c.Count > 0 && ok && c.Count <= n && c.Part <= partOf(detail)
 }
 
+// says reports whether cur says what c does: its detail, and whether data is
+// still loading.
+func (c *Condition) says(cur Change) bool { return c.Detail == cur.Detail && c.Loading == cur.Loading }
+
 // alreadyIn reports whether cur, an item's current change, says all c would:
-// its detail is c's, or the owner acknowledged it with no smaller a count.
+// its detail is c's, the owner acknowledged it with no smaller a count, or acknowledged that
+// the data is missing and it is now loading, which is no worse.
 func (c *Condition) alreadyIn(cur Change) bool {
-	return c.Detail == cur.Detail || (cur.State == StateAcknowledged && c.noMoreThan(cur.Detail))
+	return c.says(cur) || (cur.State == StateAcknowledged && (c.noMoreThan(cur.Detail) || (c.Loading && !cur.Loading)))
 }
 
 // leadingCount reads the count a detail starts with, "5" of "5 instruments".
@@ -312,7 +320,9 @@ type Change struct {
 	State  State
 	Reason Reason
 	Detail string
-	At     time.Time
+	// Loading is the condition's then (Condition.Loading).
+	Loading bool
+	At      time.Time
 }
 
 // Item is an attention item with its history, oldest change first. ID is
@@ -336,7 +346,15 @@ func (it *Item) Current() Change {
 // State returns the item's current state.
 func (it *Item) State() State { return it.Current().State }
 
-// next returns the change after the item's current one.
-func (it *Item) next(state State, reason Reason, detail string, at time.Time) Change {
-	return Change{Seq: it.Current().Seq + 1, State: state, Reason: reason, Detail: detail, At: at}
+// next returns the change after the item's current one, saying the same of
+// its condition.
+func (it *Item) next(state State, reason Reason, at time.Time) Change {
+	cur := it.Current()
+	return Change{Seq: cur.Seq + 1, State: state, Reason: reason, Detail: cur.Detail, Loading: cur.Loading, At: at}
+}
+
+// opened returns the change that opens the item, or opens it again, with what
+// cond says.
+func (it *Item) opened(reason Reason, cond *Condition, at time.Time) Change {
+	return Change{Seq: it.Current().Seq + 1, State: StateOpen, Reason: reason, Detail: cond.Detail, Loading: cond.Loading, At: at}
 }

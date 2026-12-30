@@ -72,7 +72,11 @@ func accountTransactions(id string) transactionsView {
 // accountData is what an account's page shows: its header, banner and
 // figure cards, then one tab (accountTabs).
 type accountData struct {
+	// Date is the day the page shows, by default the one the account is
+	// valued through, and Picked the day the reader asked for, empty for
+	// none, which the page's links keep.
 	Date    string
+	Picked  string
 	Account *viewsv1.Account
 	Status  *viewsv1.ValuationStatus
 	// Sleeve is the account's sleeve's name; Sync the pill of its
@@ -90,9 +94,11 @@ type accountData struct {
 	Tabs       []accountTab
 	StartParam string
 	Holdings   []holdingRow
-	Lots       []*viewsv1.Lot
-	Cash       []*viewsv1.Money
-	Checks     []*viewsv1.AssertionCheck
+	// Lots are the lots open on Picked, or, when the reader picked no day,
+	// today, valued or not, so the owner always sees every lot to delete.
+	Lots   []*viewsv1.Lot
+	Cash   []*viewsv1.Money
+	Checks []*viewsv1.AssertionCheck
 	// Checkpoints are the cash checkpoints the owner entered, with their
 	// differences (D-158), on the Cash tab.
 	Checkpoints []checkpointRow
@@ -154,10 +160,13 @@ func (d *accountData) HoldingLink(in *viewsv1.Instrument) string {
 	return instrumentFrom(in.GetIsin(), d.Account.GetId())
 }
 
-// tabQuery is the account page's query that shows tab on the same date
-// and with the same charts' start.
+// tabQuery is the account page's query that shows tab on the date the
+// reader picked, if any, and with the same charts' start.
 func (d *accountData) tabQuery(tab string) string {
-	q := url.Values{tabParam: {tab}, dateParam: {d.Date}}
+	q := url.Values{tabParam: {tab}}
+	if d.Picked != "" {
+		q.Set(dateParam, d.Picked)
+	}
 	if d.StartParam != "" {
 		q.Set(startParam, d.StartParam)
 	}
@@ -249,13 +258,14 @@ func (s *server) accountView(r *http.Request, sess session, form accountForm) (*
 		return nil, &readError{Status: http.StatusBadRequest, Err: err}
 	}
 	data := &accountData{
-		Date: date.String(), Account: acc.Msg.GetAccount(), Status: valuation.Msg.GetStatus(), Error: form.Error,
+		Date: date.String(), Picked: q.Get(dateParam), Account: acc.Msg.GetAccount(), Status: valuation.Msg.GetStatus(), Error: form.Error,
 		Upload: form.Upload, Items: s.accountItems(r, sess, id), Tab: parseAccountTab(cmp.Or(form.Tab, q.Get(tabParam))), Tabs: accountTabs(),
 		StartParam: optionalString(start), Transactions: accountTransactions(id),
 	}
 	if data.Charts, err = s.accountCharts(r, sess, id, start, date); err != nil {
 		return nil, &readError{Method: "account charts", Err: err}
 	}
+	data.Charts.Start.Keep = data.Picked
 	data.Total = data.Charts.Value.Last
 	if method, headErr := s.accountHead(r, sess, data); headErr != nil {
 		return nil, &readError{Method: method, Err: headErr}
@@ -357,7 +367,10 @@ func (s *server) accountTab(r *http.Request, sess session, data *accountData) (s
 		data.Transactions = page
 		return "ListTransactions", err
 	case tabLots:
-		lots, err := s.read.ListLots(ctx, bearer(&viewsv1.ListLotsRequest{AccountId: id, Date: date}, sess))
+		// The core's day can be ahead of this clock's UTC one, and no lot is
+		// booked later than the core's, so tomorrow leaves none out.
+		on := cmp.Or(data.Picked, s.today().AddDays(1).String())
+		lots, err := s.read.ListLots(ctx, bearer(&viewsv1.ListLotsRequest{AccountId: id, Date: on}, sess))
 		if err != nil {
 			return "ListLots", fmt.Errorf("ListLots: %w", err)
 		}

@@ -224,6 +224,26 @@ func TestSweepEndsItemsOfDeletedAccounts(t *testing.T) {
 	}
 }
 
+// TestStanding checks that an item is standing until its condition clears.
+func TestStanding(t *testing.T) {
+	t.Parallel()
+	items := app.New(newMemStore(), fakeOwners{}, clock())
+	want := []int{1, 0}
+	for i, act := range []func() error{
+		func() error {
+			return items.Raise(t.Context(), attention.Condition{Kind: "market-data-gap", Subject: "s"})
+		},
+		func() error { return items.Clear(t.Context(), "market-data-gap", "s") },
+	} {
+		if err := act(); err != nil {
+			t.Fatal(err)
+		}
+		if got, err := items.Standing(t.Context(), "market-data-gap"); err != nil || len(got) != want[i] {
+			t.Errorf("Standing = %+v, %v; want %d", got, err, want[i])
+		}
+	}
+}
+
 func TestOwnerActions(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

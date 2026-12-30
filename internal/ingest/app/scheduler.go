@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"slices"
 	"sync"
 	"time"
@@ -24,6 +25,19 @@ var ErrSyncRunning error = &kernel.RefusalError{
 // leaseMargin is how much longer than one attempt's timeout a claim on an
 // instance lasts, so a claim outlives the attempt that holds it.
 const leaseMargin = time.Minute
+
+const (
+	// maxSyncsInARow bounds the syncs of one instance that follow each other
+	// at once while its connector has more to deliver. Ten syncs of four
+	// years of CPI cover forty years; even with four more years a sync for
+	// coupons they stay under GUS's 100 requests in 15 minutes (D-104). An
+	// instance that has more after them goes on after the usual interval.
+	maxSyncsInARow = 10
+	// catchUpPause is how long the core waits between two of them, so a
+	// connector that keeps to a limit per second within one sync, such as
+	// GUS's 5 requests (D-104), keeps to it across them.
+	catchUpPause = time.Second
+)
 
 // InstanceLister lists the connector instances that run now (D-48): those
 // to sync. An uninstalled instance is no longer listed (D-58).
@@ -71,7 +85,8 @@ type SyncStore interface {
 	// successful attempt, ended, stores watermark, resets its failures,
 	// sets its next sync to a's and releases the claim, or with a non-zero
 	// hold keeps the claim until hold instead, for the attempt's next batch
-	// (D-154), and appends a to the instance's sync history, all at once.
+	// (D-154), keeps whether a left the instance catching up, and appends a
+	// to the instance's sync history, all at once.
 	CompleteSync(ctx context.Context, b *ingest.Batch, watermark string, a *ingest.SyncAttempt, hold time.Time) error
 	// FailSync records a, a failed attempt of the open batch a.Batch, keeps
 	// the batch open, sets the instance's failures and next sync to a's,
@@ -113,7 +128,8 @@ type ScopeSource interface {
 // instance when its SyncPolicy says it is due, one sync per instance at a
 // time and at most Workers at once, retries a failed batch with the same
 // batch ID after a backoff, and
-// stores the watermark of each completed sync. An instance that is no
+// stores the watermark of each completed sync. While a connector says it has
+// more to deliver, its next sync follows at once (catchUp). An instance that is no
 // longer listed is no longer synced; its state and data stay (D-58).
 //
 // The mode follows the ledger (D-23, D-95): an instance whose bound
@@ -153,17 +169,26 @@ type Scheduler struct {
 	NewBatchID func() ingest.BatchID
 	// Jitter returns a random duration in [0, limit).
 	Jitter func(limit time.Duration) time.Duration
+	// Pause waits d, or until ctx ends, between the syncs of an instance
+	// that is catching up; nil waits on a timer.
+	Pause func(ctx context.Context, d time.Duration)
 	// Log gets one line per attempt, with IDs and counts only; nil logs
 	// nothing.
 	Log *slog.Logger
 
 	mu      sync.Mutex
 	running map[string]bool
+	// replan is when Tick may try each instance again whose last sync
+	// couldn't be planned, which leaves no attempt and no next sync in the
+	// store.
+	replan  map[string]time.Time
+	stopped bool
 	wg      sync.WaitGroup
 }
 
 // Run ticks at once and then on every tick until ctx ends, then waits for
-// the syncs it started. A failed tick is logged and the next one tried.
+// the syncs it started; an instance that is catching up starts no further
+// one. A failed tick is logged and the next one tried.
 func (s *Scheduler) Run(ctx context.Context, ticks <-chan time.Time) {
 	for {
 		if err := s.Tick(ctx); err != nil {
@@ -171,6 +196,7 @@ func (s *Scheduler) Run(ctx context.Context, ticks <-chan time.Time) {
 		}
 		select {
 		case <-ctx.Done():
+			s.stop()
 			s.Wait()
 			return
 		case <-ticks:
@@ -180,8 +206,8 @@ func (s *Scheduler) Run(ctx context.Context, ticks <-chan time.Time) {
 
 // Tick starts, in the background, a sync of every listed instance that is
 // due and not syncing in this process, while fewer than Workers syncs run;
-// a due instance that finds every worker busy waits for a later tick, in
-// the order the instances are listed. Wait waits for them.
+// a due instance that finds every worker busy waits for a later tick, the
+// one due longest first. Wait waits for them.
 func (s *Scheduler) Tick(ctx context.Context) error {
 	names, err := s.Instances.ConnectorInstances(ctx)
 	if err != nil {
@@ -191,18 +217,13 @@ func (s *Scheduler) Tick(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("loading sync states: %w", err)
 	}
-	next := make(map[string]time.Time, len(states))
-	for _, st := range states {
-		next[st.Instance] = st.NextSync
-	}
-	now := s.Now()
-	for _, name := range names {
-		if now.Before(next[name]) || !s.begin(name, s.workers()) {
+	for _, name := range s.due(names, states) {
+		if !s.begin(name, s.workers()) {
 			continue
 		}
 		s.wg.Go(func() {
 			defer s.end(name)
-			if _, err := s.attempt(ctx, name, 0); err != nil && !errors.Is(err, ErrSyncRunning) {
+			if _, err := s.attempt(ctx, name, 0, s.awaited); err != nil && !errors.Is(err, ErrSyncRunning) {
 				s.logger().Warn("connector sync failed", "instance", name, "error", LogSafe(err))
 			}
 		})
@@ -214,7 +235,8 @@ func (s *Scheduler) Tick(ctx context.Context) error {
 func (s *Scheduler) Wait() { s.wg.Wait() }
 
 // SyncNow syncs instance at once and waits for it, in mode, or with a zero
-// mode in the modes its accounts call for, and returns the last batch. It
+// mode in the modes its accounts call for, and for the syncs that follow
+// while it catches up, and returns the last batch. It
 // fails with ErrSyncRunning while the instance syncs. A failure counts like
 // a scheduled one.
 func (s *Scheduler) SyncNow(ctx context.Context, instance string, mode ingest.Mode) (SyncResult, error) {
@@ -222,7 +244,7 @@ func (s *Scheduler) SyncNow(ctx context.Context, instance string, mode ingest.Mo
 		return SyncResult{}, fmt.Errorf("%w: %s", ErrSyncRunning, instance)
 	}
 	defer s.end(instance)
-	return s.attempt(ctx, instance, mode)
+	return s.attempt(ctx, instance, mode, nil)
 }
 
 // Retry starts one sync of instance at once, in the modes its accounts call
@@ -245,18 +267,65 @@ func (s *Scheduler) Retry(ctx context.Context, instance string) error {
 	}
 	// The attempt outlives the owner's request.
 	bg := context.WithoutCancel(ctx)
-	run, err := s.prepare(bg, instance, 0)
+	run, err := s.prepare(bg, instance, 0, false)
 	if err != nil {
 		s.end(instance)
 		return err
 	}
 	s.wg.Go(func() {
 		defer s.end(instance)
-		if _, err := run(); err != nil {
+		if _, err := s.catchUp(bg, instance, 0, run, s.awaited); err != nil {
 			s.logger().Warn("connector sync the owner retried failed", "instance", instance, "error", LogSafe(err))
 		}
 	})
 	return nil
+}
+
+// replanAfter is how long an instance whose sync couldn't be planned waits, so
+// that it doesn't go first at every tick and keep the others from the only
+// worker.
+const replanAfter = 5 * time.Minute
+
+// due returns those of names that are due now, the one due longest first
+// and otherwise in their order; one without a state is due since ever, and
+// one whose sync couldn't be planned not before its next try (replan).
+func (s *Scheduler) due(names []string, states []SyncState) []string {
+	now := s.Now()
+	next := make(map[string]time.Time, len(states))
+	for _, st := range states {
+		next[st.Instance] = st.NextSync
+	}
+	s.mu.Lock()
+	for name, at := range s.replan {
+		if at.After(next[name]) {
+			next[name] = at
+		}
+	}
+	s.mu.Unlock()
+	out := slices.DeleteFunc(slices.Clone(names), func(n string) bool { return now.Before(next[n]) })
+	slices.SortStableFunc(out, func(a, b string) int { return next[a].Compare(next[b]) })
+	return out
+}
+
+// awaited reports whether another instance is due that finds every worker
+// busy, so an instance that is catching up ends its row and stays due. What
+// can't be read says no.
+func (s *Scheduler) awaited(ctx context.Context) bool {
+	s.mu.Lock()
+	running := maps.Clone(s.running)
+	s.mu.Unlock()
+	if len(running) < s.workers() {
+		return false
+	}
+	names, err := s.Instances.ConnectorInstances(ctx)
+	if err != nil {
+		return false
+	}
+	states, err := s.Store.SyncStates(ctx)
+	if err != nil {
+		return false
+	}
+	return slices.ContainsFunc(s.due(names, states), func(n string) bool { return !running[n] })
 }
 
 // workers is how many syncs Tick runs at once (D-189).
@@ -284,7 +353,80 @@ func (s *Scheduler) end(instance string) {
 	delete(s.running, instance)
 }
 
-// attempt runs one sync attempt of instance: it claims the instance, plans
+// planned records whether instance's sync could be planned: one that couldn't
+// is tried again after replanAfter.
+func (s *Scheduler) planned(instance string, ok bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if ok {
+		delete(s.replan, instance)
+		return
+	}
+	if s.replan == nil {
+		s.replan = map[string]time.Time{}
+	}
+	s.replan[instance] = s.Now().Add(replanAfter)
+}
+
+// stop keeps an instance that is catching up from starting another sync.
+func (s *Scheduler) stop() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.stopped = true
+}
+
+// goesOn waits before the next sync of an instance that is catching up, and
+// reports whether to start it: not once ctx ended or the scheduler stopped.
+func (s *Scheduler) goesOn(ctx context.Context) bool {
+	if s.Pause != nil {
+		s.Pause(ctx, catchUpPause)
+	} else {
+		pause(ctx, catchUpPause)
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return ctx.Err() == nil && !s.stopped
+}
+
+// pause waits d, or until ctx ends.
+func pause(ctx context.Context, d time.Duration) {
+	t := time.NewTimer(d)
+	defer t.Stop()
+	select {
+	case <-ctx.Done():
+	case <-t.C:
+	}
+}
+
+// catchUp runs run, a prepared attempt of instance in mode, and, while the
+// connector has more to deliver and each attempt moves the watermark, the
+// next attempts at once, up to maxSyncsInARow in all. It returns the last
+// one's result. Each attempt is a sync of its own, with its own claim, plan
+// and batches, so a bond lot deletion can run between two; when it, or
+// another core, then holds the claim, catchUp stops, and since the instance
+// is still due, a later tick goes on. So it does when awaited, unless nil,
+// says that another instance waits for the worker. A failed attempt ends it
+// too and is retried after its backoff, like any other.
+func (s *Scheduler) catchUp(ctx context.Context, instance string, mode ingest.Mode, run func() (SyncResult, error), awaited func(context.Context) bool) (SyncResult, error) {
+	res, err := run()
+	for n := 2; err == nil && res.CatchingUp && n <= maxSyncsInARow && s.goesOn(ctx); n++ {
+		if awaited != nil && awaited(ctx) {
+			return res, nil
+		}
+		next, claimErr := s.prepare(ctx, instance, mode, n == maxSyncsInARow)
+		if errors.Is(claimErr, ErrSyncRunning) {
+			return res, nil
+		}
+		if claimErr != nil {
+			return res, claimErr
+		}
+		res, err = next()
+	}
+	return res, err
+}
+
+// attempt runs one sync attempt of instance, and those that follow while it
+// catches up (catchUp): it claims the instance, plans
 // the attempt's batches and runs each batch in turn, retrying an open batch
 // first. The plan, with what the bound accounts hold, is read under the
 // claim, and the claim is held from the first batch to the last, so no
@@ -292,19 +434,21 @@ func (s *Scheduler) end(instance string) {
 // lot and booking its coupons (D-154). When an opening batch is followed
 // by a transactions batch, both ask from the watermark the instance had
 // before them, so the seeded accounts miss none of their transactions.
-func (s *Scheduler) attempt(ctx context.Context, instance string, mode ingest.Mode) (SyncResult, error) {
-	run, err := s.prepare(ctx, instance, mode)
+func (s *Scheduler) attempt(ctx context.Context, instance string, mode ingest.Mode, awaited func(context.Context) bool) (SyncResult, error) {
+	run, err := s.prepare(ctx, instance, mode, false)
 	if err != nil {
 		return SyncResult{}, err
 	}
-	return run()
+	return s.catchUp(ctx, instance, mode, run, awaited)
 }
 
 // prepare claims instance for an attempt and plans the attempt under the
 // claim (D-154), and returns what runs the attempt's batches; a claim
 // another attempt or a bond lot deletion holds fails with ErrSyncRunning
-// before anything runs, and a plan that fails releases the claim.
-func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mode) (func() (SyncResult, error), error) {
+// before anything runs, and a plan that fails releases the claim and is tried
+// again after replanAfter. last says
+// no other attempt follows at once, whatever the connector has left.
+func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mode, last bool) (func() (SyncResult, error), error) {
 	now := s.Now()
 	until := now.Add(s.Timeout + leaseMargin)
 	claim, err := s.Store.ClaimSync(ctx, instance, now, until)
@@ -315,6 +459,7 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 	if err == nil {
 		err = s.ownWatermark(ctx, instance, &claim, plan.watermarkOrigin)
 	}
+	s.planned(instance, err == nil)
 	if err != nil {
 		err = fmt.Errorf("planning a sync of %s: %w", instance, err)
 		if rerr := s.Store.ReleaseSync(context.WithoutCancel(ctx), instance, until); rerr != nil {
@@ -322,6 +467,7 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 		}
 		return nil, err
 	}
+	plan.last = last
 	return func() (SyncResult, error) { return s.runBatches(ctx, instance, mode, &plan, claim) }, nil
 }
 
@@ -365,8 +511,14 @@ func (s *Scheduler) runBatches(ctx context.Context, instance string, mode ingest
 			ID: b.ID, Mode: b.Mode, Watermark: watermark, Scope: plan.scope, Held: plan.held, BondTerms: plan.terms,
 			Provisional: plan.provisional,
 		}
-		keep := i < len(batches)-1
-		if res, err = s.run(ctx, instance, &claim, &call, keep); err != nil {
+		after := thenWait
+		switch {
+		case i < len(batches)-1:
+			after = thenNextBatch
+		case !plan.last:
+			after = thenCatchUp
+		}
+		if res, err = s.run(ctx, instance, &claim, &call, after); err != nil {
 			return res, err
 		}
 	}
@@ -382,6 +534,8 @@ type syncPlan struct {
 	held        []ingest.HeldAccount
 	terms       []ingest.BondTerms
 	provisional []ledger.Instrument
+	// last says no other attempt follows this one at once.
+	last bool
 	// watermarkOrigin is the running plugin's, nil when none runs.
 	watermarkOrigin *ingest.WatermarkOrigin
 }
@@ -473,12 +627,28 @@ func (s *Scheduler) boundHoldings(ctx context.Context, bound []ledger.AccountID,
 	return nil
 }
 
+// follow is what comes after a batch that completes.
+type follow int
+
+const (
+	// thenWait: the next sync, after the policy's interval.
+	thenWait follow = iota
+	// thenCatchUp: another sync at once when the instance is catching up,
+	// otherwise the next one after the interval.
+	thenCatchUp
+	// thenNextBatch: the attempt's next batch, on the same claim and from
+	// the same watermark.
+	thenNextBatch
+)
+
 // run runs one batch of an attempt on the claimed instance: it starts the
 // batch unless it is the claim's open one, calls the connector and imports
 // the delivery within the timeout, and records the outcome with the next
-// sync's due time. With keep, the instance keeps its watermark and its
-// claim, renewed for one more batch, because another batch follows from it.
-func (s *Scheduler) run(ctx context.Context, instance string, claim *SyncClaim, call *SyncCall, keep bool) (SyncResult, error) {
+// sync's due time: at once for an instance that catches up, so that
+// whatever stops this core, the next tick of one goes on. Before the
+// attempt's next batch, the instance keeps its watermark and its claim,
+// renewed for one more batch, because that batch follows from it.
+func (s *Scheduler) run(ctx context.Context, instance string, claim *SyncClaim, call *SyncCall, after follow) (SyncResult, error) {
 	b := OpenBatch{ID: call.ID, Mode: call.Mode}
 	if claim.Open == nil || *claim.Open != b {
 		if err := s.Store.StartBatch(ctx, instance, b, s.Now()); err != nil {
@@ -505,15 +675,20 @@ func (s *Scheduler) run(ctx context.Context, instance string, claim *SyncClaim, 
 	}
 	watermark := res.Watermark
 	var hold time.Time
-	if keep {
+	if after == thenNextBatch {
 		watermark, hold = call.Watermark, ended.Add(s.Timeout+leaseMargin)
 	}
-	a.NextSync = s.Policy.NextSync(ended, 0, s.Jitter(s.Policy.Jitter))
+	a.CatchingUp = res.CatchingUp
+	if a.CatchingUp && after == thenCatchUp {
+		a.NextSync = ended
+	} else {
+		a.NextSync = s.Policy.NextSync(ended, 0, s.Jitter(s.Policy.Jitter))
+	}
 	if err := s.Store.CompleteSync(rctx, &res.Batch, watermark, &a, hold); err != nil {
 		return SyncResult{}, fmt.Errorf("recording sync %s of %s: %w", b.ID, instance, err)
 	}
 	s.logger().Info("connector synced", "instance", instance, "batch", string(b.ID), "mode", b.Mode.String(),
-		"transactions", res.Batch.Transactions, "new", res.Batch.Imported.New, "problems", len(res.Batch.Problems))
+		"transactions", res.Batch.Transactions, "new", res.Batch.Imported.New, "problems", len(res.Batch.Problems), "catching_up", res.CatchingUp)
 	return res, nil
 }
 

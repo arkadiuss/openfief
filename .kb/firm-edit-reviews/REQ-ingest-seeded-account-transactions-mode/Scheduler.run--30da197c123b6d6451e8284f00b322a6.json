@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-seeded-account-transactions-mode",
+  "sourceFile": "internal/ingest/app/scheduler.go",
+  "symbol": "Scheduler.run",
+  "verdict": "keeps",
+  "note": "The mode still comes from the plan of each attempt; only the time of the next sync changed.",
+  "statementHash": "sha256:55a692859fdf08c9aab0c17fa32df9bc2311f655fb70c3e36ce1ba31974e64b5",
+  "codeHash": "sha256:f4b846f3cde4d2a3413bd0a1b01e982f8dd44b1e4f15325424782fcea2e3a79a",
+  "startLine": 579,
+  "endLine": 621,
+  "recordedAt": "2026-12-29T19:50:00.078Z"
+}

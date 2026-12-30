@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-gap-attention-item",
+  "sourceFile": "internal/valuation/app/gaps.go",
+  "symbol": "Revaluer.gaps",
+  "verdict": "keeps",
+  "note": "Every gap still raises the item. While the source loads its history the item only says so, and it changes to stopped if the gap stays.",
+  "statementHash": "sha256:b0fc9aa9dcbe2ca90550dac88416889f3b3c6224ee6b87b7226af78b7f9560cb",
+  "codeHash": "sha256:0502f4059069b28886386879a8d2ca6fac027261a1fbbdf1ba5bb78f6a9b4413",
+  "startLine": 91,
+  "endLine": 110,
+  "recordedAt": "2026-12-29T23:29:42.018Z"
+}

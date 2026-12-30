@@ -225,6 +225,9 @@ type SeriesGap struct {
 	// zero when it has none.
 	Latest kernel.Date
 	Day    kernel.Date
+	// Loading says that Source is still delivering its history, so the values
+	// it lacks are on their way (D-94).
+	Loading bool
 }
 
 // Days returns the days from Latest to Day, or -1 when the source has no
@@ -238,8 +241,13 @@ func (g *SeriesGap) Days() int {
 
 // Detail says what the gap is, for the owner: since when the source has
 // no value. It names no day valued, so it stays the same while the gap
-// lasts and an item raised with it isn't opened again each day.
+// lasts and an item raised with it isn't opened again each day. While Source
+// is loading, it names no date at all: each delivery moves that date, which
+// would open an acknowledged item again.
 func (g *SeriesGap) Detail() string {
+	if g.Loading {
+		return g.Source + " is still loading its history. This clears by itself when it has caught up."
+	}
 	if g.Latest.IsZero() {
 		return "no value from " + g.Source + " yet"
 	}

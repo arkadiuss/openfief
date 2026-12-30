@@ -2106,3 +2106,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80bf0e675b4f
+  - type: verified_by
+    from: SCEN-ui-account-shortfall
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:21:25.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40345856791a

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-6-api-valuation-status",
+  "sourceFile": "internal/views/app/views.go",
+  "symbol": "Views.ValuationStatus",
+  "verdict": "keeps",
+  "note": "The date, pending and running are answered as before; what is missing is added.",
+  "statementHash": "sha256:adf7d4133f4f73236d28ca080e989f7a97d3f2bb376e3e76fc9f46403da02894",
+  "codeHash": "sha256:1fc2942d03f13c4d94db157d81b9abea509b2f1469ec04ad70deed6c179555fd",
+  "startLine": 249,
+  "endLine": 254,
+  "recordedAt": "2026-12-29T23:29:12.915Z"
+}

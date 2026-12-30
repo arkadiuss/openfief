@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df40337bb186
+  - type: implements
+    from: SYM-m1-valuation-app-gaps-revaluer-withcatchups
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:19:16.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce983ff34ccb
+  - type: covered_by
+    from: SYM-m1-valuation-app-gaps-revaluer-withcatchups
+    to: TEST-valuation-app-series
+    created_at: 2026-12-29T22:19:16.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb68e3143fa4

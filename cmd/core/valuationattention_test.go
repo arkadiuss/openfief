@@ -40,6 +40,11 @@ func (f *fakeAttentionItems) Clear(_ context.Context, kind attentiondomain.Kind,
 	return f.err
 }
 
+// Standing returns none.
+func (f *fakeAttentionItems) Standing(context.Context, attentiondomain.Kind) ([]attentiondomain.Item, error) {
+	return nil, f.err
+}
+
 // TestValuationAttention checks the adapter from valuation's attention port
 // to the attention items (D-130), with a market-data gap's item (D-94): a raise becomes the condition with its
 // kind, subject and detail, a clear names the kind and subject, and the
@@ -50,6 +55,7 @@ func TestValuationAttention(t *testing.T) {
 	tests := []struct {
 		name    string
 		clear   bool
+		loading bool
 		fail    error
 		want    []attentionCall
 		wantErr error
@@ -58,6 +64,12 @@ func TestValuationAttention(t *testing.T) {
 			name: "raise",
 			want: []attentionCall{{Op: "raise", Cond: attentiondomain.Condition{
 				Kind: valuationapp.GapKind, Subject: subject, Detail: "detail",
+			}}},
+		},
+		{
+			name: "raise while loading", loading: true,
+			want: []attentionCall{{Op: "raise", Cond: attentiondomain.Condition{
+				Kind: valuationapp.GapKind, Subject: subject, Detail: "detail", Loading: true,
 			}}},
 		},
 		{
@@ -87,9 +99,12 @@ func TestValuationAttention(t *testing.T) {
 			items := &fakeAttentionItems{err: tt.fail}
 			var port valuationapp.AttentionRaiser = valuationAttention{items: items}
 			var err error
-			if tt.clear {
+			switch {
+			case tt.clear:
 				err = port.Clear(t.Context(), valuationapp.GapKind, subject)
-			} else {
+			case tt.loading:
+				err = port.RaiseLoading(t.Context(), valuationapp.GapKind, subject, "detail")
+			default:
 				err = port.Raise(t.Context(), valuationapp.GapKind, subject, "detail")
 			}
 			if diff := cmp.Diff(tt.wantErr, err, cmpopts.EquateErrors()); diff != "" {
