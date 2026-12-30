@@ -19,6 +19,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -364,8 +365,9 @@ func (o *gfOwner) ownNow(t *testing.T, account string) gfOwn {
 // plugin install <image> --name e2e-ghostfolio --config <file>
 // --cluster-service openfief-e2e-ghostfolio/ghostfolio:3333 --yes`, as an
 // owner whose Ghostfolio runs in the same cluster does (D-74), and waits
-// until it is ready. It is uninstalled with the CLI when t ends, which
-// deletes its Secret.
+// until it is ready and has synced without a grant. Then the owner grants it
+// the household and it gets a new pod. It is uninstalled with the CLI when t
+// ends, which deletes its Secret.
 func installView(t *testing.T, k *kube, reg suiteRegistry, securityToken string) {
 	t.Helper()
 	if _, err := os.Stat(cliPath); err != nil {
@@ -396,8 +398,16 @@ func installView(t *testing.T, k *kube, reg suiteRegistry, securityToken string)
 	}
 	waitPluginReady(t, k, gfInstance)
 	// The view was installed after the core started, so under SpiceDB it holds no grant: the owner grants it the
-	// household, as the Access page does, and it reads the record as it did under the policy (D-209). Its pod's
-	// pass at start may have run before the grant and seen nothing, so a new pod's pass is the first the test reads.
+	// household, as the Access page does, and it reads the record as it did under the policy (D-209). The pod's pass
+	// at start finishes before the grant and finds nothing, and its next is an interval away, so it can't import what
+	// the new pod's pass, the first the test reads, has to report.
+	pod, err := k.runningPluginPod(t.Context(), gfInstance)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(ghostfoliocheck.Sync{}, waitPass(t, k, pod.Name)); diff != "" {
+		t.Fatalf("the view's sync before it may see an account (-want +got):\n%s", diff)
+	}
 	grantHousehold(t, k, gfInstance)
 	restartView(t, k)
 }
