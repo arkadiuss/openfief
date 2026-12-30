@@ -13,9 +13,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
-	simbrokerpg "github.com/arkadiuss/openfief/internal/execution/simbroker/postgres"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
-	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
 )
 
 // beginLoad checks the database and migrates it as a load does, unless that breaks off in
@@ -31,15 +29,29 @@ func beginLoad(t *testing.T, pool *pgxpool.Pool, cfg *config, breaksOff bool) {
 	}
 }
 
-// TestResetEmptiesTheAgentsTrading resets a demo that agents traded on: the schemas of
-// their trading are there again, as the core that still runs needs them, and empty. A
-// load that isn't a reset leaves them alone, and a reset of a demo that never had them
-// creates none.
-func TestResetEmptiesTheAgentsTrading(t *testing.T) {
+// TestResetEmptiesTheCoresSchemas resets a demo that a core served and agents traded on: the core's
+// schemas are there again, migrated, as the core that still runs needs them, and hold nothing of the
+// old demo, neither its audit log nor the owner's passkey. A load that isn't a reset leaves them
+// alone, and a reset of a demo that never had them creates none.
+func TestResetEmptiesTheCoresSchemas(t *testing.T) {
 	t.Parallel()
 	pool, ctx := emptyPool(t), t.Context()
 	cfg := testConfig(t, "2026-10-28", false)
-	const schemas = "SELECT count(*) FROM pg_namespace WHERE nspname IN ('fiefs', 'execution', 'simbroker', 'orchestration')"
+	names := make([]string, 0, len(coreSchemas()))
+	for _, s := range coreSchemas() {
+		names = append(names, s.name)
+	}
+	const (
+		migrated = "SELECT count(*) FROM pg_tables WHERE tablename = 'schema_migrations' AND schemaname = ANY($1)"
+		left     = "SELECT count(*) FROM pg_tables WHERE tablename = 'of_the_old_demo' AND schemaname = ANY($1)"
+	)
+	want := func(when, sql string, want int) {
+		t.Helper()
+		var n int
+		if err := pool.QueryRow(ctx, sql, names).Scan(&n); err != nil || n != want {
+			t.Fatalf("%s: %d schemas, %v; want %d", when, n, err, want)
+		}
+	}
 	begin := func(reset bool) {
 		t.Helper()
 		cfg.Reset = reset
@@ -47,30 +59,21 @@ func TestResetEmptiesTheAgentsTrading(t *testing.T) {
 	}
 	begin(false)
 	begin(true)
-	if n := count(t, pool, schemas); n != 0 {
-		t.Fatalf("a reset created %d schemas that the demo never had", n)
-	}
+	want("a reset of a demo that never had them", migrated, 0)
 
-	if err := errors.Join(fiefspg.Migrate(ctx, pool), executionpg.Migrate(ctx, pool), simbrokerpg.Migrate(ctx, pool), orchestrationpg.Migrate(ctx, pool)); err != nil {
-		t.Fatalf("Migrate: %v", err)
+	for _, s := range coreSchemas() {
+		if err := s.migrate(ctx, pool); err != nil {
+			t.Fatalf("migrating %s: %v", s.name, err)
+		}
+		if _, err := pool.Exec(ctx, "CREATE TABLE "+s.name+".of_the_old_demo ()"); err != nil {
+			t.Fatalf("filling %s: %v", s.name, err)
+		}
 	}
-	if _, err := pool.Exec(ctx, `INSERT INTO simbroker.account (account_id, currency, opening_cash, cash, fee, opened_at, clock_at, through)
-		SELECT 'practice', 'PLN', 100, 100, 1, now(), clock_timestamp(), current_date;
-		CREATE TABLE fiefs.of_the_old_demo (); CREATE TABLE execution.of_the_old_demo (); CREATE TABLE orchestration.of_the_old_demo ()`); err != nil {
-		t.Fatalf("trading: %v", err)
-	}
-	const left = `SELECT (SELECT count(*) FROM simbroker.account) + (SELECT count(*) FROM pg_tables WHERE tablename = 'of_the_old_demo')`
 	begin(false)
-	if n := count(t, pool, left); n != 4 {
-		t.Errorf("%d of 4 things are left after a load that isn't a reset", n)
-	}
+	want("left by a load that isn't a reset", left, len(names))
 	begin(true)
-	if n := count(t, pool, schemas); n != 4 {
-		t.Fatalf("%d of 4 schemas are there after a reset", n)
-	}
-	if n := count(t, pool, left); n != 0 {
-		t.Errorf("%d things outlived the reset", n)
-	}
+	want("migrated after a reset", migrated, len(names))
+	want("outlived the reset", left, 0)
 }
 
 // dropped returns the schemas that the first DROP SCHEMA of text drops.
@@ -91,13 +94,8 @@ func dropped(t *testing.T, text string) []string {
 func TestEverySchemaIsResetOrKept(t *testing.T) {
 	t.Parallel()
 	kept := map[string]string{
-		"attention":   "the core closes what no longer holds, and what was resolved stays",
-		"demo":        "the marker, which the reset writes",
-		"identity":    "the owner's sign-in and the audit log",
-		"ingest":      "the connectors' own runs",
-		"modelrouter": "the demo's model settings and what was spent",
-		"river":       "a running core's workers; the queued revaluations are deleted",
-		"thesis":      "written by the owner, and names no holding",
+		"demo":  "the marker, which the reset writes",
+		"river": "a running core's workers; the queued revaluations are deleted",
 	}
 	created := schemasCreatedIn(t, "../../internal", ".")
 	reset := dropped(t, resetSQL)
@@ -107,14 +105,14 @@ func TestEverySchemaIsResetOrKept(t *testing.T) {
 			t.Errorf("the schema %s is dropped by a reset: %t, and kept for a reason: %t; want one of them", s, drops, keeps)
 		}
 	}
-	schemas := tradingSchemas()
+	schemas := coreSchemas()
 	again := make([]string, len(schemas))
 	for i := range schemas {
 		again[i] = schemas[i].name
 	}
-	trading := slices.DeleteFunc(slices.Clone(reset), func(s string) bool { return s == "ledger" || s == "valuation" || s == "portfolio" })
-	if !slices.Equal(again, trading) {
-		t.Errorf("tradingSchemas creates %v again, want what a reset drops beside the dataset's, %v", again, trading)
+	cores := slices.DeleteFunc(slices.Clone(reset), func(s string) bool { return s == "ledger" || s == "valuation" || s == "portfolio" })
+	if !slices.Equal(again, cores) {
+		t.Errorf("coreSchemas creates %v again, want what a reset drops beside the dataset's, %v", again, cores)
 	}
 	for _, s := range reset {
 		if !slices.Contains(created, s) {

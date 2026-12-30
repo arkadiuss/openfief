@@ -1,8 +1,11 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"testing"
 	"time"
@@ -348,5 +351,28 @@ func TestTheDemosYearHasItsHistory(t *testing.T) {
 	}
 	if least < 10 {
 		t.Errorf("a year has %d fills, want 10", least)
+	}
+}
+
+// TestTheVersionNamesTheAgentsYear fails when a year of the agent's trading changes, by its own
+// script, by the owner's steps or by the prices: a demo that runs keeps its history until demo.Version
+// is raised. If the change is meant, raise the version and put the new digest beside it here, and in
+// internal/demo's TestTheVersionNamesTheDataset when that fails too.
+func TestTheVersionNamesTheAgentsYear(t *testing.T) {
+	t.Parallel()
+	const version, want = "1", "299828d18bda55fee85f4504fef48c7f2de6fc24f7714f50c80a12cdde9e92b4"
+	sum := sha256.New()
+	for _, on := range []string{"2026-12-30", "2028-02-29"} {
+		today, err := kernel.ParseDate(on)
+		noErr(t, "the day", err)
+		y := newSketchedYear(t, today)
+		noErr(t, "the year", y.play())
+		sum.Write(fmt.Appendf(nil, "%q %v %d\n", y.acts, y.on, y.fills))
+		for _, n := range slices.Sorted(maps.Keys(y.ends)) {
+			sum.Write(fmt.Appendf(nil, "%d %+v\n", n, y.ends[n]))
+		}
+	}
+	if got := hex.EncodeToString(sum.Sum(nil)); demo.Version != version || got != want {
+		t.Errorf("version %s has the year %s, want version %s with %s: raise demo.Version and correct both here", demo.Version, got, version, want)
 	}
 }

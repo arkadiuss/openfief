@@ -30,7 +30,7 @@ import (
 // errAlreadyLoaded explains a load that the ledger refused because the
 // demo database holds another seed's dataset, or another day's that the load
 // doesn't continue (marker.continuedBy).
-var errAlreadyLoaded = errors.New("the demo database holds another dataset, of another seed or build or of a later day: run with --reset-demo to replace it")
+var errAlreadyLoaded = errors.New("the demo database holds another dataset, of another seed or of a later day: run with --reset-demo to replace it")
 
 // run connects to the database, waits for it to accept connections, at most
 // cfg.DBWait, and loads the demo dataset into it, then stores the demo's model
@@ -106,18 +106,18 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 
 // migrate migrates the ledger, valuation and portfolio schemas, after a reset with
 // fresh connections: statements the pool's connections prepared on the
-// dropped tables would fail on the new ones. It also creates the tables of the agents'
-// trading again in the schemas that this reset or an earlier one that broke off left bare;
-// otherwise they are the core's alone.
-func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction, bare []tradingSchema) error {
+// dropped tables would fail on the new ones. It also creates the tables of the core
+// again in the schemas that this reset or an earlier one that broke off left bare;
+// otherwise the core creates its own.
+func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction, bare []coreSchema) error {
 	if action == demo.ResetAndLoad {
 		pool.Reset()
 	}
 	if err := errors.Join(ledgerpg.Migrate(ctx, pool), valuationpg.Migrate(ctx, pool), portfoliopg.Migrate(ctx, pool)); err != nil {
 		return fmt.Errorf("migrating: %w", err)
 	}
-	if err := migrateTrading(ctx, pool, bare); err != nil {
-		return fmt.Errorf("migrating the schemas of the agents' trading: %w", err)
+	if err := migrateCore(ctx, pool, bare); err != nil {
+		return fmt.Errorf("migrating the core's schemas: %w", err)
 	}
 	return nil
 }

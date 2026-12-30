@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff5aff09802b
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:38:36.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06fdc3da02ea
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:38:37.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47717fc0febd

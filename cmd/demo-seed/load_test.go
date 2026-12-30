@@ -85,7 +85,7 @@ func testConfig(t *testing.T, today string, reset bool) *config {
 	if err != nil {
 		t.Fatalf("ParseDate: %v", err)
 	}
-	return &config{Seed: defaultSeed, Today: d, Reset: reset, Offline: true, FXSource: defaultFXSource, Wait: 2 * time.Minute}
+	return &config{Seed: defaultSeed, Today: d, Reset: reset, Offline: true, FXSource: defaultFXSource, Wait: 2 * time.Minute, Version: demo.Version}
 }
 
 // quiet discards the loader's logs.
@@ -125,23 +125,62 @@ func TestLoadEndToEnd(t *testing.T) {
 	if again := count(t, pool, "SELECT count(*) FROM ledger.transaction_versions"); again != versions {
 		t.Errorf("loading a later day without --reset-demo: %d transaction versions, want %d unchanged", again, versions)
 	}
-	next.Reset, next.Loader = true, "build-1"
+	next.Reset = true
 	if err := load(t.Context(), pool, next, quiet()); err != nil {
 		t.Fatalf("loading another day with --reset-demo: %v", err)
 	}
 	checkLoaded(t, pool, next.Today)
 
-	// A deploy of another build of the loader reseeds the demo on its own
-	// (D-161): no --reset-demo, and the data is that build's.
+	// A deploy of another version of the dataset reseeds the demo on its own
+	// (D-161): no --reset-demo, and the data is that version's.
 	rebuilt := testConfig(t, "2026-10-30", false)
-	rebuilt.Loader = "build-2"
+	rebuilt.Version = "another"
 	if err := load(t.Context(), pool, rebuilt, quiet()); err != nil {
-		t.Fatalf("loading with another build of the loader: %v", err)
+		t.Fatalf("loading another version: %v", err)
 	}
 	checkLoaded(t, pool, rebuilt.Today)
-	if got := count(t, pool, "SELECT count(*) FROM demo.marker WHERE loader = 'build-2' AND loaded_on = '2026-10-30'"); got != 1 {
-		t.Errorf("the demo marker names build-2 on 2026-10-30 %d times, want once", got)
+	if got := count(t, pool, "SELECT count(*) FROM demo.marker WHERE loader = 'another' AND loaded_on = '2026-10-30'"); got != 1 {
+		t.Errorf("the demo marker names the version on 2026-10-30 %d times, want once", got)
 	}
+}
+
+// TestAHistoryStartsFromAFreshLoad checks what the marker says of the agent's history. A load that a
+// history follows says that it isn't complete, and the next such load empties the demo and loads it
+// again, as after a history that broke off; once it is complete, a load leaves the demo alone. A load
+// that no history follows says nothing of one, and leaves an incomplete one alone.
+func TestAHistoryStartsFromAFreshLoad(t *testing.T) {
+	t.Parallel()
+	pool := emptyPool(t)
+	cfg := testConfig(t, "2026-10-28", false)
+	const (
+		unsaid = "SELECT count(*) FROM demo.marker WHERE history_complete IS NULL"
+		owed   = "SELECT count(*) FROM demo.marker WHERE NOT history_complete"
+		halves = "SELECT count(*) FROM pg_tables WHERE tablename = 'half_a_history'"
+	)
+	step := func(history bool, says string, wantLeft int64) {
+		t.Helper()
+		cfg.History = history
+		beginLoad(t, pool, cfg, false)
+		if n := count(t, pool, says); n != 1 {
+			t.Errorf("with a history to follow %t: no marker of %q", history, says)
+		}
+		if n := count(t, pool, halves); n != wantLeft {
+			t.Errorf("with a history to follow %t: %d of the earlier history's tables are left, want %d", history, n, wantLeft)
+		}
+	}
+	adminSQL := func(sql string) {
+		t.Helper()
+		if _, err := pool.Exec(t.Context(), sql); err != nil {
+			t.Fatalf("%s: %v", sql, err)
+		}
+	}
+	step(false, unsaid, 0)
+	step(true, owed, 0)
+	adminSQL("CREATE TABLE ledger.half_a_history ()")
+	step(false, owed, 1)
+	step(true, owed, 0)
+	adminSQL("CREATE TABLE ledger.half_a_history (); UPDATE demo.marker SET history_complete = true")
+	step(true, "SELECT count(*) FROM demo.marker WHERE history_complete", 1)
 }
 
 // checkLoaded checks that every demo account has holdings, but the one kept for
@@ -217,7 +256,7 @@ func checkValued(t *testing.T, vstore *valuationpg.Store, account ledger.Account
 // another day records again the inputs of the dataset the database holds: a
 // demo an older loader filled, here one without cross-check prices and with FX
 // rates only from go-live, gets them, and its revaluations are enqueued for the
-// core. A later day of the same seed and build also adds the prices since, and
+// core. A later day of the same seed and version also adds the prices since, and
 // succeeds; any other dataset is refused, and adds no price.
 func TestLoadTopsUpADemoLoadedEarlier(t *testing.T) {
 	t.Parallel()

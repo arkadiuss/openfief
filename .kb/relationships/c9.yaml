@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4523905cd3d6
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-load-test-testahistorystartsfromafreshload
+    to: TEST-demo-seed-history
+    created_at: 2026-12-30T14:42:12.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5380a0446839
