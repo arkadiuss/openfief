@@ -131,6 +131,7 @@ func TestFeeRuleOrderFee(t *testing.T) {
 		want                         string
 	}{
 		"a rate above the minimum":         {"0.0038", "5", "PLN", "0", "2000", "PLN", false, "7.60"},
+		"it isn't rounded":                 {"0.0029", "1", "PLN", "0", "1000.10", "PLN", false, "2.90029"},
 		"the minimum":                      {"0.0038", "5", "PLN", "0.001", "1000", "PLN", false, "5"},
 		"foreign, with its minimum in USD": {"0.0029", "1", "USD", "0.005", "100", "USD", true, "1.50"},
 		"nothing is charged":               {"0", "0", "", "0", "1000", "USD", true, "0"},

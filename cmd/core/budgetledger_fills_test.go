@@ -409,6 +409,49 @@ func TestFillIsBookedWithItsFeeUnchecked(t *testing.T) {
 	f.get(t, "fief-1")
 }
 
+// TestFillWaitsWhileItsFiefIsUnread checks that a fill isn't booked while nobody can read whose fees
+// its fief pays, as its owner's rule may tell them (D-291): nothing changes, and it is booked the next
+// time, by the schedule.
+func TestFillWaitsWhileItsFiefIsUnread(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	fill := f.fillOf(t, "exec-1", 1)
+	f.sources.down = "fief"
+	if _, err := f.fill(t, i, fill); !errors.Is(err, executionapp.ErrFiefUnread) {
+		t.Errorf("filling while the fief can't be read = %v, want ErrFiefUnread", err)
+	}
+	if n, state := one[int](t, f, "SELECT count(*) FROM fiefs.booking WHERE execution_id = 'exec-1'"), f.get(t, "fief-1").Fief.State; n != 0 || state != fiefs.StateActive {
+		t.Errorf("%d bookings and the fief is %s, want none and active", n, state)
+	}
+	f.sources.down = ""
+	booked, err := f.fill(t, i, fill)
+	noErr(t, "filling again", err)
+	if booked.Fief != fiefs.StateActive || len(booked.Booking.Breaches) != 0 {
+		t.Errorf("the fief is %s with breaches %v, want it active with none", booked.Fief, booked.Booking.Breaches)
+	}
+}
+
+// TestFillOfAFiefThatIsGoneIsKept checks that a fill whose fief's account can't be read for good, as
+// when its row is gone, isn't tried again in silence: it is kept, and the owner is told of it as of any
+// fill that can't be booked.
+func TestFillOfAFiefThatIsGoneIsKept(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.sources.down = "fief gone"
+	booked, err := f.fill(t, i, f.fillOf(t, "exec-1", 1))
+	noErr(t, "filling", err)
+	if booked.Unbooked != executionapp.WhyUnreadable {
+		t.Fatalf("the fill is kept as %q, want it kept as unreadable", booked.Unbooked)
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM execution.unbooked_fill WHERE execution_id = 'exec-1'"); n != 1 {
+		t.Errorf("%d fills are kept, want 1", n)
+	}
+}
+
 // TestAccountsKeepTheirOwnExecutionIDs checks that fills with one execution ID on
 // two accounts are both booked, a repeat of each is found, and the ID is still
 // taken for another order of either account.

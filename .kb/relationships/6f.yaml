@@ -1840,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40d17990b2c2
+  - type: implements
+    from: SYM-m1-cmd-core-fiefconnections-fieffees-fees
+    to: REQ-execution-fill-waits-for-its-fief
+    created_at: 2026-12-30T17:03:13.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc67dddae187

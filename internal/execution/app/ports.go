@@ -59,6 +59,9 @@ var (
 	// ErrOwnersFees reports that the fees of a fief come from the rule its owner set on the
 	// account, and that it can't be read or gives none (D-291). Sources.Fees fails with it.
 	ErrOwnersFees = errors.New("the owner's fee rule can't be used now")
+	// ErrFiefUnread reports that the fief itself can't be read, so nobody can say whose fees are its
+	// own. Sources.Fees fails with it.
+	ErrFiefUnread = errors.New("the fief can't be read now")
 	// ErrRateLimited reports an intent that wasn't taken because its agent sent as many as
 	// its rules allow, and an earlier one was rejected for that already (Attempts).
 	ErrRateLimited = errors.New("the agent sent as many intents as its rules allow")
@@ -443,7 +446,8 @@ type Sources interface {
 	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
 	// Fees returns the fee schedule of the fief's broker, or on an account without a trading
 	// connection the owner's own rule, which says so (fiefs.OwnersRule). It fails with
-	// ErrOwnersFees when it is that rule that can't be used.
+	// ErrOwnersFees when it is that rule that can't be used, and with ErrFiefUnread when it can't
+	// read which account the fief is on.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
 	// ThesisVersions returns the numbers of the versions of its thesis that the fief follows or
 	// followed (D-301).

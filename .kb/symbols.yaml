@@ -266116,6 +266116,8 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
+      - type: implements
+        target: REQ-execution-fill-waits-for-its-fief
   - id: SYM-m1-execution-app-orders-nofees
     title: noFees
     status: active
@@ -345957,6 +345959,8 @@ symbols:
         target: TEST-core-fief-connections
       - type: implements
         target: REQ-core-fief-account-money
+      - type: implements
+        target: REQ-execution-fill-waits-for-its-fief
   - id: SYM-m1-execution-app-simbroker-fee-flatfee
     title: FlatFee
     status: active
@@ -401388,3 +401392,45 @@ symbols:
         target: TEST-views-sale-service
       - type: implements
         target: REQ-ui-owner-sales
+  - id: SYM-feerule-jurisdiction-fee-feerule-charge
+    title: FeeRule.charge
+    status: active
+    sourceFile: internal/jurisdiction/fee.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-247 in section 4 of docs/DESIGN.md, with the review of the owner's fee rule as the coordinator session relayed it, 2026-12-30
+      recorded_at: 2026-12-30T16:48:13.312Z
+    relationships:
+      - type: covered_by
+        target: TEST-jurisdiction-fee
+      - type: covered_by
+        target: TEST-jurisdiction-order-fee
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+      - type: implements
+        target: REQ-jurisdiction-fee-rule-sale-cost
+  - id: SYM-feerule-cmd-core-budgetledger-fills-test-testfillwaitswhileitsfiefisunread
+    title: TestFillWaitsWhileItsFiefIsUnread
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-247 in section 4 of docs/DESIGN.md, with the review of the owner's fee rule as the coordinator session relayed it, 2026-12-30
+      recorded_at: 2026-12-30T16:48:30.023Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-feerule-cmd-core-budgetledger-fills-test-testfillofafiefthatisgoneiskept
+    title: TestFillOfAFiefThatIsGoneIsKept
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-247 in section 4 of docs/DESIGN.md, with the review of the owner's fee rule as the coordinator session relayed it, 2026-12-30
+      recorded_at: 2026-12-30T16:48:47.023Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger

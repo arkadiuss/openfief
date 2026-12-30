@@ -254,6 +254,9 @@ func (s *ledgerSources) Symbols(_ context.Context, isin ledger.ISIN) ([]string, 
 }
 
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	if why := map[string]error{"fief": errSourceDown, "fief gone": fiefsapp.ErrUnknownFief}[s.down]; why != nil {
+		return nil, fmt.Errorf("%w: %w", executionapp.ErrFiefUnread, why)
+	}
 	if _, ok := s.schedule.(fiefs.OwnersRule); ok && s.down == "fees" {
 		return nil, fmt.Errorf("%w: %w", executionapp.ErrOwnersFees, errSourceDown)
 	}

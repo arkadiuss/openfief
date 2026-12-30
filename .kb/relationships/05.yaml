@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3abcc0d7cfc1
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-feesornone
+    to: REQ-execution-fill-waits-for-its-fief
+    created_at: 2026-12-30T17:03:00.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad5d93ba3b9
