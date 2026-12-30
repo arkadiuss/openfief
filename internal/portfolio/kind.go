@@ -1,25 +1,38 @@
 package portfolio
 
 import (
-	"errors"
 	"fmt"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidKind reports a sleeve kind without a well-formed key, a name or
 // a known default role.
-var ErrInvalidKind = errors.New("invalid sleeve kind")
+var ErrInvalidKind error = &kernel.RefusalError{
+	Text:   "invalid sleeve kind",
+	Public: "The sleeve kind needs a name and a role, so nothing was saved.",
+}
 
 // ErrUnknownKind reports a sleeve whose kind is not among the stored kinds.
-var ErrUnknownKind = errors.New("unknown sleeve kind")
+var ErrUnknownKind error = &kernel.RefusalError{
+	Text:   "unknown sleeve kind",
+	Public: "This sleeve kind doesn't exist any more, so nothing was saved. Reload the page and choose another.",
+}
 
 // ErrKindRoleChange reports an attempt to change a stored kind's default
 // role. A kind can be renamed; its default role never changes.
-var ErrKindRoleChange = errors.New("a sleeve kind's default role cannot change")
+var ErrKindRoleChange error = &kernel.RefusalError{
+	Text:   "a sleeve kind's default role cannot change",
+	Public: "A sleeve kind's role can't be changed, so nothing was saved. Add another kind with the role you want.",
+}
 
 // ErrRoleOverride reports a sleeve whose role differs from its kind's
 // default role in a way the owner did not explicitly ask for.
-var ErrRoleOverride = errors.New("sleeve role does not match its kind")
+var ErrRoleOverride error = &kernel.RefusalError{
+	Text:   "sleeve role does not match its kind",
+	Public: "The sleeve's role doesn't match its kind, so nothing was saved. Choose the kind's role, or another kind.",
+}
 
 // maxKindKeyLen bounds a kind key, which appears in URLs and the read API.
 const maxKindKeyLen = 64

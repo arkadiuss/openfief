@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-owner-cash-difference-booked",
+  "sourceFile": "internal/views/ui/cashcheckpoints.go",
+  "symbol": "server.bookCashDifference",
+  "verdict": "keeps",
+  "note": "The booking call is unchanged; only the words before a refusal are gone.",
+  "statementHash": "sha256:4f88d47e1a802b363c9c8494224962ad8ce66a3d2482ea7640cfbc08aa691a3b",
+  "codeHash": "sha256:6514479cb191a0f48055827ae4abfdbba2c0f8f1b8daa945357e15a40bb25fcb",
+  "startLine": 135,
+  "endLine": 156,
+  "recordedAt": "2026-12-29T23:04:01.811Z"
+}

@@ -2,19 +2,25 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/valuation"
 )
 
 // Errors of the owner's checks, which the Owners port wraps.
 var (
 	// ErrNoSession reports a call without a valid session.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a session that is not the owner's, owner-scoped,
 	// on an allowed origin.
-	ErrNotOwner = errors.New("not the owner")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "not the owner",
+		Public: kernel.TextNotOwner,
+	}
 )
 
 // Owners checks that a session is the owner's (D-66, D-79); the identity

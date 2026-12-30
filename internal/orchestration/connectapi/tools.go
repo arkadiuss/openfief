@@ -222,27 +222,28 @@ var errNoRefusal = errors.New("the answer to an intent names no refusal")
 
 // What an agent reads in an error: fixed texts.
 var (
-	errMayNot      = errors.New("the caller may not do that")
-	errNotNow      = errors.New("the agent may not call now")
-	errMalformed   = errors.New("the request is malformed")
-	errNoIntent    = errors.New("no such intent")
-	errNotServed   = errors.New("this core runs without agent trading")
-	errTooMany     = errors.New("too many calls")
-	errUnavailable = errors.New("that can't be checked now")
+	errNoToken     = kernel.PublicText("the caller has no valid token")
+	errMayNot      = kernel.PublicText("the caller may not do that")
+	errNotNow      = kernel.PublicText("the agent may not call now")
+	errMalformed   = kernel.PublicText("the request is malformed")
+	errNoIntent    = kernel.PublicText("no such intent")
+	errNotServed   = kernel.PublicText("this core runs without agent trading")
+	errTooMany     = kernel.PublicText("too many calls")
+	errUnavailable = kernel.PublicText("that can't be checked now")
 )
 
 // verify returns who the bearer token of the header proves.
 func (s *toolsService) verify(ctx context.Context, header string) (agenttools.Caller, *connect.Error) {
 	const prefix = "bearer "
 	if len(header) <= len(prefix) || !strings.EqualFold(header[:len(prefix)], prefix) {
-		return agenttools.Caller{}, connect.NewError(connect.CodeUnauthenticated, ErrNotAuthenticated)
+		return agenttools.Caller{}, connect.NewError(connect.CodeUnauthenticated, errNoToken)
 	}
 	c, err := s.agents.VerifyAgent(ctx, strings.TrimSpace(header[len(prefix):]))
 	switch {
 	case err == nil:
 		return c, nil
 	case errors.Is(err, ErrNotAuthenticated):
-		return agenttools.Caller{}, connect.NewError(connect.CodeUnauthenticated, ErrNotAuthenticated)
+		return agenttools.Caller{}, connect.NewError(connect.CodeUnauthenticated, errNoToken)
 	case errors.Is(err, ErrNotAnAgent):
 		return agenttools.Caller{}, connect.NewError(connect.CodePermissionDenied, errMayNot)
 	}
@@ -266,7 +267,7 @@ func (s *toolsService) answer(ctx context.Context, err error) *connect.Error {
 	for _, c := range []struct {
 		is   error
 		code connect.Code
-		text error
+		text kernel.PublicText
 	}{
 		{agenttools.ErrMayNot, connect.CodePermissionDenied, errMayNot},
 		{agenttools.ErrMalformed, connect.CodeInvalidArgument, errMalformed},

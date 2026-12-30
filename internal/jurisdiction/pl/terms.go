@@ -1,7 +1,6 @@
 package pl
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -10,11 +9,17 @@ import (
 
 // ErrInvalidTerms reports series terms that cannot be used, such as a
 // negative or non-PLN early-redemption fee.
-var ErrInvalidTerms = errors.New("invalid series terms")
+var ErrInvalidTerms error = &kernel.RefusalError{
+	Text:   "invalid series terms",
+	Public: "The bond's terms can't be right, so nothing was saved. The first-period rate and the early-redemption fee can't be below zero, and the fee is in PLN.",
+}
 
 // ErrNotPolishISIN reports bond series terms for an instrument whose ISIN
 // isn't Polish: Polish retail treasury bonds have a PL ISIN (D-179).
-var ErrNotPolishISIN = errors.New("bond series terms need a Polish (PL) ISIN")
+var ErrNotPolishISIN error = &kernel.RefusalError{
+	Text:   "bond series terms need a Polish (PL) ISIN",
+	Public: "Only a Polish bond, with an ISIN that starts with PL, has series terms, so nothing was saved. Check the ISIN.",
+}
 
 // polishISINPrefix is the country code a Polish ISIN starts with.
 const polishISINPrefix = "PL"

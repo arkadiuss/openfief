@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"errors"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/portfolio"
@@ -14,10 +13,16 @@ import (
 var (
 	// ErrNoSession reports a session token that is missing, unknown,
 	// expired or revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin
 	// the core does not serve the owner on.
-	ErrNotOwner = errors.New("only the owner may do this")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may do this",
+		Public: kernel.TextNotOwner,
+	}
 )
 
 // ModelStore keeps the model portfolio. *portfolio/postgres.Store

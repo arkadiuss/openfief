@@ -1686,3 +1686,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c1279edaa8d
+  - type: implements
+    from: SYM-public-text-ingest-listing-tradingcurrencychoiceerror-publictext
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:44:03.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f05f708303e5
+  - type: covered_by
+    from: SYM-public-text-ingest-listing-tradingcurrencychoiceerror-publictext
+    to: TEST-ingest-listing
+    created_at: 2026-12-29T22:44:03.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b82d9498f01
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-buriedreasons
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:37:54.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55ed62079d91
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-buriedreasons
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:37:54.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de93740d3088
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-eachdecl
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:38:10.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a52a29c4f7c
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-eachdecl
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:38:11.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6f70bd1d9d4

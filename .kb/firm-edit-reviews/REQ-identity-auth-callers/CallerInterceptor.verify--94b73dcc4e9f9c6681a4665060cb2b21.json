@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-auth-callers",
+  "sourceFile": "internal/identity/connectapi/handler.go",
+  "symbol": "CallerInterceptor.verify",
+  "verdict": "keeps",
+  "note": "The same check refuses the same callers with the same codes.",
+  "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
+  "codeHash": "sha256:d8a1756cb78c2edb92ebee536c959c446ee4e4d6f189b4e34409fb3756668329",
+  "startLine": 121,
+  "endLine": 135,
+  "recordedAt": "2026-12-29T23:03:46.325Z"
+}

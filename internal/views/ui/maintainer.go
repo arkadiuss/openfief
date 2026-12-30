@@ -200,7 +200,7 @@ func (s *server) askMaintainer(w http.ResponseWriter, r *http.Request, sess sess
 		return
 	}
 	if status, refused := refusalStatus(connect.CodeOf(err)); refused && connect.CodeOf(err) != connect.CodePermissionDenied {
-		s.renderModel(w, r, sess, status, "", "The core refused this: "+connectMessage(err))
+		s.renderModel(w, r, sess, status, "", connectMessage(err))
 		return
 	}
 	s.coreFailed(w, r, "AskMaintainer", err)

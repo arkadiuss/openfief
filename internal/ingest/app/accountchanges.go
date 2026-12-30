@@ -2,24 +2,30 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/ingest"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // ErrBrokerAccountHasTransactions reports a broker account whose account
 // holds transactions from its connector instance, so it can't be remapped
 // (D-120).
-var ErrBrokerAccountHasTransactions = errors.New("the account holds transactions from the broker account")
+var ErrBrokerAccountHasTransactions error = &kernel.RefusalError{
+	Text:   "the account holds transactions from the broker account",
+	Public: "The account already has transactions from this broker account, so it can't be moved. They would stay behind in the old account.",
+}
 
 // ErrAccountHadFief reports an account an approved fief named, which stays: what is
 // recorded of the fief, its thesis among it, would show under an account made later with
 // the same ID, to those who may see that one.
-var ErrAccountHadFief = errors.New("a fief was approved for this account, so it can't be deleted: the fief's orders and its thesis stay on record under the account")
+var ErrAccountHadFief error = &kernel.RefusalError{
+	Text:   "a fief was approved for this account, so it can't be deleted: the fief's orders and its thesis stay on record under the account",
+	Public: "A fief was approved for this account, so it can't be deleted. The fief's orders and its thesis stay on record under the account.",
+}
 
 // AccountDeletions deletes an account that has no current transactions and tells
 // where an account's transactions come from (D-120); ledger/app.Ledger

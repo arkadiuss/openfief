@@ -1476,3 +1476,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-330e4ea34b0f
+  - type: implements
+    from: SYM-public-text-kernel-refusal-publictext-publictext
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:25:19.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c75ab75447e
+  - type: covered_by
+    from: SYM-public-text-kernel-refusal-publictext-publictext
+    to: TEST-kernel-refusal
+    created_at: 2026-12-29T22:25:19.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d005d43068d
+  - type: executable_for
+    from: SYM-public-text-ingest-connectapi-accountfief-test-heldaccount-deleteaccount
+    to: TEST-ingest-connectapi-account-deletion
+    created_at: 2026-12-29T22:30:03.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-481e3a250e48

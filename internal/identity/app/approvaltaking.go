@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 const (
@@ -30,7 +31,10 @@ var (
 	// ErrTakerPanicked reports one that panicked.
 	ErrTakerPanicked = errors.New("the approval's taker panicked")
 	// ErrTakerTimeout reports one that did not return in its time.
-	ErrTakerTimeout = errors.New("the approval was not taken in time")
+	ErrTakerTimeout error = &kernel.RefusalError{
+		Text:   "the approval was not taken in time",
+		Public: "The approval wasn't used in time, so nothing was changed. Try again in a moment.",
+	}
 )
 
 // errVerdictNotTaken rolls back what a taker did before it said "not taken".

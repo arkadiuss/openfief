@@ -1644,3 +1644,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f17d7cd9de10
+  - type: implements
+    from: SYM-public-text-ingest-connectapi-syncs-retrycode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:34:18.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-352c57c40660
+  - type: covered_by
+    from: SYM-public-text-ingest-connectapi-syncs-retrycode
+    to: TEST-ingest-connectapi-syncs
+    created_at: 2026-12-29T22:34:18.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b09ac9fb925
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-findsentinels
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:38:43.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ce89ce2669f
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-findsentinels
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:38:43.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6f311373fa0

@@ -259,6 +259,30 @@ func TestLeftovers(t *testing.T) {
 	if diff := cmp.Diff(want, ghostfolio.Leftovers(instance, existing, &desired)); diff != "" {
 		t.Errorf("Leftovers (-want +got):\n%s", diff)
 	}
+	if got := ghostfolio.Leftovers(instance, existing, &ghostfolio.Desired{}); got != nil {
+		t.Errorf("Leftovers while the record lists no account = %v, want none", got)
+	}
+}
+
+// TestSyncKeepsEverythingWithoutAccounts checks that a sync empties nothing
+// while the record lists no account, as it does for a view installed again
+// whose grants ended.
+func TestSyncKeepsEverythingWithoutAccounts(t *testing.T) {
+	t.Parallel()
+	record := syntheticRecord()
+	const id = "synthetic-bonds"
+	record.accounts[0].Id = id
+	record.transactions[id], record.valuations[id], record.through[id] = record.transactions[bondAccount], record.valuations[bondAccount], record.through[bondAccount]
+	g := &fakeGhostfolio{ghostfolioModel: newModel()}
+	s := ghostfolio.NewSyncer(record, g, instance, nil)
+	if _, err := s.Sync(t.Context()); err != nil {
+		t.Fatalf("first Sync: %v", err)
+	}
+	held := len(g.activities)
+	record.accounts = nil
+	if got, err := s.Sync(t.Context()); err != nil || !cmp.Equal(ghostfolio.Report{}, got) || len(g.activities) != held {
+		t.Errorf("Sync without accounts = %+v, %v with %d activities left; want no change to the %d", got, err, len(g.activities), held)
+	}
 }
 
 // TestSyncRefuses checks the syncs that change nothing: with the

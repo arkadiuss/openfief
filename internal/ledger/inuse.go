@@ -1,16 +1,20 @@
 package ledger
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrAccountHasTransactions reports an account with current transactions,
 // which therefore can't be deleted (D-120).
-var ErrAccountHasTransactions = errors.New("the account holds transactions")
+var ErrAccountHasTransactions error = &kernel.RefusalError{
+	Text:   "the account holds transactions",
+	Public: "This account still has transactions, so it can't be deleted. If they are bond lots entered by mistake, delete the lots first.",
+}
 
 // AccountInUseError is ErrAccountHasTransactions of one account, with how
 // many current transactions it has.
@@ -22,6 +26,14 @@ type AccountInUseError struct {
 // Error names the account and the number of transactions.
 func (e *AccountInUseError) Error() string {
 	return fmt.Sprintf("account %s: %v: %d", e.Account, ErrAccountHasTransactions, e.Transactions)
+}
+
+// PublicText says how many transactions keep the account, and what to do.
+func (e *AccountInUseError) PublicText() kernel.PublicText {
+	if e.Transactions == 1 {
+		return "This account still has 1 transaction, so it can't be deleted. If it's a bond lot entered by mistake, delete the lot first."
+	}
+	return kernel.PublicText(fmt.Sprintf("This account still has %d transactions, so it can't be deleted. If they are bond lots entered by mistake, delete the lots first.", e.Transactions))
 }
 
 // Unwrap returns ErrAccountHasTransactions.

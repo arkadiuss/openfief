@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4545e373682f
+  - type: implements
+    from: SYM-public-text-kernel-refusal-tolderror-error
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:26:08.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943c3856383d
+  - type: covered_by
+    from: SYM-public-text-kernel-refusal-tolderror-error
+    to: TEST-kernel-refusal
+    created_at: 2026-12-29T22:26:08.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9de92156142

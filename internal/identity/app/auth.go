@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Error classes of the auth use cases. Every error they return wraps one of
@@ -18,40 +19,80 @@ import (
 var (
 	// ErrInvalidSession reports a session token that is malformed, unknown,
 	// not matching, revoked, expired or from another host: log in again.
-	ErrInvalidSession = errors.New("invalid session")
+	ErrInvalidSession error = &kernel.RefusalError{
+		Text:   "invalid session",
+		Public: "Your session has ended, so nothing was changed. Sign in again.",
+	}
 	// ErrForbidden reports a request that is understood but not allowed: an
 	// origin off the allow-list, a session without the scope, an invalid
 	// enrollment code, or demo sessions while they are off.
-	ErrForbidden = errors.New("forbidden")
+	ErrForbidden error = &kernel.RefusalError{
+		Text:   "forbidden",
+		Public: "You may not do this, so nothing was changed. Sign in as the owner.",
+	}
+	// ErrEnrollmentLink reports, with ErrForbidden, an enrollment link that can't
+	// be used: malformed, unknown, used, cancelled, expired or of another origin.
+	// Its text doesn't say which.
+	ErrEnrollmentLink error = &kernel.RefusalError{
+		Text:   "enrollment link not usable",
+		Public: "This link can't be used: it was used already, has expired or is for another address. Ask for a new one, or make one on the command line if you are setting OpenFief up.",
+	}
 	// ErrAuthenticationFailed reports a login whose assertion does not
 	// verify, names an unknown passkey or a passkey of another host, or
 	// whose signature counter went backwards.
-	ErrAuthenticationFailed = errors.New("authentication failed")
+	ErrAuthenticationFailed error = &kernel.RefusalError{
+		Text:   "authentication failed",
+		Public: "You weren't signed in. Try again, with a passkey made on this host.",
+	}
 	// ErrRegistrationFailed reports a new credential that does not verify.
-	ErrRegistrationFailed = errors.New("registration failed")
+	ErrRegistrationFailed error = &kernel.RefusalError{
+		Text:   "registration failed",
+		Public: "The passkey wasn't added. Start again, and use a new link if you came by one.",
+	}
 	// ErrCeremony reports a ceremony that is unknown, used, expired, or
 	// finished as another kind or on another origin: begin again.
-	ErrCeremony = errors.New("ceremony not usable")
+	ErrCeremony error = &kernel.RefusalError{
+		Text:   "ceremony not usable",
+		Public: "This was started too long ago or used already, so nothing was changed. Start again.",
+	}
 	// ErrInvalidRequest reports a bad argument, such as a token name or a
 	// lifetime out of range.
-	ErrInvalidRequest = errors.New("invalid request")
+	ErrInvalidRequest error = &kernel.RefusalError{
+		Text:   "invalid request",
+		Public: "Something in the form is missing or can't be right, so nothing was changed. Check it and try again.",
+	}
 	// ErrNotFound reports a passkey or script token that does not exist.
-	ErrNotFound = errors.New("not found")
+	ErrNotFound error = &kernel.RefusalError{
+		Text:   "not found",
+		Public: "This doesn't exist any more, so nothing was changed. Reload the page.",
+	}
 	// ErrPasskeyCheckRequired reports an action D-183 protects, asked in a
 	// session without a passkey check in the last five minutes: the owner
 	// confirms with their passkey (BeginPasskeyCheck, FinishPasskeyCheck)
 	// and asks again.
-	ErrPasskeyCheckRequired = errors.New("passkey check required")
+	ErrPasskeyCheckRequired error = &kernel.RefusalError{
+		Text:   "passkey check required",
+		Public: "This needs your passkey again, so nothing was changed yet. Confirm with your passkey and try again.",
+	}
 	// ErrSignatureRequired reports an owner's passkey or an enrollment link
 	// asked for with a session alone, as a UI from before D-183's signature
 	// does. That page shows the owner this text, so it says what to do.
-	ErrSignatureRequired = errors.New("adding a passkey or making an enrollment link now needs a signature by a passkey you already have: update the OpenFief UI, then try again")
+	ErrSignatureRequired error = &kernel.RefusalError{
+		Text:   "adding a passkey or making an enrollment link now needs a signature by a passkey you already have: update the OpenFief UI, then try again",
+		Public: "This needs a signature by a passkey you already have, so nothing was added. Update the OpenFief UI, then try again.",
+	}
 	// ErrNoPasskeyHere reports something to sign on a host where the owner has
 	// no passkey.
-	ErrNoPasskeyHere = errors.New("you have no passkey on this host to confirm with: open OpenFief on a host where you have one, or use the command line's one-time link")
+	ErrNoPasskeyHere error = &kernel.RefusalError{
+		Text:   "you have no passkey on this host to confirm with: open OpenFief on a host where you have one, or use the command line's one-time link",
+		Public: "You have no passkey on this host to confirm with, so nothing was added. Open OpenFief on a host where you have one, or use the command line's one-time link.",
+	}
 	// ErrSignatureRefused reports a signature that does not verify, or not for
 	// exactly this passkey or link: nothing was added, begin again.
-	ErrSignatureRefused = errors.New("your passkey did not confirm this: nothing was added or issued, start again")
+	ErrSignatureRefused error = &kernel.RefusalError{
+		Text:   "your passkey did not confirm this: nothing was added or issued, start again",
+		Public: "Your passkey did not confirm this, so nothing was added or issued. Start again.",
+	}
 )
 
 // AuthConfig is what the auth use cases are configured with.

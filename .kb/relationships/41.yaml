@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96c7eee9d43d
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-sentinels-reasons
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:39:46.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a8deeb5fa96
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-sentinels-reasons
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:39:46.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2abca75f06

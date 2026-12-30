@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-inbox-settle-in-place",
+  "sourceFile": "internal/views/ui/inbox.go",
+  "symbol": "server.afterInboxForm",
+  "verdict": "keeps",
+  "note": "A refusal still renders the Inbox itself; only the words before it are gone.",
+  "statementHash": "sha256:bf52da5cb3287fccc22634bfb55a67077dbfc47b6d8a8673393a96a21da95b21",
+  "codeHash": "sha256:654885288c3c6db18673e70c429b8dbda2bf1619dbbc5d8f9a86719df0cd00cf",
+  "startLine": 762,
+  "endLine": 773,
+  "recordedAt": "2026-12-29T23:04:08.350Z"
+}

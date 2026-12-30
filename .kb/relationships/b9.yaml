@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c99ead1baac6
+  - type: constrains
+    from: REQ-views-ghostfolio-no-accounts-empties-nothing
+    to: FACT-SUBJECT-VIEWS-GHOSTFOLIO-EMPTY-RECORD
+    created_at: 2026-12-29T23:31:49.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3355576ba9
+  - type: specified_by
+    from: REQ-views-ghostfolio-no-accounts-empties-nothing
+    to: SCEN-views-ghostfolio-no-accounts-empties-nothing
+    created_at: 2026-12-29T23:31:50.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43e5cedbbf06

@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-171ead4ee438
+  - type: implements
+    from: SYM-public-text-ledger-inuse-accountinuseerror-publictext
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:43:42.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e40519b9d369
+  - type: covered_by
+    from: SYM-public-text-ledger-inuse-accountinuseerror-publictext
+    to: TEST-ingest-connectapi-account-deletion
+    created_at: 2026-12-29T22:43:43.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be7b9452aeec

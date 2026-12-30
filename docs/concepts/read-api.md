@@ -139,7 +139,7 @@ The handler parses each request field: dates with `kernel.ParseDate`, the page t
 
 ### Errors, logs and headers
 
-Errors never carry their own text to the client, because it can quote an account ID, an amount or what was asked. `toConnectError` maps them to Connect codes with fixed texts, and Vanguard turns the codes into HTTP statuses for REST:
+Errors never carry their own text to the client, because it can quote an account ID, an amount or what was asked. `toConnectError` maps them to Connect codes with fixed texts (each a [`kernel.PublicText`](kernel.md#what-the-owner-reads-of-an-error), worded for a program rather than a page), and Vanguard turns the codes into HTTP statuses for REST:
 
 | Cause | Code | REST | Client sees |
 |---|---|---|---|

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-demo-owner-changes-after-load",
+  "sourceFile": "cmd/core/onboarding.go",
+  "symbol": "refuseWhileDemoLoads",
+  "verdict": "keeps",
+  "note": "Changes are refused while the demo loads, as before, with a clearer text.",
+  "statementHash": "sha256:b90a1d7d12465955e3123cb048e8deaa4be0d0e5e3d749f91742e725807d8510",
+  "codeHash": "sha256:c2dd18501538d8a3953b61c052d0db78955266fe12877044f5c4332859db801e",
+  "startLine": 91,
+  "endLine": 109,
+  "recordedAt": "2026-12-29T23:03:43.365Z"
+}

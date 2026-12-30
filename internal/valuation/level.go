@@ -1,7 +1,6 @@
 package valuation
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -9,7 +8,10 @@ import (
 
 // ErrInvalidIndexLevel reports an index level without an index name of 1 to
 // MaxIndexNameLen characters, a date or a positive level.
-var ErrInvalidIndexLevel = errors.New("invalid index level")
+var ErrInvalidIndexLevel error = &kernel.RefusalError{
+	Text:   "invalid index level",
+	Public: "An index level is incomplete, so nothing was saved. It needs the index's name, a date and a level above zero.",
+}
 
 // MaxIndexNameLen bounds an index's name.
 const MaxIndexNameLen = 64

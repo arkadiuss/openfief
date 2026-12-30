@@ -1959,3 +1959,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aac645ebbaba
+  - type: implements
+    from: SYM-public-text-kernel-refusal-publictextor
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:41:13.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8a2bb11bf88
+  - type: covered_by
+    from: SYM-public-text-kernel-refusal-publictextor
+    to: TEST-kernel-refusal
+    created_at: 2026-12-29T22:41:14.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe0533d4711
+  - type: implements
+    from: SYM-public-text-valuation-connectapi-service-datacode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:42:41.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8232ca335ebb
+  - type: covered_by
+    from: SYM-public-text-valuation-connectapi-service-datacode
+    to: TEST-valuation-connectapi-logsafe
+    created_at: 2026-12-29T22:42:41.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56df52b80228
+  - type: covered_by
+    from: SYM-public-text-valuation-connectapi-service-datacode
+    to: TEST-core-market-data
+    created_at: 2026-12-29T22:51:25.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0283f567adcd

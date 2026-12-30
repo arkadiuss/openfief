@@ -5,7 +5,7 @@ covers:
   - internal/kernel/**
 ---
 
-The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`), which nothing that starts as one of OpenFief's secrets meets. It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
+The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`), which nothing that starts as one of OpenFief's secrets meets. It also holds what the owner reads of an error. It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
 
 ## Concepts
 
@@ -45,6 +45,7 @@ Each type is a small struct with unexported fields, so its contents can only be 
 | [money.go](../../internal/kernel/money.go) | `Money`, `NewMoney`, `ParseMoney`, `CurrencyMismatchError` |
 | [quantity.go](../../internal/kernel/quantity.go) | `Quantity`, `NewQuantity`, `ParseQuantity` |
 | [date.go](../../internal/kernel/date.go) | `Date`, `NewDate`, `ParseDate` |
+| [refusal.go](../../internal/kernel/refusal.go) | `PublicText`, `RefusalError`, `Refuse`, `PublicTextOf`, `PublicTextOr` |
 
 ```mermaid
 classDiagram
@@ -132,6 +133,26 @@ flowchart TD
 
 **Errors.** Parse failures wrap sentinel errors (`ErrInvalidDecimal`, `ErrInvalidCurrency`, `ErrInvalidDate`), so callers test them with `errors.Is`. Division by zero is `ErrDivisionByZero`. Nothing in the kernel panics.
 
+### What the owner reads of an error
+
+An error's own text is for the log and the code: each layer wraps the one below, so it grows into a chain such as "in one transaction with its audit entry: deleting it: ...". The owner reads a **public text** instead, a `PublicText` ([refusal.go](../../internal/kernel/refusal.go)): one or two plain sentences that say what wasn't done, why, and what to do next. "This account still has 3 transactions, so it can't be deleted. If they are bond lots entered by mistake, delete the lots first."
+
+- A sentinel error is a `RefusalError` with both texts, `Text` and `Public`. Both are constants and name no value.
+- `Refuse(ErrInvalidBondLot, public)` gives one case a text that knows more than its sentinel, such as which field is wrong. `errors.Is` and `errors.As` still find everything the error wraps.
+- An error type whose text holds a value, such as `ledger.AccountInUseError` with its count, has a `PublicText` method.
+
+`PublicTextOf(err)`, or `PublicTextOr(err, general)` with a general text of the caller's own, reads the text back: the outermost one that `Refuse` or a type gave, else that of the last sentinel in the chain, because an error names its category before its reason (`"%w: %w"`). An error nobody wrote a text for gives `TextFailed`, which says that something went wrong and that the log names it, never the error's own words.
+
+```mermaid
+flowchart LR
+  err["an error, wrapped by each layer"] --> code{"a refusal the service knows?"}
+  code -- yes --> pub["its Connect code and PublicTextOf(err)"]
+  code -- no --> failed["INTERNAL and TextFailed"]
+  err --> log["the log: LogSafe(err)"]
+```
+
+Every Connect service of the core for the owner answers that way, and the [read API](read-api.md#errors-logs-and-headers) with fixed texts of its own, and an [architecture test](../dev/code-organization.md#architecture-tests) lets it make a Connect error of nothing else. A public text names no broker account number, and not whether something exists to someone who may not see it: they get the answer for something that doesn't exist.
+
 ### Unavailable, not refused
 
 `ErrAuthzUnavailable` and `ErrAuditUnavailable` ([unavailable.go](../../internal/kernel/unavailable.go)) say that the authorization model or the audit log could not answer now, so a change was refused for want of an answer and not on its merits (D-164, D-211). A Connect adapter answers either as "unavailable, try again", and `kernel.Unavailable` returns the one an error wraps, so the adapters share one rule. An audit log is unavailable when its entry can't be enqueued in the outbox, in the transaction of the change ([Identity](identity.md#the-outbox)): the change is not made. Because the change's stores share that one transaction and connection, a statement of any of them that fails and is not handled inside a savepoint rolls the whole change back.
@@ -149,7 +170,7 @@ Each is a Go duration such as `90s`, and `0` turns it off. A parameter the conne
 
 ## Decisions
 
-- **GR-12**: `LogSafe(err, known...)` describes an error for a log line by the known errors in its chain, which the caller vouches name a rule and never a value, or else only by its innermost error's Go type. Every context's log sinks use it with their own known errors; the kernel trusts none by itself.
+- **GR-12**: `LogSafe(err, known...)` describes an error for a log line by the known errors in its chain, which the caller vouches name a rule and never a value, or else only by its innermost error's Go type. Every context's log sinks use it with their own known errors; the kernel trusts none by itself, but names a `RefusalError`, whose text is a constant.
 - **D-20**: amounts keep their original currency; money never converts.
 - **D-21**: end-of-day data, so dates carry no time of day.
 - **D-34**: the half-even mode the ledger's lot-cost split uses.
@@ -170,6 +191,8 @@ The kernel's tests are table tests in package `kernel_test`, so they use only it
 | Only three upper-case ASCII letters make a currency | `TestParseCurrency` in [currency_test.go](../../internal/kernel/currency_test.go) | REQ-kernel-currency-code, SCEN-kernel-currency-code, TEST-kernel-currency |
 | Money never mixes currencies, and every result keeps its currency | `TestMoneyNeverMixesCurrencies`, `TestMoneyKeepsOriginalCurrency`, `TestMoneyEqualNeedsSameCurrency` in [money_test.go](../../internal/kernel/money_test.go) | REQ-kernel-money-currency-mismatch, SCEN-kernel-money-mixed-currencies, TEST-kernel-money |
 | Dates reject impossible days and times, and day arithmetic survives leap days and daylight saving | `TestParseDate`, `TestNewDate`, `TestDateArithmetic`, `TestDateCompare`, `TestDateZeroValue` in [date_test.go](../../internal/kernel/date_test.go) | REQ-kernel-calendar-date, SCEN-kernel-calendar-date, TEST-kernel-date |
+| The owner reads the text written for the case, else the sentinel's, else the general one, never the chain; an error keeps its own text and chain; a log line names a sentinel by its fixed text | `TestPublicTextOf`, `TestRefuse`, `TestLogSafeNamesASentinelByItsFixedText` in [refusal_test.go](../../internal/kernel/refusal_test.go) | REQ-kernel-public-text, SCEN-kernel-public-text, TEST-kernel-refusal |
+| Every Connect error of the core is made of a public text | `TestRules`, `TestArchitecture` in [tools/archtest](../../tools/archtest/refusals.go) | REQ-tooling-archtest-public-texts, SCEN-tooling-archtest-public-texts |
 | Quantities are exact and may be fractional | `TestQuantityArithmetic`, `TestQuantityCompare`, `TestParseQuantity` in [quantity_test.go](../../internal/kernel/quantity_test.go) | TEST-kernel-quantity |
 
 Run them with `task test` (all unit tests), or `go test ./internal/kernel/...` for this package alone. The kernel has no database code, so `task test:pg` doesn't cover it. To trace a requirement, run `node_modules/.bin/kibi search "<question>"` from the repository root.

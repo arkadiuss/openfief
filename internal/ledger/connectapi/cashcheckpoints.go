@@ -18,7 +18,10 @@ import (
 
 // errMalformed reports a request whose date, currency or amount doesn't
 // parse.
-var errMalformed = errors.New("malformed cash checkpoint")
+var errMalformed error = &kernel.RefusalError{
+	Text:   "malformed cash checkpoint",
+	Public: "The balance isn't complete, so nothing was saved. Enter a date, an amount and a currency.",
+}
 
 // NewCashCheckpoints returns the CashCheckpointService's path and HTTP
 // handler over checkpoints (D-158, D-79), with callers in front of every
@@ -107,25 +110,36 @@ func dateAndCurrency(date, currency string) (kernel.Date, kernel.Currency, error
 	return on, c, nil
 }
 
-// fail maps err to its Connect error. A refusal carries its text, which
-// names the account, date and currency, so the owner can see why.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *checkpointService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, errMalformed), errors.Is(err, ledger.ErrInvalidAssertion):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, app.ErrUnknownAccount), errors.Is(err, app.ErrUnknownCheckpoint):
-		return connect.NewError(connect.CodeNotFound, err)
-	case errors.Is(err, ledger.ErrNoCashDifference):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
+	if code, refused := checkpointCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "cash checkpoint call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "cash checkpoint call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// checkpointCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func checkpointCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, kernel.ErrAuthzUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, errMalformed), errors.Is(err, ledger.ErrInvalidAssertion):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, app.ErrUnknownAccount), errors.Is(err, app.ErrUnknownCheckpoint):
+		return connect.CodeNotFound, true
+	case errors.Is(err, ledger.ErrNoCashDifference):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }

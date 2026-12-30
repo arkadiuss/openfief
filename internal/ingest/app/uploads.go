@@ -26,9 +26,15 @@ const sniffBytes = 512
 // Errors Uploads.Upload wraps for a file the owner may fix.
 var (
 	// ErrInvalidUpload reports an upload with an empty file.
-	ErrInvalidUpload = errors.New("invalid statement upload")
+	ErrInvalidUpload error = &kernel.RefusalError{
+		Text:   "invalid statement upload",
+		Public: "The upload has no statement OpenFief can read, so nothing was imported. Choose the file again.",
+	}
 	// ErrFileTooLarge reports a file over Uploads.MaxBytes.
-	ErrFileTooLarge = errors.New("the statement file is too large")
+	ErrFileTooLarge error = &kernel.RefusalError{
+		Text:   "the statement file is too large",
+		Public: "The statement file is too large, so nothing was imported. Export a shorter period and upload it in parts.",
+	}
 )
 
 // Uploads takes statement files the owner uploads for an account in the
@@ -332,7 +338,8 @@ func (u *Uploads) prepare(file NamedFile) (NamedFile, error) {
 		return NamedFile{}, fmt.Errorf("the first bytes: %w", err)
 	}
 	if n == 0 {
-		return NamedFile{}, fmt.Errorf("%w: the file is empty", ErrInvalidUpload)
+		return NamedFile{}, fmt.Errorf("%w: the file is empty", kernel.Refuse(ErrInvalidUpload,
+			"The file is empty, so nothing was imported. Export the statement again and upload it."))
 	}
 	head = head[:n]
 	out := NamedFile{

@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d9adc278018
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-eachfunc
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:38:27.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b589174a6e5
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-eachfunc
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:38:27.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b77e077ad57

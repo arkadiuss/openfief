@@ -705,7 +705,7 @@ func (s *server) afterModelsForm(w http.ResponseWriter, r *http.Request, sess se
 		return
 	}
 	if status, refused := refusalStatus(connect.CodeOf(err)); refused && connect.CodeOf(err) != connect.CodePermissionDenied {
-		s.renderModels(w, r, sess, status, "", "The core refused this: "+connectMessage(err))
+		s.renderModels(w, r, sess, status, "", connectMessage(err))
 		return
 	}
 	s.coreFailed(w, r, method, err)

@@ -17,7 +17,10 @@ import (
 )
 
 // errNoInstrument reports a request without an ISIN or a symbol.
-var errNoInstrument = errors.New("an instrument needs an ISIN and a symbol")
+var errNoInstrument error = &kernel.RefusalError{
+	Text:   "an instrument needs an ISIN and a symbol",
+	Public: "No instrument was named, so nothing was saved. Reload the page and try again.",
+}
 
 // NewPriceChecks returns the PriceCheckService's path and HTTP handler over
 // checks (D-110, D-112, D-79), with callers in front of every call to admit
@@ -79,22 +82,32 @@ func instrumentOf(isin, symbol string) (string, error) {
 	return isin + "/" + symbol, nil
 }
 
-// fail maps err to its Connect error: no session unauthenticated, not the
-// owner permission_denied, a broken rule invalid_argument with its text, an
-// unknown check not_found, anything else internal with nothing of it.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *priceChecks) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrInvalidInput):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, app.ErrUnknownPriceCheck):
-		return connect.NewError(connect.CodeNotFound, app.ErrUnknownPriceCheck)
+	if code, refused := priceCheckCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "price check call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "price check call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// priceCheckCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func priceCheckCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrInvalidInput):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, app.ErrUnknownPriceCheck):
+		return connect.CodeNotFound, true
+	}
+	return 0, false
 }

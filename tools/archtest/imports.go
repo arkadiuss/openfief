@@ -132,7 +132,7 @@ func Plugins(r *Repo) []Violation {
 			continue
 		}
 		for _, imp := range p.Imports {
-			if under(imp, "internal") || under(imp, "cmd") {
+			if under(imp, treeInternal) || under(imp, "cmd") {
 				out = append(out, Violation{RulePlugins, edge(p.Path, imp), "a plugin or the SDK imports only the SDK, never internal/ or cmd/"})
 			}
 		}

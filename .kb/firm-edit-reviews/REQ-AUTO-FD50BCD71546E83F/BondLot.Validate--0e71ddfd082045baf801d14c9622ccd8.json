@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-FD50BCD71546E83F",
+  "sourceFile": "internal/ingest/bondlot.go",
+  "symbol": "BondLot.Validate",
+  "verdict": "keeps",
+  "note": "The same conditions refuse a lot; each now has a sentence for the owner.",
+  "statementHash": "sha256:2222db90799dda5ea3e20b26d1105e5370efb88848a0c5fcfec65b253eb79c25",
+  "codeHash": "sha256:6f315c7d6fa5c6feb3c1953aed437462859b8f0eb293467cc299d43d74b94491",
+  "startLine": 139,
+  "endLine": 161,
+  "recordedAt": "2026-12-29T23:03:26.555Z"
+}

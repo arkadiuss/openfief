@@ -146,7 +146,7 @@ func NewClient(pool *pgxpool.Pool, store *Store, l Ledger, cfg *Config) (*river.
 	workers := river.NewWorkers()
 	eod := &EndOfDayWorker{store: store, recorder: app.NewInputRecorder(app.NewPlanner(l, l), store, cfg.Pack)}
 	if err := errors.Join(
-		river.AddWorkerSafely(workers, &RevalueWorker{store: store, revaluer: revaluer}),
+		river.AddWorkerSafely(workers, &RevalueWorker{store: store, revaluer: revaluer, accounts: l}),
 		river.AddWorkerSafely(workers, eod),
 	); err != nil {
 		return nil, fmt.Errorf("revaluation client: %w", err)
@@ -203,6 +203,7 @@ type RevalueWorker struct {
 
 	store    *Store
 	revaluer *app.Revaluer
+	accounts app.AccountLister
 }
 
 // Work revalues job's account. A failure reaches River as a *JobError,
@@ -224,12 +225,30 @@ func (w *RevalueWorker) revalue(ctx context.Context, job *river.Job[RevalueAccou
 				return fmt.Errorf("revaluation job: %w", revalueErr)
 			}
 		}
+		if forgetErr := w.forgetDeleted(ctx, account); forgetErr != nil {
+			return forgetErr
+		}
 		done, err := w.store.finish(ctx, account, job)
 		if err != nil || done {
 			return err
 		}
 	}
 	return fmt.Errorf("revaluation job: changes kept arriving: %w", river.JobSnooze(0))
+}
+
+// forgetDeleted removes what a round stored of an account that was deleted
+// while it ran (D-120). The ledger deletes an account before Store.ForgetAccount
+// runs, so either the account is gone here and this removes the round's rows, or
+// ForgetAccount is still to come and does.
+func (w *RevalueWorker) forgetDeleted(ctx context.Context, account ledger.AccountID) error {
+	all, err := w.accounts.Accounts(ctx)
+	if err != nil {
+		return fmt.Errorf("revaluation job: checking for a deleted account: %w", err)
+	}
+	if slices.ContainsFunc(all, func(a ledger.Account) bool { return a.ID == account }) {
+		return nil
+	}
+	return w.store.ForgetAccount(ctx, account)
 }
 
 // claim takes account's pending from-date for a revaluation: the earlier of

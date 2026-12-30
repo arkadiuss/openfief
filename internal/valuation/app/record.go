@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/jurisdiction"
@@ -14,7 +13,10 @@ import (
 
 // ErrInvalidInput reports a price, FX rate, index reading, tax wrapper, fee
 // rule or setting that cannot be stored.
-var ErrInvalidInput = errors.New("invalid valuation input")
+var ErrInvalidInput error = &kernel.RefusalError{
+	Text:   "invalid valuation input",
+	Public: "One of the values can't be right, so nothing was saved. Check them and try again.",
+}
 
 // InputRecorder records the inputs of revaluations, each with the revaluations it
 // causes (D-36): a Planner decides which, and a Recorder stores the input

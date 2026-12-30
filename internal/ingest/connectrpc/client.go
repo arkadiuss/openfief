@@ -19,6 +19,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/ingest/app"
 	connectorv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1/connectorv1connect"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 const (
@@ -163,7 +165,8 @@ func entryError(err error) error {
 	code := connect.CodeOf(err)
 	if code == connect.CodeInvalidArgument {
 		if ce, ok := errors.AsType[*connect.Error](err); ok {
-			return fmt.Errorf("%w: %s", app.ErrEntryRefused, ce.Message())
+			return fmt.Errorf("%w: %s", kernel.Refuse(app.ErrEntryRefused,
+				kernel.PublicText("The connector can't use this, so nothing was changed. Its reason: "+ce.Message())), ce.Message())
 		}
 		return fmt.Errorf("%w: %w", app.ErrEntryRefused, err)
 	}

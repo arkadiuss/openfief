@@ -1,7 +1,6 @@
 package pl
 
 import (
-	"errors"
 	"fmt"
 	"time"
 
@@ -10,10 +9,16 @@ import (
 
 // ErrSeriesMismatch reports a purchase date whose maturity does not fall in
 // the month the series code names, such as an EDO0536 bought in June 2026.
-var ErrSeriesMismatch = errors.New("purchase date does not match the bond series")
+var ErrSeriesMismatch error = &kernel.RefusalError{
+	Text:   "purchase date does not match the bond series",
+	Public: "A bond of this series can't have been bought on this date, so nothing was changed. Check both: the series names the month and year it matures.",
+}
 
 // ErrBeforePurchase reports a valuation date before the purchase date.
-var ErrBeforePurchase = errors.New("valuation date before purchase")
+var ErrBeforePurchase error = &kernel.RefusalError{
+	Text:   "valuation date before purchase",
+	Public: "The bond can't be valued before the day it was bought, so nothing was changed. Check the purchase date.",
+}
 
 // addMonths returns the date n months after d, on the same day of the month,
 // or on the month's last day when that month is shorter (Jan 31 + 1 month is

@@ -173,7 +173,7 @@ func TestRenameInstrument(t *testing.T) {
 	wantBody(t, rec, "The name is saved.")
 	rec = h.serve(t, rename(url.Values{"name": {"Tab\there"}}.Encode(), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this: invalid instrument name: control character", `value="Tab`)
+	wantBody(t, rec, "invalid instrument name: control character", `value="Tab`)
 	for _, body := range []string{"name=+", "name=" + strings.Repeat("x", 201), "name=a&name=b", "other=x"} {
 		rec = h.serve(t, rename(body, ownerSession))
 		wantStatus(t, rec, http.StatusBadRequest)

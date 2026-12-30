@@ -2071,3 +2071,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2565d6c68c28
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-sentinels-buriedin
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:40:40.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f9e69947614
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-sentinels-buriedin
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:40:40.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5919d55364f

@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccb8c4b9378f
+  - type: implements
+    from: SYM-public-text-portfolio-connectapi-sleeves-sleevecode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:35:51.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5d108872be0
+  - type: covered_by
+    from: SYM-public-text-portfolio-connectapi-sleeves-sleevecode
+    to: TEST-portfolio-connectapi-sleeves
+    created_at: 2026-12-29T22:35:51.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e832f535704

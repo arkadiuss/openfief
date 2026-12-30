@@ -272,7 +272,7 @@ func TestImportFile(t *testing.T) {
 		OpeningCash: &connectorv1.Money{Amount: "100", Currency: "USD"},
 	}
 	if _, err := importFileWith(t, c, withCash, statement(t)); connect.CodeOf(err) != connect.CodeInvalidArgument ||
-		!strings.Contains(err.Error(), "holds the account's cash") {
+		!strings.Contains(err.Error(), "holds the account's cash itself") {
 		t.Errorf("ImportFile with opening cash = %v, want InvalidArgument: the statement holds the cash", err)
 	}
 }

@@ -16,16 +16,25 @@ import (
 var (
 	// ErrNoSession reports a session token that is missing, unknown,
 	// expired or revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin
 	// the core does not serve the owner on.
-	ErrNotOwner = errors.New("only the owner may do this")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may do this",
+		Public: kernel.TextNotOwner,
+	}
 )
 
 // ErrNoConnector reports an account that has no connector instance to
 // hand a bond lot or a statement file to: none is bound to it, or more than
 // one is, so the core can't tell which is the right one.
-var ErrNoConnector = errors.New("no single connector instance is bound to the account")
+var ErrNoConnector error = &kernel.RefusalError{
+	Text:   "no single connector instance is bound to the account",
+	Public: "This account isn't connected to exactly one connector, so nothing was changed. Connect it on the Accounts page to the one connector that reads its institution.",
+}
 
 // Owners checks that a session is the owner's, with owner scope, on the
 // origin the browser uses (author decision, auth split), and which accounts
@@ -45,7 +54,10 @@ type Owners interface {
 // ErrLotSyncing reports a bond lot deletion refused because the account's
 // connector instance is syncing: the sync may already have read the lot,
 // and would book its coupons after the deletion (D-154).
-var ErrLotSyncing = errors.New("the account's connector is syncing it now; delete the lot again when the sync ends")
+var ErrLotSyncing error = &kernel.RefusalError{
+	Text:   "the account's connector is syncing it now; delete the lot again when the sync ends",
+	Public: "The account's connector is syncing it right now, so the lot wasn't deleted. Delete it again when the sync ends.",
+}
 
 // deleteTimeout bounds a bond lot deletion's call and import, which hold
 // the instance's claim; the claim lasts leaseMargin longer.

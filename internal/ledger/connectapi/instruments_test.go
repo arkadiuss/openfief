@@ -9,6 +9,7 @@ import (
 
 	"connectrpc.com/connect"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/ledger/app"
 	"github.com/arkadiuss/openfief/internal/ledger/connectapi"
@@ -55,7 +56,7 @@ func checkRefused(t *testing.T, err error, want connect.Code) {
 	if connect.CodeOf(err) != want {
 		t.Errorf("RenameInstrument = %v, want %s", err, want)
 	}
-	if ce, ok := errors.AsType[*connect.Error](err); ok && want == connect.CodeInternal && ce.Message() != "internal error" {
+	if ce, ok := errors.AsType[*connect.Error](err); ok && want == connect.CodeInternal && ce.Message() != kernel.TextFailed.Error() {
 		t.Errorf("internal error message = %q", ce.Message())
 	}
 }

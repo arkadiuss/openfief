@@ -2,10 +2,12 @@ package connectapi_test
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"maps"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -316,8 +318,22 @@ func checkPayoutBackToCash(t *testing.T, c accountsClient, reg *memRegistry) {
 		Origin: local, SessionToken: ownerSession, AccountId: bondsAccount, Name: "Bonds", Sleeve: "bonds",
 		BondPayout: ingestv1.BondPayout_BOND_PAYOUT_PAID_OUT, BondPayoutFrom: "2026-03-03",
 	}))
-	if connect.CodeOf(err) != connect.CodeInvalidArgument {
-		t.Errorf("UpdateAccount from tomorrow = %v, want InvalidArgument", err)
+	if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(fmt.Sprint(err), "in the future") {
+		t.Errorf("UpdateAccount from tomorrow = %v, want InvalidArgument saying the day is in the future", err)
+	}
+	checkOnlyBondsPayOut(t, c)
+}
+
+// checkOnlyBondsPayOut checks that an account of shares that is to pay its
+// payouts out is refused with the reason.
+func checkOnlyBondsPayOut(t *testing.T, c accountsClient) {
+	t.Helper()
+	_, err := c.CreateAccount(t.Context(), connect.NewRequest(&ingestv1.CreateAccountRequest{
+		Origin: local, SessionToken: ownerSession, Name: "Shares", Institution: "xtb", Sleeve: "core",
+		BondPayout: ingestv1.BondPayout_BOND_PAYOUT_PAID_OUT,
+	}))
+	if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(fmt.Sprint(err), "bonds you enter by hand") {
+		t.Errorf("CreateAccount of a share account that pays out = %v, want InvalidArgument saying which accounts can", err)
 	}
 }
 
@@ -376,6 +392,12 @@ func TestAccountServiceFormAndEarlierPayments(t *testing.T) {
 	}))
 	if connect.CodeOf(err) != connect.CodeInvalidArgument {
 		t.Errorf("earlier payments that are no decimal: %v, want INVALID_ARGUMENT", err)
+	}
+	_, err = c.CreateAccount(ctx, connect.NewRequest(&ingestv1.CreateAccountRequest{
+		Origin: local, SessionToken: ownerSession, Name: "Taxable", Institution: "xtb", Sleeve: "core", EarlierPayments: "1",
+	}))
+	if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(fmt.Sprint(err), "earlier payments don't fit") {
+		t.Errorf("earlier payments of a taxable account: %v, want INVALID_ARGUMENT saying so", err)
 	}
 }
 

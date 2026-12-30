@@ -143,8 +143,8 @@ func TestCancelledAndExpiredLinksAreRefusedAlike(t *testing.T) {
 	f.clock.set(f.clock.now().Add(2 * time.Hour))
 	_, _, expired := f.register(t, local, app.RegistrationGrant{EnrollmentCode: carol})
 	for name, err := range map[string]error{"cancelled": cancelled, "expired": expired} {
-		if !errors.Is(err, app.ErrForbidden) {
-			t.Errorf("a %s link = %v, want %v", name, err, app.ErrForbidden)
+		if !isAll(err, app.ErrForbidden, app.ErrEnrollmentLink) {
+			t.Errorf("a %s link = %v, want %v and %v", name, err, app.ErrForbidden, app.ErrEnrollmentLink)
 		}
 	}
 	if strings.Contains(cancelled.Error(), "Bob") || strings.Contains(expired.Error(), "Carol") {
@@ -175,7 +175,7 @@ func TestCancelledInviteCannotBeUsedMidCeremony(t *testing.T) {
 	err := f.registerCancelling(t, code, func() {
 		must(t, "CancelInvite", f.auth.CancelInvite(t.Context(), local, owner.Token, inviteID(t, code)))
 	})
-	if !errors.Is(err, app.ErrForbidden) {
+	if !errors.Is(err, app.ErrEnrollmentLink) {
 		t.Fatalf("finishing a cancelled invitation = %v, want %v", err, app.ErrForbidden)
 	}
 	people, peopleErr := f.auth.People(t.Context(), local, owner.Token)

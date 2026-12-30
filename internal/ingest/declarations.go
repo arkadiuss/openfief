@@ -1,11 +1,12 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Declarations are what a connector's manifest declares about what it
@@ -58,7 +59,10 @@ func (d *Declarations) WatermarkOrigin() (WatermarkOrigin, bool) {
 
 // ErrUndeclaredInstitution reports a delivery that names an institution its
 // connector's manifest doesn't declare (D-182): nothing of it is imported.
-var ErrUndeclaredInstitution = errors.New("the connector's manifest doesn't declare the institution its delivery names")
+var ErrUndeclaredInstitution error = &kernel.RefusalError{
+	Text:   "the connector's manifest doesn't declare the institution its delivery names",
+	Public: "The connector delivered data of an institution it isn't approved for, so nothing was booked. Check for an update of the connector.",
+}
 
 // CheckInstitution refuses a delivery naming institution unless d declares
 // it (D-182), so a connector can't book, or rank its market data, as

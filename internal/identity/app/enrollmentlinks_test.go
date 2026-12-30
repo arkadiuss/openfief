@@ -149,7 +149,7 @@ func TestLinkBegunThenCancelled(t *testing.T) {
 		_, err := f.auth.SignOutEverywhere(t.Context(), local, ns.Token, false)
 		must(t, "SignOutEverywhere", err)
 	})
-	if !errors.Is(err, app.ErrForbidden) || len(f.store.passkeys) != 1 {
+	if !errors.Is(err, app.ErrForbidden) || !errors.Is(err, app.ErrEnrollmentLink) || len(f.store.passkeys) != 1 {
 		t.Errorf("finishing a cancelled link = %v with %d passkeys, want %v and the first one", err, len(f.store.passkeys), app.ErrForbidden)
 	}
 }

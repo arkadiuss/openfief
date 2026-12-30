@@ -1,7 +1,6 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"unicode"
@@ -12,7 +11,10 @@ import (
 
 // ErrInvalidBrokerAccount reports a broker account ID that is empty, too
 // long or holds anything but printable characters without spaces.
-var ErrInvalidBrokerAccount = errors.New("invalid broker account")
+var ErrInvalidBrokerAccount error = &kernel.RefusalError{
+	Text:   "invalid broker account",
+	Public: "The broker's account number is missing or isn't written as one, so nothing was saved. It has 1 to 64 characters and no spaces.",
+}
 
 // maxBrokerAccountLen bounds a broker account ID.
 const maxBrokerAccountLen = 64

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-bond-lot-delete-supersedes",
+  "sourceFile": "internal/ingest/connectapi/service.go",
+  "symbol": "keyFrom",
+  "verdict": "keeps",
+  "note": "The series and date are read as before; a refusal names the field.",
+  "statementHash": "sha256:0c66c5d3e23f81f78fe05420edb2fec41630d39d769e8831b7b21a9175735184",
+  "codeHash": "sha256:ce245dd59e6e9dc162b1a75da56469fecb0fe09c46d6baacd5b8473c89a32ebf",
+  "startLine": 84,
+  "endLine": 94,
+  "recordedAt": "2026-12-29T23:03:49.491Z"
+}

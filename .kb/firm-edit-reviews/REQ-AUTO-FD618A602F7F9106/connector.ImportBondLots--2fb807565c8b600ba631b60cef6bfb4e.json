@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-FD618A602F7F9106",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "connector.ImportBondLots",
+  "verdict": "keeps",
+  "note": "The mapping of lots and the codes are unchanged; only the messages differ.",
+  "statementHash": "sha256:aa767a3df6bc50c94c6e5e5da972927c90ac5d96ef044407fc306317c21ecabc",
+  "codeHash": "sha256:e1f5ddf1d148ed508afab448871882a0dac863105ff18e03d4afe113eabda776",
+  "startLine": 145,
+  "endLine": 172,
+  "recordedAt": "2026-12-29T23:03:30.476Z"
+}

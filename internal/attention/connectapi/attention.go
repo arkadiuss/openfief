@@ -29,9 +29,6 @@ import (
 // (D-184): the owner services take a few fields, never a file.
 const maxRequestBytes = 1 << 20
 
-// errInternal is what a caller sees of an internal failure.
-var errInternal = errors.New("internal error")
-
 // NewAttention returns the AttentionService's path and HTTP handler over
 // items, with callers in front of every call to admit view plugins only,
 // logging to log.
@@ -64,23 +61,34 @@ func (s *attentionService) ResolveAttentionItem(ctx context.Context, req *connec
 	return connect.NewResponse(&attentionv1.ResolveAttentionItemResponse{}), nil
 }
 
-// fail maps err to its Connect error. A refused action carries its text,
-// which says why, so the owner can see it.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *attentionService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNewPasskeysNotice):
-		return connect.NewError(connect.CodeFailedPrecondition, app.ErrNewPasskeysNotice)
-	case errors.Is(err, app.ErrUnknownItem):
-		return connect.NewError(connect.CodeNotFound, app.ErrUnknownItem)
-	case errors.Is(err, attention.ErrInvalidTransition), errors.Is(err, attention.ErrNotOwnerResolvable):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
+	if code, refused := attentionCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "attention call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "attention call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// attentionCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func attentionCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrNewPasskeysNotice):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, app.ErrUnknownItem):
+		return connect.CodeNotFound, true
+	case errors.Is(err, attention.ErrInvalidTransition), errors.Is(err, attention.ErrNotOwnerResolvable):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }

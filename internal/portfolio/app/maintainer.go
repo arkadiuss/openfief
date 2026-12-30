@@ -15,19 +15,31 @@ var (
 	// ErrNotReader reports a valid session that may not read the maintainer's
 	// note: it speaks of the whole portfolio, so only the owner and a session
 	// that may view every account read it (D-163).
-	ErrNotReader = errors.New("this session may not read the whole portfolio")
+	ErrNotReader error = &kernel.RefusalError{
+		Text:   "this session may not read the whole portfolio",
+		Public: "You may not read the whole portfolio, so this can't be shown. Sign in as the owner.",
+	}
 	// ErrMaintainerOff reports a maintainer that can't run: the models switch
 	// or the maintainer's toggle is off (D-212), or the model portfolio is off
 	// or empty (D-52).
-	ErrMaintainerOff = errors.New("the maintainer is off")
+	ErrMaintainerOff error = &kernel.RefusalError{
+		Text:   "the maintainer is off",
+		Public: "The maintainer is off, so it made nothing. Turn on models, the maintainer and the model portfolio first.",
+	}
 	// ErrRunInProgress reports a run asked for while another is queued or
 	// running for the model portfolio: one at a time.
 	ErrRunInProgress = errors.New("a maintainer run is already queued or running")
 	// ErrUnknownProposal reports a proposal no run made.
-	ErrUnknownProposal = errors.New("unknown proposal")
+	ErrUnknownProposal error = &kernel.RefusalError{
+		Text:   "unknown proposal",
+		Public: "This proposal doesn't exist any more, so nothing was changed. Reload the page.",
+	}
 	// ErrProposalDecided reports a proposal the owner already applied or
 	// dismissed, or that a later run superseded.
-	ErrProposalDecided = errors.New("the proposal is already decided")
+	ErrProposalDecided error = &kernel.RefusalError{
+		Text:   "the proposal is already decided",
+		Public: "This proposal is decided already, so nothing was changed. Reload the page.",
+	}
 )
 
 // WeeklyAttempts is how many times a scheduled week's run is tried within its

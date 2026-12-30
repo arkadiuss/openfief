@@ -158,7 +158,7 @@ The owner's acknowledging or resolving an item writes one entry of the audit log
 
 ## Decisions
 
-- **GR-12**: its Connect services log a failure only through `kernel.LogSafe`: by the known errors in its chain, or else its innermost error's type, never its text, which may carry an amount, an ISIN or an account number; `TestFailuresLogNoValues` drives every sink with such failures against a deny-list. The core's attention sweep logs its failures the same way.
+- **GR-12**: its Connect services answer a failure with its [public text](kernel.md#what-the-owner-reads-of-an-error), never its own, and log it only through `kernel.LogSafe`: by the known errors in its chain, or else its innermost error's type, never its text, which may carry an amount, an ISIN or an account number; `TestFailuresLogNoValues` drives every sink with such failures against a deny-list. The core's attention sweep logs its failures the same way.
 - **D-130**: one append-only store of attention items with kind, subject, state and history; every check that needs the owner raises one; each change is published from the core's outbox.
 - **D-131**: a confirmed transfer whose legs no longer match after a correction stops counting and raises an item ([Ledger](ledger.md)).
 - **D-105**, **D-130**: a suggested transfer the owner hasn't decided raises a `transfer-suggested` item, a decision, which clears once the pair is confirmed or rejected and is tied to both legs' accounts like a broken one; the design session asked for it so the Inbox's count and the overview's *Needs you* include the transfers waiting for the owner.

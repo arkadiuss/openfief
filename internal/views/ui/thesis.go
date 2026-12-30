@@ -265,7 +265,7 @@ func (s *server) saveThesis(w http.ResponseWriter, r *http.Request, sess session
 	got, err := s.theses.SaveThesis(r.Context(), connect.NewRequest(&thesisv1.SaveThesisRequest{Origin: sess.Origin, SessionToken: sess.Token, Draft: draft}))
 	if err != nil {
 		if status, refused := refusalStatus(connect.CodeOf(err)); refused && isHTMX(r) {
-			s.showTemplate(w, r, status, "overview", "thesis-saved", thesisSaved{Error: "The core refused this draft: " + connectMessage(err)})
+			s.showTemplate(w, r, status, "overview", "thesis-saved", thesisSaved{Error: connectMessage(err)})
 			return
 		}
 		s.thesisFailed(w, r, "SaveThesis", err)
@@ -301,7 +301,7 @@ func (s *server) editThesis(w http.ResponseWriter, r *http.Request, sess session
 	code := connect.CodeOf(err)
 	if code == connect.CodeInvalidArgument || code == connect.CodeFailedPrecondition {
 		form := draftFormOfPosted(draft)
-		reason := "The core refused this edit: " + connectMessage(err)
+		reason := connectMessage(err)
 		if code == connect.CodeFailedPrecondition {
 			reason = "This draft has a newer version, saved since you opened it. Your text is below; open the draft again to edit the latest."
 		}

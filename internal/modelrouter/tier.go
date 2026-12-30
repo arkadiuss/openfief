@@ -4,18 +4,26 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors about data tiers.
 var (
 	// ErrUnknownDataTier reports a tier that is none of T0, TF, T1 and T2.
-	ErrUnknownDataTier = errors.New("unknown data tier")
+	ErrUnknownDataTier error = &kernel.RefusalError{
+		Text:   "unknown data tier",
+		Public: "OpenFief has no such data tier, so nothing was saved. Reload the page and try again.",
+	}
 	// ErrUntagged reports a request with a piece of data that carries no
 	// tier, or with no data at all: data nobody classified is not sent.
 	ErrUntagged = errors.New("request data is not tagged with a data tier")
 	// ErrInvalidDataTierModels reports a tier's list with too many models or
 	// one twice.
-	ErrInvalidDataTierModels = errors.New("invalid models for a tier")
+	ErrInvalidDataTierModels error = &kernel.RefusalError{
+		Text:   "invalid models for a tier",
+		Public: "The list of models is too long or names one twice, so nothing was saved. Name each model once.",
+	}
 )
 
 // DataTier is the data tier of a piece of data a role sends a model (D-206).

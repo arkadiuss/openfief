@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"slices"
 
@@ -11,7 +10,10 @@ import (
 )
 
 // ErrUnknownAccount reports a setting of an account that is not stored.
-var ErrUnknownAccount = errors.New("unknown account")
+var ErrUnknownAccount error = &kernel.RefusalError{
+	Text:   "unknown account",
+	Public: "This account doesn't exist any more, so nothing was changed. Reload the page.",
+}
 
 // AccountOwners checks that a session is the owner's and asks which
 // accounts it may change (D-163); cmd/core answers it with the identity

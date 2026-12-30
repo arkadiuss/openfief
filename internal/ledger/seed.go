@@ -10,7 +10,10 @@ import (
 
 // ErrAlreadySeeded reports a seeding of an account that is already seeded.
 // An *AlreadySeededError wraps it.
-var ErrAlreadySeeded = errors.New("account already seeded")
+var ErrAlreadySeeded error = &kernel.RefusalError{
+	Text:   "account already seeded",
+	Public: "This account already has its opening holdings, so nothing was imported. Upload its statements as transactions instead.",
+}
 
 // OpeningCashPrefix starts the external ID of every opening cash
 // transaction. Opening cash is an ordinary deposit, or a withdrawal for a
@@ -158,11 +161,17 @@ func DecideSeed(log []VersionedTransaction, account AccountID, incoming []Transa
 var (
 	// ErrGoLiveMismatch reports opening lots added one at a time on another
 	// date than the account's go-live date, or on two dates at once.
-	ErrGoLiveMismatch = errors.New("opening lots not on the account's go-live date")
+	ErrGoLiveMismatch error = &kernel.RefusalError{
+		Text:   "opening lots not on the account's go-live date",
+		Public: "This would open the account on another day than the one it was opened on, so nothing was added. Check the date.",
+	}
 	// ErrBookedBeforeGoLive reports opening lots for an account that is not
 	// seeded but has a current transaction dated on or before them: the lot
 	// would count what that transaction holds twice.
-	ErrBookedBeforeGoLive = errors.New("the account has transactions on or before go-live")
+	ErrBookedBeforeGoLive error = &kernel.RefusalError{
+		Text:   "the account has transactions on or before go-live",
+		Public: "The account already has transactions on or before the day this would open it, so nothing was added. Import the account's history from its statements instead.",
+	}
 	// ErrNotOpeningLot reports a seeding transaction other than an opening
 	// lot, such as opening cash, among opening lots added one at a time.
 	ErrNotOpeningLot = errors.New("only opening lots are added one at a time")

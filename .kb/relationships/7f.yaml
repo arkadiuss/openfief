@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe947e7a9354
+  - type: implements
+    from: SYM-public-text-tools-archtest-refusals-publictexts
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T22:31:24.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-483fa9a12d49
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-refusals-publictexts
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T22:31:24.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b00551bf4899

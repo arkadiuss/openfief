@@ -272,8 +272,8 @@ func TestEnrollmentCodeRefused(t *testing.T) {
 			t.Parallel()
 			f := newAuthFixture(t, demoConfig{})
 			code := tt.use(t, f)
-			if _, _, err := f.register(t, local, app.RegistrationGrant{EnrollmentCode: code}); !errors.Is(err, app.ErrForbidden) {
-				t.Errorf("register = %v, want %v", err, app.ErrForbidden)
+			if _, _, err := f.register(t, local, app.RegistrationGrant{EnrollmentCode: code}); !errors.Is(err, app.ErrForbidden) || !errors.Is(err, app.ErrEnrollmentLink) {
+				t.Errorf("register = %v, want %v and %v", err, app.ErrForbidden, app.ErrEnrollmentLink)
 			}
 		})
 	}
@@ -299,7 +299,7 @@ func TestEnrollmentCodeUsedOnceAcrossCeremonies(t *testing.T) {
 		}
 		ceremonies[i] = begun{dev: dev, st: st}
 	}
-	for i, wantErr := range []error{nil, app.ErrForbidden} {
+	for i, wantErr := range []error{nil, app.ErrEnrollmentLink} {
 		cred, err := ceremonies[i].dev.Create(ceremonies[i].st.Options, local)
 		if err != nil {
 			t.Fatalf("Create: %v", err)

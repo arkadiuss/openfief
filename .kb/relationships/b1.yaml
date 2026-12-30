@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc05f0a9771c
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-sentinels-declared
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:38:58.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b542f4a08f47
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-sentinels-declared
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:38:58.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0864a765be1

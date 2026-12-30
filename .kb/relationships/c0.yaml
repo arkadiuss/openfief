@@ -1637,3 +1637,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcee987d5da3
+  - type: constrains
+    from: REQ-valuation-nothing-kept-of-deleted-account
+    to: FACT-SUBJECT-VALUATION-DELETED-ACCOUNT-ROWS
+    created_at: 2026-12-29T23:32:13.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6879f7324d14
+  - type: specified_by
+    from: REQ-valuation-nothing-kept-of-deleted-account
+    to: SCEN-valuation-nothing-kept-of-deleted-account
+    created_at: 2026-12-29T23:32:14.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e81698cbd6a3

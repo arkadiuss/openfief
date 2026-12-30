@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -124,8 +125,9 @@ func newLotOwner(t *testing.T) (*lotOwner, *pgxpool.Pool) {
 func (o *lotOwner) deleteMistyped(t *testing.T, old string) {
 	t.Helper()
 	o.addLot(t, old)
-	if err := o.deleteAccount(t, old); connect.CodeOf(err) != connect.CodeFailedPrecondition {
-		t.Errorf("deleting the account with its lot = %v, want FailedPrecondition", err)
+	const inUse = "This account still has 2 transactions, so it can't be deleted. If they are bond lots entered by mistake, delete the lots first."
+	if err := o.deleteAccount(t, old); connect.CodeOf(err) != connect.CodeFailedPrecondition || !strings.HasSuffix(err.Error(), "failed_precondition: "+inUse) {
+		t.Errorf("deleting the account with its lot = %v, want FailedPrecondition with %q alone", err, inUse)
 	}
 	if _, err := o.lots.DeleteBondLot(t.Context(), connect.NewRequest(&ingestv1.DeleteBondLotRequest{
 		Origin: localUI, SessionToken: o.session, AccountId: old, Series: "EDO0536", PurchaseDate: "2026-05-04",

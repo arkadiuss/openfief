@@ -1,12 +1,14 @@
 package kernel
 
 import (
-	"errors"
 	"fmt"
 )
 
 // ErrInvalidCurrency reports text that is not an ISO 4217 alphabetic code.
-var ErrInvalidCurrency = errors.New("invalid currency code")
+var ErrInvalidCurrency error = &RefusalError{
+	Text:   "invalid currency code",
+	Public: "A currency isn't a three-letter code, so nothing was saved. Enter one such as PLN or USD.",
+}
 
 const currencyCodeLen = 3
 

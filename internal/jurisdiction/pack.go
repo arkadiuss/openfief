@@ -11,10 +11,16 @@ import (
 // Errors of the pack contract.
 var (
 	// ErrUnknownWrapper reports a tax wrapper the pack does not have.
-	ErrUnknownWrapper = errors.New("unknown tax wrapper")
+	ErrUnknownWrapper error = &kernel.RefusalError{
+		Text:   "unknown tax wrapper",
+		Public: "This tax wrapper isn't one OpenFief knows, so nothing was saved. Choose one from the list.",
+	}
 	// ErrInvalidMarginalRate reports an owner's marginal income tax rate
 	// that is not a fraction above 0 and below 1.
-	ErrInvalidMarginalRate = errors.New("marginal income tax rate must be above 0 and below 1")
+	ErrInvalidMarginalRate error = &kernel.RefusalError{
+		Text:   "marginal income tax rate must be above 0 and below 1",
+		Public: "Your marginal tax rate must be above 0% and below 100%, so nothing was saved.",
+	}
 	// ErrNoYearlyTax reports a yearly tax asked for a wrapper that has none.
 	ErrNoYearlyTax = errors.New("the tax wrapper has no yearly tax")
 )

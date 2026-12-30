@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -16,7 +15,10 @@ const CashCheckpointKind = "cash-checkpoint-mismatch"
 
 // ErrUnknownCheckpoint reports a cash checkpoint the owner never entered:
 // no difference is booked from it.
-var ErrUnknownCheckpoint = errors.New("unknown cash checkpoint")
+var ErrUnknownCheckpoint error = &kernel.RefusalError{
+	Text:   "unknown cash checkpoint",
+	Public: "There is no such cash balance of yours, so nothing was changed. Reload the page: it may be deleted already.",
+}
 
 // AttentionRaiser raises and clears attention items for the owner (D-130),
 // the shape of the attention store's port; cmd/core adapts the attention

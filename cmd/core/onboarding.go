@@ -2,12 +2,12 @@ package main
 
 import (
 	"context"
-	"errors"
 	"log/slog"
 	"net/http"
 
 	"connectrpc.com/connect"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
 
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
@@ -68,10 +68,7 @@ func withOnboardingServices(h http.Handler, sleeves *portfolioapp.Sleeves, accou
 
 // errDemoLoading is the core's reason for refusing a change while a demo
 // deployment's data is loading.
-var errDemoLoading = errors.New("the demo data is still loading, and a demo is not set up by hand")
-
-// errDemoMarker is the core's answer when it can't read the demo marker.
-var errDemoMarker = errors.New("reading the demo marker failed")
+const errDemoLoading kernel.PublicText = "The demo data is still loading, so nothing was changed. Wait until it's there: a demo isn't set up by hand."
 
 // demoLoads reports whether a demo deployment's data is still loading;
 // *identityapp.Auth implements it.
@@ -99,7 +96,7 @@ func refuseWhileDemoLoads(h http.Handler, demo demoLoads, log *slog.Logger) http
 			loading, err := demo.DemoLoading(r.Context())
 			if err != nil {
 				log.ErrorContext(r.Context(), "reading the demo marker failed", "path", r.URL.Path)
-				writeConnectError(w, r, errs, connect.NewError(connect.CodeInternal, errDemoMarker), log)
+				writeConnectError(w, r, errs, connect.NewError(connect.CodeInternal, kernel.TextFailed), log)
 				return
 			}
 			if loading {

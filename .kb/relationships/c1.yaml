@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9773d96a471
+  - type: executable_for
+    from: SYM-public-text-valuation-postgres-worker-test-testworkerkeepsnothingofadeletedaccount
+    to: TEST-valuation-postgres-worker
+    created_at: 2026-12-29T23:34:47.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-027883ebb648

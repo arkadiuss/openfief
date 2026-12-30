@@ -247,7 +247,7 @@ func (s *server) uploadFailed(w http.ResponseWriter, r *http.Request, sess sessi
 		return
 	}
 	if status, refused := refusalStatus(code); refused && code != connect.CodePermissionDenied {
-		s.renderAccount(w, r, sess, status, accountForm{Error: "The statement was not imported: " + connectMessage(err)})
+		s.renderAccount(w, r, sess, status, accountForm{Error: connectMessage(err)})
 		return
 	}
 	s.coreFailed(w, r, "UploadStatement", err)

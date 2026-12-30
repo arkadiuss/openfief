@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-uploads-through-core",
+  "sourceFile": "internal/views/ui/statements.go",
+  "symbol": "server.uploadFailed",
+  "verdict": "keeps",
+  "note": "It only shows a failed upload, which still goes to the core; the prefix before the core's sentence is gone.",
+  "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
+  "codeHash": "sha256:54f20d5fb7412efc495709507a6bed49e22ee2650a3b681d441fc5c722a1f7d0",
+  "startLine": 230,
+  "endLine": 254,
+  "recordedAt": "2026-12-30T00:02:25.548Z"
+}

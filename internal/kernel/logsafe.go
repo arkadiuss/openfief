@@ -11,7 +11,8 @@ import (
 // caller vouches name a rule and never an amount, a holding, an ISIN or an
 // account number, joined by "; ", or else only the innermost error's Go
 // type, such as "*pgconn.PgError", whose text may quote a row. Nil is "".
-// Each context passes its own known errors; none is assumed safe.
+// Each context passes its own known errors. Without one, a RefusalError is
+// named, since its text is a constant; no other is assumed safe.
 func LogSafe(err error, known ...error) string {
 	if err == nil {
 		return ""
@@ -24,6 +25,9 @@ func LogSafe(err error, known ...error) string {
 	}
 	if len(named) > 0 {
 		return strings.Join(named, "; ")
+	}
+	if r, ok := errors.AsType[*RefusalError](innermost(err)); ok {
+		return r.Text
 	}
 	return fmt.Sprintf("unclassified error of type %T", innermost(err))
 }

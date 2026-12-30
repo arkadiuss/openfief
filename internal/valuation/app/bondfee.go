@@ -14,7 +14,10 @@ import (
 // Errors of the owner's early-redemption fee.
 var (
 	// ErrUnknownBond reports a bond whose series terms are not stored.
-	ErrUnknownBond = errors.New("no stored terms of the treasury bond")
+	ErrUnknownBond error = &kernel.RefusalError{
+		Text:   "no stored terms of the treasury bond",
+		Public: "OpenFief has no terms of this bond, so nothing was saved. They arrive with the treasury-bonds connector's next sync.",
+	}
 	// errNoBondFees reports settings built without WithBondFees.
 	errNoBondFees = errors.New("no store of bond fees")
 )

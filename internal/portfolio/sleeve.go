@@ -1,12 +1,16 @@
 package portfolio
 
 import (
-	"errors"
 	"fmt"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidSleeve reports a sleeve without an ID, a name or a known role.
-var ErrInvalidSleeve = errors.New("invalid sleeve")
+var ErrInvalidSleeve error = &kernel.RefusalError{
+	Text:   "invalid sleeve",
+	Public: "The sleeve needs a name and a role OpenFief knows, so nothing was saved.",
+}
 
 // Role is what a sleeve is for. Every sleeve has exactly one.
 type Role int

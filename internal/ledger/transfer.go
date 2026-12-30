@@ -2,7 +2,6 @@ package ledger
 
 import (
 	"cmp"
-	"errors"
 	"fmt"
 	"slices"
 
@@ -18,10 +17,16 @@ const TransferWindowDays = 5
 var (
 	// ErrInvalidTransfer reports a withdrawal and a deposit that can't be
 	// one transfer (CheckTransfer), or a decision that is not one.
-	ErrInvalidTransfer = errors.New("invalid transfer")
+	ErrInvalidTransfer error = &kernel.RefusalError{
+		Text:   "invalid transfer",
+		Public: "These two can't be one transfer, so nothing was changed. A transfer is a withdrawal and a deposit of the same amount and currency in two accounts, at most a few days apart.",
+	}
 	// ErrTransferTaken reports a confirmation of a withdrawal or deposit
 	// that is already a leg of another confirmed transfer.
-	ErrTransferTaken = errors.New("already a leg of a confirmed transfer")
+	ErrTransferTaken error = &kernel.RefusalError{
+		Text:   "already a leg of a confirmed transfer",
+		Public: "One of these two already belongs to a confirmed transfer, so nothing was changed. Reject that transfer first.",
+	}
 )
 
 // TransferDecision is the owner's answer to a suggested transfer (D-105).

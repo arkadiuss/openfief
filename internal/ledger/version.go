@@ -8,6 +8,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidLog reports stored versions that break the log's rules: versions
@@ -17,7 +19,10 @@ var ErrInvalidLog = errors.New("invalid transaction log")
 
 // ErrNothingToDelete reports a deletion of a transaction that was never
 // recorded.
-var ErrNothingToDelete = errors.New("no transaction to delete")
+var ErrNothingToDelete error = &kernel.RefusalError{
+	Text:   "no transaction to delete",
+	Public: "There is no such entry to delete, so nothing was changed. Reload the page: it may be deleted already.",
+}
 
 // VersionedTransaction is one stored version of a transaction. Versions of
 // one key are numbered from 1; the highest is current and supersedes all

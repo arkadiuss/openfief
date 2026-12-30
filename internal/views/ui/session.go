@@ -264,7 +264,7 @@ func (s *server) coreFailed(w http.ResponseWriter, r *http.Request, method strin
 		return
 	}
 	if status, refused := refusalStatus(code); refused {
-		s.errorPage(w, r, status, "The core refused this: "+connectMessage(err))
+		s.errorPage(w, r, status, connectMessage(err))
 		return
 	}
 	s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", code.String())
@@ -275,13 +275,15 @@ func (s *server) coreFailed(w http.ResponseWriter, r *http.Request, method strin
 	s.errorPage(w, r, http.StatusBadGateway, message)
 }
 
-// connectMessage is a Connect error's own message, without the code the
-// error string starts with; empty for other errors.
+// connectMessage is what the core says of a refusal, one or two sentences
+// written for the owner (kernel.PublicText), without the code the error string
+// starts with. An error the core didn't send, such as a connection that broke,
+// says nothing for the owner, so it is answered with a text of our own.
 func connectMessage(err error) string {
-	if ce, ok := errors.AsType[*connect.Error](err); ok {
+	if ce, ok := errors.AsType[*connect.Error](err); ok && connect.IsWireError(err) && ce.Message() != "" {
 		return ce.Message()
 	}
-	return ""
+	return kernel.TextFailed.Error()
 }
 
 // bearer returns req with the session token as its bearer token: the read

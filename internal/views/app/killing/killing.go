@@ -8,35 +8,60 @@ package killing
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/views"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of the use cases, besides views.ErrInvalidKillScope.
 var (
 	// ErrNoSession reports a session token that is missing, unknown, expired or
 	// revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin the core
 	// doesn't serve the owner on.
-	ErrNotOwner = errors.New("only the owner may kill agents")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may kill agents",
+		Public: kernel.TextNotOwner,
+	}
 	// ErrNoPasskey reports an owner without a passkey on the origin's host.
-	ErrNoPasskey = errors.New("no passkey on this host")
+	ErrNoPasskey error = &kernel.RefusalError{
+		Text:   "no passkey on this host",
+		Public: "You have no passkey on this host, so nothing was killed or cleared. Open OpenFief where you have one.",
+	}
 	// ErrNotSigned reports a signature that isn't one of the kill by a passkey the
 	// owner has now. Nothing was stopped.
-	ErrNotSigned = errors.New("the passkey did not confirm the kill")
+	ErrNotSigned error = &kernel.RefusalError{
+		Text:   "the passkey did not confirm the kill",
+		Public: "Your passkey didn't confirm this, so nothing was done. Start again.",
+	}
 	// ErrCeremonyOver reports a ceremony that is used, expired or another session's.
 	// Nothing was stopped.
-	ErrCeremonyOver = errors.New("the kill was begun too long ago, or used already")
+	ErrCeremonyOver error = &kernel.RefusalError{
+		Text:   "the kill was begun too long ago, or used already",
+		Public: "This was started too long ago or used already, so nothing was done. Start again.",
+	}
 	// ErrChanged reports a kill to clear that isn't the newest standing in its scope.
-	ErrChanged = errors.New("not the kill that stands now")
+	ErrChanged error = &kernel.RefusalError{
+		Text:   "not the kill that stands now",
+		Public: "The kill has changed since you opened the page, so nothing was done. Reload the page.",
+	}
 	// ErrUnfinished reports a kill to clear that hasn't stopped every fief.
-	ErrUnfinished = errors.New("the kill isn't finished")
+	ErrUnfinished error = &kernel.RefusalError{
+		Text:   "the kill isn't finished",
+		Public: "The kill isn't finished yet, so it can't be cleared. Wait until its orders are done.",
+	}
 	// ErrClearingNotServed reports a core that serves no approval that clears a kill.
-	ErrClearingNotServed = errors.New("this core can't clear a kill")
+	ErrClearingNotServed error = &kernel.RefusalError{
+		Text:   "this core can't clear a kill",
+		Public: "This core can't clear a kill, so it still stands.",
+	}
 )
 
 // Caller is who asks: the session's token and the origin it came from.

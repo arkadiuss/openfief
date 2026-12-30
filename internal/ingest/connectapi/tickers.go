@@ -12,6 +12,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
 )
@@ -106,29 +107,41 @@ func (s *tickers) CorrectTicker(ctx context.Context, req *connect.Request[ingest
 	return connect.NewResponse(&ingestv1.CorrectTickerResponse{Booked: count(sum.New + sum.NewVersions + sum.Unchanged)}), nil
 }
 
-// fail maps err to its Connect error.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *tickers) fail(ctx context.Context, err error) *connect.Error {
-	if choice, ok := errors.AsType[*ingest.TradingCurrencyChoiceError](err); ok {
-		return connect.NewError(connect.CodeInvalidArgument, choice)
+	if code, refused := tickerCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "ticker confirmation refused", slog.String("code", code.String()), slog.String("error", app.LogSafe(err)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
+	}
+	s.log.LogAttrs(ctx, slog.LevelError, "ticker confirmation failed", slog.String("error", app.LogSafe(err)))
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// tickerCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func tickerCode(err error) (connect.Code, bool) {
+	if _, ok := errors.AsType[*ingest.TradingCurrencyChoiceError](err); ok {
+		return connect.CodeInvalidArgument, true
 	}
 	switch {
 	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
+		return connect.CodeUnauthenticated, true
 	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
+		return connect.CodeUnavailable, true
 	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
+		return connect.CodeUnavailable, true
 	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
+		return connect.CodePermissionDenied, true
 	case errors.Is(err, ledger.ErrInvalidISIN):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, app.ErrUnknownTicker):
-		return connect.NewError(connect.CodeNotFound, app.ErrUnknownTicker)
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, app.ErrUnknownTicker), errors.Is(err, ledgerapp.ErrUnknownAccount):
+		return connect.CodeNotFound, true
 	case errors.Is(err, app.ErrTickerConfirmed):
-		return connect.NewError(connect.CodeFailedPrecondition, app.ErrTickerConfirmed)
+		return connect.CodeFailedPrecondition, true
 	case errors.Is(err, ingest.ErrTickerNotConfirmed):
-		return connect.NewError(connect.CodeFailedPrecondition, ingest.ErrTickerNotConfirmed)
+		return connect.CodeFailedPrecondition, true
 	}
-	s.log.LogAttrs(ctx, slog.LevelError, "ticker confirmation failed", slog.String("error", app.LogSafe(err)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return 0, false
 }

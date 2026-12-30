@@ -11,14 +11,22 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors reading the workbook.
 var (
 	// ErrNotWorkbook reports a file that is not a readable .xlsx workbook.
-	ErrNotWorkbook = errors.New("not an .xlsx workbook")
+	ErrNotWorkbook error = &kernel.RefusalError{
+		Text:   "not an .xlsx workbook",
+		Public: "This isn't an .xlsx file OpenFief can read. Export the account's history from xStation again and upload that file unchanged.",
+	}
 	// ErrTooLarge reports a workbook beyond the reader's limits.
-	ErrTooLarge = errors.New("workbook too large")
+	ErrTooLarge error = &kernel.RefusalError{
+		Text:   "workbook too large",
+		Public: "The export is too large. Export a shorter period and upload it in parts.",
+	}
 )
 
 // Limits of what the reader takes from one file, against hostile uploads
@@ -647,7 +655,10 @@ func (r *sheetReader) endRow() {
 }
 
 // errCell reports a cell the reader can't read.
-var errCell = errors.New("unreadable cell")
+var errCell error = &kernel.RefusalError{
+	Text:   "unreadable cell",
+	Public: "A cell of the export can't be read. Export the account's history from xStation again and upload that file unchanged.",
+}
 
 // cellValue reads a cell by its type.
 func cellValue(xc *xCell, strs []string) (cell, error) {

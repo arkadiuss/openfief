@@ -1546,3 +1546,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8fa45327fe24
+  - type: executable_for
+    from: SYM-public-text-identity-connectapi-refusaltext-internal-test-testrefusaltexts
+    to: TEST-identity-refusal-texts
+    created_at: 2026-12-29T23:36:32.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00ce251abc12
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-isrefuse
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:40:29.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274de843014e
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-isrefuse
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:40:29.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e0e555172b

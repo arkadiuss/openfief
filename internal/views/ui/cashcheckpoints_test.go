@@ -123,10 +123,10 @@ func TestCashCheckpointForms(t *testing.T) {
 
 	rec = h.serve(t, withSession(formPost(path, url.Values{"date": {"2026-03-31"}, "amount": {"1,5"}, "currency": {"EUR"}}), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The cash checkpoint was not recorded: malformed cash checkpoint", `value="1,5"`)
+	wantBody(t, rec, "malformed cash checkpoint", `value="1,5"`)
 	rec = h.serve(t, withSession(formPost(path+"/book", url.Values{"date": {"2026-02-28"}, "currency": {"EUR"}}), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The difference was not booked: the cash checkpoint matches the derived cash")
+	wantBody(t, rec, "the cash checkpoint matches the derived cash")
 
 	rec = h.serve(t, withSession(formPost(path, url.Values{"date": {"2026-03-31"}, "amount": {"1"}, "currency": {"EUR"}}), readSession))
 	wantStatus(t, rec, http.StatusForbidden)

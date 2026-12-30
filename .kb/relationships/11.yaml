@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d629d2278d77
+  - type: executable_for
+    from: SYM-public-text-ingest-connectapi-accountfief-test-heldaccount
+    to: TEST-ingest-connectapi-account-deletion
+    created_at: 2026-12-29T22:30:32.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c32d2099a9c0

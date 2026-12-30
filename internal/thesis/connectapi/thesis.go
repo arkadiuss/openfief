@@ -23,9 +23,6 @@ import (
 // maxRequestBytes caps one request's body.
 const maxRequestBytes = 1 << 20
 
-// errInternal is what a caller sees of a failure the core logs.
-var errInternal = errors.New("internal error")
-
 // New returns the ThesisService's path and HTTP handler over theses, with
 // callers in front of every call to admit view plugins only, logging to log.
 func New(theses *app.Theses, callers connect.Interceptor, log *slog.Logger) (string, http.Handler) {
@@ -126,22 +123,34 @@ func thesisTo(t *thesis.Thesis) *thesisv1.Thesis {
 	return out
 }
 
-// fail maps err to its Connect error.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *service) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, thesis.ErrInvalid):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, thesis.ErrNotFound):
-		return connect.NewError(connect.CodeNotFound, thesis.ErrNotFound)
-	case errors.Is(err, thesis.ErrStale):
-		return connect.NewError(connect.CodeFailedPrecondition, thesis.ErrStale)
+	if code, refused := thesisCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "thesis call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "thesis call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// thesisCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func thesisCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, thesis.ErrInvalid):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, thesis.ErrNotFound):
+		return connect.CodeNotFound, true
+	case errors.Is(err, thesis.ErrStale):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }

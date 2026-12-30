@@ -215,7 +215,7 @@ The portfolio store runs its statements on a `DB` (`postgres.DB`), which the cor
 
 ## Decisions
 
-- **GR-12**: its Connect services log a failure only through `kernel.LogSafe`: by the known errors in its chain, or else its innermost error's type, never its text, which may carry an amount, an ISIN or an account number; `TestFailuresLogNoValues` drives every sink with such failures against a deny-list.
+- **GR-12**: its Connect services answer a failure with its [public text](kernel.md#what-the-owner-reads-of-an-error), never its own, and log it only through `kernel.LogSafe`: by the known errors in its chain, or else its innermost error's type, never its text, which may carry an amount, an ISIN or an account number; `TestFailuresLogNoValues` drives every sink with such failures against a deny-list.
 - **D-180**: `New` takes the jurisdiction pack's currency, which the stored FX rates convert into, and refuses any other reporting currency, naming both (T-12); the backtest keeps only the rates whose base is the reporting currency.
 - **GR-6**, **D-71**: one fixed role per sleeve; any role other than the kind's needs the owner's explicit choice. The built-in kinds, their default roles and the three default sleeves are D-71's.
 - **D-120**: `SleeveService.DeleteSleeve` and `DeleteSleeveKind` (`Sleeves.DeleteSleeve`, `DeleteKind`, [deletions.go](../../internal/portfolio/app/deletions.go)) delete a sleeve with no accounts and a kind no sleeve has, built-in ones too, through the `SleeveDeletions` port the `Registry` implements, each checked and deleted in one statement; one in use is `FAILED_PRECONDITION` (`portfolio.ErrSleeveHasAccounts`, `ErrKindInUse`), an unknown one `NOT_FOUND`.

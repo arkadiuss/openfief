@@ -122,7 +122,15 @@ const maxLeftoverRounds = 20
 // ledger.NewAccountID), alone or for its cash in the account's currency. No
 // account of the owner's own has such an ID. One whose name was changed, in
 // OpenFief before the view created it or in Ghostfolio after, is not found.
+//
+// None is left over while the record lists no account at all: that is also what
+// the view sees once every grant it held has ended, such as after it was
+// installed again, and then nothing may be emptied. So the last account's
+// deletion isn't cleaned up.
 func Leftovers(instance string, existing []Account, desired *Desired) []string {
+	if len(desired.Accounts) == 0 {
+		return nil
+	}
 	var out []string
 	for i := range existing {
 		e := &existing[i]

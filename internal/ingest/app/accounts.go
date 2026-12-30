@@ -19,14 +19,26 @@ import (
 var (
 	// ErrAccountExists reports an account whose ID, made from its name,
 	// another account has.
-	ErrAccountExists = errors.New("an account with this ID exists")
+	ErrAccountExists error = &kernel.RefusalError{
+		Text:   "an account with this ID exists",
+		Public: "An account with this name, or one too close to it, exists already, so nothing was created. Choose another name.",
+	}
 	// ErrNoAccount reports an account to change that is not stored.
-	ErrNoAccount = errors.New("no such account")
+	ErrNoAccount error = &kernel.RefusalError{
+		Text:   "no such account",
+		Public: "This account doesn't exist any more, so nothing was changed. Reload the page.",
+	}
 	// ErrNoSleeve reports an account in a sleeve that is not stored.
-	ErrNoSleeve = errors.New("no such sleeve")
+	ErrNoSleeve error = &kernel.RefusalError{
+		Text:   "no such sleeve",
+		Public: "This sleeve doesn't exist any more, so nothing was saved. Reload the page and choose another.",
+	}
 	// ErrBrokerAccountNeedsInstance reports a broker account given without
 	// the connector instance that reported it.
-	ErrBrokerAccountNeedsInstance = errors.New("a broker account needs the connector instance that reported it")
+	ErrBrokerAccountNeedsInstance error = &kernel.RefusalError{
+		Text:   "a broker account needs the connector instance that reported it",
+		Public: "A broker account comes from a connector, and none was chosen, so nothing was saved. Choose the connector that reported it.",
+	}
 )
 
 // AccountLedger is what the owner's account entries read from and write
@@ -522,7 +534,8 @@ func (a *Accounts) save(ctx context.Context, entry *AccountEntry, withPayout boo
 		return fmt.Errorf("checking the account: %w", err)
 	}
 	if entry.Sleeve == "" {
-		return fmt.Errorf("checking the account: %w %s: no sleeve", ledger.ErrInvalidAccount, entry.ID)
+		return fmt.Errorf("checking the account: %w", kernel.Refuse(fmt.Errorf("%w %s: no sleeve", ledger.ErrInvalidAccount, entry.ID),
+			"The account needs a sleeve, so nothing was saved. Choose one."))
 	}
 	if err := entry.Payout.Validate(); err != nil {
 		return fmt.Errorf("checking the account: %w %s: %w", ledger.ErrInvalidAccount, entry.ID, err)

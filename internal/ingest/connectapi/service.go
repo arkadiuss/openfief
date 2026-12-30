@@ -28,12 +28,10 @@ import (
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
 )
-
-// errInternal is what a caller sees of an internal failure.
-var errInternal = errors.New("internal error")
 
 // percent is the factor that turns a percentage into a fraction: 6.80%
 // is 0.068.
@@ -67,8 +65,6 @@ func (s *service) AddBondLot(ctx context.Context, req *connect.Request[ingestv1.
 	}), nil
 }
 
-// count returns a batch's count as the message's int32; a count beyond
-// int32 is capped, which one lot's batch never reaches.
 // DeleteBondLot reads the lot's series and purchase date and has app.BondLots
 // delete it (D-100).
 func (s *service) DeleteBondLot(ctx context.Context, req *connect.Request[ingestv1.DeleteBondLotRequest]) (*connect.Response[ingestv1.DeleteBondLotResponse], error) {
@@ -93,11 +89,13 @@ func keyFrom(series, purchaseDate string) (ingest.BondLotKey, error) {
 	}
 	d, err := kernel.ParseDate(purchaseDate)
 	if err != nil {
-		return ingest.BondLotKey{}, fmt.Errorf("%w: purchase date: %w", ingest.ErrInvalidBondLot, err)
+		return ingest.BondLotKey{}, badField("purchase date", "a date such as 2026-01-31", err)
 	}
 	return ingest.BondLotKey{Series: s, Purchased: d}, nil
 }
 
+// count returns a batch's count as the message's int32; a count beyond
+// int32 is capped, which one lot's batch never reaches.
 func count(n int) int32 {
 	if n > math.MaxInt32 {
 		return math.MaxInt32
@@ -108,33 +106,44 @@ func count(n int) int32 {
 	return int32(n)
 }
 
-// fail maps err to its Connect error. A broken rule or an account without
-// its connector carries its text, which names the rule, the series and the
-// account, so the owner can fix it; it never carries an amount.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *service) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, ingest.ErrInvalidBondLot), errors.Is(err, app.ErrEntryRefused), errors.Is(err, ledger.ErrNothingToDelete):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, ledger.ErrBookedBeforeGoLive), errors.Is(err, ledger.ErrGoLiveMismatch):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
-	case errors.Is(err, app.ErrNoConnector), errors.Is(err, app.ErrNoEntries), errors.Is(err, ingest.ErrAccountNotBound),
-		errors.Is(err, ingest.ErrUndeclaredInstitution):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
-	case errors.Is(err, app.ErrLotSyncing):
-		return connect.NewError(connect.CodeFailedPrecondition, app.ErrLotSyncing)
-	case errors.Is(err, app.ErrConnectorUnavailable):
-		return connect.NewError(connect.CodeUnavailable, app.ErrConnectorUnavailable)
+	if code, refused := bondLotCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "bond lot call refused", slog.String("code", code.String()), slog.String("error", app.LogSafe(err)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "bond lot call failed", slog.String("error", app.LogSafe(err)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// bondLotCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func bondLotCode(err error) (connect.Code, bool) {
+	if kernel.Unavailable(err) != nil {
+		return connect.CodeUnavailable, true
+	}
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, ingest.ErrInvalidBondLot), errors.Is(err, app.ErrEntryRefused), errors.Is(err, ledger.ErrNothingToDelete):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, ledger.ErrBookedBeforeGoLive), errors.Is(err, ledger.ErrGoLiveMismatch):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, app.ErrNoConnector), errors.Is(err, app.ErrNoEntries), errors.Is(err, ingest.ErrAccountNotBound),
+		errors.Is(err, ingest.ErrUndeclaredInstitution):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, app.ErrLotSyncing):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, ledgerapp.ErrUnknownAccount):
+		return connect.CodeNotFound, true
+	case errors.Is(err, app.ErrConnectorUnavailable):
+		return connect.CodeUnavailable, true
+	}
+	return 0, false
 }
 
 // lotFrom reads a lot message: rates in percent become fractions, the fee
@@ -149,11 +158,11 @@ func lotFrom(pb *ingestv1.BondLot) (ingest.BondLot, error) {
 	}
 	q, err := kernel.ParseQuantity(pb.GetQuantity())
 	if err != nil {
-		return ingest.BondLot{}, fmt.Errorf("%w: quantity: %w", ingest.ErrInvalidBondLot, err)
+		return ingest.BondLot{}, badField("quantity", "a number of bonds such as 40", err)
 	}
 	purchased, err := kernel.ParseDate(pb.GetPurchaseDate())
 	if err != nil {
-		return ingest.BondLot{}, fmt.Errorf("%w: purchase date: %w", ingest.ErrInvalidBondLot, err)
+		return ingest.BondLot{}, badField("purchase date", "a date such as 2026-01-31", err)
 	}
 	purchase, err := purchaseFrom(pb.GetPurchase())
 	if err != nil {
@@ -173,15 +182,16 @@ func enteredTerms(pb *ingestv1.BondLot, lot *ingest.BondLot) error {
 	case first == "" && margin == "":
 		lot.PublishedRates = true
 	case first == "" || margin == "":
-		return fmt.Errorf("%w: enter both the first-period rate and the margin, or neither", ingest.ErrInvalidBondLot)
+		return fmt.Errorf("%w: enter both the first-period rate and the margin, or neither", kernel.Refuse(ingest.ErrInvalidBondLot,
+			"Only one of the two rates is filled in, so the lot wasn't added. Enter both the first-period rate and the margin, or leave both empty."))
 	default:
 		f, err := kernel.ParseDecimal(first)
 		if err != nil {
-			return fmt.Errorf("%w: first-period rate: %w", ingest.ErrInvalidBondLot, err)
+			return badField("first-period rate", "a percentage such as 6.80, without the % sign", err)
 		}
 		m, err := kernel.ParseDecimal(margin)
 		if err != nil {
-			return fmt.Errorf("%w: margin: %w", ingest.ErrInvalidBondLot, err)
+			return badField("margin", "a percentage such as 2.00, without the % sign", err)
 		}
 		lot.Terms.FirstPeriodRate, lot.Terms.Margin = f.Mul(percent()), m.Mul(percent())
 	}
@@ -191,10 +201,17 @@ func enteredTerms(pb *ingestv1.BondLot, lot *ingest.BondLot) error {
 	}
 	fee, err := kernel.ParseMoney(pb.GetEarlyRedemptionFeePln(), pl.Nominal().Currency())
 	if err != nil {
-		return fmt.Errorf("%w: early-redemption fee: %w", ingest.ErrInvalidBondLot, err)
+		return badField("early-redemption fee", "an amount in PLN such as 2.00", err)
 	}
 	lot.Terms.EarlyRedemptionFee = fee
 	return nil
+}
+
+// badField refuses a lot whose field doesn't parse, naming the field and what
+// it takes.
+func badField(field, want string, err error) error {
+	return fmt.Errorf("%w: %s: %w", kernel.Refuse(ingest.ErrInvalidBondLot,
+		kernel.PublicText("The "+field+" can't be read, so nothing was changed. Enter "+want+".")), field, err)
 }
 
 // purchaseFrom reads how a lot was bought; unspecified is a cash purchase.

@@ -11,23 +11,33 @@ package fiefview
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"strings"
 
 	"github.com/arkadiuss/openfief/internal/views"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of the use cases.
 var (
 	// ErrNoSession reports a session token that is missing, unknown, expired or
 	// revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin the core
 	// doesn't serve the owner on.
-	ErrNotOwner = errors.New("only the owner may see the fiefs")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may see the fiefs",
+		Public: kernel.TextNotOwner,
+	}
 	// ErrUnknownFief reports a fief there isn't.
-	ErrUnknownFief = errors.New("no such fief")
+	ErrUnknownFief error = &kernel.RefusalError{
+		Text:   "no such fief",
+		Public: "There is no such fief. Reload the page.",
+	}
 )
 
 // Owners checks that a session is the owner's (D-66, D-79); the identity context

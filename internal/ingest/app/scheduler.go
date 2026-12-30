@@ -10,12 +10,16 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/ingest"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // ErrSyncRunning reports a sync of an instance that is already syncing, in
 // this process or, through the store's claim, in another.
-var ErrSyncRunning = errors.New("a sync of the instance is already running")
+var ErrSyncRunning error = &kernel.RefusalError{
+	Text:   "a sync of the instance is already running",
+	Public: "This connector is syncing already, so no second sync was started. Wait for it to end.",
+}
 
 // leaseMargin is how much longer than one attempt's timeout a claim on an
 // instance lasts, so a claim outlives the attempt that holds it.

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-uploads-through-core",
+  "sourceFile": "internal/ingest/connectapi/statements.go",
+  "symbol": "statements.fail",
+  "verdict": "keeps",
+  "note": "Uploads still go to the core and its connector; a refusal gets the same code with the owner's text, and a deleted account gets NOT_FOUND instead of INTERNAL.",
+  "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
+  "codeHash": "sha256:ea7a03fc0ab83569d04cc2370ec5ced5b679fbd17b5e623c3b5fbcbd881636f5",
+  "startLine": 118,
+  "endLine": 125,
+  "recordedAt": "2026-12-30T00:02:21.057Z"
+}

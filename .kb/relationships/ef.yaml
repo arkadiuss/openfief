@@ -1434,3 +1434,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4642b0bc9db2
+  - type: constrains
+    from: REQ-identity-enrollment-link-refusal
+    to: FACT-SUBJECT-IDENTITY-ENROLLMENT-LINK-REFUSAL
+    created_at: 2026-12-29T23:32:36.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9f0a89eed8a
+  - type: specified_by
+    from: REQ-identity-enrollment-link-refusal
+    to: SCEN-identity-enrollment-link-refusal
+    created_at: 2026-12-29T23:32:36.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7475d454d43a

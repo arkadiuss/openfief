@@ -1,7 +1,6 @@
 package thesis
 
 import (
-	"errors"
 	"fmt"
 	"regexp"
 	"slices"
@@ -9,6 +8,8 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors about a draft thesis. The wrapped text names the field and never
@@ -17,12 +18,21 @@ var (
 	// ErrInvalid reports a draft that breaks a rule: a missing field, a
 	// horizon that is neither long term nor short term, a text too long, or a
 	// lease's size, which a thesis does not hold.
-	ErrInvalid = errors.New("invalid thesis")
+	ErrInvalid error = &kernel.RefusalError{
+		Text:   "invalid thesis",
+		Public: "The thesis breaks a rule, so it wasn't saved. Check each field and try again.",
+	}
 	// ErrNotFound reports a thesis, or a version of one, that does not exist.
-	ErrNotFound = errors.New("thesis not found")
+	ErrNotFound error = &kernel.RefusalError{
+		Text:   "thesis not found",
+		Public: "This thesis, or this version of it, doesn't exist. Reload the page.",
+	}
 	// ErrStale reports an edit made on a version that is no longer the latest:
 	// the owner edited the draft elsewhere in the meantime.
-	ErrStale = errors.New("the thesis has a newer version")
+	ErrStale error = &kernel.RefusalError{
+		Text:   "the thesis has a newer version",
+		Public: "The thesis has a newer version, so your edit wasn't saved. Open the newest version and make your changes there.",
+	}
 )
 
 // DataTier is the data tier of a thesis's text and instruments (D-206): T1.
@@ -109,7 +119,8 @@ func (d *Draft) Text() []string {
 // validate checks a tidied draft.
 func (d *Draft) validate() error {
 	if d.Statement == "" || utf8.RuneCountInString(d.Statement) > MaxStatementRunes {
-		return fmt.Errorf("%w: the statement is 1 to %d characters", ErrInvalid, MaxStatementRunes)
+		return fmt.Errorf("%w: the statement is 1 to %d characters", kernel.Refuse(ErrInvalid,
+			kernel.PublicText(fmt.Sprintf("The statement is empty or too long, so the thesis wasn't saved. Write 1 to %d characters.", MaxStatementRunes))), MaxStatementRunes)
 	}
 	if _, err := ParseHorizon(string(d.Horizon)); err != nil {
 		return err
@@ -119,10 +130,12 @@ func (d *Draft) validate() error {
 	}
 	all := append(d.Text(), d.Statement)
 	if slices.ContainsFunc(all, hasControl) {
-		return fmt.Errorf("%w: no control characters", ErrInvalid)
+		return fmt.Errorf("%w: no control characters", kernel.Refuse(ErrInvalid,
+			"The thesis has characters that can't be shown, so it wasn't saved. Type it as plain text."))
 	}
 	if slices.ContainsFunc(all, MentionsSize) {
-		return fmt.Errorf("%w: a thesis holds no lease size or amount", ErrInvalid)
+		return fmt.Errorf("%w: a thesis holds no lease size or amount", kernel.Refuse(ErrInvalid,
+			"The thesis names an amount or a lease's size, so it wasn't saved. Leave those out: they are set with the fief."))
 	}
 	return nil
 }
@@ -142,11 +155,13 @@ func (d *Draft) validateLists() error {
 	}
 	for _, l := range lists {
 		if len(l.items) == 0 || len(l.items) > l.max {
-			return fmt.Errorf("%w: 1 to %d %s", ErrInvalid, l.max, l.name)
+			return fmt.Errorf("%w: 1 to %d %s", kernel.Refuse(ErrInvalid,
+				kernel.PublicText(fmt.Sprintf("The thesis needs 1 to %d %s, so it wasn't saved.", l.max, l.name))), l.max, l.name)
 		}
 		for _, it := range l.items {
 			if utf8.RuneCountInString(it) > l.runes {
-				return fmt.Errorf("%w: each of the %s is at most %d characters", ErrInvalid, l.name, l.runes)
+				return fmt.Errorf("%w: each of the %s is at most %d characters", kernel.Refuse(ErrInvalid,
+					kernel.PublicText(fmt.Sprintf("One of the %s is too long, so the thesis wasn't saved. Each has at most %d characters.", l.name, l.runes))), l.name, l.runes)
 			}
 		}
 	}

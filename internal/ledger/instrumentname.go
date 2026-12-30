@@ -1,11 +1,12 @@
 package ledger
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // MaxInstrumentNameRunes caps an instrument's display name, as a ticker's
@@ -14,7 +15,10 @@ const MaxInstrumentNameRunes = 200
 
 // ErrInvalidInstrumentName reports a display name that is empty, too long
 // or holds a control character.
-var ErrInvalidInstrumentName = errors.New("invalid instrument name")
+var ErrInvalidInstrumentName error = &kernel.RefusalError{
+	Text:   "invalid instrument name",
+	Public: "The name is empty, too long or has characters that can't be shown, so nothing was saved. Enter a shorter plain name.",
+}
 
 // InstrumentName is one display name of an instrument (D-197), as it was
 // recorded: one a connector delivered, such as XTB's display name, IBKR's
