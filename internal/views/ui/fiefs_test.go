@@ -154,6 +154,33 @@ func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 	wantStatus(t, rec, http.StatusNotFound)
 }
 
+// TestAFiefsPageNamesTheAgentsVersion shows the image that the agent's plugin runs, and says so when none was
+// seen; a fief that is only proposed has none to name (D-307).
+func TestAFiefsPageNamesTheAgentsVersion(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.fiefs.useFiefs()
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), "made-up/agent-forest:1.2.0", " since <span")
+	const unseen = "OpenFief hasn't seen it run yet."
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), unseen)
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+proposedFiefID), unseen)
+}
+
+// TestAFiefsPageSaysThatFeesTookItPastItsLease says it of an active fief alone: anything else that takes the
+// usage past the lease suspends the fief, and its page says why (D-236).
+func TestAFiefsPageSaysThatFeesTookItPastItsLease(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.fiefs.useFiefs()
+	const words = "Fees took this fief past its lease, so nothing is available for a buy. It can still sell what it holds."
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), words)
+	h.fiefs.fiefs[0].Usage.Total = eur("1000.00")
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
+	h.fiefs.fiefs[0].Usage.Total = eur("1000.01")
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
+}
+
 func TestAFiefsPageSaysWhyItIsHeld(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

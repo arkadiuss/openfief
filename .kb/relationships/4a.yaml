@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e4ee09f4e77
+  - type: verified_by
+    from: SCEN-ui-thesis-proposes-fief
+    to: TEST-ui-thesis-proposes-fief
+    created_at: 2026-12-30T15:01:27.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5936d567116

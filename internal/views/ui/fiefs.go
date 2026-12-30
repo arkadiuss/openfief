@@ -466,6 +466,15 @@ func under(x, y string) bool {
 	return errA == nil && errB == nil && a.Cmp(b) < 0
 }
 
+// FeesPastLease reports that fees alone took the usage past the lease: anything else that does suspends
+// the fief (D-236).
+func (r *fiefRow) FeesPastLease() bool {
+	return r.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE && !r.GetUnreadable() && under(r.GetLease().GetAmount(), r.GetUsage().GetTotal().GetAmount())
+}
+
+// AgentSince is since when its agent's plugin runs the image it was seen to run last.
+func (r *fiefRow) AgentSince() string { return stamp(r.GetAgentImageSince()) }
+
 // stamp writes a time as the pages write it; empty for one the core didn't give.
 func stamp(t *timestamppb.Timestamp) string {
 	if t == nil {

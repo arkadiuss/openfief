@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ad5cc2d3673
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentsince
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T15:06:37.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fd794c54a27
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentsince
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T15:06:37.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7890c92651ae

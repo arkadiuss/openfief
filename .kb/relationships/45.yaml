@@ -1882,3 +1882,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-261814f2a56f
+  - type: executable_for
+    from: SYM-m1-views-ui-thesis-test-testadraftthesisleadstoafiefonit
+    to: TEST-ui-theses
+    created_at: 2026-12-30T15:06:46.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f21850078ec3

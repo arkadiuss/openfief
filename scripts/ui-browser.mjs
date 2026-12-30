@@ -466,7 +466,7 @@ async function opinionsAndTheses(browser) {
     await page.screenshot({ path: path.join(out, `phone${width}-light-theses-list.png`), fullPage: true });
     await page.goto(base + '/settings/theses/0000000000000001', { waitUntil: 'networkidle' });
     body = await page.textContent('body');
-    check(body.includes('Version 2 (current)') && body.includes('Version 1 ·') && body.includes('Start an agent: arrives with the control plane.'), `${label}: the draft's page lacks its versions or the hint`);
+    check(body.includes('Version 2 (current)') && body.includes('Version 1 ·') && body.includes('Propose a fief on this thesis'), `${label}: the draft's page lacks its versions or the link that proposes a fief`);
     check(await page.locator('.versions details').count() === 2 && await page.locator('.versions details[open]').count() === 1, `${label}: the history is not two folds with the current one open`);
     check(await sideways(page) <= 0, `${label}: a draft's page scrolls sideways`);
     await page.screenshot({ path: path.join(out, `phone${width}-light-thesis-page.png`), fullPage: true });

@@ -8,7 +8,8 @@
 <section class="card" aria-labelledby="thesis-title">
   <h2 id="thesis-title" class="eyebrow">Version {{.Version}}</h2>
   {{with .Latest}}{{template "thesis-fields" .}}{{end}}
-  <p class="help">T1 data: a thesis's text and the instruments it names. {{.Hint}}</p>
+  <p class="help">T1 data: a thesis's text and the instruments it names.{{if not .Propose}} No agent can work on it: this OpenFief takes no fiefs while trading is off.{{end}}</p>
+  {{with .Propose}}<p><a href="{{.}}">Propose a fief on this thesis</a></p>{{end}}
 </section>
 
 <section class="card" aria-labelledby="edit-title">

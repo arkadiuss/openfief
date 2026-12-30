@@ -405473,3 +405473,67 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-fief-changes
+  - id: SYM-m1-views-ui-fiefs-test-testafiefspagenamestheagentsversion
+    title: TestAFiefsPageNamesTheAgentsVersion
+    status: active
+    sourceFile: internal/views/ui/fiefs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T15:05:56.200Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-version
+  - id: SYM-m1-views-ui-fiefs-test-testafiefspagesaysthatfeestookitpastitslease
+    title: TestAFiefsPageSaysThatFeesTookItPastItsLease
+    status: active
+    sourceFile: internal/views/ui/fiefs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T15:06:09.067Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-version
+  - id: SYM-m1-views-ui-fiefs-fiefrow-feespastlease
+    title: fiefRow.FeesPastLease
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T15:06:20.392Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-views-ui-fiefs-fiefrow-agentsince
+    title: fiefRow.AgentSince
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T15:06:30.925Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-ui-fief-agent-version
+  - id: SYM-m1-views-ui-thesis-test-testadraftthesisleadstoafiefonit
+    title: TestADraftThesisLeadsToAFiefOnIt
+    status: active
+    sourceFile: internal/views/ui/thesis_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-236 and D-307 in section 4 of docs/DESIGN.md with the coordinator session's brief on what the owner changes of a fief, 2026-12-27
+      recorded_at: 2026-12-30T15:06:40.525Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-theses
