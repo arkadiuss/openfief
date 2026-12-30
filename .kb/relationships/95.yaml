@@ -1546,3 +1546,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-245cc14f626c
+  - type: verified_by
+    from: SCEN-valuation-fee-rule-unset
+    to: TEST-ingest-fee-rule-set
+    created_at: 2026-12-30T10:43:18.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e8aa0c0020a
+  - type: verified_by
+    from: SCEN-valuation-fee-rule-unset
+    to: TEST-views-ui-fee-rule-set
+    created_at: 2026-12-30T10:43:18.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-652fe5f015bc
+  - type: verified_by
+    from: SCEN-valuation-fee-rule-unset
+    to: TEST-valuation-pg-fee-rule-set
+    created_at: 2026-12-30T10:43:18.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e563e3612ad

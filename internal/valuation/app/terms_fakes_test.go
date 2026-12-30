@@ -40,8 +40,9 @@ func (f *fakeStore) TaxWrapper(_ context.Context, account ledger.AccountID) (jur
 	return w, ok, f.err
 }
 
-func (f *fakeStore) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error) {
-	return f.fees[account], f.err
+func (f *fakeStore) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error) {
+	rule, set := f.fees[account]
+	return rule, set, f.err
 }
 
 func (f *fakeStore) ValueSettings(context.Context) (jurisdiction.Settings, error) {

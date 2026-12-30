@@ -87,6 +87,9 @@ type TradingReports interface {
 	// FeesPastReserved returns the orders whose fees came to more than was reserved for them,
 	// though the fee schedule explains each (D-247).
 	FeesPastReserved(ctx context.Context) ([]FeesPastReserved, error)
+	// FeesPastRule returns the orders with a fee that the owner's rule for the account doesn't
+	// explain (D-291).
+	FeesPastRule(ctx context.Context) ([]FeesPastReserved, error)
 	// UnsoldSales returns the owner's own sales that ended with units unsold (D-306).
 	UnsoldSales(ctx context.Context) ([]UnsoldSale, error)
 	// UnbookedReports returns what can't be booked and no fief can answer for.
@@ -106,7 +109,7 @@ type OutsideTrade struct {
 }
 
 // FeesPastReserved is an order of a fief, a buy or a sale of Symbol, whose fees came to more
-// than was reserved for it.
+// than was reserved for it, or than the owner's fee rule explains.
 type FeesPastReserved struct {
 	Account ledger.AccountID
 	Fief    string
@@ -284,6 +287,7 @@ func TradingChecks(t Trading) []Check {
 		fewOfADay(attention.KindDirectTrade, t.DirectTrades, sayDirect, sayMoreDirect),
 		tradingCheck(attention.KindOutsideFiefFill, t.OutsideFiefFills, sayOutside),
 		tradingCheck(attention.KindFeesPastReserved, t.FeesPastReserved, sayFees),
+		tradingCheck(attention.KindFeesPastRule, t.FeesPastRule, sayPastRule),
 		tradingCheck(attention.KindSaleUnsold, t.UnsoldSales, sayUnsold),
 		fewOfADay(attention.KindBrokerReportUnbooked, t.UnbookedReports, sayReport, sayMoreReports),
 		tradingCheck(attention.KindFiefSuspended, t.SuspendedFiefs, saySuspended),
@@ -405,18 +409,32 @@ func sayOutside(t *OutsideTrade) saying {
 		"Check it at the broker, decide what to do with it, then resolve this."}
 }
 
-// sayFees says the same whatever comes later of the order, a fee the table doesn't explain
+// sayFees says the same whatever comes later of the order, a fee that nothing explains
 // included, so one the owner resolved stays so.
 func sayFees(o *FeesPastReserved) saying {
-	what := "buy"
-	if o.Sold {
-		what = "sale"
-	}
 	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(
 		"The fees of a %s of %s by fief %q came to more than was reserved for it, as when the broker charges its minimum fee on each part of an order. "+
-			"What the broker's fee table explains of that is booked and suspends nothing. If a fee was above the table too, the fief is suspended, and another item says so. "+
-			"The fees count toward its lease: once it uses more than the lease, it can't buy, and it can still sell a holding whole, in one order. "+
-			"Resolve this once you have seen it.", what, cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
+			"What the broker's fee table, or your own fee rule for the account, explains of that is booked and suspends nothing. If a fee was above that too, another item says so. "+
+			countTowardTheLease+"Resolve this once you have seen it.", o.side(), cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
+}
+
+// countTowardTheLease says what fees do to the fief that paid them.
+const countTowardTheLease = "The fees count toward its lease: once it uses more than the lease, it can't buy, and it can still sell a holding whole, in one order. "
+
+// side says what the order was.
+func (o *FeesPastReserved) side() string {
+	if o.Sold {
+		return "sale"
+	}
+	return "buy"
+}
+
+func sayPastRule(o *FeesPastReserved) saying {
+	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(
+		"The import shows a fee of a %s of %s by fief %q that the account's fee rule doesn't explain, so the rule may be off. "+
+			"The fee is booked as the import has it and suspends nothing. "+countTowardTheLease+
+			"Check what your broker charges, and correct the account's sale commission, minimum or currency conversion on the Accounts page. Then resolve this.",
+		o.side(), cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
 }
 
 func sayUnsold(u *UnsoldSale) saying {

@@ -66,7 +66,9 @@ components:
           allOf:
             - $ref: '#/components/schemas/openfief.views.v1.FeeRule'
           title: fee_rule
-          description: The fee rule its broker charges a sale (D-78); zero until set.
+          description: |-
+            The fee rule its broker charges a sale (D-78); unset until the owner sets
+             one, if only to zero, and sales are taken to cost nothing until then.
         bondPayout:
           allOf:
             - $ref: '#/components/schemas/openfief.views.v1.BondPayout'

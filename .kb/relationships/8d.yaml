@@ -1672,13 +1672,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c5df854a4d7
-  - type: implements
-    from: SYM-m1-fiefs-fief-fief-book
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:03:41.492Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1c8067b562cc
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getdated
     to: TEST-views-fief-waiting
@@ -1826,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d89dfcc313
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-book
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:46:03.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e9c01ee047f

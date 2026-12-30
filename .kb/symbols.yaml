@@ -259486,14 +259486,14 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:46:15.544Z
+      recorded_at: 2026-12-23T01:46:15.000Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-fill-cost
@@ -259503,13 +259503,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:46:21.174Z
+      recorded_at: 2026-12-23T01:46:21.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order
@@ -259584,7 +259584,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:46:49.987Z
+      recorded_at: 2026-12-23T01:46:49.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -259592,7 +259592,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
       - type: implements
@@ -259610,13 +259610,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:46:56.040Z
+      recorded_at: 2026-12-23T01:46:56.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-kill
@@ -259658,13 +259658,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:47:14.653Z
+      recorded_at: 2026-12-23T01:47:14.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-checkfill
@@ -259674,7 +259674,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:47:20.690Z
+      recorded_at: 2026-12-23T01:47:20.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -259682,7 +259682,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -259756,7 +259756,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:47:51.429Z
+      recorded_at: 2026-12-23T01:47:51.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -259764,7 +259764,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -259863,7 +259863,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:48:45.154Z
+      recorded_at: 2026-12-23T01:48:45.000Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
     relationships:
@@ -259872,7 +259872,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
@@ -259884,13 +259884,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:48:50.548Z
+      recorded_at: 2026-12-23T01:48:50.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-breach
@@ -259909,13 +259909,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:49:01.224Z
+      recorded_at: 2026-12-23T01:49:01.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-budget-commit
@@ -259925,7 +259925,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:49:06.870Z
+      recorded_at: 2026-12-23T01:49:06.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -259941,7 +259941,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-decision-d249-4-each-fill-commits-its-notional
       - type: implements
@@ -259963,7 +259963,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:49:12.477Z
+      recorded_at: 2026-12-23T01:49:12.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -259983,7 +259983,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -260019,7 +260019,7 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:49:23.499Z
+      recorded_at: 2026-12-23T01:49:23.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -260029,7 +260029,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-order-fees-settled
       - type: implements
-        target: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
+        target: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-fees-alone
       - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
@@ -260057,13 +260057,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:49:34.697Z
+      recorded_at: 2026-12-23T01:49:34.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-purchase
@@ -260760,13 +260760,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T02:47:07.946Z
+      recorded_at: 2026-12-23T02:47:07.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
-        target: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
+        target: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-fees-alone
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
       - type: implements
@@ -261673,13 +261673,13 @@ symbols:
     origin:
       kind: agent
       ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T04:34:23.106Z
+      recorded_at: 2026-12-23T04:34:23.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-fill-budget-payfee
@@ -395878,3 +395878,673 @@ symbols:
         target: TEST-ui-ask-says-ai-off
       - type: implements
         target: REQ-ui-ask-says-ai-off
+  - id: SYM-feerule-cmd-core-budgetledger-test-ledgersources-feesknown
+    title: ledgerSources.FeesKnown
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T11:53:40.964Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fee-rule
+  - id: SYM-feerule-cmd-core-fiefattention-fiefattention-feespastrule
+    title: fiefAttention.FeesPastRule
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T11:53:56.954Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-cmd-core-fiefattention-fiefattention-oddfees
+    title: fiefAttention.oddFees
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T11:54:11.864Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-test-rulebook
+    title: ruleBook
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T11:54:26.946Z
+  - id: SYM-feerule-cmd-core-fiefconnections-test-rulebook-feerule
+    title: ruleBook.FeeRule
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:15.055Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fees-by-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-test-inzloty
+    title: inZloty
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:30.732Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fees-by-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-test-testfeesbytheownersrule
+    title: TestFeesByTheOwnersRule
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:44.638Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fees-by-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-test-testfeesknownintheleasescurrency
+    title: TestFeesKnownInTheLeasesCurrency
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:02:58.449Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fees-by-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-feerulestore
+    title: feeRuleStore
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:03:15.573Z
+  - id: SYM-feerule-cmd-core-fiefconnections-ownersrules
+    title: ownersRules
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:03:33.511Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: covered_by
+        target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-ownersfees
+    title: ownersFees
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:03:48.413Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: covered_by
+        target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
+    title: ownersRules.FeesKnown
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:03.842Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: covered_by
+        target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-ownersrules-of
+    title: ownersRules.of
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:21.457Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: covered_by
+        target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-ownersfees-fee
+    title: ownersFees.Fee
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:39.712Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: covered_by
+        target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-cmd-core-fiefconnections-ownersfees-setbyowner
+    title: ownersFees.SetByOwner
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:04:57.033Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: covered_by
+        target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-cmd-core-fieffeerule-test-testafiefneedsthefeeruleofitsaccount
+    title: TestAFiefNeedsTheFeeRuleOfItsAccount
+    status: active
+    sourceFile: cmd/core/fieffeerule_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:05:15.448Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fee-rule
+  - id: SYM-feerule-cmd-core-fieffeerule-test-testimportedfeeabovetheownersrule
+    title: TestImportedFeeAboveTheOwnersRule
+    status: active
+    sourceFile: cmd/core/fieffeerule_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:05:31.882Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fee-rule
+  - id: SYM-feerule-cmd-core-fieffeerule-test-handfixture-charged
+    title: handFixture.charged
+    status: active
+    sourceFile: cmd/core/fieffeerule_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:05:49.677Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fee-rule
+  - id: SYM-feerule-cmd-core-fieffeerule-test-handfixture-wantatitslease
+    title: handFixture.wantAtItsLease
+    status: active
+    sourceFile: cmd/core/fieffeerule_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:06.613Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-fee-rule
+  - id: SYM-feerule-attention-app-trading-test-faketrading-feespastrule
+    title: fakeTrading.FeesPastRule
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:21.882Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-feerule-attention-app-trading-feespastreserved-side
+    title: FeesPastReserved.side
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:38.040Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-attention-app-trading-saypastrule
+    title: sayPastRule
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:06:56.913Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-execution-app-orders-nofees-setbyowner
+    title: noFees.SetByOwner
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:07:14.856Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-app-feerule-feerules
+    title: FeeRules
+    status: active
+    sourceFile: internal/fiefs/app/feerule.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:07:31.296Z
+  - id: SYM-feerule-fiefs-app-feerule-fiefs-withfeerules
+    title: Fiefs.WithFeeRules
+    status: active
+    sourceFile: internal/fiefs/app/feerule.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:07:47.950Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-app-feerule-fiefs-feesknown
+    title: Fiefs.feesKnown
+    status: active
+    sourceFile: internal/fiefs/app/feerule.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:06.316Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-fill-budget-feesalone
+    title: Budget.feesAlone
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:22.654Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-owners-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-fill-unexplained
+    title: unexplained
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:39.548Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-owners-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-fill-unchecked
+    title: unchecked
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:08:56.724Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-owners-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-lease-ownersrule
+    title: ownersRule
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:09:17.363Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-owners-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-orderfee-test-byowner
+    title: byOwner
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:09:38.683Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-orderfee-test-byowner-setbyowner
+    title: byOwner.SetByOwner
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:10:12.208Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-orderfee-test-testafeepasttheownersrulesuspendsnothing
+    title: TestAFeePastTheOwnersRuleSuspendsNothing
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:10:46.029Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-orderfee-test-testlaterpartsafterafeepasttheownersrule
+    title: TestLaterPartsAfterAFeePastTheOwnersRule
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:11:06.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-orderfee-test-testsettlingbytheownersrule
+    title: TestSettlingByTheOwnersRule
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:11:35.656Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-owners-fee-rule
+  - id: SYM-feerule-fiefs-orderfee-budget-charged
+    title: Budget.charged
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:12:02.304Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-owners-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-postgres-needsowner-store-feespastrule
+    title: Store.FeesPastRule
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:12:31.446Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-fiefs-postgres-needsowner-store-orderswith
+    title: Store.ordersWith
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:12:59.450Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-feerule-ingest-connectapi-accounts-test-testaccountservicezerofeerule
+    title: TestAccountServiceZeroFeeRule
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:13:25.964Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-fee-rule-set
+  - id: SYM-feerule-jurisdiction-fee-test-testfeeruleorderfee
+    title: TestFeeRuleOrderFee
+    status: active
+    sourceFile: internal/jurisdiction/fee_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:13:51.486Z
+    relationships:
+      - type: executable_for
+        target: TEST-jurisdiction-order-fee
+  - id: SYM-feerule-jurisdiction-fee-feerule-in
+    title: FeeRule.In
+    status: active
+    sourceFile: internal/jurisdiction/fee.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:14:09.049Z
+    relationships:
+      - type: covered_by
+        target: TEST-jurisdiction-order-fee
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-jurisdiction-fee-feerule-orderfee
+    title: FeeRule.OrderFee
+    status: active
+    sourceFile: internal/jurisdiction/fee.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:14:29.721Z
+    relationships:
+      - type: covered_by
+        target: TEST-jurisdiction-order-fee
+      - type: implements
+        target: REQ-fiefs-owners-fee-rule
+  - id: SYM-feerule-views-ui-accounts-fillfees
+    title: fillFees
+    status: active
+    sourceFile: internal/views/ui/accounts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:14:47.815Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-ui-fee-rule-set
+      - type: implements
+        target: REQ-valuation-fee-rule-set
+  - id: SYM-feerule-views-ui-values-test-testfeefieldstellnorulefromzero
+    title: TestFeeFieldsTellNoRuleFromZero
+    status: active
+    sourceFile: internal/views/ui/values_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:15:05.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ui-fee-rule-set
+  - id: SYM-feerule-fiefs-lease-ownersrule-shape
+    title: OwnersRule
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
+      recorded_at: 2026-12-30T13:15:20.874Z
+  - id: SYM-feerule-cmd-core-manualmode-test-testmanualmodenotserved
+    title: TestManualModeNotServed
+    status: active
+    sourceFile: cmd/core/manualmode_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:17:51.519Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-manual-not-served
+  - id: SYM-feerule-fiefs-app-manual-fiefs-withmanualorders
+    title: Fiefs.WithManualOrders
+    status: active
+    sourceFile: internal/fiefs/app/manual.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:18:11.978Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-fiefs-app-manual-fiefs-servesmode
+    title: Fiefs.ServesMode
+    status: active
+    sourceFile: internal/fiefs/app/manual.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:18:31.194Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-execution-app-control-budgetledger-serves
+    title: BudgetLedger.serves
+    status: active
+    sourceFile: internal/execution/app/control.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:18:51.261Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-execution-app-killsonly-nomoney-servesmode
+    title: noMoney.ServesMode
+    status: active
+    sourceFile: internal/execution/app/killsonly.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:19:09.779Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-manual-not-served
+      - type: implements
+        target: REQ-fiefs-manual-mode-served
+  - id: SYM-feerule-execution-app-ports-fiefmodes-shape
+    title: FiefModes
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-291 and D-269 of docs/DESIGN.md, with the coordinator session's brief of 2026-12-30 to refuse manual mode where the core doesn't serve it
+      recorded_at: 2026-12-30T13:19:24.015Z

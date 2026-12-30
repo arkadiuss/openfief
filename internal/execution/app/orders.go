@@ -773,7 +773,7 @@ func dayOf(at time.Time) (kernel.Date, error) {
 func (l *BudgetLedger) feesOrNone(ctx context.Context, fief fiefs.ID) fiefs.FeeSchedule { //nolint:ireturn // the port's own type
 	fees, err := l.sources.Fees(ctx, fief)
 	if err != nil {
-		return noFees{err: err}
+		return noFees{err: err, owners: errors.Is(err, ErrOwnersFees)}
 	}
 	return fees
 }
@@ -788,8 +788,15 @@ func (l *BudgetLedger) feesOfIntent(ctx context.Context, id execution.IntentID) 
 	return l.feesOrNone(ctx, fief), nil
 }
 
-// noFees is the schedule of a broker whose fees can't be read.
-type noFees struct{ err error }
+// noFees is the schedule of a broker whose fees can't be read. owners says that the owner's own
+// rule tells them, so that what it can't explain suspends nothing (fiefs.OwnersRule).
+type noFees struct {
+	err    error
+	owners bool
+}
+
+// SetByOwner says whether the owner's own rule tells the fees.
+func (n noFees) SetByOwner() bool { return n.owners }
 
 // Fee fails.
 func (n noFees) Fee(kernel.Quantity, kernel.Money) (kernel.Money, error) {

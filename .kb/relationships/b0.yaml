@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb770bd6075b
+  - type: executable_for
+    from: SYM-feerule-jurisdiction-fee-test-testfeeruleorderfee
+    to: TEST-jurisdiction-order-fee
+    created_at: 2026-12-30T11:08:14.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2d0ab2f40e

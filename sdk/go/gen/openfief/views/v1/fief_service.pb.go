@@ -1029,6 +1029,10 @@ const (
 	// It took more than its order held by fees the broker's fee table explains,
 	// as when each part of an order is charged the minimum. It suspends nothing.
 	FiefBreachKind_FIEF_BREACH_KIND_FEE_PAST_RESERVATION FiefBreachKind = 8
+	// Its fee was above what the owner's fee rule for the account explains, or
+	// the rule couldn't be used, on an account without a trading connection
+	// (D-291). It suspends nothing: the owner checks the rule.
+	FiefBreachKind_FIEF_BREACH_KIND_PAST_FEE_RULE FiefBreachKind = 9
 )
 
 // Enum value maps for FiefBreachKind.
@@ -1043,6 +1047,7 @@ var (
 		6: "FIEF_BREACH_KIND_PAST_FEE_SCHEDULE",
 		7: "FIEF_BREACH_KIND_FEE_NOT_CHECKED",
 		8: "FIEF_BREACH_KIND_FEE_PAST_RESERVATION",
+		9: "FIEF_BREACH_KIND_PAST_FEE_RULE",
 	}
 	FiefBreachKind_value = map[string]int32{
 		"FIEF_BREACH_KIND_UNSPECIFIED":          0,
@@ -1054,6 +1059,7 @@ var (
 		"FIEF_BREACH_KIND_PAST_FEE_SCHEDULE":    6,
 		"FIEF_BREACH_KIND_FEE_NOT_CHECKED":      7,
 		"FIEF_BREACH_KIND_FEE_PAST_RESERVATION": 8,
+		"FIEF_BREACH_KIND_PAST_FEE_RULE":        9,
 	}
 )
 
@@ -4647,7 +4653,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x1dFIEF_TERMS_EVENT_CHANGE_LEASE\x10\x02\x12 \n" +
 	"\x1cFIEF_TERMS_EVENT_CHANGE_MODE\x10\x03\x12$\n" +
 	" FIEF_TERMS_EVENT_CHANGE_SETTINGS\x10\x04\x12\x1e\n" +
-	"\x1aFIEF_TERMS_EVENT_REAPPROVE\x10\x05*\xd9\x02\n" +
+	"\x1aFIEF_TERMS_EVENT_REAPPROVE\x10\x05*\xfd\x02\n" +
 	"\x0eFiefBreachKind\x12 \n" +
 	"\x1cFIEF_BREACH_KIND_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bFIEF_BREACH_KIND_PAST_LIMIT\x10\x01\x12\x1f\n" +
@@ -4657,7 +4663,8 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x1eFIEF_BREACH_KIND_PAST_HOLDINGS\x10\x05\x12&\n" +
 	"\"FIEF_BREACH_KIND_PAST_FEE_SCHEDULE\x10\x06\x12$\n" +
 	" FIEF_BREACH_KIND_FEE_NOT_CHECKED\x10\a\x12)\n" +
-	"%FIEF_BREACH_KIND_FEE_PAST_RESERVATION\x10\b2\xc4\x04\n" +
+	"%FIEF_BREACH_KIND_FEE_PAST_RESERVATION\x10\b\x12\"\n" +
+	"\x1eFIEF_BREACH_KIND_PAST_FEE_RULE\x10\t2\xc4\x04\n" +
 	"\vFiefService\x12S\n" +
 	"\bHasFiefs\x12\".openfief.views.v1.HasFiefsRequest\x1a#.openfief.views.v1.HasFiefsResponse\x12V\n" +
 	"\tListFiefs\x12#.openfief.views.v1.ListFiefsRequest\x1a$.openfief.views.v1.ListFiefsResponse\x12P\n" +

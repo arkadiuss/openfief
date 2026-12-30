@@ -1938,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bc79b686e8e
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fieffeerule-test-handfixture-charged
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:03:38.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd47415ee4d

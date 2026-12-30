@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d285-1-fief-names-one-account",
+  "sourceFile": "internal/fiefs/app/fiefs.go",
+  "symbol": "Fiefs.AccountFor",
+  "verdict": "keeps",
+  "note": "A mode this core doesn't serve is refused before any account is chosen; for every other mode the fief still names one account, chosen by the same code.",
+  "statementHash": "sha256:49908c873484c5758c06b604293c1d32f62666937bfa5c91b2ae682dd98976e5",
+  "codeHash": "sha256:41ee00ee9146fc06036d60baff63dc4bfd2ef0bbe8a2d790f54564d25d7d4e25",
+  "startLine": 133,
+  "endLine": 146,
+  "recordedAt": "2026-12-30T13:23:04.418Z"
+}

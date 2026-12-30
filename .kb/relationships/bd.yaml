@@ -1658,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cdb5875dbcca
+  - type: verified_by
+    from: SCEN-fiefs-fee-past-rule
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T10:43:39.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cd5e9a4a89a
+  - type: verified_by
+    from: SCEN-fiefs-fee-past-rule
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T10:43:39.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44be2e37f960

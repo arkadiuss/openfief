@@ -91,8 +91,8 @@ type AccountTerms interface {
 	// TaxWrapper returns account's recorded tax wrapper, and false when
 	// none was recorded.
 	TaxWrapper(ctx context.Context, account ledger.AccountID) (jurisdiction.Wrapper, bool, error)
-	// FeeRule returns account's fee rule, the zero rule unless recorded.
-	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error)
+	// FeeRule returns account's fee rule, the zero rule and false unless recorded.
+	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error)
 	// RecordAccountForm records account's form (D-147), one its wrapper w
 	// offers.
 	RecordAccountForm(ctx context.Context, account ledger.AccountID, w jurisdiction.Wrapper, form jurisdiction.AccountForm) error
@@ -120,9 +120,10 @@ type AccountEntry struct {
 	Sleeve portfolio.SleeveID
 	// Payout is the account's payout setting (D-135, D-162); the zero
 	// setting keeps its payouts as cash.
-	Payout          ingest.PayoutSetting
-	Wrapper         jurisdiction.Wrapper
-	Fee             jurisdiction.FeeRule
+	Payout  ingest.PayoutSetting
+	Wrapper jurisdiction.Wrapper
+	// Fee is the account's fee rule (D-78), nil until the owner sets one, if only to zero.
+	Fee             *jurisdiction.FeeRule
 	Form            jurisdiction.AccountForm
 	EarlierPayments *kernel.Money
 }
@@ -179,7 +180,7 @@ type NewAccount struct {
 	// Wrapper is the account's tax wrapper; empty takes the pack's
 	// default.
 	Wrapper jurisdiction.Wrapper
-	// Fee is the account's fee rule; nil for the zero rule.
+	// Fee is the account's fee rule; nil leaves it unset.
 	Fee *jurisdiction.FeeRule
 	// Payout is the account's payout setting (D-135); nil keeps its
 	// payouts as cash.
@@ -396,7 +397,7 @@ func (a *Accounts) entry(ctx context.Context, acc ledger.Account) (AccountEntry,
 	if !recorded {
 		w = jurisdiction.DefaultWrapper(a.Pack)
 	}
-	fee, err := a.Terms.FeeRule(ctx, acc.ID)
+	fee, set, err := a.Terms.FeeRule(ctx, acc.ID)
 	if err != nil {
 		return AccountEntry{}, fmt.Errorf("loading the fee rule of %s: %w", acc.ID, err)
 	}
@@ -404,7 +405,10 @@ func (a *Accounts) entry(ctx context.Context, acc ledger.Account) (AccountEntry,
 	if err != nil {
 		return AccountEntry{}, fmt.Errorf("loading the form of %s: %w", acc.ID, err)
 	}
-	out := AccountEntry{Account: acc, Sleeve: sleeves[acc.ID], Payout: payout, Wrapper: w, Fee: fee, Form: form}
+	out := AccountEntry{Account: acc, Sleeve: sleeves[acc.ID], Payout: payout, Wrapper: w, Form: form}
+	if set {
+		out.Fee = &fee
+	}
 	paid, entered, err := a.Terms.EarlierPayments(ctx, acc.ID)
 	if err != nil {
 		return AccountEntry{}, fmt.Errorf("loading the earlier payments of %s: %w", acc.ID, err)
@@ -423,9 +427,9 @@ func (a *Accounts) newEntry(n *NewAccount) (AccountEntry, error) {
 		entry.Wrapper = jurisdiction.DefaultWrapper(a.Pack)
 	}
 	if n.Fee != nil {
-		entry.Fee = *n.Fee
+		entry.Fee = n.Fee
 	}
-	if err := a.checkTerms(entry.Wrapper, &entry.Fee); err != nil {
+	if err := a.checkTerms(entry.Wrapper, entry.Fee); err != nil {
 		return AccountEntry{}, err
 	}
 	if err := a.checkForm(entry.Wrapper, n.Form); err != nil {
@@ -484,10 +488,13 @@ func (a *Accounts) payoutFrom(from kernel.Date) (kernel.Date, error) {
 }
 
 // checkTerms checks that w is one of the pack's wrappers and fee a valid
-// rule, as invalid accounts otherwise.
+// rule or none, as invalid accounts otherwise.
 func (a *Accounts) checkTerms(w jurisdiction.Wrapper, fee *jurisdiction.FeeRule) error {
 	if !jurisdiction.HasWrapper(a.Pack, w) {
 		return fmt.Errorf("%w: %w: %q", ledger.ErrInvalidAccount, jurisdiction.ErrUnknownWrapper, w)
+	}
+	if fee == nil {
+		return nil
 	}
 	if err := fee.Validate(); err != nil {
 		return fmt.Errorf("%w: %w", ledger.ErrInvalidAccount, err)
@@ -676,9 +683,9 @@ func (a *Accounts) changed(ctx context.Context, acc ledger.Account, c *AccountCh
 		entry.Wrapper = c.Wrapper
 	}
 	if c.Fee != nil {
-		entry.Fee = *c.Fee
+		entry.Fee = c.Fee
 	}
-	if err := a.checkTerms(entry.Wrapper, &entry.Fee); err != nil {
+	if err := a.checkTerms(entry.Wrapper, entry.Fee); err != nil {
 		return AccountEntry{}, kernel.Date{}, err
 	}
 	entry.Name, entry.Sleeve = c.Name, c.Sleeve

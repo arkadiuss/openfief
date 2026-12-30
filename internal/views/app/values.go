@@ -20,8 +20,8 @@ type Terms interface {
 	// TaxWrapper returns account's recorded tax wrapper, and false when
 	// none was recorded.
 	TaxWrapper(ctx context.Context, account ledger.AccountID) (jurisdiction.Wrapper, bool, error)
-	// FeeRule returns account's fee rule, the zero rule unless recorded.
-	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error)
+	// FeeRule returns account's fee rule, the zero rule and false unless recorded.
+	FeeRule(ctx context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error)
 	// ValueSettings returns the owner's settings the values need.
 	ValueSettings(ctx context.Context) (jurisdiction.Settings, error)
 	// NumberFormat returns the owner's number format, and false when the
@@ -50,7 +50,8 @@ func WithJurisdiction(pack jurisdiction.Pack, terms Terms) Option {
 // was recorded, and its fee rule.
 type AccountTerms struct {
 	Wrapper jurisdiction.Wrapper
-	Fee     jurisdiction.FeeRule
+	// Fee is nil until the owner sets a rule, if only to zero (D-78).
+	Fee *jurisdiction.FeeRule
 	// Form is the account's form (D-147); empty when none was recorded.
 	Form jurisdiction.AccountForm
 	// EarlierPayments are what was paid in before the account's history
@@ -71,7 +72,7 @@ func (v *Views) AccountTerms(ctx context.Context, account ledger.AccountID) (Acc
 	if !recorded {
 		w = jurisdiction.DefaultWrapper(v.pack)
 	}
-	fee, err := v.terms.FeeRule(ctx, account)
+	fee, set, err := v.terms.FeeRule(ctx, account)
 	if err != nil {
 		return AccountTerms{}, fmt.Errorf("loading the fee rule of %s: %w", account, err)
 	}
@@ -79,7 +80,10 @@ func (v *Views) AccountTerms(ctx context.Context, account ledger.AccountID) (Acc
 	if err != nil {
 		return AccountTerms{}, fmt.Errorf("loading the form of %s: %w", account, err)
 	}
-	out := AccountTerms{Wrapper: w, Fee: fee, Form: form}
+	out := AccountTerms{Wrapper: w, Form: form}
+	if set {
+		out.Fee = &fee
+	}
 	paid, entered, err := v.terms.EarlierPayments(ctx, account)
 	if err != nil {
 		return AccountTerms{}, fmt.Errorf("loading the earlier payments of %s: %w", account, err)

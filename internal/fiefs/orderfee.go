@@ -33,7 +33,8 @@ type OrderFees struct {
 // explain is BreachPastFeeSchedule, raised as the last fill's. An order of which a fill raised
 // it before raises nothing: the owner knows that its fees are wrong. Nor does one of a fief
 // that is over. A schedule that can't be read now says nothing of a fee, and raises nothing: a
-// short outage would suspend every fief with an order that ends in it.
+// short outage would suspend every fief with an order that ends in it. Where the schedule is a rule
+// the owner set, the breach is BreachPastFeeRule, and the fief stays as it is.
 func (f *Fief) SettleFees(o *OrderFees, sale bool, fees FeeSchedule) (Fief, error) {
 	over := !slices.Contains([]State{StateActive, StateSuspended, StateRevoked}, f.State) || !f.HandedOverAt.IsZero()
 	if over || len(o.Earlier) == 0 || f.toldOfFees(o.Earlier) {
@@ -44,15 +45,15 @@ func (f *Fief) SettleFees(o *OrderFees, sale bool, fees FeeSchedule) (Fief, erro
 		settled.Units = settled.Units.Add(o.Earlier[i].Units)
 	}
 	if beyond, err := f.Budget.excess(o.Earlier, &settled, sale, fees); err == nil && beyond.Sign() > 0 {
-		return f.withBudget(&f.Budget, []Breach{BreachPastFeeSchedule}, o.Earlier[len(o.Earlier)-1].ID)
+		return f.withBudget(&f.Budget, []Breach{unexplained(fees)}, o.Earlier[len(o.Earlier)-1].ID)
 	}
 	return *f, nil
 }
 
-// toldOfFees says whether one of fills raised BreachPastFeeSchedule.
+// toldOfFees says whether one of fills raised BreachPastFeeSchedule or BreachPastFeeRule.
 func (f *Fief) toldOfFees(fills []Filled) bool {
 	return slices.ContainsFunc(f.Breaches, func(r BreachRecord) bool {
-		return r.Kind == BreachPastFeeSchedule && slices.ContainsFunc(fills, func(e Filled) bool { return e.ID == r.Fill })
+		return (r.Kind == BreachPastFeeSchedule || r.Kind == BreachPastFeeRule) && slices.ContainsFunc(fills, func(e Filled) bool { return e.ID == r.Fill })
 	})
 }
 
@@ -74,11 +75,16 @@ func (b *Budget) judged(f *Filled, o *OrderFees, sale bool, fees FeeSchedule) (j
 	if err != nil {
 		return judgment{}, err
 	}
-	charged := b.zero()
-	for i := range fills {
-		charged = sum(charged, fills[i].Fee)
+	return judgment{beyond: difference(now, before), explained: difference(b.charged(f, o), now)}, nil
+}
+
+// charged returns what the fees of f's order o came to, this fill's included.
+func (b *Budget) charged(f *Filled, o *OrderFees) kernel.Money {
+	out := sum(b.zero(), f.Fee)
+	for i := range o.Earlier {
+		out = sum(out, o.Earlier[i].Fee)
 	}
-	return judgment{beyond: difference(now, before), explained: difference(charged, now)}, nil
+	return out
 }
 
 // excess returns what the fees of fills, of the order o, are beyond the larger of the

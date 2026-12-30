@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d285-3-only-account-filled-in-else-the-owner-picks",
+  "sourceFile": "internal/fiefs/app/fiefs.go",
+  "symbol": "Fiefs.AccountFor",
+  "verdict": "keeps",
+  "note": "In a mode that is served, the only fitting account is still filled in and the owner picks among several; a refused mode has nothing to fill in.",
+  "statementHash": "sha256:6d0aa06ffd40fa152faf49a2ae941302f4e759012e5b458e076bdfa93dd4389d",
+  "codeHash": "sha256:41ee00ee9146fc06036d60baff63dc4bfd2ef0bbe8a2d790f54564d25d7d4e25",
+  "startLine": 133,
+  "endLine": 146,
+  "recordedAt": "2026-12-30T13:23:06.926Z"
+}

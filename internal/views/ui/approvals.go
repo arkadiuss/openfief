@@ -507,6 +507,9 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 const (
 	// ruleAgentInstalled is the rule that a fief's agent is installed and runs.
 	ruleAgentInstalled = "agent_installed"
+	// ruleFees is the rule that the owner said what the broker of an account without a trading
+	// connection charges.
+	ruleFees = "fee_rule"
 	// ruleKill is the rule of a kill that stands.
 	ruleKill = "kill"
 )
@@ -544,6 +547,9 @@ func refusalWords() map[string]string {
 		"account_cash":       "With this, the account's fiefs would have more left to spend than the account has cash. Nothing was done. Ask again for less, or once the account has more cash.",
 		"account":            "The fief can't use the account this request names: it isn't in the fief's sleeve, or the fief has another one already. Nothing was done. Ask again with an account it can use.",
 		"account_connection": "The account's connection to its broker doesn't allow the mode this request asks for. Nothing was done. Ask again with a mode it allows.",
+		ruleFees:             "OpenFief can't trade on this fief's account, so it needs to know what your broker charges, and the account has no fee rule. Nothing was done. Set one on the account, 0 if your broker charges nothing, and ask again.",
+		"fee_rule_currency":  "The minimum in the account's fee rule is in another currency than the fief's lease, so OpenFief can't tell the fief's fees by it. Nothing was done. Set the minimum in the lease's currency, and ask again.",
+		"manual_mode":        "This version of OpenFief can't run a fief in manual mode yet, in which you place the orders yourself. Nothing was done. Ask again with draft-only.",
 		"lease_ceiling":      "This is more than the ceiling you set for the fief's lease. Nothing was done. Ask again for less, or raise the ceiling with it.",
 		"lease_usage":        "The fief already uses more than this would leave it. Nothing was done. Ask again with a larger lease, or once the fief has sold something.",
 		"open_orders":        "The fief still has orders that aren't settled. Nothing was done. Wait until each of them is, and then ask again.",
@@ -596,6 +602,9 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 	}
 	if words := waitingForAgentWords(why.GetRule(), why.GetReason()); words != "" {
 		return "Not approved: " + words + " Then approve this request again. Nothing was done and your signature was dropped."
+	}
+	if why.GetRule() == ruleFees {
+		return "Not approved: OpenFief can't read the fee rule of the fief's account now. Approve this request again in a moment. Nothing was done and your signature was dropped."
 	}
 	const again = "Nothing was done and your signature was dropped. The order still waits, so you can approve it again until this request ends."
 	switch {

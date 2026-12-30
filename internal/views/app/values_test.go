@@ -47,8 +47,9 @@ func (f *fakeTerms) TaxWrapper(_ context.Context, account ledger.AccountID) (jur
 	return w, ok, nil
 }
 
-func (f *fakeTerms) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error) {
-	return f.fees[account], nil
+func (f *fakeTerms) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error) {
+	rule, set := f.fees[account]
+	return rule, set, nil
 }
 
 func (f *fakeTerms) ValueSettings(context.Context) (jurisdiction.Settings, error) {
@@ -100,6 +101,9 @@ func TestAccountTerms(t *testing.T) {
 	got := []string{string(got1.Wrapper), string(got2.Wrapper), got2.Fee.Rate.String()}
 	if diff := cmp.Diff([]string{"taxable", "ikze", "0.01"}, got); diff != "" {
 		t.Errorf("(-want +got):\n%s", diff)
+	}
+	if got1.Fee != nil {
+		t.Errorf("acc-1's fee rule = %v, want none: the owner never set one", got1.Fee)
 	}
 }
 

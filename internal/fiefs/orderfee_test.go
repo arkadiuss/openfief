@@ -176,7 +176,7 @@ func bookPart(t *testing.T, f *fiefs.Fief, part *fiefs.Filled, order *fiefs.Orde
 }
 
 // bookAt books part of the order i-1 and returns the fief and the breaches.
-func bookAt(t *testing.T, f *fiefs.Fief, part *fiefs.Filled, order *fiefs.OrderFees, sells bool, fees feeTable) (*fiefs.Fief, []fiefs.Breach) {
+func bookAt(t *testing.T, f *fiefs.Fief, part *fiefs.Filled, order *fiefs.OrderFees, sells bool, fees fiefs.FeeSchedule) (*fiefs.Fief, []fiefs.Breach) {
 	t.Helper()
 	var (
 		next    fiefs.Fief
@@ -279,4 +279,92 @@ func twoOfThree(t *testing.T, sells bool, holds string, told [2]string) (*fiefs.
 		order.Earlier = append(order.Earlier, part)
 	}
 	return f, order
+}
+
+// byOwner is a schedule that the owner set.
+type byOwner struct{ fiefs.FeeSchedule }
+
+func (byOwner) SetByOwner() bool { return true }
+
+// TestAFeePastTheOwnersRuleSuspendsNothing books the last part of an order, of 3 units at 100 PLN
+// whose parts before took 10 PLN each, by a rule the owner set, with the usage at the lease: what the
+// rule doesn't explain is told of and suspends nothing, however large, nor does what it can't be
+// asked about (D-291). What isn't a fee's does, as everywhere.
+func TestAFeePastTheOwnersRuleSuspendsNothing(t *testing.T) {
+	t.Parallel()
+	const byFee, past, rule = fiefs.BreachFeePastReservation, fiefs.BreachPastReservation, fiefs.BreachPastFeeRule
+	explained := [2]string{"10", "10"}
+	for name, tt := range map[string]struct {
+		sells     bool
+		cost, fee string
+		fees      fiefs.FeeSchedule
+		want      []fiefs.Breach
+		suspended bool
+	}{
+		"as the rule says":                 {false, "100", "10", minFee(), []fiefs.Breach{byFee}, false},
+		"a grosz more":                     {false, "100", "10.01", minFee(), []fiefs.Breach{rule, byFee}, false},
+		"a grosz more, a sale's":           {true, "100", "10.01", minFee(), []fiefs.Breach{rule, byFee}, false},
+		"many times more":                  {false, "100", "90", minFee(), []fiefs.Breach{rule, byFee}, false},
+		"more, and priced past the limit":  {false, "100.01", "11", minFee(), []fiefs.Breach{rule, past}, true},
+		"the rule can't be read":           {false, "100", "10", failingFees{}, []fiefs.Breach{rule}, false},
+		"it can't be read, past the limit": {false, "120", "10", failingFees{}, []fiefs.Breach{rule, past}, true},
+		"it can't be read, a sale's":       {true, "100", "10", failingFees{}, []fiefs.Breach{rule}, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f, order := twoOfThree(t, tt.sells, "0", explained)
+			last := fiefs.Filled{ID: fillID(), Units: units(1), Price: pln(t, tt.cost), Fee: pln(t, tt.fee)}
+			f = then(t)(f.Reserve("full", &fiefs.BuyReservation{Instrument: testb(t), Units: units(1), Limit: f.Budget.Available(), Fee: pln(t, "0")}, noFees()))
+			next, breaches := bookAt(t, f, &last, order, tt.sells, byOwner{tt.fees})
+			breaches = slices.DeleteFunc(breaches, func(b fiefs.Breach) bool { return b == fiefs.BreachPastLease && tt.suspended })
+			if !slices.Equal(breaches, tt.want) {
+				t.Errorf("breaches = %v; want %v", breaches, tt.want)
+			}
+			if want := map[bool]fiefs.State{false: fiefs.StateActive, true: fiefs.StateSuspended}[tt.suspended]; next.State != want {
+				t.Errorf("the fief is %s, want %s", next.State, want)
+			}
+		})
+	}
+}
+
+// TestLaterPartsAfterAFeePastTheOwnersRule books an order in three parts of which the first was
+// charged far past the owner's rule, so that nothing of its reservation is left for the others: none
+// of them suspends the fief, with the rule read or not, and each says what it is past (D-291).
+func TestLaterPartsAfterAFeePastTheOwnersRule(t *testing.T) {
+	t.Parallel()
+	for name, later := range map[string]fiefs.FeeSchedule{"read": minFee(), "not read": failingFees{}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := then(t)(fiefIn(t, fiefs.StateActive).Reserve("i-1", buyReservation(t, 3, "100", "10"), minFee()))
+			order := &fiefs.OrderFees{Units: units(3), Limit: pln(t, "100")}
+			fees := fiefs.FeeSchedule(minFee())
+			for _, fee := range []string{"250", "10", "10"} {
+				part := fiefs.Filled{ID: fillID(), Units: units(1), Price: pln(t, "100"), Fee: pln(t, fee)}
+				next, breaches := bookAt(t, f, &part, order, false, byOwner{fees})
+				if next.State != fiefs.StateActive || !slices.Contains(breaches, fiefs.BreachPastFeeRule) {
+					t.Fatalf("a part with a fee of %s: %s with %v; want active, past the rule", fee, next.State, breaches)
+				}
+				order.Earlier = append(order.Earlier, part)
+				f, fees = next, later
+			}
+		})
+	}
+}
+
+// TestSettlingByTheOwnersRule settles an order whose rest was cancelled and whose first part was
+// charged as the whole: the fee past the owner's rule is told of once, and the fief stays active.
+func TestSettlingByTheOwnersRule(t *testing.T) {
+	t.Parallel()
+	order := &fiefs.OrderFees{Units: units(10), Limit: pln(t, "100"), Earlier: []fiefs.Filled{{ID: "e-1", Units: units(4), Price: pln(t, "100"), Fee: pln(t, "10")}}}
+	f := fiefIn(t, fiefs.StateActive)
+	want := []fiefs.BreachRecord{{Kind: fiefs.BreachPastFeeRule, Fill: "e-1"}}
+	for range 2 {
+		f = then(t)(f.SettleFees(order, false, byOwner{percentFee()}))
+		if f.State != fiefs.StateActive || !slices.Equal(f.Breaches, want) {
+			t.Fatalf("settled: %s with %v; want active with %v", f.State, f.Breaches, want)
+		}
+	}
+	if f = then(t)(fiefIn(t, fiefs.StateActive).SettleFees(order, false, byOwner{failingFees{}})); len(f.Breaches) != 0 {
+		t.Errorf("settled while the rule can't be read: %v, want nothing told", f.Breaches)
+	}
 }

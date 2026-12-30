@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-739e20b0bfef
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fieffeerule-test-handfixture-wantatitslease
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:03:50.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7abbe6175854

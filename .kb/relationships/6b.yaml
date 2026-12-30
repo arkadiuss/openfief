@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc7673d0e603
+  - type: executable_for
+    from: SYM-feerule-cmd-core-budgetledger-test-ledgersources-feesknown
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T10:58:34.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fdb0425374

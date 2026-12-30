@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-payout-change-from-owner-date",
+  "sourceFile": "internal/ingest/app/accounts.go",
+  "symbol": "Accounts.changed",
+  "verdict": "keeps",
+  "note": "The payout change and the date it counts from are untouched; only the fee rule can now be not set.",
+  "statementHash": "sha256:df7f03da4c71c778d34ad7bd07694f989d5a0e901d70d36aad0e0751dc508475",
+  "codeHash": "sha256:72edc5dbf35e7b785271cb32404aac7ec642a73a1ce20714409caea9a62db6be",
+  "startLine": 677,
+  "endLine": 703,
+  "recordedAt": "2026-12-30T11:42:07.921Z"
+}

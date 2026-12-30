@@ -1700,3 +1700,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eaba363e1049
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersfees-fee
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:02:40.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0730d3b28921
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersfees-fee
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:02:41.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71764a653142
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefconnections-ownersfees-fee
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:02:41.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b792d09ebef

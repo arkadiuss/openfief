@@ -1611,7 +1611,8 @@ type Account struct {
 	// The account's tax wrapper, a key of the jurisdiction pack, such as
 	// "taxable", "ike", "ikze" or "oki" (D-76).
 	TaxWrapper string `protobuf:"bytes,5,opt,name=tax_wrapper,json=taxWrapper,proto3" json:"tax_wrapper,omitempty"`
-	// The fee rule its broker charges a sale (D-78); zero until set.
+	// The fee rule its broker charges a sale (D-78); unset until the owner sets
+	// one, if only to zero, and sales are taken to cost nothing until then.
 	FeeRule *FeeRule `protobuf:"bytes,6,opt,name=fee_rule,json=feeRule,proto3" json:"fee_rule,omitempty"`
 	// What happens to the coupons and maturities of a hand-entered bond
 	// account (D-135); BOND_PAYOUT_CASH for every other account.

@@ -628,6 +628,10 @@ enum FiefBreachKind {
   // It took more than its order held by fees the broker's fee table explains,
   // as when each part of an order is charged the minimum. It suspends nothing.
   FIEF_BREACH_KIND_FEE_PAST_RESERVATION = 8;
+  // Its fee was above what the owner's fee rule for the account explains, or
+  // the rule couldn't be used, on an account without a trading connection
+  // (D-291). It suspends nothing: the owner checks the rule.
+  FIEF_BREACH_KIND_PAST_FEE_RULE = 9;
 }
 
 // FiefBreach is a breach a fill raised.

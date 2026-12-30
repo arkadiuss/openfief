@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/url"
 	"strings"
 	"sync"
 	"testing"
@@ -160,7 +161,7 @@ func TestAccountThreeValuesAndMarks(t *testing.T) {
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, "950,00 PLN", "missing: needs your marginal PIT rate", "no longer updated", `<span class="mono">ibkr-old</span>`)
 	rec = h.serve(t, withSession(request(http.MethodGet, "/accounts/"+accountID+"?tab=settings", ""), readSession))
-	wantBody(t, rec, "no tax wrapper", "none set, so sales cost nothing")
+	wantBody(t, rec, "no tax wrapper", "none set, so sales are taken to cost nothing")
 	rec = h.serve(t, withSession(request(http.MethodGet, "/accounts/"+accountID+"?tab=cash", ""), readSession))
 	wantBody(t, rec, "12 345,67 EUR")
 }
@@ -204,6 +205,34 @@ func TestAccountTermsForms(t *testing.T) {
 	wantStatus(t, h.serve(t, withSession(form("/accounts/"+accountID+"/edit", "name=Renamed&sleeve=core&tax_wrapper=ike"), ownerSession)), http.StatusSeeOther)
 	if updated := h.accounts.lastUpdate(); updated.GetTaxWrapper() != "ike" || updated.GetFeeRule() != nil {
 		t.Errorf("UpdateAccount = %v, want ike with the fee rule kept", updated)
+	}
+}
+
+// TestFeeFieldsTellNoRuleFromZero fills an account's form in with its fee rule: one that charges
+// nothing shows a rate of 0, which a save keeps, and one that was never set shows nothing, which a
+// save leaves unset (D-291).
+func TestFeeFieldsTellNoRuleFromZero(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		rule *viewsv1.FeeRule
+		want [4]string
+	}{
+		"never set":        {nil, [4]string{}},
+		"charges nothing":  {&viewsv1.FeeRule{Rate: "0", ConversionRate: "0"}, [4]string{"0"}},
+		"a minimum alone":  {&viewsv1.FeeRule{Rate: "0", Minimum: &viewsv1.Money{Amount: "5", Currency: "PLN"}, ConversionRate: "0"}, [4]string{"", "5", "PLN"}},
+		"conversion alone": {&viewsv1.FeeRule{Rate: "0", ConversionRate: "0.005"}, [4]string{"", "", "", "0.5"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := termsFields("p", nil, &viewsv1.Account{FeeRule: tt.rule}, wrapperTerms{})
+			if got := [4]string{f.Rate, f.Minimum, f.Currency, f.Conversion}; got != tt.want {
+				t.Errorf("fields = %q, want %q", got, tt.want)
+			}
+			posted := postedFeeRule(form("/accounts", url.Values{"fee_rate": {f.Rate}, "fee_minimum": {f.Minimum}, "fee_minimum_currency": {f.Currency}, "fee_conversion": {f.Conversion}}.Encode()))
+			if (posted == nil) != (tt.rule == nil) || posted.GetRate() != tt.rule.GetRate() || posted.GetConversionRate() != tt.rule.GetConversionRate() || posted.GetMinimum() != tt.rule.GetMinimum().GetAmount() {
+				t.Errorf("saved as %v, want %v", posted, tt.rule)
+			}
+		})
 	}
 }
 
@@ -269,6 +298,9 @@ func TestNumberFormats(t *testing.T) {
 	}
 	if got := f.feeRule(&viewsv1.FeeRule{Rate: "0.0029", Minimum: &viewsv1.Money{Amount: "5.00", Currency: "PLN"}, ConversionRate: "0.005"}); got != "0.29%, at least 5,00 PLN, plus 0.5% to convert a foreign currency" {
 		t.Errorf("feeRule = %q", got)
+	}
+	if got := []string{f.feeRule(nil), f.feeRule(&viewsv1.FeeRule{Rate: "0", ConversionRate: "0"})}; got[0] != "none set, so sales are taken to cost nothing" || got[1] != "nothing is charged" {
+		t.Errorf("feeRule of none and of one that charges nothing = %q", got)
 	}
 }
 
