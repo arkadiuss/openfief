@@ -18,7 +18,10 @@ var (
 	ErrNoReviewedFee = errors.New("no reviewed early-redemption fee for the series")
 	// ErrFeeNotAssumed reports the owner confirming a series' fee that is
 	// not assumed: there is nothing to confirm.
-	ErrFeeNotAssumed = errors.New("the series' early-redemption fee is not assumed")
+	ErrFeeNotAssumed error = &kernel.RefusalError{
+		Text:   "the series' early-redemption fee is not assumed",
+		Public: "This bond's early-redemption fee isn't an assumption any more, so there is nothing to confirm. Reload the page.",
+	}
 	// ErrUnknownFeeSource reports a fee source that is none of FeeSource's.
 	ErrUnknownFeeSource = errors.New("unknown early-redemption fee source")
 )

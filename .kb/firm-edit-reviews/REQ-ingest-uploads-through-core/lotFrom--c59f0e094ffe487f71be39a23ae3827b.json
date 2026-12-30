@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-uploads-through-core",
+  "sourceFile": "internal/ingest/connectapi/service.go",
+  "symbol": "lotFrom",
+  "verdict": "keeps",
+  "note": "The entry is read as before and still goes through the core; a refusal names the field.",
+  "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
+  "codeHash": "sha256:3ec4b0d628f5d550a5b3fd87a7ca4fa3ea1531bd6d6b6c27b8f94eed113f57f4",
+  "startLine": 152,
+  "endLine": 174,
+  "recordedAt": "2026-12-29T23:03:52.570Z"
+}

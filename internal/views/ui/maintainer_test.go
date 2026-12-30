@@ -321,7 +321,7 @@ func TestAskTheMaintainer(t *testing.T) {
 		h.maintainer.locked(func() { h.maintainer.askErr = errMaintainerOff })
 		rec := h.serve(t, withSession(form("/model/maintainer/ask", ""), ownerSession))
 		wantStatus(t, rec, http.StatusBadRequest)
-		wantBody(t, rec, "The core refused this", "the maintainer is off")
+		wantBody(t, rec, "the maintainer is off")
 	})
 }
 
@@ -432,7 +432,7 @@ func TestACoreRefusalOfADecisionShowsItsReasonInTheInbox(t *testing.T) {
 	h.maintainer.locked(func() { h.maintainer.applyErr = errStale })
 	rec := h.serve(t, withSession(form("/inbox/proposals/apply", "id="+proposalID), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this", "the model portfolio changed since the proposal was made: dismiss it")
+	wantBody(t, rec, "the model portfolio changed since the proposal was made: dismiss it")
 }
 
 func TestMaintainerKindsHaveTheirWordsInTheInbox(t *testing.T) {

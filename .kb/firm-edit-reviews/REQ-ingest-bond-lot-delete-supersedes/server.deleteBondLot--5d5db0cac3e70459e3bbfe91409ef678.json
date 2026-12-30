@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-bond-lot-delete-supersedes",
+  "sourceFile": "internal/views/ui/bondlots.go",
+  "symbol": "server.deleteBondLot",
+  "verdict": "keeps",
+  "note": "The deletion call to the core is the same; only the prefix before the core's sentence is gone from the page.",
+  "statementHash": "sha256:0c66c5d3e23f81f78fe05420edb2fec41630d39d769e8831b7b21a9175735184",
+  "codeHash": "sha256:84fc3b43e4cd54953ec69cb3b36cd508114759320af02ca6e186376d5e5fbb8a",
+  "startLine": 125,
+  "endLine": 155,
+  "recordedAt": "2026-12-30T00:02:16.478Z"
+}

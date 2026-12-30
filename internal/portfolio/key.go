@@ -1,14 +1,18 @@
 package portfolio
 
 import (
-	"errors"
 	"fmt"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrNoKey reports a name no key can be made from, such as one of only
 // punctuation.
-var ErrNoKey = errors.New("no key can be made from the name")
+var ErrNoKey error = &kernel.RefusalError{
+	Text:   "no key can be made from the name",
+	Public: "The name has no letters or digits to make an ID from, so nothing was saved. Choose another name.",
+}
 
 // polishLetters are the Polish letters a key spells in ASCII, and
 // polishASCII the letters it spells them with, in the same order.

@@ -17,15 +17,24 @@ var (
 	// ErrOpeningMode reports an opening batch of an export that can't seed
 	// an account (D-136): one without an Open Positions sheet laid out as
 	// R-24 describes, with the date of its report.
-	ErrOpeningMode = errors.New("an xStation export seeds an account only from its Open Positions sheet, with its report date")
+	ErrOpeningMode error = &kernel.RefusalError{
+		Text:   "an xStation export seeds an account only from its Open Positions sheet, with its report date",
+		Public: "The export has no Open Positions sheet with the date of its report, so it can't open the account. Export it from xStation again with open positions included.",
+	}
 	// ErrOpeningCash reports a cash balance the owner entered that the
 	// export's account can't take as its opening cash (D-136): one in
 	// another currency than the account's, with more decimals than its
 	// minor unit, or sent with a transactions batch.
-	ErrOpeningCash = errors.New("the opening cash can't be booked")
+	ErrOpeningCash error = &kernel.RefusalError{
+		Text:   "the opening cash can't be booked",
+		Public: "The opening cash can't be booked. It goes only with an opening statement, in the account's currency and with no more decimals than the currency has.",
+	}
 	// ErrCurrency reports an account currency the file doesn't name, or
 	// names in two ways, or that the mapper doesn't know.
-	ErrCurrency = errors.New("no account currency")
+	ErrCurrency error = &kernel.RefusalError{
+		Text:   "no account currency",
+		Public: "The account's currency can't be read from the file's name. Keep the name xStation gave it: currency, account, first and last day.",
+	}
 )
 
 // BrokerSource is the source of every transaction key the mapper writes; the

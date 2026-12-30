@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:ingest.account_service:deletes_unused_
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-241F650A010D5FC0
-claim_text: The core must delete an account that holds no transactions or balance assertions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that holds any without changing anything.
+claim_key: CLAIM-4A7D5FBDAC59B793
+claim_text: The core must delete an account that has no current transactions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that has any without changing anything.
 origin:
   kind: agent
   recorded_at: '2026-10-31T14:35:19.202Z'

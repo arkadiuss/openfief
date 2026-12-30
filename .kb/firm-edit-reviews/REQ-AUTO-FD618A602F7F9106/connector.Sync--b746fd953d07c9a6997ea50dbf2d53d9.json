@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-FD618A602F7F9106",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "connector.Sync",
+  "verdict": "keeps",
+  "note": "Sync reads and maps the same index readings and coupons and returns the same codes; only a prefix of the wrapped error is gone.",
+  "statementHash": "sha256:aa767a3df6bc50c94c6e5e5da972927c90ac5d96ef044407fc306317c21ecabc",
+  "codeHash": "sha256:d3f6a63d3cbb1bf2bd1e13d34a92875e1d7a5de1232935fe8f05cb259a21c6b2",
+  "startLine": 46,
+  "endLine": 68,
+  "recordedAt": "2026-12-30T00:02:04.562Z"
+}

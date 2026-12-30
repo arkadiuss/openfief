@@ -222,7 +222,7 @@ func TestInboxRefusals(t *testing.T) {
 
 	rec = h.serve(t, withSession(itemPost("/inbox/resolve", 1), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this: "+errClearsOnItsOwn.Error())
+	wantBody(t, rec, errClearsOnItsOwn.Error())
 
 	rec = h.serve(t, withSession(itemPost("/inbox/acknowledge", 0), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)

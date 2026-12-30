@@ -1,9 +1,10 @@
 package views
 
 import (
-	"errors"
 	"strings"
 	"time"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // KillScopeKind is a kind of what a kill stops (D-245), as the fiefs context names it.
@@ -18,7 +19,10 @@ const (
 
 // ErrInvalidKillScope reports a scope of none of the kinds, or one that doesn't name just what its
 // kind has.
-var ErrInvalidKillScope = errors.New("a kill is of one agent, of one sleeve or of everything")
+var ErrInvalidKillScope error = &kernel.RefusalError{
+	Text:   "a kill is of one agent, of one sleeve or of everything",
+	Public: "This names nothing that can be killed, so nothing was done. A kill is of one agent, of one sleeve or of everything.",
+}
 
 // KillScope is what a kill stops: one agent, the agents of one sleeve, or with no ID all of them.
 type KillScope struct {

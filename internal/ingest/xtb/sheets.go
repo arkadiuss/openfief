@@ -14,7 +14,10 @@ import (
 // ErrLayout reports a workbook that isn't laid out as an xStation export
 // (R-24): a sheet, header or account number missing, or sheets naming
 // different accounts. It never carries a cell's value.
-var ErrLayout = errors.New("not an xStation account export")
+var ErrLayout error = &kernel.RefusalError{
+	Text:   "not an xStation account export",
+	Public: "This isn't laid out as an account export of xStation. Export the account's history from xStation again and upload that file unchanged.",
+}
 
 // The export's sheets and labels (R-24).
 const (

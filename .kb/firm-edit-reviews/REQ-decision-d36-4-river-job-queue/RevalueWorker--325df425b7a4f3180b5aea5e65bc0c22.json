@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-4-river-job-queue",
+  "sourceFile": "internal/valuation/postgres/worker.go",
+  "symbol": "RevalueWorker",
+  "verdict": "keeps",
+  "note": "It stays the River worker of the same job; it got the ledger's account list, to drop what a round stored of an account deleted meanwhile.",
+  "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
+  "codeHash": "sha256:807a22c0921960baec202abac3cc68b46cc377f0d6d630abecc0913100f6769d",
+  "startLine": 201,
+  "endLine": 207,
+  "recordedAt": "2026-12-30T00:02:09.044Z"
+}

@@ -121,7 +121,7 @@ func (s *server) setBondFee(w http.ResponseWriter, r *http.Request, sess session
 	}
 	code := connect.CodeOf(err)
 	if code == connect.CodeFailedPrecondition {
-		s.renderInstrument(w, r, sess, isin, http.StatusConflict, instrumentForm{Error: "The core refused this: " + connectMessage(err)})
+		s.renderInstrument(w, r, sess, isin, http.StatusConflict, instrumentForm{Error: connectMessage(err)})
 		return
 	}
 	s.afterInstrumentForm(w, r, sess, isin, "SetEarlyRedemptionFee", err)

@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5c4c9028a5c
+  - type: implements
+    from: SYM-public-text-ledger-connectapi-transfers-transfercode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:35:05.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bde88dcf991a
+  - type: covered_by
+    from: SYM-public-text-ledger-connectapi-transfers-transfercode
+    to: TEST-ledger-connectapi-transfers
+    created_at: 2026-12-29T22:35:05.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b65054576e2d

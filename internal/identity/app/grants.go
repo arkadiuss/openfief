@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of the grant use cases. Every error they return wraps one of these
@@ -18,11 +19,30 @@ var (
 	// take: SpiceDB is ahead or behind the grants table until the change is
 	// made again, which is idempotent, or the core's next start reconciles
 	// them. An error says what failed, never what was granted.
-	ErrGrantNotProjected = errors.New("stored, but not passed on to the authorization model")
+	ErrGrantNotProjected error = &kernel.RefusalError{
+		Text:   "stored, but not passed on to the authorization model",
+		Public: "The change is saved, but not yet in force: OpenFief couldn't pass it on to what checks access. It keeps trying; check again in a moment.",
+	}
 	// ErrDirectoryUnknown reports a holder or target the core can't tell is
 	// there now, such as a plugin outside a cluster or before its cache has
 	// synced. It refuses a new grant, and never revokes one.
-	ErrDirectoryUnknown = errors.New("can't tell whether it exists yet")
+	ErrDirectoryUnknown error = &kernel.RefusalError{
+		Text:   "can't tell whether it exists yet",
+		Public: "OpenFief can't tell yet whether this exists, so nothing was changed. Try again in a moment.",
+	}
+	// ErrTokenNotCreated reports, with ErrGrantNotProjected, a script token that
+	// wasn't issued, or was revoked at once, because its grants could not reach
+	// the authorization model.
+	ErrTokenNotCreated error = &kernel.RefusalError{
+		Text:   "no token: its grants could not reach the authorization model",
+		Public: "The token wasn't created, because OpenFief couldn't reach what checks access. Try again in a moment.",
+	}
+	// ErrTokenLeft reports, with ErrGrantNotProjected, a script token that was
+	// issued without its grants and couldn't be revoked.
+	ErrTokenLeft error = &kernel.RefusalError{
+		Text:   "a token was issued without its grants, and must be revoked by hand",
+		Public: "The token was created but can't be used, and OpenFief couldn't take it back. Revoke it in the list of script tokens.",
+	}
 	// ErrTokenRevoked reports a token that was issued and then revoked
 	// because its grants could not reach the authorization model, or named
 	// something that was deleted, or it was revoked, meanwhile:
@@ -360,7 +380,7 @@ func (g *Grants) IssueTokenWith(ctx context.Context, actor identity.Actor, spec 
 	}
 	if len(targets) > 0 && g.ping != nil {
 		if pingErr := g.ping(ctx); pingErr != nil {
-			return identity.ScriptToken{}, "", fmt.Errorf("%w: the authorization model does not answer: %w", ErrGrantNotProjected, pingErr)
+			return identity.ScriptToken{}, "", fmt.Errorf("%w: %w: the authorization model does not answer: %w", ErrTokenNotCreated, ErrGrantNotProjected, pingErr)
 		}
 	}
 	tok, secret, grants, err := g.storeToken(ctx, actor, spec, targets)
@@ -379,9 +399,9 @@ func (g *Grants) IssueTokenWith(ctx context.Context, actor identity.Actor, spec 
 	// The grants never reached the model, so the removal RevokeToken then asks of it may fail too:
 	// the token is revoked in the table either way, and the model holds nothing of it.
 	if revokeErr := g.RevokeToken(rctx, actor, tok.ID); revokeErr != nil && !errors.Is(revokeErr, ErrGrantNotProjected) {
-		return identity.ScriptToken{ID: tok.ID}, "", fmt.Errorf("token %s was issued but its grants could not reach the authorization model, and revoking it failed, so revoke it by hand: %w", tok.ID, errors.Join(projectErr, revokeErr))
+		return identity.ScriptToken{ID: tok.ID}, "", fmt.Errorf("token %s was issued but its grants could not reach the authorization model, and revoking it failed, so revoke it by hand: %w: %w", tok.ID, ErrTokenLeft, errors.Join(projectErr, revokeErr))
 	}
-	return identity.ScriptToken{ID: tok.ID}, "", fmt.Errorf("token %s: %w: %w", tok.ID, ErrTokenRevoked, projectErr)
+	return identity.ScriptToken{ID: tok.ID}, "", fmt.Errorf("token %s: %w: %w: %w", tok.ID, ErrTokenNotCreated, ErrTokenRevoked, projectErr)
 }
 
 // UpdateGrants changes what holder may view on behalf of actor: it ends the

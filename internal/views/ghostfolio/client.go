@@ -241,21 +241,28 @@ func (c *Client) DeleteBalance(ctx context.Context, id string) error {
 	return c.do(ctx, "delete a balance", http.MethodDelete, "/api/v1/account-balance/"+url.PathEscape(id), nil, nil, nil)
 }
 
-// Accounts returns the IDs of every account the user has.
-func (c *Client) Accounts(ctx context.Context) ([]string, error) {
+// Accounts returns every account the user has. The currency of one the owner
+// gave none, or one that is no currency here, is the zero currency.
+func (c *Client) Accounts(ctx context.Context) ([]Account, error) {
 	var out struct {
 		Accounts []struct {
-			ID string `json:"id"`
+			ID       string  `json:"id"`
+			Name     *string `json:"name"`
+			Currency *string `json:"currency"`
 		} `json:"accounts"`
 	}
 	if err := c.do(ctx, "list accounts", http.MethodGet, "/api/v1/account", nil, nil, &out); err != nil {
 		return nil, err
 	}
-	ids := make([]string, 0, len(out.Accounts))
-	for _, a := range out.Accounts {
-		ids = append(ids, a.ID)
+	accounts := make([]Account, 0, len(out.Accounts))
+	for _, w := range out.Accounts {
+		a := Account{ID: w.ID, Name: deref(w.Name)}
+		if c, err := kernel.ParseCurrency(deref(w.Currency)); err == nil {
+			a.Currency = c
+		}
+		accounts = append(accounts, a)
 	}
-	return ids, nil
+	return accounts, nil
 }
 
 // CreateAccount creates a with the ID the view chose.

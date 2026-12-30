@@ -14,6 +14,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
 )
@@ -32,14 +33,26 @@ const (
 // Errors of a malformed upload stream.
 var (
 	// errNoHeader reports a stream whose first message is not a header.
-	errNoHeader = errors.New("the upload must start with its header")
+	errNoHeader error = &kernel.RefusalError{
+		Text:   "the upload must start with its header",
+		Public: "The upload arrived without its details, so nothing was imported. Choose the file and upload it again.",
+	}
 	// errSecondHeader reports a header after the first message.
-	errSecondHeader = errors.New("the upload has a second header")
+	errSecondHeader error = &kernel.RefusalError{
+		Text:   "the upload has a second header",
+		Public: "The upload arrived garbled, so nothing was imported. Choose the file and upload it again.",
+	}
 	// errReceive reports a stream that broke off.
-	errReceive = errors.New("the upload broke off")
+	errReceive error = &kernel.RefusalError{
+		Text:   "the upload broke off",
+		Public: "The upload broke off before the whole file arrived, so nothing was imported. Upload it again.",
+	}
 	// errOpeningCash reports an opening cash balance that isn't an exact
 	// amount with its currency.
-	errOpeningCash = errors.New("the opening cash must be an exact amount with its currency")
+	errOpeningCash error = &kernel.RefusalError{
+		Text:   "the opening cash must be an exact amount with its currency",
+		Public: "The opening cash isn't an amount with its currency, so nothing was imported. Enter it such as 1234.56 and PLN, or leave it empty.",
+	}
 )
 
 // NewStatements returns the StatementService's path and HTTP handler over
@@ -99,38 +112,47 @@ func (s *statements) ListStatementAccounts(ctx context.Context, req *connect.Req
 	return connect.NewResponse(out), nil
 }
 
-// fail maps err to its Connect error. A refusal carries its text, which
-// names the rule, the account or the connector's reason, so the owner can
-// fix it. Anything else is logged without the values it may carry
-// (app.LogSafe, GR-12).
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *statements) fail(ctx context.Context, err error) *connect.Error {
-	if unavailable := kernel.Unavailable(err); unavailable != nil {
-		return connect.NewError(connect.CodeUnavailable, unavailable)
+	if code, refused := uploadCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "statement upload refused", slog.String("code", code.String()), slog.String("error", app.LogSafe(err)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
+	}
+	s.log.LogAttrs(ctx, slog.LevelError, "statement upload failed", slog.String("error", app.LogSafe(err)))
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// uploadCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func uploadCode(err error) (connect.Code, bool) {
+	if kernel.Unavailable(err) != nil {
+		return connect.CodeUnavailable, true
 	}
 	switch {
 	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
+		return connect.CodeUnauthenticated, true
 	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, ledgerapp.ErrUnknownAccount):
+		return connect.CodeNotFound, true
 	case errors.Is(err, errReceive):
-		return connect.NewError(receiveCode(err), errReceive)
+		return receiveCode(err), true
 	case errors.Is(err, app.ErrFileTooLarge):
-		return connect.NewError(connect.CodeResourceExhausted, app.ErrFileTooLarge)
-	case errors.Is(err, errNoHeader):
-		return connect.NewError(connect.CodeInvalidArgument, errNoHeader)
-	case errors.Is(err, app.ErrInvalidUpload), errors.Is(err, errSecondHeader), errors.Is(err, app.ErrEntryRefused),
+		return connect.CodeResourceExhausted, true
+	case errors.Is(err, errNoHeader), errors.Is(err, app.ErrInvalidUpload), errors.Is(err, errSecondHeader), errors.Is(err, app.ErrEntryRefused),
 		errors.Is(err, app.ErrSeedingOutsideOpening), errors.Is(err, errOpeningCash), errors.Is(err, ingest.ErrOpeningCashOutsideOpening),
 		errors.Is(err, app.ErrInvalidDelivery), errors.Is(err, ledger.ErrInvalidTransaction):
-		return connect.NewError(connect.CodeInvalidArgument, err)
+		return connect.CodeInvalidArgument, true
 	case errors.Is(err, app.ErrNoConnector), errors.Is(err, app.ErrNoEntries), errors.Is(err, ingest.ErrAccountNotBound),
 		errors.Is(err, ledger.ErrAlreadySeeded), errors.Is(err, ingest.ErrStartedFromHistory), errors.Is(err, ingest.ErrOpeningCashEntered),
 		errors.Is(err, ingest.ErrUndeclaredInstitution):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
+		return connect.CodeFailedPrecondition, true
 	case errors.Is(err, app.ErrConnectorUnavailable):
-		return connect.NewError(connect.CodeUnavailable, app.ErrConnectorUnavailable)
+		return connect.CodeUnavailable, true
 	}
-	s.log.LogAttrs(ctx, slog.LevelError, "statement upload failed", slog.String("error", app.LogSafe(err)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return 0, false
 }
 
 // receiveCode is the code of a stream that broke off: the stream's own,

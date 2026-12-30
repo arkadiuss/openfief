@@ -12,9 +12,10 @@
 // (D-79). The read API (D-6) stays read-only: it lists accounts and
 // connector bindings. Broker account numbers are listed only here, for
 // setting up accounts, so read sessions, script tokens and plugins never
-// see one (D-121). The owner can delete an account with no transactions,
-// and remap a broker account whose account has no transactions from it
-// (D-120); nothing the ledger holds is ever deleted (D-18).
+// see one (D-121). The owner can delete an account with no current
+// transactions, and remap a broker account whose account has no
+// transactions from it (D-120); nothing the ledger holds is ever deleted
+// (D-18).
 //
 // Calling conventions are the AuthService's
 // (proto/openfief/identity/v1/auth.proto), as in bond_lots.proto:

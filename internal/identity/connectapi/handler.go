@@ -33,10 +33,13 @@ const maxRequestBytes = 1 << 20
 
 // ErrCallerRefused reports a caller that is not a view plugin, or whose
 // token does not verify. Callers implementations return it wrapped.
-var ErrCallerRefused = errors.New("caller refused")
+var ErrCallerRefused error = &kernel.RefusalError{
+	Text:   "caller refused",
+	Public: "caller refused",
+}
 
 // errNoCallerToken reports a call without a bearer token.
-var errNoCallerToken = errors.New("a view plugin's ServiceAccount token is required")
+var errNoCallerToken = kernel.PublicText("a view plugin's ServiceAccount token is required")
 
 // Callers verifies the bearer token of an AuthService call: a view plugin's
 // projected ServiceAccount token with audience openfief-core (D-27). It
@@ -125,14 +128,11 @@ func (c *CallerInterceptor) verify(ctx context.Context, header string) (string, 
 	case err == nil:
 		return plugin, nil
 	case errors.Is(err, ErrCallerRefused):
-		return "", connect.NewError(connect.CodePermissionDenied, ErrCallerRefused)
+		return "", connect.NewError(connect.CodePermissionDenied, kernel.PublicTextOf(ErrCallerRefused))
 	}
 	c.log.LogAttrs(ctx, slog.LevelError, "verifying an auth caller failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return "", connect.NewError(connect.CodeInternal, errInternal)
+	return "", connect.NewError(connect.CodeInternal, kernel.TextFailed)
 }
-
-// errInternal is what a caller sees of an internal failure.
-var errInternal = errors.New("internal error")
 
 // codeOf names err's Connect code, "ok" for nil.
 func codeOf(err error) string {
@@ -143,7 +143,7 @@ func codeOf(err error) string {
 }
 
 // toConnectError maps an app error to its Connect code. The message is the
-// error class only; the details stay in the log.
+// text the error's class has for the owner; the details stay in the log.
 func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.Error {
 	classes := []struct {
 		class error
@@ -153,6 +153,8 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		{app.ErrSignatureRefused, connect.CodeFailedPrecondition},
 		{app.ErrInvalidSession, connect.CodeUnauthenticated},
 		{app.ErrAuthenticationFailed, connect.CodeUnauthenticated},
+		// Each before the class it comes with: its text says more.
+		{app.ErrEnrollmentLink, connect.CodePermissionDenied},
 		{app.ErrForbidden, connect.CodePermissionDenied},
 		{app.ErrRegistrationFailed, connect.CodeInvalidArgument},
 		{app.ErrInvalidRequest, connect.CodeInvalidArgument},
@@ -162,15 +164,18 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		{app.ErrSignatureRequired, connect.CodeFailedPrecondition},
 		{app.ErrNoPasskeyHere, connect.CodeFailedPrecondition},
 		{app.ErrLastPasskey, connect.CodeFailedPrecondition},
+		// Before not found, which can come with it: a token is left to revoke.
+		{app.ErrTokenLeft, connect.CodeUnavailable},
 		{app.ErrNotFound, connect.CodeNotFound},
 		{app.ErrTakerTimeout, connect.CodeUnavailable},
+		{app.ErrTokenNotCreated, connect.CodeUnavailable},
 		{app.ErrGrantNotProjected, connect.CodeUnavailable},
 		{app.ErrDirectoryUnknown, connect.CodeUnavailable},
 	}
 	for _, c := range classes {
 		if errors.Is(err, c.class) {
 			log.LogAttrs(ctx, slog.LevelInfo, "auth call denied", slog.String("reason", c.class.Error()))
-			out := connect.NewError(c.code, c.class)
+			out := connect.NewError(c.code, kernel.PublicTextOf(c.class))
 			if errors.Is(c.class, app.ErrPasskeyCheckRequired) {
 				addPasskeyCheckDetail(ctx, log, out)
 			}
@@ -178,7 +183,7 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		}
 	}
 	log.LogAttrs(ctx, slog.LevelError, "auth call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
 }
 
 // addPasskeyCheckDetail marks out as a refusal for want of a recent passkey

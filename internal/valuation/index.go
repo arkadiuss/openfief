@@ -1,7 +1,6 @@
 package valuation
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 	"time"
@@ -12,7 +11,10 @@ import (
 
 // ErrUnknownIndexKind reports an IndexKind outside the declared constants,
 // or text that names none of them.
-var ErrUnknownIndexKind = errors.New("unknown index kind")
+var ErrUnknownIndexKind error = &kernel.RefusalError{
+	Text:   "unknown index kind",
+	Public: "OpenFief doesn't know this index, so nothing was saved. Choose one the page offers.",
+}
 
 // IndexKind says which published series an index reading belongs to.
 type IndexKind int

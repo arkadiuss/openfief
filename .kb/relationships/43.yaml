@@ -1560,3 +1560,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11daa9ef16d6
+  - type: implements
+    from: SYM-removed-account-ledger-inuse-accountinuseerror-error
+    to: REQ-ledger-removed-account-keeps-log
+    created_at: 2026-12-29T18:50:09.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-776f9a965a9d
+  - type: covered_by
+    from: SYM-removed-account-ledger-inuse-accountinuseerror-error
+    to: TEST-ledger-removal
+    created_at: 2026-12-29T18:50:09.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c75f84b7b68e
+  - type: executable_for
+    from: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-deletemistyped
+    to: TEST-core-mistyped-lot
+    created_at: 2026-12-29T19:22:08.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccb8c4b9378f
+  - type: implements
+    from: SYM-public-text-portfolio-connectapi-sleeves-sleevecode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:35:51.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5d108872be0
+  - type: covered_by
+    from: SYM-public-text-portfolio-connectapi-sleeves-sleevecode
+    to: TEST-portfolio-connectapi-sleeves
+    created_at: 2026-12-29T22:35:51.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e832f535704

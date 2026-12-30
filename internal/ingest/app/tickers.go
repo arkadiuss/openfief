@@ -7,6 +7,7 @@ import (
 	"slices"
 
 	"github.com/arkadiuss/openfief/internal/ingest"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -14,10 +15,16 @@ import (
 var (
 	// ErrUnknownTicker reports a confirmation of a ticker no connector
 	// instance reported.
-	ErrUnknownTicker = errors.New("no such ticker")
+	ErrUnknownTicker error = &kernel.RefusalError{
+		Text:   "no such ticker",
+		Public: "This ticker isn't waiting for an ISIN any more, so nothing was changed. Reload the page.",
+	}
 	// ErrTickerConfirmed reports a confirmation of another ISIN for a
 	// ticker already confirmed.
-	ErrTickerConfirmed = errors.New("the ticker's ISIN is already confirmed")
+	ErrTickerConfirmed error = &kernel.RefusalError{
+		Text:   "the ticker's ISIN is already confirmed",
+		Public: "This ticker's ISIN is confirmed already, so nothing was changed. Correct it instead if it's wrong.",
+	}
 	// ErrNoTickerStore reports a delivery with ticker entries to a
 	// Connectors that has nowhere to keep them.
 	ErrNoTickerStore = errors.New("no store for ticker entries")

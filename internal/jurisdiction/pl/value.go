@@ -1,18 +1,23 @@
 package pl
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidQuantity reports a bond quantity that is not a positive whole number.
-var ErrInvalidQuantity = errors.New("bond quantity must be a positive whole number")
+var ErrInvalidQuantity error = &kernel.RefusalError{
+	Text:   "bond quantity must be a positive whole number",
+	Public: "The number of bonds must be a whole number above zero, so nothing was changed.",
+}
 
 // ErrInvalidPrice reports a purchase price per bond that is not a PLN amount
 // above zero and at most the nominal.
-var ErrInvalidPrice = errors.New("bond purchase price must be a PLN amount above zero and at most the nominal")
+var ErrInvalidPrice error = &kernel.RefusalError{
+	Text:   "bond purchase price must be a PLN amount above zero and at most the nominal",
+	Public: "The price of one bond must be in PLN, above zero and at most its nominal of 100 PLN, so nothing was changed.",
+}
 
 // grosze is the number of decimal places of a PLN amount.
 const grosze = 2

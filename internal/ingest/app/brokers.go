@@ -18,10 +18,16 @@ var (
 	ErrNoBrokerAccountStore = errors.New("no store for broker accounts")
 	// ErrUnknownBrokerAccount reports a broker account the connector
 	// instance never reported.
-	ErrUnknownBrokerAccount = errors.New("the connector instance never reported the broker account")
+	ErrUnknownBrokerAccount error = &kernel.RefusalError{
+		Text:   "the connector instance never reported the broker account",
+		Public: "The connector never reported this broker account, so nothing was changed. Wait for its next sync, or choose another.",
+	}
 	// ErrBrokerAccountMapped reports a broker account already mapped to
 	// another OpenFief account.
-	ErrBrokerAccountMapped = errors.New("the broker account is mapped to another account")
+	ErrBrokerAccountMapped error = &kernel.RefusalError{
+		Text:   "the broker account is mapped to another account",
+		Public: "This broker account already belongs to another account, so nothing was changed. Choose another, or move it first.",
+	}
 )
 
 // BrokerAccountStore keeps the broker accounts each connector instance

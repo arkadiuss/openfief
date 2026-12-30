@@ -1,17 +1,24 @@
 package pl
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 	"time"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidSeries reports text that is not a retail treasury bond series code.
-var ErrInvalidSeries = errors.New("invalid bond series")
+var ErrInvalidSeries error = &kernel.RefusalError{
+	Text:   "invalid bond series",
+	Public: "This isn't a treasury bond series OpenFief knows, so nothing was changed. A series is a bond type and its month and year of maturity, such as EDO0136.",
+}
 
 // ErrUnknownBondType reports a BondType outside the declared constants.
-var ErrUnknownBondType = errors.New("unknown bond type")
+var ErrUnknownBondType error = &kernel.RefusalError{
+	Text:   "unknown bond type",
+	Public: "This isn't a type of treasury bond OpenFief knows, so nothing was changed. Check the first three letters of the series.",
+}
 
 const (
 	seriesCodeLen   = 7    // three letters, then MMYY

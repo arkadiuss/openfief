@@ -285,7 +285,7 @@ func TestUploadStatementRefusals(t *testing.T) {
 		{
 			name: "the connector refuses the file", session: ownerSession, reached: true,
 			parts:  []uploadPart{modePart("transactions"), filePart("export.csv", strings.NewReader("date,amount\n"))},
-			status: http.StatusBadRequest, body: "The statement was not imported: ibkr-flex: not a Flex statement",
+			status: http.StatusBadRequest, body: "ibkr-flex: not a Flex statement",
 		},
 		{
 			name: "the connector is down", session: ownerSession, reached: true,

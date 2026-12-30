@@ -1945,3 +1945,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-702d8013c0f4
+  - type: implements
+    from: SYM-removed-account-ingest-app-accounts-accounts-newid
+    to: REQ-ingest-recreated-account-own-id
+    created_at: 2026-12-29T18:48:38.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3490f19f6b17
+  - type: covered_by
+    from: SYM-removed-account-ingest-app-accounts-accounts-newid
+    to: TEST-ingest-app-accounts
+    created_at: 2026-12-29T18:48:38.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3e75605c213
+  - type: implements
+    from: SYM-public-text-tools-archtest-refusals-variessentinel
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T22:32:07.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-679640ee3489
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-refusals-variessentinel
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T22:32:07.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a58094863b3
+  - type: executable_for
+    from: SYM-public-text-identity-app-accessgrants-test-isall
+    to: TEST-identity-access-grants-app
+    created_at: 2026-12-29T23:36:13.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aa6ac478599

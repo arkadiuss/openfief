@@ -22,9 +22,6 @@ import (
 // maxRequestBytes caps one request's body.
 const maxRequestBytes = 1 << 20
 
-// errInternal is what a caller sees of a failure the core logs.
-var errInternal = errors.New("internal error")
-
 // NewSettings returns the ModelSettingsService's path and HTTP handler over
 // settings, with callers in front of every call to admit view plugins only,
 // logging to log.
@@ -148,24 +145,36 @@ func (s *settingsService) SetTierModels(ctx context.Context, req *connect.Reques
 	return connect.NewResponse(&modelsv1.SetTierModelsResponse{}), nil
 }
 
-// fail maps err to its Connect error.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *settingsService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrInvalidInput):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, app.ErrFeatureNotBuilt):
-		return connect.NewError(connect.CodeFailedPrecondition, app.ErrFeatureNotBuilt)
-	case errors.Is(err, app.ErrOpinionsOnDemo):
-		return connect.NewError(connect.CodeFailedPrecondition, app.ErrOpinionsOnDemo)
+	if code, refused := settingsCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "models settings call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "models settings call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// settingsCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func settingsCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrInvalidInput):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, app.ErrFeatureNotBuilt):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, app.ErrOpinionsOnDemo):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }
 
 // refStrings spells refs as "provider/model" references.

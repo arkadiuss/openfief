@@ -2,10 +2,12 @@ package connectapi_test
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"maps"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -21,6 +23,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
@@ -32,6 +35,7 @@ import (
 // imported, for a payout change (D-162).
 type memRegistry struct {
 	accounts []ledger.Account
+	removed  []ledger.AccountID
 	in       map[ledger.AccountID]portfolio.SleeveID
 	payouts  map[ledger.AccountID]ingest.PayoutSetting
 	current  []ledger.Transaction
@@ -80,6 +84,17 @@ func (m *memRegistry) Sleeves(context.Context) ([]portfolio.Sleeve, error) {
 func (m *memRegistry) SaveAccount(_ context.Context, a ledger.Account) error {
 	m.accounts = append(slices.DeleteFunc(m.accounts, func(o ledger.Account) bool { return o.ID == a.ID }), a)
 	return nil
+}
+
+func (m *memRegistry) NewAccountID(_ context.Context, named ledger.AccountID) (ledger.AccountID, error) {
+	return ledger.NewAccountID(named, m.removed), nil
+}
+
+func (m *memRegistry) HoldAccount(_ context.Context, id ledger.AccountID) error {
+	if slices.ContainsFunc(m.accounts, func(a ledger.Account) bool { return a.ID == id }) {
+		return nil
+	}
+	return ledgerapp.ErrUnknownAccount
 }
 
 // memLinks keeps connector bindings and the synthetic broker accounts
@@ -303,8 +318,22 @@ func checkPayoutBackToCash(t *testing.T, c accountsClient, reg *memRegistry) {
 		Origin: local, SessionToken: ownerSession, AccountId: bondsAccount, Name: "Bonds", Sleeve: "bonds",
 		BondPayout: ingestv1.BondPayout_BOND_PAYOUT_PAID_OUT, BondPayoutFrom: "2026-03-03",
 	}))
-	if connect.CodeOf(err) != connect.CodeInvalidArgument {
-		t.Errorf("UpdateAccount from tomorrow = %v, want InvalidArgument", err)
+	if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(fmt.Sprint(err), "in the future") {
+		t.Errorf("UpdateAccount from tomorrow = %v, want InvalidArgument saying the day is in the future", err)
+	}
+	checkOnlyBondsPayOut(t, c)
+}
+
+// checkOnlyBondsPayOut checks that an account of shares that is to pay its
+// payouts out is refused with the reason.
+func checkOnlyBondsPayOut(t *testing.T, c accountsClient) {
+	t.Helper()
+	_, err := c.CreateAccount(t.Context(), connect.NewRequest(&ingestv1.CreateAccountRequest{
+		Origin: local, SessionToken: ownerSession, Name: "Shares", Institution: "xtb", Sleeve: "core",
+		BondPayout: ingestv1.BondPayout_BOND_PAYOUT_PAID_OUT,
+	}))
+	if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(fmt.Sprint(err), "bonds you enter by hand") {
+		t.Errorf("CreateAccount of a share account that pays out = %v, want InvalidArgument saying which accounts can", err)
 	}
 }
 
@@ -363,6 +392,12 @@ func TestAccountServiceFormAndEarlierPayments(t *testing.T) {
 	}))
 	if connect.CodeOf(err) != connect.CodeInvalidArgument {
 		t.Errorf("earlier payments that are no decimal: %v, want INVALID_ARGUMENT", err)
+	}
+	_, err = c.CreateAccount(ctx, connect.NewRequest(&ingestv1.CreateAccountRequest{
+		Origin: local, SessionToken: ownerSession, Name: "Taxable", Institution: "xtb", Sleeve: "core", EarlierPayments: "1",
+	}))
+	if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(fmt.Sprint(err), "earlier payments don't fit") {
+		t.Errorf("earlier payments of a taxable account: %v, want INVALID_ARGUMENT saying so", err)
 	}
 }
 

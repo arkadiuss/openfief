@@ -465,30 +465,31 @@ func (a *Auth) checkGrant(ctx context.Context, o identity.Origin, grant Registra
 		}
 		return "", nil, ErrSignatureRequired
 	}
-	return "", nil, fmt.Errorf("%w: creating a passkey needs an enrollment code", ErrForbidden)
+	return "", nil, fmt.Errorf("%w: %w: creating a passkey needs an enrollment code", ErrForbidden, ErrEnrollmentLink)
 }
 
 // enrollmentCode returns the stored code text stands for when it may be
-// used now on o; otherwise an error wrapping ErrForbidden.
+// used now on o; otherwise an error wrapping ErrForbidden
+// and ErrEnrollmentLink.
 func (a *Auth) enrollmentCode(ctx context.Context, o identity.Origin, text string) (identity.EnrollmentCode, error) {
 	id, key, err := identity.ParseEnrollmentCode(text)
 	if err != nil {
-		return identity.EnrollmentCode{}, fmt.Errorf("%w: %w", ErrForbidden, err)
+		return identity.EnrollmentCode{}, fmt.Errorf("%w: %w: %w", ErrForbidden, ErrEnrollmentLink, err)
 	}
 	c, hash, err := a.store.EnrollmentCode(ctx, id)
 	if errors.Is(err, ErrUnknownEnrollmentCode) {
-		return identity.EnrollmentCode{}, fmt.Errorf("%w: unknown enrollment code", ErrForbidden)
+		return identity.EnrollmentCode{}, fmt.Errorf("%w: %w: unknown enrollment code", ErrForbidden, ErrEnrollmentLink)
 	}
 	if err != nil {
 		return identity.EnrollmentCode{}, fmt.Errorf("checking an enrollment code: %w", err)
 	}
 	if !identity.KeyMatches(key, hash) {
-		return identity.EnrollmentCode{}, fmt.Errorf("%w: enrollment code does not match", ErrForbidden)
+		return identity.EnrollmentCode{}, fmt.Errorf("%w: %w: enrollment code does not match", ErrForbidden, ErrEnrollmentLink)
 	}
 	if err := c.Check(a.now().UTC(), o); err != nil {
 		// A link that was spent, has expired or is used on another origin is refused and recorded,
 		// by its ID: only someone who holds its key gets this far (D-211).
-		refusal := fmt.Errorf("%w: %w", ErrForbidden, err)
+		refusal := fmt.Errorf("%w: %w: %w", ErrForbidden, ErrEnrollmentLink, err)
 		actor := identity.Actor{Kind: identity.ActorEnrollmentCode, ID: string(c.ID)}
 		if auditErr := a.record(ctx, actor, identity.ActionEnrollmentLinkUsed, identity.OutcomeRefused, identity.Ref{Kind: identity.RefEnrollmentCode, ID: string(c.ID)}); auditErr != nil {
 			return identity.EnrollmentCode{}, fmt.Errorf("%w (the refusal could not be audited: %w)", refusal, auditErr)
@@ -566,7 +567,7 @@ func codeRefused(err error) bool {
 func (a *Auth) useCode(ctx context.Context, c *identity.Ceremony, p *identity.Passkey, actor identity.Actor) error {
 	err := a.store.UseEnrollmentCode(ctx, c.EnrollmentCode, p.CreatedAt)
 	if codeRefused(err) {
-		return fmt.Errorf("%w: %w", ErrForbidden, err)
+		return fmt.Errorf("%w: %w: %w", ErrForbidden, ErrEnrollmentLink, err)
 	}
 	if err != nil {
 		return fmt.Errorf("using an enrollment code: %w", err)

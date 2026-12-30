@@ -44,7 +44,8 @@ func (r *Rankings) SetSeriesSource(ctx context.Context, origin, sessionToken str
 		return fmt.Errorf("setting the source of %s: %w", series, err)
 	}
 	if !slices.Contains(available, source) {
-		return fmt.Errorf("%w: %q has no value of %s", ErrInvalidInput, source, series)
+		return fmt.Errorf("%w: %q has no value of %s", kernel.Refuse(ErrInvalidInput,
+			"This source has no value of it, so it can't be the one used. Choose another source."), source, series)
 	}
 	var revals []valuation.Revaluation
 	if series.Kind == valuation.KindPrices {

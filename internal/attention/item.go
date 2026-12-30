@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of attention items.
@@ -17,10 +19,16 @@ var (
 	ErrInvalidCondition = errors.New("invalid attention condition")
 	// ErrInvalidTransition reports an owner's action an item's state does
 	// not allow, such as acknowledging a resolved item.
-	ErrInvalidTransition = errors.New("invalid attention item transition")
+	ErrInvalidTransition error = &kernel.RefusalError{
+		Text:   "invalid attention item transition",
+		Public: "This item has changed since you opened it, so nothing was done. Reload the page.",
+	}
 	// ErrNotOwnerResolvable reports the owner resolving an item of a kind
 	// that only clears when its condition does (OwnerResolves).
-	ErrNotOwnerResolvable = errors.New("this kind of attention item resolves when its check clears")
+	ErrNotOwnerResolvable error = &kernel.RefusalError{
+		Text:   "this kind of attention item resolves when its check clears",
+		Public: "This item ends by itself when what it reports is fixed, so it can't be resolved by hand. You can acknowledge it.",
+	}
 )
 
 // Limits of a condition's text.

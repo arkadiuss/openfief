@@ -240,7 +240,7 @@ In IKE the lot nets 1030.20 and liquidates at 1024.46 PLN (no fee, Belka tax on 
 - **D-179**: series terms are only for a Polish (`PL`) ISIN (`CheckBondISIN`); ingest refuses a connector's terms for any other, and valuation refuses to record them. Only a connector whose signed manifest declares `bondTerms` and whose grant approves it delivers them; the treasury-bonds plugin does.
 - **D-186**: the CPI and NBP reference rate readings the terms depend on are stored only from a connector whose signed manifest declares `indexReadings` and whose grant approves it, each with the instance that delivered it; the treasury-bonds plugin declares it. The demo records its synthetic CPI with the treasury-bonds instance as source, as it does its terms.
 - **D-37**: issuer tables and examples over the letter. Implemented as decided: the TOS base isn't rounded between years, and Belka tax rounds half up.
-- **D-62**, **D-113**: the pack's defaults are PLN and the space-comma number format. The Polish pack may assume PLN for tax; `Nominal()`, all bond amounts and every value the pack computes are PLN, and it refuses another currency (`ErrNotPLN`).
+- **D-62**, **D-113**: the pack's defaults are PLN and the space-comma number format. The Polish pack may assume PLN for tax; `Nominal()`, all bond amounts and every value the pack computes are PLN, and it refuses another currency (`ErrNotPLN`). Each of the pack's errors has a [text for the owner](kernel.md#what-the-owner-reads-of-an-error).
 
 ## Verification
 

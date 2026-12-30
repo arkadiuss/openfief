@@ -1,10 +1,10 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -58,7 +58,10 @@ func BookedTickerRows(instance string, m *Mapping, confirmed map[string]Listing)
 
 // ErrTickerNotConfirmed reports a correction of a ticker whose ISIN was
 // never confirmed: there is nothing to correct.
-var ErrTickerNotConfirmed = errors.New("the ticker's ISIN is not confirmed")
+var ErrTickerNotConfirmed error = &kernel.RefusalError{
+	Text:   "the ticker's ISIN is not confirmed",
+	Public: "This ticker's ISIN isn't confirmed yet, so there is nothing to correct. Confirm it first.",
+}
 
 // TickerBooking is what the owner's confirmation or correction of a
 // ticker's ISIN books (D-116, D-153): the listing it settles, the one a

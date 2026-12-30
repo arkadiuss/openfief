@@ -80,7 +80,8 @@ type AttentionList struct {
 // an item tied to no account names only its connector instance, as
 // attention.ScopeOf reads it, and is listed as unboundVisible says (D-165). An
 // item for the owner alone (attention.OwnerOnly), such as a new passkey's
-// notice, is listed and counted only in the owner's own session (D-183).
+// notice, is listed and counted only in the owner's own session (D-183), and
+// one tied to a deleted account (D-120), done or not, in none.
 func (v *Views) Attention(ctx context.Context, q *AttentionQuery) (AttentionList, error) {
 	if v.attention == nil {
 		return AttentionList{}, nil
@@ -93,14 +94,15 @@ func (v *Views) Attention(ctx context.Context, q *AttentionQuery) (AttentionList
 	if err != nil {
 		return AttentionList{}, err
 	}
+	stored, err := v.storedAccounts(ctx)
+	if err != nil {
+		return AttentionList{}, err
+	}
 	owner := identityapp.CallerFrom(ctx).Holder == identity.HolderOwner
 	var out AttentionList
 	for i := range items {
-		if attention.OwnerOnly(items[i].Kind) && !owner {
-			continue
-		}
 		it := scopedItem(&items[i], pairs)
-		if !q.scopes(&it) {
+		if !shownTo(&it, owner, stored) || !q.scopes(&it) {
 			continue
 		}
 		visible, authzErr := v.mayViewAll(ctx, it.Accounts)
@@ -112,6 +114,16 @@ func (v *Views) Attention(ctx context.Context, q *AttentionQuery) (AttentionList
 		}
 	}
 	return out, nil
+}
+
+// shownTo reports whether an item may be listed at all: one for the owner
+// alone only to the owner, and one of an account that isn't stored, because
+// it was deleted (D-120), to nobody.
+func shownTo(it *ScopedItem, owner bool, stored map[ledger.AccountID]bool) bool {
+	if attention.OwnerOnly(it.Kind) && !owner {
+		return false
+	}
+	return !slices.ContainsFunc(it.Accounts, func(a string) bool { return !stored[ledger.AccountID(a)] })
 }
 
 // scopedItem returns it with its scope, group and accounts; pairs are the

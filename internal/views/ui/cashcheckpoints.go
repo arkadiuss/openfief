@@ -123,7 +123,7 @@ func (s *server) recordCashCheckpoint(w http.ResponseWriter, r *http.Request, se
 	_, err := s.checkpoints.RecordCashCheckpoint(r.Context(), connect.NewRequest(&ledgerv1.RecordCashCheckpointRequest{
 		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Date: f.Date, Currency: f.Currency, Amount: f.Amount,
 	}))
-	s.afterCheckpoint(w, r, sess, "RecordCashCheckpoint", "The cash checkpoint was not recorded: ", f, err)
+	s.afterCheckpoint(w, r, sess, "RecordCashCheckpoint", f, err)
 }
 
 // bookCashDifference hands the owner's booking of a checkpoint's
@@ -152,7 +152,7 @@ func (s *server) bookCashDifference(w http.ResponseWriter, r *http.Request, sess
 		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Date: v[0], Currency: strings.ToUpper(v[1]),
 		CashIncome: cashIncome,
 	}))
-	s.afterCheckpoint(w, r, sess, "BookCashDifference", "The difference was not booked: ", nil, err)
+	s.afterCheckpoint(w, r, sess, "BookCashDifference", nil, err)
 }
 
 // errMalformedBooking reports a booking form whose "as" field is neither
@@ -175,13 +175,13 @@ func bookedAs(r *http.Request) (bool, error) {
 // afterCheckpoint answers a checkpoint form: back to the account's cash
 // checkpoints on success, the page again with the core's reason on a
 // refusal, an error page otherwise.
-func (s *server) afterCheckpoint(w http.ResponseWriter, r *http.Request, sess session, method, refused string, f *checkpointForm, err error) {
+func (s *server) afterCheckpoint(w http.ResponseWriter, r *http.Request, sess session, method string, f *checkpointForm, err error) {
 	if err == nil {
 		http.Redirect(w, r, "/accounts/"+url.PathEscape(r.PathValue("id"))+checkpointsQuery, http.StatusSeeOther)
 		return
 	}
 	if status, ok := refusalStatus(connect.CodeOf(err)); ok {
-		s.renderAccount(w, r, sess, status, accountForm{Checkpoint: f, Error: refused + connectMessage(err), Tab: tabCash})
+		s.renderAccount(w, r, sess, status, accountForm{Checkpoint: f, Error: connectMessage(err), Tab: tabCash})
 		return
 	}
 	s.coreFailed(w, r, method, err)

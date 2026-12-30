@@ -1,13 +1,15 @@
 package kernel
 
 import (
-	"errors"
 	"fmt"
 	"time"
 )
 
 // ErrInvalidDate reports text or fields that are not a calendar date.
-var ErrInvalidDate = errors.New("invalid date")
+var ErrInvalidDate error = &RefusalError{
+	Text:   "invalid date",
+	Public: "A date is missing or doesn't exist, so nothing was saved. Enter it as year-month-day, such as 2026-01-31.",
+}
 
 const hoursPerDay = 24
 

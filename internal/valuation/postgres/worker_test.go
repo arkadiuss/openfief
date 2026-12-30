@@ -2,7 +2,9 @@ package postgres_test
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -184,6 +186,55 @@ func TestWorkerRevaluesEndToEnd(t *testing.T) {
 	want = []string{"2026-03-02 3960 PLN", "2026-03-03 4000 PLN", "2026-03-04 4000 PLN"}
 	if diff := cmp.Diff(want, valuedDays(t, store)); diff != "" {
 		t.Errorf("valuations after end of day (-want +got):\n%s", diff)
+	}
+	checkPending(t, pool, nil, nil)
+}
+
+// deletingLedger is a memLedger whose account is deleted while a revaluation
+// runs: once the log was read, the ledger lists it no more and the valuation
+// schema forgot it.
+type deletingLedger struct {
+	memLedger
+
+	store *postgres.Store
+	gone  atomic.Bool
+}
+
+func (d *deletingLedger) Log(ctx context.Context, account ledger.AccountID) ([]ledger.VersionedTransaction, error) {
+	d.gone.Store(true)
+	if err := d.store.ForgetAccount(ctx, account); err != nil {
+		return nil, fmt.Errorf("deleting: %w", err)
+	}
+	return d.memLedger.Log(ctx, account)
+}
+
+func (d *deletingLedger) Accounts(ctx context.Context) ([]ledger.Account, error) {
+	if d.gone.Load() {
+		return nil, nil
+	}
+	return d.memLedger.Accounts(ctx)
+}
+
+// TestWorkerKeepsNothingOfADeletedAccount checks that a revaluation that was
+// running when its account was deleted leaves no valuation, status or pending
+// revaluation of it behind (D-120).
+func TestWorkerKeepsNothingOfADeletedAccount(t *testing.T) {
+	t.Parallel()
+	store, pool := newStore(t)
+	l := &deletingLedger{memLedger: *etfBuy(t), store: store}
+	client, err := postgres.NewClient(pool, store, l, config(t, "2026-03-04"))
+	if err != nil {
+		t.Fatalf("NewClient: %v", err)
+	}
+	if err := store.Enqueue(t.Context(), []valuation.Revaluation{{Account: acc1, From: date(t, "2026-03-02")}}); err != nil {
+		t.Fatalf("Enqueue: %v", err)
+	}
+	waitForCompleted(t, startClient(t, client), 1)
+	if got := valuedDays(t, store); len(got) != 0 {
+		t.Errorf("valuations of the deleted account = %v, want none", got)
+	}
+	if n := countRows(t, pool, "SELECT count(*) FROM valuation.account_status"); n != 0 {
+		t.Errorf("%d valuation statuses left, want none", n)
 	}
 	checkPending(t, pool, nil, nil)
 }

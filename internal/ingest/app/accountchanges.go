@@ -2,31 +2,37 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/ingest"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // ErrBrokerAccountHasTransactions reports a broker account whose account
 // holds transactions from its connector instance, so it can't be remapped
 // (D-120).
-var ErrBrokerAccountHasTransactions = errors.New("the account holds transactions from the broker account")
+var ErrBrokerAccountHasTransactions error = &kernel.RefusalError{
+	Text:   "the account holds transactions from the broker account",
+	Public: "The account already has transactions from this broker account, so it can't be moved. They would stay behind in the old account.",
+}
 
 // ErrAccountHadFief reports an account an approved fief named, which stays: what is
 // recorded of the fief, its thesis among it, would show under an account made later with
 // the same ID, to those who may see that one.
-var ErrAccountHadFief = errors.New("a fief was approved for this account, so it can't be deleted: the fief's orders and its thesis stay on record under the account")
+var ErrAccountHadFief error = &kernel.RefusalError{
+	Text:   "a fief was approved for this account, so it can't be deleted: the fief's orders and its thesis stay on record under the account",
+	Public: "A fief was approved for this account, so it can't be deleted. The fief's orders and its thesis stay on record under the account.",
+}
 
-// AccountDeletions deletes an account that holds no transactions and tells
+// AccountDeletions deletes an account that has no current transactions and tells
 // where an account's transactions come from (D-120); ledger/app.Ledger
 // implements it.
 type AccountDeletions interface {
-	// DeleteAccount deletes account id unless it holds transactions, which
-	// fails with an error wrapping ledger.ErrAccountHasTransactions, or was named by an
+	// DeleteAccount deletes account id unless it has current transactions, which
+	// fails with a *ledger.AccountInUseError, or was named by an
 	// approved fief, which fails with one wrapping ErrAccountHadFief.
 	DeleteAccount(ctx context.Context, id ledger.AccountID) error
 	// HasTransactionsFrom reports whether account holds a transaction whose
@@ -73,12 +79,12 @@ func (a *Accounts) BrokerAccounts(ctx context.Context, origin, sessionToken stri
 	return all, nil
 }
 
-// Delete deletes the account id when it holds no transactions (D-120): the
-// ledger deletes it first, refusing one that holds any with an error
-// wrapping ledger.ErrAccountHasTransactions, then its bindings, broker
+// Delete deletes the account id when it has no current transactions
+// (D-120), such as one whose lots the owner deleted: the ledger deletes it
+// first, refusing one that has any with a *ledger.AccountInUseError, then its bindings, broker
 // account mappings and payout setting go, then its terms and stored
-// valuations, and then the portfolio takes it out of its sleeve. Nothing
-// the ledger holds is deleted (D-18). Deleting an account not stored, as a
+// valuations, and then the portfolio takes it out of its sleeve. The
+// ledger's log keeps its history (D-18), shown nowhere. Deleting an account not stored, as a
 // retry after a failure between the steps does, finishes the clean-up and
 // succeeds.
 func (a *Accounts) Delete(ctx context.Context, origin, sessionToken string, id ledger.AccountID) error {
@@ -129,19 +135,30 @@ func (a *Accounts) Remap(ctx context.Context, origin, sessionToken, instance str
 	if account != "" {
 		refs = append([]string{accountRef(account)}, refs...)
 	}
-	err = audited(ctx, a.Audit, origin, sessionToken, auditBrokerAccountRemapped, refs, func(ctx context.Context) error {
-		if remapErr := a.Connections.RemapBrokerAccount(ctx, instance, broker, account, a.Now()); remapErr != nil {
-			return fmt.Errorf("remapping a broker account of %s: %w", instance, remapErr)
-		}
-		if account == "" {
-			return nil
-		}
-		if bindErr := a.Bindings.Bind(ctx, instance, account, a.Now()); bindErr != nil {
-			return fmt.Errorf("binding %s: %w", instance, bindErr)
-		}
-		return nil
+	return audited(ctx, a.Audit, origin, sessionToken, auditBrokerAccountRemapped, refs, func(ctx context.Context) error {
+		return a.applyRemap(ctx, instance, broker, account)
 	})
-	return err
+}
+
+// applyRemap maps instance's broker account to account, which it holds, and
+// binds the instance to it, or leaves the broker account unmapped when
+// account is empty.
+func (a *Accounts) applyRemap(ctx context.Context, instance string, broker ingest.BrokerAccountID, account ledger.AccountID) error {
+	if account != "" {
+		if err := a.hold(ctx, account); err != nil {
+			return err
+		}
+	}
+	if err := a.Connections.RemapBrokerAccount(ctx, instance, broker, account, a.Now()); err != nil {
+		return fmt.Errorf("remapping a broker account of %s: %w", instance, err)
+	}
+	if account == "" {
+		return nil
+	}
+	if err := a.Bindings.Bind(ctx, instance, account, a.Now()); err != nil {
+		return fmt.Errorf("binding %s: %w", instance, err)
+	}
+	return nil
 }
 
 // authorizeRemap checks that the owner may change account, unless it is

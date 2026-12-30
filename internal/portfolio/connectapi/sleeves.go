@@ -128,27 +128,38 @@ func (s *sleeveService) DeleteSleeveKind(ctx context.Context, req *connect.Reque
 	return connect.NewResponse(&portfoliov1.DeleteSleeveKindResponse{}), nil
 }
 
-// fail maps err to its Connect error. A broken rule carries its text,
-// which names the kind or sleeve and the rule, so the owner can fix it.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *sleeveService) fail(ctx context.Context, err error) *connect.Error {
+	if code, refused := sleeveCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "sleeve call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
+	}
+	s.log.LogAttrs(ctx, slog.LevelError, "sleeve call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// sleeveCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func sleeveCode(err error) (connect.Code, bool) {
 	switch {
 	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
+		return connect.CodeUnauthenticated, true
 	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
+		return connect.CodePermissionDenied, true
 	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
+		return connect.CodeUnavailable, true
 	case errors.Is(err, portfolio.ErrInvalidKind), errors.Is(err, portfolio.ErrInvalidSleeve),
 		errors.Is(err, portfolio.ErrUnknownKind), errors.Is(err, portfolio.ErrKindRoleChange),
 		errors.Is(err, portfolio.ErrRoleOverride), errors.Is(err, portfolio.ErrNoKey):
-		return connect.NewError(connect.CodeInvalidArgument, err)
+		return connect.CodeInvalidArgument, true
 	case errors.Is(err, app.ErrExists):
-		return connect.NewError(connect.CodeAlreadyExists, err)
+		return connect.CodeAlreadyExists, true
 	case errors.Is(err, app.ErrNotFound):
-		return connect.NewError(connect.CodeNotFound, err)
+		return connect.CodeNotFound, true
 	case errors.Is(err, portfolio.ErrSleeveHasAccounts), errors.Is(err, portfolio.ErrKindInUse):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
+		return connect.CodeFailedPrecondition, true
 	}
-	s.log.LogAttrs(ctx, slog.LevelError, "sleeve call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return 0, false
 }

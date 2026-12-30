@@ -21,7 +21,10 @@ var ErrUnknownInstitution = errors.New("no connector for institution")
 // ErrSeedingOutsideOpening reports a mapping in transactions mode that
 // holds opening lots or opening cash: only an opening batch seeds an
 // account (D-23).
-var ErrSeedingOutsideOpening = errors.New("seeding transaction outside an opening batch")
+var ErrSeedingOutsideOpening error = &kernel.RefusalError{
+	Text:   "seeding transaction outside an opening batch",
+	Public: "The file holds opening holdings, but it wasn't uploaded as the account's opening, so nothing was imported. Upload it as the opening statement.",
+}
 
 // The ingest paths a batch records as its source.
 const (

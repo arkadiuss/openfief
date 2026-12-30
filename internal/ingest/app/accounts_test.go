@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"errors"
 	"maps"
 	"slices"
 	"testing"
@@ -16,12 +17,14 @@ import (
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 )
 
 // memAccounts is app.AccountLedger in memory.
 type memAccounts struct {
 	accounts []ledger.Account
+	removed  []ledger.AccountID
 	saves    int
 	err      error
 }
@@ -72,6 +75,17 @@ func (m *memAccounts) SaveAccount(_ context.Context, a ledger.Account) error {
 	m.accounts = slices.DeleteFunc(m.accounts, func(old ledger.Account) bool { return old.ID == a.ID })
 	m.accounts = append(m.accounts, a)
 	return nil
+}
+
+func (m *memAccounts) NewAccountID(_ context.Context, named ledger.AccountID) (ledger.AccountID, error) {
+	return ledger.NewAccountID(named, m.removed), nil
+}
+
+func (m *memAccounts) HoldAccount(_ context.Context, id ledger.AccountID) error {
+	if slices.ContainsFunc(m.accounts, func(a ledger.Account) bool { return a.ID == id }) {
+		return nil
+	}
+	return ledgerapp.ErrUnknownAccount
 }
 
 // memTerms is app.AccountTerms in memory.
@@ -209,6 +223,63 @@ func TestAccountsCreate(t *testing.T) {
 			checkStored(t, tt.wantErr == nil, l, bindings, brokers, tt.wantBound, tt.wantMapping)
 			checkTerms(t, a, &tt.want)
 		})
+	}
+}
+
+// TestAccountsCreateAgain checks that an account created with the name of a
+// removed one gets an ID of its own (D-120), and that its name is then taken
+// like any other's.
+func TestAccountsCreateAgain(t *testing.T) {
+	t.Parallel()
+	a, l, bindings, _ := newAccounts()
+	l.removed = []ledger.AccountID{"cash"}
+	in := app.NewAccount{Name: "Cash", Institution: "x", Sleeve: "core", Instance: "bonds-main"}
+	got, err := a.Create(t.Context(), "https://ui.example.com", "owner", &in)
+	if err != nil || got.ID != "cash_2" || got.Name != "Cash" {
+		t.Fatalf("Create = %+v, %v; want Cash as cash_2", got, err)
+	}
+	if diff := cmp.Diff([]ledger.AccountID{"cash_2"}, bindings.accounts); diff != "" {
+		t.Errorf("bindings (-want +got):\n%s", diff)
+	}
+	if _, err := a.Create(t.Context(), "https://ui.example.com", "owner", &in); !errors.Is(err, app.ErrAccountExists) {
+		t.Errorf("Create of the same name = %v, want ErrAccountExists", err)
+	}
+}
+
+// goneLedger is a ledger whose accounts are deleted between a change's first
+// look at them and its transaction.
+type goneLedger struct{ *memAccounts }
+
+func (goneLedger) HoldAccount(context.Context, ledger.AccountID) error {
+	return ledgerapp.ErrUnknownAccount
+}
+
+// TestAccountDeletedMeanwhile checks that a change of an account that was
+// deleted since the change began stores nothing about it.
+func TestAccountDeletedMeanwhile(t *testing.T) {
+	t.Parallel()
+	a, r, bindings := withRemovals()
+	delete(r.busy, bondsAccount)
+	l, ok := a.Ledger.(*memAccounts)
+	if !ok {
+		t.Fatal("not memAccounts")
+	}
+	a.Ledger = goneLedger{memAccounts: l}
+	ctx, origin := t.Context(), "https://ui.example.com"
+	for name, change := range map[string]func() error{
+		"binding":   func() error { return a.Bind(ctx, origin, "owner", bondsAccount, "ibkr-main", "") },
+		"remapping": func() error { return a.Remap(ctx, origin, "owner", "ibkr-main", "U0000001", bondsAccount) },
+		"changing": func() error {
+			_, err := a.Update(ctx, origin, "owner", bondsAccount, &app.AccountChange{Name: "X", Sleeve: "core"})
+			return err //nolint:wrapcheck // the test looks at the error as it is
+		},
+	} {
+		if err := change(); !errors.Is(err, app.ErrNoAccount) {
+			t.Errorf("%s = %v, want ErrNoAccount", name, err)
+		}
+	}
+	if len(bindings.accounts) != 0 || len(r.remapped) != 0 || l.saves != 0 {
+		t.Errorf("stored %v, %v and %d accounts, want nothing", bindings.accounts, r.remapped, l.saves)
 	}
 }
 

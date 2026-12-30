@@ -6,25 +6,38 @@ package app
 
 import (
 	"context"
-	"errors"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/attention"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of the attention use cases.
 var (
 	// ErrNoSession reports a session token that is missing, unknown,
 	// expired or revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin
 	// the core does not serve the owner on.
-	ErrNotOwner = errors.New("only the owner may do this")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may do this",
+		Public: kernel.TextNotOwner,
+	}
 	// ErrUnknownItem reports an item ID with no stored item.
-	ErrUnknownItem = errors.New("unknown attention item")
+	ErrUnknownItem error = &kernel.RefusalError{
+		Text:   "unknown attention item",
+		Public: "This item isn't in the Inbox any more, so nothing was changed. Reload the page.",
+	}
 	// ErrNewPasskeysNotice reports the notice of a new passkey settled in a
 	// session that a passkey the owner had before did not sign in (D-183).
-	ErrNewPasskeysNotice = errors.New("a new passkey can't put away its own notice: sign in with a passkey you had before it")
+	ErrNewPasskeysNotice error = &kernel.RefusalError{
+		Text:   "a new passkey can't put away its own notice: sign in with a passkey you had before it",
+		Public: "A new passkey can't put away its own notice, so nothing was changed. Sign in with a passkey you had before it.",
+	}
 )
 
 // NewPasskeyNotices says which owner sessions may settle the notice of a new

@@ -18,13 +18,13 @@ const quoteTier = "T2"
 // What clients see of a failed market quote: fixed texts, since an error's own
 // text can quote what was asked for or what the provider said.
 var (
-	errQuotesUnavailable = errors.New("market quotes are not available: no market-data connector is installed and approved, or this install answers from its synthetic data alone")
-	errNoQuote           = errors.New("the market-data source has no such instrument")
-	errQuoteSourceDown   = errors.New("the market-data source can't answer now")
-	errQuotesForbidden   = errors.New("this caller may not read market quotes")
-	errQuoteRateLimited  = errors.New("too many market quotes were asked in a minute")
-	errBadQuoteQuery     = errors.New("the query is not a ticker or an ISIN: at most 32 letters and digits, with single dots or dashes between them")
-	errBadQuotePeriod    = errors.New("the period ends before it starts, ends after today or is longer than 366 days")
+	errQuotesUnavailable = kernel.PublicText("market quotes are not available: no market-data connector is installed and approved, or this install answers from its synthetic data alone")
+	errNoQuote           = kernel.PublicText("the market-data source has no such instrument")
+	errQuoteSourceDown   = kernel.PublicText("the market-data source can't answer now")
+	errQuotesForbidden   = kernel.PublicText("this caller may not read market quotes")
+	errQuoteRateLimited  = kernel.PublicText("too many market quotes were asked in a minute")
+	errBadQuoteQuery     = kernel.PublicText("the query is not a ticker or an ISIN: at most 32 letters and digits, with single dots or dashes between them")
+	errBadQuotePeriod    = kernel.PublicText("the period ends before it starts, ends after today or is longer than 366 days")
 )
 
 // quoteError returns the Connect error err stands for when it is one of a

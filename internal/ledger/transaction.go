@@ -1,7 +1,6 @@
 package ledger
 
 import (
-	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -12,7 +11,10 @@ import (
 // ErrInvalidTransaction reports a transaction or posting that is malformed:
 // a missing key, account, kind or date, or a posting that doesn't fit its
 // ledger account. An unbalanced transaction is an *UnbalancedError instead.
-var ErrInvalidTransaction = errors.New("invalid transaction")
+var ErrInvalidTransaction error = &kernel.RefusalError{
+	Text:   "invalid transaction",
+	Public: "A transaction in this doesn't add up, so nothing was booked. Check the file or the values you entered.",
+}
 
 // minPostings is the fewest postings a double-entry transaction can have.
 const minPostings = 2

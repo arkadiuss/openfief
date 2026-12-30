@@ -26,6 +26,8 @@ type fakeGhostfolio struct {
 	duplicateDrys bool
 	version       string
 	calls         []string
+	// created are the accounts the view created, with their names.
+	created []ghostfolio.Account
 }
 
 func (f *fakeGhostfolio) Login(context.Context) error {
@@ -50,14 +52,23 @@ func (f *fakeGhostfolio) User(context.Context) (ghostfolio.User, error) {
 	return ghostfolio.User{ID: gfUser, BaseCurrency: c, RestrictedView: f.restricted}, nil
 }
 
-func (f *fakeGhostfolio) Accounts(context.Context) ([]string, error) {
+func (f *fakeGhostfolio) Accounts(context.Context) ([]ghostfolio.Account, error) {
 	f.calls = append(f.calls, "accounts")
-	return slices.Clone(f.accounts), nil
+	out := make([]ghostfolio.Account, 0, len(f.accounts))
+	for _, id := range f.accounts {
+		a := ghostfolio.Account{ID: id, Name: "My account"}
+		if i := slices.IndexFunc(f.created, func(c ghostfolio.Account) bool { return c.ID == id }); i >= 0 {
+			a = f.created[i]
+		}
+		out = append(out, a)
+	}
+	return out, nil
 }
 
 func (f *fakeGhostfolio) CreateAccount(_ context.Context, a ghostfolio.Account) error {
 	f.calls = append(f.calls, "create account")
 	f.accounts = append(f.accounts, a.ID)
+	f.created = append(f.created, a)
 	return nil
 }
 
@@ -193,6 +204,84 @@ func TestSync(t *testing.T) {
 		if calls := strings.Join(g.calls, " "); calls != st.wantCalls {
 			t.Errorf("%s: calls\n got %s\nwant %s", st.name, calls, st.wantCalls)
 		}
+	}
+}
+
+// TestSyncEmptiesDeletedAccounts checks that the owned account of an account
+// that was deleted from the record (D-120) is emptied, and that the owner's
+// own accounts and activities stay.
+func TestSyncEmptiesDeletedAccounts(t *testing.T) {
+	t.Parallel()
+	record := syntheticRecord()
+	// The account's ID is the one the core makes from its name.
+	const id = "synthetic-bonds"
+	record.accounts[0].Id = id
+	record.transactions[id], record.valuations[id], record.through[id] = record.transactions[bondAccount], record.valuations[bondAccount], record.through[bondAccount]
+	g := &fakeGhostfolio{ghostfolioModel: newModel()}
+	s := ghostfolio.NewSyncer(record, g, instance, nil)
+	own := len(g.activities)
+	if _, err := s.Sync(t.Context()); err != nil {
+		t.Fatalf("first Sync: %v", err)
+	}
+	record.accounts = record.accounts[1:]
+	got, err := s.Sync(t.Context())
+	if err != nil {
+		t.Fatalf("Sync: %v", err)
+	}
+	if diff := cmp.Diff(ghostfolio.Report{AccountsCleared: 1, BalancesDeleted: 2}, got); diff != "" {
+		t.Errorf("report (-want +got):\n%s", diff)
+	}
+	if len(g.activities) != own {
+		t.Errorf("%d activities left, want the owner's own %d", len(g.activities), own)
+	}
+	if got, err = s.Sync(t.Context()); err != nil || !cmp.Equal(ghostfolio.Report{}, got) {
+		t.Errorf("Sync again = %+v, %v; want no change", got, err)
+	}
+}
+
+// TestLeftovers checks which Ghostfolio accounts count as left over: those
+// whose ID the view derives from their name, alone or as another currency's
+// cash, that the record no longer has.
+func TestLeftovers(t *testing.T) {
+	t.Parallel()
+	usd := cur(t, "USD")
+	existing := []ghostfolio.Account{
+		{ID: ghostfolio.AccountUUID(instance, "old-bonds"), Name: "Old bonds", Currency: cur(t, "PLN")},
+		{ID: ghostfolio.AccountUUID(instance, "old-bonds_2"), Name: "Old bonds"},
+		{ID: ghostfolio.CashAccountUUID(instance, "old-bonds", usd), Name: ghostfolio.CashAccountName("Old bonds", usd), Currency: usd},
+		{ID: ghostfolio.AccountUUID(instance, "kept"), Name: "Kept"},
+		{ID: ghostfolio.AccountUUID("another-view", "old-bonds"), Name: "Old bonds"},
+		{ID: "00000000-0000-4000-8000-000000000001", Name: "Old bonds"},
+		{ID: "00000000-0000-4000-8000-000000000002"},
+	}
+	desired := ghostfolio.Desired{Accounts: existing[3:4]}
+	want := []string{existing[0].ID, existing[1].ID, existing[2].ID}
+	if diff := cmp.Diff(want, ghostfolio.Leftovers(instance, existing, &desired)); diff != "" {
+		t.Errorf("Leftovers (-want +got):\n%s", diff)
+	}
+	if got := ghostfolio.Leftovers(instance, existing, &ghostfolio.Desired{}); got != nil {
+		t.Errorf("Leftovers while the record lists no account = %v, want none", got)
+	}
+}
+
+// TestSyncKeepsEverythingWithoutAccounts checks that a sync empties nothing
+// while the record lists no account, as it does for a view installed again
+// whose grants ended.
+func TestSyncKeepsEverythingWithoutAccounts(t *testing.T) {
+	t.Parallel()
+	record := syntheticRecord()
+	const id = "synthetic-bonds"
+	record.accounts[0].Id = id
+	record.transactions[id], record.valuations[id], record.through[id] = record.transactions[bondAccount], record.valuations[bondAccount], record.through[bondAccount]
+	g := &fakeGhostfolio{ghostfolioModel: newModel()}
+	s := ghostfolio.NewSyncer(record, g, instance, nil)
+	if _, err := s.Sync(t.Context()); err != nil {
+		t.Fatalf("first Sync: %v", err)
+	}
+	held := len(g.activities)
+	record.accounts = nil
+	if got, err := s.Sync(t.Context()); err != nil || !cmp.Equal(ghostfolio.Report{}, got) || len(g.activities) != held {
+		t.Errorf("Sync without accounts = %+v, %v with %d activities left; want no change to the %d", got, err, len(g.activities), held)
 	}
 }
 

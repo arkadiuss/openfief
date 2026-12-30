@@ -20,9 +20,6 @@ import (
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1/viewsv1connect"
 )
 
-// errFiefsFailed is what a caller sees of a failure the core logs.
-var errFiefsFailed = errors.New("internal error")
-
 // NewFiefs returns the FiefService's path and HTTP handler over fiefs, with
 // callers in front of every call to admit the view plugin that serves browsers
 // only, logging to log. It is apart from the read API, whose callers a fief's
@@ -119,17 +116,17 @@ func (s *fiefService) ListFiefHistory(ctx context.Context, req *connect.Request[
 func (s *fiefService) fail(ctx context.Context, err error) *connect.Error {
 	switch {
 	case errors.Is(err, fiefview.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, fiefview.ErrNoSession)
+		return connect.NewError(connect.CodeUnauthenticated, kernel.PublicTextOf(err))
 	case errors.Is(err, fiefview.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, fiefview.ErrNotOwner)
+		return connect.NewError(connect.CodePermissionDenied, kernel.PublicTextOf(err))
 	case errors.Is(err, fiefview.ErrUnknownFief):
-		return connect.NewError(connect.CodeNotFound, fiefview.ErrUnknownFief)
+		return connect.NewError(connect.CodeNotFound, kernel.PublicTextOf(err))
 	}
-	if msg := invalidMessage(err); msg != nil {
+	if msg := invalidMessage(err); msg != "" {
 		return connect.NewError(connect.CodeInvalidArgument, msg)
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "fief call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errFiefsFailed)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
 }
 
 // fiefWord returns the number of the enum value that prefix and a word of the

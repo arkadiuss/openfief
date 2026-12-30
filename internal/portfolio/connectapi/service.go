@@ -29,12 +29,11 @@ import (
 // (D-184): the owner services take a few fields, never a file.
 const maxRequestBytes = 1 << 20
 
-var (
-	// errInternal is what a caller sees of an internal failure.
-	errInternal = errors.New("internal error")
-	// errUnknownKind reports a target of no known kind.
-	errUnknownKind = errors.New("unknown target kind")
-)
+// errUnknownKind reports a target of no known kind.
+var errUnknownKind error = &kernel.RefusalError{
+	Text:   "unknown target kind",
+	Public: "A target is neither an instrument nor an index, so the model portfolio wasn't saved. Choose one of the two.",
+}
 
 // New returns the ModelPortfolioService's path and HTTP handler over
 // models, with callers in front of every call to admit view plugins only,
@@ -71,21 +70,32 @@ func (s *service) SaveModelPortfolio(ctx context.Context, req *connect.Request[p
 	return connect.NewResponse(&portfoliov1.SaveModelPortfolioResponse{Model: pbModel(&m)}), nil
 }
 
-// fail maps err to its Connect error. Only a broken rule carries its text,
-// which names the rule and the target, so the owner can fix it.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *service) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, portfolio.ErrInvalidModel):
-		return connect.NewError(connect.CodeInvalidArgument, err)
+	if code, refused := modelCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "model portfolio call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "model portfolio call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// modelCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func modelCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, portfolio.ErrInvalidModel):
+		return connect.CodeInvalidArgument, true
+	}
+	return 0, false
 }
 
 // pbModel converts a model portfolio to its message.

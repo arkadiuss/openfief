@@ -38,7 +38,7 @@ func (f *fakeAccounts) DeleteAccount(_ context.Context, r *connect.Request[inges
 		return nil, err
 	}
 	if m.GetAccountId() == accountID {
-		return nil, codeErr(connect.CodeFailedPrecondition, errHasTransactions)
+		return nil, codeErr(connect.CodeFailedPrecondition, errThreeLeft)
 	}
 	return connect.NewResponse(&ingestv1.DeleteAccountResponse{}), nil
 }

@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-962b0fbf34f3
+  - type: verified_by
+    from: SCEN-views-deleted-account
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-29T18:45:33.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcf91b63d4cb
+  - type: executable_for
+    from: SYM-removed-account-views-ghostfolio-sync-test-testleftovers
+    to: TEST-views-ghostfolio-sync
+    created_at: 2026-12-29T19:01:40.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a728121c5ab

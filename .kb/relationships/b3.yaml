@@ -1623,3 +1623,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb9767ed2590
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-waitforlock
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:59:51.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c96d3bf63897
+  - type: verified_by
+    from: SCEN-kernel-public-text
+    to: TEST-kernel-refusal
+    created_at: 2026-12-29T22:24:43.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6717429d8f41
+  - type: verified_by
+    from: SCEN-kernel-public-text
+    to: TEST-ingest-connectapi-account-deletion
+    created_at: 2026-12-29T22:24:44.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b3279c8ebc6
+  - type: verified_by
+    from: SCEN-kernel-public-text
+    to: TEST-core-mistyped-lot
+    created_at: 2026-12-29T22:24:44.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-accdcb71091d

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-account-opened-on-seeding-day",
+  "sourceFile": "internal/ledger/postgres/store.go",
+  "symbol": "Store.SaveAccount",
+  "verdict": "keeps",
+  "note": "The mark is saved as before; only a removed account can't be saved again.",
+  "statementHash": "sha256:7b34ade5b9383377cd6511c77c75eac6c246e2be4245f49ac44296b22c6f8e1f",
+  "codeHash": "sha256:0c26552d70c5bd0b3258baa03cc20602c5387c538e20afc0bf568fe1a923583c",
+  "startLine": 74,
+  "endLine": 88,
+  "recordedAt": "2026-12-29T19:50:57.221Z"
+}

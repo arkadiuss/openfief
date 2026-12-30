@@ -124,7 +124,7 @@ func TestAnEditTheCoreRefusesShowsTheOwnersTextAndTheReason(t *testing.T) {
 		"base_version": {"1"}, "instruments": {"KEEPME"},
 	})), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this edit: ", "KEEPME")
+	wantBody(t, rec, `role="alert"`, "KEEPME")
 	// A stale edit says the draft has a newer version, and keeps the text too.
 	if first := h.serve(t, withSession(form("/settings/theses/"+id, draftBody("Second.", url.Values{"base_version": {"1"}})), ownerSession)); first.Code != http.StatusSeeOther {
 		t.Fatalf("the first edit: status %d", first.Code)
@@ -169,7 +169,7 @@ func TestTheAskBoxCardSavesADraftWithHTMXOrWithout(t *testing.T) {
 	// A draft the core refuses says why in the card.
 	rec = h.serve(t, post(draftBody("", nil), true))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this draft: ", `role="alert"`)
+	wantBody(t, rec, `role="alert"`)
 	rec = h.serve(t, post("horizon=nonsense&statement=x", true))
 	wantStatus(t, rec, http.StatusBadRequest)
 	if diff := cmp.Diff([]string{"save 0000000000000001", "save 0000000000000002"}, h.callsOf()); diff != "" {

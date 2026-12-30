@@ -1595,3 +1595,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d778234403b8
+  - type: executable_for
+    from: SYM-removed-account-ledger-removal-test-testlogchecksetapart
+    to: TEST-ledger-removal
+    created_at: 2026-12-29T19:00:53.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-956efbb32f9a
+  - type: executable_for
+    from: SYM-public-text-plugins-treasury-bonds-status-test-teststatussendswrittensentences
+    to: TEST-plugins-treasury-bonds
+    created_at: 2026-12-29T22:40:54.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fe240b7343e
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-sentinels-behindtext
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:40:51.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d8d652300bf
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-sentinels-behindtext
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:40:51.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc505851240f

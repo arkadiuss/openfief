@@ -38454,7 +38454,7 @@ symbols:
       - type: implements
         target: REQ-ingest-connector-binding
   - id: SYM-ingest-sched-app-account-registry
-    title: AccountRegistry
+    title: AccountHolder
     sourceFile: internal/ingest/app/bindings.go
     status: active
     symbol_role: type-shape
@@ -39097,12 +39097,13 @@ symbols:
       - type: executable_for
         target: TEST-ingest-app-scheduler
   - id: SYM-ingest-sched-app-test-helper-registry-account
-    title: registry.Account
+    title: registry.HoldAccount
     sourceFile: internal/ingest/app/scheduler_test.go
     status: active
     origin:
       kind: agent
       recorded_at: 2026-10-28T16:54:53.158Z
+    symbol_role: behavioral
     relationships:
       - type: executable_for
         target: TEST-ingest-app-scheduler
@@ -79563,7 +79564,7 @@ symbols:
       - type: implements
         target: REQ-ingest-account-service
   - id: SYM-ingest-app-has-account
-    title: hasAccount
+    title: Accounts.hold
     sourceFile: internal/ingest/app/accounts.go
     status: active
     symbol_role: behavioral
@@ -79575,6 +79576,8 @@ symbols:
         target: TEST-ingest-app-accounts
       - type: implements
         target: REQ-ingest-account-service
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
   - id: SYM-ingest-app-test-helper-mem-accounts
     title: memAccounts
     sourceFile: internal/ingest/app/accounts_test.go
@@ -391738,3 +391741,2115 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ask-core-limits
+  - id: SYM-removed-account-cmd-core-checkledger-ledgerremovedcount
+    title: ledgerRemovedCount
+    status: active
+    sourceFile: cmd/core/checkledger.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:08.625Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-check-ledger
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-attention-app-items-items-withaccounts
+    title: Items.WithAccounts
+    status: active
+    sourceFile: internal/attention/app/items.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:22.864Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-app-items-items-endgone
+    title: Items.endGone
+    status: active
+    sourceFile: internal/attention/app/items.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:38.932Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-app-items-accountlister
+    title: AccountLister
+    status: active
+    sourceFile: internal/attention/app/items.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:47:52.395Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-rules-goneaccounts
+    title: GoneAccounts
+    status: active
+    sourceFile: internal/attention/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:48:04.010Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-attention-rules-endgone
+    title: EndGone
+    status: active
+    sourceFile: internal/attention/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:48:17.287Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-items
+      - type: implements
+        target: REQ-attention-deleted-account-items-end
+  - id: SYM-removed-account-ingest-app-accounts-accounts-newid
+    title: Accounts.newID
+    status: active
+    sourceFile: internal/ingest/app/accounts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:48:30.334Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-accounts
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-app-deletions-ledger-newaccountid
+    title: Ledger.NewAccountID
+    status: active
+    sourceFile: internal/ledger/app/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:49:25.168Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-app-deletions
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-app-deletions-ledger-holdaccount
+    title: Ledger.HoldAccount
+    status: active
+    sourceFile: internal/ledger/app/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:49:39.934Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-app-deletions
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-inuse-accountinuseerror
+    title: AccountInUseError
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:49:51.565Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-accountinuseerror-error
+    title: AccountInUseError.Error
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:03.303Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-accountinuseerror-unwrap
+    title: AccountInUseError.Unwrap
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:14.484Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-decideremoval
+    title: DecideRemoval
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:26.535Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-removal
+    title: Removal
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:39.097Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-inuse-newaccountid
+    title: NewAccountID
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:50:55.132Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-inuse-accountid-named
+    title: AccountID.Named
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:51:13.282Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-ledger-logcheck-logcheck-setapart
+    title: LogCheck.SetApart
+    status: active
+    sourceFile: internal/ledger/logcheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:51:34.092Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-logcheck-removedlogcount
+    title: RemovedLogCount
+    status: active
+    sourceFile: internal/ledger/logcheck.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:51:48.223Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-removal
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-postgres-deletions-removelocked
+    title: removeLocked
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:02.335Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-account-removal-race
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-postgres-deletions-store-removedaccounts
+    title: Store.RemovedAccounts
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:17.665Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-removed-account-keeps-log
+  - id: SYM-removed-account-ledger-postgres-deletions-store-holdaccount
+    title: Store.HoldAccount
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:33.604Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-account-removal-race
+  - id: SYM-removed-account-ledger-postgres-deletions-accountgone
+    title: accountGone
+    status: active
+    sourceFile: internal/ledger/postgres/deletions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:52:48.980Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-pg-deletions
+      - type: implements
+        target: REQ-ledger-account-removal-race
+  - id: SYM-removed-account-views-app-activity-views-storedaccounts
+    title: Views.storedAccounts
+    status: active
+    sourceFile: internal/views/app/activity.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:05.935Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-uiv2
+      - type: implements
+        target: REQ-views-deleted-account-nowhere
+  - id: SYM-removed-account-views-ghostfolio-plan-leftovers
+    title: Leftovers
+    status: active
+    sourceFile: internal/views/ghostfolio/plan.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:21.416Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-ghostfolio-sync
+      - type: implements
+        target: REQ-views-ghostfolio-deleted-account-emptied
+  - id: SYM-removed-account-views-ghostfolio-plan-derived
+    title: derived
+    status: active
+    sourceFile: internal/views/ghostfolio/plan.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:36.930Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-ghostfolio-sync
+      - type: implements
+        target: REQ-views-ghostfolio-deleted-account-emptied
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-testmistypedlotaccount
+    title: TestMistypedLotAccount
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:53:50.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner
+    title: lotOwner
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:54:07.239Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-create
+    title: lotOwner.create
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:54:23.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-addlot
+    title: lotOwner.addLot
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:54:43.556Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-deleteaccount
+    title: lotOwner.deleteAccount
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:02.401Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-named
+    title: lotOwner.named
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:19.560Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-attention-app-items-test-testsweependsitemsofdeletedaccounts
+    title: TestSweepEndsItemsOfDeletedAccounts
+    status: active
+    sourceFile: internal/attention/app/items_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:40.992Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-items
+  - id: SYM-removed-account-ingest-app-accounts-test-memaccounts-newaccountid
+    title: memAccounts.NewAccountID
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:55:56.269Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-memaccounts-holdaccount
+    title: memAccounts.HoldAccount
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:11.592Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-testaccountscreateagain
+    title: TestAccountsCreateAgain
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:24.720Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-goneledger
+    title: goneLedger
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:36.476Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-goneledger-holdaccount
+    title: goneLedger.HoldAccount
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:56:48.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-app-accounts-test-testaccountdeletedmeanwhile
+    title: TestAccountDeletedMeanwhile
+    status: active
+    sourceFile: internal/ingest/app/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:00.909Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-accounts
+  - id: SYM-removed-account-ingest-connectapi-accounts-test-memregistry-newaccountid
+    title: memRegistry.NewAccountID
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:12.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-accounts
+  - id: SYM-removed-account-ingest-connectapi-accounts-test-memregistry-holdaccount
+    title: memRegistry.HoldAccount
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:29.095Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-accounts
+  - id: SYM-removed-account-ledger-app-deletions-test-memstore-removedaccounts
+    title: memStore.RemovedAccounts
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:57:44.558Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-app-deletions-test-memstore-holdaccount
+    title: memStore.HoldAccount
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:00.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-app-deletions-test-deleted
+    title: deleted
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:14.847Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-app-deletions-test-testremovedaccount
+    title: TestRemovedAccount
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:29.834Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-deletionof
+    title: deletionOf
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:40.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-removedfixture
+    title: removedFixture
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:58:54.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-checkin
+    title: checkIn
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:09.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-testremovedaccountkeepsthelog
+    title: TestRemovedAccountKeepsTheLog
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:22.665Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-testdeleteaccountwithchecksonly
+    title: TestDeleteAccountWithChecksOnly
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:33.789Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-waitforlock
+    title: waitForLock
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:44.931Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-testdeleteaccountraces
+    title: TestDeleteAccountRaces
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T18:59:55.768Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-checkbooked
+    title: checkBooked
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:08.975Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-removal-test-testdecideremoval
+    title: TestDecideRemoval
+    status: active
+    sourceFile: internal/ledger/removal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:23.771Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-removal
+  - id: SYM-removed-account-ledger-removal-test-testnewaccountid
+    title: TestNewAccountID
+    status: active
+    sourceFile: internal/ledger/removal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:35.625Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-removal
+  - id: SYM-removed-account-ledger-removal-test-testlogchecksetapart
+    title: TestLogCheckSetApart
+    status: active
+    sourceFile: internal/ledger/removal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:46.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-removal
+  - id: SYM-removed-account-views-app-uiv2-test-testdeletedaccountisnamednowhere
+    title: TestDeletedAccountIsNamedNowhere
+    status: active
+    sourceFile: internal/views/app/uiv2_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:00:59.601Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-uiv2
+  - id: SYM-removed-account-views-connectapi-uiv2-test-uiv2apiwith
+    title: uiv2APIWith
+    status: active
+    sourceFile: internal/views/connectapi/uiv2_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:01:12.283Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-connectapi-uiv2
+  - id: SYM-removed-account-views-ghostfolio-sync-test-testsyncemptiesdeletedaccounts
+    title: TestSyncEmptiesDeletedAccounts
+    status: active
+    sourceFile: internal/views/ghostfolio/sync_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:01:23.454Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ghostfolio-sync
+  - id: SYM-removed-account-views-ghostfolio-sync-test-testleftovers
+    title: TestLeftovers
+    status: active
+    sourceFile: internal/views/ghostfolio/sync_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:01:34.419Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ghostfolio-sync
+  - id: SYM-removed-account-ingest-app-accountchanges-accounts-applyremap
+    title: Accounts.applyRemap
+    status: active
+    sourceFile: internal/ingest/app/accountchanges.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:20:34.917Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-accounts
+      - type: implements
+        target: REQ-ingest-recreated-account-own-id
+  - id: SYM-removed-account-views-app-attention-shownto
+    title: shownTo
+    status: active
+    sourceFile: internal/views/app/attention.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:20:59.182Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-uiv2
+      - type: implements
+        target: REQ-views-deleted-account-nowhere
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-newlotowner
+    title: newLotOwner
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:21:22.776Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-deletemistyped
+    title: lotOwner.deleteMistyped
+    status: active
+    sourceFile: cmd/core/mistypedlot_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:21:51.842Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mistyped-lot
+  - id: SYM-removed-account-ledger-app-deletions-test-checknewids
+    title: checkNewIDs
+    status: active
+    sourceFile: internal/ledger/app/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:22:18.904Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-app-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-checkunlisted
+    title: checkUnlisted
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:22:47.694Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-ledger-postgres-deletions-test-onewaits
+    title: oneWaits
+    status: active
+    sourceFile: internal/ledger/postgres/deletions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:23:11.933Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-pg-deletions
+  - id: SYM-removed-account-views-app-uiv2-test-batchaccounts
+    title: batchAccounts
+    status: active
+    sourceFile: internal/views/app/uiv2_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T19:23:37.290Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-uiv2
+  - id: SYM-public-text-kernel-refusal-publictext-error
+    title: PublicText.Error
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:25:03.065Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-publictext-publictext
+    title: PublicText.PublicText
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:25:13.454Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-publictext-with
+    title: PublicText.With
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:25:24.194Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-refusalerror-error
+    title: RefusalError.Error
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:25:35.352Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-refuse
+    title: Refuse
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:25:47.088Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-tolderror-error
+    title: toldError.Error
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:25:59.230Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-tolderror-unwrap
+    title: toldError.Unwrap
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:26:15.530Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-tolderror-publictext
+    title: toldError.PublicText
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:26:29.088Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-publictextof
+    title: PublicTextOf
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:26:44.071Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-publictext
+    title: PublicText
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:27:23.113Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-wrapped
+    title: wrapped
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:27:11.971Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-refusalerror
+    title: RefusalError
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:27:34.756Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-tolderror
+    title: toldError
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:27:45.132Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-test-counterror-error
+    title: countError.Error
+    status: active
+    sourceFile: internal/kernel/refusal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:27:57.618Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-refusal
+  - id: SYM-public-text-kernel-refusal-test-counterror-publictext
+    title: countError.PublicText
+    status: active
+    sourceFile: internal/kernel/refusal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:28:13.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-refusal
+  - id: SYM-public-text-kernel-refusal-test-testpublictextof
+    title: TestPublicTextOf
+    status: active
+    sourceFile: internal/kernel/refusal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:28:33.846Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-refusal
+  - id: SYM-public-text-kernel-refusal-test-testrefuse
+    title: TestRefuse
+    status: active
+    sourceFile: internal/kernel/refusal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:28:54.016Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-refusal
+  - id: SYM-public-text-kernel-refusal-test-testlogsafenamesasentinelbyitsfixedtext
+    title: TestLogSafeNamesASentinelByItsFixedText
+    status: active
+    sourceFile: internal/kernel/refusal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:29:16.390Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-refusal
+  - id: SYM-public-text-kernel-refusal-test-counterror
+    title: countError
+    status: active
+    sourceFile: internal/kernel/refusal_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:29:36.845Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-refusal
+  - id: SYM-public-text-ingest-connectapi-accountfief-test-heldaccount-deleteaccount
+    title: heldAccount.DeleteAccount
+    status: active
+    sourceFile: internal/ingest/connectapi/accountfief_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:29:52.923Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-account-deletion
+  - id: SYM-public-text-ingest-connectapi-accountfief-test-testdeleteaccountsayswhywithoutthechain
+    title: TestDeleteAccountSaysWhyWithoutTheChain
+    status: active
+    sourceFile: internal/ingest/connectapi/accountfief_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:30:10.451Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-account-deletion
+  - id: SYM-public-text-ingest-connectapi-accountfief-test-heldaccount
+    title: heldAccount
+    status: active
+    sourceFile: internal/ingest/connectapi/accountfief_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:30:22.659Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-account-deletion
+  - id: SYM-public-text-views-ui-refusaltext-test-testconnectmessage
+    title: TestConnectMessage
+    status: active
+    sourceFile: internal/views/ui/refusaltext_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:30:39.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-refusal-texts
+  - id: SYM-public-text-views-ui-refusaltext-test-testanaccountinusesayswhy
+    title: TestAnAccountInUseSaysWhy
+    status: active
+    sourceFile: internal/views/ui/refusaltext_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:30:58.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-refusal-texts
+  - id: SYM-public-text-tools-archtest-refusals-publictexts
+    title: PublicTexts
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:31:15.266Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-publictextbreaks
+    title: publicTextBreaks
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:31:31.872Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-sendserror
+    title: sendsError
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:31:47.926Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-variessentinel
+    title: variesSentinel
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:31:59.779Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-textoferror
+    title: textOfError
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:32:12.141Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-calledident
+    title: calledIdent
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:32:24.706Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-isnewconnecterror
+    title: isNewConnectError
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:32:37.441Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-iskernel
+    title: isKernel
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:32:50.040Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-refusals-quoteserror
+    title: quotesError
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:33:02.185Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-attention-connectapi-attention-attentioncode
+    title: attentionCode
+    status: active
+    sourceFile: internal/attention/connectapi/attention.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:33:15.050Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-connectapi
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-connectapi-accounts-accountcode
+    title: accountCode
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:33:26.719Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi-account-deletion
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-connectapi-service-bondlotcode
+    title: bondLotCode
+    status: active
+    sourceFile: internal/ingest/connectapi/service.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:33:38.079Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-connectapi-service-badfield
+    title: badField
+    status: active
+    sourceFile: internal/ingest/connectapi/service.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:33:48.771Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-connectapi-statements-uploadcode
+    title: uploadCode
+    status: active
+    sourceFile: internal/ingest/connectapi/statements.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:34:00.557Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi-statements
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-connectapi-syncs-retrycode
+    title: retryCode
+    status: active
+    sourceFile: internal/ingest/connectapi/syncs.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:34:12.620Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi-syncs
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-connectapi-tickers-tickercode
+    title: tickerCode
+    status: active
+    sourceFile: internal/ingest/connectapi/tickers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:34:23.107Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi-accounts
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ledger-connectapi-cashcheckpoints-checkpointcode
+    title: checkpointCode
+    status: active
+    sourceFile: internal/ledger/connectapi/cashcheckpoints.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:34:34.645Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-connectapi-cash-checkpoints
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ledger-connectapi-instruments-instrumentcode
+    title: instrumentCode
+    status: active
+    sourceFile: internal/ledger/connectapi/instruments.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:34:46.447Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-connectapi-instruments
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ledger-connectapi-transfers-transfercode
+    title: transferCode
+    status: active
+    sourceFile: internal/ledger/connectapi/transfers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:34:59.182Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-connectapi-transfers
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-modelrouter-connectapi-settings-settingscode
+    title: settingsCode
+    status: active
+    sourceFile: internal/modelrouter/connectapi/settings.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:35:10.531Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-connectapi-settings
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-portfolio-connectapi-maintainer-maintainercode
+    title: maintainerCode
+    status: active
+    sourceFile: internal/portfolio/connectapi/maintainer.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:35:22.099Z
+    relationships:
+      - type: covered_by
+        target: TEST-portfolio-connectapi-maintainer
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-portfolio-connectapi-service-modelcode
+    title: modelCode
+    status: active
+    sourceFile: internal/portfolio/connectapi/service.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:35:34.028Z
+    relationships:
+      - type: covered_by
+        target: TEST-portfolio-connectapi
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-portfolio-connectapi-sleeves-sleevecode
+    title: sleeveCode
+    status: active
+    sourceFile: internal/portfolio/connectapi/sleeves.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:35:45.177Z
+    relationships:
+      - type: covered_by
+        target: TEST-portfolio-connectapi-sleeves
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-delivery-refusal-refusal
+    title: Refusal
+    status: active
+    sourceFile: internal/ingest/delivery/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:38:50.050Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-delivery-refusal
+      - type: implements
+        target: REQ-ingest-connector-refusal-text
+  - id: SYM-public-text-ingest-delivery-refusal-test-testrefusal
+    title: TestRefusal
+    status: active
+    sourceFile: internal/ingest/delivery/refusal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:39:02.194Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-delivery-refusal
+  - id: SYM-public-text-ingest-connectapi-statements-test-testaconnectorsreasonisshownandneverlogged
+    title: TestAConnectorsReasonIsShownAndNeverLogged
+    status: active
+    sourceFile: internal/ingest/connectapi/statements_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:39:18.531Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-statements
+  - id: SYM-public-text-ingest-connectapi-accountfief-test-testaviewerlearnsnothingofwhatexists
+    title: TestAViewerLearnsNothingOfWhatExists
+    status: active
+    sourceFile: internal/ingest/connectapi/accountfief_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:39:40.574Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-account-deletion
+  - id: SYM-public-text-plugins-xtb-status-test-teststatussendswrittensentences
+    title: TestStatusSendsWrittenSentences
+    status: active
+    sourceFile: plugins/xtb/status_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:40:01.398Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-xtb
+  - id: SYM-public-text-plugins-ibkr-flex-status-test-teststatussendswrittensentences
+    title: TestStatusSendsWrittenSentences
+    status: active
+    sourceFile: plugins/ibkr-flex/status_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:40:22.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-ibkr-flex
+  - id: SYM-public-text-plugins-treasury-bonds-status-test-teststatussendswrittensentences
+    title: TestStatusSendsWrittenSentences
+    status: active
+    sourceFile: plugins/treasury-bonds/status_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:40:43.889Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-treasury-bonds
+  - id: SYM-public-text-kernel-refusal-publictextor
+    title: PublicTextOr
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:41:02.091Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-kernel-refusal-func-publictext
+    title: publicText
+    status: active
+    sourceFile: internal/kernel/refusal.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:41:22.931Z
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-refusal
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-tools-archtest-refusals-answersowner
+    title: answersOwner
+    status: active
+    sourceFile: tools/archtest/refusals.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:41:44.843Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-valuation-connectapi-pricechecks-pricecheckcode
+    title: priceCheckCode
+    status: active
+    sourceFile: internal/valuation/connectapi/pricechecks.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:51:10.592Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-price-checks
+      - type: covered_by
+        target: TEST-valuation-connectapi-logsafe
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-valuation-connectapi-service-datacode
+    title: dataCode
+    status: active
+    sourceFile: internal/valuation/connectapi/service.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:51:19.800Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-market-data
+      - type: covered_by
+        target: TEST-valuation-connectapi-logsafe
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-valuation-connectapi-settings-settingscode
+    title: settingsCode
+    status: active
+    sourceFile: internal/valuation/connectapi/settings.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:51:29.305Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-settings
+      - type: covered_by
+        target: TEST-valuation-connectapi-logsafe
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-thesis-connectapi-thesis-thesiscode
+    title: thesisCode
+    status: active
+    sourceFile: internal/thesis/connectapi/thesis.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:43:11.886Z
+    relationships:
+      - type: covered_by
+        target: TEST-thesis-core
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ledger-inuse-accountinuseerror-publictext
+    title: AccountInUseError.PublicText
+    status: active
+    sourceFile: internal/ledger/inuse.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:43:31.671Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectapi-account-deletion
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-ingest-listing-tradingcurrencychoiceerror-publictext
+    title: TradingCurrencyChoiceError.PublicText
+    status: active
+    sourceFile: internal/ingest/listing.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
+      recorded_at: 2026-12-29T22:43:51.770Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-listing
+      - type: implements
+        target: REQ-kernel-public-text
+  - id: SYM-public-text-valuation-postgres-worker-revalueworker-forgetdeleted
+    title: RevalueWorker.forgetDeleted
+    status: active
+    sourceFile: internal/valuation/postgres/worker.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:32:45.051Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-worker
+      - type: implements
+        target: REQ-valuation-nothing-kept-of-deleted-account
+  - id: SYM-public-text-valuation-postgres-worker-test-deletingledger-log
+    title: deletingLedger.Log
+    status: active
+    sourceFile: internal/valuation/postgres/worker_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:33:20.773Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-worker
+  - id: SYM-public-text-valuation-postgres-worker-test-deletingledger-accounts
+    title: deletingLedger.Accounts
+    status: active
+    sourceFile: internal/valuation/postgres/worker_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:33:51.506Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-worker
+  - id: SYM-public-text-valuation-postgres-worker-test-testworkerkeepsnothingofadeletedaccount
+    title: TestWorkerKeepsNothingOfADeletedAccount
+    status: active
+    sourceFile: internal/valuation/postgres/worker_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:34:28.249Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-worker
+  - id: SYM-public-text-valuation-postgres-worker-test-deletingledger
+    title: deletingLedger
+    status: active
+    sourceFile: internal/valuation/postgres/worker_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:35:02.074Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-worker
+  - id: SYM-public-text-views-ghostfolio-sync-test-testsynckeepseverythingwithoutaccounts
+    title: TestSyncKeepsEverythingWithoutAccounts
+    status: active
+    sourceFile: internal/views/ghostfolio/sync_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:35:29.451Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ghostfolio-sync
+  - id: SYM-public-text-identity-app-accessgrants-test-isall
+    title: isAll
+    status: active
+    sourceFile: internal/identity/app/accessgrants_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:35:58.991Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-access-grants-app
+  - id: SYM-public-text-identity-connectapi-refusaltext-internal-test-testrefusaltexts
+    title: TestRefusalTexts
+    status: active
+    sourceFile: internal/identity/connectapi/refusaltext_internal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:36:20.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refusal-texts
+  - id: SYM-public-text-ingest-connectapi-accounts-test-checkonlybondspayout
+    title: checkOnlyBondsPayOut
+    status: active
+    sourceFile: internal/ingest/connectapi/accounts_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:36:42.866Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-accounts
+  - id: SYM-public-text-ingest-connectapi-deletedaccount-internal-test-testanaccountdeletedmeanwhile
+    title: TestAnAccountDeletedMeanwhile
+    status: active
+    sourceFile: internal/ingest/connectapi/deletedaccount_internal_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:37:08.955Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi-deleted-meanwhile
+  - id: SYM-public-text-tools-archtest-buried-buriedreasons
+    title: buriedReasons
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:37:42.189Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-eachdecl
+    title: eachDecl
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:38:01.659Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-eachfunc
+    title: eachFunc
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:38:17.956Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-findsentinels
+    title: findSentinels
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:38:34.213Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-declared
+    title: sentinels.declared
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:38:51.123Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-isrefusal
+    title: isRefusal
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:39:05.787Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-iserrorsnew
+    title: isErrorsNew
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:39:20.701Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-returnedby
+    title: sentinels.returnedBy
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:39:31.049Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-reasons
+    title: sentinels.reasons
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:39:41.159Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-wrappedreasons
+    title: sentinels.wrappedReasons
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:39:51.139Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-errorargs
+    title: errorArgs
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:40:01.216Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-hastext
+    title: sentinels.hasText
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:40:11.185Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-isrefuse
+    title: isRefuse
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:40:23.073Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-buriedin
+    title: sentinels.buriedIn
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:40:33.831Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels-behindtext
+    title: sentinels.behindText
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:40:45.383Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-assignedfrom
+    title: assignedFrom
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:40:56.217Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-assigns
+    title: assigns
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:41:09.604Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-iserrorf
+    title: isErrorf
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:41:21.726Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts
+  - id: SYM-public-text-tools-archtest-buried-sentinels
+    title: sentinels
+    status: active
+    sourceFile: tools/archtest/buried.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Review findings of 2026-12-29 on the deletion and error text changes, handed over by the coordinator session
+      recorded_at: 2026-12-29T23:41:32.713Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-public-texts

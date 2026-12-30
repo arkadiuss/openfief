@@ -270,11 +270,11 @@ func (s *server) jsonError(w http.ResponseWriter, r *http.Request, status int, m
 func (s *server) jsonFailed(w http.ResponseWriter, r *http.Request, method string, err error) {
 	code := connect.CodeOf(err)
 	if code == connect.CodeUnauthenticated {
-		s.jsonError(w, r, http.StatusForbidden, "Not allowed: "+connectMessage(err))
+		s.jsonError(w, r, http.StatusForbidden, connectMessage(err))
 		return
 	}
 	if status, refused := refusalStatus(code); refused {
-		s.jsonError(w, r, status, "Refused: "+connectMessage(err))
+		s.jsonError(w, r, status, connectMessage(err))
 		return
 	}
 	s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", code.String())

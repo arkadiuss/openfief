@@ -113,7 +113,7 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 		// that matters to a wait of a week (D-214).
 		attentionapp.IncompleteBondSeries(l, vstore, valuationpg.TodayIn(time.UTC, now)),
 	}
-	items := attentionapp.New(store, owners, now, slices.Concat(all, extra)...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth})
+	items := attentionapp.New(store, owners, now, slices.Concat(all, extra)...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth}).WithAccounts(l)
 	l.WithAttention(ledgerAttention{items: items})
 	return &attention{items: items, relay: &attentionapp.Relay{Outbox: store, Publisher: attentionapp.LogPublisher{Log: log}, Now: now}}
 }

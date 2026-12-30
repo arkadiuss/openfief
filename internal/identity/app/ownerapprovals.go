@@ -10,12 +10,16 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrApprovalNotOpen reports an approval request the owner can't decide on any
 // more: it expired, was decided, superseded or withdrawn, or, to withdraw, was
 // not approved or was used. Read the list again.
-var ErrApprovalNotOpen = errors.New("the approval request is not open")
+var ErrApprovalNotOpen error = &kernel.RefusalError{
+	Text:   "the approval request is not open",
+	Public: "This request isn't open any more, so nothing was changed. Reload the page.",
+}
 
 const (
 	// defaultApprovalPage and maxApprovalPage are how many approvals a page of

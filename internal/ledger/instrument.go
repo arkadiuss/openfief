@@ -1,17 +1,24 @@
 package ledger
 
 import (
-	"errors"
 	"fmt"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidISIN reports text that is not a well-formed ISIN with a correct
 // check digit.
-var ErrInvalidISIN = errors.New("invalid ISIN")
+var ErrInvalidISIN error = &kernel.RefusalError{
+	Text:   "invalid ISIN",
+	Public: "This isn't a valid ISIN, so nothing was saved. An ISIN has 12 letters and digits, and its last digit checks the others.",
+}
 
 // ErrInvalidInstrument reports an instrument without an ISIN or a venue
 // symbol.
-var ErrInvalidInstrument = errors.New("invalid instrument")
+var ErrInvalidInstrument error = &kernel.RefusalError{
+	Text:   "invalid instrument",
+	Public: "An instrument has no ISIN or no ticker, so nothing was saved. Enter both.",
+}
 
 const (
 	isinLen         = 12

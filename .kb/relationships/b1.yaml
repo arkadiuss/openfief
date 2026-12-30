@@ -1497,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-891ac1fb95c8
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-deletionof
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:58:48.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc05f0a9771c
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-sentinels-declared
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:38:58.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b542f4a08f47
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-sentinels-declared
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:38:58.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0864a765be1

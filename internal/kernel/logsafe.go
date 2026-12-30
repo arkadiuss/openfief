@@ -13,7 +13,8 @@ import (
 // type, such as "*pgconn.PgError", whose text may quote a row, with a
 // database error's SQLSTATE (sqlState): the shipped database logs no failed
 // statement, so this line is where the owner learns what failed. Nil is "".
-// Each context passes its own known errors; none is assumed safe.
+// Each context passes its own known errors. Without one, a RefusalError is
+// named, since its text is a constant; no other is assumed safe.
 func LogSafe(err error, known ...error) string {
 	if err == nil {
 		return ""
@@ -28,6 +29,9 @@ func LogSafe(err error, known ...error) string {
 		return strings.Join(named, "; ")
 	}
 	cause := innermost(err)
+	if r, ok := errors.AsType[*RefusalError](cause); ok {
+		return r.Text
+	}
 	if code := sqlState(cause); code != "" {
 		return fmt.Sprintf("unclassified error of type %T, SQLSTATE %s", cause, code)
 	}

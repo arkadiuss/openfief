@@ -17,9 +17,6 @@ import (
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1/viewsv1connect"
 )
 
-// errKillsFailed is what a caller sees of a failure the core logs.
-var errKillsFailed = errors.New("internal error")
-
 // NewKills returns the KillService's path and HTTP handler over kills, with callers
 // in front of every call as in NewFiefs. No line it logs has any part of a signature.
 func NewKills(kills *killing.Kills, callers connect.Interceptor, log *slog.Logger) (string, http.Handler) {
@@ -112,11 +109,11 @@ func (s *killService) AskKillClear(ctx context.Context, req *connect.Request[vie
 func (s *killService) fail(ctx context.Context, err error) *connect.Error {
 	switch {
 	case errors.Is(err, killing.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, killing.ErrNoSession)
+		return connect.NewError(connect.CodeUnauthenticated, kernel.PublicTextOf(err))
 	case errors.Is(err, killing.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, killing.ErrNotOwner)
+		return connect.NewError(connect.CodePermissionDenied, kernel.PublicTextOf(err))
 	case errors.Is(err, views.ErrInvalidKillScope):
-		return connect.NewError(connect.CodeInvalidArgument, views.ErrInvalidKillScope)
+		return connect.NewError(connect.CodeInvalidArgument, kernel.PublicTextOf(err))
 	}
 	for _, r := range killRefusals() {
 		if errors.Is(err, r.class) {
@@ -124,7 +121,7 @@ func (s *killService) fail(ctx context.Context, err error) *connect.Error {
 		}
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "kill call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errKillsFailed)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
 }
 
 // killRefusal is an error of the use cases and the reason a caller is given for it.
@@ -147,7 +144,7 @@ func killRefusals() []killRefusal {
 // refused returns the error of r with its reason as a detail.
 func (s *killService) refused(ctx context.Context, r killRefusal) *connect.Error {
 	s.log.LogAttrs(ctx, slog.LevelInfo, "kill call refused", slog.String("reason", r.reason.String()))
-	out := connect.NewError(connect.CodeFailedPrecondition, r.class)
+	out := connect.NewError(connect.CodeFailedPrecondition, kernel.PublicTextOf(r.class))
 	detail, err := connect.NewErrorDetail(&viewsv1.KillRefused{Reason: r.reason})
 	if err != nil {
 		s.log.LogAttrs(ctx, slog.LevelError, "adding an error detail failed", slog.String("error", kernel.LogSafe(err)))

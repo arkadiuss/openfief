@@ -35,27 +35,38 @@ func (s *syncs) RetrySync(ctx context.Context, req *connect.Request[ingestv1.Ret
 	return connect.NewResponse(&ingestv1.RetrySyncResponse{}), nil
 }
 
-// fail maps err to its Connect error: a refusal with its reason, anything
-// else logged without its text's amounts and answered as internal.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *syncs) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, app.ErrNoInstance):
-		return connect.NewError(connect.CodeNotFound, app.ErrNoInstance)
-	case errors.Is(err, app.ErrSyncRunning):
-		return connect.NewError(connect.CodeFailedPrecondition, app.ErrSyncRunning)
-	case errors.Is(err, app.ErrRetryTooSoon):
-		return connect.NewError(connect.CodeResourceExhausted, app.ErrRetryTooSoon)
-	case errors.Is(err, app.ErrSyncsNotRunning):
-		return connect.NewError(connect.CodeUnavailable, app.ErrSyncsNotRunning)
+	if code, refused := retryCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "sync retry refused", slog.String("code", code.String()), slog.String("error", app.LogSafe(err)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "sync retry failed", slog.String("error", app.LogSafe(err)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// retryCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func retryCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, kernel.ErrAuthzUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, app.ErrNoInstance):
+		return connect.CodeNotFound, true
+	case errors.Is(err, app.ErrSyncRunning):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, app.ErrRetryTooSoon):
+		return connect.CodeResourceExhausted, true
+	case errors.Is(err, app.ErrSyncsNotRunning):
+		return connect.CodeUnavailable, true
+	}
+	return 0, false
 }

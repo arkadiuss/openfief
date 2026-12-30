@@ -1,7 +1,6 @@
 package ibkrflex
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -11,7 +10,10 @@ import (
 
 // errField reports an attribute that is missing or unreadable. Rows with one
 // become ingest problems; the attribute name is kept, the value is not.
-var errField = errors.New("missing or unreadable attribute")
+var errField error = &kernel.RefusalError{
+	Text:   "missing or unreadable attribute",
+	Public: "The Flex statement lacks a value OpenFief needs, or one can't be read. Include every field of its sections in the Flex Query, and export it again.",
+}
 
 // The lengths of IBKR's two date formats.
 const (

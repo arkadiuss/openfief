@@ -218,9 +218,13 @@ func (v *gfView) checkHoldsProjection(t *testing.T) gfState {
 func (v *gfView) actual(t *testing.T, desired *ghostfolio.Desired) ghostfolio.Actual {
 	t.Helper()
 	c := v.owner.client
-	ids, err := c.Accounts(t.Context())
+	existing, err := c.Accounts(t.Context())
 	if err != nil {
 		t.Fatalf("listing Ghostfolio's accounts: %v", err)
+	}
+	ids := make([]string, 0, len(existing))
+	for i := range existing {
+		ids = append(ids, existing[i].ID)
 	}
 	act := ghostfolio.Actual{Accounts: ids}
 	var owned []string

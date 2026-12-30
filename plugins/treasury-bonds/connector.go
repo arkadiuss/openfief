@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"errors"
-	"fmt"
 
 	"connectrpc.com/connect"
 
@@ -51,11 +50,11 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 		return nil, status(connect.CodeInvalidArgument, err)
 	}
 	if err != nil {
-		return nil, status(connect.CodeUnavailable, fmt.Errorf("treasury-bonds: %w", err))
+		return nil, status(connect.CodeUnavailable, err)
 	}
 	msgs, err := delivery.IndexReadings(readings)
 	if err != nil {
-		return nil, status(connect.CodeInternal, fmt.Errorf("treasury-bonds: %w", err))
+		return nil, status(connect.CodeInternal, err)
 	}
 	d := &connectorv1.Delivery{BatchId: req.Msg.GetBatchId(), Institution: string(treasurybonds.Institution), IndexReadings: msgs}
 	if d, err = withCoupons(ctx, c.coupons, req.Msg, d, today); err != nil {
@@ -109,18 +108,25 @@ func withCoupons(ctx context.Context, coupons *treasurybonds.CouponSync, req *co
 	}
 	m, err := coupons.Coupons(ctx, treasurybonds.AccountsBookedIn(held, mode), terms, today)
 	if err != nil {
-		return nil, status(connect.CodeUnavailable, fmt.Errorf("treasury-bonds: %w", err))
+		return nil, status(connect.CodeUnavailable, err)
 	}
 	out, err := delivery.FromMapping(d.GetBatchId(), d.GetInstitution(), &m)
 	if err != nil {
-		return nil, status(connect.CodeInternal, fmt.Errorf("treasury-bonds: %w", err))
+		return nil, status(connect.CodeInternal, err)
 	}
 	out.IndexReadings = d.GetIndexReadings()
 	return out, nil
 }
 
-// status is the Connect error with code for err.
-func status(code connect.Code, err error) *connect.Error { return connect.NewError(code, err) }
+// textRefused is what the connector says of an input it has no closer
+// reason for.
+const textRefused = "The entry's details can't be read. Check the series, the purchase date and the number of bonds."
+
+// status is the Connect error with code for err, with a text written for the
+// owner and nothing of err's own (delivery.Refusal).
+func status(code connect.Code, err error) *connect.Error {
+	return delivery.Refusal(code, err, textRefused)
+}
 
 // ImportBondLots maps the lots into deposits and buys in the account the
 // core names with them (D-118), each as its series' instrument, with the
@@ -143,10 +149,15 @@ func (c *connector) ImportBondLots(ctx context.Context, req *connect.Request[con
 	}
 	published, termsErr := treasurybonds.CompleteTerms(ctx, c.published, &entries)
 	if termsErr != nil {
-		if errors.Is(termsErr, pl.ErrNotPublished) || errors.Is(termsErr, pl.ErrNoReviewedFee) {
-			return nil, status(connect.CodeInvalidArgument, fmt.Errorf("%w; enter the series' terms with the lot", termsErr))
+		switch {
+		case errors.Is(termsErr, pl.ErrNotPublished):
+			return nil, status(connect.CodeInvalidArgument, kernel.Refuse(termsErr,
+				"The Ministry of Finance's data doesn't list this series. Enter its first-period rate and margin with the lot, or leave its fee empty too, and OpenFief adds the terms once they are published."))
+		case errors.Is(termsErr, pl.ErrNoReviewedFee):
+			return nil, status(connect.CodeInvalidArgument, kernel.Refuse(termsErr,
+				"OpenFief doesn't know this series' early-redemption fee. Enter the fee with the lot."))
 		}
-		return nil, status(connect.CodeUnavailable, fmt.Errorf("treasury-bonds: %w", termsErr))
+		return nil, status(connect.CodeUnavailable, termsErr)
 	}
 	m, terms, err := c.mapper.Map(&entries, published, c.today())
 	if err != nil {
@@ -154,7 +165,7 @@ func (c *connector) ImportBondLots(ctx context.Context, req *connect.Request[con
 	}
 	d, err := delivery.FromMapping(req.Msg.GetBatchId(), string(treasurybonds.Institution), &m)
 	if err != nil {
-		return nil, status(connect.CodeInternal, fmt.Errorf("treasury-bonds: %w", err))
+		return nil, status(connect.CodeInternal, err)
 	}
 	d.BondTerms = delivery.BondTerms(terms)
 	return connect.NewResponse(&connectorv1.ImportBondLotsResponse{Delivery: d}), nil

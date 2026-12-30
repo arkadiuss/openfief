@@ -1,7 +1,6 @@
 package ledger
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -9,7 +8,10 @@ import (
 
 // ErrInvalidAssertion reports a balance assertion without an account or
 // date, or on a ledger account other than cash or a holding.
-var ErrInvalidAssertion = errors.New("invalid balance assertion")
+var ErrInvalidAssertion error = &kernel.RefusalError{
+	Text:   "invalid balance assertion",
+	Public: "This isn't a balance OpenFief can check, so nothing was saved. Enter the account, the date and the cash with its currency.",
+}
 
 // BalanceAssertion is a broker-reported balance on a date that the derived
 // balance must match (D-18): cash in one currency, or units of one

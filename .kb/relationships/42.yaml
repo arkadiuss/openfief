@@ -1868,3 +1868,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f66269dac793
+  - type: executable_for
+    from: SYM-public-text-ingest-connectapi-accountfief-test-testaviewerlearnsnothingofwhatexists
+    to: TEST-ingest-connectapi-account-deletion
+    created_at: 2026-12-29T22:39:51.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f84b470d766b

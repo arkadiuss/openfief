@@ -58,7 +58,7 @@ func (s *server) decideTransfer(w http.ResponseWriter, r *http.Request, sess ses
 		return
 	}
 	if status, refused := refusalStatus(connect.CodeOf(err)); refused {
-		s.renderInbox(w, r, sess, status, "", "The decision was not recorded: "+connectMessage(err))
+		s.renderInbox(w, r, sess, status, "", connectMessage(err))
 		return
 	}
 	s.coreFailed(w, r, method, err)

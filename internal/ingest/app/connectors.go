@@ -71,18 +71,30 @@ var (
 	// ErrEntryRefused reports entries the connector refused, such as a bond
 	// lot that breaks a rule or a file it can't read; the error carries the
 	// connector's reason.
-	ErrEntryRefused = errors.New("the connector refused the entry")
+	ErrEntryRefused error = &kernel.RefusalError{
+		Text:   "the connector refused the entry",
+		Public: "The connector can't use this, so nothing was changed. Check it and try again.",
+	}
 	// ErrNoEntries reports a connector that takes no entries of the kind,
 	// such as one that takes no bond lots or no files.
-	ErrNoEntries = errors.New("the connector takes no such entries")
+	ErrNoEntries error = &kernel.RefusalError{
+		Text:   "the connector takes no such entries",
+		Public: "The account's connector doesn't take entries like this one, so nothing was changed. Connect the account to one that does.",
+	}
 	// ErrConnectorUnavailable reports a connector instance that can't be
 	// reached now, such as one that isn't running; the same entry may be
 	// sent again later.
-	ErrConnectorUnavailable = errors.New("the connector can't be reached")
+	ErrConnectorUnavailable error = &kernel.RefusalError{
+		Text:   "the connector can't be reached",
+		Public: "The account's connector can't be reached right now, so nothing was changed. Try again in a moment.",
+	}
 	// ErrInvalidDelivery reports a connector's answer that doesn't translate
 	// into a delivery, such as a malformed amount or ISIN; the error names
 	// the field.
-	ErrInvalidDelivery = errors.New("the connector's answer doesn't translate")
+	ErrInvalidDelivery error = &kernel.RefusalError{
+		Text:   "the connector's answer doesn't translate",
+		Public: "OpenFief can't read what the connector made of this, so nothing was imported. It isn't something you entered; check for an update of the connector.",
+	}
 )
 
 // ConnectorCaller calls connector plugins' connector contract (D-49). The

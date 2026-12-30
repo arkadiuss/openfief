@@ -108,7 +108,7 @@ func TestSetBondFee(t *testing.T) {
 	wantStatus(t, rec, http.StatusSeeOther)
 	rec = h.serve(t, post(pendingBond, "fee=", ownerSession))
 	wantStatus(t, rec, http.StatusConflict)
-	wantBody(t, rec, "The core refused this: the series&#39; early-redemption fee is not assumed")
+	wantBody(t, rec, "the series&#39; early-redemption fee is not assumed")
 	rec = h.serve(t, post(assumedBond, "fee=three", ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantBody(t, rec, "A fee is an amount in PLN")

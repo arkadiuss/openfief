@@ -13,17 +13,26 @@ import (
 var (
 	// ErrInvalidCrossCheckPrice reports a cross-check price without an
 	// instrument, a date, a positive close or a source.
-	ErrInvalidCrossCheckPrice = errors.New("invalid cross-check price")
+	ErrInvalidCrossCheckPrice error = &kernel.RefusalError{
+		Text:   "invalid cross-check price",
+		Public: "A price to compare with is incomplete, so nothing was saved. It needs an instrument, a date, a source and a price above zero.",
+	}
 	// ErrInvalidPriceCheckThreshold reports a price check threshold that is
 	// not a fraction greater than 0 and less than 1.
-	ErrInvalidPriceCheckThreshold = errors.New("invalid price check threshold")
+	ErrInvalidPriceCheckThreshold error = &kernel.RefusalError{
+		Text:   "invalid price check threshold",
+		Public: "The threshold must be above 0% and below 100%, so nothing was saved.",
+	}
 	// ErrNotComparable reports a price and a cross-check price of different
 	// instruments, a price dated after the cross-check price, or a price
 	// that isn't positive.
 	ErrNotComparable = errors.New("prices are not comparable")
 	// ErrNotFlagged reports an acknowledgement of a price check that isn't
 	// flagged: only a flagged check can be acknowledged (D-112).
-	ErrNotFlagged = errors.New("the price check is not flagged")
+	ErrNotFlagged error = &kernel.RefusalError{
+		Text:   "the price check is not flagged",
+		Public: "The two prices don't differ enough to be flagged any more, so there is nothing to acknowledge.",
+	}
 )
 
 // DifferencePlaces is how many decimal places a price check's relative

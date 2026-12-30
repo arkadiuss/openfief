@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -13,13 +14,22 @@ import (
 var (
 	// ErrNoSession reports a session token that is missing, unknown,
 	// expired or revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin
 	// the core does not serve the owner on.
-	ErrNotOwner = errors.New("only the owner may do this")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may do this",
+		Public: kernel.TextNotOwner,
+	}
 	// ErrUnknownTransaction reports a transfer leg whose key has no stored
 	// transaction.
-	ErrUnknownTransaction = errors.New("unknown transaction")
+	ErrUnknownTransaction error = &kernel.RefusalError{
+		Text:   "unknown transaction",
+		Public: "One of the two transactions doesn't exist any more, so nothing was changed. Reload the page.",
+	}
 )
 
 // Owners checks that a caller is the owner (D-79), and which accounts it

@@ -323,6 +323,49 @@ func TestActivityBatchAccounts(t *testing.T) {
 	if err != nil {
 		t.Fatalf("app.New: %v", err)
 	}
+	want := map[ingest.BatchID][]ledger.AccountID{"u-1": {"acc-2"}, "b-1": nil}
+	if diff := cmp.Diff(want, batchAccounts(t, v)); diff != "" {
+		t.Errorf("batches' accounts (-want +got):\n%s", diff)
+	}
+}
+
+// TestDeletedAccountIsNamedNowhere checks that the records other contexts
+// keep of a deleted account (D-120) name it in no answer: an upload booked
+// into it, and an attention item of it, done or not.
+func TestDeletedAccountIsNamedNowhere(t *testing.T) {
+	t.Parallel()
+	f := newFixture(t)
+	f.ledger.accounts = f.ledger.accounts[1:]
+	h, _ := history(t)
+	h.attempts = []ingest.SyncAttempt{{ID: 1, Instance: "xtb-main", Batch: "u-1", Ended: at(10)}}
+	items := fakeItems{
+		item(1, attention.KindAssertionFlagged, "acc-1/2026-03-02/"+isinIE+"/ETF1", attention.StateOpen, ""),
+		item(2, "market-data-gap", "acc-1/fx_rates/EUR", attention.StateResolved, ""),
+		item(3, "market-data-gap", "acc-2/fx_rates/EUR", attention.StateResolved, ""),
+	}
+	v, err := app.New(f.ledger, f.valuations, f.statuses, f.rates, cur(t, "PLN"), cur(t, "PLN"), app.WithSyncHistory(h), app.WithAttention(items))
+	if err != nil {
+		t.Fatalf("app.New: %v", err)
+	}
+	list, err := v.Attention(reader(t), &app.AttentionQuery{})
+	if err != nil || len(list.Items) != 1 || list.Items[0].ID != 3 || list.Open != 0 || list.Done != 1 {
+		t.Errorf("Attention = %+v, %v; want acc-2's item alone", list, err)
+	}
+	if diff := cmp.Diff(map[ingest.BatchID][]ledger.AccountID{"u-1": {"acc-2"}, "b-1": nil}, batchAccounts(t, v)); diff != "" {
+		t.Errorf("batches' accounts (-want +got):\n%s", diff)
+	}
+	attempts, err := v.SyncAttempts(reader(t), "xtb-main", views.ActivityBound{}, 3)
+	if err != nil {
+		t.Fatalf("SyncAttempts: %v", err)
+	}
+	if slices.ContainsFunc(attempts.Booked["u-1"], func(c ingest.AccountCounts) bool { return c.Account == "acc-1" }) {
+		t.Errorf("the attempt's counts name acc-1: %+v", attempts.Booked)
+	}
+}
+
+// batchAccounts returns the accounts of each batch in v's activity.
+func batchAccounts(t *testing.T, v *app.Views) map[ingest.BatchID][]ledger.AccountID {
+	t.Helper()
 	page, err := v.Activity(reader(t), nil, 10)
 	if err != nil {
 		t.Fatalf("Activity: %v", err)
@@ -333,10 +376,7 @@ func TestActivityBatchAccounts(t *testing.T) {
 			got[b.ID] = b.Accounts
 		}
 	}
-	want := map[ingest.BatchID][]ledger.AccountID{"u-1": {"acc-2"}, "b-1": nil}
-	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("batches' accounts (-want +got):\n%s", diff)
-	}
+	return got
 }
 
 // activityKinds reads v's whole activity two entries a page and returns
@@ -632,7 +672,7 @@ func TestAgentTradingNeedsTheOwnerAlone(t *testing.T) {
 	kinds := attention.TradingKinds()
 	items := make(fakeItems, len(kinds))
 	for i, k := range kinds {
-		items[i] = item(int64(i), k, "account-1/x", attention.StateOpen, "what happened")
+		items[i] = item(int64(i), k, "acc-1/x", attention.StateOpen, "what happened")
 	}
 	v, err := app.New(f.ledger, f.valuations, f.statuses, f.rates, cur(t, "PLN"), cur(t, "PLN"), app.WithAttention(items), app.WithAuthorizer(&denyingAuthorizer{}))
 	if err != nil {

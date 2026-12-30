@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -336,25 +337,27 @@ func TestImportBondLotsRefuses(t *testing.T) {
 		name   string
 		goLive string
 		lots   []*connectorv1.BondLot
+		// want is part of the sentence the owner reads.
+		want string
 	}{
-		{name: "a malformed go-live date", goLive: "1.6.2026", lots: []*connectorv1.BondLot{edoLot()}},
-		{name: "an unknown bond type", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.Series = "XYZ0536" })},
-		{name: "a purchase date of another series", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.PurchaseDate = "2026-06-04" })},
-		{name: "bought after today", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.Series, l.PurchaseDate = "EDO1136", "2026-11-04" })},
-		{name: "a fraction of a bond", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.Quantity = "2.5" })},
-		{name: "a margin without the rate", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.FirstPeriodRate = "" })},
-		{name: "a series not published", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) {
+		{name: "a malformed go-live date", want: "Enter it as year-month-day", goLive: "1.6.2026", lots: []*connectorv1.BondLot{edoLot()}},
+		{name: "an unknown bond type", want: "isn't a treasury bond series", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.Series = "XYZ0536" })},
+		{name: "a purchase date of another series", want: "can't have been bought on this date", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.PurchaseDate = "2026-06-04" })},
+		{name: "bought after today", want: "purchase date is in the future", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.Series, l.PurchaseDate = "EDO1136", "2026-11-04" })},
+		{name: "a fraction of a bond", want: "whole number above zero", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.Quantity = "2.5" })},
+		{name: "a margin without the rate", want: "The entry's details can't be read.", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.FirstPeriodRate = "" })},
+		{name: "a series not published", want: "data doesn't list this series", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) {
 			l.Series, l.PurchaseDate, l.FirstPeriodRate, l.Margin = "COI0530", "2026-05-04", "", ""
 		})},
-		{name: "a rate that isn't a number", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.FirstPeriodRate = "6%" })},
-		{name: "one series and day twice", goLive: "2026-06-01", lots: []*connectorv1.BondLot{edoLot(), edoLot()}},
+		{name: "a rate that isn't a number", want: "Use digits with a point for decimals", goLive: "2026-06-01", lots: with(func(l *connectorv1.BondLot) { l.FirstPeriodRate = "6%" })},
+		{name: "one series and day twice", want: "Enter them as one lot", goLive: "2026-06-01", lots: []*connectorv1.BondLot{edoLot(), edoLot()}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			_, err := client.ImportBondLots(t.Context(), asCore(&connectorv1.ImportBondLotsRequest{BatchId: "b-1", AccountId: "acc-bonds", GoLive: tt.goLive, Lots: tt.lots}))
-			if connect.CodeOf(err) != connect.CodeInvalidArgument {
-				t.Errorf("ImportBondLots = %v, want InvalidArgument", err)
+			if connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(err.Error(), tt.want) {
+				t.Errorf("ImportBondLots = %v, want InvalidArgument with %q", err, tt.want)
 			}
 		})
 	}

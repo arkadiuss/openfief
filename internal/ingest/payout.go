@@ -1,7 +1,6 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -16,7 +15,10 @@ const TreasuryBonds InstitutionID = "treasury-bonds"
 
 // ErrPayoutNotBondAccount reports a paid-out payout setting on an account
 // that is not a hand-entered bond account.
-var ErrPayoutNotBondAccount = errors.New("only a hand-entered bond account can pay out its coupons and maturities")
+var ErrPayoutNotBondAccount error = &kernel.RefusalError{
+	Text:   "only a hand-entered bond account can pay out its coupons and maturities",
+	Public: "Only an account whose bonds you enter by hand can pay out its coupons and maturities, so nothing was saved. Keep them as cash in this one.",
+}
 
 // CheckPayout reports whether an account at institution may have payout
 // (D-135): any account may keep its payouts as cash, and only a
@@ -42,7 +44,10 @@ const PayoutSuffix = ":payout"
 
 // ErrPayoutFromFuture reports a payout change that would take effect after
 // today: the owner gives today or an earlier day (D-162).
-var ErrPayoutFromFuture = errors.New("a payout setting takes effect today or earlier")
+var ErrPayoutFromFuture error = &kernel.RefusalError{
+	Text:   "a payout setting takes effect today or earlier",
+	Public: "The day the payout setting takes effect is in the future, so nothing was saved. Enter today or an earlier day.",
+}
 
 // CheckPayoutFrom reports whether a payout change may take effect from the
 // day from, given today: today or any earlier day (D-162).

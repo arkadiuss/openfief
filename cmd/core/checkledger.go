@@ -25,9 +25,12 @@ type ledgerReport struct {
 	Versions     int                  `json:"versions"`
 	Superseded   int                  `json:"superseded"`
 	Accounts     []ledgerAccountCount `json:"accounts"`
-	Unbalanced   []ledgerUnbalanced   `json:"unbalanced"`
-	Sums         []ledgerAmount       `json:"sums"`
-	Logged       []ledgerVersion      `json:"logged,omitempty"`
+	// Removed is the part of the log deleted accounts left (D-120), which
+	// Accounts doesn't list; absent without any.
+	Removed    *ledgerRemovedCount `json:"removed,omitempty"`
+	Unbalanced []ledgerUnbalanced  `json:"unbalanced"`
+	Sums       []ledgerAmount      `json:"sums"`
+	Logged     []ledgerVersion     `json:"logged,omitempty"`
 }
 
 // ledgerAccountCount is one account's part of the log.
@@ -36,6 +39,14 @@ type ledgerAccountCount struct {
 	Transactions int    `json:"transactions"`
 	Versions     int    `json:"versions"`
 	Superseded   int    `json:"superseded"`
+}
+
+// ledgerRemovedCount is the deleted accounts' part of the log.
+type ledgerRemovedCount struct {
+	Accounts     int `json:"accounts"`
+	Transactions int `json:"transactions"`
+	Versions     int `json:"versions"`
+	Superseded   int `json:"superseded"`
 }
 
 // ledgerUnbalanced is a version whose postings sum to its amount, not
@@ -98,6 +109,10 @@ func ledgerReportOf(c *ledger.LogCheck, account ledger.AccountID) ledgerReport {
 		r.Accounts = append(r.Accounts, ledgerAccountCount{
 			Account: string(a.Account), Transactions: a.Transactions, Versions: a.Versions, Superseded: a.Superseded,
 		})
+	}
+	if c.Removed.Accounts > 0 {
+		removed := ledgerRemovedCount(c.Removed)
+		r.Removed = &removed
 	}
 	for _, u := range c.Unbalanced {
 		r.Unbalanced = append(r.Unbalanced, ledgerUnbalanced{

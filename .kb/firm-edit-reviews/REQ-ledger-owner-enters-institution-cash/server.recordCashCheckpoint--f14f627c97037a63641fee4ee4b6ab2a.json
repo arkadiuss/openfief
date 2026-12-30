@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-owner-enters-institution-cash",
+  "sourceFile": "internal/views/ui/cashcheckpoints.go",
+  "symbol": "server.recordCashCheckpoint",
+  "verdict": "keeps",
+  "note": "The recording call is unchanged; only the words before a refusal are gone.",
+  "statementHash": "sha256:04579b6892f3633c1a1874ccd5090fbdfab13766c23a22b8d138c6892d72bf24",
+  "codeHash": "sha256:1ddaacd9c3cfbf90af4e345f4a409929f2f3ffdae64b9593327d464b9385dd59",
+  "startLine": 111,
+  "endLine": 127,
+  "recordedAt": "2026-12-29T23:04:05.372Z"
+}

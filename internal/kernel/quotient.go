@@ -1,14 +1,16 @@
 package kernel
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/shopspring/decimal"
 )
 
 // ErrDivisionByZero reports a division by zero.
-var ErrDivisionByZero = errors.New("division by zero")
+var ErrDivisionByZero error = &RefusalError{
+	Text:   "division by zero",
+	Public: TextFailed,
+}
 
 // Quo returns d ÷ e rounded once to places digits after the decimal point
 // with mode. A quotient is rarely exact, so unlike Add, Sub and Mul it always

@@ -14,6 +14,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/attention"
 	"github.com/arkadiuss/openfief/internal/attention/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // clock returns a now func that starts at 2026-03-02 10:00 UTC and moves a
@@ -174,6 +175,52 @@ func TestRaiseAndClear(t *testing.T) {
 	err = items.Raise(t.Context(), attention.Condition{Kind: "Bad Kind", Subject: "x"})
 	if !cmp.Equal(err, attention.ErrInvalidCondition, cmpopts.EquateErrors()) {
 		t.Errorf("Raise of an invalid kind error = %v, want ErrInvalidCondition", err)
+	}
+}
+
+// TestSweepEndsItemsOfDeletedAccounts checks that a sweep resolves the open
+// and acknowledged items of an account that is gone (D-120), whatever raised
+// them, and leaves the others as they are.
+func TestSweepEndsItemsOfDeletedAccounts(t *testing.T) {
+	t.Parallel()
+	store := newMemStore()
+	l := &fakeLedger{accounts: []ledger.Account{{ID: "acc-1"}, {ID: "acc-2"}}}
+	items := app.New(store, fakeOwners{}, clock()).WithAccounts(l)
+	for _, c := range []attention.Condition{
+		{Kind: "market-data-gap", Subject: "acc-1/fx_rates/USD", Detail: "no rate for 5 days"},
+		{Kind: "market-data-gap", Subject: "acc-2/fx_rates/USD", Detail: "no rate for 5 days"},
+		{Kind: attention.KindSettingMissing, Subject: app.EarlierPaymentsSetting + "/acc-1"},
+		{Kind: attention.KindSyncFailing, Subject: "bonds-main", Detail: "failing"},
+	} {
+		if err := items.Raise(t.Context(), c); err != nil {
+			t.Fatalf("Raise: %v", err)
+		}
+	}
+	if _, err := items.Acknowledge(t.Context(), "https://ui.example.com", "owner", 1); err != nil {
+		t.Fatalf("Acknowledge: %v", err)
+	}
+	states := func() []string {
+		if err := items.Sweep(t.Context()); err != nil {
+			t.Fatalf("Sweep: %v", err)
+		}
+		list, err := items.List(t.Context())
+		if err != nil {
+			t.Fatalf("List: %v", err)
+		}
+		out := make([]string, 0, len(list))
+		for i := range list {
+			out = append(out, list[i].Subject+" "+list[i].State().String())
+		}
+		return out
+	}
+	want := []string{"acc-1/fx_rates/USD acknowledged", "acc-2/fx_rates/USD open", "earlier-payments/acc-1 open", "bonds-main open"}
+	if diff := cmp.Diff(want, states()); diff != "" {
+		t.Errorf("with both accounts (-want +got):\n%s", diff)
+	}
+	l.accounts = l.accounts[1:]
+	want[0], want[2] = "acc-1/fx_rates/USD resolved", "earlier-payments/acc-1 resolved"
+	if diff := cmp.Diff(want, states()); diff != "" {
+		t.Errorf("with acc-1 deleted (-want +got):\n%s", diff)
 	}
 }
 

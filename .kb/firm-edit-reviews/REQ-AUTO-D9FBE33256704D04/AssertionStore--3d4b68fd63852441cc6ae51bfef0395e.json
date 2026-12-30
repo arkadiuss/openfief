@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-D9FBE33256704D04",
+  "sourceFile": "internal/ledger/app/ports.go",
+  "symbol": "AssertionStore",
+  "verdict": "keeps",
+  "note": "Balance checks are stored as before; only a deleted account's is refused.",
+  "statementHash": "sha256:d8419c52291f38887e647b37130a74b5dcf61d9e8beb97b10a52b082a52bc221",
+  "codeHash": "sha256:2238959f7e8af030398da2150b3f582b015f37a0e137d5680f54bfca8ca7c348",
+  "startLine": 51,
+  "endLine": 62,
+  "recordedAt": "2026-12-29T19:51:03.911Z"
+}

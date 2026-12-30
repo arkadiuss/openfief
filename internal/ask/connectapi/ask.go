@@ -27,11 +27,12 @@ import (
 // it are far below it.
 const maxRequestBytes = 128 << 10
 
-var (
-	errInternal = errors.New("internal error")
-	// errBadQuestion reports a request that breaks the contract. It quotes
-	// nothing of the request (GR-12).
-	errBadQuestion = errors.New("invalid request")
+// The texts of a question nobody waits for any more.
+//
+//nolint:errname // texts to show (kernel.PublicText)
+const (
+	textCanceled kernel.PublicText = "The question was stopped before it had an answer. Ask it again."
+	textTooLong  kernel.PublicText = "The answer took too long, so the question was stopped. Ask it again, or ask for less at once."
 )
 
 // Asker answers the Ask box's questions; *app.Asker implements it.
@@ -84,16 +85,16 @@ func (s *service) AskQuestion(ctx context.Context, req *connect.Request[modelsv1
 func (s *service) fail(ctx context.Context, err error) *connect.Error {
 	switch {
 	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
+		return connect.NewError(connect.CodeUnauthenticated, kernel.PublicTextOf(err))
 	case errors.Is(err, app.ErrInvalidQuestion):
-		return connect.NewError(connect.CodeInvalidArgument, errBadQuestion)
+		return connect.NewError(connect.CodeInvalidArgument, kernel.PublicTextOf(err))
 	case errors.Is(err, context.Canceled):
-		return connect.NewError(connect.CodeCanceled, context.Canceled)
+		return connect.NewError(connect.CodeCanceled, textCanceled)
 	case errors.Is(err, context.DeadlineExceeded):
-		return connect.NewError(connect.CodeDeadlineExceeded, context.DeadlineExceeded)
+		return connect.NewError(connect.CodeDeadlineExceeded, textTooLong)
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "an Ask box question failed", slog.String("error", kernel.LogSafe(err)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
 }
 
 // answerTo translates how a question ended.

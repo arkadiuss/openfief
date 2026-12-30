@@ -197,7 +197,7 @@ func TestSettingsModel(t *testing.T) {
 
 	rec = h.serve(t, withSession(form("/settings/model", "kind=instrument&id=XX0000000001%2FSYN&currency=&weight=30"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The model portfolio was not saved", "the weights do not sum to 100%", `value="30"`)
+	wantBody(t, rec, "the weights do not sum to 100%", `value="30"`)
 	if bearers := seen(h.model, func() []string { return h.model.bearers }); len(bearers) == 0 || bearers[0] != "Bearer "+pluginToken {
 		t.Errorf("ModelPortfolioService callers = %v, want the plugin's token", bearers)
 	}

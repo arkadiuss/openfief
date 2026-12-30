@@ -9,7 +9,10 @@ import (
 
 // ErrNoCashDifference reports a cash checkpoint the derived cash matches:
 // there is no difference to book.
-var ErrNoCashDifference = errors.New("the cash checkpoint matches the derived cash")
+var ErrNoCashDifference error = &kernel.RefusalError{
+	Text:   "the cash checkpoint matches the derived cash",
+	Public: "The balance you entered matches the cash OpenFief calculates, so there is no difference to book. You don't have to do anything.",
+}
 
 // ErrNotCheckpoint reports a balance assertion that is no cash checkpoint
 // the owner entered, so no difference is booked from it.

@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"slices"
 
@@ -17,10 +16,16 @@ var (
 	// ErrAccountForm reports a form the account's wrapper doesn't offer, no
 	// form for a wrapper that has forms, or a change to a form already set,
 	// which the owner sets when creating the account (D-147).
-	ErrAccountForm = errors.New("invalid account form")
+	ErrAccountForm error = &kernel.RefusalError{
+		Text:   "invalid account form",
+		Public: "The account's form doesn't fit its tax wrapper, so nothing was saved. Choose the form the wrapper offers; it can't be changed later.",
+	}
 	// ErrEarlierPayments reports earlier payments for a wrapper that takes
 	// none, below zero or in another currency than the pack's (D-149).
-	ErrEarlierPayments = errors.New("invalid earlier payments")
+	ErrEarlierPayments error = &kernel.RefusalError{
+		Text:   "invalid earlier payments",
+		Public: "The earlier payments don't fit this account, so nothing was saved. Only an account taxed on what you withdraw above what you paid in takes them, such as an IKE, in PLN and not below zero.",
+	}
 )
 
 // changedTaxDetails checks entry's form and earlier payments as c changes

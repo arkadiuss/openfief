@@ -1,14 +1,18 @@
 package jurisdiction
 
 import (
-	"errors"
 	"fmt"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrInvalidNumberFormat reports a number format with an unknown separator,
 // no decimal separator, or the same separator for both jobs.
-var ErrInvalidNumberFormat = errors.New("invalid number format")
+var ErrInvalidNumberFormat error = &kernel.RefusalError{
+	Text:   "invalid number format",
+	Public: "This number format isn't one of those offered, so nothing was saved. Choose one from the list.",
+}
 
 // Separator is a character a number format writes between digits.
 type Separator string

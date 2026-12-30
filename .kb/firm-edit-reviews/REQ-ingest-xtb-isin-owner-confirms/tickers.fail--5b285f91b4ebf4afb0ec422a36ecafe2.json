@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-xtb-isin-owner-confirms",
+  "sourceFile": "internal/ingest/connectapi/tickers.go",
+  "symbol": "tickers.fail",
+  "verdict": "keeps",
+  "note": "The same confirmations are refused with the same codes.",
+  "statementHash": "sha256:7947c0910bdc24d91ee71fce7dfbf82d3e10a1daa41dbcd1f9b8f7b35284965b",
+  "codeHash": "sha256:4d0d5f856206a0c6ca37726d0195f63b6b7d2d9c44b8f6602fec70b7e20f3124",
+  "startLine": 112,
+  "endLine": 119,
+  "recordedAt": "2026-12-29T23:03:58.523Z"
+}

@@ -262,30 +262,40 @@ func decimalOrZero(s string) (kernel.Decimal, error) {
 	return d, nil
 }
 
-// fail maps err to its Connect error. A refusal carries its text, which
-// names the account, sleeve or instance, so the owner can fix it; it never
-// carries a broker account number.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *accountService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, ledger.ErrInvalidAccount), errors.Is(err, app.ErrNoSleeve),
-		errors.Is(err, ingest.ErrInvalidInstanceName), errors.Is(err, app.ErrBrokerAccountNeedsInstance):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, app.ErrAccountExists):
-		return connect.NewError(connect.CodeAlreadyExists, err)
-	case errors.Is(err, app.ErrNoAccount):
-		return connect.NewError(connect.CodeNotFound, err)
-	case errors.Is(err, app.ErrUnknownBrokerAccount), errors.Is(err, app.ErrBrokerAccountMapped),
-		errors.Is(err, ledger.ErrAccountHasTransactions), errors.Is(err, app.ErrAccountHadFief), errors.Is(err, app.ErrBrokerAccountHasTransactions):
-		return connect.NewError(connect.CodeFailedPrecondition, err)
+	if code, refused := accountCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "account call refused", slog.String("code", code.String()), slog.String("error", app.LogSafe(err)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "account call failed", slog.String("error", app.LogSafe(err)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// accountCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func accountCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, kernel.ErrAuthzUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, ledger.ErrInvalidAccount), errors.Is(err, app.ErrNoSleeve),
+		errors.Is(err, ingest.ErrInvalidInstanceName), errors.Is(err, app.ErrBrokerAccountNeedsInstance):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, app.ErrAccountExists):
+		return connect.CodeAlreadyExists, true
+	case errors.Is(err, app.ErrNoAccount):
+		return connect.CodeNotFound, true
+	case errors.Is(err, app.ErrUnknownBrokerAccount), errors.Is(err, app.ErrBrokerAccountMapped),
+		errors.Is(err, ledger.ErrAccountHasTransactions), errors.Is(err, app.ErrAccountHadFief), errors.Is(err, app.ErrBrokerAccountHasTransactions):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }
