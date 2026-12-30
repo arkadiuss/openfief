@@ -21,7 +21,7 @@ var errInput = errors.New("malformed input")
 var rootReadRe = regexp.MustCompile(`\$root/(\.?[A-Za-z0-9_][A-Za-z0-9_./-]*)`)
 
 // loadGraph reads the package listings scripts/go-packages.sh wrote into the input directory: for module i,
-// go-list/<i>-tagged.json (with the e2e build tag, for imports and embeds, so the end-to-end suite is in the
+// go-list/<i>-tagged.json (with the build tags, for imports and embeds, so the end-to-end suite is in the
 // graph) and go-list/<i>-untagged.json (to know which packages `go test` can run). It reads the packages'
 // Go files from the repository for the relative paths they name.
 func loadGraph(repo, in fs.FS, root string, modules []string) (*graph, error) {

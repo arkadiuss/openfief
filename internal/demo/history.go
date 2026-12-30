@@ -25,6 +25,8 @@ const (
 	ActOpen HistoryAct = "open"
 	// ActTradeDirectly buys at the broker itself, outside any fief (HistoryDirectTrade).
 	ActTradeDirectly HistoryAct = "trade_directly"
+	// ActResolveTrade resolves that trade's item in the Inbox, so that nothing waits for the owner.
+	ActResolveTrade HistoryAct = "resolve_trade"
 	// ActNarrow narrows the drawdown limit to the step's, which needs no approval.
 	ActNarrow HistoryAct = "narrow"
 	// ActReapprove approves the suspended fief again, with HistoryTerms' drawdown limit.
@@ -55,12 +57,13 @@ const (
 	dayNarrow4, dayNarrow3, dayNarrow2, dayNarrow1   = 70, 100, 125, 150
 	dayKilled, dayAutotrade                          = 175, 200
 	gapApproved, gapSettled, gapCleared, gapNextStep = 3, 8, 2, 1
+	gapResolved                                      = 3
 )
 
 // historySteps returns the owner's steps in their order. The limit is narrowed step by step to 1%,
 // so that every year of prices reaches it: a year that already has skips what is left of that.
 func historySteps() []HistoryStep {
-	out := []HistoryStep{{Act: ActOpen, day: dayOpened}, {Act: ActTradeDirectly, day: dayTraded}}
+	out := []HistoryStep{{Act: ActOpen, day: dayOpened}, {Act: ActTradeDirectly, day: dayTraded}, {Act: ActResolveTrade, gap: gapResolved}}
 	narrows := []int{dayNarrow4, dayNarrow3, dayNarrow2, dayNarrow1}
 	for i, day := range narrows {
 		out = append(out, HistoryStep{Act: ActNarrow, day: day, DrawdownLimit: int64(len(narrows) - i)})
@@ -130,7 +133,7 @@ func (s *HistoryStep) fits(f *HistoryFief) bool {
 	switch s.Act {
 	case ActOpen:
 		return f.State == ""
-	case ActTradeDirectly:
+	case ActTradeDirectly, ActResolveTrade:
 		return true
 	case ActNarrow, ActKill, ActAutotrade:
 		return f.State == fiefs.StateActive

@@ -1,0 +1,217 @@
+//go:build demohistory
+
+package main
+
+import (
+	"context"
+	"errors"
+	"io"
+	"testing"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
+	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
+	"github.com/arkadiuss/openfief/internal/demo"
+	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
+	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
+	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
+	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	"github.com/arkadiuss/openfief/internal/views"
+)
+
+// loadsDemo puts the dataset's agents' account, sleeves and prices there.
+func loadsDemo(t *testing.T, dsn string, today kernel.Date) {
+	t.Helper()
+	ctx := t.Context()
+	pool, err := pgxpool.New(ctx, dsn)
+	noErr(t, "connecting", err)
+	defer pool.Close()
+	noErr(t, "migrating", migrate(ctx, pool))
+	ds, err := demo.Generate(yearSeed, today)
+	noErr(t, "the dataset", err)
+	books := ledgerapp.New(ledgerpg.New(joined(pool)))
+	sleeves := portfolioapp.NewRegistry(portfoliopg.New(joined(pool)), books)
+	for _, s := range ds.Sleeves {
+		noErr(t, "a sleeve", sleeves.SaveSleeve(ctx, s))
+	}
+	for _, a := range ds.Accounts {
+		noErr(t, "an account", books.SaveAccount(ctx, a))
+		noErr(t, "placing it", sleeves.PlaceAccount(ctx, a.ID, ds.AccountSleeves[a.ID]))
+	}
+	_, err = books.Seed(ctx, ds.AgentsOpening.Transactions, ds.AgentsOpening.Assertions)
+	noErr(t, "seeding", err)
+	vstore, err := joinedStore(pool)
+	noErr(t, "the valuation store", err)
+	_, recorder := ingestDeps(pool, vstore)
+	noErr(t, "recording the prices", recorder.RecordPrices(ctx, ds.Prices))
+	markDemo(t, pool, "20261028", today.String())
+	_, err = pool.Exec(ctx, "ALTER TABLE demo.marker ADD COLUMN history_complete boolean NOT NULL DEFAULT false")
+	noErr(t, "a past to play", err)
+}
+
+// TestThePlayedYear plays the demo's history through the core over PostgreSQL, for a year that reaches
+// the drawdown limit after one narrowing and one after three. The sketch of the same year
+// (sketchedYear) has the same steps on the same days and the same value of the fief at each day's
+// end, so what the sketch finds over two years of loading days holds for the core.
+func TestThePlayedYear(t *testing.T) {
+	t.Parallel()
+	for _, on := range []string{"2026-12-30", "2028-02-29"} {
+		t.Run(on, func(t *testing.T) {
+			t.Parallel()
+			today, err := kernel.ParseDate(on)
+			noErr(t, "today", err)
+			dsn := emptyDatabase(t)
+			loadsDemo(t, dsn, today)
+			cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Second}
+			noErr(t, "playing", playPast(t.Context(), cfg, installed{}, quiet()))
+			pool, err := pgxpool.New(t.Context(), dsn)
+			noErr(t, "connecting", err)
+			t.Cleanup(pool.Close)
+			sketched := newSketchedYear(t, today)
+			noErr(t, "the sketch", sketched.play())
+			sameValues(t, pool, sketched)
+			leavesNothing(t, pool)
+			noErr(t, "playing again", playPast(t.Context(), cfg, nil, quiet()))
+		})
+	}
+}
+
+// installed is the agent's Plugin as the operator runs it.
+type installed struct{}
+
+func (installed) Plugin(context.Context) (views.PluginRecord, bool, error) {
+	return views.PluginRecord{Instance: "agent-1", UID: "uid-one", Running: "registry.example/agent@" + scriptedDigest, CreatedAt: time.Now().UTC().Truncate(time.Second)}, true, nil
+}
+
+// sameValues checks that the fief was worth the same at the end of each day in both.
+func sameValues(t *testing.T, pool *pgxpool.Pool, y *sketchedYear) {
+	t.Helper()
+	rows, err := pool.Query(t.Context(), "SELECT day::text, value::text FROM fiefs.day_value")
+	noErr(t, "the stored values", err)
+	core := map[string]kernel.Decimal{}
+	var day, value string
+	_, err = pgx.ForEachRow(rows, []any{&day, &value}, func() error {
+		core[day] = decimal(t, value)
+		return nil
+	})
+	noErr(t, "the stored values", err)
+	compared := 0
+	for n, worth := range y.ends {
+		if got, ok := core[y.days[n].String()]; ok {
+			compared++
+			if got.Cmp(worth.Value.Amount()) != 0 {
+				t.Errorf("on %s the fief is worth %s, in the sketch %s", y.days[n], got, worth.Value.Amount())
+			}
+		}
+	}
+	if compared < 200 {
+		t.Errorf("%d days have a value in both, want 200", compared)
+	}
+}
+
+// leavesNothing checks what the run leaves: a past that is complete, no way in, nothing that waits
+// for the owner, and an audit log whose chain verifies.
+func leavesNothing(t *testing.T, pool *pgxpool.Pool) {
+	t.Helper()
+	var ways, incomplete, stopped int
+	noErr(t, "what the run left", pool.QueryRow(t.Context(), `SELECT
+		(SELECT count(*) FROM identity.passkeys) + (SELECT count(*) FROM identity.sessions WHERE revoked_at IS NULL),
+		(SELECT count(*) FROM demo.marker WHERE NOT history_complete),
+		(SELECT count(*) FROM fiefs.fief WHERE state <> 'active' OR mode <> 'autotrade')`).Scan(&ways, &incomplete, &stopped))
+	if ways != 0 || incomplete != 0 || stopped != 0 {
+		t.Errorf("%d passkeys and sessions, %d incomplete demos, %d fiefs that don't autotrade, want none", ways, incomplete, stopped)
+	}
+	items, err := attentionapp.New(attentionpg.New(joined(pool)), nil, time.Now).List(t.Context())
+	noErr(t, "the Inbox", err)
+	for i := range items {
+		if items[i].State() != attentiondomain.StateResolved {
+			t.Errorf("%s of %s still waits for the owner", items[i].Kind, items[i].Subject)
+		}
+	}
+	noErr(t, "the audit log", verifyAudit(t.Context(), identitypg.New(pool), nil, io.Discard))
+}
+
+// notInstalled is a cluster without the agent's Plugin, or with another as it.
+type notInstalled struct{ other *views.PluginRecord }
+
+func (n notInstalled) Plugin(context.Context) (views.PluginRecord, bool, error) {
+	if n.other == nil {
+		return views.PluginRecord{}, false, nil
+	}
+	return *n.other, true, nil
+}
+
+// TestNoPastIsPlayed checks what the run refuses: a database that isn't a demo's, and an agent that
+// isn't there, doesn't run yet or isn't the scripted one.
+func TestNoPastIsPlayed(t *testing.T) {
+	t.Parallel()
+	const load = "CREATE SCHEMA demo; CREATE TABLE demo.marker (demo boolean, seed text, loaded_on date, history_complete boolean); INSERT INTO demo.marker VALUES (true, '20261028', '2026-12-30', false)"
+	for name, tt := range map[string]struct {
+		sql   string
+		agent agentLookup
+		want  error
+	}{
+		"no demo":             {"SELECT 1", installed{}, errNotADemo},
+		"no agent":            {load, notInstalled{}, errNoAgentRuns},
+		"an agent that waits": {load, notInstalled{&views.PluginRecord{Instance: "agent-1"}}, errNoAgentRuns},
+		"another agent":       {load, notInstalled{&views.PluginRecord{Running: "registry.example/agent@" + otherDigest}}, errOtherAgent},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			dsn := emptyDatabase(t)
+			pool, err := pgxpool.New(t.Context(), dsn)
+			noErr(t, "connecting", err)
+			t.Cleanup(pool.Close)
+			_, err = pool.Exec(t.Context(), tt.sql)
+			noErr(t, "the database", err)
+			cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Millisecond}
+			if err := playPast(t.Context(), cfg, tt.agent, quiet()); !errors.Is(err, tt.want) {
+				t.Errorf("the run: %v, want %v", err, tt.want)
+			}
+		})
+	}
+}
+
+// TestAPastIsPlayedOnce checks that a run doesn't go on from where another stopped, whose owner has
+// a passkey already.
+func TestAPastIsPlayedOnce(t *testing.T) {
+	t.Parallel()
+	today, err := kernel.ParseDate("2026-12-30")
+	noErr(t, "today", err)
+	dsn := emptyDatabase(t)
+	loadsDemo(t, dsn, today)
+	loc, err := time.LoadLocation("Europe/Warsaw")
+	noErr(t, "the time zone", err)
+	install, _, err := installed{}.Plugin(t.Context())
+	noErr(t, "the install", err)
+	_, closeAll, err := newPlayedYear(t.Context(), dsn, digestList{scriptedDigest}, &install, today, loc, quiet())
+	noErr(t, "beginning", err)
+	closeAll()
+	cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Second}
+	if err := playPast(t.Context(), cfg, installed{}, quiet()); !errors.Is(err, errPastBegun) {
+		t.Errorf("a second run: %v, want errPastBegun", err)
+	}
+}
+
+// TestThePastsArguments checks what the command can't do without.
+func TestThePastsArguments(t *testing.T) {
+	t.Parallel()
+	env := func(string) string { return "postgres://demo" }
+	if _, err := parsePast(nil, func(string) string { return "" }); !errors.Is(err, errNoDemoDSN) {
+		t.Errorf("without a database: %v", err)
+	}
+	if _, err := parsePast(nil, env); !errors.Is(err, errNoAgentNamed) {
+		t.Errorf("without an agent: %v", err)
+	}
+	cfg, err := parsePast([]string{"--agent=agent-1", "--scripted-agent-digests=" + scriptedDigest, "--wait=1m"}, env)
+	noErr(t, "the arguments", err)
+	if cfg.Agent != "agent-1" || cfg.Wait != time.Minute || len(cfg.Scripted) != 1 {
+		t.Errorf("read as %+v", cfg)
+	}
+}

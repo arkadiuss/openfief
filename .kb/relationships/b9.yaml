@@ -2015,3 +2015,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43e5cedbbf06
+  - type: specified_by
+    from: REQ-demo-history-played
+    to: SCEN-demo-history-played
+    created_at: 2026-12-30T13:26:41.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f8716311dee
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-withoutnetwork-roundtrip
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:36:10.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b3a77a8f8b3
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-withoutnetwork-roundtrip
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:36:10.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14684460465f

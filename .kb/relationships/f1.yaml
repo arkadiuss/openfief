@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b487d53e379c
+  - type: implements
+    from: SYM-m1-cmd-core-playedowner-playedowner-switchesagentson
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:43:55.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b86527a58bf
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedowner-playedowner-switchesagentson
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:43:55.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-182f8f55facb

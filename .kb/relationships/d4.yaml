@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea6fd233288a
+  - type: implements
+    from: SYM-m1-cmd-core-playedowner-playedagents-mayonfief
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:41:31.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1059e3071d50
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedowner-playedagents-mayonfief
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:41:32.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6b0ff16cf05

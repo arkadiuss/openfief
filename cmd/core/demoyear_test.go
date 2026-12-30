@@ -239,7 +239,7 @@ func (y *sketchedYear) act(n int, s *demo.HistoryStep) {
 		y.suspend(n, fiefs.SuspensionKill)
 	case demo.ActAutotrade:
 		y.auto = true
-	case demo.ActTradeDirectly, demo.ActClearKill:
+	case demo.ActTradeDirectly, demo.ActResolveTrade, demo.ActClearKill:
 	}
 }
 

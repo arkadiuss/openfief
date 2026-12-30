@@ -13,6 +13,13 @@
 # a slow one ran past go test's own limit of 10 with nothing stuck. CI ends the job itself at 20.
 set -euo pipefail
 
+# The demo's history, which no released core has (cmd/core, docs/dev/demo.md), is played with its build tag. The race
+# detector makes that year too slow, and it runs in one goroutine: with -race the suite is the released core's.
+tags=(-tags demohistory)
+for arg in "$@"; do
+  if [ "$arg" = -race ]; then tags=(); fi
+done
+
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 # cmd/demo-seed loads the demo dataset end to end into a fresh database; cmd/core serves it over the read API.
@@ -28,7 +35,7 @@ fi
 
 if [ -n "${OPENFIEF_PG_DSN:-}" ]; then
   echo "test:pg: using OPENFIEF_PG_DSN"
-  exec go test -count=1 -timeout 16m "$@" "${pkgs[@]}"
+  exec go test -count=1 -timeout 16m "${tags[@]}" "$@" "${pkgs[@]}"
 fi
 
 bindir=""
@@ -54,4 +61,4 @@ trap '"${as_pg[@]}" "${bindir}pg_ctl" -D "$dir/data" -m immediate stop >/dev/nul
   -o "-k $dir -c listen_addresses='' -c fsync=off -c synchronous_commit=off -c full_page_writes=off" start >/dev/null
 echo "test:pg: started $("${bindir}postgres" --version) in $dir"
 
-OPENFIEF_PG_DSN="host=$dir user=openfief dbname=postgres sslmode=disable" go test -count=1 -timeout 16m "$@" "${pkgs[@]}"
+OPENFIEF_PG_DSN="host=$dir user=openfief dbname=postgres sslmode=disable" go test -count=1 -timeout 16m "${tags[@]}" "$@" "${pkgs[@]}"

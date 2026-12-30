@@ -1945,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3077d7ee6be
+  - type: implements
+    from: SYM-m1-cmd-core-playedyear-playedyear-round
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:31:57.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23a6d5235dfd
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedyear-playedyear-round
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:31:57.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3b5ab0fe03e

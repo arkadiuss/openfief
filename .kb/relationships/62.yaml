@@ -2043,3 +2043,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c8a2681833d
+  - type: implements
+    from: SYM-m1-cmd-core-playedowner-playedowner-leaves
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:44:11.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d090a7732ae
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedowner-playedowner-leaves
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:44:11.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-341583e3c418

@@ -1602,3 +1602,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d058d54131ec
+  - type: executable_for
+    from: SYM-m1-cmd-core-nopast-test-testareleasedcoreplaysnopast
+    to: TEST-core-plays-no-past
+    created_at: 2026-12-30T13:48:11.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9523214e1641

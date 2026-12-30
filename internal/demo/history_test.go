@@ -56,7 +56,7 @@ func after(f demo.HistoryFief, s *demo.HistoryStep, day int, atLimit int64) demo
 		}
 	case demo.ActKill:
 		return demo.HistoryFief{State: fiefs.StateSuspended, Suspension: fiefs.SuspensionKill, SuspendedOn: day}
-	case demo.ActTradeDirectly, demo.ActClearKill, demo.ActAutotrade:
+	case demo.ActTradeDirectly, demo.ActResolveTrade, demo.ActClearKill, demo.ActAutotrade:
 	}
 	return f
 }
@@ -66,7 +66,7 @@ func after(f demo.HistoryFief, s *demo.HistoryStep, day int, atLimit int64) demo
 // is skipped.
 func TestTheHistorysSteps(t *testing.T) {
 	t.Parallel()
-	start := []played{{3, demo.ActOpen}, {45, demo.ActTradeDirectly}}
+	start := []played{{3, demo.ActOpen}, {45, demo.ActTradeDirectly}, {48, demo.ActResolveTrade}}
 	end := []played{{175, demo.ActKill}, {177, demo.ActClearKill}, {178, demo.ActReapprove}, {200, demo.ActAutotrade}}
 	for name, tt := range map[string]struct {
 		fallsOn int
@@ -109,8 +109,12 @@ func TestAHistoryWithoutItsDrawdownIsNotDone(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	_, resolved, err := traded.Next(48, &demo.HistoryFief{State: fiefs.StateActive})
+	if err != nil {
+		t.Fatal(err)
+	}
 	other := &demo.HistoryFief{State: fiefs.StateSuspended, Suspension: fiefs.SuspensionReconciliation, SuspendedOn: 50}
-	if _, _, err := traded.Next(70, other); !errors.Is(err, demo.ErrHistory) {
+	if _, _, err := resolved.Next(70, other); !errors.Is(err, demo.ErrHistory) {
 		t.Errorf("narrowing the limit of a fief that a mismatch suspended: %v, want ErrHistory", err)
 	}
 }

@@ -396502,3 +396502,1041 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-history-sketched
+  - id: SYM-m1-cmd-core-pastplayer-pastconfig
+    title: pastConfig
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-pastplayer
+    title: pastPlayer
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-parsepast
+    title: parsePast
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-agentlookup
+    title: agentLookup
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-playpast
+    title: playPast
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-playable
+    title: playable
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-playsout
+    title: playsOut
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-waitsforagent
+    title: waitsForAgent
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-runningagent
+    title: runningAgent
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-oneagent
+    title: oneAgent
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-pastplayer-oneagent-plugin
+    title: oneAgent.Plugin
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear
+    title: playedYear
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-newplayedyear
+    title: newPlayedYear
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedover
+    title: playedOver
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-play
+    title: playedYear.play
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-day
+    title: playedYear.day
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-step
+    title: playedYear.step
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-round
+    title: playedYear.round
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-wakesagent
+    title: playedYear.wakesAgent
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-approvesorders
+    title: playedYear.approvesOrders
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-playedyear-standing
+    title: playedYear.standing
+    status: active
+    sourceFile: cmd/core/playedyear.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-approved
+    title: playedYear.approved
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-act
+    title: playedYear.act
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-narrows
+    title: playedYear.narrows
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-kills
+    title: playedYear.kills
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-clearskill
+    title: playedYear.clearsKill
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-agentid
+    title: playedYear.agentID
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-opens
+    title: playedYear.opens
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-tradesdirectly
+    title: playedYear.tradesDirectly
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-resolves
+    title: playedYear.resolves
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedacts-playedyear-leaves
+    title: playedYear.leaves
+    status: active
+    sourceFile: cmd/core/playedacts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedagent
+    title: playedAgent
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedinstall
+    title: playedInstall
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedinstall-verifyagent
+    title: playedInstall.VerifyAgent
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-withoutnetwork
+    title: withoutNetwork
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-withoutnetwork-roundtrip
+    title: withoutNetwork.RoundTrip
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-keptanswer
+    title: keptAnswer
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-keptanswer-header
+    title: keptAnswer.Header
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-keptanswer-writeheader
+    title: keptAnswer.WriteHeader
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-keptanswer-write
+    title: keptAnswer.Write
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-newplayedagent
+    title: newPlayedAgent
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedagent-stop
+    title: playedAgent.Stop
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedagent-run
+    title: playedAgent.Run
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedagent-look
+    title: playedAgent.look
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedagent-playedagent-sends
+    title: playedAgent.sends
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedclock
+    title: playedClock
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedclock-now
+    title: playedClock.now
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedclock-goon
+    title: playedClock.goOn
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedagents
+    title: playedAgents
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedagents-agentsenforced
+    title: playedAgents.AgentsEnforced
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedagents-agentmayact
+    title: playedAgents.AgentMayAct
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedagents-mayonfief
+    title: playedAgents.MayOnFief
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedplugins
+    title: playedPlugins
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedplugins-installedplugins
+    title: playedPlugins.InstalledPlugins
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedowner
+    title: playedOwner
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-enrolls
+    title: enrolls
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedowner-signsin
+    title: playedOwner.signsIn
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedowner-approves
+    title: playedOwner.approves
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedowner-kills
+    title: playedOwner.kills
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedowner-switchesagentson
+    title: playedOwner.switchesAgentsOn
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-playedowner-playedowner-leaves
+    title: playedOwner.leaves
+    status: active
+    sourceFile: cmd/core/playedowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-history-played
+      - type: implements
+        target: REQ-demo-history-played
+  - id: SYM-m1-cmd-core-nopast-pastplayer
+    title: pastPlayer
+    status: active
+    sourceFile: cmd/core/nopast.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-plays-no-past
+      - type: implements
+        target: REQ-core-plays-no-past
+  - id: SYM-m1-cmd-core-playedyear-test-loadsdemo
+    title: loadsDemo
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-testtheplayedyear
+    title: TestThePlayedYear
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-installed
+    title: installed
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-installed-plugin
+    title: installed.Plugin
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-samevalues
+    title: sameValues
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-leavesnothing
+    title: leavesNothing
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-notinstalled
+    title: notInstalled
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-notinstalled-plugin
+    title: notInstalled.Plugin
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-testnopastisplayed
+    title: TestNoPastIsPlayed
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-testapastisplayedonce
+    title: TestAPastIsPlayedOnce
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-playedyear-test-testthepastsarguments
+    title: TestThePastsArguments
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-nopast-test-testareleasedcoreplaysnopast
+    title: TestAReleasedCorePlaysNoPast
+    status: active
+    sourceFile: cmd/core/nopast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-plays-no-past
+  - id: SYM-m1-cmd-core-nopast-test-inreleasedcore
+    title: inReleasedCore
+    status: active
+    sourceFile: cmd/core/nopast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-plays-no-past
+  - id: SYM-m1-cmd-core-nopast-test-setsnopastclock
+    title: setsNoPastClock
+    status: active
+    sourceFile: cmd/core/nopast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T13:26:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-plays-no-past
