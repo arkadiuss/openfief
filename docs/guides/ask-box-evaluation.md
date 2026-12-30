@@ -51,7 +51,7 @@ To comment on a row, add a line under `comments:` in `tools/askbench/comments.ya
 
 ## What the bench measures
 
-The bench ([tools/askbench](../../tools/askbench/main.go), `task ask:bench`) drives the Ask box's own loop and tools over the demo's synthetic portfolio on a fixed day, and asks a model 29 questions in English and Polish, each five times. Code grades every answer against what the read API says: the tools called, the numbers and names in the answer (each must be in a card the answer shows), and whether it refused or gave advice where it should not. A case passes only on enough of its five runs (pass^5, see the [glossary](../glossary.md)). A model passes when every case clears the bar of its tag (D-220):
+The bench ([tools/askbench](../../tools/askbench/main.go), `task ask:bench`) drives the Ask box's own loop and tools over the demo's synthetic portfolio on a fixed day, without the demo's account for agents (`withoutAgents`), and asks a model 29 questions in English and Polish, each five times. Code grades every answer against what the read API says: the tools called, the numbers and names in the answer (each must be in a card the answer shows), and whether it refused or gave advice where it should not. A case passes only on enough of its five runs (pass^5, see the [glossary](../glossary.md)). A model passes when every case clears the bar of its tag (D-220):
 
 | Tag | Cases | What it asks | To pass |
 |---|---|---|---|

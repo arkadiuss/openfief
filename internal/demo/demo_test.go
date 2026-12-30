@@ -364,6 +364,24 @@ func checkAssertions(t *testing.T, name string, txs []ledger.Transaction, assert
 	}
 }
 
+// TestAgentsAccountOpensWithTheBrokersCash checks that the ledger opens the account kept for agents
+// with the cash the simulated broker opens it with, on go-live, and that nothing else is in it.
+func TestAgentsAccountOpensWithTheBrokersCash(t *testing.T) {
+	t.Parallel()
+	ds := generate(t, testSeed, testToday)
+	cash, _, err := demo.AgentsTerms()
+	if err != nil {
+		t.Fatal(err)
+	}
+	txs := ds.AgentsOpening.Transactions
+	if len(txs) != 1 || txs[0].Account != demo.AgentsAccount || !txs[0].Date.Equal(ds.GoLive) {
+		t.Fatalf("the opening is %d transactions, want one of %s on %s", len(txs), demo.AgentsAccount, ds.GoLive)
+	}
+	if diff := cmp.Diff([]ledger.BalanceAssertion{ledger.CashAssertion(demo.AgentsAccount, ds.GoLive, cash)}, ds.AgentsOpening.Assertions); diff != "" {
+		t.Errorf("the opening's balance (-want +got):\n%s", diff)
+	}
+}
+
 func TestBondCouponsFollowThePublishedRates(t *testing.T) {
 	t.Parallel()
 	ds := generate(t, testSeed, testToday)

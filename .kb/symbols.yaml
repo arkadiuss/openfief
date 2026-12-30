@@ -396397,3 +396397,42 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-history-sketched
+  - id: SYM-m1-demo-dataset-agentsopening
+    title: agentsOpening
+    status: active
+    sourceFile: internal/demo/dataset.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:58:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-agents-account
+      - type: implements
+        target: REQ-demo-agents-account
+  - id: SYM-m1-tools-askbench-seed-withoutagents
+    title: withoutAgents
+    status: active
+    sourceFile: tools/askbench/seed.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:58:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-portfolio
+      - type: implements
+        target: REQ-demo-agents-account
+  - id: SYM-m1-demo-demo-test-testagentsaccountopenswiththebrokerscash
+    title: TestAgentsAccountOpensWithTheBrokersCash
+    status: active
+    sourceFile: internal/demo/demo_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T11:58:14.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agents-account

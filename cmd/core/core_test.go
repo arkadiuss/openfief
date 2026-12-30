@@ -202,7 +202,7 @@ func loadDemo(t *testing.T, pool *pgxpool.Pool) *demo.Dataset {
 	store := ledgerpg.New(pool)
 	l := ledgerapp.New(store, vstore.ImportHook())
 	saveRegistry(t, l, portfolioapp.NewRegistry(portfoliopg.New(pool), l), &ds)
-	for _, b := range []*demo.Batch{&ds.XTBOpening, &ds.BondsOpening} {
+	for _, b := range []*demo.Batch{&ds.XTBOpening, &ds.BondsOpening, &ds.AgentsOpening} {
 		if _, err := l.Seed(ctx, b.Transactions, b.Assertions); err != nil {
 			t.Fatalf("Seed: %v", err)
 		}
@@ -369,7 +369,7 @@ func TestCoreServesTheReadAPI(t *testing.T) {
 	for _, a := range accounts.GetAccounts() {
 		ids = append(ids, a.GetId())
 	}
-	if want := "demo-bonds-ike demo-ibkr demo-xtb"; strings.Join(ids, " ") != want {
+	if want := "demo-agents demo-bonds-ike demo-ibkr demo-xtb"; strings.Join(ids, " ") != want {
 		t.Errorf("GET /v1/accounts ids = %v, want %s", ids, want)
 	}
 	var holdings viewsv1.ListHoldingsResponse

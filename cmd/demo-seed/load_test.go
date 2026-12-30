@@ -144,9 +144,9 @@ func TestLoadEndToEnd(t *testing.T) {
 	}
 }
 
-// checkLoaded checks that every demo account has holdings and is valued
-// through today with every input present, and that no balance assertion
-// was flagged.
+// checkLoaded checks that every demo account has holdings, but the one kept for
+// agents, which has cash alone, that each is valued through today with every input
+// present, and that no balance assertion was flagged.
 func checkLoaded(t *testing.T, pool *pgxpool.Pool, today kernel.Date) {
 	t.Helper()
 	ctx := t.Context()
@@ -158,8 +158,8 @@ func checkLoaded(t *testing.T, pool *pgxpool.Pool, today kernel.Date) {
 	}
 	for _, a := range demo.Accounts() {
 		holdings, err := l.HoldingsOn(ctx, a.ID, today)
-		if err != nil || len(holdings) == 0 {
-			t.Errorf("%s: %d holdings on %s, err %v; want some", a.ID, len(holdings), today, err)
+		if err != nil || (len(holdings) == 0) != (a.ID == demo.AgentsAccount) {
+			t.Errorf("%s: %d holdings on %s, err %v; want some, and none for agents", a.ID, len(holdings), today, err)
 		}
 		checkValued(t, vstore, a.ID, today, len(holdings))
 	}

@@ -3,7 +3,7 @@ title: Quickstart
 description: A ten-minute tour of a running OpenFief on the public demo, with synthetic data, from the overview to the plugins, and where to go next.
 ---
 
-The quickest way to see OpenFief is the public demo at [demo.openfief.dev](https://demo.openfief.dev). It runs a recent build of `main` on one small k3s machine, with a generated portfolio that belongs to no one: about a year of history across two brokers and treasury bonds in an [IKE](glossary.md#other-terms-and-abbreviations). The demo keeps it valued through today, and nothing you do there changes it.
+The quickest way to see OpenFief is the public demo at [demo.openfief.dev](https://demo.openfief.dev). It runs a recent build of `main` on one small k3s machine, with a generated portfolio that belongs to no one: about a year of history across two brokers and treasury bonds in an [IKE](glossary.md#other-terms-and-abbreviations), and a practice account that waits for an AI agent, with 10,000 PLN of made-up cash. The demo keeps it valued through today, and nothing you do there changes it.
 
 This tour shows what an install runs. [Install a release](guides/install.md) sets up your own from a release's signed bundle, and [Expose OpenFief](guides/expose.md) and [Build a plugin](guides/build-a-plugin.md) show the parts you would add.
 

@@ -58,6 +58,8 @@ type Dataset struct {
 	XTBActivity   Batch
 	BondsOpening  Batch
 	BondsActivity Batch
+	// AgentsOpening is the opening cash of AgentsAccount, which has no history in the dataset.
+	AgentsOpening Batch
 
 	Prices []valuation.Price
 	CPI    []valuation.IndexReading
@@ -103,9 +105,22 @@ func Generate(seed uint64, today kernel.Date) (Dataset, error) {
 	if err != nil {
 		return Dataset{}, err
 	}
+	if ds.AgentsOpening, err = agentsOpening(goLive); err != nil {
+		return Dataset{}, err
+	}
 	ds.XTBOpening, ds.XTBActivity = xtb.opening, xtb.activity
 	ds.BondsOpening, ds.BondsActivity = bonds.opening, bonds.activity
 	return ds, nil
+}
+
+// agentsOpening returns the seeding of AgentsAccount at go-live: its cash and nothing else.
+func agentsOpening(goLive kernel.Date) (Batch, error) {
+	cash, _, err := AgentsTerms()
+	if err != nil {
+		return Batch{}, err
+	}
+	const inCents = agentsCash * 100
+	return direct{account: AgentsAccount, source: agentsSource}.opening(goLive, nil, map[kernel.Currency]int64{cash.Currency(): inCents})
 }
 
 // earliestOpened returns the open date of the earliest of lots, or from

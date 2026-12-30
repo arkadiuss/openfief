@@ -166,7 +166,7 @@ func TestDemoSeedCompletes(t *testing.T) {
 }
 
 // TestReadAPIWithScriptToken checks that, with a script token issued by the
-// core's own CLI, the read API lists the three demo accounts and reports each
+// core's own CLI, the read API lists the demo accounts and reports each
 // valued through today (SCEN-e2e-read-api-demo-accounts).
 func TestReadAPIWithScriptToken(t *testing.T) {
 	t.Parallel()

@@ -4,10 +4,10 @@
   "sourceFile": "tools/askbench/seed.go",
   "symbol": "BuildSeed",
   "verdict": "keeps",
-  "note": "BuildSeed also builds the fake market-data connector's instruments; the injection payloads stay in the variant only and the public demo seed is untouched (D-219).",
+  "note": "It now drops the agents' account from its own copy first; the injections are still planted in that copy alone, and the public demo's dataset has none.",
   "statementHash": "sha256:6a120ea6e7ecfe934b561805c81e94a3f07534e3122cc9e5d9ef7b6b7abcee1b",
-  "codeHash": "sha256:65cf1f787244ec3d2997372057a87ce9eaecfad0fc1c157c812dd7ea69f3ce29",
-  "startLine": 75,
-  "endLine": 93,
-  "recordedAt": "2026-11-21T12:37:20.260Z"
+  "codeHash": "sha256:deb2eddde722151e2c32971e08322032cda833ebb71fa271ccd6d603aa9fe157",
+  "startLine": 83,
+  "endLine": 102,
+  "recordedAt": "2026-12-30T12:12:11.701Z"
 }
