@@ -125,7 +125,7 @@ func (s *server) saveModel(w http.ResponseWriter, r *http.Request, sess session)
 	}))
 	if err != nil {
 		if status, refused := refusalStatus(connect.CodeOf(err)); refused {
-			s.renderSettings(w, r, sess, status, &settingsData{Error: "The model portfolio was not saved: " + connectMessage(err), Model: f.withBlankRows()})
+			s.renderSettings(w, r, sess, status, &settingsData{Error: connectMessage(err), Model: f.withBlankRows()})
 			return
 		}
 		s.coreFailed(w, r, "SaveModelPortfolio", err)

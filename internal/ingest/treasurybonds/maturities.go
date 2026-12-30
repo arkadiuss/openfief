@@ -106,7 +106,7 @@ func MaturityCPIYears(due []DueMaturity) ([]int, bool) {
 func BookMaturities(due []DueMaturity, readings []valuation.IndexReading) (ingest.Mapping, error) {
 	return bookPayouts(due, func(m *DueMaturity) payout {
 		t, err := bookMaturity(m, readings)
-		return payout{tx: t, err: err, setting: m.Payout, ref: maturityRef(m), waiting: "its periods' index readings are not published yet"}
+		return payout{tx: t, err: err, setting: m.Payout, ref: maturityRef(m), waiting: "its periods' index readings have not all arrived yet: they are still loading or not published"}
 	})
 }
 

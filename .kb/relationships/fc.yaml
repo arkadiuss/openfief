@@ -1672,3 +1672,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65c58a889367
+  - type: verified_by
+    from: SCEN-models-entry-hosts-reasoning
+    to: TEST-plugins-model-openai-chat
+    created_at: 2026-12-29T18:48:16.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-445044d44ec3
+  - type: implements
+    from: SYM-removed-account-views-app-activity-views-storedaccounts
+    to: REQ-views-deleted-account-nowhere
+    created_at: 2026-12-29T18:53:14.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-450409995fc5
+  - type: covered_by
+    from: SYM-removed-account-views-app-activity-views-storedaccounts
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-29T18:53:14.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5572e9cb694e
+  - type: executable_for
+    from: SYM-m1-cmd-core-catchup-test-testcatchupdies
+    to: TEST-core-catch-up-dies
+    created_at: 2026-12-29T23:57:09.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcd41a1bf999
+  - type: executable_for
+    from: SYM-m1-cmd-core-catchup-test-testcatchupdies
+    to: TEST-core-fresh-install-catches-up
+    created_at: 2026-12-29T23:57:49.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8ff530a830f

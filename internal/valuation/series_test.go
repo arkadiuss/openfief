@@ -283,6 +283,11 @@ func TestGapOf(t *testing.T) {
 			if gap != tt.wantGap || g.Days() != tt.wantDays || g.Detail() != tt.wantDetail {
 				t.Errorf("GapOf = %v, %d days, %q; want %v, %d, %q", gap, g.Days(), g.Detail(), tt.wantGap, tt.wantDays, tt.wantDetail)
 			}
+			// While the source loads, no date: each delivery would change it.
+			g.Loading = true
+			if want := "eodhd is still loading its history. This clears by itself when it has caught up."; g.Detail() != want {
+				t.Errorf("loading: %q, want %q", g.Detail(), want)
+			}
 		})
 	}
 }

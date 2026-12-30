@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-FD618A602F7F9106",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "status",
+  "verdict": "keeps",
+  "note": "It still makes the Connect error with the code it is given; only the message is now a text for the owner (delivery.Refusal) instead of the error's own.",
+  "statementHash": "sha256:aa767a3df6bc50c94c6e5e5da972927c90ac5d96ef044407fc306317c21ecabc",
+  "codeHash": "sha256:b712bf1fee16d34d86ba2742c2392b74a40849e2b1ff802ac5aa9393da0cfb09",
+  "startLine": 127,
+  "endLine": 129,
+  "recordedAt": "2026-12-30T00:02:06.842Z"
+}

@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4db23aab49c8
+  - type: implements
+    from: SYM-removed-account-ledger-app-deletions-ledger-newaccountid
+    to: REQ-ingest-recreated-account-own-id
+    created_at: 2026-12-29T18:49:33.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c264154bb7d
+  - type: covered_by
+    from: SYM-removed-account-ledger-app-deletions-ledger-newaccountid
+    to: TEST-ledger-app-deletions
+    created_at: 2026-12-29T18:49:33.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a928cc6a2aa2

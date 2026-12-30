@@ -209,7 +209,7 @@ func TestModelLoopStopsAtTheOutputTokenLimit(t *testing.T) {
 func TestModelLoopLimitsAreConfigurable(t *testing.T) {
 	t.Parallel()
 	f := newLoopFixture(t, tierT0, tierT2)
-	f.a.limits = ask.Limits{ToolRounds: 1, ToolCalls: 1, OutputTokens: 50, Deadline: time.Minute}
+	f.a.limits = ask.Limits{ToolRounds: 1, ToolCalls: 1, OutputTokens: 50, Deadline: time.Minute, CallTimeout: time.Minute}
 	one := modelrouter.ToolCall{ID: "c", Name: "value", ArgumentsJSON: `{}`}
 	f.port.replies = []modelrouter.Result{calling(one, one), say("ok")}
 	if _, err := f.ask("two tools"); err != nil {

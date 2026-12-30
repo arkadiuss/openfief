@@ -66,7 +66,7 @@ func (f *fakeConnector) Sync(_ context.Context, req *connect.Request[connectorv1
 	}
 	f.scope = append(f.scope, req.Msg.GetIndices()...)
 	f.mu.Unlock()
-	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: f.delivery(req.Msg.GetBatchId()), Watermark: "w-2"}), nil
+	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: f.delivery(req.Msg.GetBatchId()), Watermark: "w-2", More: true}), nil
 }
 
 func (f *fakeConnector) ImportFile(_ context.Context, stream *connect.ClientStream[connectorv1.ImportFileRequest]) (*connect.Response[connectorv1.ImportFileResponse], error) {
@@ -164,6 +164,16 @@ func TestClientSync(t *testing.T) {
 	}
 	if want := []string{"PLTEST000010/TST", "FAKE20"}; !slices.Equal(conn.scope, want) {
 		t.Errorf("connector was asked to price %q, want %q", conn.scope, want)
+	}
+}
+
+// TestClientSyncSaysMore checks that a connector's word that it has more to
+// deliver reaches the core.
+func TestClientSyncSaysMore(t *testing.T) {
+	t.Parallel()
+	got, err := newClient(t, &fakeConnector{}).Sync(t.Context(), "xtb-main", &app.SyncCall{ID: "b-1", Mode: ingest.ModeOpening})
+	if err != nil || !got.More {
+		t.Errorf("Sync = %+v, %v; want more to deliver", got, err)
 	}
 }
 

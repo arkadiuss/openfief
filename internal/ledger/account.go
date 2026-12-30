@@ -1,7 +1,6 @@
 package ledger
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -9,11 +8,17 @@ import (
 
 // ErrInvalidAccount reports an account without an ID, an institution or a
 // name.
-var ErrInvalidAccount = errors.New("invalid account")
+var ErrInvalidAccount error = &kernel.RefusalError{
+	Text:   "invalid account",
+	Public: "The account's details are incomplete or don't fit together, so nothing was saved. Check its name and institution.",
+}
 
 // ErrInvalidBook reports a ledger account whose kind, currency and
 // instrument don't fit together.
-var ErrInvalidBook = errors.New("invalid ledger account")
+var ErrInvalidBook error = &kernel.RefusalError{
+	Text:   "invalid ledger account",
+	Public: "One entry's cash or instrument doesn't fit what it is for, so nothing was saved. Check its currency and instrument.",
+}
 
 // AccountID identifies an account.
 type AccountID string

@@ -1,14 +1,16 @@
 package pl
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrUnknownTaxWrapper reports a TaxWrapper outside the declared constants.
-var ErrUnknownTaxWrapper = errors.New("unknown tax wrapper")
+var ErrUnknownTaxWrapper error = &kernel.RefusalError{
+	Text:   "unknown tax wrapper",
+	Public: "OpenFief doesn't know this tax wrapper, so nothing was changed. Choose one the page offers.",
+}
 
 // TaxWrapper is the tax regime of an account (D-76): a standard taxable
 // account, IKE, IKZE or OKI. Its text form, String, is the account's

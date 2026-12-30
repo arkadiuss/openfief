@@ -1462,3 +1462,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-feb65a6052e9
+  - type: verified_by
+    from: SCEN-ask-thinking-spends-the-tokens
+    to: TEST-ask-thinking-only
+    created_at: 2026-12-29T18:48:19.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c60111f78c6
+  - type: verified_by
+    from: SCEN-ask-thinking-spends-the-tokens
+    to: TEST-ui-ask-out-of-tokens-card
+    created_at: 2026-12-29T18:48:19.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37e2f7ce927e
+  - type: executable_for
+    from: SYM-removed-account-cmd-core-mistypedlot-test-lotowner-create
+    to: TEST-core-mistyped-lot
+    created_at: 2026-12-29T18:54:35.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eadfdc3638f3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-string
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:37:07.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53e61aa8afa9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-string
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:37:07.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3286bfcf21cc

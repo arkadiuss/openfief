@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc1f8b2be306
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-attentionitem-getloading
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:36:15.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f146afddaedb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-attentionitem-getloading
+    to: TEST-attention-rules-loading
+    created_at: 2026-12-29T22:36:15.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74febbfb638b

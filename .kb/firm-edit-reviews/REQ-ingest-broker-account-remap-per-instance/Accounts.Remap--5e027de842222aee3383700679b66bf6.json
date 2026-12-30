@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-broker-account-remap-per-instance",
+  "sourceFile": "internal/ingest/app/accountchanges.go",
+  "symbol": "Accounts.Remap",
+  "verdict": "keeps",
+  "note": "The checks before a remap are unchanged; the write moved to applyRemap, which also keeps the account from being deleted meanwhile.",
+  "statementHash": "sha256:6c691dc8299bdd6c88148e025988eab9ae63eca8c31692609d75ec859ad90bcf",
+  "codeHash": "sha256:a0f4ad28d02a9ae2a276f82d797842f54c39bf647d0621920e38468bddb02df3",
+  "startLine": 115,
+  "endLine": 135,
+  "recordedAt": "2026-12-29T19:50:50.855Z"
+}

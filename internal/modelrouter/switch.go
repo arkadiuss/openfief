@@ -1,14 +1,18 @@
 package modelrouter
 
 import (
-	"errors"
 	"fmt"
 	"maps"
 	"slices"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrUnknownFeature reports a feature the switch has no toggle for.
-var ErrUnknownFeature = errors.New("unknown feature")
+var ErrUnknownFeature error = &kernel.RefusalError{
+	Text:   "unknown feature",
+	Public: "OpenFief has no such model feature, so nothing was saved. Reload the page and try again.",
+}
 
 // Feature is something that uses models or serves agents, with a toggle of
 // its own under the switch (D-212).

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-core-attention-item-store",
+  "sourceFile": "internal/attention/item.go",
+  "symbol": "Change",
+  "verdict": "keeps",
+  "note": "Adds whether data is still loading to a change; history is still only appended, with the same states.",
+  "statementHash": "sha256:ed7e398af7d40da043c115b5a0f7747af6edcc9b348b8dd7ab7c020b6e6d4293",
+  "codeHash": "sha256:eda15502b38390ca349dc8ef43a3702bc95ff1ed9c458939481e9fe6a89e6c26",
+  "startLine": 309,
+  "endLine": 317,
+  "recordedAt": "2026-12-29T23:28:56.762Z"
+}

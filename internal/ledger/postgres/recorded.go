@@ -16,7 +16,7 @@ import (
 // every correction, a version after the first, deletions included. Unless
 // before is zero, only versions recorded before it, or at it with a row ID
 // below beforeID, are returned: those after the last one of a previous
-// page. Each version carries its postings and is checked against its
+// page. Those of a removed account are left out (D-120). Each version carries its postings and is checked against its
 // fingerprint, as the log is.
 func (s *Store) RecordedChanges(ctx context.Context, before time.Time, beforeID int64, limit int) ([]app.RecordedVersion, error) {
 	var bound *time.Time
@@ -26,6 +26,7 @@ func (s *Store) RecordedChanges(ctx context.Context, before time.Time, beforeID 
 	rows, err := s.db.Query(ctx, `
 		SELECT id, recorded_at FROM ledger.transaction_versions
 		WHERE (version > 1 OR kind = 'interest')
+			AND account_id IN (SELECT id FROM ledger.accounts)
 			AND ($1::timestamptz IS NULL OR (recorded_at, id) < ($1, $2))
 		ORDER BY recorded_at DESC, id DESC LIMIT $3`, bound, beforeID, limit)
 	if err != nil {

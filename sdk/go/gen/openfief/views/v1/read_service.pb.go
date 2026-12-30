@@ -2906,7 +2906,11 @@ type ValuationStatus struct {
 	// A revaluation is queued and not started.
 	Pending bool `protobuf:"varint,3,opt,name=pending,proto3" json:"pending,omitempty"`
 	// A revaluation is in progress.
-	Running       bool `protobuf:"varint,4,opt,name=running,proto3" json:"running,omitempty"`
+	Running bool `protobuf:"varint,4,opt,name=running,proto3" json:"running,omitempty"`
+	// Why the valuations stop at valued_through, when an input is missing:
+	// the holdings without a value on the day after it, in instrument order.
+	// Empty when nothing is missing.
+	MissingInputs []*MissingInput `protobuf:"bytes,5,rep,name=missing_inputs,json=missingInputs,proto3" json:"missing_inputs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2969,6 +2973,106 @@ func (x *ValuationStatus) GetRunning() bool {
 	return false
 }
 
+func (x *ValuationStatus) GetMissingInputs() []*MissingInput {
+	if x != nil {
+		return x.MissingInputs
+	}
+	return nil
+}
+
+// MissingInput is an input a holding can't be valued without.
+type MissingInput struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Instrument *Instrument            `protobuf:"bytes,1,opt,name=instrument,proto3" json:"instrument,omitempty"`
+	// The first day the holding has no value on, YYYY-MM-DD.
+	Date string `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"`
+	// What is missing: "price", "fx_rate" or "index_reading".
+	Reason string `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	// The period index of a missing "index_reading", "cpi" or
+	// "reference_rate"; empty for any other reason, or when it isn't known.
+	Index string `protobuf:"bytes,4,opt,name=index,proto3" json:"index,omitempty"`
+	// The month of that index whose reading is missing, YYYY-MM; empty with
+	// index.
+	Month string `protobuf:"bytes,5,opt,name=month,proto3" json:"month,omitempty"`
+	// Whether the connector the reading comes from is still loading its
+	// history, so it is on its way: nothing is wrong yet.
+	Loading       bool `protobuf:"varint,6,opt,name=loading,proto3" json:"loading,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MissingInput) Reset() {
+	*x = MissingInput{}
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MissingInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MissingInput) ProtoMessage() {}
+
+func (x *MissingInput) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MissingInput.ProtoReflect.Descriptor instead.
+func (*MissingInput) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *MissingInput) GetInstrument() *Instrument {
+	if x != nil {
+		return x.Instrument
+	}
+	return nil
+}
+
+func (x *MissingInput) GetDate() string {
+	if x != nil {
+		return x.Date
+	}
+	return ""
+}
+
+func (x *MissingInput) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *MissingInput) GetIndex() string {
+	if x != nil {
+		return x.Index
+	}
+	return ""
+}
+
+func (x *MissingInput) GetMonth() string {
+	if x != nil {
+		return x.Month
+	}
+	return ""
+}
+
+func (x *MissingInput) GetLoading() bool {
+	if x != nil {
+		return x.Loading
+	}
+	return false
+}
+
 // PriceCheck is an institution's own price of an instrument compared with
 // the latest stored end-of-day price of the instrument on or before its
 // date (D-22, D-111).
@@ -3006,7 +3110,7 @@ type PriceCheck struct {
 
 func (x *PriceCheck) Reset() {
 	*x = PriceCheck{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[19]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3018,7 +3122,7 @@ func (x *PriceCheck) String() string {
 func (*PriceCheck) ProtoMessage() {}
 
 func (x *PriceCheck) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[19]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3031,7 +3135,7 @@ func (x *PriceCheck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceCheck.ProtoReflect.Descriptor instead.
 func (*PriceCheck) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{19}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PriceCheck) GetDate() string {
@@ -3124,7 +3228,7 @@ type AllocationGroup struct {
 
 func (x *AllocationGroup) Reset() {
 	*x = AllocationGroup{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[20]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3136,7 +3240,7 @@ func (x *AllocationGroup) String() string {
 func (*AllocationGroup) ProtoMessage() {}
 
 func (x *AllocationGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[20]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3149,7 +3253,7 @@ func (x *AllocationGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocationGroup.ProtoReflect.Descriptor instead.
 func (*AllocationGroup) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{20}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AllocationGroup) GetKey() string {
@@ -3185,7 +3289,7 @@ type UnvaluedHolding struct {
 
 func (x *UnvaluedHolding) Reset() {
 	*x = UnvaluedHolding{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[21]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3197,7 +3301,7 @@ func (x *UnvaluedHolding) String() string {
 func (*UnvaluedHolding) ProtoMessage() {}
 
 func (x *UnvaluedHolding) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[21]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3210,7 +3314,7 @@ func (x *UnvaluedHolding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnvaluedHolding.ProtoReflect.Descriptor instead.
 func (*UnvaluedHolding) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{21}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UnvaluedHolding) GetAccountId() string {
@@ -3256,7 +3360,7 @@ type ListSleevesRequest struct {
 
 func (x *ListSleevesRequest) Reset() {
 	*x = ListSleevesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[22]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3268,7 +3372,7 @@ func (x *ListSleevesRequest) String() string {
 func (*ListSleevesRequest) ProtoMessage() {}
 
 func (x *ListSleevesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[22]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3281,7 +3385,7 @@ func (x *ListSleevesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSleevesRequest.ProtoReflect.Descriptor instead.
 func (*ListSleevesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{22}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{23}
 }
 
 type ListSleevesResponse struct {
@@ -3293,7 +3397,7 @@ type ListSleevesResponse struct {
 
 func (x *ListSleevesResponse) Reset() {
 	*x = ListSleevesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[23]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3305,7 +3409,7 @@ func (x *ListSleevesResponse) String() string {
 func (*ListSleevesResponse) ProtoMessage() {}
 
 func (x *ListSleevesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[23]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3318,7 +3422,7 @@ func (x *ListSleevesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSleevesResponse.ProtoReflect.Descriptor instead.
 func (*ListSleevesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{23}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListSleevesResponse) GetSleeves() []*Sleeve {
@@ -3336,7 +3440,7 @@ type ListSleeveKindsRequest struct {
 
 func (x *ListSleeveKindsRequest) Reset() {
 	*x = ListSleeveKindsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[24]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3348,7 +3452,7 @@ func (x *ListSleeveKindsRequest) String() string {
 func (*ListSleeveKindsRequest) ProtoMessage() {}
 
 func (x *ListSleeveKindsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[24]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3361,7 +3465,7 @@ func (x *ListSleeveKindsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSleeveKindsRequest.ProtoReflect.Descriptor instead.
 func (*ListSleeveKindsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{24}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{25}
 }
 
 type ListSleeveKindsResponse struct {
@@ -3373,7 +3477,7 @@ type ListSleeveKindsResponse struct {
 
 func (x *ListSleeveKindsResponse) Reset() {
 	*x = ListSleeveKindsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[25]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3385,7 +3489,7 @@ func (x *ListSleeveKindsResponse) String() string {
 func (*ListSleeveKindsResponse) ProtoMessage() {}
 
 func (x *ListSleeveKindsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[25]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3398,7 +3502,7 @@ func (x *ListSleeveKindsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSleeveKindsResponse.ProtoReflect.Descriptor instead.
 func (*ListSleeveKindsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{25}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListSleeveKindsResponse) GetKinds() []*SleeveKind {
@@ -3416,7 +3520,7 @@ type ListConnectorBindingsRequest struct {
 
 func (x *ListConnectorBindingsRequest) Reset() {
 	*x = ListConnectorBindingsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[26]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3428,7 +3532,7 @@ func (x *ListConnectorBindingsRequest) String() string {
 func (*ListConnectorBindingsRequest) ProtoMessage() {}
 
 func (x *ListConnectorBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[26]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3441,7 +3545,7 @@ func (x *ListConnectorBindingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConnectorBindingsRequest.ProtoReflect.Descriptor instead.
 func (*ListConnectorBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{26}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{27}
 }
 
 type ListConnectorBindingsResponse struct {
@@ -3453,7 +3557,7 @@ type ListConnectorBindingsResponse struct {
 
 func (x *ListConnectorBindingsResponse) Reset() {
 	*x = ListConnectorBindingsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[27]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3465,7 +3569,7 @@ func (x *ListConnectorBindingsResponse) String() string {
 func (*ListConnectorBindingsResponse) ProtoMessage() {}
 
 func (x *ListConnectorBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[27]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3478,7 +3582,7 @@ func (x *ListConnectorBindingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConnectorBindingsResponse.ProtoReflect.Descriptor instead.
 func (*ListConnectorBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{27}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListConnectorBindingsResponse) GetBindings() []*ConnectorBinding {
@@ -3496,7 +3600,7 @@ type GetSettingsRequest struct {
 
 func (x *GetSettingsRequest) Reset() {
 	*x = GetSettingsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[28]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3508,7 +3612,7 @@ func (x *GetSettingsRequest) String() string {
 func (*GetSettingsRequest) ProtoMessage() {}
 
 func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[28]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3521,7 +3625,7 @@ func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{28}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{29}
 }
 
 type GetSettingsResponse struct {
@@ -3550,7 +3654,7 @@ type GetSettingsResponse struct {
 
 func (x *GetSettingsResponse) Reset() {
 	*x = GetSettingsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[29]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3562,7 +3666,7 @@ func (x *GetSettingsResponse) String() string {
 func (*GetSettingsResponse) ProtoMessage() {}
 
 func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[29]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3575,7 +3679,7 @@ func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{29}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetSettingsResponse) GetReportingCurrency() string {
@@ -3639,7 +3743,7 @@ type WrapperTerms struct {
 
 func (x *WrapperTerms) Reset() {
 	*x = WrapperTerms{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[30]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3651,7 +3755,7 @@ func (x *WrapperTerms) String() string {
 func (*WrapperTerms) ProtoMessage() {}
 
 func (x *WrapperTerms) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[30]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3664,7 +3768,7 @@ func (x *WrapperTerms) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WrapperTerms.ProtoReflect.Descriptor instead.
 func (*WrapperTerms) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{30}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *WrapperTerms) GetTaxWrapper() string {
@@ -3697,7 +3801,7 @@ type ListYearlyTaxesRequest struct {
 
 func (x *ListYearlyTaxesRequest) Reset() {
 	*x = ListYearlyTaxesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[31]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3709,7 +3813,7 @@ func (x *ListYearlyTaxesRequest) String() string {
 func (*ListYearlyTaxesRequest) ProtoMessage() {}
 
 func (x *ListYearlyTaxesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[31]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3722,7 +3826,7 @@ func (x *ListYearlyTaxesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListYearlyTaxesRequest.ProtoReflect.Descriptor instead.
 func (*ListYearlyTaxesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{31}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListYearlyTaxesRequest) GetYear() int32 {
@@ -3741,7 +3845,7 @@ type ListYearlyTaxesResponse struct {
 
 func (x *ListYearlyTaxesResponse) Reset() {
 	*x = ListYearlyTaxesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[32]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3753,7 +3857,7 @@ func (x *ListYearlyTaxesResponse) String() string {
 func (*ListYearlyTaxesResponse) ProtoMessage() {}
 
 func (x *ListYearlyTaxesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[32]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3766,7 +3870,7 @@ func (x *ListYearlyTaxesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListYearlyTaxesResponse.ProtoReflect.Descriptor instead.
 func (*ListYearlyTaxesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{32}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListYearlyTaxesResponse) GetTaxes() []*YearlyTax {
@@ -3784,7 +3888,7 @@ type ListAccountsRequest struct {
 
 func (x *ListAccountsRequest) Reset() {
 	*x = ListAccountsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[33]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3796,7 +3900,7 @@ func (x *ListAccountsRequest) String() string {
 func (*ListAccountsRequest) ProtoMessage() {}
 
 func (x *ListAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[33]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3809,7 +3913,7 @@ func (x *ListAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccountsRequest.ProtoReflect.Descriptor instead.
 func (*ListAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{33}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{34}
 }
 
 type ListAccountsResponse struct {
@@ -3821,7 +3925,7 @@ type ListAccountsResponse struct {
 
 func (x *ListAccountsResponse) Reset() {
 	*x = ListAccountsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[34]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3833,7 +3937,7 @@ func (x *ListAccountsResponse) String() string {
 func (*ListAccountsResponse) ProtoMessage() {}
 
 func (x *ListAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[34]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3846,7 +3950,7 @@ func (x *ListAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccountsResponse.ProtoReflect.Descriptor instead.
 func (*ListAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{34}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ListAccountsResponse) GetAccounts() []*Account {
@@ -3865,7 +3969,7 @@ type GetAccountRequest struct {
 
 func (x *GetAccountRequest) Reset() {
 	*x = GetAccountRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[35]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3877,7 +3981,7 @@ func (x *GetAccountRequest) String() string {
 func (*GetAccountRequest) ProtoMessage() {}
 
 func (x *GetAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[35]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3890,7 +3994,7 @@ func (x *GetAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAccountRequest.ProtoReflect.Descriptor instead.
 func (*GetAccountRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{35}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetAccountRequest) GetAccountId() string {
@@ -3909,7 +4013,7 @@ type GetAccountResponse struct {
 
 func (x *GetAccountResponse) Reset() {
 	*x = GetAccountResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[36]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3921,7 +4025,7 @@ func (x *GetAccountResponse) String() string {
 func (*GetAccountResponse) ProtoMessage() {}
 
 func (x *GetAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[36]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3934,7 +4038,7 @@ func (x *GetAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAccountResponse.ProtoReflect.Descriptor instead.
 func (*GetAccountResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{36}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GetAccountResponse) GetAccount() *Account {
@@ -3957,7 +4061,7 @@ type ListTransactionsRequest struct {
 
 func (x *ListTransactionsRequest) Reset() {
 	*x = ListTransactionsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[37]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3969,7 +4073,7 @@ func (x *ListTransactionsRequest) String() string {
 func (*ListTransactionsRequest) ProtoMessage() {}
 
 func (x *ListTransactionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[37]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3982,7 +4086,7 @@ func (x *ListTransactionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionsRequest.ProtoReflect.Descriptor instead.
 func (*ListTransactionsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{37}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListTransactionsRequest) GetAccountId() string {
@@ -4017,7 +4121,7 @@ type ListTransactionsResponse struct {
 
 func (x *ListTransactionsResponse) Reset() {
 	*x = ListTransactionsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[38]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4029,7 +4133,7 @@ func (x *ListTransactionsResponse) String() string {
 func (*ListTransactionsResponse) ProtoMessage() {}
 
 func (x *ListTransactionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[38]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4042,7 +4146,7 @@ func (x *ListTransactionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionsResponse.ProtoReflect.Descriptor instead.
 func (*ListTransactionsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{38}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListTransactionsResponse) GetTransactions() []*Transaction {
@@ -4070,7 +4174,7 @@ type ListHoldingsRequest struct {
 
 func (x *ListHoldingsRequest) Reset() {
 	*x = ListHoldingsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[39]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4082,7 +4186,7 @@ func (x *ListHoldingsRequest) String() string {
 func (*ListHoldingsRequest) ProtoMessage() {}
 
 func (x *ListHoldingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[39]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4095,7 +4199,7 @@ func (x *ListHoldingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListHoldingsRequest.ProtoReflect.Descriptor instead.
 func (*ListHoldingsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{39}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListHoldingsRequest) GetAccountId() string {
@@ -4123,7 +4227,7 @@ type ListHoldingsResponse struct {
 
 func (x *ListHoldingsResponse) Reset() {
 	*x = ListHoldingsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[40]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4135,7 +4239,7 @@ func (x *ListHoldingsResponse) String() string {
 func (*ListHoldingsResponse) ProtoMessage() {}
 
 func (x *ListHoldingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[40]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4148,7 +4252,7 @@ func (x *ListHoldingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListHoldingsResponse.ProtoReflect.Descriptor instead.
 func (*ListHoldingsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{40}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListHoldingsResponse) GetAccountId() string {
@@ -4183,7 +4287,7 @@ type ListLotsRequest struct {
 
 func (x *ListLotsRequest) Reset() {
 	*x = ListLotsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[41]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4195,7 +4299,7 @@ func (x *ListLotsRequest) String() string {
 func (*ListLotsRequest) ProtoMessage() {}
 
 func (x *ListLotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[41]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4208,7 +4312,7 @@ func (x *ListLotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLotsRequest.ProtoReflect.Descriptor instead.
 func (*ListLotsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{41}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListLotsRequest) GetAccountId() string {
@@ -4236,7 +4340,7 @@ type ListLotsResponse struct {
 
 func (x *ListLotsResponse) Reset() {
 	*x = ListLotsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[42]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4248,7 +4352,7 @@ func (x *ListLotsResponse) String() string {
 func (*ListLotsResponse) ProtoMessage() {}
 
 func (x *ListLotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[42]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4261,7 +4365,7 @@ func (x *ListLotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLotsResponse.ProtoReflect.Descriptor instead.
 func (*ListLotsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{42}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ListLotsResponse) GetAccountId() string {
@@ -4296,7 +4400,7 @@ type ListCashRequest struct {
 
 func (x *ListCashRequest) Reset() {
 	*x = ListCashRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[43]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4308,7 +4412,7 @@ func (x *ListCashRequest) String() string {
 func (*ListCashRequest) ProtoMessage() {}
 
 func (x *ListCashRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[43]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4321,7 +4425,7 @@ func (x *ListCashRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCashRequest.ProtoReflect.Descriptor instead.
 func (*ListCashRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{43}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListCashRequest) GetAccountId() string {
@@ -4349,7 +4453,7 @@ type ListCashResponse struct {
 
 func (x *ListCashResponse) Reset() {
 	*x = ListCashResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[44]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4361,7 +4465,7 @@ func (x *ListCashResponse) String() string {
 func (*ListCashResponse) ProtoMessage() {}
 
 func (x *ListCashResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[44]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4374,7 +4478,7 @@ func (x *ListCashResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCashResponse.ProtoReflect.Descriptor instead.
 func (*ListCashResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{44}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListCashResponse) GetAccountId() string {
@@ -4409,7 +4513,7 @@ type ListAssertionChecksRequest struct {
 
 func (x *ListAssertionChecksRequest) Reset() {
 	*x = ListAssertionChecksRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[45]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4421,7 +4525,7 @@ func (x *ListAssertionChecksRequest) String() string {
 func (*ListAssertionChecksRequest) ProtoMessage() {}
 
 func (x *ListAssertionChecksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[45]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4434,7 +4538,7 @@ func (x *ListAssertionChecksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAssertionChecksRequest.ProtoReflect.Descriptor instead.
 func (*ListAssertionChecksRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{45}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ListAssertionChecksRequest) GetAccountId() string {
@@ -4461,7 +4565,7 @@ type ListAssertionChecksResponse struct {
 
 func (x *ListAssertionChecksResponse) Reset() {
 	*x = ListAssertionChecksResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[46]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4473,7 +4577,7 @@ func (x *ListAssertionChecksResponse) String() string {
 func (*ListAssertionChecksResponse) ProtoMessage() {}
 
 func (x *ListAssertionChecksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[46]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4486,7 +4590,7 @@ func (x *ListAssertionChecksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAssertionChecksResponse.ProtoReflect.Descriptor instead.
 func (*ListAssertionChecksResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{46}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListAssertionChecksResponse) GetAccountId() string {
@@ -4517,7 +4621,7 @@ type ListAccountValuationsRequest struct {
 
 func (x *ListAccountValuationsRequest) Reset() {
 	*x = ListAccountValuationsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[47]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4529,7 +4633,7 @@ func (x *ListAccountValuationsRequest) String() string {
 func (*ListAccountValuationsRequest) ProtoMessage() {}
 
 func (x *ListAccountValuationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[47]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4542,7 +4646,7 @@ func (x *ListAccountValuationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccountValuationsRequest.ProtoReflect.Descriptor instead.
 func (*ListAccountValuationsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{47}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListAccountValuationsRequest) GetAccountId() string {
@@ -4583,7 +4687,7 @@ type ListAccountValuationsResponse struct {
 
 func (x *ListAccountValuationsResponse) Reset() {
 	*x = ListAccountValuationsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[48]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4595,7 +4699,7 @@ func (x *ListAccountValuationsResponse) String() string {
 func (*ListAccountValuationsResponse) ProtoMessage() {}
 
 func (x *ListAccountValuationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[48]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4608,7 +4712,7 @@ func (x *ListAccountValuationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccountValuationsResponse.ProtoReflect.Descriptor instead.
 func (*ListAccountValuationsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{48}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ListAccountValuationsResponse) GetAccountId() string {
@@ -4662,7 +4766,7 @@ type GetValuationStatusRequest struct {
 
 func (x *GetValuationStatusRequest) Reset() {
 	*x = GetValuationStatusRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[49]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4674,7 +4778,7 @@ func (x *GetValuationStatusRequest) String() string {
 func (*GetValuationStatusRequest) ProtoMessage() {}
 
 func (x *GetValuationStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[49]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4687,7 +4791,7 @@ func (x *GetValuationStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetValuationStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetValuationStatusRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{49}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetValuationStatusRequest) GetAccountId() string {
@@ -4706,7 +4810,7 @@ type GetValuationStatusResponse struct {
 
 func (x *GetValuationStatusResponse) Reset() {
 	*x = GetValuationStatusResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[50]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4718,7 +4822,7 @@ func (x *GetValuationStatusResponse) String() string {
 func (*GetValuationStatusResponse) ProtoMessage() {}
 
 func (x *GetValuationStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[50]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4731,7 +4835,7 @@ func (x *GetValuationStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetValuationStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetValuationStatusResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{50}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetValuationStatusResponse) GetStatus() *ValuationStatus {
@@ -4754,7 +4858,7 @@ type ListValuationTotalsRequest struct {
 
 func (x *ListValuationTotalsRequest) Reset() {
 	*x = ListValuationTotalsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[51]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4766,7 +4870,7 @@ func (x *ListValuationTotalsRequest) String() string {
 func (*ListValuationTotalsRequest) ProtoMessage() {}
 
 func (x *ListValuationTotalsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[51]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4779,7 +4883,7 @@ func (x *ListValuationTotalsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListValuationTotalsRequest.ProtoReflect.Descriptor instead.
 func (*ListValuationTotalsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{51}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ListValuationTotalsRequest) GetFrom() string {
@@ -4810,7 +4914,7 @@ type ListValuationTotalsResponse struct {
 
 func (x *ListValuationTotalsResponse) Reset() {
 	*x = ListValuationTotalsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[52]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4822,7 +4926,7 @@ func (x *ListValuationTotalsResponse) String() string {
 func (*ListValuationTotalsResponse) ProtoMessage() {}
 
 func (x *ListValuationTotalsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[52]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4835,7 +4939,7 @@ func (x *ListValuationTotalsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListValuationTotalsResponse.ProtoReflect.Descriptor instead.
 func (*ListValuationTotalsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{52}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ListValuationTotalsResponse) GetFrom() string {
@@ -4874,7 +4978,7 @@ type ListValuationStatusesRequest struct {
 
 func (x *ListValuationStatusesRequest) Reset() {
 	*x = ListValuationStatusesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[53]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4886,7 +4990,7 @@ func (x *ListValuationStatusesRequest) String() string {
 func (*ListValuationStatusesRequest) ProtoMessage() {}
 
 func (x *ListValuationStatusesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[53]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4899,7 +5003,7 @@ func (x *ListValuationStatusesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListValuationStatusesRequest.ProtoReflect.Descriptor instead.
 func (*ListValuationStatusesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{53}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{54}
 }
 
 type ListValuationStatusesResponse struct {
@@ -4911,7 +5015,7 @@ type ListValuationStatusesResponse struct {
 
 func (x *ListValuationStatusesResponse) Reset() {
 	*x = ListValuationStatusesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[54]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4923,7 +5027,7 @@ func (x *ListValuationStatusesResponse) String() string {
 func (*ListValuationStatusesResponse) ProtoMessage() {}
 
 func (x *ListValuationStatusesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[54]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4936,7 +5040,7 @@ func (x *ListValuationStatusesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListValuationStatusesResponse.ProtoReflect.Descriptor instead.
 func (*ListValuationStatusesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{54}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListValuationStatusesResponse) GetStatuses() []*ValuationStatus {
@@ -4959,7 +5063,7 @@ type ListPriceChecksRequest struct {
 
 func (x *ListPriceChecksRequest) Reset() {
 	*x = ListPriceChecksRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[55]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4971,7 +5075,7 @@ func (x *ListPriceChecksRequest) String() string {
 func (*ListPriceChecksRequest) ProtoMessage() {}
 
 func (x *ListPriceChecksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[55]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4984,7 +5088,7 @@ func (x *ListPriceChecksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPriceChecksRequest.ProtoReflect.Descriptor instead.
 func (*ListPriceChecksRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{55}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListPriceChecksRequest) GetStatus() PriceCheckStatus {
@@ -5014,7 +5118,7 @@ type ListPriceChecksResponse struct {
 
 func (x *ListPriceChecksResponse) Reset() {
 	*x = ListPriceChecksResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[56]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5026,7 +5130,7 @@ func (x *ListPriceChecksResponse) String() string {
 func (*ListPriceChecksResponse) ProtoMessage() {}
 
 func (x *ListPriceChecksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[56]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5039,7 +5143,7 @@ func (x *ListPriceChecksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPriceChecksResponse.ProtoReflect.Descriptor instead.
 func (*ListPriceChecksResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{56}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ListPriceChecksResponse) GetThreshold() string {
@@ -5069,7 +5173,7 @@ type GetAllocationRequest struct {
 
 func (x *GetAllocationRequest) Reset() {
 	*x = GetAllocationRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[57]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5081,7 +5185,7 @@ func (x *GetAllocationRequest) String() string {
 func (*GetAllocationRequest) ProtoMessage() {}
 
 func (x *GetAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[57]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5094,7 +5198,7 @@ func (x *GetAllocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllocationRequest.ProtoReflect.Descriptor instead.
 func (*GetAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{57}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetAllocationRequest) GetDate() string {
@@ -5135,7 +5239,7 @@ type GetAllocationResponse struct {
 
 func (x *GetAllocationResponse) Reset() {
 	*x = GetAllocationResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[58]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5147,7 +5251,7 @@ func (x *GetAllocationResponse) String() string {
 func (*GetAllocationResponse) ProtoMessage() {}
 
 func (x *GetAllocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[58]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5160,7 +5264,7 @@ func (x *GetAllocationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllocationResponse.ProtoReflect.Descriptor instead.
 func (*GetAllocationResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{58}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetAllocationResponse) GetDate() string {
@@ -5232,7 +5336,7 @@ type PerformanceDay struct {
 
 func (x *PerformanceDay) Reset() {
 	*x = PerformanceDay{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[59]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5244,7 +5348,7 @@ func (x *PerformanceDay) String() string {
 func (*PerformanceDay) ProtoMessage() {}
 
 func (x *PerformanceDay) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[59]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5257,7 +5361,7 @@ func (x *PerformanceDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PerformanceDay.ProtoReflect.Descriptor instead.
 func (*PerformanceDay) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{59}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PerformanceDay) GetDate() string {
@@ -5332,7 +5436,7 @@ type Transfer struct {
 
 func (x *Transfer) Reset() {
 	*x = Transfer{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[60]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5344,7 +5448,7 @@ func (x *Transfer) String() string {
 func (*Transfer) ProtoMessage() {}
 
 func (x *Transfer) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[60]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5357,7 +5461,7 @@ func (x *Transfer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Transfer.ProtoReflect.Descriptor instead.
 func (*Transfer) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{60}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *Transfer) GetWithdrawalAccountId() string {
@@ -5431,7 +5535,7 @@ type ListTransfersRequest struct {
 
 func (x *ListTransfersRequest) Reset() {
 	*x = ListTransfersRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[61]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5443,7 +5547,7 @@ func (x *ListTransfersRequest) String() string {
 func (*ListTransfersRequest) ProtoMessage() {}
 
 func (x *ListTransfersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[61]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5456,7 +5560,7 @@ func (x *ListTransfersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransfersRequest.ProtoReflect.Descriptor instead.
 func (*ListTransfersRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{61}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{62}
 }
 
 type ListTransfersResponse struct {
@@ -5477,7 +5581,7 @@ type ListTransfersResponse struct {
 
 func (x *ListTransfersResponse) Reset() {
 	*x = ListTransfersResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[62]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5489,7 +5593,7 @@ func (x *ListTransfersResponse) String() string {
 func (*ListTransfersResponse) ProtoMessage() {}
 
 func (x *ListTransfersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[62]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5502,7 +5606,7 @@ func (x *ListTransfersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransfersResponse.ProtoReflect.Descriptor instead.
 func (*ListTransfersResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{62}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListTransfersResponse) GetSuggested() []*Transfer {
@@ -5555,7 +5659,7 @@ type GetPerformanceRequest struct {
 
 func (x *GetPerformanceRequest) Reset() {
 	*x = GetPerformanceRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[63]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5567,7 +5671,7 @@ func (x *GetPerformanceRequest) String() string {
 func (*GetPerformanceRequest) ProtoMessage() {}
 
 func (x *GetPerformanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[63]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5580,7 +5684,7 @@ func (x *GetPerformanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPerformanceRequest.ProtoReflect.Descriptor instead.
 func (*GetPerformanceRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{63}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetPerformanceRequest) GetFrom() string {
@@ -5640,7 +5744,7 @@ type GetPerformanceResponse struct {
 
 func (x *GetPerformanceResponse) Reset() {
 	*x = GetPerformanceResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[64]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5652,7 +5756,7 @@ func (x *GetPerformanceResponse) String() string {
 func (*GetPerformanceResponse) ProtoMessage() {}
 
 func (x *GetPerformanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[64]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5665,7 +5769,7 @@ func (x *GetPerformanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPerformanceResponse.ProtoReflect.Descriptor instead.
 func (*GetPerformanceResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{64}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetPerformanceResponse) GetFrom() string {
@@ -5751,7 +5855,7 @@ type ValueChange struct {
 
 func (x *ValueChange) Reset() {
 	*x = ValueChange{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[65]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5763,7 +5867,7 @@ func (x *ValueChange) String() string {
 func (*ValueChange) ProtoMessage() {}
 
 func (x *ValueChange) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[65]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5776,7 +5880,7 @@ func (x *ValueChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValueChange.ProtoReflect.Descriptor instead.
 func (*ValueChange) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{65}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ValueChange) GetStartReporting() *Money {
@@ -5820,7 +5924,7 @@ type GetPeriodChangeRequest struct {
 
 func (x *GetPeriodChangeRequest) Reset() {
 	*x = GetPeriodChangeRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[66]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5832,7 +5936,7 @@ func (x *GetPeriodChangeRequest) String() string {
 func (*GetPeriodChangeRequest) ProtoMessage() {}
 
 func (x *GetPeriodChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[66]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5845,7 +5949,7 @@ func (x *GetPeriodChangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPeriodChangeRequest.ProtoReflect.Descriptor instead.
 func (*GetPeriodChangeRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{66}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetPeriodChangeRequest) GetFrom() string {
@@ -5897,7 +6001,7 @@ type GetPeriodChangeResponse struct {
 
 func (x *GetPeriodChangeResponse) Reset() {
 	*x = GetPeriodChangeResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[67]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5909,7 +6013,7 @@ func (x *GetPeriodChangeResponse) String() string {
 func (*GetPeriodChangeResponse) ProtoMessage() {}
 
 func (x *GetPeriodChangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[67]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5922,7 +6026,7 @@ func (x *GetPeriodChangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPeriodChangeResponse.ProtoReflect.Descriptor instead.
 func (*GetPeriodChangeResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{67}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GetPeriodChangeResponse) GetFrom() string {
@@ -6031,7 +6135,7 @@ type ModelTarget struct {
 
 func (x *ModelTarget) Reset() {
 	*x = ModelTarget{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[68]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6043,7 +6147,7 @@ func (x *ModelTarget) String() string {
 func (*ModelTarget) ProtoMessage() {}
 
 func (x *ModelTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[68]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6056,7 +6160,7 @@ func (x *ModelTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelTarget.ProtoReflect.Descriptor instead.
 func (*ModelTarget) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{68}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ModelTarget) GetKind() ModelTargetKind {
@@ -6112,7 +6216,7 @@ type Drawdown struct {
 
 func (x *Drawdown) Reset() {
 	*x = Drawdown{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[69]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6124,7 +6228,7 @@ func (x *Drawdown) String() string {
 func (*Drawdown) ProtoMessage() {}
 
 func (x *Drawdown) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[69]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6137,7 +6241,7 @@ func (x *Drawdown) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Drawdown.ProtoReflect.Descriptor instead.
 func (*Drawdown) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{69}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *Drawdown) GetPeakDate() string {
@@ -6193,7 +6297,7 @@ type ModelTargetHistory struct {
 
 func (x *ModelTargetHistory) Reset() {
 	*x = ModelTargetHistory{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[70]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6205,7 +6309,7 @@ func (x *ModelTargetHistory) String() string {
 func (*ModelTargetHistory) ProtoMessage() {}
 
 func (x *ModelTargetHistory) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[70]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6218,7 +6322,7 @@ func (x *ModelTargetHistory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelTargetHistory.ProtoReflect.Descriptor instead.
 func (*ModelTargetHistory) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{70}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ModelTargetHistory) GetTarget() *ModelTarget {
@@ -6270,7 +6374,7 @@ type BacktestDay struct {
 
 func (x *BacktestDay) Reset() {
 	*x = BacktestDay{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[71]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6282,7 +6386,7 @@ func (x *BacktestDay) String() string {
 func (*BacktestDay) ProtoMessage() {}
 
 func (x *BacktestDay) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[71]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6295,7 +6399,7 @@ func (x *BacktestDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BacktestDay.ProtoReflect.Descriptor instead.
 func (*BacktestDay) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{71}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *BacktestDay) GetDate() string {
@@ -6328,7 +6432,7 @@ type GetModelPortfolioRequest struct {
 
 func (x *GetModelPortfolioRequest) Reset() {
 	*x = GetModelPortfolioRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[72]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6340,7 +6444,7 @@ func (x *GetModelPortfolioRequest) String() string {
 func (*GetModelPortfolioRequest) ProtoMessage() {}
 
 func (x *GetModelPortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[72]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6353,7 +6457,7 @@ func (x *GetModelPortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetModelPortfolioRequest.ProtoReflect.Descriptor instead.
 func (*GetModelPortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{72}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetModelPortfolioRequest) GetFrom() string {
@@ -6398,7 +6502,7 @@ type GetModelPortfolioResponse struct {
 
 func (x *GetModelPortfolioResponse) Reset() {
 	*x = GetModelPortfolioResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[73]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6410,7 +6514,7 @@ func (x *GetModelPortfolioResponse) String() string {
 func (*GetModelPortfolioResponse) ProtoMessage() {}
 
 func (x *GetModelPortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[73]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6423,7 +6527,7 @@ func (x *GetModelPortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetModelPortfolioResponse.ProtoReflect.Descriptor instead.
 func (*GetModelPortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{73}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetModelPortfolioResponse) GetFrom() string {
@@ -6498,7 +6602,7 @@ type ListPluginsRequest struct {
 
 func (x *ListPluginsRequest) Reset() {
 	*x = ListPluginsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[74]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6510,7 +6614,7 @@ func (x *ListPluginsRequest) String() string {
 func (*ListPluginsRequest) ProtoMessage() {}
 
 func (x *ListPluginsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[74]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6523,7 +6627,7 @@ func (x *ListPluginsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPluginsRequest.ProtoReflect.Descriptor instead.
 func (*ListPluginsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{74}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{75}
 }
 
 // ListPluginsResponse lists the installed plugin instances.
@@ -6536,7 +6640,7 @@ type ListPluginsResponse struct {
 
 func (x *ListPluginsResponse) Reset() {
 	*x = ListPluginsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[75]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6548,7 +6652,7 @@ func (x *ListPluginsResponse) String() string {
 func (*ListPluginsResponse) ProtoMessage() {}
 
 func (x *ListPluginsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[75]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6561,7 +6665,7 @@ func (x *ListPluginsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPluginsResponse.ProtoReflect.Descriptor instead.
 func (*ListPluginsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{75}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ListPluginsResponse) GetPlugins() []*Plugin {
@@ -6648,7 +6752,7 @@ type Plugin struct {
 
 func (x *Plugin) Reset() {
 	*x = Plugin{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[76]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6660,7 +6764,7 @@ func (x *Plugin) String() string {
 func (*Plugin) ProtoMessage() {}
 
 func (x *Plugin) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[76]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6673,7 +6777,7 @@ func (x *Plugin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Plugin.ProtoReflect.Descriptor instead.
 func (*Plugin) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{76}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *Plugin) GetInstance() string {
@@ -6854,7 +6958,7 @@ type AttentionItemChange struct {
 
 func (x *AttentionItemChange) Reset() {
 	*x = AttentionItemChange{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[77]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6866,7 +6970,7 @@ func (x *AttentionItemChange) String() string {
 func (*AttentionItemChange) ProtoMessage() {}
 
 func (x *AttentionItemChange) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[77]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6879,7 +6983,7 @@ func (x *AttentionItemChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttentionItemChange.ProtoReflect.Descriptor instead.
 func (*AttentionItemChange) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{77}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *AttentionItemChange) GetSeq() int32 {
@@ -6957,14 +7061,18 @@ type AttentionItem struct {
 	// account_id names the withdrawal's. Such an item is listed only to a
 	// caller who may view each of them (D-163); filtering by account_id
 	// matches any of them.
-	AccountIds    []string `protobuf:"bytes,12,rep,name=account_ids,json=accountIds,proto3" json:"account_ids,omitempty"`
+	AccountIds []string `protobuf:"bytes,12,rep,name=account_ids,json=accountIds,proto3" json:"account_ids,omitempty"`
+	// Whether nothing is wrong yet: the data it misses is still loading, and
+	// the item clears by itself once that is done, or changes when it isn't
+	// loading any more and still missing.
+	Loading       bool `protobuf:"varint,13,opt,name=loading,proto3" json:"loading,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AttentionItem) Reset() {
 	*x = AttentionItem{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[78]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6976,7 +7084,7 @@ func (x *AttentionItem) String() string {
 func (*AttentionItem) ProtoMessage() {}
 
 func (x *AttentionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[78]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6989,7 +7097,7 @@ func (x *AttentionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttentionItem.ProtoReflect.Descriptor instead.
 func (*AttentionItem) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{78}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *AttentionItem) GetId() int64 {
@@ -7076,6 +7184,13 @@ func (x *AttentionItem) GetAccountIds() []string {
 	return nil
 }
 
+func (x *AttentionItem) GetLoading() bool {
+	if x != nil {
+		return x.Loading
+	}
+	return false
+}
+
 type ListAttentionItemsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Only the items in this view; unspecified for every item.
@@ -7093,7 +7208,7 @@ type ListAttentionItemsRequest struct {
 
 func (x *ListAttentionItemsRequest) Reset() {
 	*x = ListAttentionItemsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[79]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7105,7 +7220,7 @@ func (x *ListAttentionItemsRequest) String() string {
 func (*ListAttentionItemsRequest) ProtoMessage() {}
 
 func (x *ListAttentionItemsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[79]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7118,7 +7233,7 @@ func (x *ListAttentionItemsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAttentionItemsRequest.ProtoReflect.Descriptor instead.
 func (*ListAttentionItemsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{79}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListAttentionItemsRequest) GetView() AttentionView {
@@ -7165,7 +7280,7 @@ type ListAttentionItemsResponse struct {
 
 func (x *ListAttentionItemsResponse) Reset() {
 	*x = ListAttentionItemsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[80]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7177,7 +7292,7 @@ func (x *ListAttentionItemsResponse) String() string {
 func (*ListAttentionItemsResponse) ProtoMessage() {}
 
 func (x *ListAttentionItemsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[80]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7190,7 +7305,7 @@ func (x *ListAttentionItemsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAttentionItemsResponse.ProtoReflect.Descriptor instead.
 func (*ListAttentionItemsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{80}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ListAttentionItemsResponse) GetItems() []*AttentionItem {
@@ -7260,7 +7375,7 @@ type ActivityBatch struct {
 
 func (x *ActivityBatch) Reset() {
 	*x = ActivityBatch{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[81]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7272,7 +7387,7 @@ func (x *ActivityBatch) String() string {
 func (*ActivityBatch) ProtoMessage() {}
 
 func (x *ActivityBatch) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[81]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7285,7 +7400,7 @@ func (x *ActivityBatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityBatch.ProtoReflect.Descriptor instead.
 func (*ActivityBatch) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{81}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ActivityBatch) GetBatchId() string {
@@ -7389,7 +7504,7 @@ type BatchAccount struct {
 
 func (x *BatchAccount) Reset() {
 	*x = BatchAccount{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[82]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7401,7 +7516,7 @@ func (x *BatchAccount) String() string {
 func (*BatchAccount) ProtoMessage() {}
 
 func (x *BatchAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[82]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7414,7 +7529,7 @@ func (x *BatchAccount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAccount.ProtoReflect.Descriptor instead.
 func (*BatchAccount) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{82}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *BatchAccount) GetAccountId() string {
@@ -7477,7 +7592,7 @@ type ActivityChange struct {
 
 func (x *ActivityChange) Reset() {
 	*x = ActivityChange{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[83]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7489,7 +7604,7 @@ func (x *ActivityChange) String() string {
 func (*ActivityChange) ProtoMessage() {}
 
 func (x *ActivityChange) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[83]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7502,7 +7617,7 @@ func (x *ActivityChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityChange.ProtoReflect.Descriptor instead.
 func (*ActivityChange) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{83}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ActivityChange) GetAccountId() string {
@@ -7590,7 +7705,7 @@ type Activity struct {
 
 func (x *Activity) Reset() {
 	*x = Activity{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[84]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7602,7 +7717,7 @@ func (x *Activity) String() string {
 func (*Activity) ProtoMessage() {}
 
 func (x *Activity) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[84]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7615,7 +7730,7 @@ func (x *Activity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Activity.ProtoReflect.Descriptor instead.
 func (*Activity) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{84}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *Activity) GetKind() ActivityKind {
@@ -7672,7 +7787,7 @@ type ListActivityRequest struct {
 
 func (x *ListActivityRequest) Reset() {
 	*x = ListActivityRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[85]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7684,7 +7799,7 @@ func (x *ListActivityRequest) String() string {
 func (*ListActivityRequest) ProtoMessage() {}
 
 func (x *ListActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[85]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7697,7 +7812,7 @@ func (x *ListActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivityRequest.ProtoReflect.Descriptor instead.
 func (*ListActivityRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{85}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ListActivityRequest) GetPageSize() int32 {
@@ -7727,7 +7842,7 @@ type ListActivityResponse struct {
 
 func (x *ListActivityResponse) Reset() {
 	*x = ListActivityResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[86]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7739,7 +7854,7 @@ func (x *ListActivityResponse) String() string {
 func (*ListActivityResponse) ProtoMessage() {}
 
 func (x *ListActivityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[86]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7752,7 +7867,7 @@ func (x *ListActivityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivityResponse.ProtoReflect.Descriptor instead.
 func (*ListActivityResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{86}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ListActivityResponse) GetActivities() []*Activity {
@@ -7801,7 +7916,7 @@ type SyncAttempt struct {
 
 func (x *SyncAttempt) Reset() {
 	*x = SyncAttempt{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[87]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7813,7 +7928,7 @@ func (x *SyncAttempt) String() string {
 func (*SyncAttempt) ProtoMessage() {}
 
 func (x *SyncAttempt) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[87]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7826,7 +7941,7 @@ func (x *SyncAttempt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncAttempt.ProtoReflect.Descriptor instead.
 func (*SyncAttempt) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{87}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *SyncAttempt) GetConnectorInstance() string {
@@ -7936,7 +8051,7 @@ type SyncStatus struct {
 
 func (x *SyncStatus) Reset() {
 	*x = SyncStatus{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[88]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7948,7 +8063,7 @@ func (x *SyncStatus) String() string {
 func (*SyncStatus) ProtoMessage() {}
 
 func (x *SyncStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[88]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7961,7 +8076,7 @@ func (x *SyncStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncStatus.ProtoReflect.Descriptor instead.
 func (*SyncStatus) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{88}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *SyncStatus) GetConnectorInstance() string {
@@ -8059,7 +8174,7 @@ type MissingPrices struct {
 
 func (x *MissingPrices) Reset() {
 	*x = MissingPrices{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8071,7 +8186,7 @@ func (x *MissingPrices) String() string {
 func (*MissingPrices) ProtoMessage() {}
 
 func (x *MissingPrices) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8084,7 +8199,7 @@ func (x *MissingPrices) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MissingPrices.ProtoReflect.Descriptor instead.
 func (*MissingPrices) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{89}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *MissingPrices) GetKind() MissingPricesKind {
@@ -8123,7 +8238,7 @@ type ListSyncStatusesRequest struct {
 
 func (x *ListSyncStatusesRequest) Reset() {
 	*x = ListSyncStatusesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8135,7 +8250,7 @@ func (x *ListSyncStatusesRequest) String() string {
 func (*ListSyncStatusesRequest) ProtoMessage() {}
 
 func (x *ListSyncStatusesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8148,7 +8263,7 @@ func (x *ListSyncStatusesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncStatusesRequest.ProtoReflect.Descriptor instead.
 func (*ListSyncStatusesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{90}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{91}
 }
 
 type ListSyncStatusesResponse struct {
@@ -8160,7 +8275,7 @@ type ListSyncStatusesResponse struct {
 
 func (x *ListSyncStatusesResponse) Reset() {
 	*x = ListSyncStatusesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8172,7 +8287,7 @@ func (x *ListSyncStatusesResponse) String() string {
 func (*ListSyncStatusesResponse) ProtoMessage() {}
 
 func (x *ListSyncStatusesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8185,7 +8300,7 @@ func (x *ListSyncStatusesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncStatusesResponse.ProtoReflect.Descriptor instead.
 func (*ListSyncStatusesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{91}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListSyncStatusesResponse) GetStatuses() []*SyncStatus {
@@ -8208,7 +8323,7 @@ type ListSyncAttemptsRequest struct {
 
 func (x *ListSyncAttemptsRequest) Reset() {
 	*x = ListSyncAttemptsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8220,7 +8335,7 @@ func (x *ListSyncAttemptsRequest) String() string {
 func (*ListSyncAttemptsRequest) ProtoMessage() {}
 
 func (x *ListSyncAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8233,7 +8348,7 @@ func (x *ListSyncAttemptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*ListSyncAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{92}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ListSyncAttemptsRequest) GetConnectorInstance() string {
@@ -8271,7 +8386,7 @@ type ListSyncAttemptsResponse struct {
 
 func (x *ListSyncAttemptsResponse) Reset() {
 	*x = ListSyncAttemptsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8283,7 +8398,7 @@ func (x *ListSyncAttemptsResponse) String() string {
 func (*ListSyncAttemptsResponse) ProtoMessage() {}
 
 func (x *ListSyncAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8296,7 +8411,7 @@ func (x *ListSyncAttemptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*ListSyncAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{93}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ListSyncAttemptsResponse) GetStatus() *SyncStatus {
@@ -8343,7 +8458,7 @@ type InstrumentPrice struct {
 
 func (x *InstrumentPrice) Reset() {
 	*x = InstrumentPrice{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8355,7 +8470,7 @@ func (x *InstrumentPrice) String() string {
 func (*InstrumentPrice) ProtoMessage() {}
 
 func (x *InstrumentPrice) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8368,7 +8483,7 @@ func (x *InstrumentPrice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentPrice.ProtoReflect.Descriptor instead.
 func (*InstrumentPrice) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{94}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *InstrumentPrice) GetInstrument() *Instrument {
@@ -8427,7 +8542,7 @@ type InstrumentListing struct {
 
 func (x *InstrumentListing) Reset() {
 	*x = InstrumentListing{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8439,7 +8554,7 @@ func (x *InstrumentListing) String() string {
 func (*InstrumentListing) ProtoMessage() {}
 
 func (x *InstrumentListing) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8452,7 +8567,7 @@ func (x *InstrumentListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentListing.ProtoReflect.Descriptor instead.
 func (*InstrumentListing) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{95}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *InstrumentListing) GetInstrument() *Instrument {
@@ -8495,7 +8610,7 @@ type InstrumentExemptionClass struct {
 
 func (x *InstrumentExemptionClass) Reset() {
 	*x = InstrumentExemptionClass{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8507,7 +8622,7 @@ func (x *InstrumentExemptionClass) String() string {
 func (*InstrumentExemptionClass) ProtoMessage() {}
 
 func (x *InstrumentExemptionClass) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8520,7 +8635,7 @@ func (x *InstrumentExemptionClass) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentExemptionClass.ProtoReflect.Descriptor instead.
 func (*InstrumentExemptionClass) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{96}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *InstrumentExemptionClass) GetWrapper() string {
@@ -8576,7 +8691,7 @@ type InstrumentDetail struct {
 
 func (x *InstrumentDetail) Reset() {
 	*x = InstrumentDetail{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8588,7 +8703,7 @@ func (x *InstrumentDetail) String() string {
 func (*InstrumentDetail) ProtoMessage() {}
 
 func (x *InstrumentDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8601,7 +8716,7 @@ func (x *InstrumentDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentDetail.ProtoReflect.Descriptor instead.
 func (*InstrumentDetail) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{97}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *InstrumentDetail) GetIsin() string {
@@ -8686,7 +8801,7 @@ type BondSeriesTerms struct {
 
 func (x *BondSeriesTerms) Reset() {
 	*x = BondSeriesTerms{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8698,7 +8813,7 @@ func (x *BondSeriesTerms) String() string {
 func (*BondSeriesTerms) ProtoMessage() {}
 
 func (x *BondSeriesTerms) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8711,7 +8826,7 @@ func (x *BondSeriesTerms) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BondSeriesTerms.ProtoReflect.Descriptor instead.
 func (*BondSeriesTerms) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{98}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *BondSeriesTerms) GetSeries() string {
@@ -8788,7 +8903,7 @@ type BondTermsAttribution struct {
 
 func (x *BondTermsAttribution) Reset() {
 	*x = BondTermsAttribution{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8800,7 +8915,7 @@ func (x *BondTermsAttribution) String() string {
 func (*BondTermsAttribution) ProtoMessage() {}
 
 func (x *BondTermsAttribution) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8813,7 +8928,7 @@ func (x *BondTermsAttribution) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BondTermsAttribution.ProtoReflect.Descriptor instead.
 func (*BondTermsAttribution) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{99}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *BondTermsAttribution) GetPublisher() string {
@@ -8874,7 +8989,7 @@ type GetInstrumentRequest struct {
 
 func (x *GetInstrumentRequest) Reset() {
 	*x = GetInstrumentRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8886,7 +9001,7 @@ func (x *GetInstrumentRequest) String() string {
 func (*GetInstrumentRequest) ProtoMessage() {}
 
 func (x *GetInstrumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8899,7 +9014,7 @@ func (x *GetInstrumentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstrumentRequest.ProtoReflect.Descriptor instead.
 func (*GetInstrumentRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{100}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *GetInstrumentRequest) GetIsin() string {
@@ -8918,7 +9033,7 @@ type GetInstrumentResponse struct {
 
 func (x *GetInstrumentResponse) Reset() {
 	*x = GetInstrumentResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8930,7 +9045,7 @@ func (x *GetInstrumentResponse) String() string {
 func (*GetInstrumentResponse) ProtoMessage() {}
 
 func (x *GetInstrumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8943,7 +9058,7 @@ func (x *GetInstrumentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstrumentResponse.ProtoReflect.Descriptor instead.
 func (*GetInstrumentResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{101}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *GetInstrumentResponse) GetInstrument() *InstrumentDetail {
@@ -8965,7 +9080,7 @@ type ListInstrumentPricesRequest struct {
 
 func (x *ListInstrumentPricesRequest) Reset() {
 	*x = ListInstrumentPricesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8977,7 +9092,7 @@ func (x *ListInstrumentPricesRequest) String() string {
 func (*ListInstrumentPricesRequest) ProtoMessage() {}
 
 func (x *ListInstrumentPricesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8990,7 +9105,7 @@ func (x *ListInstrumentPricesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentPricesRequest.ProtoReflect.Descriptor instead.
 func (*ListInstrumentPricesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{102}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ListInstrumentPricesRequest) GetIsin() string {
@@ -9025,7 +9140,7 @@ type ListInstrumentPricesResponse struct {
 
 func (x *ListInstrumentPricesResponse) Reset() {
 	*x = ListInstrumentPricesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9037,7 +9152,7 @@ func (x *ListInstrumentPricesResponse) String() string {
 func (*ListInstrumentPricesResponse) ProtoMessage() {}
 
 func (x *ListInstrumentPricesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9050,7 +9165,7 @@ func (x *ListInstrumentPricesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentPricesResponse.ProtoReflect.Descriptor instead.
 func (*ListInstrumentPricesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{103}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ListInstrumentPricesResponse) GetIsin() string {
@@ -9083,7 +9198,7 @@ type GetMarketQuoteRequest struct {
 
 func (x *GetMarketQuoteRequest) Reset() {
 	*x = GetMarketQuoteRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9095,7 +9210,7 @@ func (x *GetMarketQuoteRequest) String() string {
 func (*GetMarketQuoteRequest) ProtoMessage() {}
 
 func (x *GetMarketQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9108,7 +9223,7 @@ func (x *GetMarketQuoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketQuoteRequest.ProtoReflect.Descriptor instead.
 func (*GetMarketQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{104}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *GetMarketQuoteRequest) GetQuery() string {
@@ -9148,7 +9263,7 @@ type MarketQuoteListing struct {
 
 func (x *MarketQuoteListing) Reset() {
 	*x = MarketQuoteListing{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9160,7 +9275,7 @@ func (x *MarketQuoteListing) String() string {
 func (*MarketQuoteListing) ProtoMessage() {}
 
 func (x *MarketQuoteListing) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9173,7 +9288,7 @@ func (x *MarketQuoteListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketQuoteListing.ProtoReflect.Descriptor instead.
 func (*MarketQuoteListing) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{105}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *MarketQuoteListing) GetInstrument() *Instrument {
@@ -9218,7 +9333,7 @@ type MarketQuote struct {
 
 func (x *MarketQuote) Reset() {
 	*x = MarketQuote{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9230,7 +9345,7 @@ func (x *MarketQuote) String() string {
 func (*MarketQuote) ProtoMessage() {}
 
 func (x *MarketQuote) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9243,7 +9358,7 @@ func (x *MarketQuote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketQuote.ProtoReflect.Descriptor instead.
 func (*MarketQuote) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{106}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *MarketQuote) GetListing() *MarketQuoteListing {
@@ -9299,7 +9414,7 @@ type MarketQuotePoint struct {
 
 func (x *MarketQuotePoint) Reset() {
 	*x = MarketQuotePoint{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9311,7 +9426,7 @@ func (x *MarketQuotePoint) String() string {
 func (*MarketQuotePoint) ProtoMessage() {}
 
 func (x *MarketQuotePoint) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9324,7 +9439,7 @@ func (x *MarketQuotePoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketQuotePoint.ProtoReflect.Descriptor instead.
 func (*MarketQuotePoint) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{107}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *MarketQuotePoint) GetDate() string {
@@ -9357,7 +9472,7 @@ type GetMarketQuoteResponse struct {
 
 func (x *GetMarketQuoteResponse) Reset() {
 	*x = GetMarketQuoteResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9369,7 +9484,7 @@ func (x *GetMarketQuoteResponse) String() string {
 func (*GetMarketQuoteResponse) ProtoMessage() {}
 
 func (x *GetMarketQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9382,7 +9497,7 @@ func (x *GetMarketQuoteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketQuoteResponse.ProtoReflect.Descriptor instead.
 func (*GetMarketQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{108}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *GetMarketQuoteResponse) GetQuote() *MarketQuote {
@@ -9428,7 +9543,7 @@ type InstrumentHolding struct {
 
 func (x *InstrumentHolding) Reset() {
 	*x = InstrumentHolding{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9440,7 +9555,7 @@ func (x *InstrumentHolding) String() string {
 func (*InstrumentHolding) ProtoMessage() {}
 
 func (x *InstrumentHolding) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9453,7 +9568,7 @@ func (x *InstrumentHolding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentHolding.ProtoReflect.Descriptor instead.
 func (*InstrumentHolding) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{109}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *InstrumentHolding) GetAccountId() string {
@@ -9495,7 +9610,7 @@ type ListInstrumentHoldingsRequest struct {
 
 func (x *ListInstrumentHoldingsRequest) Reset() {
 	*x = ListInstrumentHoldingsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9507,7 +9622,7 @@ func (x *ListInstrumentHoldingsRequest) String() string {
 func (*ListInstrumentHoldingsRequest) ProtoMessage() {}
 
 func (x *ListInstrumentHoldingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9520,7 +9635,7 @@ func (x *ListInstrumentHoldingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentHoldingsRequest.ProtoReflect.Descriptor instead.
 func (*ListInstrumentHoldingsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{110}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListInstrumentHoldingsRequest) GetIsin() string {
@@ -9549,7 +9664,7 @@ type ListInstrumentHoldingsResponse struct {
 
 func (x *ListInstrumentHoldingsResponse) Reset() {
 	*x = ListInstrumentHoldingsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9561,7 +9676,7 @@ func (x *ListInstrumentHoldingsResponse) String() string {
 func (*ListInstrumentHoldingsResponse) ProtoMessage() {}
 
 func (x *ListInstrumentHoldingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9574,7 +9689,7 @@ func (x *ListInstrumentHoldingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentHoldingsResponse.ProtoReflect.Descriptor instead.
 func (*ListInstrumentHoldingsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{111}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ListInstrumentHoldingsResponse) GetIsin() string {
@@ -9611,7 +9726,7 @@ type ListInstrumentTransactionsRequest struct {
 
 func (x *ListInstrumentTransactionsRequest) Reset() {
 	*x = ListInstrumentTransactionsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9623,7 +9738,7 @@ func (x *ListInstrumentTransactionsRequest) String() string {
 func (*ListInstrumentTransactionsRequest) ProtoMessage() {}
 
 func (x *ListInstrumentTransactionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9636,7 +9751,7 @@ func (x *ListInstrumentTransactionsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListInstrumentTransactionsRequest.ProtoReflect.Descriptor instead.
 func (*ListInstrumentTransactionsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{112}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListInstrumentTransactionsRequest) GetIsin() string {
@@ -9672,7 +9787,7 @@ type ListInstrumentTransactionsResponse struct {
 
 func (x *ListInstrumentTransactionsResponse) Reset() {
 	*x = ListInstrumentTransactionsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[113]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9684,7 +9799,7 @@ func (x *ListInstrumentTransactionsResponse) String() string {
 func (*ListInstrumentTransactionsResponse) ProtoMessage() {}
 
 func (x *ListInstrumentTransactionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[113]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9697,7 +9812,7 @@ func (x *ListInstrumentTransactionsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListInstrumentTransactionsResponse.ProtoReflect.Descriptor instead.
 func (*ListInstrumentTransactionsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{113}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *ListInstrumentTransactionsResponse) GetTransactions() []*Transaction {
@@ -9863,13 +9978,23 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x0ecash_reporting\x18\x06 \x01(\v2\x18.openfief.views.v1.MoneyR\rcashReporting\x12)\n" +
 	"\x10cash_unconverted\x18\a \x01(\bR\x0fcashUnconverted\x12J\n" +
 	"\x14net_offset_reporting\x18\b \x01(\v2\x18.openfief.views.v1.MoneyR\x12netOffsetReporting\x12Z\n" +
-	"\x1cliquidation_offset_reporting\x18\t \x01(\v2\x18.openfief.views.v1.MoneyR\x1aliquidationOffsetReporting\"\x8b\x01\n" +
+	"\x1cliquidation_offset_reporting\x18\t \x01(\v2\x18.openfief.views.v1.MoneyR\x1aliquidationOffsetReporting\"\xd3\x01\n" +
 	"\x0fValuationStatus\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12%\n" +
 	"\x0evalued_through\x18\x02 \x01(\tR\rvaluedThrough\x12\x18\n" +
 	"\apending\x18\x03 \x01(\bR\apending\x12\x18\n" +
-	"\arunning\x18\x04 \x01(\bR\arunning\"\xea\x03\n" +
+	"\arunning\x18\x04 \x01(\bR\arunning\x12F\n" +
+	"\x0emissing_inputs\x18\x05 \x03(\v2\x1f.openfief.views.v1.MissingInputR\rmissingInputs\"\xbf\x01\n" +
+	"\fMissingInput\x12=\n" +
+	"\n" +
+	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
+	"instrument\x12\x12\n" +
+	"\x04date\x18\x02 \x01(\tR\x04date\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\x12\x14\n" +
+	"\x05index\x18\x04 \x01(\tR\x05index\x12\x14\n" +
+	"\x05month\x18\x05 \x01(\tR\x05month\x12\x18\n" +
+	"\aloading\x18\x06 \x01(\bR\aloading\"\xea\x03\n" +
 	"\n" +
 	"PriceCheck\x12\x12\n" +
 	"\x04date\x18\x01 \x01(\tR\x04date\x12=\n" +
@@ -10162,7 +10287,7 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x05state\x18\x02 \x01(\x0e2%.openfief.views.v1.AttentionItemStateR\x05state\x12>\n" +
 	"\x06reason\x18\x03 \x01(\x0e2&.openfief.views.v1.AttentionItemReasonR\x06reason\x12\x16\n" +
 	"\x06detail\x18\x04 \x01(\tR\x06detail\x12\x0e\n" +
-	"\x02at\x18\x05 \x01(\tR\x02at\"\xcb\x03\n" +
+	"\x02at\x18\x05 \x01(\tR\x02at\"\xe5\x03\n" +
 	"\rAttentionItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x18\n" +
@@ -10178,7 +10303,8 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	" \x01(\tR\x04isin\x12-\n" +
 	"\x12connector_instance\x18\v \x01(\tR\x11connectorInstance\x12\x1f\n" +
 	"\vaccount_ids\x18\f \x03(\tR\n" +
-	"accountIds\"\xb3\x01\n" +
+	"accountIds\x12\x18\n" +
+	"\aloading\x18\r \x01(\bR\aloading\"\xb3\x01\n" +
 	"\x19ListAttentionItemsRequest\x124\n" +
 	"\x04view\x18\x01 \x01(\x0e2 .openfief.views.v1.AttentionViewR\x04view\x12\x1d\n" +
 	"\n" +
@@ -10577,7 +10703,7 @@ func file_openfief_views_v1_read_service_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_views_v1_read_service_proto_enumTypes = make([]protoimpl.EnumInfo, 20)
-var file_openfief_views_v1_read_service_proto_msgTypes = make([]protoimpl.MessageInfo, 114)
+var file_openfief_views_v1_read_service_proto_msgTypes = make([]protoimpl.MessageInfo, 115)
 var file_openfief_views_v1_read_service_proto_goTypes = []any{
 	(SleeveRole)(0),                            // 0: openfief.views.v1.SleeveRole
 	(BondPayout)(0),                            // 1: openfief.views.v1.BondPayout
@@ -10618,101 +10744,102 @@ var file_openfief_views_v1_read_service_proto_goTypes = []any{
 	(*Valuation)(nil),                          // 36: openfief.views.v1.Valuation
 	(*DateTotal)(nil),                          // 37: openfief.views.v1.DateTotal
 	(*ValuationStatus)(nil),                    // 38: openfief.views.v1.ValuationStatus
-	(*PriceCheck)(nil),                         // 39: openfief.views.v1.PriceCheck
-	(*AllocationGroup)(nil),                    // 40: openfief.views.v1.AllocationGroup
-	(*UnvaluedHolding)(nil),                    // 41: openfief.views.v1.UnvaluedHolding
-	(*ListSleevesRequest)(nil),                 // 42: openfief.views.v1.ListSleevesRequest
-	(*ListSleevesResponse)(nil),                // 43: openfief.views.v1.ListSleevesResponse
-	(*ListSleeveKindsRequest)(nil),             // 44: openfief.views.v1.ListSleeveKindsRequest
-	(*ListSleeveKindsResponse)(nil),            // 45: openfief.views.v1.ListSleeveKindsResponse
-	(*ListConnectorBindingsRequest)(nil),       // 46: openfief.views.v1.ListConnectorBindingsRequest
-	(*ListConnectorBindingsResponse)(nil),      // 47: openfief.views.v1.ListConnectorBindingsResponse
-	(*GetSettingsRequest)(nil),                 // 48: openfief.views.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),                // 49: openfief.views.v1.GetSettingsResponse
-	(*WrapperTerms)(nil),                       // 50: openfief.views.v1.WrapperTerms
-	(*ListYearlyTaxesRequest)(nil),             // 51: openfief.views.v1.ListYearlyTaxesRequest
-	(*ListYearlyTaxesResponse)(nil),            // 52: openfief.views.v1.ListYearlyTaxesResponse
-	(*ListAccountsRequest)(nil),                // 53: openfief.views.v1.ListAccountsRequest
-	(*ListAccountsResponse)(nil),               // 54: openfief.views.v1.ListAccountsResponse
-	(*GetAccountRequest)(nil),                  // 55: openfief.views.v1.GetAccountRequest
-	(*GetAccountResponse)(nil),                 // 56: openfief.views.v1.GetAccountResponse
-	(*ListTransactionsRequest)(nil),            // 57: openfief.views.v1.ListTransactionsRequest
-	(*ListTransactionsResponse)(nil),           // 58: openfief.views.v1.ListTransactionsResponse
-	(*ListHoldingsRequest)(nil),                // 59: openfief.views.v1.ListHoldingsRequest
-	(*ListHoldingsResponse)(nil),               // 60: openfief.views.v1.ListHoldingsResponse
-	(*ListLotsRequest)(nil),                    // 61: openfief.views.v1.ListLotsRequest
-	(*ListLotsResponse)(nil),                   // 62: openfief.views.v1.ListLotsResponse
-	(*ListCashRequest)(nil),                    // 63: openfief.views.v1.ListCashRequest
-	(*ListCashResponse)(nil),                   // 64: openfief.views.v1.ListCashResponse
-	(*ListAssertionChecksRequest)(nil),         // 65: openfief.views.v1.ListAssertionChecksRequest
-	(*ListAssertionChecksResponse)(nil),        // 66: openfief.views.v1.ListAssertionChecksResponse
-	(*ListAccountValuationsRequest)(nil),       // 67: openfief.views.v1.ListAccountValuationsRequest
-	(*ListAccountValuationsResponse)(nil),      // 68: openfief.views.v1.ListAccountValuationsResponse
-	(*GetValuationStatusRequest)(nil),          // 69: openfief.views.v1.GetValuationStatusRequest
-	(*GetValuationStatusResponse)(nil),         // 70: openfief.views.v1.GetValuationStatusResponse
-	(*ListValuationTotalsRequest)(nil),         // 71: openfief.views.v1.ListValuationTotalsRequest
-	(*ListValuationTotalsResponse)(nil),        // 72: openfief.views.v1.ListValuationTotalsResponse
-	(*ListValuationStatusesRequest)(nil),       // 73: openfief.views.v1.ListValuationStatusesRequest
-	(*ListValuationStatusesResponse)(nil),      // 74: openfief.views.v1.ListValuationStatusesResponse
-	(*ListPriceChecksRequest)(nil),             // 75: openfief.views.v1.ListPriceChecksRequest
-	(*ListPriceChecksResponse)(nil),            // 76: openfief.views.v1.ListPriceChecksResponse
-	(*GetAllocationRequest)(nil),               // 77: openfief.views.v1.GetAllocationRequest
-	(*GetAllocationResponse)(nil),              // 78: openfief.views.v1.GetAllocationResponse
-	(*PerformanceDay)(nil),                     // 79: openfief.views.v1.PerformanceDay
-	(*Transfer)(nil),                           // 80: openfief.views.v1.Transfer
-	(*ListTransfersRequest)(nil),               // 81: openfief.views.v1.ListTransfersRequest
-	(*ListTransfersResponse)(nil),              // 82: openfief.views.v1.ListTransfersResponse
-	(*GetPerformanceRequest)(nil),              // 83: openfief.views.v1.GetPerformanceRequest
-	(*GetPerformanceResponse)(nil),             // 84: openfief.views.v1.GetPerformanceResponse
-	(*ValueChange)(nil),                        // 85: openfief.views.v1.ValueChange
-	(*GetPeriodChangeRequest)(nil),             // 86: openfief.views.v1.GetPeriodChangeRequest
-	(*GetPeriodChangeResponse)(nil),            // 87: openfief.views.v1.GetPeriodChangeResponse
-	(*ModelTarget)(nil),                        // 88: openfief.views.v1.ModelTarget
-	(*Drawdown)(nil),                           // 89: openfief.views.v1.Drawdown
-	(*ModelTargetHistory)(nil),                 // 90: openfief.views.v1.ModelTargetHistory
-	(*BacktestDay)(nil),                        // 91: openfief.views.v1.BacktestDay
-	(*GetModelPortfolioRequest)(nil),           // 92: openfief.views.v1.GetModelPortfolioRequest
-	(*GetModelPortfolioResponse)(nil),          // 93: openfief.views.v1.GetModelPortfolioResponse
-	(*ListPluginsRequest)(nil),                 // 94: openfief.views.v1.ListPluginsRequest
-	(*ListPluginsResponse)(nil),                // 95: openfief.views.v1.ListPluginsResponse
-	(*Plugin)(nil),                             // 96: openfief.views.v1.Plugin
-	(*AttentionItemChange)(nil),                // 97: openfief.views.v1.AttentionItemChange
-	(*AttentionItem)(nil),                      // 98: openfief.views.v1.AttentionItem
-	(*ListAttentionItemsRequest)(nil),          // 99: openfief.views.v1.ListAttentionItemsRequest
-	(*ListAttentionItemsResponse)(nil),         // 100: openfief.views.v1.ListAttentionItemsResponse
-	(*ActivityBatch)(nil),                      // 101: openfief.views.v1.ActivityBatch
-	(*BatchAccount)(nil),                       // 102: openfief.views.v1.BatchAccount
-	(*ActivityChange)(nil),                     // 103: openfief.views.v1.ActivityChange
-	(*Activity)(nil),                           // 104: openfief.views.v1.Activity
-	(*ListActivityRequest)(nil),                // 105: openfief.views.v1.ListActivityRequest
-	(*ListActivityResponse)(nil),               // 106: openfief.views.v1.ListActivityResponse
-	(*SyncAttempt)(nil),                        // 107: openfief.views.v1.SyncAttempt
-	(*SyncStatus)(nil),                         // 108: openfief.views.v1.SyncStatus
-	(*MissingPrices)(nil),                      // 109: openfief.views.v1.MissingPrices
-	(*ListSyncStatusesRequest)(nil),            // 110: openfief.views.v1.ListSyncStatusesRequest
-	(*ListSyncStatusesResponse)(nil),           // 111: openfief.views.v1.ListSyncStatusesResponse
-	(*ListSyncAttemptsRequest)(nil),            // 112: openfief.views.v1.ListSyncAttemptsRequest
-	(*ListSyncAttemptsResponse)(nil),           // 113: openfief.views.v1.ListSyncAttemptsResponse
-	(*InstrumentPrice)(nil),                    // 114: openfief.views.v1.InstrumentPrice
-	(*InstrumentListing)(nil),                  // 115: openfief.views.v1.InstrumentListing
-	(*InstrumentExemptionClass)(nil),           // 116: openfief.views.v1.InstrumentExemptionClass
-	(*InstrumentDetail)(nil),                   // 117: openfief.views.v1.InstrumentDetail
-	(*BondSeriesTerms)(nil),                    // 118: openfief.views.v1.BondSeriesTerms
-	(*BondTermsAttribution)(nil),               // 119: openfief.views.v1.BondTermsAttribution
-	(*GetInstrumentRequest)(nil),               // 120: openfief.views.v1.GetInstrumentRequest
-	(*GetInstrumentResponse)(nil),              // 121: openfief.views.v1.GetInstrumentResponse
-	(*ListInstrumentPricesRequest)(nil),        // 122: openfief.views.v1.ListInstrumentPricesRequest
-	(*ListInstrumentPricesResponse)(nil),       // 123: openfief.views.v1.ListInstrumentPricesResponse
-	(*GetMarketQuoteRequest)(nil),              // 124: openfief.views.v1.GetMarketQuoteRequest
-	(*MarketQuoteListing)(nil),                 // 125: openfief.views.v1.MarketQuoteListing
-	(*MarketQuote)(nil),                        // 126: openfief.views.v1.MarketQuote
-	(*MarketQuotePoint)(nil),                   // 127: openfief.views.v1.MarketQuotePoint
-	(*GetMarketQuoteResponse)(nil),             // 128: openfief.views.v1.GetMarketQuoteResponse
-	(*InstrumentHolding)(nil),                  // 129: openfief.views.v1.InstrumentHolding
-	(*ListInstrumentHoldingsRequest)(nil),      // 130: openfief.views.v1.ListInstrumentHoldingsRequest
-	(*ListInstrumentHoldingsResponse)(nil),     // 131: openfief.views.v1.ListInstrumentHoldingsResponse
-	(*ListInstrumentTransactionsRequest)(nil),  // 132: openfief.views.v1.ListInstrumentTransactionsRequest
-	(*ListInstrumentTransactionsResponse)(nil), // 133: openfief.views.v1.ListInstrumentTransactionsResponse
+	(*MissingInput)(nil),                       // 39: openfief.views.v1.MissingInput
+	(*PriceCheck)(nil),                         // 40: openfief.views.v1.PriceCheck
+	(*AllocationGroup)(nil),                    // 41: openfief.views.v1.AllocationGroup
+	(*UnvaluedHolding)(nil),                    // 42: openfief.views.v1.UnvaluedHolding
+	(*ListSleevesRequest)(nil),                 // 43: openfief.views.v1.ListSleevesRequest
+	(*ListSleevesResponse)(nil),                // 44: openfief.views.v1.ListSleevesResponse
+	(*ListSleeveKindsRequest)(nil),             // 45: openfief.views.v1.ListSleeveKindsRequest
+	(*ListSleeveKindsResponse)(nil),            // 46: openfief.views.v1.ListSleeveKindsResponse
+	(*ListConnectorBindingsRequest)(nil),       // 47: openfief.views.v1.ListConnectorBindingsRequest
+	(*ListConnectorBindingsResponse)(nil),      // 48: openfief.views.v1.ListConnectorBindingsResponse
+	(*GetSettingsRequest)(nil),                 // 49: openfief.views.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),                // 50: openfief.views.v1.GetSettingsResponse
+	(*WrapperTerms)(nil),                       // 51: openfief.views.v1.WrapperTerms
+	(*ListYearlyTaxesRequest)(nil),             // 52: openfief.views.v1.ListYearlyTaxesRequest
+	(*ListYearlyTaxesResponse)(nil),            // 53: openfief.views.v1.ListYearlyTaxesResponse
+	(*ListAccountsRequest)(nil),                // 54: openfief.views.v1.ListAccountsRequest
+	(*ListAccountsResponse)(nil),               // 55: openfief.views.v1.ListAccountsResponse
+	(*GetAccountRequest)(nil),                  // 56: openfief.views.v1.GetAccountRequest
+	(*GetAccountResponse)(nil),                 // 57: openfief.views.v1.GetAccountResponse
+	(*ListTransactionsRequest)(nil),            // 58: openfief.views.v1.ListTransactionsRequest
+	(*ListTransactionsResponse)(nil),           // 59: openfief.views.v1.ListTransactionsResponse
+	(*ListHoldingsRequest)(nil),                // 60: openfief.views.v1.ListHoldingsRequest
+	(*ListHoldingsResponse)(nil),               // 61: openfief.views.v1.ListHoldingsResponse
+	(*ListLotsRequest)(nil),                    // 62: openfief.views.v1.ListLotsRequest
+	(*ListLotsResponse)(nil),                   // 63: openfief.views.v1.ListLotsResponse
+	(*ListCashRequest)(nil),                    // 64: openfief.views.v1.ListCashRequest
+	(*ListCashResponse)(nil),                   // 65: openfief.views.v1.ListCashResponse
+	(*ListAssertionChecksRequest)(nil),         // 66: openfief.views.v1.ListAssertionChecksRequest
+	(*ListAssertionChecksResponse)(nil),        // 67: openfief.views.v1.ListAssertionChecksResponse
+	(*ListAccountValuationsRequest)(nil),       // 68: openfief.views.v1.ListAccountValuationsRequest
+	(*ListAccountValuationsResponse)(nil),      // 69: openfief.views.v1.ListAccountValuationsResponse
+	(*GetValuationStatusRequest)(nil),          // 70: openfief.views.v1.GetValuationStatusRequest
+	(*GetValuationStatusResponse)(nil),         // 71: openfief.views.v1.GetValuationStatusResponse
+	(*ListValuationTotalsRequest)(nil),         // 72: openfief.views.v1.ListValuationTotalsRequest
+	(*ListValuationTotalsResponse)(nil),        // 73: openfief.views.v1.ListValuationTotalsResponse
+	(*ListValuationStatusesRequest)(nil),       // 74: openfief.views.v1.ListValuationStatusesRequest
+	(*ListValuationStatusesResponse)(nil),      // 75: openfief.views.v1.ListValuationStatusesResponse
+	(*ListPriceChecksRequest)(nil),             // 76: openfief.views.v1.ListPriceChecksRequest
+	(*ListPriceChecksResponse)(nil),            // 77: openfief.views.v1.ListPriceChecksResponse
+	(*GetAllocationRequest)(nil),               // 78: openfief.views.v1.GetAllocationRequest
+	(*GetAllocationResponse)(nil),              // 79: openfief.views.v1.GetAllocationResponse
+	(*PerformanceDay)(nil),                     // 80: openfief.views.v1.PerformanceDay
+	(*Transfer)(nil),                           // 81: openfief.views.v1.Transfer
+	(*ListTransfersRequest)(nil),               // 82: openfief.views.v1.ListTransfersRequest
+	(*ListTransfersResponse)(nil),              // 83: openfief.views.v1.ListTransfersResponse
+	(*GetPerformanceRequest)(nil),              // 84: openfief.views.v1.GetPerformanceRequest
+	(*GetPerformanceResponse)(nil),             // 85: openfief.views.v1.GetPerformanceResponse
+	(*ValueChange)(nil),                        // 86: openfief.views.v1.ValueChange
+	(*GetPeriodChangeRequest)(nil),             // 87: openfief.views.v1.GetPeriodChangeRequest
+	(*GetPeriodChangeResponse)(nil),            // 88: openfief.views.v1.GetPeriodChangeResponse
+	(*ModelTarget)(nil),                        // 89: openfief.views.v1.ModelTarget
+	(*Drawdown)(nil),                           // 90: openfief.views.v1.Drawdown
+	(*ModelTargetHistory)(nil),                 // 91: openfief.views.v1.ModelTargetHistory
+	(*BacktestDay)(nil),                        // 92: openfief.views.v1.BacktestDay
+	(*GetModelPortfolioRequest)(nil),           // 93: openfief.views.v1.GetModelPortfolioRequest
+	(*GetModelPortfolioResponse)(nil),          // 94: openfief.views.v1.GetModelPortfolioResponse
+	(*ListPluginsRequest)(nil),                 // 95: openfief.views.v1.ListPluginsRequest
+	(*ListPluginsResponse)(nil),                // 96: openfief.views.v1.ListPluginsResponse
+	(*Plugin)(nil),                             // 97: openfief.views.v1.Plugin
+	(*AttentionItemChange)(nil),                // 98: openfief.views.v1.AttentionItemChange
+	(*AttentionItem)(nil),                      // 99: openfief.views.v1.AttentionItem
+	(*ListAttentionItemsRequest)(nil),          // 100: openfief.views.v1.ListAttentionItemsRequest
+	(*ListAttentionItemsResponse)(nil),         // 101: openfief.views.v1.ListAttentionItemsResponse
+	(*ActivityBatch)(nil),                      // 102: openfief.views.v1.ActivityBatch
+	(*BatchAccount)(nil),                       // 103: openfief.views.v1.BatchAccount
+	(*ActivityChange)(nil),                     // 104: openfief.views.v1.ActivityChange
+	(*Activity)(nil),                           // 105: openfief.views.v1.Activity
+	(*ListActivityRequest)(nil),                // 106: openfief.views.v1.ListActivityRequest
+	(*ListActivityResponse)(nil),               // 107: openfief.views.v1.ListActivityResponse
+	(*SyncAttempt)(nil),                        // 108: openfief.views.v1.SyncAttempt
+	(*SyncStatus)(nil),                         // 109: openfief.views.v1.SyncStatus
+	(*MissingPrices)(nil),                      // 110: openfief.views.v1.MissingPrices
+	(*ListSyncStatusesRequest)(nil),            // 111: openfief.views.v1.ListSyncStatusesRequest
+	(*ListSyncStatusesResponse)(nil),           // 112: openfief.views.v1.ListSyncStatusesResponse
+	(*ListSyncAttemptsRequest)(nil),            // 113: openfief.views.v1.ListSyncAttemptsRequest
+	(*ListSyncAttemptsResponse)(nil),           // 114: openfief.views.v1.ListSyncAttemptsResponse
+	(*InstrumentPrice)(nil),                    // 115: openfief.views.v1.InstrumentPrice
+	(*InstrumentListing)(nil),                  // 116: openfief.views.v1.InstrumentListing
+	(*InstrumentExemptionClass)(nil),           // 117: openfief.views.v1.InstrumentExemptionClass
+	(*InstrumentDetail)(nil),                   // 118: openfief.views.v1.InstrumentDetail
+	(*BondSeriesTerms)(nil),                    // 119: openfief.views.v1.BondSeriesTerms
+	(*BondTermsAttribution)(nil),               // 120: openfief.views.v1.BondTermsAttribution
+	(*GetInstrumentRequest)(nil),               // 121: openfief.views.v1.GetInstrumentRequest
+	(*GetInstrumentResponse)(nil),              // 122: openfief.views.v1.GetInstrumentResponse
+	(*ListInstrumentPricesRequest)(nil),        // 123: openfief.views.v1.ListInstrumentPricesRequest
+	(*ListInstrumentPricesResponse)(nil),       // 124: openfief.views.v1.ListInstrumentPricesResponse
+	(*GetMarketQuoteRequest)(nil),              // 125: openfief.views.v1.GetMarketQuoteRequest
+	(*MarketQuoteListing)(nil),                 // 126: openfief.views.v1.MarketQuoteListing
+	(*MarketQuote)(nil),                        // 127: openfief.views.v1.MarketQuote
+	(*MarketQuotePoint)(nil),                   // 128: openfief.views.v1.MarketQuotePoint
+	(*GetMarketQuoteResponse)(nil),             // 129: openfief.views.v1.GetMarketQuoteResponse
+	(*InstrumentHolding)(nil),                  // 130: openfief.views.v1.InstrumentHolding
+	(*ListInstrumentHoldingsRequest)(nil),      // 131: openfief.views.v1.ListInstrumentHoldingsRequest
+	(*ListInstrumentHoldingsResponse)(nil),     // 132: openfief.views.v1.ListInstrumentHoldingsResponse
+	(*ListInstrumentTransactionsRequest)(nil),  // 133: openfief.views.v1.ListInstrumentTransactionsRequest
+	(*ListInstrumentTransactionsResponse)(nil), // 134: openfief.views.v1.ListInstrumentTransactionsResponse
 }
 var file_openfief_views_v1_read_service_proto_depIdxs = []int32{
 	0,   // 0: openfief.views.v1.Sleeve.role:type_name -> openfief.views.v1.SleeveRole
@@ -10753,189 +10880,191 @@ var file_openfief_views_v1_read_service_proto_depIdxs = []int32{
 	20,  // 35: openfief.views.v1.DateTotal.cash_reporting:type_name -> openfief.views.v1.Money
 	20,  // 36: openfief.views.v1.DateTotal.net_offset_reporting:type_name -> openfief.views.v1.Money
 	20,  // 37: openfief.views.v1.DateTotal.liquidation_offset_reporting:type_name -> openfief.views.v1.Money
-	21,  // 38: openfief.views.v1.PriceCheck.instrument:type_name -> openfief.views.v1.Instrument
-	20,  // 39: openfief.views.v1.PriceCheck.price:type_name -> openfief.views.v1.Money
-	20,  // 40: openfief.views.v1.PriceCheck.cross_check:type_name -> openfief.views.v1.Money
-	7,   // 41: openfief.views.v1.PriceCheck.status:type_name -> openfief.views.v1.PriceCheckStatus
-	20,  // 42: openfief.views.v1.AllocationGroup.value_reporting:type_name -> openfief.views.v1.Money
-	21,  // 43: openfief.views.v1.UnvaluedHolding.instrument:type_name -> openfief.views.v1.Instrument
-	20,  // 44: openfief.views.v1.UnvaluedHolding.cash:type_name -> openfief.views.v1.Money
-	22,  // 45: openfief.views.v1.ListSleevesResponse.sleeves:type_name -> openfief.views.v1.Sleeve
-	23,  // 46: openfief.views.v1.ListSleeveKindsResponse.kinds:type_name -> openfief.views.v1.SleeveKind
-	24,  // 47: openfief.views.v1.ListConnectorBindingsResponse.bindings:type_name -> openfief.views.v1.ConnectorBinding
-	27,  // 48: openfief.views.v1.GetSettingsResponse.number_format:type_name -> openfief.views.v1.NumberFormat
-	50,  // 49: openfief.views.v1.GetSettingsResponse.wrapper_terms:type_name -> openfief.views.v1.WrapperTerms
-	28,  // 50: openfief.views.v1.ListYearlyTaxesResponse.taxes:type_name -> openfief.views.v1.YearlyTax
-	25,  // 51: openfief.views.v1.ListAccountsResponse.accounts:type_name -> openfief.views.v1.Account
-	25,  // 52: openfief.views.v1.GetAccountResponse.account:type_name -> openfief.views.v1.Account
-	32,  // 53: openfief.views.v1.ListTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
-	33,  // 54: openfief.views.v1.ListHoldingsResponse.holdings:type_name -> openfief.views.v1.Holding
-	34,  // 55: openfief.views.v1.ListLotsResponse.lots:type_name -> openfief.views.v1.Lot
-	20,  // 56: openfief.views.v1.ListCashResponse.balances:type_name -> openfief.views.v1.Money
-	5,   // 57: openfief.views.v1.ListAssertionChecksRequest.status:type_name -> openfief.views.v1.AssertionStatus
-	35,  // 58: openfief.views.v1.ListAssertionChecksResponse.checks:type_name -> openfief.views.v1.AssertionCheck
-	36,  // 59: openfief.views.v1.ListAccountValuationsResponse.valuations:type_name -> openfief.views.v1.Valuation
-	37,  // 60: openfief.views.v1.ListAccountValuationsResponse.totals:type_name -> openfief.views.v1.DateTotal
-	38,  // 61: openfief.views.v1.GetValuationStatusResponse.status:type_name -> openfief.views.v1.ValuationStatus
-	37,  // 62: openfief.views.v1.ListValuationTotalsResponse.totals:type_name -> openfief.views.v1.DateTotal
-	38,  // 63: openfief.views.v1.ListValuationStatusesResponse.statuses:type_name -> openfief.views.v1.ValuationStatus
-	7,   // 64: openfief.views.v1.ListPriceChecksRequest.status:type_name -> openfief.views.v1.PriceCheckStatus
-	39,  // 65: openfief.views.v1.ListPriceChecksResponse.checks:type_name -> openfief.views.v1.PriceCheck
-	8,   // 66: openfief.views.v1.GetAllocationRequest.by:type_name -> openfief.views.v1.AllocationDimension
-	2,   // 67: openfief.views.v1.GetAllocationRequest.value:type_name -> openfief.views.v1.ValueKind
-	8,   // 68: openfief.views.v1.GetAllocationResponse.by:type_name -> openfief.views.v1.AllocationDimension
-	2,   // 69: openfief.views.v1.GetAllocationResponse.value:type_name -> openfief.views.v1.ValueKind
-	20,  // 70: openfief.views.v1.GetAllocationResponse.total_reporting:type_name -> openfief.views.v1.Money
-	40,  // 71: openfief.views.v1.GetAllocationResponse.groups:type_name -> openfief.views.v1.AllocationGroup
-	41,  // 72: openfief.views.v1.GetAllocationResponse.unvalued:type_name -> openfief.views.v1.UnvaluedHolding
-	20,  // 73: openfief.views.v1.PerformanceDay.value_reporting:type_name -> openfief.views.v1.Money
-	20,  // 74: openfief.views.v1.PerformanceDay.holdings_reporting:type_name -> openfief.views.v1.Money
-	20,  // 75: openfief.views.v1.PerformanceDay.cash_reporting:type_name -> openfief.views.v1.Money
-	20,  // 76: openfief.views.v1.PerformanceDay.in_transit_reporting:type_name -> openfief.views.v1.Money
-	20,  // 77: openfief.views.v1.PerformanceDay.flow_reporting:type_name -> openfief.views.v1.Money
-	20,  // 78: openfief.views.v1.Transfer.amount:type_name -> openfief.views.v1.Money
-	80,  // 79: openfief.views.v1.ListTransfersResponse.suggested:type_name -> openfief.views.v1.Transfer
-	80,  // 80: openfief.views.v1.ListTransfersResponse.confirmed:type_name -> openfief.views.v1.Transfer
-	80,  // 81: openfief.views.v1.ListTransfersResponse.rejected:type_name -> openfief.views.v1.Transfer
-	80,  // 82: openfief.views.v1.ListTransfersResponse.broken:type_name -> openfief.views.v1.Transfer
-	79,  // 83: openfief.views.v1.GetPerformanceResponse.days:type_name -> openfief.views.v1.PerformanceDay
-	9,   // 84: openfief.views.v1.GetPerformanceResponse.gap:type_name -> openfief.views.v1.PerformanceGap
-	80,  // 85: openfief.views.v1.GetPerformanceResponse.transfers:type_name -> openfief.views.v1.Transfer
-	20,  // 86: openfief.views.v1.ValueChange.start_reporting:type_name -> openfief.views.v1.Money
-	20,  // 87: openfief.views.v1.ValueChange.end_reporting:type_name -> openfief.views.v1.Money
-	20,  // 88: openfief.views.v1.ValueChange.change_reporting:type_name -> openfief.views.v1.Money
-	85,  // 89: openfief.views.v1.GetPeriodChangeResponse.gross:type_name -> openfief.views.v1.ValueChange
-	85,  // 90: openfief.views.v1.GetPeriodChangeResponse.net:type_name -> openfief.views.v1.ValueChange
-	85,  // 91: openfief.views.v1.GetPeriodChangeResponse.liquidation:type_name -> openfief.views.v1.ValueChange
-	20,  // 92: openfief.views.v1.GetPeriodChangeResponse.deposits_reporting:type_name -> openfief.views.v1.Money
-	20,  // 93: openfief.views.v1.GetPeriodChangeResponse.withdrawals_reporting:type_name -> openfief.views.v1.Money
-	20,  // 94: openfief.views.v1.GetPeriodChangeResponse.net_deposits_reporting:type_name -> openfief.views.v1.Money
-	10,  // 95: openfief.views.v1.ModelTarget.kind:type_name -> openfief.views.v1.ModelTargetKind
-	21,  // 96: openfief.views.v1.ModelTarget.instrument:type_name -> openfief.views.v1.Instrument
-	88,  // 97: openfief.views.v1.ModelTargetHistory.target:type_name -> openfief.views.v1.ModelTarget
-	11,  // 98: openfief.views.v1.ModelTargetHistory.gap:type_name -> openfief.views.v1.ModelHistoryGap
-	89,  // 99: openfief.views.v1.ModelTargetHistory.drawdown:type_name -> openfief.views.v1.Drawdown
-	88,  // 100: openfief.views.v1.GetModelPortfolioResponse.targets:type_name -> openfief.views.v1.ModelTarget
-	91,  // 101: openfief.views.v1.GetModelPortfolioResponse.days:type_name -> openfief.views.v1.BacktestDay
-	89,  // 102: openfief.views.v1.GetModelPortfolioResponse.drawdown:type_name -> openfief.views.v1.Drawdown
-	90,  // 103: openfief.views.v1.GetModelPortfolioResponse.target_histories:type_name -> openfief.views.v1.ModelTargetHistory
-	96,  // 104: openfief.views.v1.ListPluginsResponse.plugins:type_name -> openfief.views.v1.Plugin
-	12,  // 105: openfief.views.v1.Plugin.trust:type_name -> openfief.views.v1.SignatureTrust
-	13,  // 106: openfief.views.v1.AttentionItemChange.state:type_name -> openfief.views.v1.AttentionItemState
-	14,  // 107: openfief.views.v1.AttentionItemChange.reason:type_name -> openfief.views.v1.AttentionItemReason
-	13,  // 108: openfief.views.v1.AttentionItem.state:type_name -> openfief.views.v1.AttentionItemState
-	97,  // 109: openfief.views.v1.AttentionItem.history:type_name -> openfief.views.v1.AttentionItemChange
-	15,  // 110: openfief.views.v1.AttentionItem.group:type_name -> openfief.views.v1.AttentionItemGroup
-	16,  // 111: openfief.views.v1.ListAttentionItemsRequest.view:type_name -> openfief.views.v1.AttentionView
-	98,  // 112: openfief.views.v1.ListAttentionItemsResponse.items:type_name -> openfief.views.v1.AttentionItem
-	102, // 113: openfief.views.v1.ActivityBatch.accounts:type_name -> openfief.views.v1.BatchAccount
-	4,   // 114: openfief.views.v1.ActivityChange.kind:type_name -> openfief.views.v1.TransactionKind
-	21,  // 115: openfief.views.v1.ActivityChange.instrument:type_name -> openfief.views.v1.Instrument
-	20,  // 116: openfief.views.v1.ActivityChange.amount:type_name -> openfief.views.v1.Money
-	17,  // 117: openfief.views.v1.Activity.kind:type_name -> openfief.views.v1.ActivityKind
-	101, // 118: openfief.views.v1.Activity.batch:type_name -> openfief.views.v1.ActivityBatch
-	107, // 119: openfief.views.v1.Activity.attempt:type_name -> openfief.views.v1.SyncAttempt
-	103, // 120: openfief.views.v1.Activity.change:type_name -> openfief.views.v1.ActivityChange
-	104, // 121: openfief.views.v1.ListActivityResponse.activities:type_name -> openfief.views.v1.Activity
-	18,  // 122: openfief.views.v1.SyncAttempt.error_class:type_name -> openfief.views.v1.SyncErrorClass
-	102, // 123: openfief.views.v1.SyncAttempt.accounts:type_name -> openfief.views.v1.BatchAccount
-	18,  // 124: openfief.views.v1.SyncStatus.last_error_class:type_name -> openfief.views.v1.SyncErrorClass
-	109, // 125: openfief.views.v1.SyncStatus.missing_prices:type_name -> openfief.views.v1.MissingPrices
-	19,  // 126: openfief.views.v1.MissingPrices.kind:type_name -> openfief.views.v1.MissingPricesKind
-	108, // 127: openfief.views.v1.ListSyncStatusesResponse.statuses:type_name -> openfief.views.v1.SyncStatus
-	108, // 128: openfief.views.v1.ListSyncAttemptsResponse.status:type_name -> openfief.views.v1.SyncStatus
-	107, // 129: openfief.views.v1.ListSyncAttemptsResponse.attempts:type_name -> openfief.views.v1.SyncAttempt
-	21,  // 130: openfief.views.v1.InstrumentPrice.instrument:type_name -> openfief.views.v1.Instrument
-	20,  // 131: openfief.views.v1.InstrumentPrice.close:type_name -> openfief.views.v1.Money
-	21,  // 132: openfief.views.v1.InstrumentListing.instrument:type_name -> openfief.views.v1.Instrument
-	114, // 133: openfief.views.v1.InstrumentListing.latest_price:type_name -> openfief.views.v1.InstrumentPrice
-	115, // 134: openfief.views.v1.InstrumentDetail.listings:type_name -> openfief.views.v1.InstrumentListing
-	116, // 135: openfief.views.v1.InstrumentDetail.exemption_classes:type_name -> openfief.views.v1.InstrumentExemptionClass
-	118, // 136: openfief.views.v1.InstrumentDetail.bond_terms:type_name -> openfief.views.v1.BondSeriesTerms
-	20,  // 137: openfief.views.v1.BondSeriesTerms.early_redemption_fee:type_name -> openfief.views.v1.Money
-	119, // 138: openfief.views.v1.BondSeriesTerms.attribution:type_name -> openfief.views.v1.BondTermsAttribution
-	117, // 139: openfief.views.v1.GetInstrumentResponse.instrument:type_name -> openfief.views.v1.InstrumentDetail
-	114, // 140: openfief.views.v1.ListInstrumentPricesResponse.prices:type_name -> openfief.views.v1.InstrumentPrice
-	21,  // 141: openfief.views.v1.MarketQuoteListing.instrument:type_name -> openfief.views.v1.Instrument
-	125, // 142: openfief.views.v1.MarketQuote.listing:type_name -> openfief.views.v1.MarketQuoteListing
-	20,  // 143: openfief.views.v1.MarketQuote.latest:type_name -> openfief.views.v1.Money
-	127, // 144: openfief.views.v1.MarketQuote.history:type_name -> openfief.views.v1.MarketQuotePoint
-	20,  // 145: openfief.views.v1.MarketQuotePoint.close:type_name -> openfief.views.v1.Money
-	126, // 146: openfief.views.v1.GetMarketQuoteResponse.quote:type_name -> openfief.views.v1.MarketQuote
-	125, // 147: openfief.views.v1.GetMarketQuoteResponse.candidates:type_name -> openfief.views.v1.MarketQuoteListing
-	21,  // 148: openfief.views.v1.InstrumentHolding.instrument:type_name -> openfief.views.v1.Instrument
-	34,  // 149: openfief.views.v1.InstrumentHolding.lots:type_name -> openfief.views.v1.Lot
-	129, // 150: openfief.views.v1.ListInstrumentHoldingsResponse.holdings:type_name -> openfief.views.v1.InstrumentHolding
-	32,  // 151: openfief.views.v1.ListInstrumentTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
-	42,  // 152: openfief.views.v1.ReadService.ListSleeves:input_type -> openfief.views.v1.ListSleevesRequest
-	44,  // 153: openfief.views.v1.ReadService.ListSleeveKinds:input_type -> openfief.views.v1.ListSleeveKindsRequest
-	48,  // 154: openfief.views.v1.ReadService.GetSettings:input_type -> openfief.views.v1.GetSettingsRequest
-	51,  // 155: openfief.views.v1.ReadService.ListYearlyTaxes:input_type -> openfief.views.v1.ListYearlyTaxesRequest
-	53,  // 156: openfief.views.v1.ReadService.ListAccounts:input_type -> openfief.views.v1.ListAccountsRequest
-	46,  // 157: openfief.views.v1.ReadService.ListConnectorBindings:input_type -> openfief.views.v1.ListConnectorBindingsRequest
-	55,  // 158: openfief.views.v1.ReadService.GetAccount:input_type -> openfief.views.v1.GetAccountRequest
-	57,  // 159: openfief.views.v1.ReadService.ListTransactions:input_type -> openfief.views.v1.ListTransactionsRequest
-	59,  // 160: openfief.views.v1.ReadService.ListHoldings:input_type -> openfief.views.v1.ListHoldingsRequest
-	61,  // 161: openfief.views.v1.ReadService.ListLots:input_type -> openfief.views.v1.ListLotsRequest
-	63,  // 162: openfief.views.v1.ReadService.ListCash:input_type -> openfief.views.v1.ListCashRequest
-	65,  // 163: openfief.views.v1.ReadService.ListAssertionChecks:input_type -> openfief.views.v1.ListAssertionChecksRequest
-	67,  // 164: openfief.views.v1.ReadService.ListAccountValuations:input_type -> openfief.views.v1.ListAccountValuationsRequest
-	69,  // 165: openfief.views.v1.ReadService.GetValuationStatus:input_type -> openfief.views.v1.GetValuationStatusRequest
-	71,  // 166: openfief.views.v1.ReadService.ListValuationTotals:input_type -> openfief.views.v1.ListValuationTotalsRequest
-	73,  // 167: openfief.views.v1.ReadService.ListValuationStatuses:input_type -> openfief.views.v1.ListValuationStatusesRequest
-	75,  // 168: openfief.views.v1.ReadService.ListPriceChecks:input_type -> openfief.views.v1.ListPriceChecksRequest
-	77,  // 169: openfief.views.v1.ReadService.GetAllocation:input_type -> openfief.views.v1.GetAllocationRequest
-	83,  // 170: openfief.views.v1.ReadService.GetPerformance:input_type -> openfief.views.v1.GetPerformanceRequest
-	86,  // 171: openfief.views.v1.ReadService.GetPeriodChange:input_type -> openfief.views.v1.GetPeriodChangeRequest
-	81,  // 172: openfief.views.v1.ReadService.ListTransfers:input_type -> openfief.views.v1.ListTransfersRequest
-	92,  // 173: openfief.views.v1.ReadService.GetModelPortfolio:input_type -> openfief.views.v1.GetModelPortfolioRequest
-	94,  // 174: openfief.views.v1.ReadService.ListPlugins:input_type -> openfief.views.v1.ListPluginsRequest
-	99,  // 175: openfief.views.v1.ReadService.ListAttentionItems:input_type -> openfief.views.v1.ListAttentionItemsRequest
-	105, // 176: openfief.views.v1.ReadService.ListActivity:input_type -> openfief.views.v1.ListActivityRequest
-	110, // 177: openfief.views.v1.ReadService.ListSyncStatuses:input_type -> openfief.views.v1.ListSyncStatusesRequest
-	112, // 178: openfief.views.v1.ReadService.ListSyncAttempts:input_type -> openfief.views.v1.ListSyncAttemptsRequest
-	120, // 179: openfief.views.v1.ReadService.GetInstrument:input_type -> openfief.views.v1.GetInstrumentRequest
-	122, // 180: openfief.views.v1.ReadService.ListInstrumentPrices:input_type -> openfief.views.v1.ListInstrumentPricesRequest
-	124, // 181: openfief.views.v1.ReadService.GetMarketQuote:input_type -> openfief.views.v1.GetMarketQuoteRequest
-	130, // 182: openfief.views.v1.ReadService.ListInstrumentHoldings:input_type -> openfief.views.v1.ListInstrumentHoldingsRequest
-	132, // 183: openfief.views.v1.ReadService.ListInstrumentTransactions:input_type -> openfief.views.v1.ListInstrumentTransactionsRequest
-	43,  // 184: openfief.views.v1.ReadService.ListSleeves:output_type -> openfief.views.v1.ListSleevesResponse
-	45,  // 185: openfief.views.v1.ReadService.ListSleeveKinds:output_type -> openfief.views.v1.ListSleeveKindsResponse
-	49,  // 186: openfief.views.v1.ReadService.GetSettings:output_type -> openfief.views.v1.GetSettingsResponse
-	52,  // 187: openfief.views.v1.ReadService.ListYearlyTaxes:output_type -> openfief.views.v1.ListYearlyTaxesResponse
-	54,  // 188: openfief.views.v1.ReadService.ListAccounts:output_type -> openfief.views.v1.ListAccountsResponse
-	47,  // 189: openfief.views.v1.ReadService.ListConnectorBindings:output_type -> openfief.views.v1.ListConnectorBindingsResponse
-	56,  // 190: openfief.views.v1.ReadService.GetAccount:output_type -> openfief.views.v1.GetAccountResponse
-	58,  // 191: openfief.views.v1.ReadService.ListTransactions:output_type -> openfief.views.v1.ListTransactionsResponse
-	60,  // 192: openfief.views.v1.ReadService.ListHoldings:output_type -> openfief.views.v1.ListHoldingsResponse
-	62,  // 193: openfief.views.v1.ReadService.ListLots:output_type -> openfief.views.v1.ListLotsResponse
-	64,  // 194: openfief.views.v1.ReadService.ListCash:output_type -> openfief.views.v1.ListCashResponse
-	66,  // 195: openfief.views.v1.ReadService.ListAssertionChecks:output_type -> openfief.views.v1.ListAssertionChecksResponse
-	68,  // 196: openfief.views.v1.ReadService.ListAccountValuations:output_type -> openfief.views.v1.ListAccountValuationsResponse
-	70,  // 197: openfief.views.v1.ReadService.GetValuationStatus:output_type -> openfief.views.v1.GetValuationStatusResponse
-	72,  // 198: openfief.views.v1.ReadService.ListValuationTotals:output_type -> openfief.views.v1.ListValuationTotalsResponse
-	74,  // 199: openfief.views.v1.ReadService.ListValuationStatuses:output_type -> openfief.views.v1.ListValuationStatusesResponse
-	76,  // 200: openfief.views.v1.ReadService.ListPriceChecks:output_type -> openfief.views.v1.ListPriceChecksResponse
-	78,  // 201: openfief.views.v1.ReadService.GetAllocation:output_type -> openfief.views.v1.GetAllocationResponse
-	84,  // 202: openfief.views.v1.ReadService.GetPerformance:output_type -> openfief.views.v1.GetPerformanceResponse
-	87,  // 203: openfief.views.v1.ReadService.GetPeriodChange:output_type -> openfief.views.v1.GetPeriodChangeResponse
-	82,  // 204: openfief.views.v1.ReadService.ListTransfers:output_type -> openfief.views.v1.ListTransfersResponse
-	93,  // 205: openfief.views.v1.ReadService.GetModelPortfolio:output_type -> openfief.views.v1.GetModelPortfolioResponse
-	95,  // 206: openfief.views.v1.ReadService.ListPlugins:output_type -> openfief.views.v1.ListPluginsResponse
-	100, // 207: openfief.views.v1.ReadService.ListAttentionItems:output_type -> openfief.views.v1.ListAttentionItemsResponse
-	106, // 208: openfief.views.v1.ReadService.ListActivity:output_type -> openfief.views.v1.ListActivityResponse
-	111, // 209: openfief.views.v1.ReadService.ListSyncStatuses:output_type -> openfief.views.v1.ListSyncStatusesResponse
-	113, // 210: openfief.views.v1.ReadService.ListSyncAttempts:output_type -> openfief.views.v1.ListSyncAttemptsResponse
-	121, // 211: openfief.views.v1.ReadService.GetInstrument:output_type -> openfief.views.v1.GetInstrumentResponse
-	123, // 212: openfief.views.v1.ReadService.ListInstrumentPrices:output_type -> openfief.views.v1.ListInstrumentPricesResponse
-	128, // 213: openfief.views.v1.ReadService.GetMarketQuote:output_type -> openfief.views.v1.GetMarketQuoteResponse
-	131, // 214: openfief.views.v1.ReadService.ListInstrumentHoldings:output_type -> openfief.views.v1.ListInstrumentHoldingsResponse
-	133, // 215: openfief.views.v1.ReadService.ListInstrumentTransactions:output_type -> openfief.views.v1.ListInstrumentTransactionsResponse
-	184, // [184:216] is the sub-list for method output_type
-	152, // [152:184] is the sub-list for method input_type
-	152, // [152:152] is the sub-list for extension type_name
-	152, // [152:152] is the sub-list for extension extendee
-	0,   // [0:152] is the sub-list for field type_name
+	39,  // 38: openfief.views.v1.ValuationStatus.missing_inputs:type_name -> openfief.views.v1.MissingInput
+	21,  // 39: openfief.views.v1.MissingInput.instrument:type_name -> openfief.views.v1.Instrument
+	21,  // 40: openfief.views.v1.PriceCheck.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 41: openfief.views.v1.PriceCheck.price:type_name -> openfief.views.v1.Money
+	20,  // 42: openfief.views.v1.PriceCheck.cross_check:type_name -> openfief.views.v1.Money
+	7,   // 43: openfief.views.v1.PriceCheck.status:type_name -> openfief.views.v1.PriceCheckStatus
+	20,  // 44: openfief.views.v1.AllocationGroup.value_reporting:type_name -> openfief.views.v1.Money
+	21,  // 45: openfief.views.v1.UnvaluedHolding.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 46: openfief.views.v1.UnvaluedHolding.cash:type_name -> openfief.views.v1.Money
+	22,  // 47: openfief.views.v1.ListSleevesResponse.sleeves:type_name -> openfief.views.v1.Sleeve
+	23,  // 48: openfief.views.v1.ListSleeveKindsResponse.kinds:type_name -> openfief.views.v1.SleeveKind
+	24,  // 49: openfief.views.v1.ListConnectorBindingsResponse.bindings:type_name -> openfief.views.v1.ConnectorBinding
+	27,  // 50: openfief.views.v1.GetSettingsResponse.number_format:type_name -> openfief.views.v1.NumberFormat
+	51,  // 51: openfief.views.v1.GetSettingsResponse.wrapper_terms:type_name -> openfief.views.v1.WrapperTerms
+	28,  // 52: openfief.views.v1.ListYearlyTaxesResponse.taxes:type_name -> openfief.views.v1.YearlyTax
+	25,  // 53: openfief.views.v1.ListAccountsResponse.accounts:type_name -> openfief.views.v1.Account
+	25,  // 54: openfief.views.v1.GetAccountResponse.account:type_name -> openfief.views.v1.Account
+	32,  // 55: openfief.views.v1.ListTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
+	33,  // 56: openfief.views.v1.ListHoldingsResponse.holdings:type_name -> openfief.views.v1.Holding
+	34,  // 57: openfief.views.v1.ListLotsResponse.lots:type_name -> openfief.views.v1.Lot
+	20,  // 58: openfief.views.v1.ListCashResponse.balances:type_name -> openfief.views.v1.Money
+	5,   // 59: openfief.views.v1.ListAssertionChecksRequest.status:type_name -> openfief.views.v1.AssertionStatus
+	35,  // 60: openfief.views.v1.ListAssertionChecksResponse.checks:type_name -> openfief.views.v1.AssertionCheck
+	36,  // 61: openfief.views.v1.ListAccountValuationsResponse.valuations:type_name -> openfief.views.v1.Valuation
+	37,  // 62: openfief.views.v1.ListAccountValuationsResponse.totals:type_name -> openfief.views.v1.DateTotal
+	38,  // 63: openfief.views.v1.GetValuationStatusResponse.status:type_name -> openfief.views.v1.ValuationStatus
+	37,  // 64: openfief.views.v1.ListValuationTotalsResponse.totals:type_name -> openfief.views.v1.DateTotal
+	38,  // 65: openfief.views.v1.ListValuationStatusesResponse.statuses:type_name -> openfief.views.v1.ValuationStatus
+	7,   // 66: openfief.views.v1.ListPriceChecksRequest.status:type_name -> openfief.views.v1.PriceCheckStatus
+	40,  // 67: openfief.views.v1.ListPriceChecksResponse.checks:type_name -> openfief.views.v1.PriceCheck
+	8,   // 68: openfief.views.v1.GetAllocationRequest.by:type_name -> openfief.views.v1.AllocationDimension
+	2,   // 69: openfief.views.v1.GetAllocationRequest.value:type_name -> openfief.views.v1.ValueKind
+	8,   // 70: openfief.views.v1.GetAllocationResponse.by:type_name -> openfief.views.v1.AllocationDimension
+	2,   // 71: openfief.views.v1.GetAllocationResponse.value:type_name -> openfief.views.v1.ValueKind
+	20,  // 72: openfief.views.v1.GetAllocationResponse.total_reporting:type_name -> openfief.views.v1.Money
+	41,  // 73: openfief.views.v1.GetAllocationResponse.groups:type_name -> openfief.views.v1.AllocationGroup
+	42,  // 74: openfief.views.v1.GetAllocationResponse.unvalued:type_name -> openfief.views.v1.UnvaluedHolding
+	20,  // 75: openfief.views.v1.PerformanceDay.value_reporting:type_name -> openfief.views.v1.Money
+	20,  // 76: openfief.views.v1.PerformanceDay.holdings_reporting:type_name -> openfief.views.v1.Money
+	20,  // 77: openfief.views.v1.PerformanceDay.cash_reporting:type_name -> openfief.views.v1.Money
+	20,  // 78: openfief.views.v1.PerformanceDay.in_transit_reporting:type_name -> openfief.views.v1.Money
+	20,  // 79: openfief.views.v1.PerformanceDay.flow_reporting:type_name -> openfief.views.v1.Money
+	20,  // 80: openfief.views.v1.Transfer.amount:type_name -> openfief.views.v1.Money
+	81,  // 81: openfief.views.v1.ListTransfersResponse.suggested:type_name -> openfief.views.v1.Transfer
+	81,  // 82: openfief.views.v1.ListTransfersResponse.confirmed:type_name -> openfief.views.v1.Transfer
+	81,  // 83: openfief.views.v1.ListTransfersResponse.rejected:type_name -> openfief.views.v1.Transfer
+	81,  // 84: openfief.views.v1.ListTransfersResponse.broken:type_name -> openfief.views.v1.Transfer
+	80,  // 85: openfief.views.v1.GetPerformanceResponse.days:type_name -> openfief.views.v1.PerformanceDay
+	9,   // 86: openfief.views.v1.GetPerformanceResponse.gap:type_name -> openfief.views.v1.PerformanceGap
+	81,  // 87: openfief.views.v1.GetPerformanceResponse.transfers:type_name -> openfief.views.v1.Transfer
+	20,  // 88: openfief.views.v1.ValueChange.start_reporting:type_name -> openfief.views.v1.Money
+	20,  // 89: openfief.views.v1.ValueChange.end_reporting:type_name -> openfief.views.v1.Money
+	20,  // 90: openfief.views.v1.ValueChange.change_reporting:type_name -> openfief.views.v1.Money
+	86,  // 91: openfief.views.v1.GetPeriodChangeResponse.gross:type_name -> openfief.views.v1.ValueChange
+	86,  // 92: openfief.views.v1.GetPeriodChangeResponse.net:type_name -> openfief.views.v1.ValueChange
+	86,  // 93: openfief.views.v1.GetPeriodChangeResponse.liquidation:type_name -> openfief.views.v1.ValueChange
+	20,  // 94: openfief.views.v1.GetPeriodChangeResponse.deposits_reporting:type_name -> openfief.views.v1.Money
+	20,  // 95: openfief.views.v1.GetPeriodChangeResponse.withdrawals_reporting:type_name -> openfief.views.v1.Money
+	20,  // 96: openfief.views.v1.GetPeriodChangeResponse.net_deposits_reporting:type_name -> openfief.views.v1.Money
+	10,  // 97: openfief.views.v1.ModelTarget.kind:type_name -> openfief.views.v1.ModelTargetKind
+	21,  // 98: openfief.views.v1.ModelTarget.instrument:type_name -> openfief.views.v1.Instrument
+	89,  // 99: openfief.views.v1.ModelTargetHistory.target:type_name -> openfief.views.v1.ModelTarget
+	11,  // 100: openfief.views.v1.ModelTargetHistory.gap:type_name -> openfief.views.v1.ModelHistoryGap
+	90,  // 101: openfief.views.v1.ModelTargetHistory.drawdown:type_name -> openfief.views.v1.Drawdown
+	89,  // 102: openfief.views.v1.GetModelPortfolioResponse.targets:type_name -> openfief.views.v1.ModelTarget
+	92,  // 103: openfief.views.v1.GetModelPortfolioResponse.days:type_name -> openfief.views.v1.BacktestDay
+	90,  // 104: openfief.views.v1.GetModelPortfolioResponse.drawdown:type_name -> openfief.views.v1.Drawdown
+	91,  // 105: openfief.views.v1.GetModelPortfolioResponse.target_histories:type_name -> openfief.views.v1.ModelTargetHistory
+	97,  // 106: openfief.views.v1.ListPluginsResponse.plugins:type_name -> openfief.views.v1.Plugin
+	12,  // 107: openfief.views.v1.Plugin.trust:type_name -> openfief.views.v1.SignatureTrust
+	13,  // 108: openfief.views.v1.AttentionItemChange.state:type_name -> openfief.views.v1.AttentionItemState
+	14,  // 109: openfief.views.v1.AttentionItemChange.reason:type_name -> openfief.views.v1.AttentionItemReason
+	13,  // 110: openfief.views.v1.AttentionItem.state:type_name -> openfief.views.v1.AttentionItemState
+	98,  // 111: openfief.views.v1.AttentionItem.history:type_name -> openfief.views.v1.AttentionItemChange
+	15,  // 112: openfief.views.v1.AttentionItem.group:type_name -> openfief.views.v1.AttentionItemGroup
+	16,  // 113: openfief.views.v1.ListAttentionItemsRequest.view:type_name -> openfief.views.v1.AttentionView
+	99,  // 114: openfief.views.v1.ListAttentionItemsResponse.items:type_name -> openfief.views.v1.AttentionItem
+	103, // 115: openfief.views.v1.ActivityBatch.accounts:type_name -> openfief.views.v1.BatchAccount
+	4,   // 116: openfief.views.v1.ActivityChange.kind:type_name -> openfief.views.v1.TransactionKind
+	21,  // 117: openfief.views.v1.ActivityChange.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 118: openfief.views.v1.ActivityChange.amount:type_name -> openfief.views.v1.Money
+	17,  // 119: openfief.views.v1.Activity.kind:type_name -> openfief.views.v1.ActivityKind
+	102, // 120: openfief.views.v1.Activity.batch:type_name -> openfief.views.v1.ActivityBatch
+	108, // 121: openfief.views.v1.Activity.attempt:type_name -> openfief.views.v1.SyncAttempt
+	104, // 122: openfief.views.v1.Activity.change:type_name -> openfief.views.v1.ActivityChange
+	105, // 123: openfief.views.v1.ListActivityResponse.activities:type_name -> openfief.views.v1.Activity
+	18,  // 124: openfief.views.v1.SyncAttempt.error_class:type_name -> openfief.views.v1.SyncErrorClass
+	103, // 125: openfief.views.v1.SyncAttempt.accounts:type_name -> openfief.views.v1.BatchAccount
+	18,  // 126: openfief.views.v1.SyncStatus.last_error_class:type_name -> openfief.views.v1.SyncErrorClass
+	110, // 127: openfief.views.v1.SyncStatus.missing_prices:type_name -> openfief.views.v1.MissingPrices
+	19,  // 128: openfief.views.v1.MissingPrices.kind:type_name -> openfief.views.v1.MissingPricesKind
+	109, // 129: openfief.views.v1.ListSyncStatusesResponse.statuses:type_name -> openfief.views.v1.SyncStatus
+	109, // 130: openfief.views.v1.ListSyncAttemptsResponse.status:type_name -> openfief.views.v1.SyncStatus
+	108, // 131: openfief.views.v1.ListSyncAttemptsResponse.attempts:type_name -> openfief.views.v1.SyncAttempt
+	21,  // 132: openfief.views.v1.InstrumentPrice.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 133: openfief.views.v1.InstrumentPrice.close:type_name -> openfief.views.v1.Money
+	21,  // 134: openfief.views.v1.InstrumentListing.instrument:type_name -> openfief.views.v1.Instrument
+	115, // 135: openfief.views.v1.InstrumentListing.latest_price:type_name -> openfief.views.v1.InstrumentPrice
+	116, // 136: openfief.views.v1.InstrumentDetail.listings:type_name -> openfief.views.v1.InstrumentListing
+	117, // 137: openfief.views.v1.InstrumentDetail.exemption_classes:type_name -> openfief.views.v1.InstrumentExemptionClass
+	119, // 138: openfief.views.v1.InstrumentDetail.bond_terms:type_name -> openfief.views.v1.BondSeriesTerms
+	20,  // 139: openfief.views.v1.BondSeriesTerms.early_redemption_fee:type_name -> openfief.views.v1.Money
+	120, // 140: openfief.views.v1.BondSeriesTerms.attribution:type_name -> openfief.views.v1.BondTermsAttribution
+	118, // 141: openfief.views.v1.GetInstrumentResponse.instrument:type_name -> openfief.views.v1.InstrumentDetail
+	115, // 142: openfief.views.v1.ListInstrumentPricesResponse.prices:type_name -> openfief.views.v1.InstrumentPrice
+	21,  // 143: openfief.views.v1.MarketQuoteListing.instrument:type_name -> openfief.views.v1.Instrument
+	126, // 144: openfief.views.v1.MarketQuote.listing:type_name -> openfief.views.v1.MarketQuoteListing
+	20,  // 145: openfief.views.v1.MarketQuote.latest:type_name -> openfief.views.v1.Money
+	128, // 146: openfief.views.v1.MarketQuote.history:type_name -> openfief.views.v1.MarketQuotePoint
+	20,  // 147: openfief.views.v1.MarketQuotePoint.close:type_name -> openfief.views.v1.Money
+	127, // 148: openfief.views.v1.GetMarketQuoteResponse.quote:type_name -> openfief.views.v1.MarketQuote
+	126, // 149: openfief.views.v1.GetMarketQuoteResponse.candidates:type_name -> openfief.views.v1.MarketQuoteListing
+	21,  // 150: openfief.views.v1.InstrumentHolding.instrument:type_name -> openfief.views.v1.Instrument
+	34,  // 151: openfief.views.v1.InstrumentHolding.lots:type_name -> openfief.views.v1.Lot
+	130, // 152: openfief.views.v1.ListInstrumentHoldingsResponse.holdings:type_name -> openfief.views.v1.InstrumentHolding
+	32,  // 153: openfief.views.v1.ListInstrumentTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
+	43,  // 154: openfief.views.v1.ReadService.ListSleeves:input_type -> openfief.views.v1.ListSleevesRequest
+	45,  // 155: openfief.views.v1.ReadService.ListSleeveKinds:input_type -> openfief.views.v1.ListSleeveKindsRequest
+	49,  // 156: openfief.views.v1.ReadService.GetSettings:input_type -> openfief.views.v1.GetSettingsRequest
+	52,  // 157: openfief.views.v1.ReadService.ListYearlyTaxes:input_type -> openfief.views.v1.ListYearlyTaxesRequest
+	54,  // 158: openfief.views.v1.ReadService.ListAccounts:input_type -> openfief.views.v1.ListAccountsRequest
+	47,  // 159: openfief.views.v1.ReadService.ListConnectorBindings:input_type -> openfief.views.v1.ListConnectorBindingsRequest
+	56,  // 160: openfief.views.v1.ReadService.GetAccount:input_type -> openfief.views.v1.GetAccountRequest
+	58,  // 161: openfief.views.v1.ReadService.ListTransactions:input_type -> openfief.views.v1.ListTransactionsRequest
+	60,  // 162: openfief.views.v1.ReadService.ListHoldings:input_type -> openfief.views.v1.ListHoldingsRequest
+	62,  // 163: openfief.views.v1.ReadService.ListLots:input_type -> openfief.views.v1.ListLotsRequest
+	64,  // 164: openfief.views.v1.ReadService.ListCash:input_type -> openfief.views.v1.ListCashRequest
+	66,  // 165: openfief.views.v1.ReadService.ListAssertionChecks:input_type -> openfief.views.v1.ListAssertionChecksRequest
+	68,  // 166: openfief.views.v1.ReadService.ListAccountValuations:input_type -> openfief.views.v1.ListAccountValuationsRequest
+	70,  // 167: openfief.views.v1.ReadService.GetValuationStatus:input_type -> openfief.views.v1.GetValuationStatusRequest
+	72,  // 168: openfief.views.v1.ReadService.ListValuationTotals:input_type -> openfief.views.v1.ListValuationTotalsRequest
+	74,  // 169: openfief.views.v1.ReadService.ListValuationStatuses:input_type -> openfief.views.v1.ListValuationStatusesRequest
+	76,  // 170: openfief.views.v1.ReadService.ListPriceChecks:input_type -> openfief.views.v1.ListPriceChecksRequest
+	78,  // 171: openfief.views.v1.ReadService.GetAllocation:input_type -> openfief.views.v1.GetAllocationRequest
+	84,  // 172: openfief.views.v1.ReadService.GetPerformance:input_type -> openfief.views.v1.GetPerformanceRequest
+	87,  // 173: openfief.views.v1.ReadService.GetPeriodChange:input_type -> openfief.views.v1.GetPeriodChangeRequest
+	82,  // 174: openfief.views.v1.ReadService.ListTransfers:input_type -> openfief.views.v1.ListTransfersRequest
+	93,  // 175: openfief.views.v1.ReadService.GetModelPortfolio:input_type -> openfief.views.v1.GetModelPortfolioRequest
+	95,  // 176: openfief.views.v1.ReadService.ListPlugins:input_type -> openfief.views.v1.ListPluginsRequest
+	100, // 177: openfief.views.v1.ReadService.ListAttentionItems:input_type -> openfief.views.v1.ListAttentionItemsRequest
+	106, // 178: openfief.views.v1.ReadService.ListActivity:input_type -> openfief.views.v1.ListActivityRequest
+	111, // 179: openfief.views.v1.ReadService.ListSyncStatuses:input_type -> openfief.views.v1.ListSyncStatusesRequest
+	113, // 180: openfief.views.v1.ReadService.ListSyncAttempts:input_type -> openfief.views.v1.ListSyncAttemptsRequest
+	121, // 181: openfief.views.v1.ReadService.GetInstrument:input_type -> openfief.views.v1.GetInstrumentRequest
+	123, // 182: openfief.views.v1.ReadService.ListInstrumentPrices:input_type -> openfief.views.v1.ListInstrumentPricesRequest
+	125, // 183: openfief.views.v1.ReadService.GetMarketQuote:input_type -> openfief.views.v1.GetMarketQuoteRequest
+	131, // 184: openfief.views.v1.ReadService.ListInstrumentHoldings:input_type -> openfief.views.v1.ListInstrumentHoldingsRequest
+	133, // 185: openfief.views.v1.ReadService.ListInstrumentTransactions:input_type -> openfief.views.v1.ListInstrumentTransactionsRequest
+	44,  // 186: openfief.views.v1.ReadService.ListSleeves:output_type -> openfief.views.v1.ListSleevesResponse
+	46,  // 187: openfief.views.v1.ReadService.ListSleeveKinds:output_type -> openfief.views.v1.ListSleeveKindsResponse
+	50,  // 188: openfief.views.v1.ReadService.GetSettings:output_type -> openfief.views.v1.GetSettingsResponse
+	53,  // 189: openfief.views.v1.ReadService.ListYearlyTaxes:output_type -> openfief.views.v1.ListYearlyTaxesResponse
+	55,  // 190: openfief.views.v1.ReadService.ListAccounts:output_type -> openfief.views.v1.ListAccountsResponse
+	48,  // 191: openfief.views.v1.ReadService.ListConnectorBindings:output_type -> openfief.views.v1.ListConnectorBindingsResponse
+	57,  // 192: openfief.views.v1.ReadService.GetAccount:output_type -> openfief.views.v1.GetAccountResponse
+	59,  // 193: openfief.views.v1.ReadService.ListTransactions:output_type -> openfief.views.v1.ListTransactionsResponse
+	61,  // 194: openfief.views.v1.ReadService.ListHoldings:output_type -> openfief.views.v1.ListHoldingsResponse
+	63,  // 195: openfief.views.v1.ReadService.ListLots:output_type -> openfief.views.v1.ListLotsResponse
+	65,  // 196: openfief.views.v1.ReadService.ListCash:output_type -> openfief.views.v1.ListCashResponse
+	67,  // 197: openfief.views.v1.ReadService.ListAssertionChecks:output_type -> openfief.views.v1.ListAssertionChecksResponse
+	69,  // 198: openfief.views.v1.ReadService.ListAccountValuations:output_type -> openfief.views.v1.ListAccountValuationsResponse
+	71,  // 199: openfief.views.v1.ReadService.GetValuationStatus:output_type -> openfief.views.v1.GetValuationStatusResponse
+	73,  // 200: openfief.views.v1.ReadService.ListValuationTotals:output_type -> openfief.views.v1.ListValuationTotalsResponse
+	75,  // 201: openfief.views.v1.ReadService.ListValuationStatuses:output_type -> openfief.views.v1.ListValuationStatusesResponse
+	77,  // 202: openfief.views.v1.ReadService.ListPriceChecks:output_type -> openfief.views.v1.ListPriceChecksResponse
+	79,  // 203: openfief.views.v1.ReadService.GetAllocation:output_type -> openfief.views.v1.GetAllocationResponse
+	85,  // 204: openfief.views.v1.ReadService.GetPerformance:output_type -> openfief.views.v1.GetPerformanceResponse
+	88,  // 205: openfief.views.v1.ReadService.GetPeriodChange:output_type -> openfief.views.v1.GetPeriodChangeResponse
+	83,  // 206: openfief.views.v1.ReadService.ListTransfers:output_type -> openfief.views.v1.ListTransfersResponse
+	94,  // 207: openfief.views.v1.ReadService.GetModelPortfolio:output_type -> openfief.views.v1.GetModelPortfolioResponse
+	96,  // 208: openfief.views.v1.ReadService.ListPlugins:output_type -> openfief.views.v1.ListPluginsResponse
+	101, // 209: openfief.views.v1.ReadService.ListAttentionItems:output_type -> openfief.views.v1.ListAttentionItemsResponse
+	107, // 210: openfief.views.v1.ReadService.ListActivity:output_type -> openfief.views.v1.ListActivityResponse
+	112, // 211: openfief.views.v1.ReadService.ListSyncStatuses:output_type -> openfief.views.v1.ListSyncStatusesResponse
+	114, // 212: openfief.views.v1.ReadService.ListSyncAttempts:output_type -> openfief.views.v1.ListSyncAttemptsResponse
+	122, // 213: openfief.views.v1.ReadService.GetInstrument:output_type -> openfief.views.v1.GetInstrumentResponse
+	124, // 214: openfief.views.v1.ReadService.ListInstrumentPrices:output_type -> openfief.views.v1.ListInstrumentPricesResponse
+	129, // 215: openfief.views.v1.ReadService.GetMarketQuote:output_type -> openfief.views.v1.GetMarketQuoteResponse
+	132, // 216: openfief.views.v1.ReadService.ListInstrumentHoldings:output_type -> openfief.views.v1.ListInstrumentHoldingsResponse
+	134, // 217: openfief.views.v1.ReadService.ListInstrumentTransactions:output_type -> openfief.views.v1.ListInstrumentTransactionsResponse
+	186, // [186:218] is the sub-list for method output_type
+	154, // [154:186] is the sub-list for method input_type
+	154, // [154:154] is the sub-list for extension type_name
+	154, // [154:154] is the sub-list for extension extendee
+	0,   // [0:154] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_read_service_proto_init() }
@@ -10949,7 +11078,7 @@ func file_openfief_views_v1_read_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_views_v1_read_service_proto_rawDesc), len(file_openfief_views_v1_read_service_proto_rawDesc)),
 			NumEnums:      20,
-			NumMessages:   114,
+			NumMessages:   115,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

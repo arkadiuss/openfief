@@ -1,12 +1,12 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 	"regexp"
 	"slices"
 	"strings"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -19,7 +19,10 @@ type Binding struct {
 
 // ErrAccountNotBound reports a delivery that names an account its connector
 // instance is not bound to.
-var ErrAccountNotBound = errors.New("account not bound to the connector instance")
+var ErrAccountNotBound error = &kernel.RefusalError{
+	Text:   "account not bound to the connector instance",
+	Public: "The connector isn't connected to an account this belongs to, so nothing was booked. Connect them on the Accounts page.",
+}
 
 // UnboundAccountsError reports the accounts a connector instance's delivery
 // names without a connector binding to them. The whole delivery is refused.
@@ -72,7 +75,10 @@ func CheckBound(instance string, bound []ledger.AccountID, m *Mapping) error {
 
 // ErrInvalidInstanceName reports a connector instance name that is not a
 // plugin's name.
-var ErrInvalidInstanceName = errors.New("invalid connector instance name")
+var ErrInvalidInstanceName error = &kernel.RefusalError{
+	Text:   "invalid connector instance name",
+	Public: "This isn't the name of a connector, so nothing was saved. Choose one from the list.",
+}
 
 // maxInstanceNameLen is the longest name of a plugin instance (D-48), so
 // that its Service name, "plugin-<name>", fits in a DNS label.

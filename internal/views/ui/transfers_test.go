@@ -181,7 +181,7 @@ func TestTransfersRefusals(t *testing.T) {
 
 	rec = h.serve(t, withSession(transferPost("/inbox/transfers/confirm", "w2"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The decision was not recorded: test/d1 is already a leg of a confirmed transfer")
+	wantBody(t, rec, "test/d1 is already a leg of a confirmed transfer")
 
 	bad := request(http.MethodPost, "/inbox/transfers/reject", "withdrawal_source=test")
 	bad.Header.Set("Content-Type", "application/x-www-form-urlencoded")

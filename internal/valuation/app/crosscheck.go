@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -12,7 +11,10 @@ import (
 // ErrUnknownPriceCheck reports an acknowledgement of a price check that
 // doesn't exist: no cross-check price of that instrument, date and source
 // is compared with a price.
-var ErrUnknownPriceCheck = errors.New("no such price check")
+var ErrUnknownPriceCheck error = &kernel.RefusalError{
+	Text:   "no such price check",
+	Public: "There is no such price check any more, so nothing was changed. Reload the page.",
+}
 
 // CrossCheckStore stores cross-check prices, the owner's price check
 // thresholds and acknowledgements, and reads them back with the prices the

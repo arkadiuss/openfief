@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-source-owner-switch",
+  "sourceFile": "internal/valuation/app/series.go",
+  "symbol": "Rankings.SetSeriesSource",
+  "verdict": "keeps",
+  "note": "A source without a value of the series is still refused, with a clearer text.",
+  "statementHash": "sha256:6a412cf84e4b12c76318c409aec24cb9c7862c970e779117cb3671a71fa80edb",
+  "codeHash": "sha256:35172e0d18b84ba937fedf978c1ffc1540b4f402be61b424289de7c7ea6543a2",
+  "startLine": 35,
+  "endLine": 69,
+  "recordedAt": "2026-12-29T23:04:17.707Z"
+}

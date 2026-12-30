@@ -1476,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-226622861154
+  - type: executable_for
+    from: SYM-public-text-ingest-connectapi-deletedaccount-internal-test-testanaccountdeletedmeanwhile
+    to: TEST-ingest-connectapi-deleted-meanwhile
+    created_at: 2026-12-29T23:37:20.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66d160896537
+  - type: specified_by
+    from: REQ-ingest-unplanned-sync-waits
+    to: SCEN-ingest-unplanned-sync-waits
+    created_at: 2026-12-30T01:12:41.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-634a6a996aa2

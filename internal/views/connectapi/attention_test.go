@@ -33,6 +33,7 @@ type attentionBody struct {
 		State         string `json:"state"`
 		Detail        string `json:"detail"`
 		OwnerResolves bool   `json:"ownerResolves"`
+		Loading       bool   `json:"loading"`
 		History       []struct {
 			Seq    int    `json:"seq"`
 			State  string `json:"state"`
@@ -83,6 +84,9 @@ func TestRESTAttentionItems(t *testing.T) {
 			{Seq: 1, State: attention.StateOpen, Reason: attention.ReasonRaised, At: at},
 			{Seq: 2, State: attention.StateResolved, Reason: attention.ReasonCleared, At: at.Add(time.Hour)},
 		}},
+		{ID: 3, Kind: "market-data-gap", Subject: "acc-1/index_readings/cpi", Changes: []attention.Change{
+			{Seq: 1, State: attention.StateOpen, Reason: attention.ReasonRaised, Detail: "still loading", Loading: true, At: at},
+		}},
 	}
 	var log bytes.Buffer
 	h, err := connectapi.New(newViews(t, newLedger(t), app.WithJurisdiction(pl.NewPack(), fakeTerms{}), app.WithAttention(items)),
@@ -103,8 +107,8 @@ func TestRESTAttentionItems(t *testing.T) {
 	}
 }
 
-// checkAttentionBody fails t unless body lists the open import problems
-// and the cleared missing setting.
+// checkAttentionBody fails t unless body lists the open import problems,
+// the cleared missing setting and the gap still loading.
 func checkAttentionBody(t *testing.T, body []byte) {
 	t.Helper()
 	var got attentionBody
@@ -114,15 +118,16 @@ func checkAttentionBody(t *testing.T, body []byte) {
 	summary := make([]string, 0, len(got.Items))
 	for _, it := range got.Items {
 		last := it.History[len(it.History)-1]
-		summary = append(summary, fmt.Sprintf("%s %s %s %q resolves=%t history=%d last=%s at %s",
-			it.ID, it.Kind, it.State, it.Detail, it.OwnerResolves, len(it.History), last.Reason, last.At))
+		summary = append(summary, fmt.Sprintf("%s %s %s %q resolves=%t loading=%t history=%d last=%s at %s",
+			it.ID, it.Kind, it.State, it.Detail, it.OwnerResolves, it.Loading, len(it.History), last.Reason, last.At))
 	}
 	want := []string{
-		`1 import-problems ATTENTION_ITEM_STATE_OPEN "flex-main: 2 rows left out" resolves=true history=1 last=ATTENTION_ITEM_REASON_RAISED at 2026-03-02T10:00:00Z`,
-		`2 setting-missing ATTENTION_ITEM_STATE_RESOLVED "" resolves=false history=2 last=ATTENTION_ITEM_REASON_CLEARED at 2026-03-02T11:00:00Z`,
+		`1 import-problems ATTENTION_ITEM_STATE_OPEN "flex-main: 2 rows left out" resolves=true loading=false history=1 last=ATTENTION_ITEM_REASON_RAISED at 2026-03-02T10:00:00Z`,
+		`2 setting-missing ATTENTION_ITEM_STATE_RESOLVED "" resolves=false loading=false history=2 last=ATTENTION_ITEM_REASON_CLEARED at 2026-03-02T11:00:00Z`,
+		`3 market-data-gap ATTENTION_ITEM_STATE_OPEN "still loading" resolves=false loading=true history=1 last=ATTENTION_ITEM_REASON_RAISED at 2026-03-02T10:00:00Z`,
 	}
-	if diff := cmp.Diff(want, summary); diff != "" || got.Open != 1 {
-		t.Errorf("items (-want +got):\n%s\nopen: %d, want 1", diff, got.Open)
+	if diff := cmp.Diff(want, summary); diff != "" || got.Open != 2 {
+		t.Errorf("items (-want +got):\n%s\nopen: %d, want 2", diff, got.Open)
 	}
 }
 

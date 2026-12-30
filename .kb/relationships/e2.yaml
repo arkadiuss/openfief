@@ -2176,3 +2176,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb5c1ab97676
+  - type: executable_for
+    from: SYM-removed-account-ingest-app-accounts-test-goneledger
+    to: TEST-ingest-app-accounts
+    created_at: 2026-12-29T18:56:42.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f883a18a92f
+  - type: implements
+    from: SYM-public-text-ledger-connectapi-instruments-instrumentcode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:34:54.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11e98d40b9c7
+  - type: covered_by
+    from: SYM-public-text-ledger-connectapi-instruments-instrumentcode
+    to: TEST-ledger-connectapi-instruments
+    created_at: 2026-12-29T22:34:54.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f9f351087c0
+  - type: executable_for
+    from: SYM-public-text-ingest-connectapi-statements-test-testaconnectorsreasonisshownandneverlogged
+    to: TEST-ingest-connectapi-statements
+    created_at: 2026-12-29T22:39:31.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05db3c53f287
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-protomessage
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:37:17.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f66a9d580588
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-protomessage
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:37:17.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-496b13c2703b

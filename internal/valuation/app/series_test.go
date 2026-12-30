@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"context"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -121,11 +122,20 @@ func TestSetGapThreshold(t *testing.T) {
 	}
 }
 
+// catchingUp is app.CatchUps over a fixed set of sources.
+type catchingUp map[string]bool
+
+func (c catchingUp) CatchingUp(_ context.Context, source string) (bool, error) {
+	return c[source], nil
+}
+
 // TestRevalueRaisesGaps checks D-94's gap rule through a revaluation: a
 // series a holding needs today whose source has had no value for longer
 // than its kind's threshold raises an attention item for the account and
-// series, naming the source and its last value's date; every other series
-// read is cleared, so the item resolves once values resume.
+// series, naming the source and its last value's date; the account's every
+// other standing item is cleared, so an item resolves once values resume or
+// no holding needs the series, and another account's stays. The item of a
+// source that is catching up says that its data is still loading.
 func TestRevalueRaisesGaps(t *testing.T) {
 	t.Parallel()
 	etf := valuation.PriceSeries(instrument(t, etfISIN, "SYNTH").String())
@@ -133,6 +143,8 @@ func TestRevalueRaisesGaps(t *testing.T) {
 		name        string
 		lastPrice   string
 		gaps        map[valuation.MarketDataKind]int
+		catchingUp  catchingUp
+		nothingHeld bool
 		wantRaised  []string
 		wantCleared []string
 	}{
@@ -147,6 +159,20 @@ func TestRevalueRaisesGaps(t *testing.T) {
 			wantCleared: []string{app.GapKind + " acc-1/" + etf.String(), app.GapKind + " acc-1/fx_rates/USD"},
 		},
 		{
+			name: "its source is catching up", lastPrice: "2026-03-03", catchingUp: catchingUp{"vendor": true},
+			wantRaised:  []string{app.GapKind + " acc-1/" + etf.String() + ": loading: vendor is still loading its history. This clears by itself when it has caught up."},
+			wantCleared: []string{app.GapKind + " acc-1/fx_rates/USD"},
+		},
+		{
+			name: "another source is catching up", lastPrice: "2026-03-03", catchingUp: catchingUp{"other": true},
+			wantRaised:  []string{app.GapKind + " acc-1/" + etf.String() + ": no value from vendor since 2026-03-03"},
+			wantCleared: []string{app.GapKind + " acc-1/fx_rates/USD"},
+		},
+		{
+			name: "the holdings were deleted", lastPrice: "2026-03-03", nothingHeld: true,
+			wantCleared: []string{app.GapKind + " acc-1/" + etf.String(), app.GapKind + " acc-1/fx_rates/USD"},
+		},
+		{
 			name: "values resumed", lastPrice: "2026-03-12",
 			wantCleared: []string{app.GapKind + " acc-1/" + etf.String(), app.GapKind + " acc-1/fx_rates/USD"},
 		},
@@ -158,8 +184,14 @@ func TestRevalueRaisesGaps(t *testing.T) {
 			s.prices = []valuation.Price{usdPrice(t, "2026-03-02", "100"), usdPrice(t, tt.lastPrice, "101.5")}
 			s.rates = []valuation.FXRate{rate(t, "USD", "2026-03-02", "4.0000"), rate(t, "USD", "2026-03-11", "4.0100")}
 			s.gaps = valuation.GapThresholds{Days: tt.gaps}
-			attention := &fakeAttention{only: app.GapKind}
-			r := revaluer(t, etfLedger(t), s, "2026-03-12").WithAttention(attention)
+			attention := &fakeAttention{only: app.GapKind, standing: []app.StandingItem{
+				{Subject: "acc-1/" + etf.String()}, {Subject: "acc-1/fx_rates/USD", Loading: true}, {Subject: "acc-10/" + etf.String()},
+			}}
+			l := etfLedger(t)
+			if tt.nothingHeld {
+				l = &fakeLedger{}
+			}
+			r := revaluer(t, l, s, "2026-03-12").WithAttention(attention).WithCatchUps(tt.catchingUp)
 			if _, err := r.Revalue(t.Context(), acc1, date(t, "2026-03-02")); err != nil {
 				t.Fatalf("Revalue: %v", err)
 			}

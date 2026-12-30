@@ -17,19 +17,34 @@ import (
 var (
 	// ErrNoSession reports a session token that is missing, unknown,
 	// expired or revoked.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrNotOwner reports a valid session without owner scope, or an origin
 	// the core does not serve the owner on.
-	ErrNotOwner = errors.New("only the owner may do this")
+	ErrNotOwner error = &kernel.RefusalError{
+		Text:   "only the owner may do this",
+		Public: kernel.TextNotOwner,
+	}
 	// ErrInvalidInput reports a feature, role, tier or reference the
 	// settings do not accept.
-	ErrInvalidInput = errors.New("invalid input")
+	ErrInvalidInput error = &kernel.RefusalError{
+		Text:   "invalid input",
+		Public: "One of the settings can't be right, so nothing was saved. Check them and try again.",
+	}
 	// ErrFeatureNotBuilt reports an attempt to turn on a feature the core has no
 	// code to run yet.
-	ErrFeatureNotBuilt = errors.New("nothing runs this feature yet, so it can't be turned on")
+	ErrFeatureNotBuilt error = &kernel.RefusalError{
+		Text:   "nothing runs this feature yet, so it can't be turned on",
+		Public: "Nothing in OpenFief runs this feature yet, so it can't be turned on.",
+	}
 	// ErrOpinionsOnDemo reports an attempt to turn opinions on in a public
 	// demo, which never gives one (D-225, R-7).
-	ErrOpinionsOnDemo = errors.New("a public demo never gives opinions")
+	ErrOpinionsOnDemo error = &kernel.RefusalError{
+		Text:   "a public demo never gives opinions",
+		Public: "A public demo never gives opinions, so this can't be turned on here.",
+	}
 	// ErrProviderUnavailable reports a provider instance that can't be
 	// reached, is down, is too slow or refused the plugin's key: the router
 	// tries the route's next model.

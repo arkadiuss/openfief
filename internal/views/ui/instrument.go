@@ -305,7 +305,7 @@ func checksReturnTo(checks []instrumentChecks, next string) {
 func (s *server) afterInstrumentForm(w http.ResponseWriter, r *http.Request, sess session, isin, name string, err error) {
 	code := connect.CodeOf(err)
 	if status, refused := refusalStatus(code); refused && code != connect.CodePermissionDenied && code != connect.CodeNotFound {
-		s.renderInstrument(w, r, sess, isin, status, instrumentForm{Name: r.PostFormValue("name"), Error: "The core refused this: " + connectMessage(err)})
+		s.renderInstrument(w, r, sess, isin, status, instrumentForm{Name: r.PostFormValue("name"), Error: connectMessage(err)})
 		return
 	}
 	s.coreFailed(w, r, name, err)

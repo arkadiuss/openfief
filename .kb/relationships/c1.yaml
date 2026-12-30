@@ -1742,3 +1742,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21c8f1434003
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-checkin
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:59:17.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9773d96a471
+  - type: executable_for
+    from: SYM-public-text-valuation-postgres-worker-test-testworkerkeepsnothingofadeletedaccount
+    to: TEST-valuation-postgres-worker
+    created_at: 2026-12-29T23:34:47.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-027883ebb648

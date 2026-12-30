@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-number-format-setting",
+  "sourceFile": "internal/valuation/connectapi/settings.go",
+  "symbol": "settingsService.fail",
+  "verdict": "keeps",
+  "note": "The same errors get the same codes; an unknown format is still refused.",
+  "statementHash": "sha256:1507d12e6193d1890e468506e2350c33273d51b0fa62d4e408209110ae0d1aec",
+  "codeHash": "sha256:177a96bbc6a747b542e58b91df62c246a580f6139eac16096c7c2612f101ece9",
+  "startLine": 157,
+  "endLine": 164,
+  "recordedAt": "2026-12-29T23:04:14.378Z"
+}

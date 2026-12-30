@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-9-three-values-stored",
+  "sourceFile": "internal/valuation/postgres/rows.go",
+  "symbol": "scanValuation",
+  "verdict": "keeps",
+  "note": "Two more columns; gross, net and liquidation are stored and read as before.",
+  "statementHash": "sha256:d317e7b2c88f76262a7a45349a2dd3f829bffdd33aa77f4f7d7962906f8e3385",
+  "codeHash": "sha256:b9b0ea052a41264407481db05deafcd412ea6e5a29ab3f5885ea3e6980d6be27",
+  "startLine": 81,
+  "endLine": 95,
+  "recordedAt": "2026-12-29T23:29:20.353Z"
+}

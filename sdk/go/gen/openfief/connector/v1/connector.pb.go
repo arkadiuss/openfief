@@ -3322,7 +3322,14 @@ type SyncResponse struct {
 	Delivery *Delivery              `protobuf:"bytes,1,opt,name=delivery,proto3" json:"delivery,omitempty"`
 	// Where the next sync continues from; the core stores it once the
 	// delivery is imported.
-	Watermark     string `protobuf:"bytes,2,opt,name=watermark,proto3" json:"watermark,omitempty"`
+	Watermark string `protobuf:"bytes,2,opt,name=watermark,proto3" json:"watermark,omitempty"`
+	// Whether the source holds more already, which this delivery left out to
+	// stay within the source's limits, such as the later years of a long
+	// history. The core then syncs again at once, from watermark, instead of
+	// after its sync interval, as long as each sync moves the watermark, and
+	// for a bounded number of syncs in a row. Unset means that the delivery
+	// holds everything there is now.
+	More          bool `protobuf:"varint,3,opt,name=more,proto3" json:"more,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3369,6 +3376,13 @@ func (x *SyncResponse) GetWatermark() string {
 		return x.Watermark
 	}
 	return ""
+}
+
+func (x *SyncResponse) GetMore() bool {
+	if x != nil {
+		return x.More
+	}
+	return false
 }
 
 // FileHeader describes the file an ImportFile call carries.
@@ -4176,10 +4190,11 @@ const file_openfief_connector_v1_connector_proto_rawDesc = "" +
 	"\bquantity\x18\x02 \x01(\tR\bquantity\x12\x16\n" +
 	"\x06opened\x18\x03 \x01(\tR\x06opened\x120\n" +
 	"\x04cost\x18\x04 \x01(\v2\x1c.openfief.connector.v1.MoneyR\x04cost\x12\x18\n" +
-	"\aopening\x18\x05 \x01(\bR\aopening\"i\n" +
+	"\aopening\x18\x05 \x01(\bR\aopening\"}\n" +
 	"\fSyncResponse\x12;\n" +
 	"\bdelivery\x18\x01 \x01(\v2\x1f.openfief.connector.v1.DeliveryR\bdelivery\x12\x1c\n" +
-	"\twatermark\x18\x02 \x01(\tR\twatermark\"\xd5\x01\n" +
+	"\twatermark\x18\x02 \x01(\tR\twatermark\x12\x12\n" +
+	"\x04more\x18\x03 \x01(\bR\x04more\"\xd5\x01\n" +
 	"\n" +
 	"FileHeader\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12/\n" +

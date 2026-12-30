@@ -1623,3 +1623,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13fb5ce73c88
+  - type: verified_by
+    from: SCEN-ledger-removed-account
+    to: TEST-ledger-removal
+    created_at: 2026-12-29T18:45:09.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6230b91e03ee
+  - type: verified_by
+    from: SCEN-ledger-removed-account
+    to: TEST-ledger-app-deletions
+    created_at: 2026-12-29T18:45:09.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69d4dce9b3a2
+  - type: verified_by
+    from: SCEN-ledger-removed-account
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:45:09.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f17d7cd9de10
+  - type: implements
+    from: SYM-public-text-ingest-connectapi-syncs-retrycode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:34:18.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-352c57c40660
+  - type: covered_by
+    from: SYM-public-text-ingest-connectapi-syncs-retrycode
+    to: TEST-ingest-connectapi-syncs
+    created_at: 2026-12-29T22:34:18.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b09ac9fb925
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-findsentinels
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:38:43.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ce89ce2669f
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-findsentinels
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:38:43.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6f311373fa0
+  - type: executable_for
+    from: SYM-m1-cmd-core-catchup-test-flatcpi-cpi
+    to: TEST-core-fresh-install-catches-up
+    created_at: 2026-12-29T22:28:09.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc9f208a0aa3
+  - type: implements
+    from: SYM-m1-valuation-app-gaps-revaluer-cleargaps
+    to: REQ-valuation-gap-items-of-account-cleared
+    created_at: 2026-12-30T00:10:49.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e281dfb760f
+  - type: covered_by
+    from: SYM-m1-valuation-app-gaps-revaluer-cleargaps
+    to: TEST-valuation-app-series
+    created_at: 2026-12-30T00:10:50.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6372dfe43438

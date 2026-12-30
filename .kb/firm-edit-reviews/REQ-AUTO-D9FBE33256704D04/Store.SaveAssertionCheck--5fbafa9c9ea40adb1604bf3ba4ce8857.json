@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-D9FBE33256704D04",
+  "sourceFile": "internal/ledger/postgres/checks.go",
+  "symbol": "Store.SaveAssertionCheck",
+  "verdict": "keeps",
+  "note": "The same statement stores the check; a write for a deleted account now has an error of its own.",
+  "statementHash": "sha256:d8419c52291f38887e647b37130a74b5dcf61d9e8beb97b10a52b082a52bc221",
+  "codeHash": "sha256:854519a0b4a690f9b97b0d02315d75fa70ab81ea96dcc6fea6f061de1f56efb0",
+  "startLine": 18,
+  "endLine": 42,
+  "recordedAt": "2026-12-29T19:51:07.371Z"
+}

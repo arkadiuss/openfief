@@ -86,10 +86,11 @@ func (s *Store) ReleaseSync(ctx context.Context, instance string, until time.Tim
 }
 
 // KeepWatermark stores origin as instance's, and empties its watermark unless
-// keep.
+// keep; what it then loads from the beginning counts as loading anew.
 func (s *Store) KeepWatermark(ctx context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error {
 	if _, err := s.pool.Exec(ctx, `
-		UPDATE ingest.connector_instances SET watermark = CASE WHEN $6 THEN watermark ELSE '' END, watermark_repository = $2,
+		UPDATE ingest.connector_instances SET watermark = CASE WHEN $6 THEN watermark ELSE '' END,
+			catching_up_since = CASE WHEN $6 THEN catching_up_since END, watermark_repository = $2,
 			watermark_signer = $3, watermark_market_data = $4, watermark_fief_instruments = $5
 		WHERE instance = $1`,
 		instance, origin.Repository, origin.Signer, origin.MarketData, origin.FiefInstruments, keep); err != nil {
@@ -156,7 +157,7 @@ func (s *Store) StartBatch(ctx context.Context, instance string, b app.OpenBatch
 
 // CompleteSync records b as completed when a ended, with the missing prices it
 // tells of, stores the instance's
-// watermark, next sync and released claim, or with a non-zero hold its
+// watermark, next sync, since when it is catching up, anew after a sync that came long overdue, and released claim, or with a non-zero hold its
 // claim renewed until hold (D-154), and appends a to its sync history, in
 // one database transaction.
 func (s *Store) CompleteSync(ctx context.Context, b *ingest.Batch, watermark string, a *ingest.SyncAttempt, hold time.Time) error {
@@ -186,9 +187,10 @@ func (s *Store) CompleteSync(ctx context.Context, b *ingest.Batch, watermark str
 		}
 		if _, err := tx.Exec(ctx, `
 			UPDATE ingest.connector_instances SET watermark = $2, failures = 0,
-				next_sync_at = $3, lease_until = $4, open_batch = NULL
+				next_sync_at = $3, lease_until = $4, open_batch = NULL,
+				catching_up_since = CASE WHEN $5 THEN coalesce(CASE WHEN next_sync_at > $7 THEN catching_up_since END, $6) END
 			WHERE instance = $1`,
-			instance, watermark, next, lease); err != nil {
+			instance, watermark, next, lease, a.CatchingUp, at, at.Add(-overdue)); err != nil {
 			return fmt.Errorf("storing the watermark: %w", err)
 		}
 		return appendAttempt(ctx, tx, a)
@@ -308,6 +310,39 @@ func (s *Store) UnsupportedBatches(ctx context.Context) ([]ingest.BatchProblems,
 		return nil, fmt.Errorf("loading batches with unsupported rows: %w", err)
 	}
 	return out, nil
+}
+
+// overdue is how long after its next sync was due an instance still counts
+// as catching up: long enough for a sync that waits for a worker or runs, and
+// short enough that an instance no longer installed, which is never synced
+// again, doesn't count for long.
+const overdue = time.Hour
+
+// longestCatchUp is how long an instance counts as catching up at most: one
+// that says for a day that it has more to deliver may never end, and what its
+// source stopped delivering must show as missing.
+const longestCatchUp = 24 * time.Hour
+
+// CatchingUp reports whether instance is still delivering what its source
+// already holds, at now: its last sync left more for the next one, or its
+// first one runs, which hasn't said yet. An instance whose syncs failed
+// ingest.KeepsFailingAttempts times in a row, that is long overdue or that has caught up for a day, isn't
+// catching up any more: what it lacks is missing.
+func (s *Store) CatchingUp(ctx context.Context, instance string, now time.Time) (bool, error) {
+	var catching bool
+	err := s.pool.QueryRow(ctx, `
+		SELECT coalesce(bool_or(CASE
+			WHEN i.failures >= $3 THEN false
+			WHEN i.catching_up_since IS NOT NULL THEN i.next_sync_at > $4 AND i.catching_up_since > $5
+			ELSE i.lease_until > $2 AND NOT EXISTS (
+				SELECT 1 FROM ingest.sync_attempts a WHERE a.instance = i.instance AND a.error_class IS NULL)
+			END), false)
+		FROM ingest.connector_instances i WHERE i.instance = $1`,
+		instance, now, ingest.KeepsFailingAttempts, now.Add(-overdue), now.Add(-longestCatchUp)).Scan(&catching)
+	if err != nil {
+		return false, fmt.Errorf("loading whether %s is catching up: %w", instance, err)
+	}
+	return catching, nil
 }
 
 // SyncStates returns every instance's next sync, the zero time for one

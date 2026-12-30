@@ -2,9 +2,9 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 )
 
@@ -12,9 +12,15 @@ import (
 var (
 	// ErrExists reports a kind or sleeve whose key or ID, made from the
 	// name, is taken.
-	ErrExists = errors.New("already exists")
+	ErrExists error = &kernel.RefusalError{
+		Text:   "already exists",
+		Public: "One with this name, or one too close to it, exists already, so nothing was added. Choose another name.",
+	}
 	// ErrNotFound reports a kind or sleeve to change that is not stored.
-	ErrNotFound = errors.New("not found")
+	ErrNotFound error = &kernel.RefusalError{
+		Text:   "not found",
+		Public: "This doesn't exist any more, so nothing was changed. Reload the page.",
+	}
 )
 
 // SleeveStore stores sleeve kinds and sleeves, checking each against the

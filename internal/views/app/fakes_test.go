@@ -125,6 +125,15 @@ func (f fakeStatuses) Status(_ context.Context, id ledger.AccountID) (valuationa
 	return f[id], nil
 }
 
+func (f fakeStatuses) Statuses(context.Context) ([]valuationapp.ValuationStatus, error) {
+	out := make([]valuationapp.ValuationStatus, 0, len(f))
+	for id, s := range f {
+		s.Account = id
+		out = append(out, s)
+	}
+	return out, nil
+}
+
 // fakeRates returns a currency's fixed FX rates up to a date.
 type fakeRates []valuation.FXRate
 
@@ -237,9 +246,9 @@ func newFixture(t *testing.T) *fixture {
 	}
 }
 
-func (f *fixture) views(t *testing.T) *app.Views {
+func (f *fixture) views(t *testing.T, opts ...app.Option) *app.Views {
 	t.Helper()
-	v, err := app.New(f.ledger, f.valuations, f.statuses, f.rates, cur(t, "PLN"), cur(t, "PLN"), app.WithPortfolio(f.ledger))
+	v, err := app.New(f.ledger, f.valuations, f.statuses, f.rates, cur(t, "PLN"), cur(t, "PLN"), append(opts, app.WithPortfolio(f.ledger))...)
 	if err != nil {
 		t.Fatalf("app.New(PLN): %v", err)
 	}

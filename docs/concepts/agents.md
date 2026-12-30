@@ -58,7 +58,7 @@ An agent that couldn't read its wake answers `ABORTED`, and one that already wor
 
 ### What a refused call says
 
-The core tells the fief's own agent why it may not call now, as a `CallRefusal` in the error's details: the wake is over, agents are off, a kill stands or came during the wake, or the fief isn't active. Anyone else gets `PERMISSION_DENIED` with one text for every reason. The comment at the top of [agent.proto](../../proto/openfief/agent/v1/agent.proto) lists the codes.
+The core tells the fief's own agent why it may not call now, as a `CallRefusal` in the error's details: the wake is over, agents are off, a kill stands or came during the wake, or the fief isn't active. Anyone else gets `PERMISSION_DENIED` with one text for every reason. Every text is a fixed one, so it never quotes an error of the core's. The comment at the top of [agent.proto](../../proto/openfief/agent/v1/agent.proto) lists the codes.
 
 An intent has two kinds of "no", and they are answers rather than errors:
 

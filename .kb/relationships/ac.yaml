@@ -1672,3 +1672,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dff8e6e59187
+  - type: implements
+    from: SYM-public-text-portfolio-connectapi-service-modelcode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:35:40.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-028962eb9097
+  - type: covered_by
+    from: SYM-public-text-portfolio-connectapi-service-modelcode
+    to: TEST-portfolio-connectapi
+    created_at: 2026-12-29T22:35:40.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3a20f151628
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-iserrorf
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:41:28.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38a86423d39b
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-iserrorf
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:41:28.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-760c50956cea
+  - type: implements
+    from: SYM-m1-ingest-postgres-store-store-catchingup
+    to: REQ-ingest-catching-up-state
+    created_at: 2026-12-29T22:18:57.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00e530725a14
+  - type: covered_by
+    from: SYM-m1-ingest-postgres-store-store-catchingup
+    to: TEST-ingest-postgres-catching-up
+    created_at: 2026-12-29T22:18:57.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e883820aac3
+  - type: implements
+    from: SYM-m1-valuation-gus-client-client-pace
+    to: REQ-valuation-gus-pace
+    created_at: 2026-12-29T22:35:08.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6798189c4903
+  - type: covered_by
+    from: SYM-m1-valuation-gus-client-client-pace
+    to: TEST-valuation-gus-pace
+    created_at: 2026-12-29T22:35:08.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1ecdae0ec73
+  - type: executable_for
+    from: SYM-m1-ingest-app-catchup-test-oneunplanned
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-30T01:13:25.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd8771199422

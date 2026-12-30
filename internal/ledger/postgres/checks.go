@@ -13,7 +13,8 @@ import (
 
 // SaveAssertionCheck creates c or replaces the stored check of the same
 // account, date and ledger account, with whether the owner entered it
-// (D-158).
+// (D-158). An account deleted meanwhile fails with an error wrapping
+// app.ErrUnknownAccount (D-120).
 func (s *Store) SaveAssertionCheck(ctx context.Context, c *app.AssertionCheck) error {
 	a := &c.Assertion
 	var currency *string
@@ -31,6 +32,9 @@ func (s *Store) SaveAssertionCheck(ctx context.Context, c *app.AssertionCheck) e
 		    entered = EXCLUDED.entered, checked_at = now()`,
 		string(a.Account), a.Date.String(), a.Book.String(), a.Book.Kind.String(), currency, in.isin, in.symbol,
 		a.Balance.String(), c.Status.String(), c.Derived.String(), a.Entered)
+	if accountGone(err) {
+		return fmt.Errorf("saving a balance assertion check: %w: %s", app.ErrUnknownAccount, a.Account)
+	}
 	if err != nil {
 		return fmt.Errorf("saving the balance assertion check of %s on %s: %w", a.Account, a.Date, err)
 	}

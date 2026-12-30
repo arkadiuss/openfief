@@ -4,10 +4,10 @@
   "sourceFile": "internal/ask/ask.go",
   "symbol": "Limits.Validate",
   "verdict": "keeps",
-  "note": "Refuses flags outside the same maximums the UI's config had, so no installation runs an endless loop. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "Every limit still has a most; an owner may allow up to 16000 output tokens, and the default stays 800.",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:5df45556a4ed8ac9c495830db106fd08b36cb4976d51ba115a933a1239ae3df9",
-  "startLine": 89,
-  "endLine": 106,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "codeHash": "sha256:74304f3c4412aa47024993430d4cbc18184684b33bdec0c3e052e05100fd1353",
+  "startLine": 102,
+  "endLine": 122,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
 }

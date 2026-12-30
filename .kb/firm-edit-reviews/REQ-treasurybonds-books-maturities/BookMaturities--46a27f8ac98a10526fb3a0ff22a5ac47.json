@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-treasurybonds-books-maturities",
+  "sourceFile": "internal/ingest/treasurybonds/maturities.go",
+  "symbol": "BookMaturities",
+  "verdict": "keeps",
+  "note": "Only the text of the problem for missing index readings changed; maturities are booked as before.",
+  "statementHash": "sha256:75e0d467b3947ba3b19b349515074dca64131828d252f01e177a22cf422919e1",
+  "codeHash": "sha256:d8068c580bcbda10b62ad256116e34f59921db17bd08ffdd5ad7327229d63766",
+  "startLine": 106,
+  "endLine": 111,
+  "recordedAt": "2026-12-30T00:54:00.712Z"
+}

@@ -1,7 +1,6 @@
 package valuation
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -13,10 +12,16 @@ import (
 var (
 	// ErrInvalidSeries reports a series whose key names no instrument, no
 	// currency, or no index kind.
-	ErrInvalidSeries = errors.New("invalid market-data series")
+	ErrInvalidSeries error = &kernel.RefusalError{
+		Text:   "invalid market-data series",
+		Public: "This isn't an instrument, a currency or an index OpenFief has data for, so nothing was saved. Reload the page and try again.",
+	}
 	// ErrInvalidGapThreshold reports a gap threshold outside 1 to 3660
 	// days.
-	ErrInvalidGapThreshold = errors.New("invalid gap threshold")
+	ErrInvalidGapThreshold error = &kernel.RefusalError{
+		Text:   "invalid gap threshold",
+		Public: "The number of days is too small or too large, so nothing was saved. Enter a whole number of days from 1 up.",
+	}
 )
 
 // SourceRulesVersion is the version of the rules by which a series takes
@@ -205,7 +210,8 @@ func ValidateGapThreshold(kind MarketDataKind, days int) error {
 		return fmt.Errorf("%w: %d", ErrUnknownMarketDataKind, int(kind))
 	}
 	if days < 1 || days > maxGapThreshold {
-		return fmt.Errorf("%w: %s: %d days; it must be 1 to %d", ErrInvalidGapThreshold, kind, days, maxGapThreshold)
+		return fmt.Errorf("%w: %s: %d days; it must be 1 to %d", kernel.Refuse(ErrInvalidGapThreshold,
+			kernel.PublicText(fmt.Sprintf("The number of days must be from 1 to %d, so nothing was saved.", maxGapThreshold))), kind, days, maxGapThreshold)
 	}
 	return nil
 }
@@ -219,6 +225,9 @@ type SeriesGap struct {
 	// zero when it has none.
 	Latest kernel.Date
 	Day    kernel.Date
+	// Loading says that Source is still delivering its history, so the values
+	// it lacks are on their way (D-94).
+	Loading bool
 }
 
 // Days returns the days from Latest to Day, or -1 when the source has no
@@ -232,8 +241,13 @@ func (g *SeriesGap) Days() int {
 
 // Detail says what the gap is, for the owner: since when the source has
 // no value. It names no day valued, so it stays the same while the gap
-// lasts and an item raised with it isn't opened again each day.
+// lasts and an item raised with it isn't opened again each day. While Source
+// is loading, it names no date at all: each delivery moves that date, which
+// would open an acknowledged item again.
 func (g *SeriesGap) Detail() string {
+	if g.Loading {
+		return g.Source + " is still loading its history. This clears by itself when it has caught up."
+	}
 	if g.Latest.IsZero() {
 		return "no value from " + g.Source + " yet"
 	}

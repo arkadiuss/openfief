@@ -11,6 +11,7 @@ import (
 	"github.com/riverqueue/river"
 
 	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
+	ingestpg "github.com/arkadiuss/openfief/internal/ingest/postgres"
 	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
 	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
@@ -30,6 +31,7 @@ func revaluationClient(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serve
 		Today:       valuationpg.TodayIn(cfg.EndOfDay.Location, now),
 		Logger:      log,
 		Attention:   attn,
+		CatchUps:    catchUps{store: ingestpg.New(pool), now: now},
 		Plugins:     jobTracing(),
 		Jobs:        jobs,
 	})
@@ -39,12 +41,30 @@ func revaluationClient(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serve
 	return client, nil
 }
 
+// catchUps answers valuation's CatchUps from the connectors' sync state: a
+// source is a connector instance (D-94).
+type catchUps struct {
+	store *ingestpg.Store
+	now   func() time.Time
+}
+
+// CatchingUp reports whether the connector instance source is still
+// delivering what its source already holds.
+func (c catchUps) CatchingUp(ctx context.Context, source string) (bool, error) {
+	catching, err := c.store.CatchingUp(ctx, source, c.now())
+	if err != nil {
+		return false, fmt.Errorf("catching up: %w", err)
+	}
+	return catching, nil
+}
+
 // attentionItems is the attention context's port for a check that raises
 // and clears one condition at a time (D-130); *attentionapp.Items
 // implements it.
 type attentionItems interface {
 	Raise(ctx context.Context, cond attentiondomain.Condition) error
 	Clear(ctx context.Context, kind attentiondomain.Kind, subject string) error
+	Standing(ctx context.Context, kind attentiondomain.Kind) ([]attentiondomain.Item, error)
 }
 
 // valuationAttention adapts the attention items to valuation's
@@ -62,16 +82,39 @@ type valuationAttention struct {
 // Raise raises the item of kind and subject with detail, or opens it
 // again when its detail changed.
 func (a valuationAttention) Raise(ctx context.Context, kind, subject, detail string) error {
-	if err := a.items.Raise(ctx, attentiondomain.Condition{Kind: attentiondomain.Kind(kind), Subject: subject, Detail: detail}); err != nil {
-		return fmt.Errorf("raising a valuation attention item: %w", err)
-	}
-	return nil
+	return a.raise(ctx, attentiondomain.Condition{Kind: attentiondomain.Kind(kind), Subject: subject, Detail: detail})
+}
+
+// RaiseLoading is Raise for data that is still loading.
+func (a valuationAttention) RaiseLoading(ctx context.Context, kind, subject, detail string) error {
+	return a.raise(ctx, attentiondomain.Condition{Kind: attentiondomain.Kind(kind), Subject: subject, Detail: detail, Loading: true})
 }
 
 // Clear resolves the open or acknowledged item of kind and subject.
 func (a valuationAttention) Clear(ctx context.Context, kind, subject string) error {
 	if err := a.items.Clear(ctx, attentiondomain.Kind(kind), subject); err != nil {
 		return fmt.Errorf("clearing a valuation attention item: %w", err)
+	}
+	return nil
+}
+
+// Standing implements valuation's AttentionRaiser.
+func (a valuationAttention) Standing(ctx context.Context, kind string) ([]valuationapp.StandingItem, error) {
+	items, err := a.items.Standing(ctx, attentiondomain.Kind(kind))
+	if err != nil {
+		return nil, fmt.Errorf("the standing valuation attention items: %w", err)
+	}
+	out := make([]valuationapp.StandingItem, 0, len(items))
+	for i := range items {
+		out = append(out, valuationapp.StandingItem{Subject: items[i].Subject, Loading: items[i].Current().Loading})
+	}
+	return out, nil
+}
+
+// raise raises cond's item.
+func (a valuationAttention) raise(ctx context.Context, cond attentiondomain.Condition) error {
+	if err := a.items.Raise(ctx, cond); err != nil {
+		return fmt.Errorf("raising a valuation attention item: %w", err)
 	}
 	return nil
 }

@@ -2,20 +2,27 @@ package valuation
 
 import (
 	"cmp"
-	"errors"
 	"fmt"
 	"slices"
 	"strconv"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of market-data sources and their rankings.
 var (
 	// ErrUnknownMarketDataKind reports a MarketDataKind outside the
 	// declared constants, or text that names none of them.
-	ErrUnknownMarketDataKind = errors.New("unknown kind of market data")
+	ErrUnknownMarketDataKind error = &kernel.RefusalError{
+		Text:   "unknown kind of market data",
+		Public: "This isn't a kind of market data OpenFief knows, so nothing was saved. Reload the page and try again.",
+	}
 	// ErrInvalidRanking reports a source ranking that names a source twice
 	// or names one with an empty or overlong name.
-	ErrInvalidRanking = errors.New("invalid source ranking")
+	ErrInvalidRanking error = &kernel.RefusalError{
+		Text:   "invalid source ranking",
+		Public: "A source is named twice, or its name is empty or too long, so the order wasn't saved. Name each source once.",
+	}
 )
 
 // maxSourceName is the longest name a source may have: a connector

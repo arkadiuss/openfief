@@ -307,13 +307,17 @@ func TestValueBondHolding(t *testing.T) {
 		readings []valuation.IndexReading
 		idx      pl.Indices // the readings ValueLot should get; nil when missing
 		missing  valuation.MissingReason
+		reading  valuation.ReadingMonth // the reading a missing row names
 	}{
 		{name: "taxable: sums the lots' three values", on: "2024-09-15", wrapper: "taxable", idx: pl.Indices{}},
 		{name: "IKE: no fee", on: "2024-09-15", wrapper: "ike", idx: pl.Indices{}},
 		{name: "IKZE without the owner's rate: liquidation missing", on: "2024-09-15", wrapper: "ikze", idx: pl.Indices{}},
 		{name: "OKI: the fee, no Belka tax", on: "2024-09-15", wrapper: "oki", idx: pl.Indices{}},
 		{name: "second year with its CPI reading", on: "2025-06-01", wrapper: "taxable", readings: cpi, idx: pl.Indices{2: dec(t, "0.05")}},
-		{name: "second year without its CPI reading is a missing input", on: "2025-06-01", wrapper: "taxable", missing: valuation.MissingIndexReading},
+		{
+			name: "second year without its CPI reading is a missing input", on: "2025-06-01", wrapper: "taxable", missing: valuation.MissingIndexReading,
+			reading: valuation.ReadingMonth{Kind: valuation.CPI, Year: 2025, Month: time.January},
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -332,7 +336,7 @@ func TestValueBondHolding(t *testing.T) {
 			}
 			want := valuation.HoldingValuation{
 				Account: h.Account, Instrument: bond, Date: h.Date, Basis: valuation.GrossAccrued, Quantity: h.Quantity,
-				Source: valuation.StatutorySource, Missing: tt.missing,
+				Source: valuation.StatutorySource, Missing: tt.missing, Reading: tt.reading,
 			}
 			if tt.idx != nil {
 				v := lotSum(t, tt.idx, tt.on, tt.wrapper)

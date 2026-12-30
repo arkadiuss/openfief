@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/jurisdiction"
@@ -148,8 +149,17 @@ func (f fakeValuations) Valuations(context.Context, ledger.AccountID, kernel.Dat
 // revaluation running.
 type fakeStatuses struct{ through kernel.Date }
 
+func (f fakeStatuses) Statuses(ctx context.Context) ([]valuationapp.ValuationStatus, error) {
+	s, err := f.Status(ctx, "acc-1")
+	s.Account = "acc-1"
+	return []valuationapp.ValuationStatus{s}, err
+}
+
 func (f fakeStatuses) Status(context.Context, ledger.AccountID) (valuationapp.ValuationStatus, error) {
-	return valuationapp.ValuationStatus{ValuedThrough: f.through, Running: true}, nil
+	return valuationapp.ValuationStatus{ValuedThrough: f.through, Running: true, Missing: []valuationapp.MissingInput{{
+		Instrument: ledger.Instrument{Symbol: "EDO0932"}, Date: f.through.AddDays(1), Reason: valuation.MissingIndexReading,
+		Reading: valuation.ReadingMonth{Kind: valuation.CPI, Year: 2026, Month: time.January}, Loading: true,
+	}}}, nil
 }
 
 // fakeRates returns a currency's fixed FX rates up to a date.

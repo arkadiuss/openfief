@@ -3,7 +3,7 @@
 {{if .Owner}}
 <form class="chart-start" method="post" action="/chart-start">
   <input type="hidden" name="account" value="{{.AccountID}}">
-  <input type="hidden" name="date" value="{{.Date}}">
+  {{with .Keep}}<input type="hidden" name="date" value="{{.}}">{{end}}
   <div class="field">
     <label for="chart-start">Charts start on</label>
     <input id="chart-start" name="start" type="date" value="{{.From}}" max="{{.Date}}" required aria-describedby="chart-start-help">
@@ -14,7 +14,7 @@
 </form>
 {{else}}
 <form class="chart-start" method="get" action="{{.Action}}">
-  <input type="hidden" name="date" value="{{.Date}}">
+  {{with .Keep}}<input type="hidden" name="date" value="{{.}}">{{end}}
   <div class="field">
     <label for="chart-start">Charts start on</label>
     <input id="chart-start" name="start" type="date" value="{{.From}}" max="{{.Date}}" required aria-describedby="chart-start-help">

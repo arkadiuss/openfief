@@ -27,6 +27,7 @@ const (
 	RuleFiefsTaken   = "fief-approvals-taken"
 	RuleTestBroker   = "test-broker"
 	RuleTrading      = "trading"
+	RulePublicTexts  = "public-texts"
 )
 
 // Violation is one break of a rule. Key identifies it stably across edits
@@ -64,6 +65,7 @@ func ruleTitle(rule string) string {
 		RuleFiefsTaken:   "Approvals of a fief are taken",
 		RuleTestBroker:   "Test broker",
 		RuleTrading:      "One place for trading",
+		RulePublicTexts:  "Public texts of errors",
 	}
 	if title, ok := titles[rule]; ok {
 		return title
@@ -117,6 +119,9 @@ type Place struct {
 	Adapter string
 }
 
+// treeInternal is the tree of the core's contexts.
+const treeInternal = "internal"
+
 // domainDepth is the number of path elements of a domain package:
 // internal/<context>.
 const domainDepth = 2
@@ -124,7 +129,7 @@ const domainDepth = 2
 // PlaceOf classifies a repository path.
 func PlaceOf(path string) Place {
 	parts := strings.Split(path, "/")
-	if len(parts) < 2 || parts[0] != "internal" {
+	if len(parts) < 2 || parts[0] != treeInternal {
 		return Place{Layer: LayerOutside}
 	}
 	ctx := parts[1]
@@ -208,7 +213,7 @@ func mayImport(from, to string) bool {
 // starts with one of the repository's top-level Go directories.
 func isRepo(path string) bool {
 	top, _, _ := strings.Cut(path, "/")
-	return slices.Contains([]string{"internal", "cmd", "plugins", "sdk", "tools", "design", "authz", "gen", "test"}, top)
+	return slices.Contains([]string{treeInternal, "cmd", "plugins", "sdk", "tools", "design", "authz", "gen", "test"}, top)
 }
 
 // under says whether path is dir or lies below it.

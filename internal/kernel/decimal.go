@@ -1,7 +1,6 @@
 package kernel
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -10,10 +9,16 @@ import (
 )
 
 // ErrInvalidDecimal reports text that is not a decimal number.
-var ErrInvalidDecimal = errors.New("invalid decimal")
+var ErrInvalidDecimal error = &RefusalError{
+	Text:   "invalid decimal",
+	Public: "A number isn't written as OpenFief reads it, so nothing was saved. Use digits with a point for decimals, such as 1234.56.",
+}
 
 // ErrUnknownRoundingMode reports a RoundingMode outside the declared constants.
-var ErrUnknownRoundingMode = errors.New("unknown rounding mode")
+var ErrUnknownRoundingMode error = &RefusalError{
+	Text:   "unknown rounding mode",
+	Public: TextFailed,
+}
 
 // RoundingMode says how Round treats the digits it drops.
 type RoundingMode int

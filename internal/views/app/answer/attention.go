@@ -113,6 +113,14 @@ func instanceTitles() map[string]string {
 
 // ItemTitle says in a few words what an item asks of the owner.
 func ItemTitle(it *viewsv1.AttentionItem) string {
+	if it.GetLoading() {
+		return loadingItemTitle(it)
+	}
+	return titleOf(it)
+}
+
+// titleOf titles an item by its kind and what it is about.
+func titleOf(it *viewsv1.AttentionItem) string {
 	if title, ok := fixedTitles()[it.GetKind()]; ok {
 		return title
 	}
@@ -206,6 +214,9 @@ func ItemStatus(it *viewsv1.AttentionItem) (string, Tone) {
 	case viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_RESOLVED:
 		return LabelDone, ToneOK
 	case viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_OPEN, viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_UNSPECIFIED:
+	}
+	if it.GetLoading() {
+		return loadingWord, ToneNeutral
 	}
 	if it.GetKind() == KindSyncFailing {
 		return "Failing", ToneDanger

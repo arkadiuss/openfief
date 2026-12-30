@@ -282,7 +282,7 @@ func (a *Auth) storeViewerRegistration(ctx context.Context, c *identity.Ceremony
 func (a *Auth) enrollViewerRows(ctx context.Context, c *identity.Ceremony, actor identity.Actor, person *identity.Person, p *identity.Passkey) error {
 	useErr := a.store.UseEnrollmentCode(ctx, c.EnrollmentCode, p.CreatedAt)
 	if codeRefused(useErr) {
-		return fmt.Errorf("%w: %w", ErrForbidden, useErr)
+		return fmt.Errorf("%w: %w: %w", ErrForbidden, ErrEnrollmentLink, useErr)
 	}
 	if useErr != nil {
 		return fmt.Errorf("using an enrollment code: %w", useErr)

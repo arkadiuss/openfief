@@ -73,7 +73,7 @@ func (a *authInterceptor) authorize(ctx context.Context, header string) (identit
 		e.Meta().Set("WWW-Authenticate", `Bearer error="invalid_token"`)
 		return identity.Caller{}, e
 	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return identity.Caller{}, connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
+		return identity.Caller{}, connect.NewError(connect.CodeUnavailable, errAuthzDown)
 	}
 	logFailure(ctx, a.log, "verifying a token")
 	return identity.Caller{}, internalError(ctx)

@@ -1,7 +1,6 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 
@@ -9,7 +8,10 @@ import (
 )
 
 // ErrUnknownPayout reports a payout setting outside the declared ones.
-var ErrUnknownPayout = errors.New("unknown payout setting")
+var ErrUnknownPayout error = &kernel.RefusalError{
+	Text:   "unknown payout setting",
+	Public: "OpenFief doesn't know this payout setting, so nothing was saved. Choose one the page offers.",
+}
 
 // Payout says what happens to what a hand-entered bond account's bonds pay,
 // its coupons and maturities, matching the option the bond registry offers

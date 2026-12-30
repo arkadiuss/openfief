@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-30FD669113CEFE3B",
+  "sourceFile": "internal/ingest/treasurybonds/indices.go",
+  "symbol": "IndexSync.cpi",
+  "verdict": "keeps",
+  "note": "It returns the same CPI readings, at most four years a sync, and now also says whether years are left.",
+  "statementHash": "sha256:64cf6dbd25be92de2978ee407451db23f14956055d2c9dff1e9d64d218f8826f",
+  "codeHash": "sha256:0cb907b06b26756663806efba49080589af9e544f132ae7b41cd8d7eca0a5620",
+  "startLine": 216,
+  "endLine": 234,
+  "recordedAt": "2026-12-29T19:49:42.747Z"
+}

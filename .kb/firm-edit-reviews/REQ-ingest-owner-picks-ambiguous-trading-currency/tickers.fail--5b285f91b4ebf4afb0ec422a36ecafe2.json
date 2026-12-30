@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-owner-picks-ambiguous-trading-currency",
+  "sourceFile": "internal/ingest/connectapi/tickers.go",
+  "symbol": "tickers.fail",
+  "verdict": "keeps",
+  "note": "An ambiguous currency is still refused, and the text offers the choices.",
+  "statementHash": "sha256:588d8b751cae592bf0bcc28ce13038556764e9b5cd3553769ae8193b7bc0b951",
+  "codeHash": "sha256:4d0d5f856206a0c6ca37726d0195f63b6b7d2d9c44b8f6602fec70b7e20f3124",
+  "startLine": 112,
+  "endLine": 119,
+  "recordedAt": "2026-12-29T23:03:55.521Z"
+}

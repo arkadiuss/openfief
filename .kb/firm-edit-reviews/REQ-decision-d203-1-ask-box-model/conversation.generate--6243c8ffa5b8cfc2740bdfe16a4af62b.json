@@ -4,10 +4,10 @@
   "sourceFile": "internal/ask/app/conversation.go",
   "symbol": "conversation.generate",
   "verdict": "keeps",
-  "note": "Offers the model only the read-only tools, or none in the last round, and logs neither what it sends nor what comes back. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "Only the time of one call became a setting. The tools offered and the structured answer are as before.",
   "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
-  "codeHash": "sha256:c42ab98552c46ff8a8e2a94dbdc9a5943e1caa4be33486edaa22fbfa3c4c56dc",
-  "startLine": 111,
-  "endLine": 131,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "codeHash": "sha256:0c0ba894de9fdf882084e7327d4a611049dd0cf805082250766e725e350fbcd7",
+  "startLine": 113,
+  "endLine": 134,
+  "recordedAt": "2026-12-29T18:53:55.306Z"
 }

@@ -1798,3 +1798,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4ee6f003815
+  - type: executable_for
+    from: SYM-m1-kernel-logsafe-test-databaseerror-sqlstate
+    to: TEST-kernel-logsafe
+    created_at: 2026-12-29T18:25:17.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aae98a1eb725
+  - type: implements
+    from: SYM-removed-account-ledger-postgres-deletions-accountgone
+    to: REQ-ledger-account-removal-race
+    created_at: 2026-12-29T18:52:58.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ee319cd2f8
+  - type: covered_by
+    from: SYM-removed-account-ledger-postgres-deletions-accountgone
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:52:58.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54a804481390
+  - type: constrains
+    from: REQ-kernel-public-text
+    to: FACT-SUBJECT-KERNEL-PUBLIC-TEXT
+    created_at: 2026-12-29T22:24:46.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73a23cbf4e4c
+  - type: specified_by
+    from: REQ-kernel-public-text
+    to: SCEN-kernel-public-text
+    created_at: 2026-12-29T22:24:46.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b15464563a35
+  - type: implements
+    from: SYM-public-text-valuation-postgres-worker-revalueworker-forgetdeleted
+    to: REQ-valuation-nothing-kept-of-deleted-account
+    created_at: 2026-12-29T23:33:07.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9cc6f0a4e56
+  - type: covered_by
+    from: SYM-public-text-valuation-postgres-worker-revalueworker-forgetdeleted
+    to: TEST-valuation-postgres-worker
+    created_at: 2026-12-29T23:33:07.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c380ee28394
+  - type: executable_for
+    from: SYM-m1-views-ui-shortfall-test-testlotstabshowstoday
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:25:43.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21e7c361bd1a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-descriptor
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:37:40.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c698a7fdf290
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-descriptor
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:37:40.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8491627c91

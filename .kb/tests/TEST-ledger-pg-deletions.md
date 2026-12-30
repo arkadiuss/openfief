@@ -1,5 +1,5 @@
 ---
-title: In PostgreSQL, a delete checks and deletes in one statement and the transaction log keeps every version
+title: In PostgreSQL, a deletion keeps the log, and races with a booking lose or hide nothing
 status: active
 sourceFile: internal/ledger/postgres/deletions_test.go
 verification_scope: integration
@@ -9,4 +9,4 @@ origin:
 id: TEST-ledger-pg-deletions
 type: test
 ---
-Runs the ledger's Postgres store on a fresh database: the account holding a deposit, its sleeve and the kind are refused; the empty account and an unused kind go; the deposit's version is still stored; HasTransactionsFrom matches by source prefix; and once both accounts are gone the sleeve and then its kind are deleted.
+Runs the ledger's Postgres store on a fresh database: the account holding a deposit is refused and an empty one goes; one whose transactions were all deleted, or that only balance assertion checks name, leaves the accounts while its versions and checks stay, and a later booking or check is refused; a deletion and a booking are interleaved in both orders with a wait on the row's lock seen in pg_locks, not a sleep; HasTransactionsFrom matches by source prefix.

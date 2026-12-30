@@ -1518,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51930052362e
+  - type: implements
+    from: SYM-m1-views-ui-shortfall-lackof
+    to: REQ-ui-account-shortfall
+    created_at: 2026-12-29T22:24:36.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ce99fea0b9
+  - type: covered_by
+    from: SYM-m1-views-ui-shortfall-lackof
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:24:36.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bda3b7ef460
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fakes-test-fakestatuses-statuses
+    to: TEST-views-connectapi-connect
+    created_at: 2026-12-30T01:12:32.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95584bf994c3

@@ -17,6 +17,7 @@ import (
 	"io"
 	"net/http"
 	"strconv"
+	"sync"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -48,6 +49,11 @@ const (
 	// M01); February to December follow it, up to M12.
 	januaryPeriod = 247
 
+	// requestEvery is the least time between the starts of two requests:
+	// four a second, one below GUS's limit, since requests sent evenly don't
+	// arrive evenly.
+	requestEvery = 250 * time.Millisecond
+
 	// userAgent names OpenFief.
 	userAgent = "openfief"
 	// maxBodyBytes bounds a response: a year of one indicator is about 5 KB.
@@ -71,17 +77,49 @@ var (
 	ErrMalformedData = errors.New("malformed GUS indicator data")
 )
 
-// Client fetches CPI from GUS.
+// Client fetches CPI from GUS, at most four requests a second whoever asks,
+// so its callers share one Client.
 type Client struct {
 	http    *http.Client
 	baseURL string
+	now     func() time.Time
+	wait    func(ctx context.Context, d time.Duration) error
+
+	mu sync.Mutex
+	// next is the earliest time the next request may start.
+	next time.Time
+}
+
+// Option changes a Client.
+type Option func(*Client)
+
+// WithClock gives the client its clock and how it waits, which returns an
+// error when ctx ends first. The default is the system's.
+func WithClock(now func() time.Time, wait func(ctx context.Context, d time.Duration) error) Option {
+	return func(c *Client) { c.now, c.wait = now, wait }
 }
 
 // New returns a client that sends its requests with hc to baseURL, normally
 // DefaultBaseURL. The caller owns hc: its timeout, transport and proxy (in a
 // plugin, HTTPS_PROXY). The client reads no environment itself.
-func New(hc *http.Client, baseURL string) *Client {
-	return &Client{http: hc, baseURL: baseURL}
+func New(hc *http.Client, baseURL string, opts ...Option) *Client {
+	c := &Client{http: hc, baseURL: baseURL, now: time.Now, wait: wait}
+	for _, o := range opts {
+		o(c)
+	}
+	return c
+}
+
+// wait waits d, or fails when ctx ends first.
+func wait(ctx context.Context, d time.Duration) error {
+	t := time.NewTimer(d)
+	defer t.Stop()
+	select {
+	case <-ctx.Done():
+		return fmt.Errorf("waiting for GUS's limit: %w", ctx.Err())
+	case <-t.C:
+		return nil
+	}
 }
 
 // CPI returns the final year-on-year CPI readings GUS has published for the
@@ -99,6 +137,9 @@ func (c *Client) CPI(ctx context.Context, year int) ([]valuation.IndexReading, e
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", userAgent)
+	if err = c.pace(ctx); err != nil {
+		return nil, fmt.Errorf("GUS CPI %d: %w", year, err)
+	}
 	resp, err := c.http.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("GUS CPI %d: %w", year, err)
@@ -112,6 +153,23 @@ func (c *Client) CPI(ctx context.Context, year int) ([]valuation.IndexReading, e
 		return nil, fmt.Errorf("close GUS response: %w", closeErr)
 	}
 	return readings, nil
+}
+
+// pace waits until the next request may start, requestEvery after the one
+// before it.
+func (c *Client) pace(ctx context.Context) error {
+	c.mu.Lock()
+	now := c.now()
+	at := c.next
+	if at.Before(now) {
+		at = now
+	}
+	c.next = at.Add(requestEvery)
+	c.mu.Unlock()
+	if !at.After(now) {
+		return nil
+	}
+	return c.wait(ctx, at.Sub(now))
 }
 
 // readResponse maps GUS's answer: 200 carries the year's values, 404 means

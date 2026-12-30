@@ -32,9 +32,6 @@ const (
 	maxFileBytes = 64 << 20
 )
 
-// errNoCredentials reports a credentials file that is missing or empty.
-var errNoCredentials = errors.New("no Flex Web Service credentials")
-
 // statementSource fetches a Flex statement from the Flex Web Service with a
 // token and query ID.
 type statementSource func(ctx context.Context, token, queryID string) ([]byte, error)
@@ -67,7 +64,7 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 	}
 	statement, err := c.fetch(ctx, creds.token, creds.queryID)
 	if err != nil {
-		return nil, status(fetchCode(err), fmt.Errorf("ibkr-flex: %w", err))
+		return nil, status(fetchCode(err), err)
 	}
 	d, err := c.mapStatement(req.Msg.GetBatchId(), statement, mode)
 	if err != nil {
@@ -75,10 +72,6 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 	}
 	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: d, Watermark: req.Msg.GetWatermark()}), nil
 }
-
-// errOwnCash reports opening cash the owner entered with a Flex statement,
-// which holds the account's cash itself.
-var errOwnCash = errors.New("ibkr-flex: a Flex statement holds the account's cash: leave the opening cash empty")
 
 // ImportFile maps an uploaded Flex statement in the header's mode. Opening
 // cash the owner entered is refused: the statement holds the cash (D-136
@@ -89,7 +82,7 @@ func (c *connector) ImportFile(_ context.Context, stream *connect.ClientStream[c
 		return nil, status(connect.CodeInvalidArgument, err)
 	}
 	if header.GetOpeningCash() != nil {
-		return nil, status(connect.CodeInvalidArgument, errOwnCash)
+		return nil, status(connect.CodeInvalidArgument, ibkrflex.ErrOwnCash)
 	}
 	mode, err := delivery.Mode(header.GetMode())
 	if err != nil {
@@ -108,17 +101,24 @@ func (c *connector) ImportFile(_ context.Context, stream *connect.ClientStream[c
 func (c *connector) mapStatement(batch string, statement []byte, mode ingest.Mode) (*connectorv1.Delivery, error) {
 	m, err := c.mapper.Map(bytes.NewReader(statement), mode)
 	if err != nil {
-		return nil, status(connect.CodeInvalidArgument, fmt.Errorf("ibkr-flex: %w", err))
+		return nil, status(connect.CodeInvalidArgument, err)
 	}
 	d, err := delivery.FromMapping(batch, institution, &m)
 	if err != nil {
-		return nil, status(connect.CodeInternal, fmt.Errorf("ibkr-flex: %w", err))
+		return nil, status(connect.CodeInternal, err)
 	}
 	return d, nil
 }
 
-// status is the Connect error with code for err.
-func status(code connect.Code, err error) *connect.Error { return connect.NewError(code, err) }
+// textRefused is what the connector says of an input it has no closer
+// reason for.
+const textRefused = "This file can't be read as a Flex statement. Export the Flex Query as XML and upload that file unchanged."
+
+// status is the Connect error with code for err, with a text written for the
+// owner and nothing of err's own (delivery.Refusal).
+func status(code connect.Code, err error) *connect.Error {
+	return delivery.Refusal(code, err, textRefused)
+}
 
 // flexCredentials are what the Flex Web Service takes: the token, which is
 // secret, and the Flex Query's ID.
@@ -145,13 +145,13 @@ func (c *connector) credentials() (flexCredentials, error) {
 func readSecretFile(dir, name string) (string, error) {
 	root, err := os.OpenRoot(dir)
 	if err != nil {
-		return "", fmt.Errorf("%w: %s", errNoCredentials, dir)
+		return "", fmt.Errorf("%w: %s", ibkrflex.ErrNoCredentials, dir)
 	}
 	b, readErr := root.ReadFile(name)
 	closeErr := root.Close()
 	v := strings.TrimSpace(string(b))
 	if readErr != nil || closeErr != nil || v == "" {
-		return "", fmt.Errorf("%w: %s", errNoCredentials, filepath.Join(dir, name))
+		return "", fmt.Errorf("%w: %s", ibkrflex.ErrNoCredentials, filepath.Join(dir, name))
 	}
 	return v, nil
 }

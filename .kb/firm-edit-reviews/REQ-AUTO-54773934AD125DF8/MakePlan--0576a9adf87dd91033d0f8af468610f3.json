@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-54773934AD125DF8",
+  "sourceFile": "internal/views/ghostfolio/plan.go",
+  "symbol": "MakePlan",
+  "verdict": "keeps",
+  "note": "It still touches only accounts the view created: a leftover is one whose ID the view itself derives from its instance and name, which no account of the owner's has.",
+  "statementHash": "sha256:667de921fbd5b20b818bfbf25f347b94a92cb7504527522992582551d28a1a4f",
+  "codeHash": "sha256:c7bb4237fcbd7d33dc8938f3c584dc561a74578af0e1f0ea2e8fad7d0b01f3ca",
+  "startLine": 79,
+  "endLine": 112,
+  "recordedAt": "2026-12-29T19:51:14.216Z"
+}

@@ -1861,3 +1861,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-714002b51595
+  - type: implements
+    from: SYM-removed-account-ledger-app-deletions-ledger-holdaccount
+    to: REQ-ingest-recreated-account-own-id
+    created_at: 2026-12-29T18:49:46.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45f33f68b0c4
+  - type: covered_by
+    from: SYM-removed-account-ledger-app-deletions-ledger-holdaccount
+    to: TEST-ledger-app-deletions
+    created_at: 2026-12-29T18:49:46.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9c970c6428d
+  - type: verified_by
+    from: SCEN-ingest-unplanned-sync-waits
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-30T01:12:38.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e384fc5a3a3c

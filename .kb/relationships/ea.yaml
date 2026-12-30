@@ -1679,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad6a1459eb73
+  - type: verified_by
+    from: SCEN-ingest-delete-unused-account
+    to: TEST-core-mistyped-lot
+    created_at: 2026-12-29T18:45:06.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e76ec9a1ac2

@@ -20,10 +20,16 @@ var (
 	ErrInvalidAnswer = errors.New("invalid maintainer answer")
 	// ErrInvalidProposal reports a set of target changes that breaks a rule of
 	// CheckChanges: it is dropped whole, never in part.
-	ErrInvalidProposal = errors.New("invalid target change proposal")
+	ErrInvalidProposal error = &kernel.RefusalError{
+		Text:   "invalid target change proposal",
+		Public: "The proposal no longer gives a valid model portfolio, so it wasn't applied. Dismiss it.",
+	}
 	// ErrStaleProposal reports a proposal whose "before" weights are no longer
 	// the model portfolio's targets: the owner changed the model since.
-	ErrStaleProposal = errors.New("the model portfolio changed since the proposal was made")
+	ErrStaleProposal error = &kernel.RefusalError{
+		Text:   "the model portfolio changed since the proposal was made",
+		Public: "The model portfolio changed after the proposal was made, so it wasn't applied. Dismiss it.",
+	}
 )
 
 const (
@@ -243,7 +249,8 @@ func applyChanges(model *Model, changes []Change) (Model, error) {
 		out.Targets[idx].Weight = changes[i].After
 	}
 	if err := out.Validate(); err != nil {
-		return Model{}, fmt.Errorf("%w: the changed model is not valid: %w", ErrInvalidProposal, err)
+		return Model{}, fmt.Errorf("%w: the changed model is not valid: %w", kernel.Refuse(ErrInvalidProposal,
+			"The proposal no longer gives a valid model portfolio, so it wasn't applied. Dismiss it."), err)
 	}
 	return out, nil
 }

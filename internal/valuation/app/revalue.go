@@ -24,6 +24,7 @@ type Revaluer struct {
 	pack      jurisdiction.Pack
 	today     func() kernel.Date
 	attention AttentionRaiser
+	catchUps  CatchUps
 }
 
 // NewRevaluer returns a Revaluer that reads the log from log, inputs and

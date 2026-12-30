@@ -17,6 +17,7 @@ func TestBrokenTransferLinks(t *testing.T) {
 		deposit string // the deposit's current amount
 		day     string // the deposit's current date
 		drop    bool   // the deposit has no current version
+		dropped bool   // nor has the withdrawal
 		links   []ledger.TransferLink
 		want    []ledger.TransferLink
 	}{
@@ -33,12 +34,16 @@ func TestBrokenTransferLinks(t *testing.T) {
 			name: "a deleted leg breaks the link", deposit: "100", day: "2026-03-03", drop: true,
 			links: []ledger.TransferLink{confirmed}, want: []ledger.TransferLink{confirmed},
 		},
+		{name: "a pair with both legs deleted joins nothing", drop: true, dropped: true, links: []ledger.TransferLink{confirmed}},
 		{name: "a rejected pair is never broken", deposit: "99.50", day: "2026-03-03", links: []ledger.TransferLink{rejected}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			txs := []ledger.Transaction{leg(t, "a", "w", "2026-03-02", "-100", "PLN")}
+			var txs []ledger.Transaction
+			if !tt.dropped {
+				txs = append(txs, leg(t, "a", "w", "2026-03-02", "-100", "PLN"))
+			}
 			if !tt.drop {
 				txs = append(txs, leg(t, "b", "d", tt.day, tt.deposit, "PLN"))
 			}

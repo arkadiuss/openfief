@@ -156,7 +156,7 @@ func TestAddBondLot(t *testing.T) {
 
 	rec = h.serve(t, withSession(purchasedForm("EDO0636", "exchange"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The bond lot was not added", "matures on 2036-05-04", `value="EDO0636"`, `value="2026-05-04"`, `<option value="exchange" selected>`)
+	wantBody(t, rec, "matures on 2036-05-04", `value="EDO0636"`, `value="2026-05-04"`, `<option value="exchange" selected>`)
 	rec = h.serve(t, withSession(lotForm("COI0530"), ownerSession))
 	wantStatus(t, rec, http.StatusServiceUnavailable)
 	wantBody(t, rec, "its connector can&#39;t be reached now", `value="COI0530"`)
@@ -222,7 +222,7 @@ func TestDeleteBondLot(t *testing.T) {
 	}
 	rec = h.serve(t, withSession(deleteForm("EDO0636"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The bond lot was not deleted", "no transaction to delete")
+	wantBody(t, rec, "no transaction to delete")
 	rec = h.serve(t, withSession(deleteForm("COI0530"), ownerSession))
 	wantStatus(t, rec, http.StatusServiceUnavailable)
 	wantBody(t, rec, "its connector can&#39;t be reached now")

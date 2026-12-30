@@ -392,6 +392,94 @@ func main() { newTrading() }
 			"cmd/core literal makes a Gateway", "cmd/core maker makes a Gateway", "cmd/core other makes a BudgetLedger",
 			"cmd/core t.newTrading makes a BudgetLedger", "cmd/op newTrading makes a Gateway",
 		}},
+		{"public texts: a Connect error is made of one, and none quotes an error", archtest.PublicTexts, `require connectrpc.com/connect v0.0.0
+replace connectrpc.com/connect => ./connect
+-- connect/go.mod --
+module connectrpc.com/connect
+go 1.26.0
+-- connect/c.go --
+package connect
+type Code int
+type Error struct{ err error }
+func NewError(c Code, err error) *Error { return &Error{err} }
+-- internal/kernel/k.go --
+package kernel
+type PublicText string
+func (t PublicText) Error() string { return string(t) }
+type RefusalError struct{ Text string; Public PublicText }
+func (r *RefusalError) Error() string { return r.Text }
+func PublicTextOf(err error) PublicText { return "failed" }
+const TextFailed PublicText = "failed"
+-- internal/ledger/connectapi/s.go --
+package connectapi
+import (
+	"errors"
+	"fmt"
+	"connectrpc.com/connect"
+	"example.com/fix/internal/kernel"
+)
+var errSentinel = errors.New("sentinel")
+var fixed error = &kernel.RefusalError{Text: "fixed", Public: "It is fixed."}
+func said(err error) *connect.Error { return connect.NewError(1, kernel.PublicTextOf(err)) }
+func generic() *connect.Error { return connect.NewError(1, kernel.TextFailed) }
+func counted(n int) *connect.Error { return connect.NewError(1, kernel.PublicText(fmt.Sprintf("%d left.", n))) }
+func raw(err error) *connect.Error { return connect.NewError(1, err) }
+func wrapped(err error) *connect.Error { return connect.NewError(1, fmt.Errorf("saving: %w", err)) }
+func sentinel() *connect.Error { return connect.NewError(1, errSentinel) }
+func quoted(err error) *connect.Error { return connect.NewError(1, kernel.PublicText("No: "+err.Error())) }
+func formatted(err error) kernel.PublicText { return kernel.PublicText(fmt.Sprintf("No: %v", err)) }
+func named(id string) error { return &kernel.RefusalError{Text: "account "+id, Public: "No."} }
+var alias = connect.NewError
+-- plugins/xtb/s.go --
+package main
+import "connectrpc.com/connect"
+func status(err error) *connect.Error { return connect.NewError(1, err) }
+-- plugins/nbp-fx/s.go --
+package main
+import "connectrpc.com/connect"
+func status(err error) *connect.Error { return connect.NewError(1, err) }
+`, []string{
+			"internal/ledger/connectapi alias passes NewError on", "internal/ledger/connectapi formatted quotes an error",
+			"internal/ledger/connectapi named has a sentinel that varies", "internal/ledger/connectapi quoted quotes an error", "internal/ledger/connectapi raw sends an error",
+			"internal/ledger/connectapi sentinel sends an error",
+			"internal/ledger/connectapi wrapped sends an error",
+			"plugins/xtb status sends an error",
+		}},
+		{"public texts: a reason wrapped after a public text has its own", archtest.PublicTexts, `
+-- internal/kernel/k.go --
+package kernel
+type PublicText string
+type RefusalError struct{ Text string; Public PublicText }
+func (r *RefusalError) Error() string { return r.Text }
+func Refuse(err error, public PublicText) error { return err }
+-- internal/ingest/payout.go --
+package ingest
+import ("errors"; "fmt"; "example.com/fix/internal/kernel")
+var ErrPlain = errors.New("plain")
+var ErrTold error = &kernel.RefusalError{Text: "told", Public: "It is told."}
+func CheckPlain(n int) error { return fmt.Errorf("%w: %d", ErrPlain, n) }
+func CheckTold(n int) error { return fmt.Errorf("%w: %d", ErrTold, n) }
+func Through(n int) error { if err := CheckPlain(n); err != nil { return fmt.Errorf("checking: %w", err) }; return nil }
+-- internal/ingest/app/a.go --
+package app
+import ("fmt"; "example.com/fix/internal/ingest"; "example.com/fix/internal/kernel")
+var ErrCategory error = &kernel.RefusalError{Text: "category", Public: "Check its name."}
+func here() error { return fmt.Errorf("%w: %w", ErrCategory, ingest.ErrPlain) }
+func returned() error { if err := ingest.CheckPlain(1); err != nil { return fmt.Errorf("%w: %w", ErrCategory, err) }; return nil }
+func deeper() error { if err := ingest.Through(1); err != nil { return fmt.Errorf("%w: %w", ErrCategory, err) }; return nil }
+func told() error { if err := ingest.CheckTold(1); err != nil { return fmt.Errorf("%w: %w", ErrCategory, err) }; return nil }
+func given() error { return fmt.Errorf("%w: %w", kernel.Refuse(ErrCategory, "Its day is wrong."), ingest.ErrPlain) }
+func bare() error { return fmt.Errorf("reading: %w", ingest.ErrPlain) }
+-- internal/identity/app/a.go --
+package app
+import ("errors"; "fmt"; "example.com/fix/internal/kernel")
+var errWhy = errors.New("why")
+var ErrForbidden error = &kernel.RefusalError{Text: "forbidden", Public: "You may not."}
+func class() error { return fmt.Errorf("%w: %w", ErrForbidden, errWhy) }
+`, []string{
+			"internal/ingest/app deeper buries internal/ingest.ErrPlain", "internal/ingest/app here buries internal/ingest.ErrPlain",
+			"internal/ingest/app returned buries internal/ingest.ErrPlain",
+		}},
 		{"bench: only the bench imports goeval's light packages", archtest.Bench, goevalFixture + `
 -- tools/askbench/main.go --
 package main

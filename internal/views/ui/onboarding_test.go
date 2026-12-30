@@ -290,7 +290,7 @@ func TestDeleteAndRemapForms(t *testing.T) {
 			t.Errorf("POST %s = %d, want %d\n%s", p.target, rec.Code, p.wantStatus, rec.Body)
 		}
 		if p.wantStatus == http.StatusBadRequest {
-			wantBody(t, rec, map[bool]string{true: "in use", false: "holds transactions"}[strings.HasPrefix(p.target, "/sleeve")])
+			wantBody(t, rec, map[bool]string{true: "in use", false: "transactions"}[strings.HasPrefix(p.target, "/sleeve")])
 		}
 	}
 	calls := append(seen(h.accounts, func() []string { return h.accounts.calls }), seen(h.sleeves, func() []string { return h.sleeves.calls })...)

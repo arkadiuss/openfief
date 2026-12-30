@@ -1,7 +1,6 @@
 package app
 
 import (
-	"cmp"
 	"context"
 	"fmt"
 	"slices"
@@ -18,7 +17,33 @@ import (
 // open, or clearing one that isn't, changes nothing.
 type AttentionRaiser interface {
 	Raise(ctx context.Context, kind, subject, detail string) error
+	// RaiseLoading raises an item about data that is still loading, which
+	// clears by itself. It is the same item as Raise's of the kind and subject.
+	RaiseLoading(ctx context.Context, kind, subject, detail string) error
 	Clear(ctx context.Context, kind, subject string) error
+	// Standing returns the open and acknowledged items of kind.
+	Standing(ctx context.Context, kind string) ([]StandingItem, error)
+}
+
+// StandingItem is an open or acknowledged attention item: its subject and
+// whether it says that its data is still loading.
+type StandingItem struct {
+	Subject string
+	Loading bool
+}
+
+// CatchUps tells which sources are still delivering the history they
+// already hold, such as a new instance that loads its index readings over
+// several syncs. The ingest context's sync state answers it.
+type CatchUps interface {
+	CatchingUp(ctx context.Context, source string) (bool, error)
+}
+
+// WithCatchUps makes r say of a gap whose source c says is catching up that
+// its data is still loading, and returns r. Without it, no source is.
+func (r *Revaluer) WithCatchUps(c CatchUps) *Revaluer {
+	r.catchUps = c
+	return r
 }
 
 // WithAttention makes r raise and clear the attention items its
@@ -30,9 +55,11 @@ func (r *Revaluer) WithAttention(a AttentionRaiser) *Revaluer {
 
 // raiseGaps raises an attention item for each series a holding of account
 // needs on today, the last day valued, whose source has had no value for
-// longer than its kind's gap threshold, and clears it for every other
-// series the revaluation read, so an item resolves when values resume or
-// no holding needs the series any more (D-94, D-130). Its subject names
+// longer than its kind's gap threshold, and clears the account's other
+// gap items, so an item resolves when values resume or
+// no holding needs the series any more (D-94, D-130). While the source is
+// catching up, the item says that its data is still loading (WithCatchUps),
+// and changes once that ends with the gap still there. Its subject names
 // the account, so one account's revaluation never clears another's item.
 func (r *Revaluer) raiseGaps(ctx context.Context, in *inputCache, account ledger.AccountID, rows []valuation.HoldingValuation, today kernel.Date) error {
 	if r.attention == nil {
@@ -42,19 +69,36 @@ func (r *Revaluer) raiseGaps(ctx context.Context, in *inputCache, account ledger
 	if err != nil {
 		return err
 	}
-	gapped := map[valuation.Series]bool{}
+	gapped := map[string]bool{}
 	for i := range gaps {
 		g := &gaps[i]
-		gapped[g.Series] = true
-		if err := r.attention.Raise(ctx, GapKind, gapSubject(string(account), g.Series), g.Detail()); err != nil {
+		subject := gapSubject(string(account), g.Series)
+		gapped[subject] = true
+		raise := r.attention.Raise
+		if g.Loading {
+			raise = r.attention.RaiseLoading
+		}
+		if err := raise(ctx, GapKind, subject, g.Detail()); err != nil {
 			return fmt.Errorf("raising an attention item for %s: %w", g.Series, err)
 		}
 	}
-	for _, series := range in.read() {
-		if gapped[series] {
+	return r.clearGaps(ctx, account, gapped)
+}
+
+// clearGaps clears account's standing gap items but those whose subject is in
+// gapped, also of a series no revaluation reads any more, such as that of
+// lots all deleted.
+func (r *Revaluer) clearGaps(ctx context.Context, account ledger.AccountID, gapped map[string]bool) error {
+	standing, err := r.attention.Standing(ctx, GapKind)
+	if err != nil {
+		return fmt.Errorf("loading the gap items: %w", err)
+	}
+	for _, it := range standing {
+		of, series := gapOfSubject(it.Subject)
+		if of != account || gapped[it.Subject] {
 			continue
 		}
-		if err := r.attention.Clear(ctx, GapKind, gapSubject(string(account), series)); err != nil {
+		if err := r.attention.Clear(ctx, GapKind, it.Subject); err != nil {
 			return fmt.Errorf("clearing the attention item for %s: %w", series, err)
 		}
 	}
@@ -83,7 +127,22 @@ func (r *Revaluer) gaps(ctx context.Context, in *inputCache, needed []valuation.
 			out = append(out, g)
 		}
 	}
-	return out, nil
+	return out, r.markLoading(ctx, out)
+}
+
+// markLoading marks those of gaps whose source is catching up.
+func (r *Revaluer) markLoading(ctx context.Context, gaps []valuation.SeriesGap) error {
+	if r.catchUps == nil {
+		return nil
+	}
+	for i := range gaps {
+		loading, err := r.catchUps.CatchingUp(ctx, gaps[i].Source)
+		if err != nil {
+			return fmt.Errorf("whether the source of %s is catching up: %w", gaps[i].Series, err)
+		}
+		gaps[i].Loading = loading
+	}
+	return nil
 }
 
 // NeededSeries returns the series the holdings among rows valued on day
@@ -177,24 +236,5 @@ func datesOf[T any](values []T, date func(*T) kernel.Date) []kernel.Date {
 	for i := range values {
 		out = append(out, date(&values[i]))
 	}
-	return out
-}
-
-// read returns every series whose values the revaluation loaded, in kind
-// then key order.
-func (c *inputCache) read() []valuation.Series {
-	var out []valuation.Series
-	for instrument := range c.pricesOf {
-		out = append(out, valuation.PriceSeries(instrument))
-	}
-	for cur := range c.ratesOf {
-		out = append(out, valuation.FXSeries(cur))
-	}
-	if c.haveIndexR {
-		out = append(out, valuation.IndexSeries(valuation.CPI), valuation.IndexSeries(valuation.ReferenceRate))
-	}
-	slices.SortFunc(out, func(a, b valuation.Series) int {
-		return cmp.Or(cmp.Compare(a.Kind, b.Kind), cmp.Compare(a.Key, b.Key))
-	})
 	return out
 }

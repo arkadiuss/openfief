@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"errors"
-	"fmt"
 
 	"connectrpc.com/connect"
 
@@ -52,11 +51,11 @@ func (c *connector) ImportFile(_ context.Context, stream *connect.ClientStream[c
 	}
 	m, err := c.mapper.Map(data, header.GetFileName(), mode, cash)
 	if err != nil {
-		return nil, status(mapCode(err), fmt.Errorf("xtb: %w", err))
+		return nil, status(mapCode(err), err)
 	}
 	d, err := delivery.FromMapping(header.GetBatchId(), institution, &m)
 	if err != nil {
-		return nil, status(connect.CodeInternal, fmt.Errorf("xtb: %w", err))
+		return nil, status(connect.CodeInternal, err)
 	}
 	return connect.NewResponse(&connectorv1.ImportFileResponse{Delivery: d}), nil
 }
@@ -72,5 +71,12 @@ func mapCode(err error) connect.Code {
 	return connect.CodeInternal
 }
 
-// status is the Connect error with code for err.
-func status(code connect.Code, err error) *connect.Error { return connect.NewError(code, err) }
+// textRefused is what the connector says of an input it has no closer
+// reason for.
+const textRefused = "This file can't be read as an xStation export. Export the account's history from xStation again and upload that file unchanged."
+
+// status is the Connect error with code for err, with a text written for the
+// owner and nothing of err's own (delivery.Refusal).
+func status(code connect.Code, err error) *connect.Error {
+	return delivery.Refusal(code, err, textRefused)
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-gap-attention-item",
+  "sourceFile": "cmd/core/valuationattention.go",
+  "symbol": "attentionItems",
+  "verdict": "keeps",
+  "note": "The interface gained Standing, a read of the open and acknowledged items; raising is the same.",
+  "statementHash": "sha256:b0fc9aa9dcbe2ca90550dac88416889f3b3c6224ee6b87b7226af78b7f9560cb",
+  "codeHash": "sha256:c5c4203c8d670ed6810cf10055064575450f66c488050a9f24e997ede25867df",
+  "startLine": 64,
+  "endLine": 68,
+  "recordedAt": "2026-12-30T00:54:02.855Z"
+}

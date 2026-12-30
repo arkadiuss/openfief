@@ -51,6 +51,8 @@ type valuationText struct {
 	reporting, reportingCurrency                     string
 	net, liquidation, netMissing, liquidationMissing string
 	taxCost, saleCost                                string
+	// index and month name a missing index reading.
+	index, month string
 }
 
 // decodeValuation decodes the columns of a stored valuation, all but its
@@ -75,7 +77,8 @@ func decodeValuation(t *valuationText) (valuation.HoldingValuation, error) {
 			return valuation.HoldingValuation{}, fmt.Errorf("missing input: %w", err)
 		}
 		v.Missing = reason
-		return v, nil
+		v.Reading, err = parseReading(t.index, t.month)
+		return v, err
 	}
 	value, err1 := parseMoney(t.value, t.currency)
 	reporting, err2 := parseMoney(t.reporting, t.reportingCurrency)
@@ -95,6 +98,23 @@ func decodeValuation(t *valuationText) (valuation.HoldingValuation, error) {
 		v.TaxCost, v.SaleCost = taxCost, saleCost
 	}
 	return v, nil
+}
+
+// parseReading decodes the index reading a stored valuation lacks: none when
+// index is "".
+func parseReading(index, month string) (valuation.ReadingMonth, error) {
+	if index == "" {
+		return valuation.ReadingMonth{}, nil
+	}
+	kind, err := valuation.ParseIndexKind(index)
+	if err != nil {
+		return valuation.ReadingMonth{}, fmt.Errorf("missing index: %w", err)
+	}
+	d, err := kernel.ParseDate(month)
+	if err != nil {
+		return valuation.ReadingMonth{}, fmt.Errorf("missing month: %w", err)
+	}
+	return valuation.ReadingMonth{Kind: kind, Year: d.Year(), Month: d.Month()}, nil
 }
 
 // optionalValue decodes a net or liquidation value in the row's reporting

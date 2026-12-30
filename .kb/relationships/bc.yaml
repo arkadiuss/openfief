@@ -2092,3 +2092,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9011b671e23
+  - type: implements
+    from: SYM-removed-account-views-ghostfolio-plan-derived
+    to: REQ-views-ghostfolio-deleted-account-emptied
+    created_at: 2026-12-29T18:53:45.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64950806ab2b
+  - type: covered_by
+    from: SYM-removed-account-views-ghostfolio-plan-derived
+    to: TEST-views-ghostfolio-sync
+    created_at: 2026-12-29T18:53:45.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0be996b839f7
+  - type: executable_for
+    from: SYM-public-text-valuation-postgres-worker-test-deletingledger
+    to: TEST-valuation-postgres-worker
+    created_at: 2026-12-29T23:35:18.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17a04a749262

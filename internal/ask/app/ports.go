@@ -19,6 +19,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/modelrouter"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	"github.com/arkadiuss/openfief/internal/views/app/answer"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 var (
@@ -26,10 +28,16 @@ var (
 	// client.
 	ErrMissingDependency = errors.New("a dependency is missing")
 	// ErrNoSession reports a question asked with no valid session.
-	ErrNoSession = errors.New("no valid session")
+	ErrNoSession error = &kernel.RefusalError{
+		Text:   "no valid session",
+		Public: kernel.TextNoSession,
+	}
 	// ErrInvalidQuestion reports a question that is empty or longer than a
 	// model is asked. It quotes nothing of it (GR-12).
-	ErrInvalidQuestion = errors.New("the question is empty or too long")
+	ErrInvalidQuestion error = &kernel.RefusalError{
+		Text:   "the question is empty or too long",
+		Public: "The question is empty or too long, so it wasn't asked. Shorten it and ask again.",
+	}
 )
 
 // Router is the model router as the Ask box's loop uses it, for the Ask box's

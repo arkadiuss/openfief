@@ -2,25 +2,34 @@ package app
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"sync"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/ingest"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors of the owner's sync retries (D-196).
 var (
 	// ErrRetryTooSoon reports a retry of an instance the owner retried less
 	// than Retries.Every ago.
-	ErrRetryTooSoon = errors.New("this connector instance was retried a moment ago; try again in a minute")
+	ErrRetryTooSoon error = &kernel.RefusalError{
+		Text:   "this connector instance was retried a moment ago; try again in a minute",
+		Public: "This connector was asked to sync a moment ago, so it wasn't asked again. Try again in a minute.",
+	}
 	// ErrNoInstance reports a retry of an instance that is not a running
 	// connector.
-	ErrNoInstance = errors.New("no running connector instance of that name")
+	ErrNoInstance error = &kernel.RefusalError{
+		Text:   "no running connector instance of that name",
+		Public: "No connector of this name is running, so nothing was synced. Check that it's installed and approved.",
+	}
 	// ErrSyncsNotRunning reports a retry while the core runs no connector
 	// syncs, such as outside a cluster or before discovery has started.
-	ErrSyncsNotRunning = errors.New("the core runs no connector syncs now")
+	ErrSyncsNotRunning error = &kernel.RefusalError{
+		Text:   "the core runs no connector syncs now",
+		Public: "OpenFief isn't running any syncs right now, so nothing was synced. Try again in a moment.",
+	}
 )
 
 // DefaultRetryEvery is how often the owner may retry one instance's sync.

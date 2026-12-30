@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-read-access-never-broker-account-numbers",
+  "sourceFile": "internal/views/connectapi/attention.go",
+  "symbol": "pbAttentionItem",
+  "verdict": "keeps",
+  "note": "Adds a yes or no; the subject still goes through ReadSubject.",
+  "statementHash": "sha256:19987c85253d65900b3106aa7a136059089bdcd512657e28045a9ec5a6106103",
+  "codeHash": "sha256:ee7cfeb158807b3cda33b6787ed62421b8c91508d022c360642756863527dbee",
+  "startLine": 59,
+  "endLine": 74,
+  "recordedAt": "2026-12-29T23:29:26.723Z"
+}

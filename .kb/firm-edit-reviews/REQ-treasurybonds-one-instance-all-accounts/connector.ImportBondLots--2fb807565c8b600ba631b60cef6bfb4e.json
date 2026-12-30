@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-treasurybonds-one-instance-all-accounts",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "connector.ImportBondLots",
+  "verdict": "keeps",
+  "note": "The account still comes from the request, so one instance serves every account.",
+  "statementHash": "sha256:63b086b40c221420cbdb4857508339f7b229c166916668d1a3145fa018d9b94e",
+  "codeHash": "sha256:e1f5ddf1d148ed508afab448871882a0dac863105ff18e03d4afe113eabda776",
+  "startLine": 145,
+  "endLine": 172,
+  "recordedAt": "2026-12-29T23:03:33.853Z"
+}

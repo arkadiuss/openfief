@@ -1,5 +1,5 @@
 ---
-title: The core must delete an account that holds no transactions or balance assertions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that holds any without changing anything.
+title: The core must delete an account that has no current transactions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that has any without changing anything.
 status: open
 text_ref: docs/DESIGN.md#D-120
 tags:
@@ -8,36 +8,37 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-120
   - lane:strict
-semantic_text: The core must delete an account that holds no transactions or balance assertions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that holds any without changing anything.
+semantic_text: The core must delete an account that has no current transactions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that has any without changing anything.
 logic_claims:
-  - CLAIM-241F650A010D5FC0
+  - CLAIM-4A7D5FBDAC59B793
 semantic_clauses:
-  - The core must delete an account that holds no transactions or balance assertions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that holds any without changing anything.
+  - The core must delete an account that has no current transactions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that has any without changing anything.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 4b768f2ff85e68ca8be7f6b36fab90153f990db0905f6fdf1cab33639f3c7517
+semantic_source_hash: f500d91f0c3a89141dff732872945022d2c46755674898b3ea9942f7b7da900a
 semantic_inventory:
-  - claim_key: CLAIM-241F650A010D5FC0
-    claim_text: The core must delete an account that holds no transactions or balance assertions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that holds any without changing anything
+  - claim_key: CLAIM-4A7D5FBDAC59B793
+    claim_text: The core must delete an account that has no current transactions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that has any without changing anything
     role: normative
     status: modeled
     span:
       start: 0
-      end: 246
+      end: 228
 origin:
   kind: agent
-  recorded_at: '2026-10-31T14:35:21.107Z'
+  ref: Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day
+  recorded_at: '2026-12-29T18:46:18.745Z'
 id: REQ-ingest-delete-unused-account
 type: req
 ---
-The core must delete an account that holds no transactions or balance assertions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that holds any without changing anything.
+The core must delete an account that has no current transactions, with its bindings, broker account mappings, tax wrapper, fee rule and stored valuations, for the owner only, and refuse one that has any without changing anything.
 
 ## Context
 
-D-120 lets the owner delete an account with no transactions; D-18 keeps everything the ledger holds. The ledger checks and deletes in one statement before the other contexts forget the account. Recorded by the implementation agent of impl/decisions-117; default firmness, not reviewed by the author yet.
+D-120 lets the owner delete an account with no transactions; D-18 keeps everything the ledger holds. Until 2026-12-29 any stored version or balance assertion kept an account, so one mistyped bond lot made it permanent; the author then decided that current transactions alone keep it, and that its history stays in the database. The ledger decides before the other contexts forget the account.
 
 ## Source
 
-> The owner can delete a sleeve with no accounts, a sleeve kind no sleeve uses and an account with no transactions, and remap a broker account whose OpenFief account has no transactions from it. Nothing the ledger holds is ever deleted (D-18).
+> The account disappears from every page, total and list, and you can create a new one with the same name. The history stays in the database. Accounts with current transactions still can't be deleted.
 
-docs/DESIGN.md#D-120
+Author's decision of 2026-12-29, given to the coordinator session, that an account whose lots are all deleted is removed and the log is kept, with the coordinator session's brief of the same day.

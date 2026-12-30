@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-FD618A602F7F9106",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "connector.Sync",
+  "verdict": "keeps",
+  "note": "The merge of two reviewed changes: it delivers the same index readings and coupons with the same codes, says whether there is more, and no longer adds a prefix to an error.",
+  "statementHash": "sha256:aa767a3df6bc50c94c6e5e5da972927c90ac5d96ef044407fc306317c21ecabc",
+  "codeHash": "sha256:dcb3f0d4c3101bee947b2124a5e7c1a170ec12b775f7e7308a47675c5f0eab54",
+  "startLine": 48,
+  "endLine": 70,
+  "recordedAt": "2026-12-30T01:43:28.521Z"
+}

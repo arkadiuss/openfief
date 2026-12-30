@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors the AuthStore returns, wrapped.
@@ -16,7 +17,10 @@ var (
 	ErrUnknownPasskey = errors.New("unknown passkey")
 	// ErrLastPasskey reports removing the only passkey left: the owner could
 	// then only get back in with core enroll-link.
-	ErrLastPasskey = errors.New("the last passkey can't be removed")
+	ErrLastPasskey error = &kernel.RefusalError{
+		Text:   "the last passkey can't be removed",
+		Public: "This is your last passkey, so it can't be removed: you couldn't sign in again. Add another first.",
+	}
 	// ErrUnknownCeremony reports a ceremony ID that is not stored: never
 	// begun, already finished, or cleaned up after it expired.
 	ErrUnknownCeremony = errors.New("unknown ceremony")

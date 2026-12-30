@@ -32,6 +32,8 @@ type conversation struct {
 	read     []ask.Card
 	withheld []ask.Withheld
 	rounds   int
+	// cut is whether the model's last reply stopped at the token limit.
+	cut bool
 	// rejected says why each reply that was not an answer was turned down, in
 	// order, in fixed words and never the reply's.
 	rejected []error
@@ -109,7 +111,7 @@ func (c *conversation) ownTier() modelrouter.DataTier {
 // entry has no structured output is asked for a JSON object instead, which
 // ask.ParseReply checks.
 func (c *conversation) generate(ctx context.Context, final bool) (modelrouter.Result, error) {
-	ctx, cancel := context.WithTimeout(ctx, callTimeout)
+	ctx, cancel := context.WithTimeout(ctx, c.a.limits.CallTimeout)
 	defer cancel()
 	c.rounds++
 	req := &modelrouter.Request{Messages: slices.Clone(c.msgs), MaxOutputTokens: c.a.limits.OutputTokens - c.tokens}
@@ -127,6 +129,7 @@ func (c *conversation) generate(ctx context.Context, final bool) (modelrouter.Re
 		return modelrouter.Result{}, fmt.Errorf("asking the model: %w", sessionError(err))
 	}
 	c.tokens += max(reply.Usage.OutputTokens, 0)
+	c.cut = reply.Finish == modelrouter.FinishLength
 	return reply, nil
 }
 
@@ -144,7 +147,8 @@ func toolsOf(tools []answer.Tool) []modelrouter.Tool {
 // is not one (a model that answers in plain text) is not an answer yet: the box
 // asks for it once, in a round without tools whose format is the answer's. A
 // reply that is not a valid answer in that round, or any round, gets one retry
-// with the reason, and a second failure ends the question as OutcomeBadForm.
+// with the reason, and a second failure ends the question as OutcomeBadForm, or as
+// OutcomeOutOfTokens when the reply that failed spent the question's last tokens.
 func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, final bool) (ask.Answer, error) {
 	opinions := c.opinions == ask.OpinionsOn
 	got, err := ask.ParseReply(reply.Content, c.read, opinions)
@@ -177,7 +181,21 @@ func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, fi
 			c.say(next.Content, ask.RetryText(formErr))
 		}
 	}
+	if c.spent() {
+		return ask.Answer{Outcome: ask.OutcomeOutOfTokens}, nil
+	}
 	return ask.Answer{Outcome: ask.OutcomeBadForm}, nil
+}
+
+// logUnanswered logs a question the model was asked and didn't answer: how it
+// ended and what it used, never a word of it (GR-12). Each of its calls may have
+// succeeded, so without this line nothing says that the question failed.
+func (c *conversation) logUnanswered(ctx context.Context, o ask.Outcome) {
+	if o == ask.OutcomeAnswered || c.rounds == 0 {
+		return
+	}
+	c.a.log.InfoContext(ctx, "the model gave no answer to an Ask box question", "outcome", string(o), "calls", c.rounds,
+		"output_tokens", c.tokens, "output_token_limit", c.a.limits.OutputTokens, "last_reply_cut_off", c.cut)
 }
 
 // say adds the model's own reply to the conversation, unless it is blank, and

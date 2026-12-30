@@ -3,7 +3,6 @@ package connectapi
 import (
 	"context"
 	"errors"
-	"fmt"
 	"log/slog"
 
 	"connectrpc.com/connect"
@@ -20,26 +19,27 @@ var errBadParameter = errors.New("invalid parameter")
 // What clients see of an error: fixed texts, because an error's own text can
 // quote account IDs, amounts or what was asked for.
 var (
-	errNoSuchAccount  = errors.New("no such account")
-	errNoInstrument   = errors.New("no such instrument")
-	errNoInstance     = errors.New("no such connector instance")
-	errModelOff       = errors.New("no model portfolio")
-	errNoPlugins      = errors.New("the installed plugins can't be read now")
-	errBadRange       = errors.New("the date range ends before it starts or is too long")
-	errBadPageToken   = errors.New("the page token is not one this API returned")
-	errBadPageSize    = errors.New("the page size is out of range")
-	errBadDimension   = errors.New("the allocation dimension is not known")
-	errBadField       = errors.New("a request field is missing or malformed")
-	errFailed         = errors.New("the request failed; its request ID names it in the server log")
-	errTokenRequired  = errors.New("a bearer token is required")
-	errTokenNotValid  = errors.New("the bearer token is not valid")
-	errNoTaxRate      = errors.New("an FX rate the yearly tax needs is not stored yet")
-	errPeriodUnvalued = errors.New("the portfolio is not valued for the whole period")
+	errNoSuchAccount  = kernel.PublicText("no such account")
+	errNoInstrument   = kernel.PublicText("no such instrument")
+	errNoInstance     = kernel.PublicText("no such connector instance")
+	errModelOff       = kernel.PublicText("no model portfolio")
+	errNoPlugins      = kernel.PublicText("the installed plugins can't be read now")
+	errBadRange       = kernel.PublicText("the date range ends before it starts or is too long")
+	errBadPageToken   = kernel.PublicText("the page token is not one this API returned")
+	errBadPageSize    = kernel.PublicText("the page size is out of range")
+	errBadDimension   = kernel.PublicText("the allocation dimension is not known")
+	errBadField       = kernel.PublicText("a request field is missing or malformed")
+	errFailed         = kernel.PublicText("the request failed; its request ID names it in the server log")
+	errTokenRequired  = kernel.PublicText("a bearer token is required")
+	errTokenNotValid  = kernel.PublicText("the bearer token is not valid")
+	errAuthzDown      = kernel.PublicText("authorization is unavailable")
+	errNoTaxRate      = kernel.PublicText("an FX rate the yearly tax needs is not stored yet")
+	errPeriodUnvalued = kernel.PublicText("the portfolio is not valued for the whole period")
 )
 
 // invalidMessage returns what a client sees of an error that means the
-// request asked for something invalid, or nil for any other error.
-func invalidMessage(err error) error {
+// request asked for something invalid, or "" for any other error.
+func invalidMessage(err error) kernel.PublicText {
 	switch {
 	case errors.Is(err, views.ErrInvalidRange):
 		return errBadRange
@@ -52,7 +52,7 @@ func invalidMessage(err error) error {
 	case errors.Is(err, errBadParameter):
 		return errBadField
 	}
-	return nil
+	return ""
 }
 
 // toConnectError returns the Connect error err stands for: not found for an
@@ -71,7 +71,7 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		return nf
 	}
 	if errors.Is(err, kernel.ErrAuthzUnavailable) {
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
+		return connect.NewError(connect.CodeUnavailable, errAuthzDown)
 	}
 	if errors.Is(err, app.ErrPluginsUnknown) {
 		return connect.NewError(connect.CodeUnavailable, errNoPlugins)
@@ -82,7 +82,7 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 	if errors.Is(err, views.ErrPeriodUnvalued) {
 		return connect.NewError(connect.CodeFailedPrecondition, errPeriodUnvalued)
 	}
-	if msg := invalidMessage(err); msg != nil {
+	if msg := invalidMessage(err); msg != "" {
 		return connect.NewError(connect.CodeInvalidArgument, msg)
 	}
 	logFailure(ctx, log, "answering")
@@ -109,7 +109,7 @@ func notFoundError(err error) *connect.Error {
 // internalError is what a client sees of an internal failure: the request ID
 // to find it in the log, and nothing of the error itself.
 func internalError(ctx context.Context) *connect.Error {
-	e := connect.NewError(connect.CodeInternal, fmt.Errorf("%w: %s", errFailed, requestID(ctx)))
+	e := connect.NewError(connect.CodeInternal, errFailed.With(requestID(ctx)))
 	e.Meta().Set("X-Request-ID", requestID(ctx))
 	return e
 }

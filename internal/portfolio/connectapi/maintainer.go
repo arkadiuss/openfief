@@ -16,17 +16,6 @@ import (
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/portfolio/v1/portfoliov1connect"
 )
 
-// The fixed texts a caller sees of a refusal. None quotes a note, a reason or
-// a figure (GR-12).
-var (
-	errMaintainerOff     = errors.New("the maintainer is off: turn on the models switch and the maintainer, and the model portfolio")
-	errUnknownProposal   = errors.New("unknown proposal")
-	errProposalDecided   = errors.New("the proposal is already decided")
-	errProposalStale     = errors.New("the model portfolio changed since the proposal was made: dismiss it")
-	errProposalInvalid   = errors.New("the proposal no longer gives a valid model portfolio: dismiss it")
-	errNotWholePortfolio = errors.New("this session may not read the whole portfolio")
-)
-
 // NewMaintainer returns the MaintainerService's path and HTTP handler over
 // maintainer, with callers in front of every call to admit view plugins only,
 // logging to log.
@@ -98,29 +87,40 @@ func (s *maintainerService) DismissProposal(ctx context.Context, req *connect.Re
 	return connect.NewResponse(&portfoliov1.DismissProposalResponse{Proposal: pbProposal(&p)}), nil
 }
 
-// fail maps err to its Connect error by its kind, with a fixed text and never
-// the error's own, which could hold a note or a figure.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *maintainerService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, app.ErrNotReader):
-		return connect.NewError(connect.CodePermissionDenied, errNotWholePortfolio)
-	case errors.Is(err, app.ErrMaintainerOff):
-		return connect.NewError(connect.CodeFailedPrecondition, errMaintainerOff)
-	case errors.Is(err, app.ErrUnknownProposal):
-		return connect.NewError(connect.CodeNotFound, errUnknownProposal)
-	case errors.Is(err, app.ErrProposalDecided):
-		return connect.NewError(connect.CodeFailedPrecondition, errProposalDecided)
-	case errors.Is(err, portfolio.ErrStaleProposal):
-		return connect.NewError(connect.CodeFailedPrecondition, errProposalStale)
-	case errors.Is(err, portfolio.ErrInvalidProposal):
-		return connect.NewError(connect.CodeFailedPrecondition, errProposalInvalid)
+	if code, refused := maintainerCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "maintainer call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "maintainer call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// maintainerCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func maintainerCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, app.ErrNotReader):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, app.ErrMaintainerOff):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, app.ErrUnknownProposal):
+		return connect.CodeNotFound, true
+	case errors.Is(err, app.ErrProposalDecided):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, portfolio.ErrStaleProposal):
+		return connect.CodeFailedPrecondition, true
+	case errors.Is(err, portfolio.ErrInvalidProposal):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }
 
 // pbTrigger converts a run's trigger.

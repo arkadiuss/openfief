@@ -5,13 +5,21 @@ import (
 	"errors"
 	"fmt"
 	"io"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // ErrMalformed reports input that is not a well-formed Flex Query statement.
-var ErrMalformed = errors.New("malformed Flex statement")
+var ErrMalformed error = &kernel.RefusalError{
+	Text:   "malformed Flex statement",
+	Public: "This isn't a Flex statement OpenFief can read. Export the Flex Query as XML and upload that file unchanged.",
+}
 
 // ErrTooLarge reports input over one of the Limits.
-var ErrTooLarge = errors.New("flex statement exceeds a limit")
+var ErrTooLarge error = &kernel.RefusalError{
+	Text:   "flex statement exceeds a limit",
+	Public: "The Flex statement is too large. Set a shorter period in the Flex Query and try again.",
+}
 
 // Limits caps what a statement may contain, so that a hostile file cannot
 // exhaust memory or time. The zero value of a field means its default.

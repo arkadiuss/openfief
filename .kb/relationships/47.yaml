@@ -1742,3 +1742,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45ff7717a16c
+  - type: verified_by
+    from: SCEN-tooling-archtest-public-texts
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T22:24:51.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cb59f06c16
+  - type: verified_by
+    from: SCEN-tooling-archtest-public-texts
+    to: TEST-tooling-archtest-repo
+    created_at: 2026-12-29T22:24:51.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24a8c008ad29
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-sentinels
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:41:39.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f2445f0d7e0
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-sentinels
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:41:39.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0cf2c6562c8
+  - type: executable_for
+    from: SYM-m1-cmd-core-maintainer-test-noraise-raiseloading
+    to: TEST-core-deleted-lots-clear-gap
+    created_at: 2026-12-30T00:12:16.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44c06699b4f4

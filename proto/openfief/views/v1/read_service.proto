@@ -711,6 +711,28 @@ message ValuationStatus {
   bool pending = 3;
   // A revaluation is in progress.
   bool running = 4;
+  // Why the valuations stop at valued_through, when an input is missing:
+  // the holdings without a value on the day after it, in instrument order.
+  // Empty when nothing is missing.
+  repeated MissingInput missing_inputs = 5;
+}
+
+// MissingInput is an input a holding can't be valued without.
+message MissingInput {
+  Instrument instrument = 1;
+  // The first day the holding has no value on, YYYY-MM-DD.
+  string date = 2;
+  // What is missing: "price", "fx_rate" or "index_reading".
+  string reason = 3;
+  // The period index of a missing "index_reading", "cpi" or
+  // "reference_rate"; empty for any other reason, or when it isn't known.
+  string index = 4;
+  // The month of that index whose reading is missing, YYYY-MM; empty with
+  // index.
+  string month = 5;
+  // Whether the connector the reading comes from is still loading its
+  // history, so it is on its way: nothing is wrong yet.
+  bool loading = 6;
 }
 
 // PriceCheckStatus is the result of comparing a price with a cross-check
@@ -1473,6 +1495,10 @@ message AttentionItem {
   // caller who may view each of them (D-163); filtering by account_id
   // matches any of them.
   repeated string account_ids = 12;
+  // Whether nothing is wrong yet: the data it misses is still loading, and
+  // the item clears by itself once that is done, or changes when it isn't
+  // loading any more and still missing.
+  bool loading = 13;
 }
 
 // AttentionItemGroup is what the owner does about an attention item, as

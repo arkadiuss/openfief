@@ -1812,3 +1812,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c3f36df565f
+  - type: implements
+    from: SYM-public-text-tools-archtest-refusals-quoteserror
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T22:33:09.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292959eb34b2
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-refusals-quoteserror
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T22:33:09.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47e074b46a81
+  - type: implements
+    from: SYM-public-text-ingest-connectapi-accounts-accountcode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:33:33.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4e279b5ff66
+  - type: covered_by
+    from: SYM-public-text-ingest-connectapi-accounts-accountcode
+    to: TEST-ingest-connectapi-account-deletion
+    created_at: 2026-12-29T22:33:33.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f1ee80a40c
+  - type: verified_by
+    from: SCEN-identity-enrollment-link-refusal
+    to: TEST-identity-refusal-texts
+    created_at: 2026-12-29T23:32:28.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9a38b83b007
+  - type: verified_by
+    from: SCEN-identity-enrollment-link-refusal
+    to: TEST-identity-auth-app
+    created_at: 2026-12-29T23:32:29.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a91b61c28e2f
+  - type: implements
+    from: SYM-m1-valuation-postgres-codec-parsereading
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:22:51.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6877b68c0445
+  - type: covered_by
+    from: SYM-m1-valuation-postgres-codec-parsereading
+    to: TEST-valuation-postgres-store
+    created_at: 2026-12-29T22:22:51.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a098a2d9bfd9

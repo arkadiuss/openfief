@@ -5,12 +5,16 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // ErrUnknownAccount reports a transaction, balance assertion or query for an
 // account that is not stored.
-var ErrUnknownAccount = errors.New("unknown account")
+var ErrUnknownAccount error = &kernel.RefusalError{
+	Text:   "unknown account",
+	Public: "This account doesn't exist any more, so nothing was changed. Reload the page.",
+}
 
 // Ledger runs the ledger context's use cases over a Store.
 type Ledger struct {

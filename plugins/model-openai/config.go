@@ -66,11 +66,12 @@ type rawModel struct {
 	ToolCalling      bool   `json:"toolCalling"`
 	StructuredOutput bool   `json:"structuredOutput"`
 	// Hosts pins the entry to OpenRouter's providers of these slugs, in this
-	// order and with no fallback to others; Reasoning sets OpenRouter's
-	// reasoning control (off, low, medium or high); DataCollection sets
+	// order and with no fallback to others; DataCollection sets
 	// OpenRouter's provider.data_collection (allow or deny: deny lets no host
-	// that may store the request or train on it serve it). All three are
+	// that may store the request or train on it serve it). Both are
 	// OpenRouter's, and a config that sets one for another server is refused.
+	// Reasoning sets how much the model thinks (off, low, medium or high), on
+	// any server.
 	Hosts          []string `json:"hosts"`
 	Reasoning      string   `json:"reasoning"`
 	DataCollection string   `json:"dataCollection"`
@@ -82,14 +83,14 @@ type config struct {
 	location  modelsv1.Location
 	retention *modelsv1.Retention
 	models    []*modelsv1.ModelEntry
-	// routing holds the OpenRouter options of the entries that set any, by
+	// routing holds the request options of the entries that set any, by
 	// the entry's id.
 	routing map[string]routing
 }
 
-// routing is one entry's OpenRouter options: the hosts it is pinned to, its
-// reasoning setting and its data collection setting, each empty when the entry
-// sets none.
+// routing is one entry's request options: the hosts it is pinned to and its data
+// collection setting, both OpenRouter's, and its reasoning setting, each empty
+// when the entry sets none.
 type routing struct {
 	hosts          []string
 	reasoning      string
@@ -161,9 +162,9 @@ func (r *rawConfig) entries() ([]*modelsv1.ModelEntry, error) {
 	return out, nil
 }
 
-// routings checks the OpenRouter options of the entries: pinned hosts, a
-// reasoning setting and a data collection setting are OpenRouter's, so they
-// are refused on any other base URL, where the plugin would never send them.
+// routings checks the request options of the entries. Pinned hosts and a data
+// collection setting are OpenRouter's, so they are refused on any other base
+// URL, where the plugin would never send them.
 func (r *rawConfig) routings() (map[string]routing, error) {
 	onOpenRouter := (&openaichat.Client{BaseURL: r.BaseURL}).OnOpenRouter()
 	var out map[string]routing
@@ -172,8 +173,8 @@ func (r *rawConfig) routings() (map[string]routing, error) {
 		if len(m.Hosts) == 0 && m.Reasoning == "" && m.DataCollection == "" {
 			continue
 		}
-		if !onOpenRouter {
-			return nil, fmt.Errorf("%w: models[%d]: hosts, reasoning and dataCollection are OpenRouter's: the baseUrl's host is openrouter.ai", errBadConfig, i)
+		if !onOpenRouter && (len(m.Hosts) > 0 || m.DataCollection != "") {
+			return nil, fmt.Errorf("%w: models[%d]: hosts and dataCollection are OpenRouter's: the baseUrl's host is openrouter.ai", errBadConfig, i)
 		}
 		if err := m.checkRouting(); err != nil {
 			return nil, fmt.Errorf("%w: models[%d]: %w", errBadConfig, i, err)
@@ -243,7 +244,7 @@ func (m *rawModel) pricedWrongly() bool {
 
 // chatFor returns the chat client that serves the entry with id: base, with
 // the entry's pinned hosts, reasoning and data collection settings when it has them. base is
-// not changed. The client sends them to OpenRouter only.
+// not changed. The client sends hosts and data collection to OpenRouter only.
 func (c *config) chatFor(base *openaichat.Client, id string) *openaichat.Client {
 	r, ok := c.routing[id]
 	if !ok {

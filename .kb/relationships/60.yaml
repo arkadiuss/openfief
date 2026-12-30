@@ -1868,3 +1868,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5c4c9028a5c
+  - type: implements
+    from: SYM-public-text-ledger-connectapi-transfers-transfercode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:35:05.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bde88dcf991a
+  - type: covered_by
+    from: SYM-public-text-ledger-connectapi-transfers-transfercode
+    to: TEST-ledger-connectapi-transfers
+    created_at: 2026-12-29T22:35:05.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b65054576e2d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-connector-v1-connector-pb-syncresponse-getmore
+    to: REQ-ingest-catch-up-at-once
+    created_at: 2026-12-29T19:45:52.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-843184b82f5f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-connector-v1-connector-pb-syncresponse-getmore
+    to: TEST-ingest-connectrpc-client
+    created_at: 2026-12-29T19:45:52.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5558d249c2c8
+  - type: executable_for
+    from: SYM-m1-views-app-loading-test-catchingup-catchingup
+    to: TEST-views-app-loading
+    created_at: 2026-12-29T22:33:48.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e083156b65e0

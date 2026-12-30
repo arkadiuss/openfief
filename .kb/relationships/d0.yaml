@@ -1707,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7491c09cc141
+  - type: implements
+    from: SYM-public-text-thesis-connectapi-thesis-thesiscode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:43:22.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f285f183be30
+  - type: covered_by
+    from: SYM-public-text-thesis-connectapi-thesis-thesiscode
+    to: TEST-thesis-core
+    created_at: 2026-12-29T22:43:23.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a93b117e21

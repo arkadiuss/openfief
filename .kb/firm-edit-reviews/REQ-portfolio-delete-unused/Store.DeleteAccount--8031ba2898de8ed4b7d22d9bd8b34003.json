@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-portfolio-delete-unused",
+  "sourceFile": "internal/ledger/postgres/deletions.go",
+  "symbol": "Store.DeleteAccount",
+  "verdict": "keeps",
+  "note": "An account with no transactions is still erased. One whose transactions were all deleted is now removed too, as the author decided on 2026-12-29 (D-120); one with a current transaction is refused.",
+  "statementHash": "sha256:2658637cea75f3add80b9891bf6cf7abaf267ba54634d2c28198abbabc9964d1",
+  "codeHash": "sha256:ad9b96cc430bcdfbf22388def904728465c5c97453870b9d977ec05261d4aec6",
+  "startLine": 26,
+  "endLine": 42,
+  "recordedAt": "2026-12-29T19:50:47.599Z"
+}

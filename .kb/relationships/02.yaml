@@ -2001,3 +2001,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-788d04d71780
+  - type: executable_for
+    from: SYM-m1-views-ui-askoutcome-test-testoutoftokenscardnamesthethinking
+    to: TEST-ui-ask-out-of-tokens-card
+    created_at: 2026-12-29T18:49:19.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08bb17217f99
+  - type: executable_for
+    from: SYM-removed-account-ingest-app-accounts-test-goneledger-holdaccount
+    to: TEST-ingest-app-accounts
+    created_at: 2026-12-29T18:56:55.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d3b457140ec
+  - type: executable_for
+    from: SYM-m1-cmd-core-catchup-test-schedulerover
+    to: TEST-core-fresh-install-catches-up
+    created_at: 2026-12-29T22:29:43.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e422d3cb660

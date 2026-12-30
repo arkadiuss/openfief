@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-gap-attention-item",
+  "sourceFile": "internal/valuation/app/gaps.go",
+  "symbol": "AttentionRaiser",
+  "verdict": "keeps",
+  "note": "The port gained Standing; Raise, RaiseLoading and Clear are the same.",
+  "statementHash": "sha256:b0fc9aa9dcbe2ca90550dac88416889f3b3c6224ee6b87b7226af78b7f9560cb",
+  "codeHash": "sha256:75c305e06224c2137522a96479fa6c7ead906789c02dc8166ac235662ea84244",
+  "startLine": 18,
+  "endLine": 26,
+  "recordedAt": "2026-12-30T00:54:04.898Z"
+}

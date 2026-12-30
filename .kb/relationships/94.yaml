@@ -1910,3 +1910,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6967b5c264d4
+  - type: specified_by
+    from: REQ-ui-ask-out-of-tokens-names-thinking
+    to: SCEN-ask-thinking-spends-the-tokens
+    created_at: 2026-12-29T18:48:39.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a84e8df91269

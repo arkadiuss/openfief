@@ -35,6 +35,15 @@ func (e *TradingCurrencyChoiceError) Error() string {
 		e.Symbol, strings.Join(e.Choices, ", "))
 }
 
+// PublicText names the choices, or says that there are none.
+func (e *TradingCurrencyChoiceError) PublicText() kernel.PublicText {
+	if len(e.Choices) == 0 {
+		return "This ticker's exchange already settles its trading currency, so nothing was saved. Confirm it without picking a currency."
+	}
+	return kernel.PublicText("This ticker's exchange quotes in more than one currency, so nothing was saved. Pick its trading currency: " +
+		strings.Join(e.Choices, ", ") + ".")
+}
+
 // Listing is what the owner's confirmation of a ticker settles (D-116,
 // D-159, D-170): the ISIN every entry of the ticker is booked with, and
 // the trading currency its prices are quoted in, the currency of the

@@ -4,10 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/attention"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // Items are the attention item use cases (D-130): the checks raise and
@@ -20,6 +22,9 @@ type Items struct {
 	checks []Check
 	audit  ChangeAuditor
 	keys   NewPasskeyNotices
+	// accounts is where the accounts there are come from; nil ends no item
+	// of a deleted one.
+	accounts AccountLister
 }
 
 // New returns the use cases over store, with the owner's sessions checked
@@ -42,6 +47,19 @@ func (s *Items) WithNewPasskeyNotices(n NewPasskeyNotices) *Items {
 	return s
 }
 
+// AccountLister lists the accounts; *ledger/app.Ledger implements it.
+type AccountLister interface {
+	// Accounts returns every account, in ID order.
+	Accounts(ctx context.Context) ([]ledger.Account, error)
+}
+
+// WithAccounts has every sweep end the items of the accounts that a doesn't
+// list, which were deleted (D-120), and returns s.
+func (s *Items) WithAccounts(a AccountLister) *Items {
+	s.accounts = a
+	return s
+}
+
 // List returns every item, in ID order, with its history.
 func (s *Items) List(ctx context.Context) ([]attention.Item, error) {
 	items, err := s.store.Items(ctx, "")
@@ -49,6 +67,16 @@ func (s *Items) List(ctx context.Context) ([]attention.Item, error) {
 		return nil, fmt.Errorf("loading attention items: %w", err)
 	}
 	return items, nil
+}
+
+// Standing returns the items of kind that are open or acknowledged, in ID
+// order, with their history.
+func (s *Items) Standing(ctx context.Context, kind attention.Kind) ([]attention.Item, error) {
+	items, err := s.store.Items(ctx, kind)
+	if err != nil {
+		return nil, fmt.Errorf("attention items of %s: loading: %w", kind, err)
+	}
+	return slices.DeleteFunc(items, func(it attention.Item) bool { return it.State() == attention.StateResolved }), nil
 }
 
 // ErrUndecided reports a check that can't say now what holds, since what it asks
@@ -62,7 +90,8 @@ var ErrUndecided = errors.New("the check can't say now what holds")
 // can't say now what holds (ErrUndecided) leaves its items as they are. An item
 // that changed after its check started, such as one the owner's cash
 // checkpoint raised meanwhile, is left for the next sweep: what the check
-// found may be older than the change.
+// found may be older than the change. Last, the items of deleted accounts end
+// (WithAccounts), whatever raised them.
 func (s *Items) Sweep(ctx context.Context) error {
 	var errs []error
 	for _, c := range s.checks {
@@ -83,6 +112,9 @@ func (s *Items) Sweep(ctx context.Context) error {
 		if err := s.reconcile(ctx, c.Kind, seen, conds); err != nil {
 			errs = append(errs, err)
 		}
+	}
+	if err := s.endGone(ctx); err != nil {
+		errs = append(errs, fmt.Errorf("attention items of deleted accounts: %w", err))
 	}
 	return errors.Join(errs...)
 }
@@ -115,6 +147,45 @@ func (s *Items) Acknowledge(ctx context.Context, origin, sessionToken string, id
 // clears with attention.ErrNotOwnerResolvable.
 func (s *Items) Resolve(ctx context.Context, origin, sessionToken string, id int64) (attention.Item, error) {
 	return s.ownerAction(ctx, origin, sessionToken, id, auditResolved, attention.Resolve)
+}
+
+// endGone resolves the items of the accounts deleted since they were raised
+// (attention.EndGone). The items are read first, so one raised for an account
+// created in between is not taken for a deleted account's.
+func (s *Items) endGone(ctx context.Context) error {
+	if s.accounts == nil {
+		return nil
+	}
+	seen, err := s.store.Items(ctx, "")
+	if err != nil {
+		return fmt.Errorf("loading the items: %w", err)
+	}
+	accounts, err := s.accounts.Accounts(ctx)
+	if err != nil {
+		return fmt.Errorf("loading the accounts: %w", err)
+	}
+	stored := make([]string, 0, len(accounts))
+	for i := range accounts {
+		stored = append(stored, string(accounts[i].ID))
+	}
+	gone := attention.GoneAccounts(seen, stored)
+	if len(gone) == 0 {
+		return nil
+	}
+	err = s.store.InTx(ctx, func(tx Store) error {
+		if lockErr := tx.Lock(ctx); lockErr != nil {
+			return fmt.Errorf("locking: %w", lockErr)
+		}
+		items, loadErr := tx.Items(ctx, "")
+		if loadErr != nil {
+			return fmt.Errorf("loading: %w", loadErr)
+		}
+		return appendAll(ctx, tx, attention.EndGone(items, gone, s.now().UTC()))
+	})
+	if err != nil {
+		return fmt.Errorf("ending them: %w", err)
+	}
+	return nil
 }
 
 // ownerAction checks the owner, then applies action to item id in one

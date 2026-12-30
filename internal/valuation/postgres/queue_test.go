@@ -2,8 +2,11 @@ package postgres_test
 
 import (
 	"errors"
+	"slices"
 	"strconv"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
@@ -270,6 +273,52 @@ func TestStatuses(t *testing.T) {
 	got, err := store.Status(ctx, "acc-9")
 	if err != nil || !cmp.Equal(app.ValuationStatus{Account: "acc-9"}, got) {
 		t.Errorf("Status of an unknown account = %+v, %v", got, err)
+	}
+}
+
+// TestStatusNamesMissingInputs checks that an account's status names what
+// its holdings lack on the day after its valued-through date, in instrument
+// order, with the month of an index reading, and nothing of a later day.
+func TestStatusNamesMissingInputs(t *testing.T) {
+	t.Parallel()
+	store, _ := newStore(t)
+	bond, etf := instrument(t, bondISIN, "EDO0334"), instrument(t, etfISIN, "SYNTH")
+	reading := valuation.ReadingMonth{Kind: valuation.CPI, Year: 2026, Month: time.January}
+	lacks := func(in ledger.Instrument, on string, basis valuation.Basis, why valuation.MissingReason, m valuation.ReadingMonth) valuation.HoldingValuation {
+		return valuation.HoldingValuation{
+			Account: acc1, Instrument: in, Date: date(t, on), Basis: basis, Quantity: kernel.NewQuantity(dec(t, "10")),
+			Missing: why, Reading: m, Detail: "synthetic",
+		}
+	}
+	// The CPI's source is recorded with the series; a price's isn't told.
+	if err := store.SaveIndexReadings(t.Context(), []valuation.IndexReading{{Kind: valuation.CPI, Year: 2025, Month: time.March, Value: dec(t, "0.05"), Source: "bonds-main"}}, nil); err != nil {
+		t.Fatalf("recording a reading: %v", err)
+	}
+	if _, _, err := store.SourceOf(t.Context(), valuation.IndexSeries(valuation.CPI)); err != nil {
+		t.Fatalf("SourceOf: %v", err)
+	}
+	rows := []valuation.HoldingValuation{
+		lacks(etf, "2026-03-04", valuation.Market, valuation.MissingPrice, valuation.ReadingMonth{}),
+		lacks(bond, "2026-03-04", valuation.GrossAccrued, valuation.MissingIndexReading, reading),
+		lacks(instrument(t, otherISIN, "LATER"), "2026-03-05", valuation.Market, valuation.MissingFXRate, valuation.ReadingMonth{}),
+	}
+	if err := store.ReplaceValuations(t.Context(), acc1, date(t, "2026-03-02"), rows, date(t, "2026-03-03")); err != nil {
+		t.Fatalf("ReplaceValuations: %v", err)
+	}
+	got, err := store.Status(t.Context(), acc1)
+	if err != nil {
+		t.Fatalf("Status: %v", err)
+	}
+	day := date(t, "2026-03-04")
+	want := []app.MissingInput{
+		{Instrument: bond, Date: day, Reason: valuation.MissingIndexReading, Reading: reading, Source: "bonds-main"},
+		{Instrument: etf, Date: day, Reason: valuation.MissingPrice},
+	}
+	slices.SortFunc(want, func(a, b app.MissingInput) int {
+		return strings.Compare(a.Instrument.ISIN.String(), b.Instrument.ISIN.String())
+	})
+	if diff := cmp.Diff(want, got.Missing); diff != "" {
+		t.Errorf("missing inputs (-want +got):\n%s", diff)
 	}
 }
 

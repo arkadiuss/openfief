@@ -9,7 +9,10 @@ import (
 
 // ErrInvalidFeeRule reports a fee rule whose rates are not fractions from 0
 // up to 1, or whose minimum is negative or has no currency.
-var ErrInvalidFeeRule = errors.New("invalid fee rule")
+var ErrInvalidFeeRule error = &kernel.RefusalError{
+	Text:   "invalid fee rule",
+	Public: "The sale fee rule can't be right, so nothing was saved. Rates are from 0% to below 100%, and a minimum is an amount with its currency.",
+}
 
 // ErrFeeCurrency reports a fee rule's minimum in another currency than the
 // value it is charged on.

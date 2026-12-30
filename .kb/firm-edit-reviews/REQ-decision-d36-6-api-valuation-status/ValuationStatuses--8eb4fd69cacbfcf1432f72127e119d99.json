@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-6-api-valuation-status",
+  "sourceFile": "internal/views/app/ports.go",
+  "symbol": "ValuationStatuses",
+  "verdict": "keeps",
+  "note": "The port gained Statuses, which returns every account's status in one read; the valued-through date, pending and running are the same fields.",
+  "statementHash": "sha256:adf7d4133f4f73236d28ca080e989f7a97d3f2bb376e3e76fc9f46403da02894",
+  "codeHash": "sha256:1fede700ce44411e9c2c2950bbd31c5e41a7ab08fbbaacc0b768105b16e5dd07",
+  "startLine": 53,
+  "endLine": 60,
+  "recordedAt": "2026-12-30T00:53:49.436Z"
+}

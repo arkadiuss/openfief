@@ -3,6 +3,7 @@ package app_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -92,6 +93,11 @@ func TestCreateScriptTokenGrantRefusals(t *testing.T) {
 	}
 }
 
+// isAll reports whether err wraps every one of targets.
+func isAll(err error, targets ...error) bool {
+	return !slices.ContainsFunc(targets, func(target error) bool { return !errors.Is(err, target) })
+}
+
 // TestCreateScriptTokenTakenBackWhenTheModelFails checks that a model whose
 // write fails after the token and its grants committed takes the token back,
 // with its own audit entry and no secret, and that a token with no grants needs
@@ -103,7 +109,7 @@ func TestCreateScriptTokenTakenBackWhenTheModelFails(t *testing.T) {
 	ctx := t.Context()
 	f.model.failWith(errModelDown)
 	_, secret, err := f.auth.CreateScriptToken(ctx, local, owner.Token, app.NewToken{Name: "x", Targets: []identity.GrantTarget{identity.Household()}})
-	if !errors.Is(err, app.ErrTokenRevoked) || !errors.Is(err, app.ErrGrantNotProjected) || secret != "" {
+	if !isAll(err, app.ErrTokenNotCreated, app.ErrTokenRevoked, app.ErrGrantNotProjected) || secret != "" {
 		t.Fatalf("CreateScriptToken with the model failing = %v, secret %q, want ErrTokenRevoked and no secret", err, secret)
 	}
 	listed, listErr := f.auth.ScriptTokens(ctx, local, owner.Token)
@@ -132,7 +138,7 @@ func TestCreateScriptTokenAsksTheModelFirst(t *testing.T) {
 	f.grants.WithPing(func(context.Context) error { return errNoAnswer })
 	entries := len(f.store.entries())
 	_, secret, err := f.auth.CreateScriptToken(t.Context(), local, owner.Token, app.NewToken{Name: "x", Targets: []identity.GrantTarget{identity.Household()}})
-	if !errors.Is(err, app.ErrGrantNotProjected) || !errors.Is(err, errNoAnswer) || secret != "" {
+	if !isAll(err, app.ErrTokenNotCreated, app.ErrGrantNotProjected, errNoAnswer) || secret != "" {
 		t.Fatalf("CreateScriptToken = %v, secret %q, want ErrGrantNotProjected and no secret", err, secret)
 	}
 	listed, listErr := f.auth.ScriptTokens(t.Context(), local, owner.Token)

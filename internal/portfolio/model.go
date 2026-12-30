@@ -1,7 +1,6 @@
 package portfolio
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 
@@ -12,7 +11,10 @@ import (
 // its rules: a known kind, a name, an index's currency, a positive weight
 // with at most WeightPlaces decimal places, no target twice, at most
 // MaxTargets targets, and weights summing to 100% (D-52).
-var ErrInvalidModel = errors.New("invalid model portfolio")
+var ErrInvalidModel error = &kernel.RefusalError{
+	Text:   "invalid model portfolio",
+	Public: "The model portfolio breaks a rule, so it wasn't saved. Check its targets and try again.",
+}
 
 const (
 	// MaxTargets is the most targets a model portfolio may have.
@@ -90,17 +92,21 @@ func (t *Target) Validate() error {
 		return fmt.Errorf("%w: target %q: %s", ErrInvalidModel, t.Name, t.Kind)
 	}
 	if t.Name == "" || len(t.Name) > maxNameLen {
-		return fmt.Errorf("%w: a target needs a name of 1 to %d characters", ErrInvalidModel, maxNameLen)
+		return fmt.Errorf("%w: a target needs a name of 1 to %d characters", kernel.Refuse(ErrInvalidModel,
+			kernel.PublicText(fmt.Sprintf("A target has no name or too long a one, so the model portfolio wasn't saved. Give it 1 to %d characters.", maxNameLen))), maxNameLen)
 	}
 	if (t.Kind == TargetIndex) == t.Currency.IsZero() {
-		return fmt.Errorf("%w: target %s: an index needs a currency and an instrument has none", ErrInvalidModel, t.Key())
+		return fmt.Errorf("%w: target %s: an index needs a currency and an instrument has none", kernel.Refuse(ErrInvalidModel,
+			"A target's currency doesn't fit, so the model portfolio wasn't saved. An index needs a currency, and an instrument takes none."), t.Key())
 	}
 	if t.Weight.Sign() <= 0 || t.Weight.Cmp(hundredPercent()) > 0 {
-		return fmt.Errorf("%w: target %s: weight %s%% is not above 0%% and at most 100%%", ErrInvalidModel, t.Key(), t.Weight)
+		return fmt.Errorf("%w: target %s: weight %s%% is not above 0%% and at most 100%%", kernel.Refuse(ErrInvalidModel,
+			"A weight isn't above 0% and at most 100%, so the model portfolio wasn't saved."), t.Key(), t.Weight)
 	}
 	rounded, err := t.Weight.Round(WeightPlaces, kernel.RoundDown)
 	if err != nil || !rounded.Equal(t.Weight) {
-		return fmt.Errorf("%w: target %s: weight %s%% has more than %d decimal places", ErrInvalidModel, t.Key(), t.Weight, WeightPlaces)
+		return fmt.Errorf("%w: target %s: weight %s%% has more than %d decimal places", kernel.Refuse(ErrInvalidModel,
+			kernel.PublicText(fmt.Sprintf("A weight has too many decimal places, so the model portfolio wasn't saved. Use at most %d.", WeightPlaces))), t.Key(), t.Weight, WeightPlaces)
 	}
 	return nil
 }
@@ -121,12 +127,14 @@ type Model struct {
 func (m *Model) Validate() error {
 	if len(m.Targets) == 0 {
 		if m.Enabled {
-			return fmt.Errorf("%w: a model portfolio needs targets to be on", ErrInvalidModel)
+			return fmt.Errorf("%w: a model portfolio needs targets to be on", kernel.Refuse(ErrInvalidModel,
+				"A model portfolio without targets can't be turned on, so nothing was saved. Add a target first."))
 		}
 		return nil
 	}
 	if len(m.Targets) > MaxTargets {
-		return fmt.Errorf("%w: %d targets, at most %d", ErrInvalidModel, len(m.Targets), MaxTargets)
+		return fmt.Errorf("%w: %d targets, at most %d", kernel.Refuse(ErrInvalidModel,
+			kernel.PublicText(fmt.Sprintf("There are too many targets, so the model portfolio wasn't saved. Use at most %d.", MaxTargets))), len(m.Targets), MaxTargets)
 	}
 	seen := map[string]bool{}
 	sum := kernel.Decimal{}
@@ -136,13 +144,15 @@ func (m *Model) Validate() error {
 			return err
 		}
 		if seen[t.Key()] {
-			return fmt.Errorf("%w: target %s twice", ErrInvalidModel, t.Key())
+			return fmt.Errorf("%w: target %s twice", kernel.Refuse(ErrInvalidModel,
+				"One target is there twice, so the model portfolio wasn't saved. Keep one of them."), t.Key())
 		}
 		seen[t.Key()] = true
 		sum = sum.Add(t.Weight)
 	}
 	if !sum.Equal(hundredPercent()) {
-		return fmt.Errorf("%w: the weights sum to %s%%, not 100%%", ErrInvalidModel, sum)
+		return fmt.Errorf("%w: the weights sum to %s%%, not 100%%", kernel.Refuse(ErrInvalidModel,
+			kernel.PublicText(fmt.Sprintf("The weights add up to %s%%, not 100%%, so the model portfolio wasn't saved.", sum))), sum)
 	}
 	return nil
 }

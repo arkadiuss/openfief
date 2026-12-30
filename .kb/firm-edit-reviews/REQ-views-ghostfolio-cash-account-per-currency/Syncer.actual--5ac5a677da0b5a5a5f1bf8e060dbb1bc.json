@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-views-ghostfolio-cash-account-per-currency",
+  "sourceFile": "internal/views/ghostfolio/sync.go",
+  "symbol": "Syncer.actual",
+  "verdict": "keeps",
+  "note": "Cash accounts are read as before, with the leftover ones added.",
+  "statementHash": "sha256:64634bbf42d00604f0fb55823c777a4a36a0d259bba1c98ac8b0241a746e4bca",
+  "codeHash": "sha256:502151aa68086d8a999c1cff341443c831cdfb322ed04dd50a04e3be2023bcdb",
+  "startLine": 129,
+  "endLine": 159,
+  "recordedAt": "2026-12-29T19:51:20.008Z"
+}

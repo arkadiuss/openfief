@@ -1952,3 +1952,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7631dc768ad
+  - type: implements
+    from: SYM-public-text-portfolio-connectapi-maintainer-maintainercode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:35:29.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07c0715757a0
+  - type: covered_by
+    from: SYM-public-text-portfolio-connectapi-maintainer-maintainercode
+    to: TEST-portfolio-connectapi-maintainer
+    created_at: 2026-12-29T22:35:29.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e9a45b145b8
+  - type: implements
+    from: SYM-m1-views-ui-shortfall-awaited
+    to: REQ-ui-account-shortfall
+    created_at: 2026-12-29T22:24:00.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16b31b64ecb4
+  - type: covered_by
+    from: SYM-m1-views-ui-shortfall-awaited
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:24:00.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50e87912eabe

@@ -359,28 +359,28 @@ func TestUploadStatementRefusals(t *testing.T) {
 		{name: "not a view plugin", caller: "nope", want: connect.CodePermissionDenied},
 		{name: "no session", parts: edit(func(h *ingestv1.StatementHeader) { h.SessionToken = "ofsess_unknown" }), want: connect.CodeUnauthenticated},
 		{name: "a read-scoped session", parts: edit(func(h *ingestv1.StatementHeader) { h.SessionToken = readSession }), want: connect.CodePermissionDenied},
-		{name: "no header", parts: []*ingestv1.UploadStatementRequest{}, file: statement, want: connect.CodeInvalidArgument, wantText: "header"},
-		{name: "no message at all", parts: []*ingestv1.UploadStatementRequest{}, file: []byte{}, want: connect.CodeInvalidArgument, wantText: "header"},
-		{name: "a second header", parts: []*ingestv1.UploadStatementRequest{headerPart(header()), chunkPart([]byte("x")), headerPart(header())}, want: connect.CodeInvalidArgument, wantText: "second header"},
+		{name: "no header", parts: []*ingestv1.UploadStatementRequest{}, file: statement, want: connect.CodeInvalidArgument, wantText: "arrived without its details"},
+		{name: "no message at all", parts: []*ingestv1.UploadStatementRequest{}, file: []byte{}, want: connect.CodeInvalidArgument, wantText: "arrived without its details"},
+		{name: "a second header", parts: []*ingestv1.UploadStatementRequest{headerPart(header()), chunkPart([]byte("x")), headerPart(header())}, want: connect.CodeInvalidArgument, wantText: "arrived garbled"},
 		{name: "an empty file", file: []byte{}, want: connect.CodeInvalidArgument, wantText: "empty"},
 		{name: "a file over the limit", file: bytes.Repeat([]byte("x"), 300001), want: connect.CodeResourceExhausted, wantText: "too large"},
 		{name: "a message over 1 MiB", parts: []*ingestv1.UploadStatementRequest{headerPart(header()), chunkPart(bytes.Repeat([]byte("x"), 2<<20))}, want: connect.CodeResourceExhausted},
-		{name: "an account without a connector", parts: edit(func(h *ingestv1.StatementHeader) { h.AccountId = "acc-other" }), want: connect.CodeFailedPrecondition, wantText: "acc-other"},
+		{name: "an account without a connector", parts: edit(func(h *ingestv1.StatementHeader) { h.AccountId = "acc-other" }), want: connect.CodeFailedPrecondition, wantText: "isn't connected"},
 		{name: "an account the owner may not change", parts: edit(func(h *ingestv1.StatementHeader) { h.AccountId = deniedAccount }), want: connect.CodePermissionDenied},
-		{name: "the connector refuses the file", callErr: fmt.Errorf("%w: synthetic: not a Flex statement", app.ErrEntryRefused), want: connect.CodeInvalidArgument, wantText: "not a Flex statement"},
+		{name: "the connector refuses the file", callErr: kernel.Refuse(fmt.Errorf("%w: file", app.ErrEntryRefused), "The connector says: not a Flex statement."), want: connect.CodeInvalidArgument, wantText: "not a Flex statement"},
 		{name: "the connector takes no files", callErr: app.ErrNoEntries, want: connect.CodeFailedPrecondition},
 		{name: "the connector can't be reached", callErr: app.ErrConnectorUnavailable, want: connect.CodeUnavailable},
-		{name: "opening cash with a transactions upload", parts: edit(func(h *ingestv1.StatementHeader) { h.OpeningCash, h.OpeningCashCurrency = "100", "PLN" }), want: connect.CodeInvalidArgument, wantText: "opening upload"},
+		{name: "opening cash with a transactions upload", parts: edit(func(h *ingestv1.StatementHeader) { h.OpeningCash, h.OpeningCashCurrency = "100", "PLN" }), want: connect.CodeInvalidArgument, wantText: "opening statement"},
 		{name: "opening cash without its currency", parts: edit(func(h *ingestv1.StatementHeader) {
 			h.Mode, h.OpeningCash = ingestv1.Mode_MODE_OPENING, "100"
-		}), want: connect.CodeInvalidArgument, wantText: "exact amount"},
+		}), want: connect.CodeInvalidArgument, wantText: "isn't an amount with its currency"},
 		{name: "opening cash that isn't an amount", parts: edit(func(h *ingestv1.StatementHeader) {
 			h.Mode, h.OpeningCash, h.OpeningCashCurrency = ingestv1.Mode_MODE_OPENING, "1 000,00", "PLN"
-		}), want: connect.CodeInvalidArgument, wantText: "exact amount"},
+		}), want: connect.CodeInvalidArgument, wantText: "isn't an amount with its currency"},
 		{name: "an opening statement of an account started from its whole history", booked: true, parts: edit(func(h *ingestv1.StatementHeader) {
 			h.Mode = ingestv1.Mode_MODE_OPENING
 		}), want: connect.CodeFailedPrecondition, wantText: "whole history"},
-		{name: "an opening statement of a seeded account", ledger: &ledger.AlreadySeededError{Account: flexAccount}, want: connect.CodeFailedPrecondition, wantText: "already seeded"},
+		{name: "an opening statement of a seeded account", ledger: &ledger.AlreadySeededError{Account: flexAccount}, want: connect.CodeFailedPrecondition, wantText: "already has its opening holdings"},
 		{name: "the ledger fails", ledger: errDown, want: connect.CodeInternal},
 	}
 	for _, tt := range tests {
@@ -425,5 +425,24 @@ func TestUploadStatementOpeningCash(t *testing.T) {
 		connect.NewRequest(&ingestv1.ListStatementAccountsRequest{Origin: local, SessionToken: ownerSession}))
 	if err != nil || len(list.Msg.GetAccounts()) != 1 || list.Msg.GetAccounts()[0].GetMode() != ingestv1.Mode_MODE_TRANSACTIONS {
 		t.Errorf("ListStatementAccounts of an account started from its whole history = %v, %v; want transactions", list, err)
+	}
+}
+
+// TestAConnectorsReasonIsShownAndNeverLogged checks that the reason a
+// connector gives, which may quote anything (GR-12), reaches the owner and no
+// log line.
+func TestAConnectorsReasonIsShownAndNeverLogged(t *testing.T) {
+	t.Parallel()
+	const reason = "Row 7 holds 1234.56 of PL0000000000 in U0000001."
+	var logged bytes.Buffer
+	c := &fileCaller{account: flexAccount}
+	c.err = fmt.Errorf("%w: %s", kernel.Refuse(app.ErrEntryRefused, reason), reason)
+	_, err := upload(t, newLoggingStatementsClient(t, c, importer{}, slog.New(slog.NewTextHandler(&logged, nil))), viewCaller,
+		[]*ingestv1.UploadStatementRequest{headerPart(header())}, syntheticStatement())
+	if !strings.Contains(fmt.Sprint(err), reason) {
+		t.Errorf("UploadStatement = %v, want the connector's reason", err)
+	}
+	if log := logged.String(); !strings.Contains(log, app.ErrEntryRefused.Error()) || strings.Contains(log, "1234.56") || strings.Contains(log, "PL0000000000") || strings.Contains(log, "U0000001") {
+		t.Errorf("the log = %q, want the refusal named without the connector's words", log)
 	}
 }

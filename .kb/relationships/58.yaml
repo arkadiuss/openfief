@@ -1903,3 +1903,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50330e9c0e80
+  - type: executable_for
+    from: SYM-m1-ask-app-structured-test-testamodelthatonlythinksrunsoutoftokens
+    to: TEST-ask-thinking-only
+    created_at: 2026-12-29T18:49:04.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99b136461c00
+  - type: implements
+    from: SYM-m1-valuation-index-lackedreading
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:22:22.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669fc6439fab
+  - type: covered_by
+    from: SYM-m1-valuation-index-lackedreading
+    to: TEST-valuation-revaluation
+    created_at: 2026-12-29T22:22:22.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-881a45d4c12b
+  - type: implements
+    from: SYM-m1-valuation-app-loadinggaps-loadingstore
+    to: REQ-valuation-loading-item-ends
+    created_at: 2026-12-29T23:52:10.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a51a8e229707
+  - type: covered_by
+    from: SYM-m1-valuation-app-loadinggaps-loadingstore
+    to: TEST-valuation-app-loading-gaps
+    created_at: 2026-12-29T23:52:10.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7861f75e4cb3

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ledger-transfer-broken-stops-counting",
+  "sourceFile": "internal/ledger/transfer.go",
+  "symbol": "BrokenTransferLinks",
+  "verdict": "keeps",
+  "note": "A link with one leg gone or legs that don't match is still broken. With both legs deleted there is nothing left to count.",
+  "statementHash": "sha256:afc6c3595383dd63a0ef1f1f300438536555b80e515a2af3cc434ec5738732c8",
+  "codeHash": "sha256:588e7c9966445bb1a5e67651cbd8f9c42ea6bab418e939e6ce8e0d40741034c7",
+  "startLine": 186,
+  "endLine": 205,
+  "recordedAt": "2026-12-29T19:51:00.529Z"
+}

@@ -28,7 +28,8 @@ type ReferenceRateSource interface {
 const (
 	// maxCPIYearsPerSync bounds the years of CPI one sync asks GUS for, one
 	// request each, to stay under its anonymous limit of 5 requests a
-	// second; a first sync's history arrives over several syncs.
+	// second; a first sync's history arrives over several syncs, which the
+	// core runs one after another while this one says there is more.
 	maxCPIYearsPerSync = 4
 	// defaultIndexYears is how many years before today's a first sync's
 	// readings start, without a configured start: ROD, the longest bond
@@ -159,25 +160,34 @@ type IndexSync struct {
 	Start kernel.Date
 }
 
+// IndexDelivery is what one sync of the period indices delivers.
+type IndexDelivery struct {
+	Readings []valuation.IndexReading
+	// Watermark is the last month of each index delivered so far, as
+	// IndexWatermark writes it.
+	Watermark string
+	// More says later years of CPI are left for the next sync.
+	More bool
+}
+
 // Readings returns the CPI and reference-rate readings for the months after
-// watermark, as of today, and the watermark of the last month of each it
-// returns. CPI comes for at most maxCPIYearsPerSync years and stops at the
-// first month GUS has not published in final form; the reference rate comes
-// for every month whose reference-rate day is over, and NBP is asked only
-// when there is one. A watermark this connector never wrote fails with
+// watermark, as of today. CPI comes for at most maxCPIYearsPerSync years and
+// stops at the first month GUS has not published in final form; the
+// reference rate comes for every month whose reference-rate day is over, and
+// NBP is asked only when there is one. A watermark this connector never wrote fails with
 // ErrBadWatermark; a failed request fails the whole sync.
-func (s *IndexSync) Readings(ctx context.Context, watermark string, today kernel.Date) ([]valuation.IndexReading, string, error) {
+func (s *IndexSync) Readings(ctx context.Context, watermark string, today kernel.Date) (IndexDelivery, error) {
 	w, err := ParseIndexWatermark(watermark)
 	if err != nil {
-		return nil, "", err
+		return IndexDelivery{}, err
 	}
-	cpi, err := s.cpi(ctx, s.after(w.CPI), today)
+	cpi, more, err := s.cpi(ctx, s.after(w.CPI), today)
 	if err != nil {
-		return nil, "", err
+		return IndexDelivery{}, err
 	}
 	rates, err := s.referenceRates(ctx, s.after(w.ReferenceRate), today)
 	if err != nil {
-		return nil, "", err
+		return IndexDelivery{}, err
 	}
 	if len(cpi) > 0 {
 		last := cpi[len(cpi)-1]
@@ -187,7 +197,7 @@ func (s *IndexSync) Readings(ctx context.Context, watermark string, today kernel
 		last := rates[len(rates)-1]
 		w.ReferenceRate = firstOfMonth(last.Year, last.Month)
 	}
-	return append(cpi, rates...), w.String(), nil
+	return IndexDelivery{Readings: append(cpi, rates...), Watermark: w.String(), More: more}, nil
 }
 
 // after is the first month to deliver after last, the watermark of one
@@ -200,14 +210,16 @@ func (s *IndexSync) after(last kernel.Date) kernel.Date {
 }
 
 // cpi returns GUS's CPI readings from the month of from, year by year, up
-// to today's year and at most maxCPIYearsPerSync years; a year GUS has not
-// published in full ends them.
-func (s *IndexSync) cpi(ctx context.Context, from, today kernel.Date) ([]valuation.IndexReading, error) {
+// to today's year and at most maxCPIYearsPerSync years, and whether that
+// bound left later years out; a year GUS has not published in full ends
+// them, with nothing left out.
+func (s *IndexSync) cpi(ctx context.Context, from, today kernel.Date) ([]valuation.IndexReading, bool, error) {
 	var out []valuation.IndexReading
-	for y := from.Year(); y <= today.Year() && y < from.Year()+maxCPIYearsPerSync; y++ {
+	end := from.Year() + maxCPIYearsPerSync
+	for y := from.Year(); y <= today.Year() && y < end; y++ {
 		readings, err := s.CPI.CPI(ctx, y)
 		if err != nil {
-			return nil, fmt.Errorf("CPI for %d: %w", y, err)
+			return nil, false, fmt.Errorf("CPI for %d: %w", y, err)
 		}
 		for _, r := range readings {
 			if !firstOfMonth(r.Year, r.Month).Before(from) {
@@ -215,10 +227,10 @@ func (s *IndexSync) cpi(ctx context.Context, from, today kernel.Date) ([]valuati
 			}
 		}
 		if len(readings) < monthsPerYear {
-			break
+			return out, false, nil
 		}
 	}
-	return out, nil
+	return out, end <= today.Year(), nil
 }
 
 // referenceRates returns the reference-rate readings from the month of

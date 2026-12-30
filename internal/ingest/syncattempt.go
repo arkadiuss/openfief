@@ -104,6 +104,10 @@ type SyncAttempt struct {
 	Failures int
 	// NextSync is when the attempt scheduled the instance's next sync.
 	NextSync time.Time
+	// CatchingUp says the instance has more to deliver after this attempt,
+	// so a gap in what it delivered is no outage yet. The instance's state
+	// keeps it, not the history.
+	CatchingUp bool
 }
 
 // Failed reports whether the attempt failed.

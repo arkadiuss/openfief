@@ -138,9 +138,9 @@ func TestParseConfigRefusesHostsAndReasoning(t *testing.T) {
 		{name: "hosts on another server", edit: func(r *rawConfig) {
 			r.BaseURL = "https://api.openai.com/v1"
 		}},
-		{name: "reasoning on another server", edit: func(r *rawConfig) {
-			r.BaseURL = "https://api.openai.com/v1"
-			r.Models = []rawModel{{ID: "m", Reasoning: "low"}}
+		{name: "an unknown reasoning setting on another server", edit: func(r *rawConfig) {
+			r.BaseURL = "https://ollama.example.org/v1"
+			r.Models = []rawModel{{ID: "m", Reasoning: "none"}}
 		}},
 		{name: "a host that is not a slug", edit: func(r *rawConfig) { r.Models[0].Hosts = []string{"Next Bit"} }},
 		{name: "an empty host", edit: func(r *rawConfig) { r.Models[0].Hosts = []string{""} }},

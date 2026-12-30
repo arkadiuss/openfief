@@ -1658,3 +1658,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b772afb8863e
+  - type: implements
+    from: SYM-public-text-ingest-connectapi-service-bondlotcode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:33:44.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4316e05f6572
+  - type: covered_by
+    from: SYM-public-text-ingest-connectapi-service-bondlotcode
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-29T22:33:44.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab9b4c3571ee
+  - type: executable_for
+    from: SYM-public-text-valuation-postgres-worker-test-deletingledger-log
+    to: TEST-valuation-postgres-worker
+    created_at: 2026-12-29T23:33:37.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba1345948c90
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getmonth
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:38:36.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355f0d596ec1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getmonth
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:38:36.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe65d580e98b

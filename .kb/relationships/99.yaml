@@ -643,20 +643,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6d2ac549638
-  - type: implements
-    from: SYM-valuation-app-input-cache-read
-    to: REQ-valuation-gap-item-per-account
-    created_at: 2026-11-01T09:06:20.577Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a6630cf82ffc
-  - type: covered_by
-    from: SYM-valuation-app-input-cache-read
-    to: TEST-valuation-app-series
-    created_at: 2026-11-01T09:06:20.643Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9704d750857
   - type: verified_by
     from: SCEN-views-performance-query-charts-start
     to: TEST-views-app-performance
@@ -1693,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0dd7ccf7edf3
+  - type: executable_for
+    from: SYM-m1-ingest-postgres-catchingup-test-catchingupsteps
+    to: TEST-ingest-postgres-catching-up
+    created_at: 2026-12-29T22:19:36.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2928760306b2

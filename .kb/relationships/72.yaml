@@ -1504,3 +1504,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9952318c4fe
+  - type: implements
+    from: SYM-removed-account-cmd-core-checkledger-ledgerremovedcount
+    to: REQ-ledger-removed-account-keeps-log
+    created_at: 2026-12-29T18:47:16.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a6e3c6cc085
+  - type: covered_by
+    from: SYM-removed-account-cmd-core-checkledger-ledgerremovedcount
+    to: TEST-core-check-ledger
+    created_at: 2026-12-29T18:47:16.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-329101299920
+  - type: implements
+    from: SYM-removed-account-attention-app-items-accountlister
+    to: REQ-attention-deleted-account-items-end
+    created_at: 2026-12-29T18:47:59.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73277a0a2a0c
+  - type: covered_by
+    from: SYM-removed-account-attention-app-items-accountlister
+    to: TEST-attention-app-items
+    created_at: 2026-12-29T18:47:59.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f85a69b32052
+  - type: implements
+    from: SYM-public-text-valuation-connectapi-pricechecks-pricecheckcode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:42:17.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4e467d8d596
+  - type: covered_by
+    from: SYM-public-text-valuation-connectapi-pricechecks-pricecheckcode
+    to: TEST-valuation-connectapi-logsafe
+    created_at: 2026-12-29T22:42:18.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2fff2a54485
+  - type: covered_by
+    from: SYM-public-text-valuation-connectapi-pricechecks-pricecheckcode
+    to: TEST-core-price-checks
+    created_at: 2026-12-29T22:51:16.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8deb413065e3

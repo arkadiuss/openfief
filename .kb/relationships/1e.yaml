@@ -1742,3 +1742,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c08ca05c80a3
+  - type: implements
+    from: SYM-public-text-ingest-connectapi-tickers-tickercode
+    to: REQ-kernel-public-text
+    created_at: 2026-12-29T22:34:29.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af89fce50555
+  - type: covered_by
+    from: SYM-public-text-ingest-connectapi-tickers-tickercode
+    to: TEST-ingest-connectapi-accounts
+    created_at: 2026-12-29T22:34:29.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-885803c92a5f
+  - type: implements
+    from: SYM-public-text-tools-archtest-buried-errorargs
+    to: REQ-tooling-archtest-public-texts
+    created_at: 2026-12-29T23:40:07.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2997bccaab59
+  - type: covered_by
+    from: SYM-public-text-tools-archtest-buried-errorargs
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-29T23:40:07.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0fd772f35a9
+  - type: implements
+    from: SYM-m1-valuation-app-status-missinginput
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:22:31.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c3b2656862c
+  - type: covered_by
+    from: SYM-m1-valuation-app-status-missinginput
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:22:31.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f40ea366c63e
+  - type: specified_by
+    from: REQ-ui-data-still-loading
+    to: SCEN-ui-data-still-loading
+    created_at: 2026-12-29T22:32:16.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7612391e90b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-protoreflect
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:37:28.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42fa3a9a0c43
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-protoreflect
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:37:28.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3419ba59df2a

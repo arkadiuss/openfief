@@ -4,10 +4,10 @@
   "sourceFile": "internal/attention/rules.go",
   "symbol": "Observe",
   "verdict": "keeps",
-  "note": "Still only appends the next change to the item's history; an acknowledged item with a count stays acknowledged until the count is larger. The author allowed checked reviews on 2026-12-24.",
+  "note": "The same transitions; loading counts as part of the detail.",
   "statementHash": "sha256:ed7e398af7d40da043c115b5a0f7747af6edcc9b348b8dd7ab7c020b6e6d4293",
-  "codeHash": "sha256:58ca3c8ea9e33aa940b6fb061f713bf2f4a3ea4e476f7dedc1bf87ac260a8ef4",
-  "startLine": 36,
-  "endLine": 60,
-  "recordedAt": "2026-12-25T12:31:46.582Z"
+  "codeHash": "sha256:795446752d2ce7d3fa3d089e2679bf10df546f9936fe518a6a132d17d2fa06d1",
+  "startLine": 37,
+  "endLine": 61,
+  "recordedAt": "2026-12-29T23:29:04.455Z"
 }

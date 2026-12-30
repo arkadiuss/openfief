@@ -22,7 +22,10 @@ import (
 
 // errUnknownFormat reports a number format key that is not one of the
 // formats the owner picks from.
-var errUnknownFormat = errors.New("not one of the number formats offered")
+var errUnknownFormat error = &kernel.RefusalError{
+	Text:   "not one of the number formats offered",
+	Public: "This number format isn't one of those offered, so nothing was saved. Choose one from the list.",
+}
 
 // NewSettings returns the SettingsService's path and HTTP handler over
 // settings and the charts' start setting starts (D-78, D-79, D-113,
@@ -148,28 +151,40 @@ func (s *settingsService) SetClientEvents(ctx context.Context, req *connect.Requ
 	return connect.NewResponse(&valuationv1.SetClientEventsResponse{}), nil
 }
 
-// fail maps err to its Connect error, as the MarketDataService does.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *settingsService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, app.ErrInvalidInput):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, app.ErrUnknownAccount):
-		return connect.NewError(connect.CodeNotFound, app.ErrUnknownAccount)
-	case errors.Is(err, app.ErrUnknownBond):
-		return connect.NewError(connect.CodeNotFound, app.ErrUnknownBond)
-	case errors.Is(err, pl.ErrFeeNotAssumed):
-		return connect.NewError(connect.CodeFailedPrecondition, pl.ErrFeeNotAssumed)
+	if code, refused := settingsCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "settings call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "settings call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// settingsCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func settingsCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, kernel.ErrAuthzUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, app.ErrInvalidInput):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, app.ErrUnknownAccount):
+		return connect.CodeNotFound, true
+	case errors.Is(err, app.ErrUnknownBond):
+		return connect.CodeNotFound, true
+	case errors.Is(err, pl.ErrFeeNotAssumed):
+		return connect.CodeFailedPrecondition, true
+	}
+	return 0, false
 }
 
 // offeredFormat returns the offered number format with key, or an error

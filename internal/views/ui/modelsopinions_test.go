@@ -98,7 +98,7 @@ func TestAPublicDemoCannotTurnOpinionsOn(t *testing.T) {
 	// Posting anyway reaches the core, which refuses, and the page shows its reason.
 	rec = h.serve(t, withSession(form("/settings/models/opinions", "enabled=1"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this: ")
+	wantBody(t, rec, `role="alert"`, errDemoOpinions.Error())
 	h.modelSettings.locked(func() {
 		if h.modelSettings.opinions {
 			t.Error("opinions are on in a demo")

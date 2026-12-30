@@ -1,7 +1,6 @@
 package ingest
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
@@ -16,7 +15,10 @@ import (
 // quantity that is not a positive whole number, a negative rate or fee), a
 // purchase neither cash nor exchange, or a deleted lot without a series or
 // purchase date.
-var ErrInvalidBondLot = errors.New("invalid bond lot")
+var ErrInvalidBondLot error = &kernel.RefusalError{
+	Text:   "invalid bond lot",
+	Public: "The lot's details don't fit together, so nothing was changed. Check the series, the purchase date and the number of bonds.",
+}
 
 // BondPurchase is how the bonds of a lot were bought (D-100). The zero
 // purchase is a cash purchase.
@@ -137,11 +139,14 @@ func (l *BondLot) Cost() kernel.Money {
 func (l *BondLot) Validate(today kernel.Date) error {
 	switch {
 	case l.Purchased.IsZero():
-		return fmt.Errorf("%w: %s has no purchase date", ErrInvalidBondLot, l.Series())
+		return fmt.Errorf("%w: %s has no purchase date", kernel.Refuse(ErrInvalidBondLot,
+			"The lot has no purchase date, so it wasn't added. Enter the day you bought the bonds."), l.Series())
 	case l.Purchased.After(today):
-		return fmt.Errorf("%w: %s bought on %s, after today %s", ErrInvalidBondLot, l.Series(), l.Purchased, today)
+		return fmt.Errorf("%w: %s bought on %s, after today %s", kernel.Refuse(ErrInvalidBondLot,
+			"The purchase date is in the future, so the lot wasn't added. Enter the day you bought the bonds."), l.Series(), l.Purchased, today)
 	case l.entered().Margin.Sign() < 0:
-		return fmt.Errorf("%w: %s has a negative margin", ErrInvalidBondLot, l.Series())
+		return fmt.Errorf("%w: %s has a negative margin", kernel.Refuse(ErrInvalidBondLot,
+			"The margin is below zero, so the lot wasn't added. Enter it as in the series' letter of issue, or leave both rates empty."), l.Series())
 	}
 	price, ok := l.Price()
 	if !ok {

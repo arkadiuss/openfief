@@ -762,11 +762,11 @@ const maxInstanceChars = 56
 func (s *server) afterInboxForm(w http.ResponseWriter, r *http.Request, sess session, name string, err error) {
 	code := connect.CodeOf(err)
 	if status, refused := refusalStatus(code); refused && code != connect.CodePermissionDenied {
-		s.renderInbox(w, r, sess, status, "", "The core refused this: "+connectMessage(err))
+		s.renderInbox(w, r, sess, status, "", connectMessage(err))
 		return
 	}
 	if code == connect.CodeUnavailable || code == connect.CodeFailedPrecondition {
-		s.renderInbox(w, r, sess, http.StatusServiceUnavailable, "", "The core refused this: "+connectMessage(err))
+		s.renderInbox(w, r, sess, http.StatusServiceUnavailable, "", connectMessage(err))
 		return
 	}
 	s.coreFailed(w, r, name, err)

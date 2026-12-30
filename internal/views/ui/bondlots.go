@@ -111,7 +111,7 @@ func (s *server) addBondLot(w http.ResponseWriter, r *http.Request, sess session
 		return
 	}
 	if status, refused := refusalStatus(code); refused {
-		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Lot: f, Error: "The bond lot was not added: " + connectMessage(err)})
+		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Lot: f, Error: connectMessage(err)})
 		return
 	}
 	s.coreFailed(w, r, "AddBondLot", err)
@@ -148,7 +148,7 @@ func (s *server) deleteBondLot(w http.ResponseWriter, r *http.Request, sess sess
 		return
 	}
 	if status, refused := refusalStatus(code); refused {
-		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Error: "The bond lot was not deleted: " + connectMessage(err)})
+		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Error: connectMessage(err)})
 		return
 	}
 	s.coreFailed(w, r, "DeleteBondLot", err)

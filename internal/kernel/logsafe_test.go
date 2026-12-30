@@ -16,6 +16,16 @@ var (
 	errQuotedRow  = errors.New("store down")
 )
 
+// databaseError is a database driver's error: its text quotes a row and its
+// code is its SQLSTATE.
+type databaseError struct{ code string }
+
+// Error quotes the row.
+func (e *databaseError) Error() string { return "failing row contains 1234.56 PLN" }
+
+// SQLState returns the code.
+func (e *databaseError) SQLState() string { return e.code }
+
 // TestLogSafe checks that an error is described for a log line by the known
 // errors in its chain only, or else by its innermost error's type, never by
 // a value its text carries (GR-12).
@@ -41,6 +51,14 @@ func TestLogSafe(t *testing.T) {
 		{
 			name: "an unknown typed error", err: fmt.Errorf("wrapping: %w", &kernel.CurrencyMismatchError{}),
 			want: "unclassified error of type *kernel.CurrencyMismatchError",
+		},
+		{
+			name: "a database error", err: fmt.Errorf("storing %s: %w", values, &databaseError{"23514"}),
+			want: "unclassified error of type *kernel_test.databaseError, SQLSTATE 23514",
+		},
+		{
+			name: "a database error whose code isn't one", err: &databaseError{"12.50"},
+			want: "unclassified error of type *kernel_test.databaseError",
 		},
 		{
 			name: "unknown errors joined: the first one's type", err: errors.Join(fmt.Errorf("%s: %w", values, &kernel.CurrencyMismatchError{}), errQuotedRow),

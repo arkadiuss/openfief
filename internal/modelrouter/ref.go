@@ -1,21 +1,31 @@
 package modelrouter
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Errors about references, roles and routes. A message never quotes more
 // than the rejected reference, which holds names only.
 var (
 	// ErrInvalidRef reports a model reference that is not "provider/model".
-	ErrInvalidRef = errors.New("invalid model reference")
+	ErrInvalidRef error = &kernel.RefusalError{
+		Text:   "invalid model reference",
+		Public: "A model isn't written as provider/model, so nothing was saved. Enter each one that way.",
+	}
 	// ErrUnknownRole reports a role the router has no route for.
-	ErrUnknownRole = errors.New("unknown role")
+	ErrUnknownRole error = &kernel.RefusalError{
+		Text:   "unknown role",
+		Public: "OpenFief has no such role for a model, so nothing was saved. Reload the page and try again.",
+	}
 	// ErrInvalidRoute reports a route with no model, too many, or one twice.
-	ErrInvalidRoute = errors.New("invalid route")
+	ErrInvalidRoute error = &kernel.RefusalError{
+		Text:   "invalid route",
+		Public: "The list of models is empty, too long or names one twice, so nothing was saved. Name each model once.",
+	}
 )
 
 const (

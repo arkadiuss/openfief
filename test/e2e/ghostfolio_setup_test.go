@@ -314,9 +314,9 @@ type gfOwn struct {
 func (o *gfOwner) addOwn(t *testing.T) gfOwn {
 	t.Helper()
 	ctx := t.Context()
-	ids, err := o.client.Accounts(ctx)
-	if err != nil || len(ids) != 1 {
-		t.Fatalf("Ghostfolio's accounts after sign-up = %v, %v; want the account it made for the user", ids, err)
+	accounts, err := o.client.Accounts(ctx)
+	if err != nil || len(accounts) != 1 {
+		t.Fatalf("Ghostfolio's accounts after sign-up = %v, %v; want the account it made for the user", accounts, err)
 	}
 	pln, err := kernel.ParseCurrency(gfBaseCurrency)
 	if err != nil {
@@ -327,17 +327,17 @@ func (o *gfOwner) addOwn(t *testing.T) gfOwn {
 		t.Fatal(err)
 	}
 	fee := ghostfolio.Activity{
-		AccountID: ids[0], Comment: "a fee of my own", Type: ghostfolio.TypeFee, Date: day, Currency: pln,
+		AccountID: accounts[0].ID, Comment: "a fee of my own", Type: ghostfolio.TypeFee, Date: day, Currency: pln,
 		DataSource: ghostfolio.DataSourceManual, Symbol: gfOwnAsset, Fee: kernel.NewDecimal(3, 0),
 	}
 	asset := ghostfolio.AssetProfile{Symbol: gfOwnAsset, Name: "My own fees", Currency: pln}
 	if _, err := o.client.Import(ctx, &ghostfolio.Batch{Activities: []ghostfolio.Activity{fee}, Assets: []ghostfolio.AssetProfile{asset}}, false); err != nil {
 		t.Fatalf("importing the owner's own activity: %v", err)
 	}
-	if err := o.client.SetBalance(ctx, &ghostfolio.Balance{AccountID: ids[0], Date: day, Value: kernel.NewDecimal(42, 0)}); err != nil {
+	if err := o.client.SetBalance(ctx, &ghostfolio.Balance{AccountID: accounts[0].ID, Date: day, Value: kernel.NewDecimal(42, 0)}); err != nil {
 		t.Fatalf("setting the owner's own balance: %v", err)
 	}
-	own := o.ownNow(t, ids[0])
+	own := o.ownNow(t, accounts[0].ID)
 	if len(own.activities) != 1 || len(own.balances) != 1 {
 		t.Fatalf("the owner's own account holds %v and %v; want their one activity and balance", own.activities, own.balances)
 	}

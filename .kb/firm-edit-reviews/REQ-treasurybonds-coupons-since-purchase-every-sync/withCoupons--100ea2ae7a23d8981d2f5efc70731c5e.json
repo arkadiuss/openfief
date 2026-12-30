@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-treasurybonds-coupons-since-purchase-every-sync",
+  "sourceFile": "plugins/treasury-bonds/connector.go",
+  "symbol": "withCoupons",
+  "verdict": "keeps",
+  "note": "The coupons are derived as before; only a prefix of the error is gone.",
+  "statementHash": "sha256:ae644a8bf83e7c8140af1a15273d1a2482f1969f58e809d445f6835b00279962",
+  "codeHash": "sha256:bd6c915f4f93fe8003899624dbd85226d65363f21e341f57caeb21e74aa152dd",
+  "startLine": 100,
+  "endLine": 119,
+  "recordedAt": "2026-12-29T23:03:37.153Z"
+}

@@ -43,23 +43,34 @@ func (s *instrumentService) RenameInstrument(ctx context.Context, req *connect.R
 	return connect.NewResponse(&ledgerv1.RenameInstrumentResponse{Name: name}), nil
 }
 
-// fail maps err to its Connect error. A refused name carries only the
-// rule it broke, never the name.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *instrumentService) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, kernel.ErrAuthzUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, ledger.ErrInvalidISIN):
-		return connect.NewError(connect.CodeInvalidArgument, ledger.ErrInvalidISIN)
-	case errors.Is(err, ledger.ErrInvalidInstrumentName):
-		return connect.NewError(connect.CodeInvalidArgument, ledger.ErrInvalidInstrumentName)
+	if code, refused := instrumentCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "instrument call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "instrument call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// instrumentCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func instrumentCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, kernel.ErrAuthzUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, ledger.ErrInvalidISIN):
+		return connect.CodeInvalidArgument, true
+	case errors.Is(err, ledger.ErrInvalidInstrumentName):
+		return connect.CodeInvalidArgument, true
+	}
+	return 0, false
 }

@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79bf44c58dad
+  - type: specified_by
+    from: REQ-deploy-database-log-no-row
+    to: SCEN-deploy-database-log-no-row
+    created_at: 2026-12-29T18:24:07.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f2ece394722
+  - type: executable_for
+    from: SYM-removed-account-views-app-uiv2-test-batchaccounts
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-29T19:23:47.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24010b1029c0

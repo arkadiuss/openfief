@@ -76,11 +76,11 @@ type Client struct {
 	// `allow_fallbacks` false and `require_parameters`. Nothing sets it in the
 	// plugin; the Ask box bench does, to compare a model on one host.
 	Route []string
-	// Reasoning, when not empty, sets OpenRouter's `reasoning` request
-	// parameter: ReasoningOff sends {"enabled": false}, and ReasoningLow,
-	// ReasoningMedium or ReasoningHigh send {"effort": ...}. Empty sends
-	// nothing, the model's own default. Nothing sets it in the plugin; the Ask
-	// box bench does, to compare a model with its thinking off or turned down.
+	// Reasoning, when not empty, sets how much the model thinks before it
+	// answers. OpenRouter gets its `reasoning` parameter: {"enabled": false} for
+	// ReasoningOff, else {"effort": ...}. Any other server gets OpenAI's
+	// `reasoning_effort`: "none" for ReasoningOff, else the value itself. Empty
+	// sends nothing, the model's own default.
 	Reasoning string
 	// DataCollection, when not empty, sets OpenRouter's
 	// `provider.data_collection`: DataCollectionDeny lets no host serve a
@@ -367,6 +367,8 @@ const openRouterHost = "openrouter.ai"
 // would read as an answer from data it never read, or with text that is not the
 // structured answer it asked for. Host pinning (`order`, `allow_fallbacks`) is
 // set only when the client has a Route, which pins the hosts for every request.
+// Any other server gets the protocol's own members alone, `reasoning_effort` among
+// them when the client sets Reasoning.
 func (c *Client) RequestBody(req *Request) map[string]any {
 	body := req.body()
 	if c.OnOpenRouter() {
@@ -374,6 +376,13 @@ func (c *Client) RequestBody(req *Request) map[string]any {
 			body["provider"] = provider
 		}
 		c.addOpenRouterOptions(body)
+		return body
+	}
+	switch {
+	case c.Reasoning == ReasoningOff:
+		body["reasoning_effort"] = "none"
+	case ValidReasoning(c.Reasoning):
+		body["reasoning_effort"] = c.Reasoning
 	}
 	return body
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-portfolio-model-weights",
+  "sourceFile": "internal/portfolio/model.go",
+  "symbol": "Model.Validate",
+  "verdict": "keeps",
+  "note": "The weights must still sum to exactly 100%.",
+  "statementHash": "sha256:e7f5f9ab663e92ffd768cfe6a3b46cfc9f6c597e39b4258d14e4241e9a3bc1b2",
+  "codeHash": "sha256:dbec23b09c8b229cde172eb6467d1125a04cea68d04ffedb21fd3dfc1ad9a378",
+  "startLine": 127,
+  "endLine": 158,
+  "recordedAt": "2026-12-29T23:04:11.270Z"
+}

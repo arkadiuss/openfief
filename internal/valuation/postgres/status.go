@@ -2,6 +2,7 @@ package postgres
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sort"
 	"time"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/valuation"
 	"github.com/arkadiuss/openfief/internal/valuation/app"
 )
 
@@ -45,7 +47,8 @@ LEFT JOIN jobs j USING (account_id)`
 // revalued or has a revaluation pending or running, in account order
 // (D-36): its valued-through date, zero if never valued; Pending when a
 // change is not yet picked up, a job is waiting, or pending work has no
-// running job (such as a failed one); Running when a job runs now.
+// running job (such as a failed one); Running when a job runs now; and
+// Missing what its holdings lack on the day after its valued-through date.
 func (s *Store) Statuses(ctx context.Context) ([]app.ValuationStatus, error) {
 	rows, err := s.pool.Query(ctx, statusSQL, RevalueAccount{}.Kind())
 	if err != nil {
@@ -55,8 +58,59 @@ func (s *Store) Statuses(ctx context.Context) ([]app.ValuationStatus, error) {
 	if err != nil {
 		return nil, fmt.Errorf("loading valuation statuses: %w", err)
 	}
+	missing, err := s.missingInputs(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		out[i].Missing = missing[out[i].Account]
+	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Account < out[j].Account })
 	return out, nil
+}
+
+// missingInputs returns, by account, what its holdings lack on the day after
+// its valued-through date, in instrument order.
+func (s *Store) missingInputs(ctx context.Context) (map[ledger.AccountID][]app.MissingInput, error) {
+	rows, err := s.pool.Query(ctx, `
+		SELECT v.account_id, v.isin, v.symbol, v.date::text, v.missing, coalesce(v.missing_index, ''), coalesce(v.missing_month::text, ''),
+			coalesce(ss.source, '')
+		FROM valuation.account_status s
+		JOIN valuation.holding_valuations v ON v.account_id = s.account_id AND v.date = s.valued_through + 1
+		LEFT JOIN valuation.series_sources ss ON ss.kind = 'index_readings' AND ss.key = v.missing_index
+		WHERE v.missing IS NOT NULL
+		ORDER BY v.account_id, v.isin, v.symbol COLLATE "C", v.basis`)
+	if err != nil {
+		return nil, fmt.Errorf("loading missing inputs: %w", err)
+	}
+	out := map[ledger.AccountID][]app.MissingInput{}
+	var account, isin, symbol, day, reason, index, month, source string
+	_, err = pgx.ForEachRow(rows, []any{&account, &isin, &symbol, &day, &reason, &index, &month, &source}, func() error {
+		m, decodeErr := decodeMissing(isin, symbol, day, reason, index, month)
+		if decodeErr != nil {
+			return fmt.Errorf("%w: missing input of %s: %w", ErrCorrupt, account, decodeErr)
+		}
+		m.Source = source
+		out[ledger.AccountID(account)] = append(out[ledger.AccountID(account)], m)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("loading missing inputs: %w", err)
+	}
+	return out, nil
+}
+
+// decodeMissing decodes the columns of a stored valuation that lacks an
+// input.
+func decodeMissing(isin, symbol, day, reason, index, month string) (app.MissingInput, error) {
+	i, err1 := ledger.ParseISIN(isin)
+	d, err2 := kernel.ParseDate(day)
+	r, err3 := valuation.ParseMissingReason(reason)
+	m, err4 := parseReading(index, month)
+	if err := errors.Join(err1, err2, err3, err4); err != nil {
+		return app.MissingInput{}, err
+	}
+	return app.MissingInput{Instrument: ledger.Instrument{ISIN: i, Symbol: symbol}, Date: d, Reason: r, Reading: m}, nil
 }
 
 // Status returns account's valuation status, as Statuses does; an account

@@ -31,10 +31,16 @@ var (
 	// ErrDuplicateLot reports two lots of one series bought on one day in
 	// one batch, added or deleted: they would share a key, so the owner
 	// enters them as one.
-	ErrDuplicateLot = errors.New("two lots of one series bought on one day")
+	ErrDuplicateLot error = &kernel.RefusalError{
+		Text:   "two lots of one series bought on one day",
+		Public: "Two lots of one series were bought on the same day. Enter them as one lot with the bonds added up.",
+	}
 	// ErrConflictingTerms reports two lots of one series in one batch with
 	// different series terms.
-	ErrConflictingTerms = errors.New("one series with two different terms")
+	ErrConflictingTerms error = &kernel.RefusalError{
+		Text:   "one series with two different terms",
+		Public: "One series was entered with two different sets of terms. Enter the same rates and fee for each of its lots.",
+	}
 )
 
 // SeriesInstrument returns the instrument of bond series s (D-214): its

@@ -1854,3 +1854,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a40ccd5d84c
+  - type: executable_for
+    from: SYM-removed-account-ledger-postgres-deletions-test-removedfixture
+    to: TEST-ledger-pg-deletions
+    created_at: 2026-12-29T18:59:03.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69b6a4875caf
+  - type: executable_for
+    from: SYM-m1-ingest-app-catchup-test-batches
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:41:57.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48e7d5af11d0
+  - type: executable_for
+    from: SYM-m1-ingest-app-catchup-test-testschedulersyncnowcatchesup
+    to: TEST-ingest-app-catch-up
+    created_at: 2026-12-29T18:42:49.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a69223b935a
+  - type: implements
+    from: SYM-m1-valuation-app-gaps-catchups
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:19:07.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fb2ebbfa35
+  - type: covered_by
+    from: SYM-m1-valuation-app-gaps-catchups
+    to: TEST-valuation-app-series
+    created_at: 2026-12-29T22:19:07.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2bb5f4079dc
+  - type: executable_for
+    from: SYM-m1-cmd-core-catchup-test-testdeletedlotscleartheirgap
+    to: TEST-core-deleted-lots-clear-gap
+    created_at: 2026-12-30T00:11:28.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bb1a57be206

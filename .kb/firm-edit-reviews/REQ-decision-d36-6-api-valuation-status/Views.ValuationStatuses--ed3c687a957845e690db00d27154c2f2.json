@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-6-api-valuation-status",
+  "sourceFile": "internal/views/app/views.go",
+  "symbol": "Views.ValuationStatuses",
+  "verdict": "keeps",
+  "note": "Loads all statuses once instead of once per account; each account still reports its valued-through date and whether a revaluation is pending or running.",
+  "statementHash": "sha256:adf7d4133f4f73236d28ca080e989f7a97d3f2bb376e3e76fc9f46403da02894",
+  "codeHash": "sha256:b424a9018a4f91714fb6380fa289be96c93d5dd85d7ab2c31d226f2626437c34",
+  "startLine": 258,
+  "endLine": 278,
+  "recordedAt": "2026-12-30T00:53:51.632Z"
+}

@@ -13,6 +13,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/attention"
 	"github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/attention/connectapi"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	attentionv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/attention/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/attention/v1/attentionv1connect"
 )
@@ -165,7 +166,7 @@ func TestAttentionService(t *testing.T) {
 			if got.code != tt.want {
 				t.Fatalf("error %q (code %s), want code %s", got.text, got.code, tt.want)
 			}
-			if tt.want == connect.CodeInternal && got.text != "internal: internal error" {
+			if tt.want == connect.CodeInternal && got.text != "internal: "+kernel.TextFailed.Error() {
 				t.Errorf("internal error leaks %q", got.text)
 			}
 		})

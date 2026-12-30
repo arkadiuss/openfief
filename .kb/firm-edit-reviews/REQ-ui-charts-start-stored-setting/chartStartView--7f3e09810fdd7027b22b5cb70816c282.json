@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-charts-start-stored-setting",
+  "sourceFile": "internal/views/ui/chartstart.go",
+  "symbol": "chartStartView",
+  "verdict": "keeps",
+  "note": "The saved start is used as before; only whether links keep a date changed.",
+  "statementHash": "sha256:3ad12dfabaa97f630c85b5ebbd5c41a6fbafd52d33b49269a13804b23f60a3df",
+  "codeHash": "sha256:4800816fda2a5787e634ff74f05236223dc6ba410846083c6fbcdbc4613d7079",
+  "startLine": 28,
+  "endLine": 49,
+  "recordedAt": "2026-12-29T23:29:28.871Z"
+}

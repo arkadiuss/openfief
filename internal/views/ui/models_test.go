@@ -264,12 +264,12 @@ func TestModelsTheCoresRefusalShowsItsReasonOnThePage(t *testing.T) {
 	for _, body := range []string{"op=add&model=cloud%2Fopenai%2Fgpt-x&ref=", "op=add&model=&ref=nomodel"} {
 		rec := h.serve(t, withSession(form("/settings/models/routes/ask", body), ownerSession))
 		wantStatus(t, rec, http.StatusBadRequest)
-		wantBody(t, rec, "The core refused this:", `id="routes-title"`)
+		wantBody(t, rec, `id="routes-title"`)
 	}
 	h.modelSettings.locked(func() { h.modelSettings.refuse = errStale })
 	rec := h.serve(t, withSession(form("/settings/models/switch", "enabled=1"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "The core refused this:", errStale.Error())
+	wantBody(t, rec, errStale.Error())
 	h.modelSettings.locked(func() {
 		if h.modelSettings.enabled {
 			t.Error("a refused switch is on")

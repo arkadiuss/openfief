@@ -32,12 +32,11 @@ import (
 // (D-184): the owner services take a few fields, never a file.
 const maxRequestBytes = 1 << 20
 
-var (
-	// errInternal is what a caller sees of an internal failure.
-	errInternal = errors.New("internal error")
-	// errUnknownKind reports an unspecified kind of market data.
-	errUnknownKind = errors.New("unknown kind of market data")
-)
+// errUnknownKind reports an unspecified kind of market data.
+var errUnknownKind error = &kernel.RefusalError{
+	Text:   "unknown kind of market data",
+	Public: "This isn't a kind of market data OpenFief knows, so nothing was saved. Reload the page and try again.",
+}
 
 // New returns the MarketDataService's path and HTTP handler over rankings,
 // with callers in front of every call to admit view plugins only, logging
@@ -120,21 +119,32 @@ func (s *service) SetGapThreshold(ctx context.Context, req *connect.Request[valu
 	return connect.NewResponse(&valuationv1.SetGapThresholdResponse{}), nil
 }
 
-// fail maps err to its Connect error. Only a broken rule carries its text,
-// which names the rule and the source, so the owner can fix it.
+// fail answers err: a refusal with its code and the text its error has for the
+// owner, never the error's own text, and anything else as internal. The log
+// gets what LogSafe says of it.
 func (s *service) fail(ctx context.Context, err error) *connect.Error {
-	switch {
-	case errors.Is(err, app.ErrNoSession):
-		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
-	case errors.Is(err, app.ErrNotOwner):
-		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
-	case errors.Is(err, kernel.ErrAuditUnavailable):
-		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
-	case errors.Is(err, app.ErrInvalidInput):
-		return connect.NewError(connect.CodeInvalidArgument, err)
+	if code, refused := dataCode(err); refused {
+		s.log.LogAttrs(ctx, slog.LevelInfo, "market data call refused", slog.String("code", code.String()), slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		return connect.NewError(code, kernel.PublicTextOf(err))
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "market data call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// dataCode returns the Connect code of a refusal, or false for a failure
+// nobody expected.
+func dataCode(err error) (connect.Code, bool) {
+	switch {
+	case errors.Is(err, app.ErrNoSession):
+		return connect.CodeUnauthenticated, true
+	case errors.Is(err, app.ErrNotOwner):
+		return connect.CodePermissionDenied, true
+	case errors.Is(err, kernel.ErrAuditUnavailable):
+		return connect.CodeUnavailable, true
+	case errors.Is(err, app.ErrInvalidInput):
+		return connect.CodeInvalidArgument, true
+	}
+	return 0, false
 }
 
 // pbRanking converts a ranking to its message.
