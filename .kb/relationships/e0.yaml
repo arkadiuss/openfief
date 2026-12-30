@@ -1931,3 +1931,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-917d3b8dd2d5
+  - type: implements
+    from: SYM-m1-cmd-core-pastplayer-oneagent-plugin
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:29:52.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-267924b8b8d8
+  - type: covered_by
+    from: SYM-m1-cmd-core-pastplayer-oneagent-plugin
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:29:53.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f69db4bfadd

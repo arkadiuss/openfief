@@ -1749,3 +1749,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8904496e58f
+  - type: verified_by
+    from: SCEN-demo-agents-account
+    to: TEST-demo-agents-account
+    created_at: 2026-12-30T11:58:20.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbbccc882dd2
+  - type: verified_by
+    from: SCEN-demo-agents-account
+    to: TEST-demo-seed-load
+    created_at: 2026-12-30T11:58:20.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0adc95ec096
+  - type: implements
+    from: SYM-m1-cmd-core-playedyear-playedyear-standing
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:32:46.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e02728d124d1
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedyear-playedyear-standing
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:32:46.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe0d6cc32efc

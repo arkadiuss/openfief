@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a728121c5ab
+  - type: executable_for
+    from: SYM-m1-demo-demo-test-testagentsaccountopenswiththebrokerscash
+    to: TEST-demo-agents-account
+    created_at: 2026-12-30T11:59:06.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67c7ce1228ae

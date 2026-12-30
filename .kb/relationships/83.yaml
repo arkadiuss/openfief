@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-878bd2410685
+  - type: implements
+    from: SYM-m1-cmd-core-pastplayer-playsout
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:28:46.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-333170f04650
+  - type: covered_by
+    from: SYM-m1-cmd-core-pastplayer-playsout
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:28:47.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f09b8403222b

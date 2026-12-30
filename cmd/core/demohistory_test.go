@@ -10,7 +10,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/arkadiuss/openfief/internal/demo"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
 	"github.com/arkadiuss/openfief/internal/orchestration/runnertest"
 )
 
@@ -99,6 +103,74 @@ func TestTheTradingOfAPast(t *testing.T) {
 	for since, want := range map[time.Time]bool{at.Add(-time.Hour): false, at.Add(time.Hour): true} {
 		if there, err := c.Remembers(t.Context(), "played", since); err != nil || there != want {
 			t.Errorf("the account was open at %s: %v, %v, want %v", since, there, err, want)
+		}
+	}
+}
+
+// TestTheStoresOfAPast has the stores of the fiefs and the wakes go by the clock of a past that is
+// played, a kill and its steps included. The trading that serve makes goes by the database's.
+func TestTheStoresOfAPast(t *testing.T) {
+	t.Parallel()
+	b := startsAFief(t)
+	at := time.Date(2026, time.March, 2, 11, 0, 0, 0, time.UTC)
+	played := func() time.Time { return at }
+	for name, tt := range map[string]struct {
+		clock func() time.Time
+		past  bool
+	}{"a past": {played, true}, "the database's": {nil, false}} {
+		kills := fiefspg.WithKillPools(joined(b.cfg.Trading.Pools.kills.recording), joined(b.cfg.Trading.Pools.kills.stopping))
+		store := fiefspg.New(joined(b.pool), kills, fiefspg.WithClock(tt.clock))
+		is := func(what string, got time.Time, err error) {
+			t.Helper()
+			noErr(t, name+": "+what, err)
+			if got.Equal(at) != tt.past {
+				t.Errorf("%s: %s is at %s", name, what, got)
+			}
+		}
+		now, err := store.Now(t.Context())
+		is("a fief's change", now, err)
+		now, err = orchestrationpg.New(joined(b.pool), orchestrationpg.WithClock(tt.clock)).Now(t.Context())
+		is("a wake", now, err)
+		id, err := ownerRecords(t.Context(), store, fiefsapp.Scope{})
+		noErr(t, "recording a kill", err)
+		_, err = store.TellKill(t.Context(), id)
+		noErr(t, "telling the kill", err)
+		for what, sql := range map[string]string{
+			"a kill": "SELECT at FROM fiefs.kill WHERE kill_id = $1", "its step": "SELECT at FROM fiefs.kill_step WHERE kill_id = $1",
+		} {
+			err = b.pool.QueryRow(t.Context(), sql, int64(id)).Scan(&now)
+			is(what, now, err)
+		}
+	}
+}
+
+// TestTheMarketOfAPast has the price band judge an order in a past that is played by that day's
+// price, which is far too old by the database's clock.
+func TestTheMarketOfAPast(t *testing.T) {
+	t.Parallel()
+	pool, err := pgxpool.New(t.Context(), emptyDatabase(t))
+	noErr(t, "connecting", err)
+	t.Cleanup(pool.Close)
+	noErr(t, "migrating", migrate(t.Context(), pool))
+	at := time.Date(2026, time.March, 2, 11, 0, 0, 0, time.UTC)
+	day := dateOf(t, at)
+	prices, err := demo.Prices(1, day, day)
+	noErr(t, "the prices", err)
+	vstore, err := joinedStore(pool)
+	noErr(t, "the valuation store", err)
+	_, recorder := ingestDeps(pool, vstore)
+	noErr(t, "recording the prices", recorder.RecordPrices(t.Context(), prices))
+	played := func() time.Time { return at }
+	for name, tt := range map[string]struct {
+		clock func() time.Time
+		known bool
+	}{"a past": {played, true}, "the database's": {nil, false}} {
+		market, err := newDemoMarket(&tradingDeps{pool: pool, loc: time.UTC, now: played, played: tt.clock})
+		noErr(t, name, err)
+		got, err := market.data.Market(t.Context(), demoBank(t))
+		noErr(t, name, err)
+		if (got.Quote != nil) != tt.known {
+			t.Errorf("%s: the quote is %+v, want one: %v", name, got.Quote, tt.known)
 		}
 	}
 }

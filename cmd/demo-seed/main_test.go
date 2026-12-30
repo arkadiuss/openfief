@@ -159,7 +159,7 @@ func TestAllValued(t *testing.T) {
 	valued := func(id ledger.AccountID) valuationapp.ValuationStatus {
 		return valuationapp.ValuationStatus{Account: id, ValuedThrough: today}
 	}
-	all := []valuationapp.ValuationStatus{valued(demo.IBKRAccount), valued(demo.XTBAccount), valued(demo.BondsAccount)}
+	all := []valuationapp.ValuationStatus{valued(demo.IBKRAccount), valued(demo.XTBAccount), valued(demo.BondsAccount), valued(demo.AgentsAccount)}
 	pending := append([]valuationapp.ValuationStatus(nil), all...)
 	pending[1].Pending = true
 	behind := append([]valuationapp.ValuationStatus(nil), all...)
@@ -172,7 +172,7 @@ func TestAllValued(t *testing.T) {
 		{name: "every account valued through today", statuses: all, want: true},
 		{name: "one pending", statuses: pending},
 		{name: "one behind", statuses: behind},
-		{name: "one missing", statuses: all[:2]},
+		{name: "one missing", statuses: all[:3]},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

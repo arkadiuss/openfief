@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-34242A3F858F647D",
+  "sourceFile": "cmd/demo-seed/load.go",
+  "symbol": "loader.direct",
+  "verdict": "keeps",
+  "note": "The added account's one transaction is its opening cash, dated on go-live and seeded as the other accounts' is; it has no history, so nothing is recorded before go-live.",
+  "statementHash": "sha256:e980974fc7af81c1a16f287173ca76d3e5ff2678de09061f6c24b9a2638571f4",
+  "codeHash": "sha256:ae0df843f74fd74e361fab5417d59ea74a219ba56922c663ea0699a0e49d74af",
+  "startLine": 257,
+  "endLine": 279,
+  "recordedAt": "2026-12-30T12:12:08.622Z"
+}

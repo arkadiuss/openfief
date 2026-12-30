@@ -31,10 +31,27 @@ type DB interface {
 // Store keeps wakes in the orchestration schema. It implements app.Store.
 type Store struct {
 	db DB
+	// clock is the clock of a past that is played, nil unless WithClock: the database's counts.
+	clock func() time.Time
+}
+
+// Option sets up a Store.
+type Option func(*Store)
+
+// WithClock has the store go by now in place of the database's clock, for a past that is played
+// day by day. A nil now keeps the database's, which every core that serves goes by.
+func WithClock(now func() time.Time) Option {
+	return func(s *Store) { s.clock = now }
 }
 
 // New returns the store over db. Run Migrate first.
-func New(db DB) *Store { return &Store{db: db} }
+func New(db DB, opts ...Option) *Store {
+	s := &Store{db: db}
+	for _, set := range opts {
+		set(s)
+	}
+	return s
+}
 
 // InTx runs fn in one transaction, or in a savepoint of the one ctx carries.
 func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) error {
@@ -45,8 +62,11 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	return nil
 }
 
-// Now returns the database's clock.
+// Now returns the database's clock, or that of a past that is played (WithClock).
 func (s *Store) Now(ctx context.Context) (time.Time, error) {
+	if s.clock != nil {
+		return s.clock().UTC(), nil
+	}
 	var at time.Time
 	if err := s.db.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&at); err != nil {
 		return time.Time{}, fmt.Errorf("reading the database's clock: %w", err)

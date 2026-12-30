@@ -2085,3 +2085,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5919d55364f
+  - type: specified_by
+    from: REQ-core-plays-no-past
+    to: SCEN-core-plays-no-past
+    created_at: 2026-12-30T13:26:49.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4548233883f

@@ -2113,3 +2113,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17a04a749262
+  - type: implements
+    from: SYM-m1-demo-history-directtrade
+    to: REQ-demo-history-script
+    created_at: 2026-12-30T11:41:36.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95efe2d63ad1
+  - type: covered_by
+    from: SYM-m1-demo-history-directtrade
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:41:36.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46988a2d3b19
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-yearorder
+    to: TEST-demo-history-sketched
+    created_at: 2026-12-30T11:44:20.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcb494e2ab40

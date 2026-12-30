@@ -1784,3 +1784,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8447e15b47f
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-sweep
+    to: TEST-demo-history-sketched
+    created_at: 2026-12-30T13:00:21.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-113b877f5a65
+  - type: implements
+    from: SYM-m1-cmd-core-playedyear-playedyear-wakesagent
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:32:15.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d08b233c54d
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedyear-playedyear-wakesagent
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:32:16.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-141b37b8bfc0

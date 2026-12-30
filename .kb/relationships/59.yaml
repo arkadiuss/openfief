@@ -1595,3 +1595,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4455b4539a53
+  - type: implements
+    from: SYM-m1-demo-history-historystep-due
+    to: REQ-demo-history-script
+    created_at: 2026-12-30T11:40:11.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acccfe8d85da
+  - type: covered_by
+    from: SYM-m1-demo-history-historystep-due
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:40:12.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-599c84858927
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-trade
+    to: TEST-demo-history-sketched
+    created_at: 2026-12-30T11:45:37.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-657e48635c01

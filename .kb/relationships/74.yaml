@@ -2225,3 +2225,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92bb5618e971
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-unlesstaken
+    to: REQ-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:43:46.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80b5428fde2d
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-unlesstaken
+    to: TEST-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:43:46.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-967bcad73be1

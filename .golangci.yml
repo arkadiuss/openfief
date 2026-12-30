@@ -4,9 +4,9 @@
 version: "2"
 
 run:
-  # Also lint what builds only with these tags: the end-to-end suite (test/e2e) and the SpiceDB contract test
-  # (internal/identity/spicedb, task test:authz).
-  build-tags: [e2e, spicedb]
+  # Also lint what builds only with these tags: the end-to-end suite (test/e2e), the SpiceDB contract test
+  # (internal/identity/spicedb, task test:authz) and the demo's history (cmd/core).
+  build-tags: [e2e, spicedb, demohistory]
 
 linters:
   default: all

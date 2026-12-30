@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75e0e555172b
+  - type: executable_for
+    from: SYM-m1-cmd-core-nopast-test-setsnopastclock
+    to: TEST-core-plays-no-past
+    created_at: 2026-12-30T13:48:33.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c23ba887fb0a

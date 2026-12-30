@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99b1469534e2
+  - type: implements
+    from: SYM-m1-cmd-core-pastplayer-pastplayer
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:27:21.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb7a977219a7
+  - type: covered_by
+    from: SYM-m1-cmd-core-pastplayer-pastplayer
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:27:21.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5eaf9550cac

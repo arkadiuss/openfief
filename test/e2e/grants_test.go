@@ -29,7 +29,7 @@ import (
 // (SCEN-e2e-grants-limit-what-a-script-token-views).
 //
 // It is not parallel, on purpose: it creates an account in a sleeve and deletes it again, which the tests that
-// expect the demo's three accounts must not see, so Go runs it before any parallel test starts. The owner's session
+// expect the demo's accounts must not see, so Go runs it before any parallel test starts. The owner's session
 // is a virtual authenticator's passkey made through an enrollment link, as a browser's would be.
 //
 //nolint:paralleltest // see above: the test creates an account the other tests must not see

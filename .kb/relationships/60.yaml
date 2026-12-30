@@ -1903,3 +1903,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e083156b65e0
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagents-test-testsentagainunderanothersid
+    to: TEST-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:48:47.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-450c078b7e23
+  - type: implements
+    from: SYM-m1-demo-history-historysteps
+    to: REQ-demo-history-script
+    created_at: 2026-12-30T11:39:16.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d03e98f51113
+  - type: covered_by
+    from: SYM-m1-demo-history-historysteps
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:39:16.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f56a02eb70b
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-namedtoagent
+    to: TEST-demo-history-sketched
+    created_at: 2026-12-30T11:47:17.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62fc0a138268
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-testthepastsarguments
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:47:59.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-436e067b2205

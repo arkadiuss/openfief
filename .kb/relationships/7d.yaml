@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-739f114b8abe
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-keptanswer-header
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:36:45.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df51d734914f
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-keptanswer-header
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:36:45.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7faec3c14c7

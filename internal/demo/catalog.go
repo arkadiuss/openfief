@@ -18,7 +18,7 @@ const (
 	XTBAccount   ledger.AccountID = "demo-xtb"
 	BondsAccount ledger.AccountID = "demo-bonds-ike"
 	// AgentsAccount is the account kept for agents, at the simulated broker (D-300). The
-	// dataset doesn't have it yet.
+	// dataset has its opening cash alone: what an agent trades there comes from the broker.
 	AgentsAccount ledger.AccountID = "demo-agents"
 
 	// IBKRFlexAccount is the IBKR account number in the demo's Flex
@@ -34,6 +34,8 @@ const (
 	IBKRInstitution  = "ibkr"
 	XTBInstitution   = "xtb"
 	BondsInstitution = "treasury-bonds"
+	// AgentsInstitution is the made-up broker of AgentsAccount.
+	AgentsInstitution = "practice-broker"
 )
 
 // The venue symbols of the demo's market-priced instruments.
@@ -56,14 +58,15 @@ const (
 // The key sources of the transactions the demo books through the ledger's
 // API: one per account, as connectors key theirs (ledger.TransactionKey).
 const (
-	xtbSource   = "demo-xtb:" + string(XTBAccount)
-	bondsSource = "demo-bonds:" + string(BondsAccount)
+	xtbSource    = "demo-xtb:" + string(XTBAccount)
+	bondsSource  = "demo-bonds:" + string(BondsAccount)
+	agentsSource = "demo-agents:" + string(AgentsAccount)
 )
 
-// The cash that AgentsAccount opens with at the simulated broker, and the flat fee of each of
-// its orders, in PLN.
+// The cash that AgentsAccount opens with, in the ledger and at the simulated broker alike, since
+// any difference stops the agents' orders, and the flat fee of each of its orders, in PLN.
 const (
-	agentsCash = 100_000
+	agentsCash = 10_000
 	agentsFee  = 5
 )
 
@@ -145,22 +148,24 @@ func Sleeves() []portfolio.Sleeve {
 	}
 }
 
-// Accounts returns the demo's three accounts.
+// Accounts returns the demo's four accounts.
 func Accounts() []ledger.Account {
 	return []ledger.Account{
 		{ID: IBKRAccount, Institution: IBKRInstitution, Name: "Demo IBKR"},
 		{ID: XTBAccount, Institution: XTBInstitution, Name: "Demo XTB"},
 		{ID: BondsAccount, Institution: BondsInstitution, Name: "Demo treasury bonds (IKE)"},
+		{ID: AgentsAccount, Institution: AgentsInstitution, Name: "Demo practice account for agents"},
 	}
 }
 
 // AccountSleeves returns the sleeve each demo account is in: the bonds
-// account in the defensive sleeve, the brokerage accounts in the offensive
-// one. The portfolio context keeps it, not the ledger.
+// account in the defensive sleeve, the brokerage accounts and the one kept for
+// agents in the offensive one. The portfolio context keeps it, not the ledger.
 func AccountSleeves() map[ledger.AccountID]portfolio.SleeveID {
 	return map[ledger.AccountID]portfolio.SleeveID{
-		IBKRAccount:  OffensiveSleeve,
-		XTBAccount:   OffensiveSleeve,
-		BondsAccount: DefensiveSleeve,
+		IBKRAccount:   OffensiveSleeve,
+		XTBAccount:    OffensiveSleeve,
+		BondsAccount:  DefensiveSleeve,
+		AgentsAccount: OffensiveSleeve,
 	}
 }

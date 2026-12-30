@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9164655de501
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-playedagent
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:35:06.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e07440bbcb68
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-playedagent
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:35:06.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b47f08249d9

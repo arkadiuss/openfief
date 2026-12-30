@@ -160,14 +160,14 @@ func (s *Store) RecordKill(ctx context.Context, k *app.SignedKill) (app.KillID, 
 			SELECT $1::text, $2::text, ARRAY(
 				SELECT k.kill_id FROM fiefs.kill k
 				WHERE k.scope = $1 AND k.scope_id = $2 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
-				ORDER BY k.kill_id), clock_timestamp()
+				ORDER BY k.kill_id), COALESCE($12::timestamptz, clock_timestamp())
 			RETURNING kill_id)
 		INSERT INTO fiefs.kill_signature
 			(kill_id, session_id, origin, expires_at, nonce, credential_id, public_key, authenticator_data, client_data_json, signature)
 		SELECT kill_id, $3, $4, $5, $6, $7, $8, $9, $10, $11 FROM recorded
 		RETURNING kill_id`,
 		string(k.Scope.Kind()), k.Scope.ID(), string(sig.Session), sig.Origin, sig.ExpiresAt, []byte(sig.Nonce), []byte(sig.CredentialID),
-		[]byte(sig.PublicKey), []byte(sig.AuthenticatorData), []byte(sig.ClientDataJSON), []byte(sig.Assertion)).Scan(&id)
+		[]byte(sig.PublicKey), []byte(sig.AuthenticatorData), []byte(sig.ClientDataJSON), []byte(sig.Assertion), s.played()).Scan(&id)
 	if err != nil {
 		return 0, false, fmt.Errorf("recording the kill: %w", err)
 	}
@@ -194,13 +194,14 @@ func (s *Store) SignedKill(ctx context.Context, id app.KillID) (app.SignedKill, 
 	return app.SignedKill{Scope: scopeOf(kind, of), Signature: sig}, nil
 }
 
-// addStep records that the kills came as far as step, and how many weren't there.
+// addStep records that the kills came as far as step, at the time given or else the database's,
+// and how many weren't there.
 const addStep = `
-	INSERT INTO fiefs.kill_step (kill_id, step, at) SELECT id, $2, clock_timestamp() FROM unnest($1::bigint[]) AS id ORDER BY id ON CONFLICT DO NOTHING`
+	INSERT INTO fiefs.kill_step (kill_id, step, at) SELECT id, $2, COALESCE($3::timestamptz, clock_timestamp()) FROM unnest($1::bigint[]) AS id ORDER BY id ON CONFLICT DO NOTHING`
 
 // TellKill adds the kill's row of the step told.
 func (s *Store) TellKill(ctx context.Context, id app.KillID) (bool, error) {
-	tag, err := s.db.Exec(ctx, addStep, []int64{int64(id)}, "told")
+	tag, err := s.db.Exec(ctx, addStep, []int64{int64(id)}, "told", s.played())
 	if err != nil {
 		return false, fmt.Errorf("recording that the kill is told: %w", err)
 	}
@@ -224,7 +225,7 @@ func (s *Store) FinishKills(ctx context.Context, scope app.Scope, ids []app.Kill
 	for _, id := range ids {
 		of = append(of, int64(id))
 	}
-	if _, err := s.db.Exec(ctx, addStep, of, "finished"); err != nil {
+	if _, err := s.db.Exec(ctx, addStep, of, "finished", s.played()); err != nil {
 		return fmt.Errorf("recording that the kill is finished: %w", err)
 	}
 	return nil

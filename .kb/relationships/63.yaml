@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff8899199ebb
+  - type: implements
+    from: SYM-m1-demo-history-historystep-fits
+    to: REQ-demo-history-script
+    created_at: 2026-12-30T11:40:23.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c255646ae116
+  - type: covered_by
+    from: SYM-m1-demo-history-historystep-fits
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:40:23.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1739238255de

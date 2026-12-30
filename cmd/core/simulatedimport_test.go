@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"testing"
 	"time"
@@ -61,15 +62,48 @@ func TestTheYearsFillsReachTheLedger(t *testing.T) {
 	}
 }
 
-// TestNoFillsWithoutTheDemo runs the job on a database without the demo's marker: it does
-// nothing, and a core that doesn't trade has no such job.
+// askedEvents counts how often the broker is asked for its events.
+type askedEvents struct {
+	simulatedEvents
+
+	asked int
+}
+
+// Events counts the question and passes it on.
+func (e *askedEvents) Events(ctx context.Context, account ledger.AccountID, after string) ([]executionapp.BrokerEvent, string, error) {
+	e.asked++
+	return e.simulatedEvents.Events(ctx, account, after) //nolint:wrapcheck // it only counts
+}
+
+// TestNoFillsWithoutTheDemo runs the job on a database without the demo's marker and while the
+// demo's past is played: it asks the broker nothing until the past is complete. A core that
+// doesn't trade has no such job.
 func TestNoFillsWithoutTheDemo(t *testing.T) {
 	t.Parallel()
 	b := buildTradingOn(t)
-	w := &simulatedImportWorker{imports: newSimulatedImport(b.broker, demo.AgentsAccount, b.books, time.UTC, time.Now), log: quiet()}
-	noErr(t, "without the marker", w.Work(t.Context(), &river.Job[importSimulatedFills]{}))
+	broker := &askedEvents{simulatedEvents: b.broker}
+	w := &simulatedImportWorker{
+		imports: newSimulatedImport(broker, demo.AgentsAccount, b.books, time.UTC, time.Now), log: quiet(),
+		complete: func(ctx context.Context) (bool, error) { return historyComplete(ctx, b.pool) },
+	}
+	works := func(want int, when string) {
+		t.Helper()
+		noErr(t, when, w.Work(t.Context(), &river.Job[importSimulatedFills]{}))
+		if broker.asked != want {
+			t.Errorf("%s: the broker was asked %d times, want %d", when, broker.asked, want)
+		}
+	}
+	works(0, "without the marker")
 	b.loads(t)
-	noErr(t, "with it", w.Work(t.Context(), &river.Job[importSimulatedFills]{}))
+	works(1, "with it")
+	for _, sql := range []string{"ALTER TABLE demo.marker ADD COLUMN history_complete boolean", "UPDATE demo.marker SET history_complete = false"} {
+		_, err := b.pool.Exec(t.Context(), sql)
+		noErr(t, sql, err)
+	}
+	works(1, "while the past is played")
+	_, err := b.pool.Exec(t.Context(), "UPDATE demo.marker SET history_complete = true")
+	noErr(t, "completing it", err)
+	works(2, "once it is complete")
 	for mode, want := range map[tradingMode]int{tradingOff: 0, tradingSimulated: 1} {
 		vstore, err := joinedStore(b.pool)
 		noErr(t, "the valuation store", err)

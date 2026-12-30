@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aee3a6a8af73
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-decide
+    to: REQ-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:44:01.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcd77d39bef6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-decide
+    to: TEST-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:44:02.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4fcc153beaf

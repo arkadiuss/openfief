@@ -83,6 +83,16 @@ const (
 
 func main() {
 	log := slog.New(slog.NewJSONHandler(os.Stderr, nil))
+	if play := pastPlayer(); play != nil {
+		ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
+		err := play(ctx, os.Args[1:], os.Getenv, log)
+		stop()
+		if err != nil {
+			log.Error("the demo's history isn't there", "error", err)
+			os.Exit(1)
+		}
+		return
+	}
 	cmd, err := parseArgs(os.Args[1:], os.Getenv)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "core:", err)

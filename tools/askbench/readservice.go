@@ -80,7 +80,7 @@ func (r *readService) ListSleeves(context.Context, *connect.Request[viewsv1.List
 	return connect.NewResponse(out), nil
 }
 
-// ListAccounts lists the demo's three accounts.
+// ListAccounts lists the seed's three accounts.
 func (r *readService) ListAccounts(context.Context, *connect.Request[viewsv1.ListAccountsRequest]) (*connect.Response[viewsv1.ListAccountsResponse], error) {
 	out := &viewsv1.ListAccountsResponse{}
 	for _, a := range r.seed.Dataset.Accounts {

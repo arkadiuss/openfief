@@ -1714,3 +1714,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7839e75495fe
+  - type: executable_for
+    from: SYM-m1-demo-history-test-must
+    to: TEST-demo-history-script
+    created_at: 2026-12-30T11:43:37.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0946ab965a2
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-playedinstall-verifyagent
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:35:38.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e992aa2f75b1
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-playedinstall-verifyagent
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:35:38.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6fefa235068

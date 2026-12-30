@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
@@ -236,6 +237,80 @@ func TestNotEvaluatedAgentsIntents(t *testing.T) {
 				t.Errorf("fief-1 has %s in use, want nothing", usage)
 			}
 		})
+	}
+}
+
+// TestSentAgainIsTaken has an intent taken whose answer the agent never got, then has the fief
+// take none any more, for each reason: sent again it is told that its ID is taken, and a new
+// intent is told the reason.
+func TestSentAgainIsTaken(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		set  func(*testing.T, *ledgerFixture)
+		code executionapp.AgentCode
+	}{
+		"a kill": {func(t *testing.T, f *ledgerFixture) {
+			t.Helper()
+			_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
+			noErr(t, "killing", err)
+		}, executionapp.AgentKilled},
+		"no eval": {func(_ *testing.T, f *ledgerFixture) { f.sources.drafts = true }, executionapp.AgentDraftOnly},
+		"draft-only mode": {func(t *testing.T, f *ledgerFixture) {
+			t.Helper()
+			_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeDraftOnly, "")
+			noErr(t, "lowering the mode", err)
+		}, executionapp.AgentDraftOnly},
+		"uninstalled":       {func(_ *testing.T, f *ledgerFixture) { f.sources.agent = &fiefsapp.AgentInstall{} }, executionapp.AgentNotActive},
+		"it expired":        {func(_ *testing.T, f *ledgerFixture) { f.at = f.at.Add(2 * time.Hour) }, executionapp.AgentInvalid},
+		"the thesis is new": {func(_ *testing.T, f *ledgerFixture) { f.sources.followed = []int{2} }, executionapp.AgentInvalid},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			first := f.submission(t, "fief-1", "buy-1", execution.SideBuy, 2)
+			first.ExpiresAt = f.at.Add(time.Hour)
+			_, err := f.ledger.Submit(t.Context(), first)
+			noErr(t, "submitting", err)
+			tt.set(t, f)
+			another := *first
+			another.Request.ID = "buy-2"
+			for s, want := range map[*executionapp.Submission]executionapp.AgentCode{first: executionapp.AgentIDTaken, &another: tt.code} {
+				_, err := f.ledger.Submit(t.Context(), s)
+				if got := executionapp.ForAgent(s.Request.ID, nil, err).Code; got != want {
+					t.Errorf("%s is told %q for %v, want %q", s.Request.ID, got, err, want)
+				}
+			}
+		})
+	}
+}
+
+// unfoundIntents is the store of the intents that can't say whose an ID is.
+type unfoundIntents struct {
+	*executionpg.Store
+}
+
+// Fief fails.
+func (unfoundIntents) Fief(context.Context, execution.IntentID) (fiefs.ID, error) {
+	return "", errSourceDown
+}
+
+// TestSentAgainUnderAnothersID refuses an intent with the reason though another fief has one of
+// its ID, and says that nobody can tell when that can't be read.
+func TestSentAgainUnderAnothersID(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+	_, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 2))
+	noErr(t, "submitting", err)
+	f.sources.drafts = true
+	blind := executionapp.New(f.store, unfoundIntents{executionpg.New(joined(f.pool))}, f.sources, f.fiefs, f.sources, f.outbox)
+	for want, l := range map[executionapp.AgentCode]*executionapp.BudgetLedger{executionapp.AgentDraftOnly: f.ledger, executionapp.AgentUnavailable: blind} {
+		_, err := l.Submit(t.Context(), f.submission(t, "fief-2", "buy-1", execution.SideBuy, 2))
+		if got := executionapp.ForAgent("buy-1", nil, err).Code; got != want {
+			t.Errorf("fief-2 is told %q for %v, want %q", got, err, want)
+		}
 	}
 }
 

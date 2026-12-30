@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -88,6 +89,7 @@ func BuildSeed(variant bool) (*Seed, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: generating it: %w", errSeed, err)
 	}
+	withoutAgents(&ds)
 	txs, err := allTransactions(&ds)
 	if err != nil {
 		return nil, err
@@ -97,6 +99,14 @@ func BuildSeed(variant bool) (*Seed, error) {
 		s.plant()
 	}
 	return s, nil
+}
+
+// withoutAgents takes the account kept for agents out of the dataset: the bench's recorded runs
+// were graded on the portfolio without it.
+func withoutAgents(ds *demo.Dataset) {
+	ds.Accounts = slices.DeleteFunc(ds.Accounts, func(a ledger.Account) bool { return a.ID == demo.AgentsAccount })
+	delete(ds.AccountSleeves, demo.AgentsAccount)
+	ds.AgentsOpening = demo.Batch{}
 }
 
 // BuildOpinionsSeed generates the portfolio of the opinions set: the variant of

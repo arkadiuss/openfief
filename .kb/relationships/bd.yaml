@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44be2e37f960
+  - type: executable_for
+    from: SYM-m1-cmd-core-demohistory-test-testthestoresofapast
+    to: TEST-core-demo-past
+    created_at: 2026-12-30T11:09:28.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18f48a62a126

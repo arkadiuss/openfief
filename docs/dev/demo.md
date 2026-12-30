@@ -196,13 +196,46 @@ The dataset also carries synthetic cross-check prices, one of them beyond the th
 
 **The dataset.** `demo.Generate(seed, today)` is a pure function: the same seed and date always give the same dataset, and prices come from integer arithmetic, so every value is exact. It contains:
 
-- two [sleeves](../glossary.md#m0), `demo-offensive` and `demo-defensive`, and three accounts: `demo-ibkr` and `demo-xtb` in the offensive sleeve, and `demo-bonds-ike`, treasury bonds in an [IKE](../glossary.md#other-terms-and-abbreviations), in the defensive one, seeded at go-live, with its [earlier payments](../glossary.md) entered as its bonds' cost plus its opening cash (`demo.BondsEarlierPayments`, D-149), so its liquidation value is taxed above them;
+- two [sleeves](../glossary.md#m0), `demo-offensive` and `demo-defensive`, and four accounts: `demo-ibkr`, `demo-xtb` and `demo-agents` in the offensive sleeve, and `demo-bonds-ike`, treasury bonds in an [IKE](../glossary.md#other-terms-and-abbreviations), in the defensive one, seeded at go-live, with its [earlier payments](../glossary.md) entered as its bonds' cost plus its opening cash (`demo.BondsEarlierPayments`, D-149), so its liquidation value is taxed above them;
+- in `demo-agents`, an account kept for agents at a made-up practice broker (D-300), 10,000 PLN of opening cash and nothing else, since no agent trades there yet. The [simulated broker](../concepts/fiefs.md#the-cores-trading) opens the account with the same amount, from the same constant (`demo.AgentsTerms`): any other would be a difference that stops the agents' orders. The Ask box's bench leaves the account out (`withoutAgents`), so its recorded runs stay about the portfolio they were graded on;
 - six market-priced instruments and three treasury bond series, all with synthetic ISINs: the check digit is valid, and `TESTD` follows the country code, so no one can take them for real securities;
 - seeded random-walk prices, each with a synthetic volume of 20,000 to 200,000 units (D-273), on the simulated venue's trading days, Monday to Friday (`execution.SimulatedTradingDay`), from a week before go-live (365 days before today) up to today. Every walk starts on 21 October 2025, whatever today is, and the dataset cuts its days out of it, so a day's price depends on the seed and the day alone and a later dataset shows the same one. A day's volume does too, and is drawn apart from the prices, so it changes none of them;
 - IBKR's synthetic mark prices as [cross-check prices](../glossary.md#m0) from the `ibkr` source: each instrument held at the end of each monthly statement, at the latest demo close on or before that day, and the latest statement's first instrument 3% above it, so the price checks page shows one flagged check (D-110, D-111). A later dataset never changes a mark: a month's last day only ever has marks that match, so a dataset made on one has its flagged mark on the day before. `demo-seed` records them through valuation's `CrossChecks`;
 - the IBKR history as synthetic [Flex Query](../glossary.md#other-terms-and-abbreviations) statements for the placeholder account `U0000000`: an opening statement, then one per month. XTB and the bond registry have no connector yet, so their history is ledger transactions.
 
 The only real figures are public ones: the published terms of the EDO1133, COI0128 and TOS0128 series, GUS consumer price index readings from January 2023 to September 2026 (recorded, like the series' terms, with the `treasury-bonds` instance as their source, D-179, D-186), and NBP table A exchange rates. Every balance assertion in the history matches the balance its transactions give.
+
+**The agent's history.** D-300 has the demo open with a year of an agent's trading. Its script is in [history.go](../../internal/demo/history.go): what the owner does and what the [scripted agent](../concepts/agents.md) plays, by trading day from go-live. The seed run plays it through the core's own use cases (below), so the script says nothing of what is filled or denied. The fief leases 5,000 PLN of `demo-agents` for the demo's three instruments in PLN, with at most 1,000 PLN a buy, a price band of 5%, six intents an hour and a drawdown limit of 20%.
+
+| Trading day | What happens |
+|---|---|
+| 3 | The owner approves the fief, in approve-each mode. The agent then plays `trade` after each close, and the owner approves its orders. |
+| 30 | The agent plays `refusals` instead: one intent for each rule it can break in this fief. |
+| 45 | The owner buys five units at the broker itself, from the account's cash outside the fief. |
+| 48 | The owner resolves that trade's item in the Inbox. |
+| 70, 100, 125 and 150 | The owner narrows the drawdown limit to 4%, 3%, 2% and 1%, until the fief falls that far and is suspended. |
+| 3 after that | The owner approves the fief again, with a limit of 20%. |
+| 175 | The owner kills the agent, clears the kill 2 days later and approves the fief again a day after. |
+| 200 | The owner raises the fief to autotrade. |
+
+The prices of the year depend on the day the demo is loaded, so when the limit is reached does too, and later steps leave a gap after it. A test sketches the history for days over two years, with the agent's real script and a simple book that sweeps gains, lets orders lapse and wakes the agent as the core does ([demoyear_test.go](../../cmd/core/demoyear_test.go)): on each, every step has its turn and at least ten orders fill.
+
+**The run that plays it.** A core built with the tag `demohistory` is another program: it takes no command, plays the year in the database that `demo-seed` loaded, and exits ([pastplayer.go](../../cmd/core/pastplayer.go), [playedyear.go](../../cmd/core/playedyear.go)). It isn't in an image and no Job runs it yet. The released core is built without the tag and has none of it: a test checks that it has no such program, that no part of it sets the clock of a past, and that neither the passkey in software nor the agent's script is linked into it ([nopast_test.go](../../cmd/core/nopast_test.go)).
+
+- It makes the trading that `serve` makes, with the clock of the past ([demohistory.go](../../cmd/core/demohistory.go)), and on each trading day has every loop of it run once at 10:00, again after the owner's part, and at 00:10, when the agent wakes for the close. The agent is the scripted one's own script, called through the same contract, in the run's process.
+- The owner is real to the core. The run enrolls a passkey through an enrollment link, signs in with it on each day, and signs every approval and the kill. At the end the owner resolves the notice of that passkey, and the run removes the passkey, ends its sessions and notes `history_complete` in the demo marker in one transaction, with the audit entry. The private key is never stored. The core itself never removes an owner's last passkey.
+- The Inbox's checks run each evening, so its items have the days they happened on. None is left for the owner.
+- It turns models and agents on in Settings, as the fief goes on trading in the demo. While `modelrouter.Feature.Built` is false for agents, Settings refuses that, so the run stores the agents' toggle itself, with its audit entry.
+- It takes the lock of the demo's loaders, refuses a database without the demo marker, migrates it to its own version before it plays anything, and does nothing when the history is complete. It never goes on from a run that broke off: it says so, and the demo has to be loaded again.
+- It waits for the agent's Plugin to run an image named in `--scripted-agent-digests`, since the fief belongs to that install (D-307).
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--agent` | none | The name of the Plugin that is the demo's agent. |
+| `--scripted-agent-digests` | none | The digests of the scripted agent's images, as the core has them (D-256). |
+| `--wait` | `10m` | How long to wait for the agent's plugin to run. |
+
+A year takes about a minute on PostgreSQL. When it stops, its message names the day, the trading day and the cause. `task test:pg` plays two years ([playedyear_test.go](../../cmd/core/playedyear_test.go)): one that reaches the drawdown limit after one narrowing and one after three. It compares the fief's value at each day's end with the sketch's, and checks that no passkey, session or open item is left and that the audit log's chain verifies.
 
 **The loader.** `demo-seed` reads the database URL from `OPENFIEF_DEMO_DSN` and loads the dataset through the paths real data takes. It exits once every account is valued through today.
 

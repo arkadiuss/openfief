@@ -252,8 +252,8 @@ func (l *loader) nextBatch() ingest.BatchID {
 	return ingest.BatchID("demo-" + l.ds.Today.String() + "-" + strconv.Itoa(l.batches))
 }
 
-// direct books the XTB and bond accounts through the ledger's API: their
-// seeding, then their history.
+// direct books the XTB and bond accounts and the one kept for agents through the
+// ledger's API: their seeding, then their history, which the last has none of.
 func (l *loader) direct(ctx context.Context) error {
 	for _, acc := range []struct {
 		id                ledger.AccountID
@@ -261,6 +261,7 @@ func (l *loader) direct(ctx context.Context) error {
 	}{
 		{demo.XTBAccount, &l.ds.XTBOpening, &l.ds.XTBActivity},
 		{demo.BondsAccount, &l.ds.BondsOpening, &l.ds.BondsActivity},
+		{demo.AgentsAccount, &l.ds.AgentsOpening, &demo.Batch{}},
 	} {
 		seeded, err := l.ledger.Seed(ctx, acc.opening.Transactions, acc.opening.Assertions)
 		if err != nil {

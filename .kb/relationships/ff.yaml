@@ -2022,3 +2022,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fb64c84114f
+  - type: implements
+    from: SYM-m1-orchestration-postgres-store-option
+    to: REQ-core-demo-past-clock
+    created_at: 2026-12-30T11:09:04.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0bf262dccbb
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-store-option
+    to: TEST-core-demo-past
+    created_at: 2026-12-30T11:09:04.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2b341d30f41
