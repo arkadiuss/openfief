@@ -1623,3 +1623,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff5dbefc9c5d
+  - type: executable_for
+    from: SYM-ownsale-fiefs-salepreview-test-testpreviewofnosale
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:37:23.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25919d0c2dfe
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:34:48.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e092ec2397
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:34:48.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45baffa76b88
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:37:10.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-267e6ee4ef88
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:37:10.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0382a78ef54
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getinstrument
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:41:25.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3387c2e73622
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getinstrument
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:41:25.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c80c21ddd1b3
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-getbelowpercent
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:46:41.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a1ce7368e5c
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-getbelowpercent
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:46:41.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0ae9c1bf257

@@ -1721,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b10555a2400
+  - type: implements
+    from: SYM-ownsale-views-sale-salefief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:56:12.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36dc09c99c0c
+  - type: covered_by
+    from: SYM-ownsale-views-sale-salefief
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:56:12.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e70b0c8a3970
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-soldfief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:05:57.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e539fb97eb2
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-soldfief
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:05:57.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42c343e8f02d

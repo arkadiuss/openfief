@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a84e8df91269
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:41.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bce3f003926
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:41.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d66234377c3c

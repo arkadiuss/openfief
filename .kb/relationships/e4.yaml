@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc179b11ca90
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-wantsaleevidence
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:34:30.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4918a01ca6a

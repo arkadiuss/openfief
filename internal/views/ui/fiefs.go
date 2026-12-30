@@ -169,7 +169,9 @@ type fiefData struct {
 	// Asks is what it and what is over it wait for from the owner, or that nothing waits.
 	Asks fiefAsks
 	// Waits is what else of it waits for the owner.
-	Waits   fiefWaits
+	Waits fiefWaits
+	// Sales are the owner's own sales of it that are open, and the way to sell what it holds.
+	Sales   ownSales
 	Thesis  fiefThesis
 	Waiting fiefList[fiefOrderRow]
 	Orders  fiefList[fiefOrderRow]
@@ -205,6 +207,7 @@ func (s *server) fiefRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+fiefsPath, s.withOwner(s.fiefsPage))
 	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withOwner(s.fiefPage))
 	s.killRoutes(mux)
+	s.saleRoutes(mux)
 }
 
 // hasFiefs reports whether the Accounts page links to the fiefs: to the owner, once
@@ -280,6 +283,7 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.fiefsFailed(w, r, "GetFief", err)
 		return
 	}
+	data.Sales = s.ownSalesOf(f, data.Waits.OwnSales)
 	data.Asks = asksOf(f, &data.Waits, &data.Waiting)
 	s.show(w, r, http.StatusOK, "fief", page{Title: "Fief", Session: &sess, Data: data})
 }

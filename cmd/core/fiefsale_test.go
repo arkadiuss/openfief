@@ -1,6 +1,7 @@
 package main
 
 import (
+	stdcmp "cmp"
 	"context"
 	"errors"
 	"slices"
@@ -15,7 +16,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
-	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -66,47 +66,62 @@ func newSaleFixture(t *testing.T) *saleFixture {
 	return f
 }
 
-// saleOf is the owner's confirmation of a sale of fief-1 at 3% below the quotes.
-func saleOf(by fiefs.Approval) *executionapp.Sale {
-	return &executionapp.Sale{Fief: "fief-1", Approval: by, BelowPercent: kernel.NewDecimal(3, 0)}
+// signedSale is a sale, 3% below the quotes, of everything the fiefs have free to sell now, as if the
+// owner had signed it: nothing here verifies the signature, which is made up.
+func (f *ledgerFixture) signedSale(t *testing.T, of ...fiefs.ID) *executionapp.SignedSale {
+	t.Helper()
+	out := &executionapp.SignedSale{BelowPercent: fiefs.DefaultSalePercent(), Signature: madeUpSignature()}
+	for _, id := range of {
+		r := f.get(t, id)
+		seen := map[ledger.Instrument]bool{}
+		for i := range r.Lots {
+			in := r.Lots[i].Instrument
+			if free := r.Fief.Budget.FreeUnits(in); !seen[in] && free.Sign() > 0 {
+				seen[in] = true
+				out.Holdings = append(out.Holdings, executionapp.SignedHolding{Fief: id, ShownHolding: fiefs.ShownHolding{Instrument: in, Units: free, Pricing: fiefs.SaleAtPercent}})
+			}
+		}
+	}
+	return out
 }
 
 // TestSaleLeavesWhatHasNoPriceToTheOwner has the quote of one of two holdings: the other
-// one waits, the same approval again changes nothing, and another with the price the owner
-// confirmed sells it (D-266, D-271).
+// one waits, the same signature again changes nothing, and another with the price the owner
+// gave sells it (D-266, D-271).
 func TestSaleLeavesWhatHasNoPriceToTheOwner(t *testing.T) {
 	t.Parallel()
 	f := newSaleFixture(t)
 	f.quotes.has = nil
-	first := saleOf(newApproval())
+	first := f.signedSale(t, "fief-1")
 	before := f.everything(t)
-	got, err := f.sales.SellAll(t.Context(), first)
+	got, err := f.sales.SellAll(t.Context(), "fief-1", first)
 	noErr(t, "selling with no quote", err)
 	if len(got.Unpriced) != 2 || len(got.Intents) != 0 || f.everything(t) != before {
 		t.Fatalf("with no quote %d are sold and %d unpriced, want none, two and nothing stored", len(got.Intents), len(got.Unpriced))
 	}
 	f.quotes.has = f.ins[:1]
-	got, err = f.sales.SellAll(t.Context(), first)
+	got, err = f.sales.SellAll(t.Context(), "fief-1", first)
 	noErr(t, "selling", err)
 	f.wantSale(t, &got, f.ins[0], "97")
 	if want := []fiefs.Unpriced{{Instrument: f.ins[1], Units: quantity(2)}}; !cmp.Equal(want, got.Unpriced) || got.Repeated {
 		t.Errorf("unpriced are %v (repeated: %t), want %v", got.Unpriced, got.Repeated, want)
 	}
-	if by := one[string](t, f.ledgerFixture, "SELECT args->'event'->>'Approval' FROM river.river_job WHERE args->'event'->>'Intent' = $1", string(got.Intents[0].ID)); by != string(first.Approval) {
-		t.Errorf("the sale's event names the approval %q, want the owner's", by)
+	if by := one[string](t, f.ledgerFixture, "SELECT concat(args->'event'->>'Session', '/', args->'event'->>'Approval') FROM river.river_job WHERE args->'event'->>'Intent' = $1", string(got.Intents[0].ID)); by != string(first.Signature.Session)+"/" {
+		t.Errorf("the sale's event names the session and the approval %q, want the owner's session alone", by)
 	}
+	f.wantStored(t, got.Intents[0].ID, first)
 
 	before = f.everything(t)
 	f.quotes.has = f.ins
-	again, err := f.sales.SellAll(t.Context(), first)
+	again, err := f.sales.SellAll(t.Context(), "fief-1", first)
 	noErr(t, "selling again", err)
 	if !again.Repeated || !cmp.Equal(got.Intents, again.Intents) || f.everything(t) != before {
 		t.Errorf("the same approval again sold %v (repeated: %t), want what it did and nothing stored", again.Intents, again.Repeated)
 	}
 	f.quotes.has = nil
-	second := saleOf(newApproval())
-	second.Confirmed = map[ledger.Instrument]kernel.Money{f.ins[1]: zloty(t, "88")}
-	got, err = f.sales.SellAll(t.Context(), second)
+	second := f.signedSale(t, "fief-1")
+	second.Holdings[0].Pricing, second.Holdings[0].Price = fiefs.SaleAtPrice, zloty(t, "88")
+	got, err = f.sales.SellAll(t.Context(), "fief-1", second)
 	noErr(t, "selling at the owner's price", err)
 	f.wantSale(t, &got, f.ins[1], "88")
 }
@@ -124,33 +139,56 @@ func (f *saleFixture) wantSale(t *testing.T, got *executionapp.Sold, in ledger.I
 	}
 }
 
-// TestRefusedSaleStoresNothing refuses one with no approval, of a fief that trades, while
+// wantStored checks that the sale is kept with its signature as it was signed (D-271).
+func (f *saleFixture) wantStored(t *testing.T, id execution.IntentID, want *executionapp.SignedSale) {
+	t.Helper()
+	got, err := executionpg.New(joined(f.pool)).SignedSale(t.Context(), id)
+	noErr(t, "reading the signed sale", err)
+	if diff := cmp.Diff(*want, got); diff != "" {
+		t.Errorf("the stored sale (-signed +stored):\n%s", diff)
+	}
+}
+
+// TestRefusedSaleStoresNothing refuses one with no signature, of a fief that trades, while
 // the audit log is down, with fees that can't be read, on quotes that grew old, and of
-// something the fief got after the quotes were read.
+// other units than the owner was shown.
 func TestRefusedSaleStoresNothing(t *testing.T) {
 	t.Parallel()
 	f := newSaleFixture(t)
 	f.in = f.ins[0]
 	f.open(t, "fief-2", "1000", fiefs.ModeAutotrade)
+	signed := func(change func(*executionapp.SignedSale)) *executionapp.SignedSale {
+		s := f.signedSale(t, "fief-1")
+		change(s)
+		return s
+	}
+	whole := signed(func(*executionapp.SignedSale) {})
 	for _, tt := range []struct {
 		name string
-		sale *executionapp.Sale
+		fief fiefs.ID
+		sale *executionapp.SignedSale
 		set  func()
 		want error
 	}{
-		{name: "no approval", sale: saleOf(""), want: fiefs.ErrApprovalNeeded},
-		{name: "a fief that trades", sale: &executionapp.Sale{Fief: "fief-2", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0)}, want: fiefs.ErrNotActive},
-		{name: "nothing below the quote", sale: &executionapp.Sale{Fief: "fief-1", Approval: newApproval()}, want: fiefs.ErrInvalidAmount},
-		{name: "no audit log", sale: saleOf(newApproval()), set: func() { f.sources.down = "audit" }, want: executionapp.ErrUnavailable},
-		{name: "no fees", sale: saleOf(newApproval()), set: func() { f.sources.down = "fees" }, want: executionapp.ErrUnavailable},
-		{name: "old quotes", sale: saleOf(newApproval()), set: func() { f.quotes.asked = func() { f.at = f.at.Add(6 * time.Second) } }, want: executionapp.ErrUnavailable},
+		{name: "no signature", want: executionapp.ErrSaleUnsigned},
+		{name: "a signature without the session", sale: signed(func(s *executionapp.SignedSale) { s.Signature.Session = "" }), want: executionapp.ErrSaleUnsigned},
+		{name: "a fief that trades", fief: "fief-2", sale: signed(func(*executionapp.SignedSale) {}), want: fiefs.ErrNotActive},
+		{name: "nothing below the quote", sale: signed(func(s *executionapp.SignedSale) { s.BelowPercent = kernel.Decimal{} }), want: fiefs.ErrInvalidAmount},
+		{name: "fewer units than it holds", sale: signed(func(s *executionapp.SignedSale) { s.Holdings[0].Units = quantity(1) }), want: fiefs.ErrSaleChanged},
+		{name: "one of its two holdings", sale: signed(func(s *executionapp.SignedSale) { s.Holdings = s.Holdings[:1] }), want: fiefs.ErrSaleChanged},
+		{name: "a price for one with a quote", sale: signed(func(s *executionapp.SignedSale) {
+			s.Holdings[0].Pricing, s.Holdings[0].Price = fiefs.SaleAtPrice, zloty(t, "88")
+		}), want: fiefs.ErrSaleChanged},
+		{name: "no audit log", sale: whole, set: func() { f.sources.down = "audit" }, want: executionapp.ErrUnavailable},
+		{name: "no fees", sale: whole, set: func() { f.sources.down = "fees" }, want: executionapp.ErrUnavailable},
+		{name: "old quotes", sale: whole, set: func() { f.quotes.asked = func() { f.at = f.at.Add(6 * time.Second) } }, want: executionapp.ErrUnavailable},
 	} {
 		f.sources.down, f.quotes.asked = "", nil
 		before := f.everything(t)
 		if tt.set != nil {
 			tt.set()
 		}
-		if got, err := f.sales.SellAll(t.Context(), tt.sale); !errors.Is(err, tt.want) || len(got.Intents) != 0 {
+		if got, err := f.sales.SellAll(t.Context(), stdcmp.Or(tt.fief, "fief-1"), tt.sale); !errors.Is(err, tt.want) || len(got.Intents) != 0 {
 			t.Errorf("%s: %v with %d sales, want %v and none", tt.name, err, len(got.Intents), tt.want)
 		}
 		if diff := cmp.Diff(before, f.everything(t)); diff != "" {
@@ -160,7 +198,7 @@ func TestRefusedSaleStoresNothing(t *testing.T) {
 }
 
 // TestSaleOfWhatCameMeanwhile has a late fill bring the fief an instrument it didn't hold
-// when the quotes were asked for: the sale is refused, and the next one sells both.
+// when the owner signed: the sale is refused, and the next one sells both.
 func TestSaleOfWhatCameMeanwhile(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -180,8 +218,8 @@ func TestSaleOfWhatCameMeanwhile(t *testing.T) {
 			noErr(t, "the late fill", bad)
 		})
 	}
-	if _, err = f.ledger.SellAll(t.Context(), saleOf(newApproval())); !errors.Is(err, fiefsapp.ErrStale) {
-		t.Errorf("selling: %v, want ErrStale", err)
+	if _, err = f.ledger.SellAll(t.Context(), "fief-1", f.signedSale(t, "fief-1")); !errors.Is(err, fiefs.ErrSaleChanged) {
+		t.Errorf("selling: %v, want ErrSaleChanged", err)
 	}
 	f.sellAll(t, 2)
 }
@@ -192,7 +230,7 @@ func TestSaleWithoutAConnectionAwaitsTheOwner(t *testing.T) {
 	t.Parallel()
 	f := newSaleFixture(t)
 	f.sources.accounts[0].Connection = fiefs.ConnectionNone
-	got, err := f.sales.SellAll(t.Context(), saleOf(newApproval()))
+	got, err := f.sales.SellAll(t.Context(), "fief-1", f.signedSale(t, "fief-1"))
 	noErr(t, "selling", err)
 	if len(got.Intents) != 2 || len(got.Sales) != 0 {
 		t.Fatalf("%d sales and %d orders of them, want two and none", len(got.Intents), len(got.Sales))
@@ -204,26 +242,26 @@ func TestSaleWithoutAConnectionAwaitsTheOwner(t *testing.T) {
 	}
 }
 
-// TestOneApprovalSellsOnce confirms the same sale eight times at once, and two others with
-// it: every unit is sold once.
-func TestOneApprovalSellsOnce(t *testing.T) {
+// TestOneSignatureSellsOnce makes the same signed sale eight times at once, and two others with
+// it: every unit is sold once, and the others find the fief changed.
+func TestOneSignatureSellsOnce(t *testing.T) {
 	t.Parallel()
 	f := newSaleFixture(t)
-	by := newApproval()
+	same := f.signedSale(t, "fief-1")
 	var wg sync.WaitGroup
 	for i := range 10 {
-		sale := saleOf(by)
+		sale := same
 		if i >= 8 {
-			sale = saleOf(newApproval())
+			sale = f.signedSale(t, "fief-1")
 		}
 		wg.Go(func() {
-			if _, err := f.sales.SellAll(t.Context(), sale); err != nil {
+			if _, err := f.sales.SellAll(t.Context(), "fief-1", sale); err != nil && !errors.Is(err, fiefs.ErrSaleChanged) {
 				t.Errorf("selling: %v", err)
 			}
 		})
 	}
 	wg.Wait()
-	if got := one[string](t, f.ledgerFixture, "SELECT concat(count(*), ' ', count(DISTINCT approval_id), ' ', sum(units)::int) FROM execution.owner_sale JOIN execution.intent USING (intent_id)"); got != "2 1 4" {
-		t.Errorf("sales, approvals and units are %s, want 2 1 4", got)
+	if got := one[string](t, f.ledgerFixture, "SELECT concat(count(*), ' ', count(DISTINCT sale_id), ' ', sum(units)::int) FROM execution.owner_sale JOIN execution.intent USING (intent_id)"); got != "2 1 4" {
+		t.Errorf("sales, signatures and units are %s, want 2 1 4", got)
 	}
 }

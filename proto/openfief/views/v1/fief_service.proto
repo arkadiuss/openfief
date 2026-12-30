@@ -778,4 +778,8 @@ message GetFiefWaitingResponse {
   // The open items of the Inbox that are about the fief or an order of it,
   // then those about its whole account. One the owner acknowledged isn't open.
   repeated FiefInboxItem inbox_items = 9;
+  // The sales the owner ordered of what the fief holds that may still be filled
+  // (D-271), which CancelSale cancels. They wait for nobody, and have no
+  // submitted_at.
+  repeated FiefOrder own_sales = 50;
 }

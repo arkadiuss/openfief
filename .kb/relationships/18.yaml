@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd4132357713
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-newdeskfixture
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:33:31.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-481eec42f324
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakesales-previewsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:48:49.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c5c4b1eb93

@@ -271,6 +271,14 @@ func pbKill(k *views.FiefKill) *viewsv1.FiefKill {
 	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At), Unfinished: k.Unfinished, Uncertain: k.Uncertain}
 }
 
+func pbFiefOrders(orders []views.FiefOrder) []*viewsv1.FiefOrder {
+	out := make([]*viewsv1.FiefOrder, 0, len(orders))
+	for i := range orders {
+		out = append(out, pbFiefOrder(&orders[i]))
+	}
+	return out
+}
+
 func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {
 	out := &viewsv1.FiefOrder{Id: o.ID, Status: pbOrderStatus(o.Status), SubmittedAt: pbStamp(o.SubmittedAt), Unreadable: o.Unreadable}
 	out.Unaccounted = fiefWord[viewsv1.FiefUnaccounted](viewsv1.FiefUnaccounted_value, "FIEF_UNACCOUNTED_", o.Unaccounted)

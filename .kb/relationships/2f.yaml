@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22feabb2c713
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-server-sellbegin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:08:22.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f12deaeee89
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-server-sellbegin
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:08:22.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9c586ccb7d6

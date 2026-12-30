@@ -1707,3 +1707,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b792d09ebef
+  - type: implements
+    from: SYM-ownsale-views-sale-saleorder
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:56:43.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d05f62fe9e1
+  - type: covered_by
+    from: SYM-ownsale-views-sale-saleorder
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:56:43.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cc7faf92f4c
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-sellkilledhref
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:05:26.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b9af20b532e
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-sellkilledhref
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:05:26.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9f190f9ed2

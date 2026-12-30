@@ -1763,3 +1763,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a5201839edd
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-salerefusals
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:01:53.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-379ad0a47ab5
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-salerefusals
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:01:53.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2ef7d378166
+  - type: implements
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-30T15:05:30.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c2f58109431
+  - type: implements
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T15:05:31.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd10f915b087
+  - type: covered_by
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-30T15:05:31.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c1626e1d360
+  - type: covered_by
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T15:05:31.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98e5e96ce6d2

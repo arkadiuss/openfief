@@ -1847,3 +1847,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f28874281df2
+  - type: executable_for
+    from: SYM-ownsale-identity-app-salesignature-test-testsalenotbegun
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:40:24.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fbad11a1696
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:40:34.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f415963d3209
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:40:35.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-582fe2812d30

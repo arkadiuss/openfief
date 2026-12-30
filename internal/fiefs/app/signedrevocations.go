@@ -25,5 +25,5 @@ func (r *SignedRevocation) Check() error {
 	if r == nil || r.Fief == "" {
 		return ErrRevocationUnsigned
 	}
-	return r.Signature.check(ErrRevocationUnsigned)
+	return r.Signature.Check(ErrRevocationUnsigned)
 }

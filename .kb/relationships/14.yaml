@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9de2bf8f2c8
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getcredentialjson
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:51:12.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec577b2ac084
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getcredentialjson
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:51:12.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b4fd19fa2c2

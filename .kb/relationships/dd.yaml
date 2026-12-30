@@ -1756,3 +1756,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6ac7c4c4cad
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-signedsaleof
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:04:20.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b44e5f96506d
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-signedsaleof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:04:20.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cb64413e197
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-signedsaleof
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:04:20.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-833839d07237
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salenamed
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:04:52.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3cd05a1fd4c
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salenamed
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:04:52.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3ef2b5ac7c5

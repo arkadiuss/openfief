@@ -1987,3 +1987,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce021f982b42
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-saleports-cancel
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:42:55.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-240f1800bf6c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:30:55.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2b8de014617
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:30:56.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d72d07c21150
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getpricing
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:44:33.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-529c36bab002
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getpricing
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:44:33.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7d2f08e49a

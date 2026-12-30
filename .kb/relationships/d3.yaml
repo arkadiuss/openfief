@@ -2169,3 +2169,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fd937581fb2
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice-cancelsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:01:22.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b335147dbb1
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice-cancelsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:01:22.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea2ddfee06e9
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-getbelowpercent
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:33:21.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ece38ef1394
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-getbelowpercent
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:33:21.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d5ce6c4d3b4

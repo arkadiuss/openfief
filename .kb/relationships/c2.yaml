@@ -1833,3 +1833,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a20189a3f38
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:52:56.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0c4a1e6b6c7
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:52:56.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4434d9fe1cfe
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief-getunpriced
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:54:38.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-228e5b697b0a
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief-getunpriced
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:54:38.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0084d927eeaf

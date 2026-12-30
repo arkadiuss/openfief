@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d8491627c91
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getceremonyid
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:51:01.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-800ae52a0ea5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getceremonyid
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:51:01.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41daaa4f9dbc

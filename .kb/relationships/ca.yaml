@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e729ad4b2ba
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleserviceclient
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:01:05.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df26bc8c48b9
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleserviceclient
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:01:05.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d53832a9429a

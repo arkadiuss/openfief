@@ -2190,3 +2190,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be4193360494
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-saleclient
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:43:12.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b9a3341e08
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:35:11.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c086e25d7350
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:35:11.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea68fc4be977
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:57:52.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2364070dffd3
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:57:52.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e50b052c410

@@ -2176,3 +2176,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8350ef170ef
+  - type: implements
+    from: SYM-ownsale-execution-postgres-selling-signedholding
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:55:33.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a30a42ec8b4
+  - type: covered_by
+    from: SYM-ownsale-execution-postgres-selling-signedholding
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:55:33.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb6dac7b5fb
+  - type: covered_by
+    from: SYM-ownsale-execution-postgres-selling-signedholding
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:55:33.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0722d2e36e1

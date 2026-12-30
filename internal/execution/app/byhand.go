@@ -41,7 +41,7 @@ type SettledByHand struct {
 // OwnersWords keeps what the owner settled by hand.
 type OwnersWords interface {
 	OutsideBooking
-	SaleApprovals
+	SignedSales
 	JudgedReader
 
 	// HeldByHand says whether a transaction is held for the intent that the owner hasn't

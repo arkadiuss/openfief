@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b318bd1033ce
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getorigin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:50:39.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ec9d7470562
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getorigin
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:50:39.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e09df79866fb

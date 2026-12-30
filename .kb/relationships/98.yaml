@@ -1728,3 +1728,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-407543d18934
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:39:41.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-947acdc2a1b5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:39:41.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b66f78864f3
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getsessiontoken
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:50:50.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fde309095657
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getsessiontoken
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:50:50.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-493d7e5e24a7

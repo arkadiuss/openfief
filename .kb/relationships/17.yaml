@@ -1539,3 +1539,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-95584bf994c3
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-server-saleresult
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:09:10.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc80a5ebf55c
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-server-saleresult
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:09:10.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bca534bb092e

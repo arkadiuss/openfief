@@ -1560,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e563e3612ad
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getcurrency
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:38:45.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-135eb3df9d37
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getcurrency
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:38:45.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa96b88e780d

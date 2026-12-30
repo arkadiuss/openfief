@@ -157,6 +157,8 @@ func TestServeForBrowser(t *testing.T) {
 	browserInboxItems(h)
 	browserTheses(h)
 	h.fiefs.useFiefs()
+	h.sales.fiefs = []*viewsv1.SaleFief{saleOfTwo()}
+	h.sales.ordered = h.fiefs.onSale
 	// The fief of the reapproval that waits.
 	h.fiefs.unlisted = []*viewsv1.Fief{{Id: signedReapproval().Fief, Value: &viewsv1.FiefValue{Value: eur("4200.00"), Peak: eur("5600.00"), FallPercentOfPeak: "25"}}}
 	mux := http.NewServeMux()

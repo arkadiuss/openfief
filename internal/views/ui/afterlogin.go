@@ -52,7 +52,7 @@ func returnPages() []string {
 func returnParams() []string {
 	return []string{
 		tabParam, dateParam, startParam, valueParam, chartParam, overParam, accountParam, beforeParam, historyBeforeParam,
-		waitingParam, ordersParam, historyParam,
+		waitingParam, ordersParam, historyParam, sellFiefParam, sellOrderParam,
 		"actor", "action", "after", "by", "from", "key", "outcome", "step", "to", "view",
 	}
 }

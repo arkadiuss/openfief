@@ -1973,3 +1973,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88102103aeb9
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testasalethatcantbeisnotoffered
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:46:55.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a366c3e8df5
+  - type: implements
+    from: SYM-ownsale-identity-sale-saleorder-validatecontent
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:52:16.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21073225e4fa
+  - type: covered_by
+    from: SYM-ownsale-identity-sale-saleorder-validatecontent
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:52:16.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acb62789a592

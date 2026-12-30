@@ -1602,3 +1602,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20fd9235a0d7
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salefiefof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:07:37.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274639d242e3
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salefiefof
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:07:37.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f7f19add424
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:02.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e02ccdef0ec5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:02.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9770141ce846

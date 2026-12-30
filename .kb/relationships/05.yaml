@@ -1679,3 +1679,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0ba8e2013eb
+  - type: verified_by
+    from: SCEN-identity-sale-signed
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:33:00.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3981d7eded89
+  - type: verified_by
+    from: SCEN-identity-sale-signed
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:33:00.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e9c2a731544
+  - type: verified_by
+    from: SCEN-identity-sale-signed
+    to: TEST-identity-sale-evidence
+    created_at: 2026-12-30T13:33:00.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ded63b76913
+  - type: verified_by
+    from: SCEN-identity-sale-signed
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:33:00.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-882782db1777
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getlatestprice
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:41:55.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb364777d39
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getlatestprice
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:41:55.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e11f477507d3
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-getorigin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:46:14.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab271b7f9400
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-getorigin
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:46:14.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3abcc0d7cfc1

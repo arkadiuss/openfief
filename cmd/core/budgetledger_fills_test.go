@@ -10,7 +10,6 @@ import (
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	"github.com/arkadiuss/openfief/internal/fiefs"
-	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -350,7 +349,7 @@ func TestSuspendedFiefOverItsLeaseSellsEverything(t *testing.T) {
 // intents.
 func (f *ledgerFixture) sellAll(t *testing.T, holdings int) []execution.Intent {
 	t.Helper()
-	out, err := f.ledger.SellAll(t.Context(), &executionapp.Sale{Fief: "fief-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0)})
+	out, err := f.ledger.SellAll(t.Context(), "fief-1", f.signedSale(t, "fief-1"))
 	noErr(t, "selling all", err)
 	if len(out.Intents) != holdings || len(out.Unpriced) != 0 {
 		t.Errorf("the sell-all makes %d sales and leaves %d holdings, want %d sold", len(out.Intents), len(out.Unpriced), holdings)

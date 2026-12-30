@@ -41,6 +41,8 @@
 // 360 px and at desktop width, the meters drawn inside their track; a viewer's pages have no link and the pages are refused them.
 // The owner's kills (D-275): a fief's page leads to the page that confirms the kill of its agent, one passkey prompt kills, the page that follows
 // says what came of it, a cancelled prompt kills nothing, and an answer that is lost is said to be.
+// The owner's own sale (D-271): the page shows the units and the lowest prices of what a suspended fief holds, one passkey prompt sells it, and the
+// page then says what came of each fief.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -1341,6 +1343,61 @@ async function kills(browser) {
   await ctx.close();
 }
 
+// sales checks the owner's own sale (D-271), at 1280 px before it and then at 360 px: a suspended fief's page leads to the page that shows the units and
+// the lowest prices; a percentage that was typed since is refused before any prompt; a signature whose answer is lost says that nobody knows; one passkey
+// prompt orders the sale of the holding with a price, and the page shows the units on sale apart from those left; the same page signed again from an old
+// tab sells nothing and says so; a price for the last holding puts everything on sale, and no button is left. The fief's page then lists both sales. The
+// table of the holdings scrolls in itself, never the page.
+async function sales(browser) {
+  const shot = (p, name) => p.screenshot({ path: path.join(out, name), fullPage: true });
+  const wide = await context(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }, true);
+  const desk = await wide.newPage();
+  await desk.goto(base + '/fiefs/sell?fief=fief-suspended', { waitUntil: 'networkidle' });
+  check(await sideways(desk) <= 0, 'sales: the page scrolls sideways at 1280 px');
+  await shot(desk, 'desktop-dark-sell.png');
+  await wide.close();
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true, serviceWorkers: 'block' }, true);
+  // Without the service worker, whose requests no route of a page sees: the page opened second lets it take over.
+  const page = await ctx.newPage();
+  await ownersAuthenticator(ctx, page);
+  const old = await ctx.newPage();
+  await ownersAuthenticator(ctx, old);
+  const button = page.locator('[data-webauthn="sell"]');
+  await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/sell?**'), page.click('text=Sell what it holds')]);
+  check(await page.locator('[data-sale-holding]').count() === 2 && (await page.textContent('main')).includes('not the prices'), 'sales: the page does not show both holdings, or say what is signed');
+  check(await page.getByLabel('Your lowest price, in EUR, for', { exact: false }).count() === 1, 'sales: the field for a price does not name its instrument');
+  check(await sideways(page) <= 0, 'sales: the page scrolls sideways at 360 px');
+  await shot(page, 'phone360-light-sell.png');
+  await old.goto(page.url(), { waitUntil: 'networkidle' });
+  await page.fill('#sale-below', '5');
+  await button.click();
+  await page.locator('[data-webauthn-error]').waitFor({ state: 'visible', timeout: 90_000 });
+  check((await page.textContent('[data-webauthn-error]')).includes('Show the prices for it first'), 'sales: a percentage without its prices is not refused');
+  await Promise.all([page.waitForURL('**/fiefs/sell?**below=5**'), page.click('text=Show the prices for this')]);
+  await page.route('**/sign/finish', (route) => route.abort());
+  await Promise.all([page.waitForURL('**/fiefs/sell?**&unsure'), button.click()]);
+  check(await page.locator('[data-sale-unsure]').isVisible() && await page.locator('[data-sale-result]').count() === 0, 'sales: a signature nobody answered does not say that its outcome is unknown');
+  await page.unroute('**/sign/finish');
+  await Promise.all([page.waitForURL('**/fiefs/sell?**sold=**'), button.click()]);
+  check((await page.textContent('[data-sale-result]')).includes('1 sale is ordered.'), 'sales: the page does not say what came of the sale');
+  check((await page.textContent('[data-sale-on-sale]')).includes('51') && await page.locator('[data-sale-holding]').count() === 1, 'sales: units on sale are still offered, or not said to be on sale');
+  check(await sideways(page) <= 0, 'sales: the page of a sale that was ordered scrolls sideways at 360 px');
+  await shot(page, 'phone360-light-sold-some-left.png');
+  await Promise.all([old.waitForURL('**/fiefs/sell?**sold=**'), old.locator('[data-webauthn="sell"]').click()]);
+  check((await old.textContent('[data-sale-result]')).includes('Nothing was sold. It no longer held just what this page showed.'), 'sales: the old page signed again does not say that nothing was sold');
+  await shot(old, 'phone360-light-sell-changed.png');
+  await page.fill('[data-sale-price]', '9,40');
+  const before = page.url();
+  await Promise.all([page.waitForURL((url) => url.href !== before), button.click()]);
+  check(await page.locator('[data-sale-nothing]').isVisible() && await button.count() === 0, 'sales: with everything on sale the page still offers a sale');
+  await shot(page, 'phone360-light-sold-all.png');
+  await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
+  check(await page.getByRole('button', { name: 'Cancel this sale' }).count() === 2, 'sales: the page of the fief does not list both sales');
+  await shot(page, 'phone360-light-fief-own-sales.png');
+  await ctx.close();
+}
+
 // auditLog checks Settings' Audit log (D-211) at phone and desktop width: the filter applies from its form, a viewer's
 // row is named, and the table does not scroll the page sideways.
 async function auditLog(browser) {
@@ -1587,6 +1644,7 @@ try {
   await addPasskey(browser);
   await approvals(browser);
   await fiefs(browser);
+  await sales(browser);
   await kills(browser);
   await returnAfterLogin(browser);
   await people(browser);

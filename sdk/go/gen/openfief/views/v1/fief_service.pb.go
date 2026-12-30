@@ -4146,7 +4146,11 @@ type GetFiefWaitingResponse struct {
 	TradingConnection FiefTradingConnection `protobuf:"varint,8,opt,name=trading_connection,json=tradingConnection,proto3,enum=openfief.views.v1.FiefTradingConnection" json:"trading_connection,omitempty"`
 	// The open items of the Inbox that are about the fief or an order of it,
 	// then those about its whole account. One the owner acknowledged isn't open.
-	InboxItems    []*FiefInboxItem `protobuf:"bytes,9,rep,name=inbox_items,json=inboxItems,proto3" json:"inbox_items,omitempty"`
+	InboxItems []*FiefInboxItem `protobuf:"bytes,9,rep,name=inbox_items,json=inboxItems,proto3" json:"inbox_items,omitempty"`
+	// The sales the owner ordered of what the fief holds that may still be filled
+	// (D-271), which CancelSale cancels. They wait for nobody, and have no
+	// submitted_at.
+	OwnSales      []*FiefOrder `protobuf:"bytes,50,rep,name=own_sales,json=ownSales,proto3" json:"own_sales,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4240,6 +4244,13 @@ func (x *GetFiefWaitingResponse) GetTradingConnection() FiefTradingConnection {
 func (x *GetFiefWaitingResponse) GetInboxItems() []*FiefInboxItem {
 	if x != nil {
 		return x.InboxItems
+	}
+	return nil
+}
+
+func (x *GetFiefWaitingResponse) GetOwnSales() []*FiefOrder {
+	if x != nil {
+		return x.OwnSales
 	}
 	return nil
 }
@@ -4530,7 +4541,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x15GetFiefWaitingRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
-	"\afief_id\x18\x03 \x01(\tR\x06fiefId\"\xaf\x05\n" +
+	"\afief_id\x18\x03 \x01(\tR\x06fiefId\"\xea\x05\n" +
 	"\x16GetFiefWaitingResponse\x12>\n" +
 	"\n" +
 	"kept_fills\x18\x01 \x03(\v2\x1f.openfief.views.v1.FiefKeptFillR\tkeptFills\x12S\n" +
@@ -4542,7 +4553,8 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x10unwatched_orders\x18\a \x03(\v2\x1c.openfief.views.v1.FiefOrderR\x0funwatchedOrders\x12W\n" +
 	"\x12trading_connection\x18\b \x01(\x0e2(.openfief.views.v1.FiefTradingConnectionR\x11tradingConnection\x12A\n" +
 	"\vinbox_items\x18\t \x03(\v2 .openfief.views.v1.FiefInboxItemR\n" +
-	"inboxItems*\xb9\x01\n" +
+	"inboxItems\x129\n" +
+	"\town_sales\x182 \x03(\v2\x1c.openfief.views.v1.FiefOrderR\bownSales*\xb9\x01\n" +
 	"\tFiefState\x12\x1a\n" +
 	"\x16FIEF_STATE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13FIEF_STATE_PROPOSED\x10\x01\x12\x17\n" +
@@ -4850,23 +4862,24 @@ var file_openfief_views_v1_fief_service_proto_depIdxs = []int32{
 	30,  // 100: openfief.views.v1.GetFiefWaitingResponse.unwatched_orders:type_name -> openfief.views.v1.FiefOrder
 	8,   // 101: openfief.views.v1.GetFiefWaitingResponse.trading_connection:type_name -> openfief.views.v1.FiefTradingConnection
 	27,  // 102: openfief.views.v1.GetFiefWaitingResponse.inbox_items:type_name -> openfief.views.v1.FiefInboxItem
-	39,  // 103: openfief.views.v1.FiefService.HasFiefs:input_type -> openfief.views.v1.HasFiefsRequest
-	41,  // 104: openfief.views.v1.FiefService.ListFiefs:input_type -> openfief.views.v1.ListFiefsRequest
-	43,  // 105: openfief.views.v1.FiefService.GetFief:input_type -> openfief.views.v1.GetFiefRequest
-	45,  // 106: openfief.views.v1.FiefService.ListFiefOrders:input_type -> openfief.views.v1.ListFiefOrdersRequest
-	47,  // 107: openfief.views.v1.FiefService.ListFiefHistory:input_type -> openfief.views.v1.ListFiefHistoryRequest
-	51,  // 108: openfief.views.v1.FiefService.GetFiefWaiting:input_type -> openfief.views.v1.GetFiefWaitingRequest
-	40,  // 109: openfief.views.v1.FiefService.HasFiefs:output_type -> openfief.views.v1.HasFiefsResponse
-	42,  // 110: openfief.views.v1.FiefService.ListFiefs:output_type -> openfief.views.v1.ListFiefsResponse
-	44,  // 111: openfief.views.v1.FiefService.GetFief:output_type -> openfief.views.v1.GetFiefResponse
-	46,  // 112: openfief.views.v1.FiefService.ListFiefOrders:output_type -> openfief.views.v1.ListFiefOrdersResponse
-	48,  // 113: openfief.views.v1.FiefService.ListFiefHistory:output_type -> openfief.views.v1.ListFiefHistoryResponse
-	52,  // 114: openfief.views.v1.FiefService.GetFiefWaiting:output_type -> openfief.views.v1.GetFiefWaitingResponse
-	109, // [109:115] is the sub-list for method output_type
-	103, // [103:109] is the sub-list for method input_type
-	103, // [103:103] is the sub-list for extension type_name
-	103, // [103:103] is the sub-list for extension extendee
-	0,   // [0:103] is the sub-list for field type_name
+	30,  // 103: openfief.views.v1.GetFiefWaitingResponse.own_sales:type_name -> openfief.views.v1.FiefOrder
+	39,  // 104: openfief.views.v1.FiefService.HasFiefs:input_type -> openfief.views.v1.HasFiefsRequest
+	41,  // 105: openfief.views.v1.FiefService.ListFiefs:input_type -> openfief.views.v1.ListFiefsRequest
+	43,  // 106: openfief.views.v1.FiefService.GetFief:input_type -> openfief.views.v1.GetFiefRequest
+	45,  // 107: openfief.views.v1.FiefService.ListFiefOrders:input_type -> openfief.views.v1.ListFiefOrdersRequest
+	47,  // 108: openfief.views.v1.FiefService.ListFiefHistory:input_type -> openfief.views.v1.ListFiefHistoryRequest
+	51,  // 109: openfief.views.v1.FiefService.GetFiefWaiting:input_type -> openfief.views.v1.GetFiefWaitingRequest
+	40,  // 110: openfief.views.v1.FiefService.HasFiefs:output_type -> openfief.views.v1.HasFiefsResponse
+	42,  // 111: openfief.views.v1.FiefService.ListFiefs:output_type -> openfief.views.v1.ListFiefsResponse
+	44,  // 112: openfief.views.v1.FiefService.GetFief:output_type -> openfief.views.v1.GetFiefResponse
+	46,  // 113: openfief.views.v1.FiefService.ListFiefOrders:output_type -> openfief.views.v1.ListFiefOrdersResponse
+	48,  // 114: openfief.views.v1.FiefService.ListFiefHistory:output_type -> openfief.views.v1.ListFiefHistoryResponse
+	52,  // 115: openfief.views.v1.FiefService.GetFiefWaiting:output_type -> openfief.views.v1.GetFiefWaitingResponse
+	110, // [110:116] is the sub-list for method output_type
+	104, // [104:110] is the sub-list for method input_type
+	104, // [104:104] is the sub-list for extension type_name
+	104, // [104:104] is the sub-list for extension extendee
+	0,   // [0:104] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_fief_service_proto_init() }

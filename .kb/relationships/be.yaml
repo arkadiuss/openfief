@@ -1770,3 +1770,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b4e0ab61075
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-itemsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:10:39.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91a70cd9192d
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-itemsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:10:39.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53bce56a96d7
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-gettrading
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:36:08.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c9b99a291cf
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-gettrading
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:36:08.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c580d8906199
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakesales-sellall
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T15:12:17.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46afe8cff6ec

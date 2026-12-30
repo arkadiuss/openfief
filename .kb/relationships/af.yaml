@@ -1945,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d64c965046
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getprice
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:44:45.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c645b20847a
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getprice
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:44:46.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-caead66926fc

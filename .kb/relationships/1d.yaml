@@ -2218,3 +2218,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e2e364d7a8b
+  - type: executable_for
+    from: SYM-ownsale-identity-app-salesignature-test-testsalenotsigned
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:40:43.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-185c08252609
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-server-sellcancel
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:09:21.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e6ff3f171ba
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-server-sellcancel
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:09:21.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f641179943e

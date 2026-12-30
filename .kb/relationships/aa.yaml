@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f1170a9c820
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakesales-cancelsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:49:28.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd440cbc596d
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-getfiefs
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:52:32.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaf82de589b5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-getfiefs
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:52:33.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-368ed301fb34

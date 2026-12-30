@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4471b88c0c1e
+  - type: implements
+    from: SYM-ownsale-identity-sale-saleorderholding
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:51:51.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66a9a515b688
+  - type: covered_by
+    from: SYM-ownsale-identity-sale-saleorderholding
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:51:51.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7dbdd9fe52d

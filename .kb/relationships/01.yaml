@@ -1756,20 +1756,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfd0652199c6
-  - type: implements
-    from: SYM-m1-execution-app-selling-sale
-    to: REQ-execution-owner-sale
-    created_at: 2026-12-25T07:04:57.851Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a5569cf98de8
-  - type: covered_by
-    from: SYM-m1-execution-app-selling-sale
-    to: TEST-core-fief-sale
-    created_at: 2026-12-25T07:04:57.953Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-87048dab358d
   - type: covered_by
     from: SYM-approval-fiefs-app-reapproving-answeredfill
     to: TEST-core-fief-reapproval
@@ -1931,3 +1917,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc36f8526d1b
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-number
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:23:46.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2369c23c5c79
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-number
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:23:46.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f5287aeb8d2
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-enum
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:26:47.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa82b71daca1
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-enum
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:26:47.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-303bcc568741

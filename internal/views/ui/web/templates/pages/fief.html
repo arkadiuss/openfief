@@ -46,6 +46,7 @@
   {{if .Waiting.Unread}}<p class="alert alert-warn">The core didn't give the orders that wait for you just now. Reload the page to try again.</p>
   {{else if .Waiting.Rows}}<ul class="plain fief-orders">{{range .Waiting.Rows}}{{template "fief-order" .}}{{end}}</ul>{{template "part-next" .Waiting}}
   {{else if .Asks.Nothing}}<p class="muted">Nothing waits for you.</p>{{end}}
+  {{template "fief-own-sales" .Sales}}
   {{if .ToApprove}}<p><a href="/inbox/approvals">Open your approvals</a></p>{{end}}
 </section>
 

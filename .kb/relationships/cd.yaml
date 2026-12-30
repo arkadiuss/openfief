@@ -1994,3 +1994,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0283f567adcd
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-ownsales
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:10:18.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb9e75460e9d
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-ownsales
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:10:18.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3102432a6d03
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getlowestprice
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:42:09.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3d233e07287
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getlowestprice
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:42:09.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4dfdedb1ecf

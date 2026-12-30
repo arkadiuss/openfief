@@ -1672,3 +1672,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44be2e37f960
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testwhatbecomesofafiefssale
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:35:48.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74bb82b52b5
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:50:01.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-588ff47bd698
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:50:01.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdcbc8fb3276

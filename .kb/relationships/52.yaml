@@ -1539,20 +1539,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1124df51c6e1
-  - type: implements
-    from: SYM-m1-execution-app-selling-saleapprovals
-    to: REQ-execution-owner-sale
-    created_at: 2026-12-25T07:05:18.663Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7bb27f223c3e
-  - type: covered_by
-    from: SYM-m1-execution-app-selling-saleapprovals
-    to: TEST-core-fief-sale
-    created_at: 2026-12-25T07:05:18.723Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-66df33db7856
   - type: covered_by
     from: SYM-approval-identity-app-approvalkinds-approvalkinds-voids
     to: TEST-core-fief-voiding
@@ -1847,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9203714075a1
+  - type: implements
+    from: SYM-ownsale-identity-app-salesignature-pendingsale
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:53:02.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c472cc013566
+  - type: covered_by
+    from: SYM-ownsale-identity-app-salesignature-pendingsale
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:53:02.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c8328751f9b

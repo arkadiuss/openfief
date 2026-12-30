@@ -128,6 +128,7 @@ thead th { background: var(--sunken); color: var(--muted); font-size: 0.8rem; fo
 tfoot th, tfoot td { border-bottom: 0; font-weight: 600; }
 td.num, th.num { text-align: right; white-space: nowrap; }
 td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+td.num label { font-family: var(--font-sans); }
 td.empty { color: var(--muted); }
 .postings { margin: 0; padding-left: var(--space-4); }
 .postings .mono { white-space: nowrap; }

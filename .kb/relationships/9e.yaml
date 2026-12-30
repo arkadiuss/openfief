@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-221710e85a93
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getsleevename
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:38:02.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e42832f3cbf9
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getsleevename
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:38:02.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbe14dbaeb9a

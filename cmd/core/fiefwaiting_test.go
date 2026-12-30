@@ -370,12 +370,19 @@ func TestABookedTransactionThatTheImportChangesWaitsOnTheFiefsPage(t *testing.T)
 	wantWaiting(t, pages, "fief-1", says(costing("1000"), costing("1000")))
 }
 
-// TestAPartInAMergedTransactionIsntChanged has the import replace a booked part by one transaction
-// with the rest of the order, whose fee is in a currency the fief's books don't take: the owner says
-// yes, the rest is kept, and the page doesn't say that the part changed, as the run doesn't.
+// TestAPartInAMergedTransactionIsntChanged has the import replace a booked part, which had no fee,
+// by one transaction with the rest of the order, whose fee is in a currency the fief's books don't
+// take: the owner says yes, the rest is kept, and the page doesn't say that the part changed, as
+// the run doesn't.
 func TestAPartInAMergedTransactionIsntChanged(t *testing.T) {
 	t.Parallel()
-	f := partBooked(t, 4)
+	f := inParts(t)
+	part, err := ledger.NewBuy(imported(t, "7", 3), f.in, quantity(4), zloty(t, "396"), zloty(t, "0"))
+	noErr(t, "the part", err)
+	f.imported(t, part)
+	f.match(t)
+	f.answer(t, first(t), true)
+	f.gone(t, "7")
 	fee, err := kernel.ParseCurrency("EUR")
 	noErr(t, "the currency", err)
 	tx, err := ledger.NewBuy(imported(t, "20", 3), f.in, quantity(10), zloty(t, "990"), kernel.NewMoney(kernel.NewDecimal(1, 0), fee))
