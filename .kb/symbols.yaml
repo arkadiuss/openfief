@@ -395725,3 +395725,27 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ingest-app-catch-up
+  - id: SYM-m1-cmd-core-simulatedimport-test-askedevents
+    title: askedEvents
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T10:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import
+  - id: SYM-m1-cmd-core-simulatedimport-test-askedevents-events
+    title: askedEvents.Events
+    status: active
+    sourceFile: cmd/core/simulatedimport_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T10:29:07.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-import

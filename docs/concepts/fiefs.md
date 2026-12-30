@@ -629,7 +629,7 @@ A fill the fief's books can't take, such as one with a fee in another currency, 
 
 While the questions fail, no lease is approved on the account, and its comparison with the broker fails, which stops its fiefs' new intents. So a connector for a real account that agents trade on has to key trades by execution ID, one transaction per execution. The Flex Query connector keys them by IBKR's `tradeID` today ([Ingest](ingest.md)), so it can't share an account with a trading connection yet.
 
-**The simulated broker's fills are imported too (D-300).** With `--trading=simulated`, a job ([simulatedimport.go](../../cmd/core/simulatedimport.go)) reads the broker's fills at the core's start and every hour, and hands them to the ingest service as a statement, so the demo's net worth counts what its agent bought. It reads all of them each time, and those the ledger has change nothing. Without the demo's marker it does nothing.
+**The simulated broker's fills are imported too (D-300).** With `--trading=simulated`, a job ([simulatedimport.go](../../cmd/core/simulatedimport.go)) reads the broker's fills at the core's start and every hour, and hands them to the ingest service as a statement, so the demo's net worth counts what its agent bought. It reads all of them each time, and those the ledger has change nothing. Without the demo's marker, and while the demo's past is being played (`history_complete`), it does nothing.
 
 An account that lost its trading connection and has booked fills that a broker reported fails too.
 

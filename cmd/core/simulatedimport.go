@@ -128,7 +128,9 @@ type simulatedImportWorker struct {
 	river.WorkerDefaults[importSimulatedFills]
 
 	imports *simulatedImport
-	log     *slog.Logger
+	// complete says whether the demo is loaded and its past was played to its end.
+	complete func(ctx context.Context) (bool, error)
+	log      *slog.Logger
 }
 
 // Timeout bounds a run.
@@ -137,8 +139,17 @@ func (*simulatedImportWorker) Timeout(*river.Job[importSimulatedFills]) time.Dur
 }
 
 // Work imports the fills. On a database without the demo's marker, as before a demo is loaded,
-// there is no broker and nothing to do.
+// there is no broker and nothing to do. While the demo's past is played the job doesn't ask the
+// broker either: it goes by today's clock, and the broker by the past's.
 func (w *simulatedImportWorker) Work(ctx context.Context, _ *river.Job[importSimulatedFills]) error {
+	complete, err := w.complete(ctx)
+	if err != nil {
+		return err
+	}
+	if !complete {
+		w.log.LogAttrs(ctx, slog.LevelInfo, "no simulated fills imported: the demo isn't loaded, or its past isn't complete")
+		return nil
+	}
 	b, err := w.imports.run(ctx)
 	if errors.Is(err, simbrokerpg.ErrNotDemo) {
 		w.log.LogAttrs(ctx, slog.LevelInfo, "no simulated fills imported: the database doesn't carry the demo marker")
@@ -168,7 +179,10 @@ func simulatedImportJobs(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *ser
 	broker := &simulatedConnection{
 		pool: cfg.Trading.Pools.broker, loaded: loadedDemo(pool), terms: simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}, loc: loc,
 	}
-	w := &simulatedImportWorker{imports: newSimulatedImport(broker, demo.AgentsAccount, books, loc, now), log: log}
+	w := &simulatedImportWorker{
+		imports: newSimulatedImport(broker, demo.AgentsAccount, books, loc, now), log: log,
+		complete: func(ctx context.Context) (bool, error) { return historyComplete(ctx, pool) },
+	}
 	return []valuationpg.Job{{
 		Queue: simulatedImportQueue, MaxWorkers: 1,
 		Register: func(all *river.Workers) error { return river.AddWorkerSafely(all, w) },
