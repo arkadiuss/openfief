@@ -1,0 +1,25 @@
+# The demo's agent (D-300): the instance demo-agent of the first-party scripted agent (plugins/agent-scripted), which
+# calls no model, with the owner's approval of the one thing an agent may ask for, its way to the core. The demo's fief
+# belongs to this install (D-307): deleting the Plugin and applying it again makes another agent, whose fief it isn't.
+# spec.manifest must equal the image's signed label, plugins/agent-scripted/manifest.json (`task plugins:labels:check`
+# compares them). The digest is a placeholder that ../openfief's `images:` sets once the layer is on.
+apiVersion: openfief.io/v1alpha1
+kind: Plugin
+metadata:
+  name: demo-agent
+  namespace: openfief
+spec:
+  image: ghcr.io/arkadiuss/openfief/agent-scripted@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  manifest:
+    capabilities: [agent]
+    configSchema: {"type": "object", "properties": {"script": {"enum": ["trade", "burst", "refusals", "resting"], "description": "What the agent does: trade day by day, send 50 intents at once, send one intent that each rule denies, or keep one order open"}, "lowTurnoverIsin": {"type": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$", "description": "refusals only: an instrument of the fief whose turnover is under the least the fief allows"}, "unlisted": {"type": "object", "description": "refusals only: an instrument the fief may not buy", "properties": {"isin": {"type": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$"}, "symbol": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9.-]{0,19}$"}, "limitPrice": {"type": "string", "pattern": "^[0-9]{1,12}([.][0-9]{1,12})?$", "description": "A limit price near its quote, a decimal string in the currency of the lease"}}, "required": ["isin", "symbol", "limitPrice"], "additionalProperties": false}}, "required": ["script"], "additionalProperties": false}
+  config:
+    script: trade
+---
+apiVersion: openfief.io/v1alpha1
+kind: PluginGrant
+metadata:
+  name: demo-agent
+  namespace: openfief
+spec:
+  capabilities: [agent]

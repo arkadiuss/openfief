@@ -220,7 +220,7 @@ The only real figures are public ones: the published terms of the EDO1133, COI01
 
 The prices of the year depend on the day the demo is loaded, so when the limit is reached does too, and later steps leave a gap after it. A test sketches the history for days over two years, with the agent's real script and a simple book that sweeps gains, lets orders lapse and wakes the agent as the core does ([demoyear_test.go](../../cmd/core/demoyear_test.go)): on each, every step has its turn and at least ten orders fill.
 
-**The run that plays it.** A core built with the tag `demohistory` is another program: it takes no command, plays the year in the database that `demo-seed` loaded, and exits ([pastplayer.go](../../cmd/core/pastplayer.go), [playedyear.go](../../cmd/core/playedyear.go)). It isn't in an image and no Job runs it yet. The released core is built without the tag and has none of it: a test checks that it has no such program, that no part of it sets the clock of a past, and that neither the passkey in software nor the agent's script is linked into it ([nopast_test.go](../../cmd/core/nopast_test.go)).
+**The run that plays it.** A core built with the tag `demohistory` is another program: it takes no command, plays the year in the database that `demo-seed` loaded, and exits ([pastplayer.go](../../cmd/core/pastplayer.go), [playedyear.go](../../cmd/core/playedyear.go)). It is in the `demo-seed` image as `/demo-history`, next to the loader, and no Job runs it until [the agent's layer](#the-agents-layer) is switched on. The released core is built without the tag and has none of it: a test checks that it has no such program, that no part of it sets the clock of a past, and that neither the passkey in software nor the agent's script is linked into it ([nopast_test.go](../../cmd/core/nopast_test.go)).
 
 - It makes the trading that `serve` makes, with the clock of the past ([demohistory.go](../../cmd/core/demohistory.go)), and on each trading day has every loop of it run once at 10:00, again after the owner's part, and at 00:10, when the agent wakes for the close. The agent is the scripted one's own script, called through the same contract, in the run's process.
 - It never gets ahead of the real clock, so what the core writes afterwards comes later than all of it. A demo loaded before 10:00 has no trades of that day yet, and one loaded before 00:10 none of the wake after the day before: the serving core goes on from there.
@@ -307,6 +307,22 @@ So these change prices already shown, and need a fresh demo database, which a de
 ### A price each trading day
 
 The core of a demo adds the prices of new trading days itself, so the demo has a market between deploys. It runs on the core's River client, as the end-of-day valuation does: at the core's start and at 00:05 in its time zone, `addDemoPrices` ([demoprices.go](../../cmd/core/demoprices.go)) reads the seed and the day from the demo marker, records the prices from the day after the load up to today, Monday to Friday, and has the accounts valued again. Each has its volume, but a demo loaded before there were volumes gets none for its earlier days until it is loaded anew. Days a stopped core missed are made up for, and a run that finds nothing new changes nothing. Only a core started with `--demo-sessions` has the job, and on a database without the demo marker it does nothing (D-68).
+
+### The agent's layer
+
+`deploy/demo/history` is a kustomize Component with everything the demo needs for its agent. **It is off**: `deploy/demo/openfief` doesn't list it, so a deploy applies none of it, and the demo has no agent, no simulated broker and no history. [deploy/demo/openfief-with-history](../../deploy/demo/openfief-with-history/kustomization.yaml) is the demo with it on. Nothing deploys that directory; it exists so that `task demo:validate` can build it.
+
+| Part | What it is |
+|---|---|
+| The agent ([agent.yaml](../../deploy/demo/history/agent.yaml)) | The Plugin `demo-agent`, the scripted agent with `script: trade`, and its grant: the capability `agent` and nothing else. |
+| The Job | Two steps instead of one. The loader runs first, as an init container with `--history`. Then `/demo-history` waits for `demo-agent` to run and plays the year. |
+| Its access ([access.yaml](../../deploy/demo/history/access.yaml)) | A ServiceAccount that may `get` the Plugin `demo-agent` and nothing else, its token in the second step's container alone, and a NetworkPolicy: the database, the API server, HTTPS to the internet for NBP's rates, and DNS. |
+| The core | `--trading=simulated`, and the digest of the agent's image in `--scripted-agent-digests` (D-256). |
+
+- **Limits.** The second step may use 256 MiB: played from the real binaries against a local PostgreSQL, a year took 90 MiB at most, 25 seconds of CPU and about a minute. The loader keeps its 512 MiB; it took 65. The Job may take an hour instead of 30 minutes, so a second try fits. A new try loads the demo again and plays from the start.
+- **One digest.** The agent's image is pinned once, in `images:`. A kustomize replacement copies its digest from the Plugin into the environment of the core and of the Job, where their arguments read it.
+- **To switch it on**, move the three blocks that `openfief-with-history/kustomization.yaml` names into `deploy/demo/openfief/kustomization.yaml`, and delete that directory. `task demo:validate` then checks the live demo itself, also that every image of ours in it is one that the deploy pins. Two things have to be on `main` before: a loader that knows `--history`, without which the Job fails, and agents released in the core. The images workflow already builds `agent-scripted`; its package has to be public, as [for the others](#deploys).
+- **If the history stops**, the demo keeps its data and its agent stays paused. The reason, and what to do, is in the log: `k -n openfief logs job/demo-seed -c demo-history`.
 
 ## Market prices on the demo
 

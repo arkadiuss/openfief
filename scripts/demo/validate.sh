@@ -110,6 +110,71 @@ model_layer_failures() {
   grant_failures "$out"
 }
 
+# history_layer_failures prints one line for each way the layer of the demo's agent (deploy/demo/history, docs/dev/demo.md)
+# is wrong, and nothing when it is right. While deploy/demo/openfief-with-history exists the layer is off: that directory
+# is the demo with it, and the live demo ($2, its build) must have no part of it. Once the live demo has the agent, its own
+# build is checked, and each of our images in it must be in the `images:` list that scripts/demo/pin-images.sh pins. The
+# demo with the layer must: build, with every image pinned by digest; have one digest for the agent's image, the core and
+# the history; load the demo before the history is played; give the API server's token to the history's container alone, to
+# read that Plugin and nothing else; and have a grant that approves what the agent's manifest asks for.
+history_layer_failures() {
+  local dir="$1" live="$2" on built part name
+  [ -d "$dir/history" ] || return 0
+  part="$(gojq -r --yaml-input '
+    (select(.kind == "Plugin" and .metadata.name == "demo-agent") | "the Plugin demo-agent"),
+    (select(.kind == "Job") | .spec.template.spec.containers[] | select(.name == "demo-history") | "the container demo-history"),
+    (select(.kind == "Deployment" and .metadata.name == "openfief-core") | .spec.template.spec.containers[0].args[]
+      | select(startswith("--trading=") or startswith("--scripted-agent-digests=")))' "$live")"
+  built="$(mktemp)"
+  if [ -d "$dir/openfief-with-history" ]; then
+    if [ -n "$part" ]; then
+      echo "the live demo ($dir/openfief) has a part of the agent's layer while it is off: $(tr '\n' ' ' <<<"$part")"
+    fi
+    if ! kustomize build "$dir/openfief-with-history" >"$built" 2>/dev/null; then
+      echo "the agent's layer does not build with the demo ($dir/openfief-with-history)"
+      rm -f "$built"
+      return 0
+    fi
+  else
+    cp "$live" "$built"
+    for name in $(gojq -r --yaml-input '.. | objects | select(has("image")) | .image | strings' "$live" | sed 's/@.*//' | grep '^ghcr.io/arkadiuss/openfief/' | sort -u); do
+      gojq --yaml-input -e --arg n "$name" '.images | any(.[]; .name == $n)' "$dir/openfief/kustomization.yaml" >/dev/null ||
+        echo "the live demo deploys $name, which $dir/openfief/kustomization.yaml does not list under images: nothing would pin it"
+    done
+  fi
+  if [ -n "$(unpinned_images "$built")" ]; then
+    echo "the agent's layer deploys images not pinned by digest: $(unpinned_images "$built" | tr '\n' ' ')"
+  fi
+  gojq -r --yaml-input -s '
+    def one(k; n): map(select(.kind == k and .metadata.name == n))[0] // {};
+    def digest: map(select(.name == "OPENFIEF_SCRIPTED_AGENT_DIGEST"))[0].value;
+    one("Plugin"; "demo-agent") as $agent
+    | one("PluginGrant"; "demo-agent") as $grant
+    | one("Role"; "demo-seed") as $role
+    | (one("Job"; "demo-seed").spec.template.spec // {}) as $job
+    | (one("Deployment"; "openfief-core").spec.template.spec.containers[0] // {}) as $core
+    | (($agent.spec.image // "") | split("@")[1]) as $digest
+    | ($job.containers[0] // {}) as $history
+    | [
+        (if $digest == null then "the demo has no Plugin demo-agent with a pinned image" else empty end),
+        (if (($core.env // []) | digest) != $digest then "the core lets another image trade than the one the Plugin demo-agent runs" else empty end),
+        (if (($history.env // []) | digest) != $digest then "the history is of another image than the one the Plugin demo-agent runs" else empty end),
+        (if (($core.args // []) | index("--trading=simulated")) == null then "the core has no --trading=simulated, so the agent has nowhere to trade" else empty end),
+        (if ($job.containers // [] | length) != 1 or $history.name != "demo-history" or (($history.command // []) | index("--agent=demo-agent")) == null
+          then "the demo-seed Job does not play the history of demo-agent last" else empty end),
+        (if [$job.initContainers[]? | [.name, .args]] != [["demo-seed", ["--history"]]] then "the demo-seed Job does not load the demo with --history before the history is played" else empty end),
+        (if [$job.initContainers[0].env[]?.name] | index("OPENFIEF_DEMO_MODEL_SETTINGS") == null then "the loader has lost the model settings (list ../history after ../model)" else empty end),
+        (if $job.automountServiceAccountToken != false
+            or [($job.initContainers[]?, $job.containers[]?) | select(any(.volumeMounts[]?; .name == "kube-api-access")) | .name] != ["demo-history"]
+          then "the API server token of the demo-seed Job is not in the container demo-history alone" else empty end),
+        (if $role.rules != [{apiGroups: ["openfief.io"], resources: ["plugins"], resourceNames: ["demo-agent"], verbs: ["get"]}]
+          then "the demo-seed Job may do more than read the Plugin demo-agent, or less" else empty end),
+        (if ($grant.spec // {}) != {capabilities: ($agent.spec.manifest.capabilities // [])}
+          then "the PluginGrant demo-agent does not approve exactly what the agent asks for" else empty end)
+      ] | .[]' "$built"
+  rm -f "$built"
+}
+
 # telemetry_failures prints one line for each way the demo's telemetry layer (deploy/demo/telemetry, docs/dev/demo.md#telemetry)
 # is wrong, and nothing when it is right. The layer ships the demo's logs, traces and metrics to Grafana Cloud, so visitors'
 # personal data must not leave (GR-12), and it must send nowhere else. $1 is the deploy/demo directory, $2 the build of
@@ -279,6 +344,11 @@ validate_demo() {
       echo "demo: $line" >&2
       failures=$((failures + 1))
     done < <(telemetry_failures "$dir" "$out" "$live")
+    while IFS= read -r line; do
+      [ -n "$line" ] || continue
+      echo "demo: $line" >&2
+      failures=$((failures + 1))
+    done < <(history_layer_failures "$dir" "$live")
   else
     echo "demo: the telemetry layer ($dir/telemetry) or the live demo does not build" >&2
     failures=$((failures + 1))

@@ -397598,3 +397598,29 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-plays-no-past
+  - id: SYM-tooling-demo-validate-history-layer-failures
+    title: history_layer_failures
+    status: active
+    sourceFile: scripts/demo/validate.sh
+    origin:
+      kind: agent
+      ref: Author decisions D-300, D-307, D-256, D-184 and D-17 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T16:25:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-agent-layer
+      - type: implements
+        target: REQ-demo-agent-layer-off
+  - id: SYM-tooling-demo-validate-test-switch-on
+    title: switch_on
+    status: active
+    sourceFile: scripts/tests/demo-validate.test.sh
+    origin:
+      kind: agent
+      ref: Author decisions D-300, D-307, D-256, D-184 and D-17 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T16:25:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agent-layer

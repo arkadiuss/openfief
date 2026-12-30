@@ -1,0 +1,101 @@
+# The demo's agent and its history (D-300, docs/dev/demo.md#the-agents-layer): a kustomize Component that is NOT part of
+# the demo yet. ../openfief doesn't list it, so a deploy applies none of it. ../openfief-with-history is the demo with it
+# on, which `task demo:validate` builds, and says how to switch it on. It brings:
+#   - the agent: the Plugin demo-agent and its grant (agent.yaml);
+#   - the demo-seed Job in two steps: the loader, `demo-seed --history`, as an init container, then `demo-history`, which
+#     waits for the agent to run and plays its year through the core's own code. Both are in the demo-seed image;
+#   - what the second step may reach (access.yaml), with the ServiceAccount's token in its container alone;
+#   - the core's simulated broker, with the agent's image as the one that may trade there without an eval (D-256).
+# List it after ../model, whose patches name the loader as the Job's first container: this one then moves the loader,
+# with what that layer mounts in it. The history's arguments are in `command`, because ../openfief's own patch, which
+# runs after a Component's, empties the first container's args.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - agent.yaml
+  - access.yaml
+patches:
+  - target:
+      kind: Job
+      name: demo-seed
+    patch: |-
+      - op: add
+        path: /spec/template/spec/initContainers
+        value: []
+      - op: move
+        from: /spec/template/spec/containers/0
+        path: /spec/template/spec/initContainers/0
+      - op: add
+        path: /spec/template/spec/initContainers/0/args
+        value: ["--history"]
+      - op: add
+        path: /spec/template/spec/containers/0
+        value:
+          name: demo-history
+          image: ghcr.io/arkadiuss/openfief/demo-seed@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          command:
+            - /demo-history
+            - --agent=demo-agent
+            - --scripted-agent-digests=$(OPENFIEF_SCRIPTED_AGENT_DIGEST)
+          env:
+            - name: OPENFIEF_DEMO_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: openfief-db-app
+                  key: uri
+            # The digest of the Plugin demo-agent's image, which ../openfief's `replacements:` copies here.
+            - name: OPENFIEF_SCRIPTED_AGENT_DIGEST
+              value: sha256:unset
+          volumeMounts:
+            - name: kube-api-access
+              mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+      # The two steps may wait 3 minutes for PostgreSQL, 10 for the valuations and 10 for the agent, and the year takes a
+      # minute or more: an hour leaves room for a second try, which loads the demo again and plays from the start.
+      - op: replace
+        path: /spec/activeDeadlineSeconds
+        value: 3600
+      - op: add
+        path: /spec/template/spec/serviceAccountName
+        value: demo-seed
+      # What Kubernetes would mount in every container, for the one that calls the API server.
+      - op: add
+        path: /spec/template/spec/volumes/-
+        value:
+          name: kube-api-access
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3607
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - key: ca.crt
+                      path: ca.crt
+  - target:
+      kind: Deployment
+      name: openfief-core
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: OPENFIEF_SCRIPTED_AGENT_DIGEST
+          value: sha256:unset
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --trading=simulated
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --scripted-agent-digests=$(OPENFIEF_SCRIPTED_AGENT_DIGEST)
