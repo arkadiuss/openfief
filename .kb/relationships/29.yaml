@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f78719df5599
+  - type: verified_by
+    from: SCEN-ingest-catching-up-ends-on-failure
+    to: TEST-ingest-postgres-catching-up
+    created_at: 2026-12-29T22:18:40.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa0c04a06f38
+  - type: executable_for
+    from: SYM-m1-ingest-postgres-catchingup-test-catchingupsteps-fail
+    to: TEST-ingest-postgres-catching-up
+    created_at: 2026-12-29T22:20:05.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5c3e78153a7

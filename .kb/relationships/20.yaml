@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acd9477726aa
+  - type: implements
+    from: SYM-m1-views-ui-shortfall-accountdata-shortfall
+    to: REQ-ui-account-shortfall
+    created_at: 2026-12-29T22:23:23.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a72f3248884
+  - type: covered_by
+    from: SYM-m1-views-ui-shortfall-accountdata-shortfall
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:23:23.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d146daef9790

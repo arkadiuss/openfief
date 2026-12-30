@@ -200,7 +200,7 @@ func (s *Store) MarkPublished(ctx context.Context, id int64, at time.Time) error
 // items returns the items the where clause, over arg, selects.
 func (s *Store) items(ctx context.Context, where string, arg any) ([]attention.Item, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT i.id, i.kind, i.subject, c.seq, c.state, c.reason, c.detail, c.at
+		SELECT i.id, i.kind, i.subject, c.seq, c.state, c.reason, c.detail, c.loading, c.at
 		FROM attention.items i JOIN attention.changes c ON c.item_id = i.id `+where+`
 		ORDER BY i.id, c.seq`, arg)
 	if err != nil {
@@ -215,7 +215,7 @@ func (s *Store) items(ctx context.Context, where string, arg any) ([]attention.I
 			state, reason, detail string
 			c                     attention.Change
 		)
-		if scanErr := rows.Scan(&id, &kind, &subject, &c.Seq, &state, &reason, &detail, &c.At); scanErr != nil {
+		if scanErr := rows.Scan(&id, &kind, &subject, &c.Seq, &state, &reason, &detail, &c.Loading, &c.At); scanErr != nil {
 			return nil, fmt.Errorf("scanning an attention item: %w", scanErr)
 		}
 		if c.State, err = parseState(state); err != nil {
@@ -248,8 +248,8 @@ func (s *Store) append(ctx context.Context, step *attention.Step) (int64, error)
 		}
 	}
 	if _, err := s.db.Exec(ctx, `
-		INSERT INTO attention.changes (item_id, seq, state, reason, detail, at) VALUES ($1, $2, $3, $4, $5, $6)`,
-		id, c.Seq, c.State.String(), c.Reason.String(), c.Detail, c.At); err != nil {
+		INSERT INTO attention.changes (item_id, seq, state, reason, detail, loading, at) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+		id, c.Seq, c.State.String(), c.Reason.String(), c.Detail, c.Loading, c.At); err != nil {
 		return 0, fmt.Errorf("storing change %d of attention item %d: %w", c.Seq, id, err)
 	}
 	payload, err := json.Marshal(eventPayload(id, step))

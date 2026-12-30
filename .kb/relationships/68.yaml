@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-505e288393bf
+  - type: implements
+    from: SYM-m1-views-ui-shortfall-dayinwords
+    to: REQ-ui-account-shortfall
+    created_at: 2026-12-29T22:24:48.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50ea41cc558e
+  - type: covered_by
+    from: SYM-m1-views-ui-shortfall-dayinwords
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:24:48.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a9c5dde4999

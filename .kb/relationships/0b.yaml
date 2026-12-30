@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa937a14d5e
+  - type: implements
+    from: SYM-m1-valuation-gus-client-withclock
+    to: REQ-valuation-gus-pace
+    created_at: 2026-12-29T22:34:43.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcae5fd2726c
+  - type: covered_by
+    from: SYM-m1-valuation-gus-client-withclock
+    to: TEST-valuation-gus-pace
+    created_at: 2026-12-29T22:34:43.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f5c451689ce

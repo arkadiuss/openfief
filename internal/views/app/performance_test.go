@@ -373,6 +373,10 @@ func (failingStatuses) Status(context.Context, ledger.AccountID) (valuationapp.V
 	return valuationapp.ValuationStatus{}, errStore
 }
 
+func (failingStatuses) Statuses(context.Context) ([]valuationapp.ValuationStatus, error) {
+	return nil, errStore
+}
+
 // valRow is a valued holding valuation of qty units of in, in acc on day,
 // worth pln PLN.
 type valRow struct {

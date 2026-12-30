@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: revaluations run through the same River client and queue as before, beside the wakes' jobs; the core it returns also gets the owner's kills and their service on the plugin port. The author allowed checked reviews on 2026-12-24.",
+  "note": "The jobs still run on River; the views get one more port.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:ee6ded0b72000fcca87d2a57cf179a36dcda510d185c9693f564891664952573",
+  "codeHash": "sha256:d6027a738ee11fbc6f5db256796679a0bde4394c7e0a4b6401e531b1f5bf82e9",
   "startLine": 205,
   "endLine": 267,
-  "recordedAt": "2026-12-27T01:41:46.186Z"
+  "recordedAt": "2026-12-29T23:29:10.239Z"
 }

@@ -1728,3 +1728,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90a757c4d700
+  - type: executable_for
+    from: SYM-m1-views-ui-shortfall-test-lacking
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:25:10.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-520fb3bd708f
+  - type: verified_by
+    from: SCEN-ui-data-still-loading
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:32:13.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e4ebeeee35a
+  - type: verified_by
+    from: SCEN-ui-data-still-loading
+    to: TEST-views-answer-loading
+    created_at: 2026-12-29T22:32:13.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab3d8c8d10a9
+  - type: executable_for
+    from: SYM-m1-views-app-fakes-test-fakestatuses-statuses
+    to: TEST-views-app
+    created_at: 2026-12-30T01:12:13.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-748394787f74

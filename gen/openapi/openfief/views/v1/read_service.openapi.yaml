@@ -420,6 +420,13 @@ components:
              account_id names the withdrawal's. Such an item is listed only to a
              caller who may view each of them (D-163); filtering by account_id
              matches any of them.
+        loading:
+          type: boolean
+          title: loading
+          description: |-
+            Whether nothing is wrong yet: the data it misses is still loading, and
+             the item clears by itself once that is done, or changes when it isn't
+             loading any more and still missing.
       title: AttentionItem
       additionalProperties: false
       description: AttentionItem is something a check found that needs the owner (D-130).
@@ -2180,6 +2187,42 @@ components:
           title: close
       title: MarketQuotePoint
       additionalProperties: false
+    openfief.views.v1.MissingInput:
+      type: object
+      properties:
+        instrument:
+          allOf:
+            - $ref: '#/components/schemas/openfief.views.v1.Instrument'
+          title: instrument
+        date:
+          type: string
+          title: date
+          description: The first day the holding has no value on, YYYY-MM-DD.
+        reason:
+          type: string
+          title: reason
+          description: 'What is missing: "price", "fx_rate" or "index_reading".'
+        index:
+          type: string
+          title: index
+          description: |-
+            The period index of a missing "index_reading", "cpi" or
+             "reference_rate"; empty for any other reason, or when it isn't known.
+        month:
+          type: string
+          title: month
+          description: |-
+            The month of that index whose reading is missing, YYYY-MM; empty with
+             index.
+        loading:
+          type: boolean
+          title: loading
+          description: |-
+            Whether the connector the reading comes from is still loading its
+             history, so it is on its way: nothing is wrong yet.
+      title: MissingInput
+      additionalProperties: false
+      description: MissingInput is an input a holding can't be valued without.
     openfief.views.v1.MissingPrices:
       type: object
       properties:
@@ -3058,6 +3101,15 @@ components:
           type: boolean
           title: running
           description: A revaluation is in progress.
+        missingInputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/openfief.views.v1.MissingInput'
+          title: missing_inputs
+          description: |-
+            Why the valuations stop at valued_through, when an input is missing:
+             the holdings without a value on the day after it, in instrument order.
+             Empty when nothing is missing.
       title: ValuationStatus
       additionalProperties: false
       description: ValuationStatus says how current an account's stored valuations are.

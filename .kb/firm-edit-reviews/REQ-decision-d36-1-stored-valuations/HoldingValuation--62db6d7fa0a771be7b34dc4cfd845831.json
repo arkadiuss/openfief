@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-1-stored-valuations",
+  "sourceFile": "internal/valuation/revaluation.go",
+  "symbol": "HoldingValuation",
+  "verdict": "keeps",
+  "note": "Valuations are still stored; a row without a value also names the reading it lacks.",
+  "statementHash": "sha256:5615eb1c5630b4b49e15193a5c1a8afbb612857b17342efa114f22e309c3d0bf",
+  "codeHash": "sha256:2cdfe5ebd8b6ce4f73e631d8cbced6b2991a35a393711608a1637ea0a158c041",
+  "startLine": 95,
+  "endLine": 127,
+  "recordedAt": "2026-12-29T23:29:07.230Z"
+}

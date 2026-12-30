@@ -21,6 +21,7 @@ import (
 	modelsdomain "github.com/arkadiuss/openfief/internal/modelrouter"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
+	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
 	portfoliov1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/portfolio/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/portfolio/v1/portfoliov1connect"
@@ -76,7 +77,13 @@ func (l *callLog) RecordResult(_ context.Context, c *modelsapp.CallResult) error
 type noRaise struct{}
 
 func (noRaise) Raise(context.Context, string, string, string) error { return nil }
-func (noRaise) Clear(context.Context, string, string) error         { return nil }
+
+func (noRaise) Standing(context.Context, string) ([]valuationapp.StandingItem, error) {
+	return nil, nil
+}
+
+func (noRaise) RaiseLoading(context.Context, string, string, string) error { return nil }
+func (noRaise) Clear(context.Context, string, string) error                { return nil }
 
 // maintainerRoute is the settings of a maintainer whose route is one model,
 // with the switch and the toggle as asked and the data tiers allowed to it.

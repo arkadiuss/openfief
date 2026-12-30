@@ -17,6 +17,7 @@ import (
 type fakeAttention struct {
 	only            string
 	raised, cleared []string
+	standing        []app.StandingItem
 }
 
 func (f *fakeAttention) Raise(_ context.Context, kind, subject, detail string) error {
@@ -24,6 +25,14 @@ func (f *fakeAttention) Raise(_ context.Context, kind, subject, detail string) e
 		f.raised = append(f.raised, kind+" "+subject+": "+detail)
 	}
 	return nil
+}
+
+func (f *fakeAttention) Standing(context.Context, string) ([]app.StandingItem, error) {
+	return f.standing, nil
+}
+
+func (f *fakeAttention) RaiseLoading(ctx context.Context, kind, subject, detail string) error {
+	return f.Raise(ctx, kind, subject, "loading: "+detail)
 }
 
 func (f *fakeAttention) Clear(_ context.Context, kind, subject string) error {

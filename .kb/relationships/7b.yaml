@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5273f393bbc2
+  - type: executable_for
+    from: SYM-m1-attention-app-items-test-teststanding
+    to: TEST-attention-app-standing
+    created_at: 2026-12-30T00:11:19.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99b1469534e2

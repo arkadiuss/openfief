@@ -55,6 +55,8 @@ type ValuationStatuses interface {
 	// through, zero when never valued, and whether a revaluation is pending
 	// or running.
 	Status(ctx context.Context, account ledger.AccountID) (valuationapp.ValuationStatus, error)
+	// Statuses returns those of every account that has one.
+	Statuses(ctx context.Context) ([]valuationapp.ValuationStatus, error)
 }
 
 // FXRates reads stored FX rates, each naming its base (D-20, D-180).

@@ -563,6 +563,11 @@ type fakeRead struct {
 	pricesOf func(isin string) ([]*viewsv1.InstrumentPrice, error)
 	// noMarketData leaves the market-data connectors out of ListPlugins.
 	noMarketData bool
+	// missing are the inputs the account's holdings lack after the day it
+	// is valued through.
+	missing []*viewsv1.MissingInput
+	// lotDates records the date of every ListLots call.
+	lotDates []string
 	// noAccounts makes ListAccounts list none, as on a fresh install.
 	noAccounts bool
 	// syncs are statuses ListSyncStatuses lists besides its own.
@@ -825,6 +830,7 @@ func (f *fakeRead) ListLots(_ context.Context, r *connect.Request[viewsv1.ListLo
 	if err := f.check(r.Header()); err != nil {
 		return nil, err
 	}
+	f.locked(func() { f.lotDates = append(f.lotDates, r.Msg.GetDate()) })
 	lots := []*viewsv1.Lot{
 		{Instrument: syntheticInstrument(), Opened: "2026-01-02", Quantity: "10", Cost: &viewsv1.Money{Amount: "2000.00", Currency: "EUR"}, Opening: true},
 	}
@@ -951,7 +957,7 @@ func (f *fakeRead) check(h http.Header) error {
 }
 
 func (f *fakeRead) status() *viewsv1.ValuationStatus {
-	return &viewsv1.ValuationStatus{AccountId: accountID, ValuedThrough: "2026-03-31", Pending: true}
+	return &viewsv1.ValuationStatus{AccountId: accountID, ValuedThrough: "2026-03-31", Pending: true, MissingInputs: f.missing}
 }
 
 // harness is the UI under test with its fakes behind real Connect

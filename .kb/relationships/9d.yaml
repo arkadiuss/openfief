@@ -1658,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b772afb8863e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getmonth
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:38:36.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355f0d596ec1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getmonth
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:38:36.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe65d580e98b

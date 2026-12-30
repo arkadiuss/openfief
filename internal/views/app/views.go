@@ -64,6 +64,7 @@ type Views struct {
 	starts      ChartStarts
 	bondTerms   BondTerms
 	quotes      *marketQuotes
+	catchUps    CatchUps
 }
 
 // New returns the queries over the given ports, with totals, valuations and
@@ -243,18 +244,13 @@ func (v *Views) ValuationTotals(ctx context.Context, from, to kernel.Date) ([]vi
 	return v.totals(ctx, accounts, from, to)
 }
 
-// ValuationStatus returns the date account is valued through and whether a
-// revaluation is pending or running (D-36).
+// ValuationStatus returns the date account is valued through, whether a
+// revaluation is pending or running (D-36), and what holds it back.
 func (v *Views) ValuationStatus(ctx context.Context, account ledger.AccountID) (valuationapp.ValuationStatus, error) {
 	if _, err := v.Account(ctx, account); err != nil {
 		return valuationapp.ValuationStatus{}, err
 	}
-	s, err := v.statuses.Status(ctx, account)
-	if err != nil {
-		return valuationapp.ValuationStatus{}, fmt.Errorf("loading valuation status: %w", err)
-	}
-	s.Account = account
-	return s, nil
+	return v.status(ctx, account)
 }
 
 // ValuationStatuses returns every account's valuation status, in account ID
@@ -264,16 +260,21 @@ func (v *Views) ValuationStatuses(ctx context.Context) ([]valuationapp.Valuation
 	if err != nil {
 		return nil, err
 	}
+	all, err := v.statuses.Statuses(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("loading valuation statuses: %w", err)
+	}
+	of := make(map[ledger.AccountID]valuationapp.ValuationStatus, len(all))
+	for _, s := range all {
+		of[s.Account] = s
+	}
 	out := make([]valuationapp.ValuationStatus, 0, len(accounts))
 	for i := range accounts {
-		s, err := v.statuses.Status(ctx, accounts[i].ID)
-		if err != nil {
-			return nil, fmt.Errorf("loading valuation status: %w", err)
-		}
+		s := of[accounts[i].ID]
 		s.Account = accounts[i].ID
 		out = append(out, s)
 	}
-	return out, nil
+	return out, v.markLoading(ctx, out)
 }
 
 // valued returns the holding valuations in vals that lack no input. Those

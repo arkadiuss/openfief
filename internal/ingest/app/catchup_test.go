@@ -13,6 +13,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/ingest/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // pauses replaces s's pause between the syncs of an instance that is
@@ -169,5 +170,103 @@ func TestSchedulerCatchUpStops(t *testing.T) {
 	}
 	if _, next := store.xtbState(); next.After(t0()) {
 		t.Errorf("next sync = %s, want it due at once", next)
+	}
+}
+
+// TestSchedulerCatchUpGivesWay checks that an instance that is catching up
+// ends its row when another is due that finds every worker busy, that the
+// one that waited goes first at the next tick, and that the first goes on
+// after it. With a free worker, or synced by hand, the row goes on.
+func TestSchedulerCatchUpGivesWay(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		workers int
+		byHand  bool
+		want    int
+	}{
+		{name: "the only worker", workers: 1, want: 1},
+		{name: "a free worker", workers: 2, want: 4},
+		{name: "by hand", workers: 1, byHand: true, want: 4},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			caller, store := &scriptedCaller{more: 3}, newMemStore()
+			s, c := scheduler(t, caller, store, "xtb-main")
+			s.Workers = tt.workers
+			pauses(s, func() {
+				// Another instance is installed and never synced.
+				s.Instances = listed{names: []string{"xtb-main", "nbp-main"}}
+				c.advance(time.Second)
+			})
+			if !tt.byHand {
+				tick(t, s)
+			} else if _, err := s.SyncNow(t.Context(), "xtb-main", 0); err != nil {
+				t.Fatalf("SyncNow: %v", err)
+			}
+			if n := len(caller.seen()); n != tt.want {
+				t.Fatalf("%d syncs in the row, want %d", n, tt.want)
+			}
+			if tt.want == 1 {
+				afterGivingWay(t, s, caller)
+			}
+		})
+	}
+}
+
+// afterGivingWay checks the next two ticks: the instance that waited syncs
+// from the beginning, then the first goes on from where it was.
+func afterGivingWay(t *testing.T, s *app.Scheduler, caller *scriptedCaller) {
+	t.Helper()
+	tick(t, s)
+	tick(t, s)
+	want := []string{`b-1 from ""`, `b-2 from ""`, `b-3 from "after-b-1"`}
+	if diff := cmp.Diff(want, batches(caller)[:3]); diff != "" {
+		t.Errorf("syncs (-want +got):\n%s", diff)
+	}
+}
+
+// oneUnplanned can't say what accounts the instance named fails is bound to, so no
+// sync of it can be planned.
+type oneUnplanned struct {
+	app.ConnectorBindings
+
+	fails string
+}
+
+func (b oneUnplanned) BoundAccounts(ctx context.Context, instance string) ([]ledger.AccountID, error) {
+	if instance == b.fails {
+		return nil, errStore
+	}
+	bound, err := b.ConnectorBindings.BoundAccounts(ctx, instance)
+	if err != nil {
+		return nil, fmt.Errorf("bindings: %w", err)
+	}
+	return bound, nil
+}
+
+// TestSchedulerUnplannedGivesWay checks that an instance whose syncs can't
+// be planned doesn't keep the others from the only worker, however long it
+// has been due, and that it syncs once they can be.
+func TestSchedulerUnplannedGivesWay(t *testing.T) {
+	t.Parallel()
+	caller, store := &scriptedCaller{}, newMemStore()
+	s, c := scheduler(t, caller, store, "a-broken", "xtb-main")
+	s.Workers = 1
+	works := s.Connectors.Bindings
+	s.Connectors.Bindings = oneUnplanned{ConnectorBindings: works, fails: "a-broken"}
+	for range 13 * 60 {
+		tick(t, s)
+		c.advance(time.Minute)
+	}
+	if n := len(caller.seen()); n != 3 {
+		t.Fatalf("%d syncs of the other instance in 13 hours, want 3", n)
+	}
+	s.Connectors.Bindings = works
+	c.advance(5 * time.Minute)
+	tick(t, s)
+	if calls := caller.seen(); len(calls) != 4 || calls[3].Instance != "a-broken" {
+		t.Errorf("syncs once it can be planned = %+v, want one more, of a-broken", calls)
 	}
 }

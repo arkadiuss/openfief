@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69b83a38890a
+  - type: implements
+    from: SYM-m1-valuation-index-readingmonth-iszero
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:21:52.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4ad37ac04c7
+  - type: covered_by
+    from: SYM-m1-valuation-index-readingmonth-iszero
+    to: TEST-valuation-revaluation
+    created_at: 2026-12-29T22:21:52.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24884e915d54

@@ -1896,3 +1896,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26f2e6b96041
+  - type: specified_by
+    from: REQ-valuation-gap-item-says-loading
+    to: SCEN-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:18:43.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b99fd4334b4
+  - type: executable_for
+    from: SYM-m1-ingest-postgres-catchingup-test-testcatchingup
+    to: TEST-ingest-postgres-catching-up
+    created_at: 2026-12-29T22:20:14.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-124beed4e46e
+  - type: specified_by
+    from: REQ-valuation-gap-item-says-loading
+    to: SCEN-core-fresh-install-catches-up
+    created_at: 2026-12-29T22:27:23.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd4132357713

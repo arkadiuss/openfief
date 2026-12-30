@@ -32,6 +32,8 @@
 </section>
 {{end}}
 
+{{with .Shortfall}}<p class="alert alert-warn" role="status">{{.}}</p>{{end}}
+
 {{with .Upload}}
 <section class="card notice" aria-labelledby="upload-result-title">
   <div class="state">{{template "kasztan" "seal"}}<div>
@@ -213,7 +215,7 @@
 
 {{define "account-lots"}}
 <section class="card" aria-labelledby="lots-title">
-  <h2 id="lots-title">Open lots on {{.Date}}</h2>
+  <h2 id="lots-title">Open lots {{with .Picked}}on {{.}}{{else}}today{{end}}</h2>
   {{if .BondLot}}<p class="muted">Delete a lot entered by mistake. The ledger keeps it as a superseded version, and entering it again brings it back.</p>{{end}}
   <div class="table"><table>
     <thead><tr><th scope="col">Instrument</th><th scope="col">Opened</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Cost</th><th scope="col">Origin</th>{{if $.BondLot}}<th scope="col">Correction</th>{{end}}</tr></thead>

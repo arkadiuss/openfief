@@ -13,7 +13,7 @@ import (
 // the name with its sleeve, wrapper and valuation pills, the four figure
 // cards with the time-weighted return since the charts' start and the day
 // it is valued through, and the six tabs, each a link that works without
-// JavaScript and an htmx swap, the holdings' open by default and an
+// JavaScript and an htmx swap and keeps only a date the reader picked, the holdings' open by default and an
 // unknown one falling back to them.
 func TestAccountFrame(t *testing.T) {
 	t.Parallel()
@@ -27,9 +27,11 @@ func TestAccountFrame(t *testing.T) {
 		`aria-current="page">Holdings</a>`, `id="holdings-title"`,
 	)
 	for _, tab := range accountTabs() {
-		wantBody(t, rec, `href="/accounts/acc-synthetic-1?date=2026-03-31&amp;tab=`+tab.Key+`"`,
-			`hx-get="/accounts/acc-synthetic-1/tab?date=2026-03-31&amp;tab=`+tab.Key+`"`, ">"+tab.Label+"</a>")
+		wantBody(t, rec, `href="/accounts/acc-synthetic-1?tab=`+tab.Key+`"`,
+			`hx-get="/accounts/acc-synthetic-1/tab?tab=`+tab.Key+`"`, ">"+tab.Label+"</a>")
 	}
+	rec = h.serve(t, withSession(request(http.MethodGet, "/accounts/"+accountID+"?date=2026-03-30", ""), readSession))
+	wantBody(t, rec, `href="/accounts/acc-synthetic-1?date=2026-03-30&amp;tab=lots"`, `<input type="hidden" name="date" value="2026-03-30">`)
 	rec = h.serve(t, withSession(request(http.MethodGet, "/accounts/"+accountID+"?tab=nonsense", ""), readSession))
 	wantBody(t, rec, `aria-current="page">Holdings</a>`)
 }

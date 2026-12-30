@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/scheduler.go",
   "symbol": "Scheduler",
   "verdict": "keeps",
-  "note": "Schedules, retries and batches stay the core's; it may now start the next sync at once.",
+  "note": "The core still schedules and retries every sync itself; the new field only says when it tries an instance again whose sync it could not plan.",
   "statementHash": "sha256:6c5fe7cf1125cfae0e12ffd7410cc19cb4ba86ee68df3a8440640750320f0c9e",
-  "codeHash": "sha256:dcd84985ebe720a1ba124777319e551e7f0ad46390b7d04459860135679b0968",
-  "startLine": 139,
-  "endLine": 178,
-  "recordedAt": "2026-12-29T19:49:55.158Z"
+  "codeHash": "sha256:4b021029e57c1104bacba6e51fa3fb85cfd8deee92e7f75369befe604b4b8942",
+  "startLine": 140,
+  "endLine": 183,
+  "recordedAt": "2026-12-30T01:25:09.594Z"
 }

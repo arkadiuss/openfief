@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-gap-attention-item",
+  "sourceFile": "cmd/core/valuationattention.go",
+  "symbol": "revaluationClient",
+  "verdict": "keeps",
+  "note": "Every gap still raises the item. While the source loads its history the item only says so, and it changes to stopped if the gap stays.",
+  "statementHash": "sha256:b0fc9aa9dcbe2ca90550dac88416889f3b3c6224ee6b87b7226af78b7f9560cb",
+  "codeHash": "sha256:5813ee765293169f84408c8f156d00b44dedf3524ef6351db185b94c8564094f",
+  "startLine": 24,
+  "endLine": 42,
+  "recordedAt": "2026-12-29T23:29:35.145Z"
+}

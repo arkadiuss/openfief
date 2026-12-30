@@ -1868,3 +1868,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a69223b935a
+  - type: implements
+    from: SYM-m1-valuation-app-gaps-catchups
+    to: REQ-valuation-gap-item-says-loading
+    created_at: 2026-12-29T22:19:07.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fb2ebbfa35
+  - type: covered_by
+    from: SYM-m1-valuation-app-gaps-catchups
+    to: TEST-valuation-app-series
+    created_at: 2026-12-29T22:19:07.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2bb5f4079dc
+  - type: executable_for
+    from: SYM-m1-cmd-core-catchup-test-testdeletedlotscleartheirgap
+    to: TEST-core-deleted-lots-clear-gap
+    created_at: 2026-12-30T00:11:28.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bb1a57be206

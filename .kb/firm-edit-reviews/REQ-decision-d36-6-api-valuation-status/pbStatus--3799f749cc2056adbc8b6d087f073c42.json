@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-6-api-valuation-status",
+  "sourceFile": "internal/views/connectapi/convert.go",
+  "symbol": "pbStatus",
+  "verdict": "keeps",
+  "note": "The date, pending and running are answered as before; what is missing is added.",
+  "statementHash": "sha256:adf7d4133f4f73236d28ca080e989f7a97d3f2bb376e3e76fc9f46403da02894",
+  "codeHash": "sha256:a1b46faf6a11437f88e4ea8516395875505236c60031fb72673e283bb7be6d8e",
+  "startLine": 248,
+  "endLine": 259,
+  "recordedAt": "2026-12-29T23:29:17.891Z"
+}

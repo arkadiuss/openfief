@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"slices"
 	"sync"
 	"time"
@@ -173,6 +174,10 @@ type Scheduler struct {
 
 	mu      sync.Mutex
 	running map[string]bool
+	// replan is when Tick may try each instance again whose last sync
+	// couldn't be planned, which leaves no attempt and no next sync in the
+	// store.
+	replan  map[string]time.Time
 	stopped bool
 	wg      sync.WaitGroup
 }
@@ -197,8 +202,8 @@ func (s *Scheduler) Run(ctx context.Context, ticks <-chan time.Time) {
 
 // Tick starts, in the background, a sync of every listed instance that is
 // due and not syncing in this process, while fewer than Workers syncs run;
-// a due instance that finds every worker busy waits for a later tick, in
-// the order the instances are listed. Wait waits for them.
+// a due instance that finds every worker busy waits for a later tick, the
+// one due longest first. Wait waits for them.
 func (s *Scheduler) Tick(ctx context.Context) error {
 	names, err := s.Instances.ConnectorInstances(ctx)
 	if err != nil {
@@ -208,18 +213,13 @@ func (s *Scheduler) Tick(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("loading sync states: %w", err)
 	}
-	next := make(map[string]time.Time, len(states))
-	for _, st := range states {
-		next[st.Instance] = st.NextSync
-	}
-	now := s.Now()
-	for _, name := range names {
-		if now.Before(next[name]) || !s.begin(name, s.workers()) {
+	for _, name := range s.due(names, states) {
+		if !s.begin(name, s.workers()) {
 			continue
 		}
 		s.wg.Go(func() {
 			defer s.end(name)
-			if _, err := s.attempt(ctx, name, 0); err != nil && !errors.Is(err, ErrSyncRunning) {
+			if _, err := s.attempt(ctx, name, 0, s.awaited); err != nil && !errors.Is(err, ErrSyncRunning) {
 				s.logger().Warn("connector sync failed", "instance", name, "error", LogSafe(err))
 			}
 		})
@@ -240,7 +240,7 @@ func (s *Scheduler) SyncNow(ctx context.Context, instance string, mode ingest.Mo
 		return SyncResult{}, fmt.Errorf("%w: %s", ErrSyncRunning, instance)
 	}
 	defer s.end(instance)
-	return s.attempt(ctx, instance, mode)
+	return s.attempt(ctx, instance, mode, nil)
 }
 
 // Retry starts one sync of instance at once, in the modes its accounts call
@@ -270,11 +270,58 @@ func (s *Scheduler) Retry(ctx context.Context, instance string) error {
 	}
 	s.wg.Go(func() {
 		defer s.end(instance)
-		if _, err := s.catchUp(bg, instance, 0, run); err != nil {
+		if _, err := s.catchUp(bg, instance, 0, run, s.awaited); err != nil {
 			s.logger().Warn("connector sync the owner retried failed", "instance", instance, "error", LogSafe(err))
 		}
 	})
 	return nil
+}
+
+// replanAfter is how long an instance whose sync couldn't be planned waits, so
+// that it doesn't go first at every tick and keep the others from the only
+// worker.
+const replanAfter = 5 * time.Minute
+
+// due returns those of names that are due now, the one due longest first
+// and otherwise in their order; one without a state is due since ever, and
+// one whose sync couldn't be planned not before its next try (replan).
+func (s *Scheduler) due(names []string, states []SyncState) []string {
+	now := s.Now()
+	next := make(map[string]time.Time, len(states))
+	for _, st := range states {
+		next[st.Instance] = st.NextSync
+	}
+	s.mu.Lock()
+	for name, at := range s.replan {
+		if at.After(next[name]) {
+			next[name] = at
+		}
+	}
+	s.mu.Unlock()
+	out := slices.DeleteFunc(slices.Clone(names), func(n string) bool { return now.Before(next[n]) })
+	slices.SortStableFunc(out, func(a, b string) int { return next[a].Compare(next[b]) })
+	return out
+}
+
+// awaited reports whether another instance is due that finds every worker
+// busy, so an instance that is catching up ends its row and stays due. What
+// can't be read says no.
+func (s *Scheduler) awaited(ctx context.Context) bool {
+	s.mu.Lock()
+	running := maps.Clone(s.running)
+	s.mu.Unlock()
+	if len(running) < s.workers() {
+		return false
+	}
+	names, err := s.Instances.ConnectorInstances(ctx)
+	if err != nil {
+		return false
+	}
+	states, err := s.Store.SyncStates(ctx)
+	if err != nil {
+		return false
+	}
+	return slices.ContainsFunc(s.due(names, states), func(n string) bool { return !running[n] })
 }
 
 // workers is how many syncs Tick runs at once (D-189).
@@ -300,6 +347,21 @@ func (s *Scheduler) end(instance string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	delete(s.running, instance)
+}
+
+// planned records whether instance's sync could be planned: one that couldn't
+// is tried again after replanAfter.
+func (s *Scheduler) planned(instance string, ok bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if ok {
+		delete(s.replan, instance)
+		return
+	}
+	if s.replan == nil {
+		s.replan = map[string]time.Time{}
+	}
+	s.replan[instance] = s.Now().Add(replanAfter)
 }
 
 // stop keeps an instance that is catching up from starting another sync.
@@ -338,11 +400,15 @@ func pause(ctx context.Context, d time.Duration) {
 // one's result. Each attempt is a sync of its own, with its own claim, plan
 // and batches, so a bond lot deletion can run between two; when it, or
 // another core, then holds the claim, catchUp stops, and since the instance
-// is still due, a later tick goes on. A failed attempt ends it too and is
-// retried after its backoff, like any other.
-func (s *Scheduler) catchUp(ctx context.Context, instance string, mode ingest.Mode, run func() (SyncResult, error)) (SyncResult, error) {
+// is still due, a later tick goes on. So it does when awaited, unless nil,
+// says that another instance waits for the worker. A failed attempt ends it
+// too and is retried after its backoff, like any other.
+func (s *Scheduler) catchUp(ctx context.Context, instance string, mode ingest.Mode, run func() (SyncResult, error), awaited func(context.Context) bool) (SyncResult, error) {
 	res, err := run()
 	for n := 2; err == nil && res.CatchingUp && n <= maxSyncsInARow && s.goesOn(ctx); n++ {
+		if awaited != nil && awaited(ctx) {
+			return res, nil
+		}
 		next, claimErr := s.prepare(ctx, instance, mode, n == maxSyncsInARow)
 		if errors.Is(claimErr, ErrSyncRunning) {
 			return res, nil
@@ -364,18 +430,19 @@ func (s *Scheduler) catchUp(ctx context.Context, instance string, mode ingest.Mo
 // lot and booking its coupons (D-154). When an opening batch is followed
 // by a transactions batch, both ask from the watermark the instance had
 // before them, so the seeded accounts miss none of their transactions.
-func (s *Scheduler) attempt(ctx context.Context, instance string, mode ingest.Mode) (SyncResult, error) {
+func (s *Scheduler) attempt(ctx context.Context, instance string, mode ingest.Mode, awaited func(context.Context) bool) (SyncResult, error) {
 	run, err := s.prepare(ctx, instance, mode, false)
 	if err != nil {
 		return SyncResult{}, err
 	}
-	return s.catchUp(ctx, instance, mode, run)
+	return s.catchUp(ctx, instance, mode, run, awaited)
 }
 
 // prepare claims instance for an attempt and plans the attempt under the
 // claim (D-154), and returns what runs the attempt's batches; a claim
 // another attempt or a bond lot deletion holds fails with ErrSyncRunning
-// before anything runs, and a plan that fails releases the claim. last says
+// before anything runs, and a plan that fails releases the claim and is tried
+// again after replanAfter. last says
 // no other attempt follows at once, whatever the connector has left.
 func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mode, last bool) (func() (SyncResult, error), error) {
 	now := s.Now()
@@ -388,6 +455,7 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 	if err == nil {
 		err = s.ownWatermark(ctx, instance, &claim, plan.watermarkOrigin)
 	}
+	s.planned(instance, err == nil)
 	if err != nil {
 		err = fmt.Errorf("planning a sync of %s: %w", instance, err)
 		if rerr := s.Store.ReleaseSync(context.WithoutCancel(ctx), instance, until); rerr != nil {

@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4ee6f003815
+  - type: executable_for
+    from: SYM-m1-views-ui-shortfall-test-testlotstabshowstoday
+    to: TEST-ui-account-shortfall
+    created_at: 2026-12-29T22:25:43.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21e7c361bd1a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-descriptor
+    to: REQ-valuation-status-missing-inputs
+    created_at: 2026-12-29T22:37:40.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c698a7fdf290
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-descriptor
+    to: TEST-valuation-postgres-queue
+    created_at: 2026-12-29T22:37:40.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8491627c91

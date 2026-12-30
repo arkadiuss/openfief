@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-time-chart-start-owner-chosen",
+  "sourceFile": "internal/views/ui/chartstart.go",
+  "symbol": "chartStartView",
+  "verdict": "keeps",
+  "note": "The owner chooses the start as before; only whether links keep a date changed.",
+  "statementHash": "sha256:f99def3ff0ed4e6933e67d8d569128f48ceb6678583b4001adea422a22253e4d",
+  "codeHash": "sha256:4800816fda2a5787e634ff74f05236223dc6ba410846083c6fbcdbc4613d7079",
+  "startLine": 28,
+  "endLine": 49,
+  "recordedAt": "2026-12-29T23:29:32.953Z"
+}

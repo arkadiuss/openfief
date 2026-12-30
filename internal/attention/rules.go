@@ -25,7 +25,8 @@ type Step struct {
 //   - Found with no item, or with a resolved item whose condition had
 //     cleared: the item is raised or reopened.
 //   - Found with an open or acknowledged item and another detail: it is
-//     open again with the new detail, so the owner sees what changed. An
+//     open again with the new detail, so the owner sees what changed; whether
+//     data is still loading counts as part of the detail. An
 //     acknowledged item of a condition with a count (Condition.Count) opens
 //     again only for a larger one, and otherwise keeps the detail the owner
 //     acknowledged.
@@ -41,22 +42,22 @@ func Observe(it *Item, cond *Condition, present bool, at time.Time) (Change, boo
 	switch cur.State {
 	case StateOpen, StateAcknowledged:
 		if !present {
-			return it.next(StateResolved, ReasonCleared, cur.Detail, at), true
+			return it.next(StateResolved, ReasonCleared, at), true
 		}
 		if cond.alreadyIn(cur) {
 			return Change{}, false
 		}
-		return it.next(StateOpen, ReasonChanged, cond.Detail, at), true
+		return it.opened(ReasonChanged, cond, at), true
 	case StateResolved:
-		if !present || (cur.Reason == ReasonResolved && cond.Detail == cur.Detail) {
+		if !present || (cur.Reason == ReasonResolved && cond.says(cur)) {
 			return Change{}, false
 		}
-		return it.next(StateOpen, ReasonReopened, cond.Detail, at), true
+		return it.opened(ReasonReopened, cond, at), true
 	}
 	if !present {
 		return Change{}, false
 	}
-	return it.next(StateOpen, ReasonRaised, cond.Detail, at), true
+	return it.opened(ReasonRaised, cond, at), true
 }
 
 // Reconcile returns the steps that bring items, every stored item of kind,
@@ -145,7 +146,7 @@ func Acknowledge(it *Item, at time.Time) (Change, bool, error) {
 	cur := it.Current()
 	switch cur.State {
 	case StateOpen:
-		return it.next(StateAcknowledged, ReasonAcknowledged, cur.Detail, at), true, nil
+		return it.next(StateAcknowledged, ReasonAcknowledged, at), true, nil
 	case StateAcknowledged:
 		return Change{}, false, nil
 	case StateResolved:
@@ -164,7 +165,7 @@ func Resolve(it *Item, at time.Time) (Change, bool, error) {
 	cur := it.Current()
 	switch cur.State {
 	case StateOpen, StateAcknowledged:
-		return it.next(StateResolved, ReasonResolved, cur.Detail, at), true, nil
+		return it.next(StateResolved, ReasonResolved, at), true, nil
 	case StateResolved:
 		return Change{}, false, nil
 	}

@@ -145,7 +145,7 @@ func CPIYears(due []DueCoupon) ([]int, bool) {
 func BookCoupons(due []DueCoupon, readings []valuation.IndexReading) (ingest.Mapping, error) {
 	return bookPayouts(due, func(c *DueCoupon) payout {
 		t, err := bookCoupon(c, readings)
-		return payout{tx: t, err: err, setting: c.Payout, ref: couponRef(c), waiting: "its period's index reading is not published yet"}
+		return payout{tx: t, err: err, setting: c.Payout, ref: couponRef(c), waiting: "its period's index reading has not arrived yet: it is still loading or not published"}
 	})
 }
 

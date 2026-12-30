@@ -61,6 +61,43 @@ type IndexReading struct {
 	Source string
 }
 
+// ReadingMonth names one reading of a period index: the index and the month
+// it is keyed by. The zero value names none.
+type ReadingMonth struct {
+	Kind  IndexKind
+	Year  int
+	Month time.Month
+}
+
+// IsZero reports whether r names no reading.
+func (r ReadingMonth) IsZero() bool { return r == ReadingMonth{} }
+
+// String returns the index's name and the month, such as "cpi 2023-07".
+func (r ReadingMonth) String() string {
+	return fmt.Sprintf("%s %04d-%02d", r.Kind, r.Year, int(r.Month))
+}
+
+// periodReading returns the reading that sets the rate of a bond's interest
+// period starting on start: the CPI of pl.CPIMonth for an inflation-indexed
+// bond, otherwise the reference rate of the month the period starts in.
+func periodReading(indexation pl.Indexation, start kernel.Date) ReadingMonth {
+	if indexation == pl.Inflation {
+		year, month := pl.CPIMonth(start)
+		return ReadingMonth{Kind: CPI, Year: year, Month: month}
+	}
+	return ReadingMonth{Kind: ReferenceRate, Year: start.Year(), Month: start.Month()}
+}
+
+// lackedReading returns the reading e reports as missing, or none for a
+// bond type e's series doesn't name.
+func lackedReading(e *pl.MissingIndexError) ReadingMonth {
+	st, err := e.Series.Type.Structure()
+	if err != nil {
+		return ReadingMonth{}
+	}
+	return periodReading(st.Indexation, e.Start)
+}
+
 // LotIndices returns the period index readings a lot of series s bought on
 // purchased needs to be valued on on: one for each interest period after the
 // first that has started by on, picked from readings. An inflation-indexed
@@ -85,22 +122,17 @@ func LotIndices(s pl.Series, purchased, on kernel.Date, readings []IndexReading)
 		if start.After(on) {
 			break
 		}
-		kind, year, month := ReferenceRate, start.Year(), start.Month()
-		if st.Indexation == pl.Inflation {
-			kind = CPI
-			year, month = pl.CPIMonth(start)
-		}
-		if r, ok := findReading(readings, kind, year, month); ok {
+		if r, ok := findReading(readings, periodReading(st.Indexation, start)); ok {
 			idx[n] = r.Value
 		}
 	}
 	return idx, nil
 }
 
-// findReading returns the reading of kind for year and month in readings.
-func findReading(readings []IndexReading, kind IndexKind, year int, month time.Month) (IndexReading, bool) {
+// findReading returns the reading m names in readings.
+func findReading(readings []IndexReading, m ReadingMonth) (IndexReading, bool) {
 	for _, r := range readings {
-		if r.Kind == kind && r.Year == year && r.Month == month {
+		if r.Kind == m.Kind && r.Year == m.Year && r.Month == m.Month {
 			return r, true
 		}
 	}

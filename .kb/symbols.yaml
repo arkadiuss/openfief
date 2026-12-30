@@ -122643,19 +122643,6 @@ symbols:
         target: TEST-valuation-app-series
       - type: implements
         target: REQ-valuation-gap-item-per-account
-  - id: SYM-valuation-app-input-cache-read
-    title: inputCache.read
-    sourceFile: internal/valuation/app/gaps.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-01T09:06:17.971Z
-    relationships:
-      - type: covered_by
-        target: TEST-valuation-app-series
-      - type: implements
-        target: REQ-valuation-gap-item-per-account
   - id: SYM-valuation-app-needed-series
     title: NeededSeries
     sourceFile: internal/valuation/app/gaps.go
@@ -391834,3 +391821,1681 @@ symbols:
         target: TEST-ingest-connectrpc-client
       - type: implements
         target: REQ-ingest-catch-up-at-once
+  - id: SYM-m1-ingest-postgres-store-store-catchingup
+    title: Store.CatchingUp
+    status: active
+    sourceFile: internal/ingest/postgres/store.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-postgres-catching-up
+      - type: implements
+        target: REQ-ingest-catching-up-state
+  - id: SYM-m1-valuation-app-gaps-catchups
+    title: CatchUps
+    status: active
+    sourceFile: internal/valuation/app/gaps.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-series
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-valuation-app-gaps-revaluer-withcatchups
+    title: Revaluer.WithCatchUps
+    status: active
+    sourceFile: internal/valuation/app/gaps.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-series
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-valuation-app-gaps-revaluer-markloading
+    title: Revaluer.markLoading
+    status: active
+    sourceFile: internal/valuation/app/gaps.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-series
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-ingest-postgres-catchingup-test-catchingupsteps
+    title: catchingUpSteps
+    status: active
+    sourceFile: internal/ingest/postgres/catchingup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-postgres-catching-up
+  - id: SYM-m1-ingest-postgres-catchingup-test-catchingupsteps-want
+    title: catchingUpSteps.want
+    status: active
+    sourceFile: internal/ingest/postgres/catchingup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-postgres-catching-up
+  - id: SYM-m1-ingest-postgres-catchingup-test-catchingupsteps-sync
+    title: catchingUpSteps.sync
+    status: active
+    sourceFile: internal/ingest/postgres/catchingup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-postgres-catching-up
+  - id: SYM-m1-ingest-postgres-catchingup-test-catchingupsteps-fail
+    title: catchingUpSteps.fail
+    status: active
+    sourceFile: internal/ingest/postgres/catchingup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-postgres-catching-up
+  - id: SYM-m1-ingest-postgres-catchingup-test-testcatchingup
+    title: TestCatchingUp
+    status: active
+    sourceFile: internal/ingest/postgres/catchingup_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-postgres-catching-up
+  - id: SYM-m1-valuation-app-series-test-catchingup
+    title: catchingUp
+    status: active
+    sourceFile: internal/valuation/app/series_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-series
+  - id: SYM-m1-valuation-app-series-test-catchingup-catchingup
+    title: catchingUp.CatchingUp
+    status: active
+    sourceFile: internal/valuation/app/series_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-series
+  - id: SYM-m1-attention-item-condition-says
+    title: Condition.says
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules-loading
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-attention-item-item-opened
+    title: Item.opened
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules-loading
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-attention-rules-test-testobserveloading
+    title: TestObserveLoading
+    status: active
+    sourceFile: internal/attention/rules_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-rules-loading
+  - id: SYM-m1-attention-postgres-store-test-teststorekeepsloading
+    title: TestStoreKeepsLoading
+    status: active
+    sourceFile: internal/attention/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the Inbox said that market data stopped arriving while the treasury-bonds instance was still catching up; D-94 and D-130 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:18:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-postgres-loading
+  - id: SYM-m1-valuation-index-readingmonth
+    title: ReadingMonth
+    status: active
+    sourceFile: internal/valuation/index.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-index-readingmonth-iszero
+    title: ReadingMonth.IsZero
+    status: active
+    sourceFile: internal/valuation/index.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-index-readingmonth-string
+    title: ReadingMonth.String
+    status: active
+    sourceFile: internal/valuation/index.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-index-periodreading
+    title: periodReading
+    status: active
+    sourceFile: internal/valuation/index.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-index-lackedreading
+    title: lackedReading
+    status: active
+    sourceFile: internal/valuation/index.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-app-status-missinginput
+    title: MissingInput
+    status: active
+    sourceFile: internal/valuation/app/status.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-postgres-rows-monthtext
+    title: monthText
+    status: active
+    sourceFile: internal/valuation/postgres/rows.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-store
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-postgres-codec-parsereading
+    title: parseReading
+    status: active
+    sourceFile: internal/valuation/postgres/codec.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-store
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-postgres-status-store-missinginputs
+    title: Store.missingInputs
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-valuation-postgres-status-decodemissing
+    title: decodeMissing
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-views-ui-shortfall-accountdata-shortfall
+    title: accountData.Shortfall
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-shortfall
+    title: shortfall
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-loadingindex
+    title: loadingIndex
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-awaited
+    title: awaited
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-lacks
+    title: lacks
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-instrumentname
+    title: instrumentName
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-lackof
+    title: lackOf
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-dayinwords
+    title: dayInWords
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-monthinwords
+    title: monthInWords
+    status: active
+    sourceFile: internal/views/ui/shortfall.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-test-lacking
+    title: lacking
+    status: active
+    sourceFile: internal/views/ui/shortfall_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-test-testshortfall
+    title: TestShortfall
+    status: active
+    sourceFile: internal/views/ui/shortfall_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-test-testaccountsayswhyitisbehind
+    title: TestAccountSaysWhyItIsBehind
+    status: active
+    sourceFile: internal/views/ui/shortfall_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-shortfall
+  - id: SYM-m1-views-ui-shortfall-test-testlotstabshowstoday
+    title: TestLotsTabShowsToday
+    status: active
+    sourceFile: internal/views/ui/shortfall_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-shortfall
+  - id: SYM-m1-valuation-postgres-queue-test-teststatusnamesmissinginputs
+    title: TestStatusNamesMissingInputs
+    status: active
+    sourceFile: internal/valuation/postgres/queue_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: the account page showed an old date and never said why; D-36 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:21:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-queue
+  - id: SYM-m1-views-ui-chartstart-chartstartview-defaultlink
+    title: chartStartView.DefaultLink
+    status: active
+    sourceFile: internal/views/ui/chartstart.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: lots bought after the valued-through date were invisible and couldn''t be deleted; D-100 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:26:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-lots-open-today
+  - id: SYM-m1-views-ui-chartstart-chartstartview-savedlink
+    title: chartStartView.SavedLink
+    status: active
+    sourceFile: internal/views/ui/chartstart.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: lots bought after the valued-through date were invisible and couldn''t be deleted; D-100 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:26:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-lots-open-today
+  - id: SYM-m1-views-ui-chartstart-chartstartview-link
+    title: chartStartView.link
+    status: active
+    sourceFile: internal/views/ui/chartstart.go
+    origin:
+      kind: agent
+      ref: 'The author''s report of 2026-12-29 on the first real deployment: lots bought after the valued-through date were invisible and couldn''t be deleted; D-100 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:26:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-shortfall
+      - type: implements
+        target: REQ-ui-lots-open-today
+  - id: SYM-m1-cmd-core-catchup-test-indexconnector
+    title: indexConnector
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-indexconnector-sync
+    title: indexConnector.Sync
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-flatcpi
+    title: flatCPI
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-flatcpi-cpi
+    title: flatCPI.CPI
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-flatrate
+    title: flatRate
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-flatrate-referencerates
+    title: flatRate.ReferenceRates
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-testfreshinstallcatchesup
+    title: TestFreshInstallCatchesUp
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-checkstatus
+    title: checkStatus
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-schedulerover
+    title: schedulerOver
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-addlots
+    title: addLots
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-revalued
+    title: revalued
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-gapitem
+    title: gapItem
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-checkgap
+    title: checkGap
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-valuationattention-catchups
+    title: catchUps
+    status: active
+    sourceFile: cmd/core/valuationattention.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fresh-install-catches-up
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-cmd-core-valuationattention-catchups-catchingup
+    title: catchUps.CatchingUp
+    status: active
+    sourceFile: cmd/core/valuationattention.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fresh-install-catches-up
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-cmd-core-valuationattention-valuationattention-raiseloading
+    title: valuationAttention.RaiseLoading
+    status: active
+    sourceFile: cmd/core/valuationattention.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fresh-install-catches-up
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-cmd-core-valuationattention-valuationattention-raise
+    title: valuationAttention.raise
+    status: active
+    sourceFile: cmd/core/valuationattention.go
+    origin:
+      kind: agent
+      ref: The author's report of 2026-12-29 on the first real deployment
+      recorded_at: 2026-12-29T22:27:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fresh-install-catches-up
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-views-app-loading-catchups
+    title: CatchUps
+    status: active
+    sourceFile: internal/views/app/loading.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-loading
+      - type: implements
+        target: REQ-views-missing-input-loading
+  - id: SYM-m1-views-app-loading-withcatchups
+    title: WithCatchUps
+    status: active
+    sourceFile: internal/views/app/loading.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-loading
+      - type: implements
+        target: REQ-views-missing-input-loading
+  - id: SYM-m1-views-app-loading-views-status
+    title: Views.status
+    status: active
+    sourceFile: internal/views/app/loading.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-loading
+      - type: implements
+        target: REQ-views-missing-input-loading
+  - id: SYM-m1-views-app-answer-loading-loadingitemtitle
+    title: loadingItemTitle
+    status: active
+    sourceFile: internal/views/app/answer/loading.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-answer-loading
+      - type: implements
+        target: REQ-ui-data-still-loading
+  - id: SYM-m1-views-app-answer-loading-loadingaccount
+    title: LoadingAccount
+    status: active
+    sourceFile: internal/views/app/answer/loading.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-answer-loading
+      - type: implements
+        target: REQ-ui-data-still-loading
+  - id: SYM-m1-views-app-answer-loading-loadingreading
+    title: LoadingReading
+    status: active
+    sourceFile: internal/views/app/answer/loading.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-answer-loading
+      - type: implements
+        target: REQ-ui-data-still-loading
+  - id: SYM-m1-views-app-loading-test-catchingup
+    title: catchingUp
+    status: active
+    sourceFile: internal/views/app/loading_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-loading
+  - id: SYM-m1-views-app-loading-test-catchingup-catchingup
+    title: catchingUp.CatchingUp
+    status: active
+    sourceFile: internal/views/app/loading_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-loading
+  - id: SYM-m1-views-app-loading-test-testvaluationstatusloading
+    title: TestValuationStatusLoading
+    status: active
+    sourceFile: internal/views/app/loading_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-loading
+  - id: SYM-m1-views-app-answer-loading-test-testloadingitem
+    title: TestLoadingItem
+    status: active
+    sourceFile: internal/views/app/answer/loading_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-answer-loading
+  - id: SYM-m1-valuation-gus-client-option
+    title: Option
+    status: active
+    sourceFile: internal/valuation/gus/client.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-gus-pace
+      - type: implements
+        target: REQ-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-client-withclock
+    title: WithClock
+    status: active
+    sourceFile: internal/valuation/gus/client.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-gus-pace
+      - type: implements
+        target: REQ-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-client-wait
+    title: wait
+    status: active
+    sourceFile: internal/valuation/gus/client.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-gus-pace
+      - type: implements
+        target: REQ-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-client-client-pace
+    title: Client.pace
+    status: active
+    sourceFile: internal/valuation/gus/client.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-gus-pace
+      - type: implements
+        target: REQ-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-pace-test-paceclock
+    title: paceClock
+    status: active
+    sourceFile: internal/valuation/gus/pace_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-pace-test-paceclock-now
+    title: paceClock.Now
+    status: active
+    sourceFile: internal/valuation/gus/pace_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-pace-test-paceclock-wait
+    title: paceClock.Wait
+    status: active
+    sourceFile: internal/valuation/gus/pace_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-pace-test-paceclock-roundtrip
+    title: paceClock.RoundTrip
+    status: active
+    sourceFile: internal/valuation/gus/pace_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-gus-pace
+  - id: SYM-m1-valuation-gus-pace-test-testclientpacesrequests
+    title: TestClientPacesRequests
+    status: active
+    sourceFile: internal/valuation/gus/pace_test.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-gus-pace
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-attentionitem-getloading
+    title: AttentionItem.GetLoading
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules-loading
+      - type: implements
+        target: REQ-valuation-gap-item-says-loading
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getloading
+    title: MissingInput.GetLoading
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-loading
+      - type: implements
+        target: REQ-views-missing-input-loading
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-valuationstatus-getmissinginputs
+    title: ValuationStatus.GetMissingInputs
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput
+    title: MissingInput
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-reset
+    title: MissingInput.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-string
+    title: MissingInput.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-protomessage
+    title: MissingInput.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-protoreflect
+    title: MissingInput.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-descriptor
+    title: MissingInput.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getinstrument
+    title: MissingInput.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getdate
+    title: MissingInput.GetDate
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getreason
+    title: MissingInput.GetReason
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getindex
+    title: MissingInput.GetIndex
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-read-service-pb-missinginput-getmonth
+    title: MissingInput.GetMonth
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: 'The author''s answer of 2026-12-29 about the first real deployment: data that wasn''t ready yet should be shown as such; D-36 and D-94 in docs/DESIGN.md'
+      recorded_at: 2026-12-29T22:31:59.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-queue
+      - type: implements
+        target: REQ-valuation-status-missing-inputs
+  - id: SYM-m1-views-app-answer-attention-titleof
+    title: titleOf
+    status: active
+    sourceFile: internal/views/app/answer/attention.go
+    origin:
+      kind: agent
+      ref: The author's answer of 2026-12-29 about the first real deployment
+      recorded_at: 2026-12-29T22:42:12.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-answer-loading
+      - type: implements
+        target: REQ-ui-data-still-loading
+  - id: SYM-m1-valuation-app-loadinggaps-loadingstore
+    title: LoadingStore
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-loadinggaps-loadinggaps
+    title: LoadingGaps
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-loadinggaps-newloadinggaps
+    title: NewLoadingGaps
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-loadinggaps-loadinggaps-check
+    title: LoadingGaps.Check
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-loadinggaps-loadinggaps-loading
+    title: LoadingGaps.loading
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-loadinggaps-gapofsubject
+    title: gapOfSubject
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-loadinggaps-test-loadingworld
+    title: loadingWorld
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-loading-gaps
+  - id: SYM-m1-valuation-app-loadinggaps-test-loadingworld-sourceof
+    title: loadingWorld.SourceOf
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-loading-gaps
+  - id: SYM-m1-valuation-app-loadinggaps-test-loadingworld-statuses
+    title: loadingWorld.Statuses
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-loading-gaps
+  - id: SYM-m1-valuation-app-loadinggaps-test-loadingworld-enqueue
+    title: loadingWorld.Enqueue
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-loading-gaps
+  - id: SYM-m1-valuation-app-loadinggaps-test-testloadinggaps
+    title: TestLoadingGaps
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-loading-gaps
+  - id: SYM-m1-cmd-core-catchup-test-testcatchupdies
+    title: TestCatchUpDies
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-catch-up-dies
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-cmd-core-catchup-test-freshinstall
+    title: freshInstall
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fresh-install-catches-up
+  - id: SYM-m1-ingest-app-scheduler-scheduler-awaited
+    title: Scheduler.awaited
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-gives-way
+  - id: SYM-m1-ingest-app-catchup-test-testschedulercatchupgivesway
+    title: TestSchedulerCatchUpGivesWay
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-aftergivingway
+    title: afterGivingWay
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-views-app-loading-views-markloading
+    title: Views.markLoading
+    status: active
+    sourceFile: internal/views/app/loading.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-29 of the change for the author's first real deployment; D-94, D-49 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-29T23:50:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-loading
+      - type: implements
+        target: REQ-views-missing-input-loading
+  - id: SYM-m1-valuation-app-gaps-standingitem
+    title: StandingItem
+    status: active
+    sourceFile: internal/valuation/app/gaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-series
+      - type: implements
+        target: REQ-valuation-gap-items-of-account-cleared
+  - id: SYM-m1-valuation-app-gaps-revaluer-cleargaps
+    title: Revaluer.clearGaps
+    status: active
+    sourceFile: internal/valuation/app/gaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-series
+      - type: implements
+        target: REQ-valuation-gap-items-of-account-cleared
+  - id: SYM-m1-cmd-core-valuationattention-valuationattention-standing
+    title: valuationAttention.Standing
+    status: active
+    sourceFile: cmd/core/valuationattention.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-deleted-lots-clear-gap
+      - type: implements
+        target: REQ-valuation-gap-items-of-account-cleared
+  - id: SYM-m1-attention-app-items-items-standing
+    title: Items.Standing
+    status: active
+    sourceFile: internal/attention/app/items.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-standing
+      - type: implements
+        target: REQ-valuation-gap-items-of-account-cleared
+  - id: SYM-m1-attention-app-items-test-teststanding
+    title: TestStanding
+    status: active
+    sourceFile: internal/attention/app/items_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-standing
+  - id: SYM-m1-cmd-core-catchup-test-testdeletedlotscleartheirgap
+    title: TestDeletedLotsClearTheirGap
+    status: active
+    sourceFile: cmd/core/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-deleted-lots-clear-gap
+  - id: SYM-m1-valuation-app-loadinggaps-loadinggaps-revalue
+    title: LoadingGaps.revalue
+    status: active
+    sourceFile: internal/valuation/app/loadinggaps.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-app-loading-gaps
+      - type: implements
+        target: REQ-valuation-loading-item-ends
+  - id: SYM-m1-valuation-app-exemptionclass-test-fakeattention-standing
+    title: fakeAttention.Standing
+    status: active
+    sourceFile: internal/valuation/app/exemptionclass_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-series
+  - id: SYM-m1-valuation-app-exemptionclass-test-fakeattention-raiseloading
+    title: fakeAttention.RaiseLoading
+    status: active
+    sourceFile: internal/valuation/app/exemptionclass_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-series
+  - id: SYM-m1-cmd-core-maintainer-test-noraise-standing
+    title: noRaise.Standing
+    status: active
+    sourceFile: cmd/core/maintainer_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-deleted-lots-clear-gap
+  - id: SYM-m1-cmd-core-maintainer-test-noraise-raiseloading
+    title: noRaise.RaiseLoading
+    status: active
+    sourceFile: cmd/core/maintainer_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-deleted-lots-clear-gap
+  - id: SYM-m1-cmd-core-valuationattention-test-fakeattentionitems-standing
+    title: fakeAttentionItems.Standing
+    status: active
+    sourceFile: cmd/core/valuationattention_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-94 and D-130 in docs/DESIGN.md
+      recorded_at: 2026-12-30T00:10:24.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-deleted-lots-clear-gap
+  - id: SYM-m1-views-app-fakes-test-fakestatuses-statuses
+    title: fakeStatuses.Statuses
+    status: active
+    sourceFile: internal/views/app/fakes_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app
+  - id: SYM-m1-views-app-performance-test-failingstatuses-statuses
+    title: failingStatuses.Statuses
+    status: active
+    sourceFile: internal/views/app/performance_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-performance
+  - id: SYM-m1-views-connectapi-fakes-test-fakestatuses-statuses
+    title: fakeStatuses.Statuses
+    status: active
+    sourceFile: internal/views/connectapi/fakes_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-connectapi-connect
+  - id: SYM-m1-ingest-app-scheduler-scheduler-due
+    title: Scheduler.due
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-catch-up-gives-way
+      - type: implements
+        target: REQ-ingest-unplanned-sync-waits
+  - id: SYM-m1-ingest-app-scheduler-scheduler-planned
+    title: Scheduler.planned
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-catch-up
+      - type: implements
+        target: REQ-ingest-unplanned-sync-waits
+  - id: SYM-m1-ingest-app-catchup-test-oneunplanned
+    title: oneUnplanned
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-oneunplanned-boundaccounts
+    title: oneUnplanned.BoundAccounts
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
+  - id: SYM-m1-ingest-app-catchup-test-testschedulerunplannedgivesway
+    title: TestSchedulerUnplannedGivesWay
+    status: active
+    sourceFile: internal/ingest/app/catchup_test.go
+    origin:
+      kind: agent
+      ref: The review of 2026-12-30 of the change for the author's first real deployment; D-49, D-94 and D-189 in docs/DESIGN.md
+      recorded_at: 2026-12-30T01:11:38.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-catch-up
