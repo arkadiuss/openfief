@@ -1917,3 +1917,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd4132357713
+  - type: executable_for
+    from: SYM-m1-views-ui-pluginstatus-test-testpluginstatusof
+    to: TEST-ui-plugin-status-words
+    created_at: 2026-12-30T11:22:42.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30f563f5cbf8

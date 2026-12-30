@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-95584bf994c3
+  - type: verified_by
+    from: SCEN-ui-plugin-status-words
+    to: TEST-ui-plugin-status-words
+    created_at: 2026-12-30T11:20:55.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57170bc3f6dc

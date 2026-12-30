@@ -67,7 +67,7 @@ Each row says what the plugin brings in a sentence, which accounts it feeds, its
 | *Not set up* | *No account uses it yet, so it has nothing to fill.* | *Create its account* |
 | *Stopped* | *Three syncs failed in a row since {day}: {reason}. Next try {time}.* | *Open it in the Inbox* |
 | *Off* | *Agents and models are off, so nothing calls it.* | *Open Settings: Models* |
-| *Waits for your approval* | *It runs once you approve what it asks for:* | the command `openfief plugin approve {name}` |
+| *Waits for your approval* | *It runs once what it asks for is approved. See what that is and approve it:* | the command `openfief plugin upgrade {instance} {image}` with the image it already names |
 
 Under the table: *Looking for another institution? The plugin catalog lists the connectors there are, each with its install command.* Wherever a page says a plugin is missing, it prints the install command and links to the catalog.
 

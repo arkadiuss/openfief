@@ -255,7 +255,9 @@ func (s *server) home(r *http.Request, sess session, date kernel.Date, accounts 
 		return "overview", homeErr
 	}
 	data.Status = statusLine{ValuedThrough: latestValued(statuses), Open: data.Open + sess.Inbox.Approvals.Open, More: sess.Inbox.Approvals.More, Uncounted: sess.Inbox.Approvals.Unknown, Failing: data.Failing}
-	data.Ask.Model = s.askHasModel(r, sess)
+	model := s.askModelFor(r, sess)
+	data.Ask.Model, data.Ask.Off = model == askModelOn, model == askModelOff
+	data.Ask.Owner = sess.Owner()
 	if data.Ask.Model && s.turnstile != nil {
 		data.Ask.TurnstileSiteKey = s.turnstile.cfg.SiteKey
 	}

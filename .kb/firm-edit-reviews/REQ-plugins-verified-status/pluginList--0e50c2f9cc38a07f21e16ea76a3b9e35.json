@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/plugins.go",
   "symbol": "pluginList",
   "verdict": "keeps",
-  "note": "Keeps: the list gained only the field that says that nobody can tell now whether prices are missing. The author allowed checked reviews on 2026-12-24.",
+  "note": "The page still shows whether each image is verified or only signed; the plugin's status next to it now reads as words.",
   "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
-  "codeHash": "sha256:d3a7c2b14c4f188397708f10737f4ff0bd5ffae2135e136b61931f3c46f11b87",
+  "codeHash": "sha256:a6379fc7a05139167755a3fc10d814c4fba048c866a714668228529001bc1988",
   "startLine": 16,
-  "endLine": 22,
-  "recordedAt": "2026-12-25T20:25:54.294Z"
+  "endLine": 24,
+  "recordedAt": "2026-12-30T11:52:40.841Z"
 }

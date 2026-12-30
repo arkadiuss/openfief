@@ -58,7 +58,7 @@ type featureInfo struct {
 func modelTiers() []tierRow {
 	return []tierRow{
 		{"T0", "Whole portfolio", "Your holdings, amounts, transactions and tax figures."},
-		{"TF", "One fief", "One fief's own lease, cash, positions and working orders. No fief exists yet."},
+		{"TF", "One fief", "One fief's own lease, cash, positions and working orders."},
 		{"T1", "A thesis", "A thesis's text and the instruments it names: the drafts you save from the Ask box (D-229) and the thesis it suggests."},
 		{"T2", "Public data", "Prices, filings, news and the instructions OpenFief writes: nothing of yours."},
 	}
@@ -463,7 +463,7 @@ func routeOf(role *roleInfo, set *modelsv1.GetModelSettingsResponse, facts *rout
 		row.Entries = append(row.Entries, e)
 	}
 	if len(refs) > 0 && !ready {
-		row.Warning = "No model of this route may receive " + strings.Join(role.Needs, " and ") + ", which this role sends: its requests are refused until you allow one below."
+		row.Warning = "No model of this route may receive " + strings.Join(role.Needs, " and ") + ", which this role sends: its requests are refused until you allow one under \"Which model may receive what\" above."
 	}
 	for ref := range facts.offered {
 		if !slices.Contains(refs, ref) {

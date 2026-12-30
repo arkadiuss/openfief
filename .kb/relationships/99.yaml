@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2928760306b2
+  - type: implements
+    from: SYM-m1-views-ui-pluginstatus-pluginstatus
+    to: REQ-ui-plugin-status-words
+    created_at: 2026-12-30T11:22:10.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be1c867b959c
+  - type: covered_by
+    from: SYM-m1-views-ui-pluginstatus-pluginstatus
+    to: TEST-ui-plugin-status-words
+    created_at: 2026-12-30T11:22:10.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaba363e1049

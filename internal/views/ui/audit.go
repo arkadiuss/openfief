@@ -207,7 +207,7 @@ func tradingActorWords(k identityv1.AuditActorKind) string {
 func outcomeWord(o identityv1.AuditOutcome) string {
 	switch o {
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_OK:
-		return "ok"
+		return toneOK
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_REFUSED:
 		return "refused"
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_FAILED:
@@ -223,11 +223,11 @@ func outcomeWord(o identityv1.AuditOutcome) string {
 func outcomeTone(o identityv1.AuditOutcome) string {
 	switch o {
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_OK:
-		return "ok"
+		return toneOK
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_REFUSED:
-		return "warn"
+		return toneWarn
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_FAILED:
-		return "danger"
+		return toneDanger
 	case identityv1.AuditOutcome_AUDIT_OUTCOME_SENT, identityv1.AuditOutcome_AUDIT_OUTCOME_UNSPECIFIED:
 	}
 	return toneNeutral

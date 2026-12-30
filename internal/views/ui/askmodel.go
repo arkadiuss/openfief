@@ -124,20 +124,35 @@ func askAvailable(ctx context.Context, c modelsv1connect.AskModelServiceClient, 
 	return resp.Msg.GetAvailable(), nil
 }
 
-// askHasModel reports whether the Ask box has a model for sess, so the box
-// can say where a question beyond its commands goes. It is false without a
-// model client and when the core can't say: the box then claims nothing it
-// can't keep.
-func (s *server) askHasModel(r *http.Request, sess session) bool {
+// askModelState is what the core says of the Ask box's model.
+type askModelState int
+
+const (
+	// askModelUnknown is without a model client, and when the core can't say: the box then
+	// claims nothing it can't keep.
+	askModelUnknown askModelState = iota
+	// askModelOff is when no model answers here (D-312).
+	askModelOff
+	// askModelOn is when a question beyond the box's commands goes to a model.
+	askModelOn
+)
+
+// askModelFor returns the state of the Ask box's model for sess, so the box can say where a
+// question beyond its commands goes, or that AI answers are off.
+func (s *server) askModelFor(r *http.Request, sess session) askModelState {
 	if s.askModel == nil {
-		return false
+		return askModelUnknown
 	}
 	ok, err := askAvailable(r.Context(), s.askModel, sess)
-	if err != nil {
+	switch {
+	case err != nil:
 		s.log.WarnContext(r.Context(), "ask model check failed", "code", connect.CodeOf(err).String())
-		return false
+		return askModelUnknown
+	case ok:
+		return askModelOn
+	default:
+		return askModelOff
 	}
-	return ok
 }
 
 // checked runs the Turnstile check, when the installation has one: the card that

@@ -195823,19 +195823,23 @@ symbols:
       - type: implements
         target: REQ-ui-turnstile-pass-skips-the-check
   - id: SYM-ask-model-askmodel-go-server-ask-has-model
-    title: server.askHasModel
+    title: server.askModelFor
     status: active
     sourceFile: internal/views/ui/askmodel.go
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: M2 brief (the Ask box's model, D-203) on the model router, 2026-11-13
-      recorded_at: 2026-11-13T18:26:19.742Z
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:28:05.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-ask-model-page
+      - type: covered_by
+        target: TEST-ui-ask-says-ai-off
       - type: implements
         target: REQ-ui-ask-model-fallback-as-before
+      - type: implements
+        target: REQ-ui-ask-says-ai-off
   - id: SYM-ask-model-askmodel-fakes-test-go-scripted-reply
     title: scriptedReply
     status: active
@@ -395725,3 +395729,152 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ingest-app-catch-up
+  - id: SYM-m1-views-ui-pluginstatus-pluginstatus
+    title: pluginStatus
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:30:31.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugin-status-words
+      - type: implements
+        target: REQ-ui-plugin-status-words
+  - id: SYM-m1-views-ui-pluginstatus-pluginstatusof
+    title: pluginStatusOf
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:30:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugin-status-words
+      - type: implements
+        target: REQ-ui-plugin-status-words
+  - id: SYM-m1-views-ui-pluginstatus-test-testpluginstatusof
+    title: TestPluginStatusOf
+    status: active
+    sourceFile: internal/views/ui/pluginstatus_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:30:31.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-plugin-status-words
+  - id: SYM-m1-views-ui-askoff-test-testaskboxsaysthataianswersareoff
+    title: TestAskBoxSaysThatAIAnswersAreOff
+    status: active
+    sourceFile: internal/views/ui/askoff_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:30:31.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-says-ai-off
+  - id: SYM-m1-ingest-kube-discovery-declaring
+    title: declaring
+    status: active
+    sourceFile: internal/ingest/kube/discovery.go
+    origin:
+      kind: agent
+      ref: Author decisions D-109 and D-112 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:21:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-kube
+      - type: implements
+        target: REQ-ingest-declared-while-starting
+  - id: SYM-m1-ingest-kube-discovery-test-testdeclarationswhileanotherimagestarts
+    title: TestDeclarationsWhileAnotherImageStarts
+    status: active
+    sourceFile: internal/ingest/kube/discovery_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-109 and D-112 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:21:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-kube
+  - id: SYM-m1-views-ui-pluginstatus-ownerstep
+    title: ownerStep
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:28:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugin-status-words
+      - type: implements
+        target: REQ-ui-plugin-status-words
+  - id: SYM-m1-views-ui-pluginstatus-ownerstep-command
+    title: ownerStep.command
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:28:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugin-status-words
+      - type: implements
+        target: REQ-ui-plugin-status-words
+  - id: SYM-m1-views-ui-pluginstatus-phasewords
+    title: phaseWords
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:28:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugin-status-words
+      - type: implements
+        target: REQ-ui-plugin-status-words
+  - id: SYM-m1-views-ui-pluginstatus-pluginphases
+    title: pluginPhases
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:28:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugin-status-words
+      - type: implements
+        target: REQ-ui-plugin-status-words
+  - id: SYM-m1-views-ui-askmodel-askmodelstate
+    title: askModelState
+    status: active
+    sourceFile: internal/views/ui/askmodel.go
+    origin:
+      kind: agent
+      ref: Author decisions D-310 and D-312 in docs/DESIGN.md, 2026-12-30
+      recorded_at: 2026-12-30T11:28:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-says-ai-off
+      - type: implements
+        target: REQ-ui-ask-says-ai-off

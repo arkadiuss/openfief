@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-plugin-trust-badges",
+  "sourceFile": "internal/views/ui/plugins.go",
+  "symbol": "badgeOf",
+  "verdict": "keeps",
+  "note": "The same four badges for the same signatures; only the names of their tones became constants.",
+  "statementHash": "sha256:4ec7bbffeff33a6bdb73897b33ef72480b9dde21bab0d323e576fe9dd0f24cbc",
+  "codeHash": "sha256:9b719c70807b139923693dcc864e6a954229a21a9e27e9bc41c9302064c0d97f",
+  "startLine": 99,
+  "endLine": 114,
+  "recordedAt": "2026-12-30T11:52:46.297Z"
+}

@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61dcf9231d17
+  - type: implements
+    from: SYM-ask-model-askmodel-go-server-ask-has-model
+    to: REQ-ui-ask-says-ai-off
+    created_at: 2026-12-30T11:29:40.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-687b75ef144b
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-server-ask-has-model
+    to: TEST-ui-ask-says-ai-off
+    created_at: 2026-12-30T11:29:40.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-927db57fb438
