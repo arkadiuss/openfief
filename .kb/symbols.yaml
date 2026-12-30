@@ -125328,42 +125328,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-xtb-opening
-  - id: SYM-demo-seed-loader-build
-    title: loaderBuild
-    sourceFile: cmd/demo-seed/build.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-01T17:20:38.359Z
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-unit
-      - type: implements
-        target: REQ-demo-reseeded-before-first-release
-  - id: SYM-demo-seed-build-digest
-    title: buildDigest
-    sourceFile: cmd/demo-seed/build.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-01T17:20:45.026Z
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-unit
-      - type: implements
-        target: REQ-demo-reseeded-before-first-release
-  - id: SYM-demo-seed-test-loader-build
-    title: TestLoaderBuild
-    sourceFile: cmd/demo-seed/build_test.go
-    status: active
-    origin:
-      kind: agent
-      recorded_at: 2026-11-01T17:20:51.493Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-unit
   - id: SYM-ingest-app-payout-ledger
     title: PayoutLedger
     sourceFile: internal/ingest/app/accounts.go
@@ -348814,85 +348778,6 @@ symbols:
         target: TEST-tooling-archtest-rules
       - type: implements
         target: REQ-tooling-archtest-test-broker
-  - id: SYM-m1-cmd-demo-seed-trading-tradingschema
-    title: tradingSchema
-    status: active
-    sourceFile: cmd/demo-seed/trading.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T01:02:43.109Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-trading
-      - type: implements
-        target: REQ-demo-reset-empties-agent-trading
-  - id: SYM-m1-cmd-demo-seed-trading-tradingschemas
-    title: tradingSchemas
-    status: active
-    sourceFile: cmd/demo-seed/trading.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T01:02:56.288Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-trading
-      - type: implements
-        target: REQ-demo-reset-empties-agent-trading
-  - id: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
-    title: tradingSchemasToMigrate
-    status: active
-    sourceFile: cmd/demo-seed/trading.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T06:20:43.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-trading
-      - type: implements
-        target: REQ-demo-reset-empties-agent-trading
-  - id: SYM-m1-cmd-demo-seed-trading-migratetrading
-    title: migrateTrading
-    status: active
-    sourceFile: cmd/demo-seed/trading.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T01:03:22.348Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-trading
-      - type: implements
-        target: REQ-demo-reset-empties-agent-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-testresetemptiestheagentstrading
-    title: TestResetEmptiesTheAgentsTrading
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T01:03:37.847Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-testthedocumentedwaytoemptyademo
-    title: TestTheDocumentedWayToEmptyADemo
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T01:03:50.631Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
   - id: SYM-m1-execution-app-simbroker-book-test-units
     title: units
     status: active
@@ -349217,75 +349102,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-simulated-account
-  - id: SYM-m1-cmd-demo-seed-trading-dropall
-    title: dropAll
-    status: active
-    sourceFile: cmd/demo-seed/trading.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T06:20:43.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-demo-seed-trading
-      - type: implements
-        target: REQ-demo-reset-empties-agent-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-beginload
-    title: beginLoad
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T06:20:43.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-testaresetthatbreaksoff
-    title: TestAResetThatBreaksOff
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T06:20:43.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-dropped
-    title: dropped
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233, D-260 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the reviews of the simulated broker and the wakes, 2026-12-25
-      recorded_at: 2026-12-25T07:42:24.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-testeveryschemaisresetorkept
-    title: TestEverySchemaIsResetOrKept
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233, D-260 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the reviews of the simulated broker and the wakes, 2026-12-25
-      recorded_at: 2026-12-25T07:42:24.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
-  - id: SYM-m1-cmd-demo-seed-trading-test-schemascreatedin
-    title: schemasCreatedIn
-    status: active
-    sourceFile: cmd/demo-seed/trading_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233, D-260 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the reviews of the simulated broker and the wakes, 2026-12-25
-      recorded_at: 2026-12-25T07:42:24.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-demo-seed-trading
   - id: SYM-m1-cmd-core-fiefwakes-fiefscope
     title: fiefScope
     status: active
@@ -397624,3 +397440,221 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-agent-layer
+  - id: SYM-m1-demo-guard-loadrequest
+    title: LoadRequest
+    status: active
+    sourceFile: internal/demo/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-dataset
+      - type: implements
+        target: REQ-demo-reseed-on-new-loader
+  - id: SYM-m1-cmd-demo-seed-coreschemas-coreschema
+    title: coreSchema
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-coreschemas
+    title: coreSchemas
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
+    title: coreSchemasToMigrate
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    title: dropAll
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-migratecore
+    title: migrateCore
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-demo-version-test-testtheversionnamesthedataset
+    title: TestTheVersionNamesTheDataset
+    status: active
+    sourceFile: internal/demo/version_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-version
+  - id: SYM-m1-demo-version-test-datasetof
+    title: datasetOf
+    status: active
+    sourceFile: internal/demo/version_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-version
+  - id: SYM-m1-cmd-core-demoyear-test-testtheversionnamestheagentsyear
+    title: TestTheVersionNamesTheAgentsYear
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-version
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-beginload
+    title: beginLoad
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-testresetemptiesthecoresschemas
+    title: TestResetEmptiesTheCoresSchemas
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-dropped
+    title: dropped
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-testeveryschemaisresetorkept
+    title: TestEverySchemaIsResetOrKept
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-schemascreatedin
+    title: schemasCreatedIn
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-testthedocumentedwaytoemptyademo
+    title: TestTheDocumentedWayToEmptyADemo
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-coreschemas-test-testaresetthatbreaksoff
+    title: TestAResetThatBreaksOff
+    status: active
+    sourceFile: cmd/demo-seed/coreschemas_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-load-test-testahistorystartsfromafreshload
+    title: TestAHistoryStartsFromAFreshLoad
+    status: active
+    sourceFile: cmd/demo-seed/load_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T14:36:18.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-history
+  - id: SYM-m1-cmd-demo-seed-main-test-testtheloadersversion
+    title: TestTheLoadersVersion
+    status: active
+    sourceFile: cmd/demo-seed/main_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-161 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-30T16:12:14.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-unit

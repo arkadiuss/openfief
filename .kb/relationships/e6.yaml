@@ -699,13 +699,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f09dbee0b39a
-  - type: covered_by
-    from: SYM-demo-seed-loader-build
-    to: TEST-demo-seed-unit
-    created_at: 2026-11-01T17:20:41.021Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-70ceea9dcd46
   - type: executable_for
     from: SYM-core-test-helper-delivery-items
     to: TEST-core-undeclared-deliveries
@@ -860,13 +853,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-04bd915375dd
-  - type: implements
-    from: SYM-demo-seed-loader-build
-    to: REQ-demo-reseeded-before-first-release
-    created_at: 2026-11-02T01:04:58.993Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d552886ba244
   - type: executable_for
     from: SYM-telemetry-test-test-parse-config-never-quotes-headers
     to: TEST-telemetry-config

@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f5c451689ce
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-testthedocumentedwaytoemptyademo
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:41:40.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f03d00f58d6e

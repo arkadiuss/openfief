@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-271e50ee1f20
+  - type: verified_by
+    from: SCEN-demo-reseed-on-new-loader
+    to: TEST-demo-version
+    created_at: 2026-12-30T14:36:45.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f164b3487298

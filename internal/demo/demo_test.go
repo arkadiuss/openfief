@@ -224,30 +224,44 @@ func TestCPIReadingsArePublishedGUSValues(t *testing.T) {
 
 func TestDecideLoad(t *testing.T) {
 	t.Parallel()
+	loaded := func(edit func(*demo.DatabaseState)) demo.DatabaseState {
+		st := demo.DatabaseState{Marked: true, Rows: 500, Version: "1"}
+		edit(&st)
+		return st
+	}
+	same := loaded(func(*demo.DatabaseState) {})
+	played := loaded(func(st *demo.DatabaseState) { st.HistoryComplete = true })
+	unnamed := loaded(func(st *demo.DatabaseState) { st.Version = "" })
+	theirs := demo.DatabaseState{Rows: 1}
 	tests := []struct {
 		name    string
 		state   demo.DatabaseState
-		reset   bool
-		loader  string
+		request demo.LoadRequest
 		want    demo.LoadAction
 		wantErr error
 	}{
-		{name: "empty database is loaded fresh", state: demo.DatabaseState{}, want: demo.LoadFresh},
-		{name: "empty database with reset is loaded fresh", state: demo.DatabaseState{}, reset: true, want: demo.LoadFresh},
-		{name: "demo database is loaded again", state: demo.DatabaseState{Marked: true, Rows: 500}, want: demo.LoadAgain},
-		{name: "demo database with reset is reset", state: demo.DatabaseState{Marked: true, Rows: 500}, reset: true, want: demo.ResetAndLoad},
-		{name: "demo database of the same loader is loaded again", state: demo.DatabaseState{Marked: true, Rows: 500, Loader: "build-1"}, loader: "build-1", want: demo.LoadAgain},
-		{name: "demo database of another loader is reseeded", state: demo.DatabaseState{Marked: true, Rows: 500, Loader: "build-1"}, loader: "build-2", want: demo.ResetAndLoad},
-		{name: "demo database of an unrecorded loader is reseeded", state: demo.DatabaseState{Marked: true, Rows: 500}, loader: "build-2", want: demo.ResetAndLoad},
-		{name: "a loader of unknown build never reseeds on its own", state: demo.DatabaseState{Marked: true, Rows: 500, Loader: "build-1"}, want: demo.LoadAgain},
-		{name: "unmarked database with data is refused by another loader", state: demo.DatabaseState{Rows: 1}, loader: "build-2", wantErr: demo.ErrNotDemoDatabase},
-		{name: "unmarked database with data is refused", state: demo.DatabaseState{Rows: 1}, wantErr: demo.ErrNotDemoDatabase},
-		{name: "unmarked database with data is refused even with reset", state: demo.DatabaseState{Rows: 1}, reset: true, wantErr: demo.ErrNotDemoDatabase},
+		{name: "an empty database", want: demo.LoadFresh},
+		{name: "an empty database with a reset", request: demo.LoadRequest{Reset: true}, want: demo.LoadFresh},
+		{name: "an empty database before a history", request: demo.LoadRequest{History: true}, want: demo.LoadFresh},
+		{name: "a demo of the same version", state: same, want: demo.LoadAgain},
+		{name: "a demo with a reset", state: same, request: demo.LoadRequest{Reset: true}, want: demo.ResetAndLoad},
+		{name: "a demo of another version", state: same, request: demo.LoadRequest{Version: "2"}, want: demo.ResetAndLoad},
+		{name: "a demo of another version with its history", state: played, request: demo.LoadRequest{Version: "2", History: true}, want: demo.ResetAndLoad},
+		{name: "a demo that names no version", state: unnamed, want: demo.ResetAndLoad},
+		{name: "a demo with its history", state: played, request: demo.LoadRequest{History: true}, want: demo.LoadAgain},
+		{name: "a demo without its history", state: same, request: demo.LoadRequest{History: true}, want: demo.ResetAndLoad},
+		{name: "someone's database", state: theirs, wantErr: demo.ErrNotDemoDatabase},
+		{name: "someone's database with a reset", state: theirs, request: demo.LoadRequest{Reset: true}, wantErr: demo.ErrNotDemoDatabase},
+		{name: "someone's database, another version", state: theirs, request: demo.LoadRequest{Version: "2"}, wantErr: demo.ErrNotDemoDatabase},
+		{name: "someone's database before a history", state: theirs, request: demo.LoadRequest{History: true}, wantErr: demo.ErrNotDemoDatabase},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			got, err := demo.DecideLoad(tt.state, tt.reset, tt.loader)
+			if tt.request.Version == "" {
+				tt.request.Version = "1"
+			}
+			got, err := demo.DecideLoad(tt.state, tt.request)
 			if !errors.Is(err, tt.wantErr) || got != tt.want {
 				t.Errorf("DecideLoad = %s, %v; want %s, %v", got, err, tt.want, tt.wantErr)
 			}

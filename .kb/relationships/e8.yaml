@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cceadf6da0af
+  - type: executable_for
+    from: SYM-m1-demo-version-test-testtheversionnamesthedataset
+    to: TEST-demo-version
+    created_at: 2026-12-30T14:39:09.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46dcbcb8fddc
