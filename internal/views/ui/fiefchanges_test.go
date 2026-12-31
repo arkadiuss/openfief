@@ -529,7 +529,7 @@ func TestAFiefWithHoldingsIsRevokedWithThePasskey(t *testing.T) {
 	if want := fiefsPath + "/" + activeFiefID + "?changed=revoked"; to != want {
 		t.Fatalf("revoking leads to %q, want %q", to, want)
 	}
-	wantSaid(t, h.ownersPage(t, to), "You revoked it. Nothing was sold.")
+	wantSaid(t, h.ownersPage(t, to), "You revoked it. Revoking sold nothing.")
 	// A signature counts once.
 	rec = h.serve(t, withSession(request(http.MethodPost, endActive+"/sign/finish", `{"ceremonyId":"`+revokeCeremony+`","credential":"{}"}`), ownerSession))
 	wantStatus(t, rec, http.StatusConflict)

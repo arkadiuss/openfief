@@ -315,7 +315,7 @@ func changedWordsOf(q url.Values, f *viewsv1.Fief) string {
 		}
 	case viewsv1.FiefState_FIEF_STATE_REVOKED:
 		if what == changedRevoked {
-			return "You revoked it. Nothing was sold."
+			return "You revoked it. Revoking sold nothing."
 		}
 	case viewsv1.FiefState_FIEF_STATE_UNSPECIFIED, viewsv1.FiefState_FIEF_STATE_APPROVED:
 	}

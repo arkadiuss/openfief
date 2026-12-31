@@ -1393,7 +1393,7 @@ async function fiefChanges(browser) {
   await page.unroute('**/sign/finish');
   await page.goto(base + '/fiefs/end/fief-active', { waitUntil: 'networkidle' });
   await Promise.all([page.waitForURL('**/fiefs/fief-active?changed=revoked'), button.click()]);
-  check((await said()).includes('You revoked it. Nothing was sold.') && await page.locator('[data-fief-unsure]').count() === 0, 'fief changes: the page of a revoked fief does not say that nothing was sold');
+  check((await said()).includes('You revoked it. Revoking sold nothing.') && await page.locator('[data-fief-unsure]').count() === 0, 'fief changes: the page of a revoked fief does not say that nothing was sold');
   check(await sideways(page) <= 0, 'fief changes: the page of a revoked fief scrolls sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-fief-revoked-now.png'), fullPage: true });
   await ctx.close();
