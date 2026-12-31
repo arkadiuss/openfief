@@ -1,6 +1,6 @@
 ---
 title: The Agents toggle stays off until agents run
-status: active
+status: closed
 origin:
   kind: agent
   ref: The security review's note on the Agents toggle, 2026-12-24

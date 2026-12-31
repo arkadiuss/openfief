@@ -1,7 +1,6 @@
-# What the demo machine runs with its agent on (deploy/demo/openfief-with-history: operator, egress proxy, core with its
+# What the demo machine runs (deploy/demo/openfief: operator, egress proxy, core with its
 # NetworkPolicy and the simulated broker, the demo-seed Job, which plays the agent's history, the core-from-traefik policy
-# and the plugin instances, the agent among them), with two changes only. The demo itself has the agent's layer off until it
-# is switched on, so this base goes back to ../../../../deploy/demo/openfief in the change that does that:
+# and the plugin instances, the agent among them), with two changes only:
 #   - the images are the ones `task e2e:images` built from this checkout and loaded into the cluster, so a pull
 #     request tests its own code; the tag replaces the demo's placeholder digest;
 #   - core-from-e2e-client.yaml admits the suite's client pod the way core-from-traefik admits Traefik.
@@ -22,7 +21,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../deploy/demo/openfief-with-history
+  - ../../../../deploy/demo/openfief
   - core-from-e2e-client.yaml
 # D-215: the proxy's NetworkPolicy also lets it reach the suite's egress fixture (../../egressallowed_test.go), its pods
 # on their port and nothing else, so criterion 16 is checked on an allowed connection. The suite adds the matching

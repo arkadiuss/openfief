@@ -174,7 +174,7 @@ func (a *fiefActivation) approved(ctx context.Context) ([]fiefs.ID, error) {
 // whyNoAgent is what a log may say of err, which kept a fief's agent from being let in.
 func whyNoAgent(err error) string {
 	return kernel.LogSafe(err, errAgentsSwitchOff, errAgentsToggleOff, errAgentsNotKnown, fiefsapp.ErrAgentReplaced, fiefsapp.ErrAgentNotInstalled, fiefsapp.ErrAgentUnknown,
-		fiefsapp.ErrKilled, fiefsapp.ErrApprovalLapsed, fiefsapp.ErrSignerGone, fiefsapp.ErrAgentsOff, fiefsapp.ErrBusy, context.DeadlineExceeded)
+		fiefsapp.ErrKilled, fiefsapp.ErrApprovalLapsed, fiefsapp.ErrSignerGone, fiefsapp.ErrAgentsNotEnforced, fiefsapp.ErrAgentsOff, fiefsapp.ErrBusy, context.DeadlineExceeded)
 }
 
 // strangers returns the approved and the active fiefs whose agent isn't the one the owner

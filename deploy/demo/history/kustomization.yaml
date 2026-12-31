@@ -1,6 +1,5 @@
-# The demo's agent and its history (D-300, docs/dev/demo.md#the-agents-layer): a kustomize Component that is NOT part of
-# the demo yet. ../openfief doesn't list it, so a deploy applies none of it. ../openfief-with-history is the demo with it
-# on, which `task demo:validate` builds, and says how to switch it on. It brings:
+# The demo's agent and its history (D-300, docs/dev/demo.md#the-agents-layer): a kustomize Component that
+# ../openfief includes. It brings:
 #   - the agent: the Plugin demo-agent and its grant (agent.yaml);
 #   - the demo-seed Job in two steps: the loader, `demo-seed --history`, as an init container, then `demo-history`, which
 #     waits for the agent to run and plays its year through the core's own code. Both are in the demo-seed image;

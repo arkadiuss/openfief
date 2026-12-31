@@ -5,7 +5,7 @@ description: What a fief is and how an AI agent invests inside one. What you sig
 
 OpenFief lets an AI [agent](glossary.md) invest a slice of your money without ever handing it your broker account. The agent gets a [fief](glossary.md): a budget for one investment idea, with limits you sign and can take back. Inside that budget it may propose trades. Everything that makes a trade real is done by OpenFief's own code: checking the limits, asking you, talking to the broker and keeping the books. No prompt can argue with code.
 
-This page follows one fief from the idea to a trade and shows where you stay in control. It describes the decided design, which is being built now; [what runs today](#what-runs-today) is at the end.
+This page follows one fief from the idea to a trade and shows where you stay in control. It describes the decided design, part of which runs, on a demo only; [what runs today](#what-runs-today) is at the end.
 
 ## Where a fief sits
 
@@ -160,8 +160,8 @@ stateDiagram-v2
 
 ## What runs today
 
-The tracker, milestone M0, is built and released as alphas. The control plane on this page is milestone M1 and is being built now. The fiefs' arithmetic, the budget ledger, the rules, the order gateway, the approvals and the wake scheduler exist and are tested, and the owner's pages show a fief's records. Nothing trades yet: no page creates a fief, and no agent runs.
+The tracker, milestone M0, is built and released as alphas. The control plane on this page is milestone M1 and is being built now. On a demo it runs from the proposal to the kill: you propose a fief and approve it with your passkey, its agent wakes and sends orders, the gateway checks each and places it at a simulated broker, and what fills is booked to the fief. The agent is a script, with no model, and trades made-up instruments (D-263, D-305).
 
-M1 ends with a scripted agent, with no model, trading made-up instruments on a simulated broker on the public demo (D-263, D-305). Reviews, conversations and wake settings follow it. Agents driven by a model come in M2, and the first small fief with real money in M3 (D-232). Nothing here is ready for real money, and none of it is investment advice.
+There is no connection to a real broker yet. Agents are off by default, and an ordinary install starts none, also with agents turned on in Settings: they need trading, which is off there and which the simulated broker refuses outside a demo. Conversations with an agent and wake settings aren't built. Agents driven by a model come in M2, and the first small fief with real money in M3 (D-232). Nothing here is ready for real money, and none of it is investment advice.
 
 For the details as built, read [Fiefs and execution](concepts/fiefs.md), [Wakes](concepts/wakes.md), the approvals in [Identity](concepts/identity.md#approvals) and [Draft theses](concepts/thesis.md). The decisions are in [section 4 of the design](DESIGN.md#4-control-plane-and-agents), and the [status page](/status/) shows which of them have code and tests behind them.

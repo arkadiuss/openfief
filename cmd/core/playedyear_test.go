@@ -85,9 +85,24 @@ func TestThePlayedYear(t *testing.T) {
 			noErr(t, "the sketch", sketched.play())
 			sameValues(t, pool, sketched)
 			leavesNothing(t, pool)
+			valuesWhatWasTraded(t, pool)
 			playsUntil(t, pool, now, last)
 			noErr(t, "playing again", playPast(t.Context(), cfg, nil, quiet()))
 		})
+	}
+}
+
+// valuesWhatWasTraded checks that the agents' account is valued again from the day of the agent's
+// first trade: otherwise it shows its cash alone, on every day of the history.
+func valuesWhatWasTraded(t *testing.T, pool *pgxpool.Pool) {
+	t.Helper()
+	var again bool
+	noErr(t, "what is valued again", pool.QueryRow(t.Context(), `
+		SELECT EXISTS (SELECT FROM river.river_job WHERE kind = 'valuation.revalue_account' AND state = 'available' AND args->>'account' = $1)
+			AND (SELECT from_date FROM valuation.dirty WHERE account_id = $1)
+				<= (SELECT min(date) FROM ledger.transaction_versions WHERE account_id = $1 AND kind = 'buy')`, string(demo.AgentsAccount)).Scan(&again))
+	if !again {
+		t.Error("the agents' account isn't valued again from the agent's first trade")
 	}
 }
 

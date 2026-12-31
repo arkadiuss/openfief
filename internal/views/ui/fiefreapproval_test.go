@@ -218,7 +218,7 @@ func TestAgentThatIsntThereIsSaid(t *testing.T) {
 		t.Errorf("an active fief whose agent was replaced: %q, want what to do", says)
 	}
 	for reason, tt := range map[string]struct{ rule, says string }{
-		"unknown": {"agent_installed", "which agents are installed"}, "not_running": {"agent_installed", "no version of it runs now"}, "off": {"agents", "agents are off"},
+		"unknown": {"agent_installed", "which agents are installed"}, "not_running": {"agent_installed", "no version of it runs now"}, "off": {"agents", "agents are off"}, "not_enforced": {"agents", "agents run only on a core that asks SpiceDB for permissions (--authz=spicedb), and this one doesn't. Start it that way first."},
 	} {
 		says := notTakenWords(&identityv1.ApprovalNotTaken{Rule: tt.rule, Reason: reason})
 		if !strings.Contains(says, tt.says) || !strings.Contains(says, "approve this request again") || strings.Contains(says, "“") {

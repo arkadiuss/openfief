@@ -286,3 +286,31 @@ func TestAgentsToggleIsStored(t *testing.T) {
 		allowed("saved", on)
 	}
 }
+
+// TestAnEarlierAgentsToggleIsTurnedOff checks that the version from which agents run takes back a
+// toggle that an earlier core stored as on, and no other, and that the owner's own later one stays.
+func TestAnEarlierAgentsToggleIsTurnedOff(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	store := postgres.New(pool)
+	for _, f := range []modelrouter.Feature{modelrouter.FeatureAgents, modelrouter.FeatureAsk} {
+		if err := store.SaveToggle(t.Context(), f, true, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	migratedTo := func(step string, agents bool) {
+		t.Helper()
+		if err := postgres.Migrate(t.Context(), pool); err != nil {
+			t.Fatalf("%s: Migrate: %v", step, err)
+		}
+		got, err := store.Settings(t.Context())
+		if err != nil || got.Switch.Toggles[modelrouter.FeatureAgents] != agents || !got.Switch.Toggles[modelrouter.FeatureAsk] {
+			t.Errorf("%s: the toggles are %v, %v; want agents %v and the Ask box on", step, got.Switch.Toggles, err, agents)
+		}
+	}
+	migratedTo("the owner's own toggle", true)
+	if _, err := pool.Exec(t.Context(), "DELETE FROM modelrouter.schema_migrations WHERE version = 9"); err != nil {
+		t.Fatal(err)
+	}
+	migratedTo("a database from before agents ran", false)
+}

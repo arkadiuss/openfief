@@ -19,7 +19,7 @@ Agents are plugins, written by you or by others. OpenFief runs and constrains th
 
 ## How it looks
 
-A walkthrough for one user. The first two steps run today, and the rest is being built ([status](#status-and-how-to-help)):
+A walkthrough for one user. The first two steps run today. Steps 4 to 6 and 8 run on a demo only, with a scripted agent and a simulated broker. The rest is being built ([status](#status-and-how-to-help)):
 
 1. **Connect brokers.** Interactive Brokers through its official interfaces, XTB (a Polish broker) through statement files, treasury bonds valued from their terms and official inflation data.
 2. **One dashboard.** All accounts consolidated, with charts and an API for your own scripts.
@@ -67,7 +67,7 @@ flowchart LR
 
 ## Status and how to help
 
-OpenFief is an alpha, built in the open. Milestone M0, the tracker, is built and released: the core with its ledger, valuations and read API, the plugin operator and egress proxy, the built-in UI and connectors for Interactive Brokers, treasury bonds, end-of-day prices and NBP exchange rates run on the [demo](https://demo.openfief.dev). Milestone M1, the control plane for agents, is being built now: fiefs, the order gateway, approvals and the kill switch exist as tested code, and nothing trades yet. M1 ends with a scripted agent trading on a simulated broker; agents driven by a model and the first small real-money fief come after it. The [status page](https://openfief.dev/docs/status/) tracks every decision. Useful now:
+OpenFief is an alpha, built in the open. Milestone M0, the tracker, is built and released: the core with its ledger, valuations and read API, the plugin operator and egress proxy, the built-in UI and connectors for Interactive Brokers, treasury bonds, end-of-day prices and NBP exchange rates run on the [demo](https://demo.openfief.dev). Milestone M1, the control plane for agents, is being built now: a scripted agent, with no model, trades inside an approved fief with a simulated broker, on a demo only. There is no connection to a real broker yet, agents are off by default, and an ordinary install starts none. Agents driven by a model and the first small real-money fief come after M1. The [status page](https://openfief.dev/docs/status/) tracks every decision. Useful now:
 
 - Critique of the security model, especially the lease guarantees.
 - Experience with the Interactive Brokers API or its linked accounts as a Polish resident.

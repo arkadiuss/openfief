@@ -34,6 +34,7 @@ func TestRefusalOf(t *testing.T) {
 		{fiefs.ErrLimitNotWider, app.Refusal{Rule: "drawdown_limit"}, true},
 		{fiefs.ErrExitUncovered, app.Refusal{Rule: "exit_reserve"}, true},
 		{fmt.Errorf("activating: %w", app.ErrAgentsOff), app.Refusal{Rule: "agents", Reason: "off"}, true},
+		{fmt.Errorf("%w: %w", app.ErrAgentsOff, app.ErrAgentsNotEnforced), app.Refusal{Rule: "agents", Reason: "not_enforced"}, true},
 		{app.ErrAgentNotInstalled, app.Refusal{Rule: "agent_installed"}, true},
 		{app.ErrAgentNotRunning, app.Refusal{Rule: "agent_installed", Reason: "not_running"}, true},
 		{fmt.Errorf("naming the agent: %w", app.ErrAgentUnknown), app.Refusal{Rule: "agent_installed", Reason: "unknown"}, true},

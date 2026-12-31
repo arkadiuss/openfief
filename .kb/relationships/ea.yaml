@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a1a65b6a077
+  - type: verified_by
+    from: SCEN-models-agents-toggle-off-once
+    to: TEST-models-agents-toggle
+    created_at: 2026-12-31T19:37:53.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41d71d83c5cf
+  - type: verified_by
+    from: SCEN-models-agents-toggle-off-once
+    to: TEST-models-agents-toggle-migration
+    created_at: 2026-12-31T19:37:53.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-612d9b912815

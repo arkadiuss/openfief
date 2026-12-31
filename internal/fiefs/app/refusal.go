@@ -57,6 +57,8 @@ func refusals() []refused {
 		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
 		// The gateway goes on with the kill by itself.
 		{ErrKillUnfinished, Refusal{Rule: ruleKill, Reason: "unfinished"}},
+		// Whoever runs the core can clear it: they have it ask SpiceDB. It comes with ErrAgentsOff, so before it.
+		{ErrAgentsNotEnforced, Refusal{Rule: "agents", Reason: "not_enforced"}},
 		// The owner can clear it: they turn agents on in Settings.
 		{ErrAgentsOff, Refusal{Rule: "agents", Reason: "off"}},
 		// Denied: the owner has to ask anew.

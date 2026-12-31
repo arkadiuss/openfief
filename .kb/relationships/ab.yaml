@@ -1959,3 +1959,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8e171e38bef
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-valueswhatwastraded
+    to: TEST-demo-history-played
+    created_at: 2026-12-31T19:41:06.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c9b52931243

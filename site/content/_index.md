@@ -22,7 +22,7 @@ features:
   - title: Polish investors first
     icon: bond
     text: Interactive Brokers, XTB statements and treasury bonds valued from their terms and official inflation data, with Polish tax rules in a swappable jurisdiction pack.
-stage: "OpenFief is an alpha. The tracker, M0, is built and released, with Polish broker and treasury bond imports. The control plane for agents, M1, is being built now, on a simulated broker. Nothing here is ready for real money yet."
+stage: "OpenFief is an alpha. The tracker, M0, is built and released, with Polish broker and treasury bond imports. The control plane for agents, M1, is being built now: a scripted agent trades with a simulated broker, on the demo only. Nothing here is ready for real money yet."
 milestones:
   - name: M0
     title: Tracker
@@ -64,7 +64,7 @@ flowchart LR
   K -. "cancel and suspend" .-> G
 ```
 
-[How agents trade](../../docs/agents.md) follows one fief in detail. The tracker runs today; this side is being built in the open, and so far trades only on a simulated broker.
+[How agents trade](../../docs/agents.md) follows one fief in detail. The tracker runs today; this side is being built in the open, and so far trades only with a simulated broker, on the demo.
 
 ## What it tracks
 

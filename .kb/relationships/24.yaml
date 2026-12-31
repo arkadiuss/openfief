@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3800d675466b
+  - type: specified_by
+    from: REQ-models-agents-toggle-off-once
+    to: SCEN-models-agents-toggle-off-once
+    created_at: 2026-12-31T19:37:58.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e90228e704b0
+  - type: supersedes
+    from: REQ-models-agents-toggle-off-once
+    to: REQ-models-unbuilt-feature-off
+    created_at: 2026-12-31T19:38:02.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6125c2559fb

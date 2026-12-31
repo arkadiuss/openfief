@@ -169,8 +169,6 @@ func settingsCode(err error) (connect.Code, bool) {
 		return connect.CodeUnavailable, true
 	case errors.Is(err, app.ErrInvalidInput):
 		return connect.CodeInvalidArgument, true
-	case errors.Is(err, app.ErrFeatureNotBuilt):
-		return connect.CodeFailedPrecondition, true
 	case errors.Is(err, app.ErrOpinionsOnDemo):
 		return connect.CodeFailedPrecondition, true
 	}

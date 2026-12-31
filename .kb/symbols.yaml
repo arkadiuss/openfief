@@ -344924,42 +344924,6 @@ symbols:
         target: TEST-core-fief-projection
       - type: implements
         target: REQ-fiefs-shared-from-first-approval
-  - id: SYM-rights-internal-modelrouter-app-settings-test-testafeaturenothingrunsstaysoff
-    title: TestAFeatureNothingRunsStaysOff
-    status: active
-    sourceFile: internal/modelrouter/app/settings_test.go
-    origin:
-      kind: agent
-      ref: The security review's note on the Agents toggle, 2026-12-24
-      recorded_at: 2026-12-25T15:37:33.479Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-unbuilt-feature
-  - id: SYM-rights-internal-modelrouter-connectapi-settings-test-testafeaturenothingrunsisrefused
-    title: TestAFeatureNothingRunsIsRefused
-    status: active
-    sourceFile: internal/modelrouter/connectapi/settings_test.go
-    origin:
-      kind: agent
-      ref: The security review's note on the Agents toggle, 2026-12-24
-      recorded_at: 2026-12-25T15:37:42.430Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-unbuilt-feature
-  - id: SYM-rights-internal-modelrouter-switch-feature-built
-    title: Feature.Built
-    status: active
-    sourceFile: internal/modelrouter/switch.go
-    origin:
-      kind: agent
-      ref: The security review's note on the Agents toggle, 2026-12-24
-      recorded_at: 2026-12-25T15:37:51.509Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-models-unbuilt-feature
-      - type: implements
-        target: REQ-models-unbuilt-feature-off
   - id: SYM-rights-cmd-core-grants-endonuninstall
     title: endOnUninstall
     status: active
@@ -414435,18 +414399,6 @@ symbols:
         target: TEST-demo-agent-layer
       - type: implements
         target: REQ-demo-agent-layer-off
-  - id: SYM-tooling-demo-validate-test-switch-on
-    title: switch_on
-    status: active
-    sourceFile: scripts/tests/demo-validate.test.sh
-    origin:
-      kind: agent
-      ref: Author decisions D-300, D-307, D-256, D-184 and D-17 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
-      recorded_at: 2026-12-30T16:25:30.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: executable_for
-        target: TEST-demo-agent-layer
   - id: SYM-m1-demo-guard-loadrequest
     title: LoadRequest
     status: active
@@ -419009,3 +418961,47 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-demo-past
+  - id: SYM-m1-modelrouter-app-settings-test-testownerturnsagentsonandoff
+    title: TestOwnerTurnsAgentsOnAndOff
+    status: active
+    sourceFile: internal/modelrouter/app/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-256, D-261, D-300 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on releasing the agents, 2026-12-31, and the author's answer of 2026-12-31 that the demo's played history may turn on the switch and the Ask box's toggle stays the owner's
+      recorded_at: 2026-12-31T19:36:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-agents-toggle
+  - id: SYM-m1-modelrouter-postgres-store-test-testanearlieragentstoggleisturnedoff
+    title: TestAnEarlierAgentsToggleIsTurnedOff
+    status: active
+    sourceFile: internal/modelrouter/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-256, D-261, D-300 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on releasing the agents, 2026-12-31, and the author's answer of 2026-12-31 that the demo's played history may turn on the switch and the Ask box's toggle stays the owner's
+      recorded_at: 2026-12-31T19:36:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-agents-toggle-migration
+  - id: SYM-m1-cmd-core-agents-test-testactivatingsaysthatpermissionsarentenforced
+    title: TestActivatingSaysThatPermissionsArentEnforced
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-256, D-261, D-300 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on releasing the agents, 2026-12-31, and the author's answer of 2026-12-31 that the demo's played history may turn on the switch and the Ask box's toggle stays the owner's
+      recorded_at: 2026-12-31T19:36:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-m1-cmd-core-playedyear-test-valueswhatwastraded
+    title: valuesWhatWasTraded
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on walking the demo's own path, 2026-12-31
+      recorded_at: 2026-12-31T19:40:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played

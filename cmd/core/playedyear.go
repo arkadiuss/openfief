@@ -21,8 +21,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
-	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	thesisapp "github.com/arkadiuss/openfief/internal/thesis/app"
 	"github.com/arkadiuss/openfief/internal/views"
@@ -109,7 +107,11 @@ func playedOver(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, clock
 	loc := cfg.EndOfDay.Location
 	acc := &access{authorization: authorization{authorizer: playedAgents{}}, fiefs: newFiefAccess(pool, nil, log)}
 	acc.fiefs.agents, acc.fiefs.live = plugins, plugins
-	books := ledgerapp.New(ledgerpg.New(joined(pool)))
+	vstore, err := joinedStore(pool)
+	if err != nil {
+		return nil, err
+	}
+	books, _ := ingestDeps(pool, vstore) // what the agent traded has the account valued again
 	if openErr := cfg.Trading.Approvals.opened(pool, &cfg.Auth, clock.now); openErr != nil {
 		return nil, openErr
 	}
@@ -125,10 +127,6 @@ func playedOver(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, clock
 		return nil, fmt.Errorf("the fief's terms: %w", err)
 	}
 	owner, err := enrolls(ctx, pool, auth, origins, clock.now())
-	if err != nil {
-		return nil, err
-	}
-	vstore, err := joinedStore(pool)
 	if err != nil {
 		return nil, err
 	}
