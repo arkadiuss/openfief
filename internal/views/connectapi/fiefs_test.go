@@ -16,6 +16,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app/fiefview"
 	"github.com/arkadiuss/openfief/internal/views/connectapi"
@@ -34,11 +36,28 @@ type fiefPorts struct {
 	err     error
 }
 
+// The session of a reader, and of one who has the thesis grant too. Any other is the owner's.
+const (
+	fiefReader   = "reader"
+	thesisReader = "thesis-reader"
+)
+
 func (*fiefPorts) CheckOwner(_ context.Context, _, token string) error {
-	if token == "" {
+	switch token {
+	case "":
 		return fiefview.ErrNoSession
+	case fiefReader, thesisReader:
+		return fiefview.ErrNotOwner
 	}
 	return nil
+}
+
+func (*fiefPorts) Reader(_ context.Context, _, token string) (identity.Caller, error) {
+	return identity.Caller{Holder: identity.HolderViewer, ID: token}, nil
+}
+
+func (p *fiefPorts) MayOnFief(_ context.Context, c identity.Caller, a identity.FiefAction, _ identity.FiefRecord) (bool, error) {
+	return p.err == nil && (a == identity.FiefActionView || c.ID == thesisReader), p.err
 }
 
 func (p *fiefPorts) Any(context.Context) (bool, error) { return len(p.fiefs) > 0, p.err }
@@ -60,6 +79,22 @@ func (p *fiefPorts) Orders(context.Context, string, bool, string, int) ([]views.
 	return []views.FiefOrder{{ID: "o", Status: "awaiting_approval", Unreadable: true}}, p.err
 }
 
+func (p *fiefPorts) IDs(context.Context, string, int) ([]string, error) {
+	out := make([]string, 0, len(p.fiefs))
+	for i := range p.fiefs {
+		out = append(out, p.fiefs[i].ID)
+	}
+	return out, p.err
+}
+
+func (p *fiefPorts) These(context.Context, []string) ([]views.Fief, error) { return p.fiefs, p.err }
+
+func (p *fiefPorts) FirstApproval(context.Context, string) (time.Time, error) {
+	return time.Unix(0, 0), p.err
+}
+
+func (p *fiefPorts) OrderOf(context.Context, string, string) (string, error) { return "o", p.err }
+
 func (p *fiefPorts) Waiting(context.Context, string) (views.FiefWaiting, error) {
 	return p.waiting, p.err
 }
@@ -68,7 +103,7 @@ func fiefClient(t *testing.T, p *fiefPorts, log *bytes.Buffer) viewsv1connect.Fi
 	t.Helper()
 	through := connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc { return next })
 	mux := http.NewServeMux()
-	mux.Handle(connectapi.NewFiefs(fiefview.New(p, p, p), through, slog.New(slog.NewTextHandler(log, nil))))
+	mux.Handle(connectapi.NewFiefs(fiefview.New(p, p, p).WithReaders(p, p), through, slog.New(slog.NewTextHandler(log, nil))))
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
 	return viewsv1connect.NewFiefServiceClient(srv.Client(), srv.URL)
@@ -179,5 +214,36 @@ func TestWhatAFiefCallThatFailsSays(t *testing.T) {
 	orders, err := c.ListFiefOrders(t.Context(), connect.NewRequest(&viewsv1.ListFiefOrdersRequest{SessionToken: "owner", FiefId: "x"}))
 	if err != nil || len(orders.Msg.GetOrders()) != 1 || !orders.Msg.GetOrders()[0].GetUnreadable() || orders.Msg.GetOrders()[0].GetLimitPrice() != nil {
 		t.Errorf("an order that can't be read: %v, %v", orders, err)
+	}
+}
+
+// TestAReadersFiefSaysThatItsThesisIsWithheld checks a reader's answer on the wire: without the grant
+// there is no thesis, only that it is withheld, and why an approval no longer holds is never said.
+func TestAReadersFiefSaysThatItsThesisIsWithheld(t *testing.T) {
+	t.Parallel()
+	text, pln := views.FiefThesisVersion{Version: 1, Statement: "Demand lasts."}, money(t, "10", "PLN")
+	p := &fiefPorts{fiefs: []views.Fief{{
+		ID: "x", State: "proposed", Voided: "passkey_removed", Thesis: views.NewFiefThesis("t", []views.FiefThesisVersion{text}, 1), Lease: pln,
+		Usage: views.FiefUsage{Reserved: pln, Cost: pln, ExitReserve: pln, Shortfall: pln, Total: pln, Left: pln},
+	}}}
+	c := fiefClient(t, p, &bytes.Buffer{})
+	for session, theses := range map[string]bool{fiefReader: false, thesisReader: true, "owner": true} {
+		got, err := c.GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: session, FiefId: "x"}))
+		if err != nil {
+			t.Fatalf("%s: %v", session, err)
+		}
+		f, voided := got.Msg.GetFief(), viewsv1.FiefVoiding_FIEF_VOIDING_WITHHELD
+		if session == "owner" {
+			voided = viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED
+		}
+		if (f.GetThesis() != nil) != theses || f.GetThesisWithheld() == theses || f.GetVoided() != voided {
+			t.Errorf("%s: %v", session, f)
+		}
+	}
+	var log bytes.Buffer
+	c = fiefClient(t, &fiefPorts{err: fmt.Errorf("asking about x: %w", kernel.ErrAuthzUnavailable)}, &log)
+	_, err := c.GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: fiefReader, FiefId: "x"}))
+	if connect.CodeOf(err) != connect.CodeUnavailable || strings.Contains(err.Error(), "about x") {
+		t.Errorf("with nobody to ask: %v, want it unavailable", err)
 	}
 }

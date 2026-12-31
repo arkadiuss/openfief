@@ -45,28 +45,6 @@ func TestTheAccountsPageLinksToTheFiefsOnceThereIsOne(t *testing.T) {
 	wantBody(t, rec, fiefsLink)
 }
 
-func TestTheFiefsPagesAreTheOwnersAlone(t *testing.T) {
-	t.Parallel()
-	h := newHarness(t)
-	h.fiefs.useFiefs()
-	for _, sess := range []string{readSession, demoSession, viewerSession, emptyViewerSession} {
-		rec := h.serve(t, withSession(request(http.MethodGet, "/accounts", ""), sess))
-		wantNoBody(t, rec, fiefsLink)
-		for _, path := range []string{fiefsPath, fiefsPath + "/" + activeFiefID} {
-			rec = h.serve(t, withSession(request(http.MethodGet, path, ""), sess))
-			wantStatus(t, rec, http.StatusForbidden)
-			wantNoBody(t, rec, "agent-forest", "Synthetic Fund keeps")
-		}
-	}
-	for _, method := range []string{"HasFiefs", "ListFiefs", "GetFief", "ListFiefOrders", "ListFiefHistory", "GetFiefWaiting"} {
-		if n := h.fiefs.called(method); n != 0 {
-			t.Errorf("%s was called %d times for someone who isn't the owner", method, n)
-		}
-	}
-	rec := h.serve(t, request(http.MethodGet, fiefsPath, ""))
-	wantStatus(t, rec, http.StatusSeeOther)
-}
-
 // TestAFiefsPageOpensAfterSigningIn asks for the fiefs' pages without a session: the
 // sign-in keeps the page and where each of its parts stood.
 func TestAFiefsPageOpensAfterSigningIn(t *testing.T) {

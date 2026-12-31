@@ -2092,3 +2092,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-292c0a7d766e
+  - type: executable_for
+    from: SYM-fiefread-views-fiefreader-test-testanordersaliashasnothingofitsid
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:55:49.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eddccb7035aa

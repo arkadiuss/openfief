@@ -1812,3 +1812,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de7735b10bf2
+  - type: implements
+    from: SYM-fiefread-views-fiefreader-fieforder-forreader
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:34:10.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcef1e8038aa
+  - type: covered_by
+    from: SYM-fiefread-views-fiefreader-fieforder-forreader
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:34:10.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1166182d045f
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-orders
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:47:26.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8833cc9bf0e

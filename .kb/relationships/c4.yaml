@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4871e404322d
+  - type: implements
+    from: SYM-fiefread-cmd-core-fiefreaders-fiefreaders
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:29:54.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f85bf0a0f56
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-fiefreaders-fiefreaders
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:29:54.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12a55847596c
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testathesisneedsitsgrant
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:53:22.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8aa2e847f08

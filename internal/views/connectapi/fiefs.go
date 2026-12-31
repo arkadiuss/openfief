@@ -22,8 +22,8 @@ import (
 
 // NewFiefs returns the FiefService's path and HTTP handler over fiefs, with
 // callers in front of every call to admit the view plugin that serves browsers
-// only, logging to log. It is apart from the read API, whose callers a fief's
-// records are not for (D-137).
+// only, logging to log. It is apart from the read API, whose script tokens and
+// other callers a fief's records are not for (D-137).
 func NewFiefs(fiefs *fiefview.Views, callers connect.Interceptor, log *slog.Logger) (string, http.Handler) {
 	return viewsv1connect.NewFiefServiceHandler(&fiefService{fiefs: fiefs, log: log},
 		connect.WithInterceptors(callers), connect.WithReadMaxBytes(MaxRequestBytes))
@@ -121,6 +121,9 @@ func (s *fiefService) fail(ctx context.Context, err error) *connect.Error {
 		return connect.NewError(connect.CodePermissionDenied, kernel.PublicTextOf(err))
 	case errors.Is(err, fiefview.ErrUnknownFief):
 		return connect.NewError(connect.CodeNotFound, kernel.PublicTextOf(err))
+	}
+	if errors.Is(err, kernel.ErrAuthzUnavailable) {
+		return connect.NewError(connect.CodeUnavailable, errAuthzDown)
 	}
 	if msg := invalidMessage(err); msg != "" {
 		return connect.NewError(connect.CodeInvalidArgument, msg)
@@ -220,11 +223,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	out.LatestValue, out.ValueUnknown, out.DisputedPrices = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued), pbDisputed(f.Disputed)
 	out.AgentImage, out.AgentImageSince, out.AgentInstalled = f.AgentImage, pbStamp(f.AgentImageSince), f.AgentInstalled
 	out.Rules, out.RulesVersion, out.Connected = pbRules(f.Rules), pbCount(f.RulesVersion), f.Connected
-	if f.OpenOrders != nil {
-		n := pbCount(*f.OpenOrders)
-		out.OpenOrders = &n
-	}
-	out.Thesis = pbFiefThesis(&f.Thesis)
+	setOpenAndThesis(out, f)
 	for i := range f.Holdings {
 		h := &f.Holdings[i]
 		out.Holdings = append(out.Holdings, &viewsv1.FiefHolding{
@@ -242,6 +241,18 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	}
 	out.Suspension, out.Voided, out.HandedOverAt = pbSuspension(f.Suspension), pbVoided(f.Voided), pbStamp(f.HandedOverAt)
 	return out
+}
+
+// setOpenAndThesis sets what a reader may not get of f: how many orders are open and the thesis.
+func setOpenAndThesis(out *viewsv1.Fief, f *views.Fief) {
+	if f.OpenOrders != nil {
+		n := pbCount(*f.OpenOrders)
+		out.OpenOrders = &n
+	}
+	out.ThesisWithheld = f.ThesisWithheld
+	if !f.ThesisWithheld {
+		out.Thesis = pbFiefThesis(&f.Thesis)
+	}
 }
 
 func pbUsage(u *views.FiefUsage, lease kernel.Money) (*viewsv1.FiefUsage, error) {

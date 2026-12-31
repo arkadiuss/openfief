@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ce08f3bcfce
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-checkreadersorders
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:03.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf016ffca9d9

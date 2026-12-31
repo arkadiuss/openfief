@@ -66,9 +66,11 @@ type Fief struct {
 	// Disputed are the prices its value needs that are disputed, the newest first.
 	Disputed []FiefDisputedPrice
 
-	Thesis       FiefThesis
-	Holdings     []FiefHolding
-	Reservations []FiefReservation
+	Thesis FiefThesis
+	// ThesisWithheld says that whoever asks may not read the thesis: Thesis is empty then.
+	ThesisWithheld bool
+	Holdings       []FiefHolding
+	Reservations   []FiefReservation
 	// Tradable are the instruments it may trade; only a fief read alone has them.
 	Tradable []FiefTradable
 	// AgentImage is the image its agent was seen to run last, and AgentImageSince since when;
@@ -90,7 +92,7 @@ type Fief struct {
 	ExitLacks *kernel.Money
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
-	// voided; empty otherwise.
+	// voided; empty otherwise. FiefVoidedWithheld is for a reader.
 	Suspension   string
 	Voided       string
 	Kills        []FiefKill
@@ -198,6 +200,8 @@ type FiefThesis struct {
 	Text     FiefThesisVersion
 	Approved int
 	Latest   int
+	// Versions are all of its versions, the oldest first.
+	Versions []FiefThesisVersion
 }
 
 // FiefThesisVersion is a version of a thesis.
@@ -211,7 +215,7 @@ type FiefThesisVersion struct {
 // the oldest first, for a fief approved with the version approved, 0 when that
 // isn't recorded.
 func NewFiefThesis(id string, versions []FiefThesisVersion, approved int) FiefThesis {
-	out := FiefThesis{ID: id, Approved: approved}
+	out := FiefThesis{ID: id, Approved: approved, Versions: versions}
 	if len(versions) == 0 {
 		return out
 	}

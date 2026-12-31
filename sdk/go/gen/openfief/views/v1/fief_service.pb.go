@@ -1,11 +1,16 @@
-// OpenFief's contract for the owner's pages of their fiefs (docs/DESIGN.md
-// D-55, D-229, D-235 to D-249). It only reads: nothing here approves, changes
-// or stops a fief.
+// OpenFief's contract for the pages of the fiefs (docs/DESIGN.md D-55, D-229,
+// D-235 to D-249, D-297). It only reads: nothing here approves, changes or stops
+// a fief.
 //
-// A fief's records are the owner's alone. FiefService is no part of the read
-// API (D-137): ReadService serves none of it, so no script token, demo
-// session, MCP client or Ask box reads it, and a viewer's session is refused
-// here.
+// The owner's session reads every fief. A viewer's session and a demo session
+// are readers (D-297): they read the fiefs on the accounts they may view, from
+// each fief's first approval on, and a fief's thesis only with the thesis grant.
+// What a reader isn't given is said where it stands: what waits for the owner,
+// why an approval was voided, and what an agent named its orders. To a reader, a
+// fief they may not see is one that doesn't exist.
+//
+// FiefService is no part of the read API (D-137): ReadService serves none of it,
+// so no script token, MCP client or Ask box reads it.
 //
 // The core serves FiefService on its plugin port (D-115) to the view plugin
 // that serves browsers, and to no other. Calling conventions are the
@@ -13,12 +18,15 @@
 // - Every call carries the view plugin's projected ServiceAccount token
 //   (audience openfief-core, D-27) as "Authorization: Bearer <token>"; a call
 //   without one, or from another plugin, fails with PERMISSION_DENIED.
-// - Every request carries origin and the owner's session_token. A missing,
-//   unknown, expired or revoked session fails with UNAUTHENTICATED; a
-//   read-scoped session, or an origin off the core's allow-list, fails with
-//   PERMISSION_DENIED.
+// - Every request carries origin and the session_token of the browser's session.
+//   A missing, unknown, expired or revoked session fails with UNAUTHENTICATED;
+//   an origin off the core's allow-list, and a reader's call for what waits for
+//   the owner, fails with PERMISSION_DENIED.
 // - A fief that doesn't exist fails with NOT_FOUND, and a page token or size
-//   that is out of range with INVALID_ARGUMENT.
+//   that is out of range with INVALID_ARGUMENT. For a reader both are so for a
+//   fief they may not see too.
+// - While the core can't tell what a reader may see, their calls fail with
+//   UNAVAILABLE.
 //
 // Money, quantities and percentages are decimal strings, never numbers, and
 // every percentage says what it is of. The text an agent writes, its thesis and
@@ -249,6 +257,8 @@ const (
 	FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED FiefVoiding = 2
 	// The owner took their approvals back as they signed out everywhere (D-276).
 	FiefVoiding_FIEF_VOIDING_TAKEN_BACK FiefVoiding = 3
+	// It was voided, and why is the owner's alone: all that a reader is told.
+	FiefVoiding_FIEF_VOIDING_WITHHELD FiefVoiding = 4
 )
 
 // Enum value maps for FiefVoiding.
@@ -258,12 +268,14 @@ var (
 		1: "FIEF_VOIDING_KILL",
 		2: "FIEF_VOIDING_PASSKEY_REMOVED",
 		3: "FIEF_VOIDING_TAKEN_BACK",
+		4: "FIEF_VOIDING_WITHHELD",
 	}
 	FiefVoiding_value = map[string]int32{
 		"FIEF_VOIDING_UNSPECIFIED":     0,
 		"FIEF_VOIDING_KILL":            1,
 		"FIEF_VOIDING_PASSKEY_REMOVED": 2,
 		"FIEF_VOIDING_TAKEN_BACK":      3,
+		"FIEF_VOIDING_WITHHELD":        4,
 	}
 )
 
@@ -1424,7 +1436,8 @@ func (x *FiefValue) GetFallPercentOfPeak() string {
 type FiefThesis struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The version whose text this is, which is the latest: the fief follows it.
+	// The version whose text this is, which is the latest: the fief follows it. To a
+	// reader it is the latest that the fief followed.
 	// 0 when the thesis can't be read: only its ID is known then.
 	Version   int32  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
 	Statement string `protobuf:"bytes,3,opt,name=statement,proto3" json:"statement,omitempty"`
@@ -1436,7 +1449,7 @@ type FiefThesis struct {
 	// The version the owner read as they approved the fief, 0 when it isn't
 	// recorded.
 	ApprovedVersion int32 `protobuf:"varint,8,opt,name=approved_version,json=approvedVersion,proto3" json:"approved_version,omitempty"`
-	// The thesis's latest version.
+	// The thesis's latest version; to a reader the same as version.
 	LatestVersion int32 `protobuf:"varint,9,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1664,7 +1677,7 @@ func (x *FiefHolding) GetExitReserve() *Money {
 // FiefReservation is what an open order holds (D-241).
 type FiefReservation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the intent it is held for.
+	// The ID of the intent it is held for, as FiefOrder has it.
 	Id         string      `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Side       TradeSide   `protobuf:"varint,2,opt,name=side,proto3,enum=openfief.views.v1.TradeSide" json:"side,omitempty"`
 	Instrument *Instrument `protobuf:"bytes,3,opt,name=instrument,proto3" json:"instrument,omitempty"`
@@ -1767,10 +1780,10 @@ type FiefKill struct {
 	Scope    FiefKillScope          `protobuf:"varint,1,opt,name=scope,proto3,enum=openfief.views.v1.FiefKillScope" json:"scope,omitempty"`
 	KilledAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=killed_at,json=killedAt,proto3" json:"killed_at,omitempty"`
 	// Whether the core still goes on with it: it hasn't taken all the authority
-	// there was yet.
+	// there was yet. Only the owner is told.
 	Unfinished bool `protobuf:"varint,3,opt,name=unfinished,proto3" json:"unfinished,omitempty"`
 	// Whether nobody can tell that it is over the fief: it is of an agent or a
-	// sleeve, and the fief's own can't be read.
+	// sleeve, and the fief's own can't be read. A reader isn't given such a kill.
 	Uncertain     bool `protobuf:"varint,4,opt,name=uncertain,proto3" json:"uncertain,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1860,7 +1873,8 @@ type Fief struct {
 	DrawdownLimitPercentOfPeak string     `protobuf:"bytes,14,opt,name=drawdown_limit_percent_of_peak,json=drawdownLimitPercentOfPeak,proto3" json:"drawdown_limit_percent_of_peak,omitempty"`
 	Usage                      *FiefUsage `protobuf:"bytes,15,opt,name=usage,proto3" json:"usage,omitempty"`
 	// Unset while nothing values the fief by prices that aren't too old.
-	Value        *FiefValue         `protobuf:"bytes,16,opt,name=value,proto3" json:"value,omitempty"`
+	Value *FiefValue `protobuf:"bytes,16,opt,name=value,proto3" json:"value,omitempty"`
+	// Unset when thesis_withheld is set.
 	Thesis       *FiefThesis        `protobuf:"bytes,17,opt,name=thesis,proto3" json:"thesis,omitempty"`
 	Holdings     []*FiefHolding     `protobuf:"bytes,18,rep,name=holdings,proto3" json:"holdings,omitempty"`
 	Reservations []*FiefReservation `protobuf:"bytes,19,rep,name=reservations,proto3" json:"reservations,omitempty"`
@@ -1880,7 +1894,7 @@ type Fief struct {
 	ValueUnknown *FiefValueUnknown `protobuf:"bytes,26,opt,name=value_unknown,json=valueUnknown,proto3" json:"value_unknown,omitempty"`
 	// The prices of what it holds or held, needed for its value now or on a day
 	// that has none yet, that another source disputes and the owner hasn't
-	// acknowledged (D-112): the newest 50.
+	// acknowledged (D-112): the newest 50. Only the owner is told.
 	DisputedPrices []*FiefDisputedPrice `protobuf:"bytes,27,rep,name=disputed_prices,json=disputedPrices,proto3" json:"disputed_prices,omitempty"`
 	// The image that its agent's plugin was seen to run last, under the install
 	// that the owner leased the fief to, and since when. Only GetFief gives them;
@@ -1898,7 +1912,7 @@ type Fief struct {
 	Connected bool `protobuf:"varint,32,opt,name=connected,proto3" json:"connected,omitempty"`
 	// What the exit-fee reserves of its holdings lack after a sale that was filled in
 	// part; unset for nothing. Approving a suspended fief again puts it back, from
-	// what the fief has available.
+	// what the fief has available. Only the owner is told.
 	ExitReserveLacks *Money `protobuf:"bytes,33,opt,name=exit_reserve_lacks,json=exitReserveLacks,proto3" json:"exit_reserve_lacks,omitempty"`
 	// Whether the install of its agent's plugin that the owner leased the fief to is
 	// still there: false once it was uninstalled, also when another was installed
@@ -1907,10 +1921,14 @@ type Fief struct {
 	AgentInstalled *bool `protobuf:"varint,34,opt,name=agent_installed,json=agentInstalled,proto3,oneof" json:"agent_installed,omitempty"`
 	// How many of its agent's orders may still be filled, those on their way to the
 	// broker included and the owner's own sales not: what a kill would cancel. Only
-	// GetFief says it; unset when that can't be told, and once the fief is over.
-	OpenOrders    *int32 `protobuf:"varint,35,opt,name=open_orders,json=openOrders,proto3,oneof" json:"open_orders,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// GetFief says it, and only to the owner; unset when that can't be told, and once
+	// the fief is over.
+	OpenOrders *int32 `protobuf:"varint,35,opt,name=open_orders,json=openOrders,proto3,oneof" json:"open_orders,omitempty"`
+	// Whether the caller has no thesis grant for the fief (D-297), or none of the
+	// versions it followed can be shown under it. It says nothing else of the thesis.
+	ThesisWithheld bool `protobuf:"varint,36,opt,name=thesis_withheld,json=thesisWithheld,proto3" json:"thesis_withheld,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Fief) Reset() {
@@ -2186,6 +2204,13 @@ func (x *Fief) GetOpenOrders() int32 {
 		return *x.OpenOrders
 	}
 	return 0
+}
+
+func (x *Fief) GetThesisWithheld() bool {
+	if x != nil {
+		return x.ThesisWithheld
+	}
+	return false
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).
@@ -2514,7 +2539,8 @@ func (x *FiefDecision) GetQuoteAgeTradingDays() int32 {
 
 // FiefFill is a fill of an order: what the broker did.
 type FiefFill struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Empty for a reader, since a broker may name a fill after its order.
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Quantity      string                 `protobuf:"bytes,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
 	Price         *Money                 `protobuf:"bytes,3,opt,name=price,proto3" json:"price,omitempty"`
@@ -2593,7 +2619,8 @@ func (x *FiefFill) GetFilledAt() *timestamppb.Timestamp {
 type FiefOrder struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The intent's ID: the one the agent gave it, a dot, and what tells it from another fief's or
-	// another install's of that name. The owner's own sale has another.
+	// another install's of that name. The owner's own sale has another. A reader gets a name that
+	// OpenFief derives from it: what an agent names its orders is its own text, as its thesis is.
 	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Status      FiefOrderStatus        `protobuf:"varint,2,opt,name=status,proto3,enum=openfief.views.v1.FiefOrderStatus" json:"status,omitempty"`
 	SubmittedAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
@@ -3277,7 +3304,7 @@ func (x *FiefTermsDecision) GetUnreadable() bool {
 type FiefBreach struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Kind  FiefBreachKind         `protobuf:"varint,1,opt,name=kind,proto3,enum=openfief.views.v1.FiefBreachKind" json:"kind,omitempty"`
-	// The fill's ID, empty for one no fill raised.
+	// The fill's ID, empty for one no fill raised, and for a reader, since a broker may name a fill after its order.
 	FillId        string `protobuf:"bytes,2,opt,name=fill_id,json=fillId,proto3" json:"fill_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3832,7 +3859,7 @@ type ListFiefOrdersRequest struct {
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
 	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	FiefId       string                 `protobuf:"bytes,3,opt,name=fief_id,json=fiefId,proto3" json:"fief_id,omitempty"`
-	// Only those that wait for the owner.
+	// Only those that wait for the owner, which only the owner may ask for.
 	AwaitingOwner bool `protobuf:"varint,4,opt,name=awaiting_owner,json=awaitingOwner,proto3" json:"awaiting_owner,omitempty"`
 	// The most orders to return, 1 to 100; 0 means 20.
 	PageSize int32 `protobuf:"varint,5,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
@@ -4520,7 +4547,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\n" +
 	"unfinished\x18\x03 \x01(\bR\n" +
 	"unfinished\x12\x1c\n" +
-	"\tuncertain\x18\x04 \x01(\bR\tuncertain\"\x9f\x0e\n" +
+	"\tuncertain\x18\x04 \x01(\bR\tuncertain\"\xc8\x0e\n" +
 	"\x04Fief\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x122\n" +
 	"\x05state\x18\x02 \x01(\x0e2\x1c.openfief.views.v1.FiefStateR\x05state\x12;\n" +
@@ -4566,7 +4593,8 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x12exit_reserve_lacks\x18! \x01(\v2\x18.openfief.views.v1.MoneyR\x10exitReserveLacks\x12,\n" +
 	"\x0fagent_installed\x18\" \x01(\bH\x00R\x0eagentInstalled\x88\x01\x01\x12$\n" +
 	"\vopen_orders\x18# \x01(\x05H\x01R\n" +
-	"openOrders\x88\x01\x01B\x12\n" +
+	"openOrders\x88\x01\x01\x12'\n" +
+	"\x0fthesis_withheld\x18$ \x01(\bR\x0ethesisWithheldB\x12\n" +
 	"\x10_agent_installedB\x0e\n" +
 	"\f_open_orders\"\xa8\x03\n" +
 	"\tFiefRules\x12?\n" +
@@ -4790,12 +4818,13 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x14FIEF_SUSPENSION_KILL\x10\x01\x12 \n" +
 	"\x1cFIEF_SUSPENSION_LEASE_BREACH\x10\x02\x12\"\n" +
 	"\x1eFIEF_SUSPENSION_DRAWDOWN_LIMIT\x10\x03\x12+\n" +
-	"'FIEF_SUSPENSION_RECONCILIATION_MISMATCH\x10\x04*\x81\x01\n" +
+	"'FIEF_SUSPENSION_RECONCILIATION_MISMATCH\x10\x04*\x9c\x01\n" +
 	"\vFiefVoiding\x12\x1c\n" +
 	"\x18FIEF_VOIDING_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11FIEF_VOIDING_KILL\x10\x01\x12 \n" +
 	"\x1cFIEF_VOIDING_PASSKEY_REMOVED\x10\x02\x12\x1b\n" +
-	"\x17FIEF_VOIDING_TAKEN_BACK\x10\x03*V\n" +
+	"\x17FIEF_VOIDING_TAKEN_BACK\x10\x03\x12\x19\n" +
+	"\x15FIEF_VOIDING_WITHHELD\x10\x04*V\n" +
 	"\tFiefGains\x12\x1a\n" +
 	"\x16FIEF_GAINS_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10FIEF_GAINS_SWEEP\x10\x01\x12\x17\n" +

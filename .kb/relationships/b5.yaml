@@ -1994,3 +1994,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c24333e72fe
+  - type: verified_by
+    from: SCEN-views-fief-readers
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:27:56.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04b47f3f9265
+  - type: verified_by
+    from: SCEN-views-fief-readers
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:27:56.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60ad6ac26f54
+  - type: verified_by
+    from: SCEN-views-fief-readers
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:27:57.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10af09a516c3
+  - type: verified_by
+    from: SCEN-views-fief-readers
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:27:57.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e90ba3ed9a9
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checkshared
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:41:55.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e544b122e305

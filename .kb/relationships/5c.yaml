@@ -1889,3 +1889,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da6993c56bb6
+  - type: implements
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-orderof
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:28:55.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6de47703bc
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-orderof
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:28:56.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b19611f7ef2e
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-wordandsays
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:38.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a604696a817

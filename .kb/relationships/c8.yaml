@@ -1938,3 +1938,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86f32793bcb2
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefreaders-readerrowof
+    to: REQ-ui-fief-reader-pages
+    created_at: 2026-12-31T20:36:49.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b228ff83a33b
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefreaders-readerrowof
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:36:49.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3776c21be0e8
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-fiefports-mayonfief
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:44:11.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5ea574a1fbf
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-these
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:49:58.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c043824b0f6

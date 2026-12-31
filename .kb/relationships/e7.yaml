@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd18b019227c
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testwithoutananswerthereisnofief
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:22.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742f60afb4d3

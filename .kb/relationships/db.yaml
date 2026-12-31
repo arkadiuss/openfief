@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c9213fd35a0
+  - type: implements
+    from: SYM-fiefread-cmd-core-thesisaccess-heldtheses-grants
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:29:25.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ea6256cc619
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-thesisaccess-heldtheses-grants
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:29:25.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88d28d63ba0c

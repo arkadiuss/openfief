@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Read the merged function. Viewers, script tokens and view plugins still get their grants from the same table, reconciled and ended as before; only the grants of theses also ask whether the database is marked as a demo, for the visitors of one.",
+  "note": "The grants, their use cases, who may hold one and what they cover are made as before. Under --authz=policy the same policy also reads the fiefs and the thesis grants, so that it answers for a fief's records too; its answers for accounts take the same path. The fief access is made a few lines earlier and used in both places.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:639f4bad6c84195956cd7e36ab23fff2022702b0be65f97c84039b77898236c5",
+  "codeHash": "sha256:c01420ffc6af8b208136a9d2b8d317ecfb884ac966bb748884e10c3c141796b4",
   "startLine": 326,
-  "endLine": 359,
-  "recordedAt": "2026-12-31T17:50:21.366Z"
+  "endLine": 360,
+  "recordedAt": "2026-12-31T21:20:48.863Z"
 }

@@ -1973,3 +1973,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83b2acdc708d
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-fakes-test-fakefiefs-seen
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:56:48.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e9fcd8b917e

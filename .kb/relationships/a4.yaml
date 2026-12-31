@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec77fb2deff9
+  - type: implements
+    from: SYM-fiefread-views-fiefreader-fief-withthesis
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:33:46.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7d6a7e13aab
+  - type: covered_by
+    from: SYM-fiefread-views-fiefreader-fief-withthesis
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:33:46.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcdeaf1e0ec0

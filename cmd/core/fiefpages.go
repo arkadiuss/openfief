@@ -2,10 +2,12 @@ package main
 
 import (
 	"context"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
+	"time"
 
 	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
@@ -34,9 +36,9 @@ type fiefValuer interface {
 	Current(ctx context.Context, r *fiefsapp.Record) (fiefsapp.WorthNow, error)
 }
 
-// fiefPages reads the fiefs, their orders and what they name for the owner's
-// pages (fiefview), over the stores of the contexts that keep them. It changes
-// nothing.
+// fiefPages reads the fiefs, their orders and what they name for their pages
+// (fiefview), over the stores of the contexts that keep them. It changes
+// nothing, and fiefview decides who is given what of it.
 type fiefPages struct {
 	fiefs   *fiefspg.Store
 	intents *executionpg.Store
@@ -79,7 +81,7 @@ var (
 	_ fiefview.Orders = (*fiefPages)(nil)
 )
 
-// newFiefPages returns the owner's pages of their fiefs over the core's database. They value a
+// newFiefPages returns the pages of the fiefs over the core's database. They value a
 // fief just as the check of its drawdown limit does, which runs with t alone: t is nil while the
 // trading is off. agents is nil outside a cluster.
 func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
@@ -95,12 +97,14 @@ func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 }
 
 // withFiefService returns h with the FiefService mounted next to it, for the
-// owner's session alone and the plugins browser accepts, which serve browsers. It
-// is on the plugin port and not on the read API, so no script token, demo session,
-// MCP client or Ask box reaches it. Nothing may store its responses.
-func withFiefService(h http.Handler, pages *fiefPages, auth *identityapp.Auth, origins identity.Origins, browser identityconnect.Callers, log *slog.Logger) http.Handler {
+// owner's session, those of readers as authz says (D-297), and the plugins browser
+// accepts, which serve browsers. It is on the plugin port and not on the read API,
+// so no script token, MCP client or Ask box reaches it. Nothing may store its
+// responses.
+func withFiefService(h http.Handler, pages *fiefPages, auth *identityapp.Auth, origins identity.Origins, authz identityapp.Authorizer, browser identityconnect.Callers, log *slog.Logger) http.Handler {
 	owners := &ownerSessions{auth: auth, origins: origins, noSession: fiefview.ErrNoSession, notOwner: fiefview.ErrNotOwner}
-	path, handler := connectapi.NewFiefs(fiefview.New(owners, pages, pages), identityconnect.NewCallerInterceptor(browser, log), log)
+	uses := fiefview.New(owners, pages, pages).WithReaders(fiefReaders{auth: auth, origins: origins}, identityapp.FiefRights(authz))
+	path, handler := connectapi.NewFiefs(uses, identityconnect.NewCallerInterceptor(browser, log), log)
 	mux := http.NewServeMux()
 	mux.Handle(path, noStore(handler))
 	mux.Handle("/", h)
@@ -114,29 +118,45 @@ func (p *fiefPages) Any(ctx context.Context) (bool, error) {
 
 // List returns at most limit fiefs after the fief after.
 func (p *fiefPages) List(ctx context.Context, after string, limit int) ([]views.Fief, error) {
-	listed, err := p.fiefs.List(ctx, fiefs.ID(after), limit)
-	if errors.Is(err, fiefsapp.ErrUnknownFief) {
-		return nil, fmt.Errorf("%w: no such fief", views.ErrInvalidCursor)
-	}
-	if err != nil {
-		return nil, err //nolint:wrapcheck // the store says what it did
-	}
-	if len(listed) == 0 {
-		return nil, nil
-	}
-	around, err := p.around(ctx)
+	listed, err := p.listed(ctx, after, limit)
 	if err != nil {
 		return nil, err
 	}
-	out, once := make([]views.Fief, 0, len(listed)), readingClosesOnce(ctx)
+	return p.read(ctx, listed)
+}
+
+// IDs returns the IDs of at most limit fiefs after the fief after.
+func (p *fiefPages) IDs(ctx context.Context, after string, limit int) ([]string, error) {
+	listed, err := p.listed(ctx, after, limit)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]string, 0, len(listed))
 	for _, l := range listed {
-		f, err := p.readFief(once, l, around)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, f)
+		out = append(out, string(l.ID))
 	}
 	return out, nil
+}
+
+// These returns the fiefs ids, without those there aren't.
+func (p *fiefPages) These(ctx context.Context, ids []string) ([]views.Fief, error) {
+	listed := make([]fiefsapp.Listed, 0, len(ids))
+	for _, id := range ids {
+		l, err := p.fiefs.Listed(ctx, fiefs.ID(id))
+		if errors.Is(err, fiefsapp.ErrUnknownFief) {
+			continue
+		}
+		if err != nil {
+			return nil, err //nolint:wrapcheck // the store says what it did
+		}
+		listed = append(listed, l)
+	}
+	return p.read(ctx, listed)
+}
+
+// FirstApproval returns when the owner first approved the fief, the zero time for never.
+func (p *fiefPages) FirstApproval(ctx context.Context, id string) (time.Time, error) {
+	return p.fiefs.FirstApprovedAt(ctx, fiefs.ID(id)) //nolint:wrapcheck // the store says what it did
 }
 
 // Fief returns the fief id.
@@ -297,6 +317,50 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 		}
 		o.SubmittedAt, o.Unaccounted, o.SettledAt = l.SubmittedAt, string(ended.unaccounted[l.ID]), ended.settled[l.ID]
 		out = append(out, o)
+	}
+	return out, nil
+}
+
+// OrderOf returns the ID of the fief's order that views.FiefOrderAlias names alias.
+func (p *fiefPages) OrderOf(ctx context.Context, fief, alias string) (string, error) {
+	sum, err := hex.DecodeString(alias)
+	if err != nil {
+		return "", fmt.Errorf("%w: no such order", views.ErrInvalidCursor)
+	}
+	id, err := p.intents.Hashed(ctx, fiefs.ID(fief), sum)
+	if errors.Is(err, executionapp.ErrUnknownIntent) {
+		return "", fmt.Errorf("%w: no such order", views.ErrInvalidCursor)
+	}
+	if err != nil {
+		return "", err //nolint:wrapcheck // the store says what it did
+	}
+	return string(id), nil
+}
+
+func (p *fiefPages) listed(ctx context.Context, after string, limit int) ([]fiefsapp.Listed, error) {
+	listed, err := p.fiefs.List(ctx, fiefs.ID(after), limit)
+	if errors.Is(err, fiefsapp.ErrUnknownFief) {
+		return nil, fmt.Errorf("%w: no such fief", views.ErrInvalidCursor)
+	}
+	return listed, err //nolint:wrapcheck // the store says what it did
+}
+
+// read reads each of the fiefs listed.
+func (p *fiefPages) read(ctx context.Context, listed []fiefsapp.Listed) ([]views.Fief, error) {
+	if len(listed) == 0 {
+		return nil, nil
+	}
+	around, err := p.around(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out, once := make([]views.Fief, 0, len(listed)), readingClosesOnce(ctx)
+	for _, l := range listed {
+		f, err := p.readFief(once, l, around)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, f)
 	}
 	return out, nil
 }

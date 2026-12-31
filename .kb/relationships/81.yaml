@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7841172becc
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testhiddenfiefsareskippedapageatatime
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:32.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4521501eff00

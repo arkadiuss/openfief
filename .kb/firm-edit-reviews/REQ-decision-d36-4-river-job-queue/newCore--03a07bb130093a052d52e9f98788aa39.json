@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Read the merged function. The connector dependencies get the store that reads bond terms, and the Inbox checks the condition that the demo history is complete; the River client and the revaluation jobs are built and passed on as before.",
+  "note": "The core still runs its jobs on River in its own PostgreSQL. The one change passes the authorizer to the FiefService, which touches no queue, client or job.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:58b9f5c340d6183d36badcfc5be2559f944680588e8ccd6540adad2d309ea18f",
+  "codeHash": "sha256:9a3eee139dbcc67e42cc98d83672347af4510fa3a3e46fbdbcbdf9d44bb1d068",
   "startLine": 205,
   "endLine": 267,
-  "recordedAt": "2026-12-31T17:32:12.995Z"
+  "recordedAt": "2026-12-31T21:20:52.344Z"
 }

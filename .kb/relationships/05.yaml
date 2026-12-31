@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4029d8eebd0a
+  - type: executable_for
+    from: SYM-fiefread-views-fiefreader-test-testanentryforareaderkeepswhytotheowner
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:56:05.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39e3c1564c96

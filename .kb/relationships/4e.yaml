@@ -1588,3 +1588,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b57493b712d3
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-contract-wanteachpage
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:48:19.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe624ad0039e

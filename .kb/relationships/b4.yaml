@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3dfabfe7315
+  - type: implements
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-ids
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:28:23.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2e37219c1a
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-ids
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:28:23.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78e26c04b30a

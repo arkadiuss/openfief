@@ -13,10 +13,11 @@ import (
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
-// fiefsPath is the owner's page of their fiefs, a view of the Accounts place, since
+// fiefsPath is the page of the fiefs, a view of the Accounts place, since
 // each fief lives inside an account (D-192, D-285). A fief's own page is under it,
 // by its ID. Changing a fief (fiefproposing.go, fiefchanging.go, fiefending.go) and killing agents
-// (kills.go) have pages of their own, which these lead to.
+// (kills.go) have pages of their own, which these lead the owner to. A reader, who may view a
+// fief's account (D-297), gets both pages without what is the owner's (fiefreaders.go).
 const fiefsPath = "/fiefs"
 
 const (
@@ -73,6 +74,8 @@ type fiefRow struct {
 	// only then is it worth something. Uses reports that something may still use the
 	// lease, as in a revoked fief until its account takes over what it holds.
 	Runs, Uses bool
+	// Reader reports that the page is a reader's and not the owner's.
+	Reader bool
 	// HandedOver is when its account took over what it held; empty before.
 	HandedOver string
 }
@@ -86,6 +89,8 @@ type fiefsData struct {
 	Kills killsNow
 	// Propose is the page a fief is proposed on; empty when the core takes none.
 	Propose string
+	// Reader reports that the page is a reader's and not the owner's.
+	Reader bool
 }
 
 // fiefThesis is the thesis on a fief's page, all of it the agent's text.
@@ -108,6 +113,8 @@ type fiefOrderRow struct {
 	Side      string
 	Decisions []fiefDecisionRow
 	Filled    []fiefFillRow
+	// Reader reports that the page is a reader's and not the owner's.
+	Reader bool
 }
 
 // fiefDecisionRow is a decision of the rules on an order in words.
@@ -218,20 +225,21 @@ func (d *fiefData) ToApprove() bool {
 // fiefKill is a kill that still holds the fief.
 type fiefKill struct{ What, At string }
 
-// fiefRoutes maps the fiefs' pages and those that kill agents, every one the owner's.
+// fiefRoutes maps the fiefs' pages, which a reader may open too, and those that change and stop
+// them, every one the owner's.
 func (s *server) fiefRoutes(mux *http.ServeMux) {
-	mux.HandleFunc("GET "+fiefsPath, s.withOwner(s.fiefsPage))
-	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withOwner(s.fiefPage))
+	mux.HandleFunc("GET "+fiefsPath, s.withSession(s.fiefsPage))
+	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withSession(s.fiefPage))
 	s.killRoutes(mux)
 	s.changeRoutes(mux)
 	s.saleRoutes(mux)
 }
 
 // hasFiefs reports whether the Accounts page links to the fiefs: to the owner, once
-// there is one or one can be proposed. A core that is older than fiefs has none; one that fails to answer
-// now may, so the link stays.
+// there is one or one can be proposed, and to a reader once there is one they may see. A core that is
+// older than fiefs has none; one that fails to answer now may, so the owner's link stays.
 func (s *server) hasFiefs(r *http.Request, sess session) bool {
-	if s.fiefs == nil || !sess.Owner() {
+	if s.fiefs == nil {
 		return false
 	}
 	got, err := s.fiefs.HasFiefs(r.Context(), connect.NewRequest(&viewsv1.HasFiefsRequest{Origin: sess.Origin, SessionToken: sess.Token}))
@@ -240,9 +248,9 @@ func (s *server) hasFiefs(r *http.Request, sess session) bool {
 	}
 	if err != nil {
 		s.log.WarnContext(r.Context(), "looking for fiefs", "code", connect.CodeOf(err).String())
-		return true
+		return sess.Owner()
 	}
-	return got.Msg.GetAny() || s.takesChanges(r, sess)
+	return got.Msg.GetAny() || (sess.Owner() && s.takesChanges(r, sess))
 }
 
 // fiefsPage lists the fiefs, those that are over last.
@@ -258,19 +266,22 @@ func (s *server) fiefsPage(w http.ResponseWriter, r *http.Request, sess session)
 		s.fiefsFailed(w, r, "ListFiefs", err)
 		return
 	}
-	data := &fiefsData{}
-	if data.Kills, err = s.killsStanding(r, sess); err != nil {
-		s.fiefsFailed(w, r, "ListKills", err)
-		return
-	}
-	if s.takesChanges(r, sess) {
-		data.Propose = proposePath
+	data, rowOf := &fiefsData{Reader: !sess.Owner()}, readerRowOf
+	if sess.Owner() {
+		rowOf = fiefRowOf
+		if data.Kills, err = s.killsStanding(r, sess); err != nil {
+			s.fiefsFailed(w, r, "ListKills", err)
+			return
+		}
+		if s.takesChanges(r, sess) {
+			data.Propose = proposePath
+		}
 	}
 	if next := got.Msg.GetNextPageToken(); next != "" {
 		data.Next = fiefsPath + "?after=" + url.QueryEscape(next)
 	}
 	for _, f := range got.Msg.GetFiefs() {
-		data.Fiefs = append(data.Fiefs, fiefRowOf(f))
+		data.Fiefs = append(data.Fiefs, rowOf(f))
 	}
 	s.show(w, r, http.StatusOK, "fiefs", page{Title: fiefsTitle, Session: &sess, Data: data})
 }
@@ -282,25 +293,21 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.errorPage(w, r, http.StatusNotFound, noFiefs)
 		return
 	}
-	id, unsure := r.PathValue("id"), r.URL.Query().Has(unsureParam)
+	id, unsure := r.PathValue("id"), sess.Owner() && r.URL.Query().Has(unsureParam)
 	f := s.readFief(w, r, sess, id, unsure)
 	if f == nil {
 		return
 	}
+	if !sess.Owner() {
+		s.readerFiefPage(w, r, sess, f)
+		return
+	}
 	data := &fiefData{
-		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: fiefTitle}},
+		fiefRow: fiefRowOf(f), Crumbs: fiefCrumbs(),
 		Why: whyHeld(f), Kills: killsOf(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
 		Unsure: unsure, Changed: changedWordsOf(r.URL.Query(), f),
 	}
-	if !f.GetUnreadable() {
-		var takes bool
-		if takes, data.Manual = s.changesServed(r, sess); takes {
-			data.Changes = changesOf(f)
-		}
-	}
-	if k, named := killNamed(killsAgent, f.GetAgentId()); named && s.kills != nil && !data.Over {
-		data.Kill = k.Href()
-	}
+	s.setFiefLinks(r, sess, f, data)
 	if unpriced(f) {
 		data.NoPrice = s.fiefPrices(r, sess).Says
 	}
@@ -311,6 +318,24 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 	data.Sales = s.ownSalesOf(f, data.Manual, data.Waits.OwnSales)
 	data.Asks = asksOf(f, &data.Waits, &data.Waiting)
 	s.show(w, r, http.StatusOK, "fief", page{Title: fiefTitle, Session: &sess, Data: data})
+}
+
+// setFiefLinks sets the owner's ways from the page of f to the pages that change it and kill its agent.
+func (s *server) setFiefLinks(r *http.Request, sess session, f *viewsv1.Fief, data *fiefData) {
+	if !f.GetUnreadable() {
+		var takes bool
+		if takes, data.Manual = s.changesServed(r, sess); takes {
+			data.Changes = changesOf(f)
+		}
+	}
+	if k, named := killNamed(killsAgent, f.GetAgentId()); named && s.kills != nil && !data.Over {
+		data.Kill = k.Href()
+	}
+}
+
+// fiefCrumbs lead from the accounts to a fief's page.
+func fiefCrumbs() []crumb {
+	return []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: fiefTitle}}
 }
 
 // readFief reads the fief id for its page, nil when it has answered already. unsure is set when the page

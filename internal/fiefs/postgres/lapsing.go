@@ -37,3 +37,17 @@ func (s *Store) ApprovedAt(ctx context.Context, id fiefs.ID) (time.Time, error) 
 	}
 	return at, nil
 }
+
+// FirstApprovedAt returns when the owner first approved the fief, the zero time when they never
+// did. From then on it is in its account for whoever may view that (app.Access.SharedAccount).
+func (s *Store) FirstApprovedAt(ctx context.Context, id fiefs.ID) (time.Time, error) {
+	var at *time.Time
+	const first = "SELECT min(decided_at) FROM fiefs.decision WHERE fief_id = $1 AND event IN ('approve', 'reapprove')"
+	if err := s.db.QueryRow(ctx, first, string(id)).Scan(&at); err != nil {
+		return time.Time{}, fmt.Errorf("reading the fief's first approval: %w", err)
+	}
+	if at == nil {
+		return time.Time{}, nil
+	}
+	return at.UTC(), nil
+}

@@ -2071,3 +2071,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2225ed4aa485
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-fiefview-test-records-orderof
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-31T20:43:45.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-079a0ac0ad66

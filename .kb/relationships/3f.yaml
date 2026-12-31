@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2fd5fe2476e
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-checkowner
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:45:33.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc10a712fc59

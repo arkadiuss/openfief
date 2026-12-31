@@ -1,4 +1,4 @@
-{{/* A fief's page (D-235 to D-250). Beside the title are the ways to the pages that change it and kill its agent. */}}
+{{/* A fief's page (D-235 to D-250). Beside the title are the ways to the pages that change it and kill its agent. A reader's page (D-297) has none of them, and nothing of what waits for the owner. */}}
 {{define "page-head"}}
 {{with .Data}}
 {{template "breadcrumb" .Crumbs}}
@@ -24,12 +24,12 @@
 {{if .Unsure}}<p class="alert alert-warn" role="status" data-fief-unsure>OpenFief gave no answer to what you sent, so nobody can say yet whether it was done. This page shows the fief as it is now. Reload it in a moment before you send it again.</p>
 {{else}}{{with .Changed}}<p class="alert alert-info" role="status" data-fief-changed>{{.}}</p>{{end}}{{end}}
 {{if .GetUnreadable}}
-<p class="alert alert-warn">The core can't read this fief's record, so its terms, thesis and budget aren't here. The log says why. Its orders and history below come from records of their own.</p>
+<p class="alert alert-warn">The core can't read this fief's record, so its terms, thesis and budget aren't here.{{if not .Reader}} The log says why.{{end}} Its orders and history below come from records of their own.</p>
 {{end}}
 
 {{if .Why.Label}}
 <section class="banner" aria-labelledby="why-title">
-  <h2 id="why-title" class="eyebrow">{{if .Suspended}}Why it is suspended{{else}}Why your approval no longer holds{{end}}</h2>
+  <h2 id="why-title" class="eyebrow">{{if .Suspended}}Why it is suspended{{else if .Reader}}Why it isn't trading{{else}}Why your approval no longer holds{{end}}</h2>
   <p><strong>{{.Why.Label}}.</strong> {{.Why.Says}}</p>
   {{with .Kills}}<ul>{{range .}}<li>{{.What}}{{with .At}} since <span class="mono">{{.}}</span>{{end}}.</li>{{end}}</ul>{{end}}
 </section>
@@ -40,6 +40,7 @@
 </section>
 {{end}}
 
+{{if not .Reader}}
 <section class="card" id="waiting" aria-labelledby="waiting-title">
   <h2 id="waiting-title" class="eyebrow">Waits for you</h2>
   {{with .Asks.Fief}}<p>{{.}}</p>{{end}}
@@ -61,6 +62,7 @@
     <div class="actions"><button type="submit">Take your approval back</button></div>
   </form>{{end}}
 </section>
+{{end}}
 
 {{if not .GetUnreadable}}
 <section class="card" id="budget" aria-labelledby="budget-title">
@@ -114,7 +116,7 @@
     <div><dt>Gains</dt><dd>{{with .Gains.Label}}{{.}}{{else}}Not set yet{{end}}{{with .Gains.Says}}<br><span class="muted">{{.}}</span>{{end}}</dd></div>
     {{with .GetCeiling}}<div><dt>Ceiling of the lease</dt><dd class="mono">{{money .}}</dd></div>{{end}}
     <div><dt>Drawdown limit</dt><dd>{{with .Limit}}<span class="mono">{{amount .}}%</span> below its peak{{else}}Not set yet{{end}}</dd></div>
-    <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}{{if .Uncompared}}<br><span class="muted">OpenFief doesn't compare this account with a broker. It doesn't check whether your own trades there leave the fief short.</span>{{end}}</dd></div>
+    <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}{{if .Uncompared}}<br><span class="muted">OpenFief doesn't compare this account with a broker. It doesn't check whether {{if .Reader}}the owner's{{else}}your{{end}} own trades there leave the fief short.</span>{{end}}</dd></div>
     <div><dt>Sleeve</dt><dd>{{or .GetSleeveName .GetSleeveId}}</dd></div>
     <div><dt>Agent</dt><dd>{{template "shown-id" .Agent}}{{if .GetAgentImage}}<p class="help">{{with .AgentIs}}{{.}} {{end}}{{template "shown-id" .GetAgentImage}}{{if .GetAgentInstalled}}{{with .AgentSince}} since <span class="mono">{{.}}</span>{{end}}{{end}}{{if .AgentIs}}.{{end}}</p>{{else if .Runs}}<p class="help">OpenFief hasn't seen it run yet.</p>{{end}}</dd></div>
     <div><dt>Fief</dt><dd class="mono ident">{{template "shown-parts" shownID .GetId}}</dd></div>
@@ -131,8 +133,9 @@
 
 <section class="card" id="thesis" aria-labelledby="thesis-title">
   <h2 id="thesis-title" class="eyebrow">Thesis</h2>
-  {{with .Thesis}}
-  <p>{{if .Approved}}You read version {{.Approved}} when you approved this fief.{{if gt .Version .Approved}} The text has changed since: this is version {{.Version}}, which the fief follows now.{{end}}{{else if $.Data.Proposed}}You haven't approved a version of it yet{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{else}}No version that you approved is recorded{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{end}}</p>
+  {{if .GetThesisWithheld}}<p class="muted" data-thesis-withheld>The owner shares this fief's numbers with you, but not its thesis.</p>
+  {{else}}{{with .Thesis}}
+  <p>{{if .Approved}}{{if $.Data.Reader}}The owner read version {{.Approved}} when they approved this fief.{{else}}You read version {{.Approved}} when you approved this fief.{{end}}{{if gt .Version .Approved}} The text has changed since: this is version {{.Version}}, which the fief follows now.{{end}}{{else if and $.Data.Proposed (not $.Data.Reader)}}You haven't approved a version of it yet{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{else}}No version that {{if $.Data.Reader}}the owner{{else}}you{{end}} approved is recorded{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{end}}</p>
   {{if .Missing}}
   <p class="alert alert-warn">Its text can't be read.</p>
   <p class="help">Thesis {{template "shown-id" .ID}}</p>
@@ -146,7 +149,7 @@
     <dt>Sources</dt><dd>{{template "agent-list" .Sources}}</dd>
   </dl>
   {{end}}
-  {{end}}
+  {{end}}{{end}}
 </section>
 {{end}}
 

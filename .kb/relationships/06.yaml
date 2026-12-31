@@ -1875,3 +1875,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d659e9d5b3e8
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-waiting
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:47:47.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcb6ed3e60de
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-fiefwordssaid
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:56.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6b00f41a193

@@ -1287,13 +1287,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60610e543ae6
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefaccess-test-checkfiefcalls
-    to: TEST-core-fief-access
-    created_at: 2026-12-24T20:22:39.995Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e237ea45cef4
   - type: implements
     from: SYM-m1-views-app-fiefview-fiefview-owners
     to: REQ-views-fiefs-owner-only

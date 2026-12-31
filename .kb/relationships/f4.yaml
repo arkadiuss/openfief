@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad51f85e297d
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-testnowordforareaderspeakstotheowner
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:29.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe16b2d4f9d

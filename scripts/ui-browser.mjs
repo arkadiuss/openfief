@@ -38,7 +38,7 @@
 // The owner's approvals (D-244), over a test-only kind: what waits is listed and counted, a request's page shows what is signed, one passkey
 // prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved; a new fief's page shows its thesis's text above the button.
 // The owner's fiefs (D-239): the Accounts page links to them, and the list and a fief's page can be read without JavaScript in both themes, at
-// 360 px and at desktop width, the meters drawn inside their track; a viewer's pages have no link and the pages are refused them.
+// 360 px and at desktop width, the meters drawn inside their track; a reader's (D-297) have nothing to press and no thesis without its grant, and a viewer of no fief's account finds none.
 // The owner's kills (D-275): a fief's page leads to the page that confirms the kill of its agent, one passkey prompt kills, the page that follows
 // says what came of it, a cancelled prompt kills nothing, and an answer that is lost is said to be.
 // What the owner changes of their fiefs (D-239, D-250): a new one is typed, corrected and asked for, a lower mode holds at once, and one is revoked with
@@ -1268,7 +1268,7 @@ async function approvals(browser) {
 }
 
 // fiefs checks the owner's fiefs (D-239) with JavaScript off, narrow and wide, in both themes: the Accounts page links to them, a fief opens from the
-// list, a meter's parts stay inside it, no page scrolls sideways, and the pages only read. A viewer has neither the link nor the pages.
+// list, a meter's parts stay inside it, no page scrolls sideways, and the pages only read. So it goes for a reader, with the thesis grant and without; a viewer who may see no fief finds none, and no reader gets the pages that change or stop one.
 async function fiefs(browser) {
   for (const [width, scheme] of [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']]) {
     const label = `fiefs ${width} px ${scheme}`;
@@ -1307,8 +1307,34 @@ async function fiefs(browser) {
   await page.goto(base + '/test/sign-in-viewer', { waitUntil: 'networkidle' });
   await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
   check(await page.locator('a[href="/fiefs"]').count() === 0, "fiefs: a viewer's pages link to them");
-  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/kill', '/fiefs/new', '/fiefs/change/fief-active', '/fiefs/end/fief-active']) {
-    check((await page.goto(base + target)).status() === 403, `fiefs: a viewer is not refused ${target}`);
+  check((await page.goto(base + '/fiefs')).status() === 200 && (await page.textContent('main')).includes('No fiefs yet.'), 'fiefs: a viewer who may see none is not told that there is none');
+  check((await page.goto(base + '/fiefs/fief-active')).status() === 404, 'fiefs: a viewer finds a fief they may not see');
+  await ctx.close();
+  for (const theses of [true, false]) {
+    for (const [width, scheme] of [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']]) await fiefReader(browser, width, scheme, theses);
+  }
+}
+
+// fiefReader checks the fiefs' pages as a reader has them (D-297), with JavaScript off: with the thesis grant or without, nothing to press, no way to a
+// page of the owner's, no word to the owner, and no sideways scroll.
+async function fiefReader(browser, width, scheme, theses) {
+  const kind = theses ? 'reader-theses' : 'reader';
+  const label = `fiefs ${kind} ${width} px ${scheme}`;
+  const ctx = await context(browser, { viewport: { width, height: 800 }, colorScheme: scheme, javaScriptEnabled: false }, false);
+  const page = await ctx.newPage();
+  await page.goto(base + '/test/sign-in-reader' + (theses ? '?theses' : ''), { waitUntil: 'networkidle' });
+  await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs'), page.click('nav[aria-label="Accounts views"] a[href="/fiefs"]')]);
+  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/fief-suspended', '/fiefs/fief-proposed', '/fiefs/fief-unreadable', '/fiefs/fief-revoked', '/fiefs/fief-manual']) {
+    await page.goto(base + target, { waitUntil: 'networkidle' });
+    const text = await page.textContent('main');
+    check(text.includes('Synthetic Fund keeps compounding') === (theses && ['/fiefs', '/fiefs/fief-active'].includes(target)), `${label}: ${target} has the thesis where it should not, or lacks it`);
+    check(!text.includes('Waits for you') && await page.locator('main form, main button, main a[href^="/inbox"], main a[href^="/fiefs/kill"], main a[href^="/fiefs/change"], main a[href^="/fiefs/end"], main a[href^="/fiefs/sell"]').count() === 0, `${label}: ${target} has something of the owner's`);
+    check(await sideways(page) <= 0, `${label}: ${target} scrolls sideways`);
+    await page.screenshot({ path: path.join(out, `nojs-${width}-${scheme}-${kind}-${target.split('/').pop()}.png`), fullPage: true });
+  }
+  for (const target of ['/fiefs/kill', '/fiefs/new', '/fiefs/change/fief-active', '/fiefs/end/fief-active', '/fiefs/sell']) {
+    check((await page.goto(base + target)).status() === 403, `${label}: a reader is not refused ${target}`);
   }
   await ctx.close();
 }

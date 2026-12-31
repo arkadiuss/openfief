@@ -133,7 +133,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 		},
 		Value:    &views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall},
 		Latest:   &views.FiefLatestValue{FiefValue: views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall}},
-		Thesis:   views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2},
+		Thesis:   views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2, Versions: bothVersions()},
 		Holdings: []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
 		Tradable: []views.FiefTradable{{Instrument: f.in}},
 		Rules: &views.FiefRules{
@@ -191,6 +191,11 @@ func wantWorth(t *testing.T, got *views.Fief, value *views.FiefValue, latest *vi
 	}
 }
 
+// bothVersions are the versions of the thesis that fiefNames has.
+func bothVersions() []views.FiefThesisVersion {
+	return []views.FiefThesisVersion{{Version: 1, Statement: "It grows."}, {Version: 2, Statement: "It still grows.", Horizon: "long_term"}}
+}
+
 // TestAFiefShowsItsThesisAsItIsNow reads a proposed fief, which has no approved version
 // and shows the latest text, and an active one whose approved version no longer has the
 // text the owner signed: the page then names that version and shows no text.
@@ -201,7 +206,7 @@ func TestAFiefShowsItsThesisAsItIsNow(t *testing.T) {
 	f.propose(t, "fief-2", "5000")
 	for id, want := range map[string]views.FiefThesis{
 		"fief-1": {ID: fiefThesis, Approved: 1},
-		"fief-2": {ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
+		"fief-2": {ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2, Versions: bothVersions()},
 	} {
 		got, err := f.pages().Fief(t.Context(), id)
 		noErr(t, "reading the page", err)

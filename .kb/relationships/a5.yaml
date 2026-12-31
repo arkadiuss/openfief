@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f03999b0287
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checkfieflist
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:40:45.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f4ffbbe319c

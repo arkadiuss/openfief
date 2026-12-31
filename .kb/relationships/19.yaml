@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0122bd59325c
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checksharedhistory
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:42:12.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc84442f6121

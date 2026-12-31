@@ -2015,3 +2015,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1af3780a524
+  - type: implements
+    from: SYM-fiefread-views-fiefreader-fief-forreader
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:33:32.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3df96c954b04
+  - type: covered_by
+    from: SYM-fiefread-views-fiefreader-fief-forreader
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:33:32.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e0cc00640d0
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-history
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:47:14.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3990bcbda09

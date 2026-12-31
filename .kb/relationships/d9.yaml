@@ -1812,3 +1812,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-615ee059fc7a
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-orderwordssaid
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:59:05.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6375868cbde4

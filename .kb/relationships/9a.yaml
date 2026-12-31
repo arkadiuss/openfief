@@ -1980,3 +1980,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d3ab2ba1ce4
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefs-fiefcrumbs
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-31T20:36:06.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-607400233eb0
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefs-fiefcrumbs
+    to: TEST-ui-fiefs
+    created_at: 2026-12-31T20:36:07.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dcbd4bb7f43

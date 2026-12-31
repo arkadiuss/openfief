@@ -162,6 +162,6 @@ stateDiagram-v2
 
 The tracker, milestone M0, is built and released as alphas. The control plane on this page is milestone M1 and is being built now. The fiefs' arithmetic, the budget ledger, the rules, the order gateway, the approvals and the wake scheduler exist and are tested, and the owner's pages show a fief's records. Nothing trades yet: no page creates a fief, and no agent runs.
 
-M1 ends with a scripted agent, with no model, trading made-up instruments on a simulated broker on the public demo (D-263, D-305). Reviews, conversations and wake settings follow it. Agents driven by a model come in M2, and the first small fief with real money in M3 (D-232). Nothing here is ready for real money, and none of it is investment advice.
+M1 ends with a scripted agent, with no model, trading made-up instruments on a simulated broker on the public demo (D-263, D-305), where every visitor can read its fief and change nothing. Reviews, conversations and wake settings follow it. Agents driven by a model come in M2, and the first small fief with real money in M3 (D-232). Nothing here is ready for real money, and none of it is investment advice.
 
 For the details as built, read [Fiefs and execution](concepts/fiefs.md), [Wakes](concepts/wakes.md), the approvals in [Identity](concepts/identity.md#approvals) and [Draft theses](concepts/thesis.md). The decisions are in [section 4 of the design](DESIGN.md#4-control-plane-and-agents), and the [status page](/status/) shows which of them have code and tests behind them.
