@@ -67,7 +67,7 @@ flowchart LR
 
 ## Status and how to help
 
-OpenFief is an alpha, built in the open. Milestone M0, the tracker, is built and released: the core with its ledger, valuations and read API, the plugin operator and egress proxy, the built-in UI and connectors for Interactive Brokers, treasury bonds, end-of-day prices and NBP exchange rates run on the [demo](https://demo.openfief.dev). Milestone M1, the control plane for agents, is being built now: a scripted agent, with no model, trades inside an approved fief with a simulated broker, on a demo only. There is no connection to a real broker yet, agents are off by default, and an ordinary install starts none. Agents driven by a model and the first small real-money fief come after M1. The [status page](https://openfief.dev/docs/status/) tracks every decision. Useful now:
+OpenFief is an alpha, built in the open. Milestone M0, the tracker, is built and released: the core with its ledger, valuations and read API, the plugin operator and egress proxy, the built-in UI and connectors for Interactive Brokers, treasury bonds, end-of-day prices and NBP exchange rates run on the [demo](https://demo.openfief.dev). Milestone M1, the control plane for agents, is being built now: a scripted agent, with no model, trades inside an approved fief with a simulated broker, on a demo only. There is no connection to a real broker yet, agents are off by default, and an ordinary install wakes none. Agents driven by a model and the first small real-money fief come after M1. The [status page](https://openfief.dev/docs/status/) tracks every decision. Useful now:
 
 - Critique of the security model, especially the lease guarantees.
 - Experience with the Interactive Brokers API or its linked accounts as a Polish resident.

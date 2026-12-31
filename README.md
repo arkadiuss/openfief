@@ -4,7 +4,7 @@
 
 Self-hosted portfolio tracker and orchestrator for AI investment agents. Each agent gets a revocable capital lease with hard limits enforced outside the LLM. Bring your own agents, models and brokers.
 
-**Status:** pre-1.0 alpha. The tracker (M0) is built and released as alphas: the core service with its read API, the domain libraries, the plugin operator with image signature checks, the egress proxy, the built-in UI and the first-party connector plugins. The control plane for agents (M1) is being built: an agent trades inside a fief you approve, with a simulated broker and on a demo only. There is no connection to a real broker yet, agents are off by default, and an ordinary install starts none. Agents driven by a model are design only. The [status page](https://openfief.dev/docs/status/) tracks every decision.
+**Status:** pre-1.0 alpha. The tracker (M0) is built and released as alphas: the core service with its read API, the domain libraries, the plugin operator with image signature checks, the egress proxy, the built-in UI and the first-party connector plugins. The control plane for agents (M1) is being built: an agent trades inside a fief you approve, with a simulated broker and on a demo only. There is no connection to a real broker yet, agents are off by default, and an ordinary install wakes none. Agents driven by a model are design only. The [status page](https://openfief.dev/docs/status/) tracks every decision.
 
 ## Documents
 

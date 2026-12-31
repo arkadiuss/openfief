@@ -87,7 +87,7 @@ Semantic tokens, by job: `--bg`, `--surface`, `--sunken` for grounds; `--text`, 
 
 ## Components
 
-The pattern library, as drawn. M0 needs only the first group; the rest belong to the agent milestones and are not built (M1 and later).
+The pattern library, as drawn. M0 needs only the first group; the rest belong to the agent milestones and are built in part (M1 and later).
 
 **M0, tracker and built-in UI ([UI](../concepts/ui.md)):**
 
@@ -119,10 +119,10 @@ The pattern library, as drawn. M0 needs only the first group; the rest belong to
 
 - **Fiefs.** A view of *Accounts*, behind a segmented *Accounts · Fiefs* switch, for the owner only. A card per fief: the canton (grey once it is over), its account as the title, a state pill and a mode pill, the start of the thesis in the agent's frame, a meter of the lease in use with its parts named under it (holdings, open orders, fees kept for selling, losses not won back), then lease, used, left, value, fall from the peak, account and agent. A fief's page has a gold banner saying why it is suspended, then a card each for what waits for the owner, budget, terms, thesis, orders and history. The rules as chips, and the owner's actions beside the title, come later.
 
-**Later, agent surfaces (not built):**
+**Agent surfaces, built in part:**
 
-- **Approval request of an order.** On the owner's phone: the seal, the proposed order, the agent's "wrong if" condition, and the gateway's checks (within lease, rules pass, separate account). The page every kind of request shares is built ([Built-in UI](../concepts/ui.md#approvals)): the seal beside *Your decision*, with *Approve with your passkey* and *Deny*, plain labels in place of the design's *Seal it* and *Reject*. Values that come from the request stand in a frame (`--sunken`, `--border-strong`), and signs for characters that don't show in the warning colors, so neither passes for OpenFief's own words. An order's own words come with the gateway.
-- **Kill switch.** A sable panel titled *Raise the drawbridge*, saying what revoking does, with a `--danger` button that names the agent. Hold-to-confirm for two seconds **(P)**.
+- **Approval request of an order.** On the owner's phone: the seal, the proposed order, the agent's "wrong if" condition, and the gateway's checks (within lease, rules pass, separate account). The page every kind of request shares is built ([Built-in UI](../concepts/ui.md#approvals)): the seal beside *Your decision*, with *Approve with your passkey* and *Deny*, plain labels in place of the design's *Seal it* and *Reject*. Values that come from the request stand in a frame (`--sunken`, `--border-strong`), and signs for characters that don't show in the warning colors, so neither passes for OpenFief's own words.
+- **Kill switch.** A sable panel titled *Raise the drawbridge*, saying what revoking does, with a `--danger` button that names the agent. Hold-to-confirm for two seconds **(P)**. The page is built without the panel and the hold ([Killing agents](../concepts/ui.md#killing-agents)): a passkey confirms the kill.
 
 ## Kasztan, the mascot
 

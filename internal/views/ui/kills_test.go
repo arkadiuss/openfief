@@ -174,7 +174,7 @@ func TestKillingNeedsAPasskeyForTheAddress(t *testing.T) {
 	h.auth.locked(func() { h.auth.noPasskey = true })
 	rec := h.ownersPage(t, killForest)
 	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, "Killing needs a passkey for this address.", `<a href="/settings/models">Settings</a>: then no agent is woken`, "an agent at work now may still send one")
+	wantBody(t, rec, "Killing needs a passkey for this address.", `<a href="/settings/models">Settings</a>: then no agent is woken`, "An order the agent already asked for may still go out.")
 	wantNoBody(t, rec, killButton)
 	h.kills.refuses = viewsv1.KillRefusalReason_KILL_REFUSAL_REASON_NO_PASSKEY
 	rec = h.serve(t, withSession(request(http.MethodPost, killPath+"/sign/begin", `{`+scopeForest+`}`), ownerSession))

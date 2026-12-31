@@ -468,7 +468,7 @@ In the end-to-end suite the operator deploys the demo's `ui` instance from the U
 
 ## Not built yet
 
-- Fiefs: the sale of what a fief holds, a mode in which the owner places the orders, and what the core doesn't have yet: a fief's results, its agent's model spend (D-255) and wakes (D-260). The page doesn't say either that a fill the core keeps, or an order nobody can account for, waits for the owner's word (D-292, D-294).
+- Fiefs: a mode in which the owner places the orders, and what the core doesn't have yet: a fief's results, its agent's model spend (D-255) and wakes (D-260). The page doesn't say either that a fill the core keeps, or an order nobody can account for, waits for the owner's word (D-292, D-294).
 - Approvals: a lease change, a mode change or a reapproval names the thesis by its ID, version and the hash of its text, and its page doesn't show that text or link to it. The Ask box's *What needs me?* answers from the attention items alone, so it says "No check needs you" and doesn't mention a request that waits.
 - Safari and Firefox are not driven by the browser checks: the kept overview and its wipe are verified in Chromium only, and so is a link from another site opening its page. A browser that honors `Clear-Site-Data` only in part still has the copy wiped by offline.js and the worker.
 - A way to change the reporting currency from the UI.
