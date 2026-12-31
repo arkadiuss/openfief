@@ -1973,3 +1973,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51239aeeb587
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-checkrows
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:11:56.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b05b8b052184

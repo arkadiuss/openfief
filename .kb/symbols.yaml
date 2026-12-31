@@ -418992,34 +418992,6 @@ symbols:
         target: TEST-ingest-lot-misread
       - type: implements
         target: REQ-ingest-bond-lot-pasted-table
-  - id: SYM-lotfix-ingest-lotrows-firstfield
-    title: firstField
-    status: active
-    sourceFile: internal/ingest/lotrows.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-315 and D-98 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of lot entry, 2026-12-31
-      recorded_at: 2026-12-31T17:57:48.641Z
-    relationships:
-      - type: covered_by
-        target: TEST-ingest-lot-misread
-      - type: implements
-        target: REQ-ingest-bond-lot-pasted-table
-  - id: SYM-lotfix-ingest-lotrows-lastfield
-    title: lastField
-    status: active
-    sourceFile: internal/ingest/lotrows.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-315 and D-98 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of lot entry, 2026-12-31
-      recorded_at: 2026-12-31T17:58:11.563Z
-    relationships:
-      - type: covered_by
-        target: TEST-ingest-lot-misread
-      - type: implements
-        target: REQ-ingest-bond-lot-pasted-table
   - id: SYM-lotfix-ingest-lotrows-countsbonds
     title: countsBonds
     status: active
@@ -419526,3 +419498,217 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-sales
+  - id: SYM-lotfix-ingest-lotrows-abovetable
+    title: aboveTable
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:08:52.389Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-labelled
+    title: labelled
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:09:04.316Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-lotrow-names
+    title: lotRow.names
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:09:16.276Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-cellpatterns-headersof
+    title: cellPatterns.headersOf
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:09:31.192Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-measuresafter
+    title: measuresAfter
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:09:44.383Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-measuresbefore
+    title: measuresBefore
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:09:57.752Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-measuring
+    title: measuring
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:10:11.636Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotlines-lotrow-orderdates
+    title: lotRow.orderDates
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:10:27.185Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotlines-donewhole
+    title: doneWhole
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:10:44.916Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotlines-ismoment
+    title: isMoment
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:11:01.805Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotlines-isshare
+    title: isShare
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:11:17.137Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadtablesbelownumbers
+    title: TestReadTablesBelowNumbers
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:11:32.779Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread
+  - id: SYM-lotfix-ingest-lotmisread-test-checkrows
+    title: checkRows
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:11:46.493Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadlabelledcountsbeforeseries
+    title: TestReadLabelledCountsBeforeSeries
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:12:02.913Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadorderstatus
+    title: TestReadOrderStatus
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:12:15.354Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadwordsbesidenumbers
+    title: TestReadWordsBesideNumbers
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of 2dc36c119, 2026-12-31
+      recorded_at: 2026-12-31T19:12:28.312Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread

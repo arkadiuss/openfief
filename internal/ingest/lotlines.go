@@ -197,9 +197,9 @@ func (r *lotRow) after() *lotRow  { return &lotRow{cells: r.cells[r.seriesAt():]
 
 // orderKind is the kind of the order r is, or empty when r is none. A text
 // before its series that names an order makes it one, whatever numbers the row
-// has, and so does one after it that says the bonds were sold or redeemed. Any other text before the
-// series does when the row counts no bonds, or when it has a status and only
-// the date before the series, as an order does.
+// has, and so does one after it that says the bonds were sold or redeemed. Any
+// other text before the series does when the row counts no bonds, or when it has
+// a status and only the date before the series, as an order does.
 func (r *lotRow) orderKind() string {
 	before, after := r.before().of(cellWord), r.after().of(cellWord)
 	for _, text := range before {
@@ -275,7 +275,7 @@ func (l *BondLotLine) readOrder(r *lotRow, code, kind string) error {
 		l.Skipped = skipped
 		return err
 	}
-	dates := r.of(cellDate)
+	dates := r.orderDates()
 	if len(dates) != 1 {
 		return badLine("The order's date is missing. Copy the whole row, or " + asLot)
 	}
@@ -292,12 +292,21 @@ func (l *BondLotLine) readOrder(r *lotRow, code, kind string) error {
 	}
 	lot.Purchase, lot.PublishedRates, lot.ReviewedFee = purchase, true, true
 	n, ok := bondsFor(r.of(cellAmount), &lot)
-	if !ok || r.counts() {
+	if !ok || r.counts() || slices.ContainsFunc(r.of(cellOther), isShare) {
 		return badLine(noOrderValue)
 	}
 	lot.Quantity = n
 	l.Lot, l.Ordered = lot, true
 	return nil
+}
+
+// orderDates are the dates of r that may be the order's: those before its series,
+// since one after it may be the day of the status, or else every one.
+func (r *lotRow) orderDates() []string {
+	if dates := r.before().of(cellDate); len(dates) > 0 {
+		return dates
+	}
+	return r.of(cellDate)
 }
 
 // orderPurpose returns how an order of kind bought its bonds, or why it adds no
@@ -319,16 +328,54 @@ func orderPurpose(kind string, after []string) (BondPurchase, kernel.PublicText,
 	switch {
 	case !strings.HasPrefix(status, orderDone):
 		return 0, notDone(after[0]), nil
-	case status != orderDone, slices.ContainsFunc(after[1:], isPart):
+	case !doneWhole(status), slices.ContainsFunc(after, isPart):
 		return 0, "", badLine(noOrderValue)
 	}
 	return purchase, "", nil
 }
 
+// doneWhole reports whether status, in lower case, says that an order was
+// carried out and nothing that may take a part of that back: after it come only
+// "w całości", a day, a time or one of the links a page shows beside it.
+func doneWhole(status string) bool {
+	var words []string
+	for word := range strings.FieldsSeq(status) {
+		if word = strings.TrimFunc(word, unicode.IsPunct); word != "" && !isMoment(word) {
+			words = append(words, word)
+		}
+	}
+	if len(words) == 0 || words[0] != orderDone {
+		return false
+	}
+	words = words[1:]
+	if len(words) > 1 && words[0] == "w" && words[1] == "całości" {
+		words = words[2:]
+	}
+	links := []string{"szczegóły", "pobierz", "pokaż", "zobacz", "więcej", "potwierdzenie", "drukuj"}
+	return len(words) == 0 || slices.Contains(links, words[0])
+}
+
+// isMoment reports whether word looks like a date or a time, however written.
+func isMoment(word string) bool {
+	parts := strings.FieldsFunc(word, func(r rune) bool { return strings.ContainsRune("-./:", r) })
+	const dateParts = 3
+	if len(parts) != dateParts && !strings.Contains(word, ":") {
+		return false
+	}
+	return !slices.ContainsFunc(parts, func(p string) bool {
+		n, err := strconv.Atoi(p)
+		const year = 4
+		return err != nil || n < 0 || len(p) > 2 && len(p) != year
+	})
+}
+
+// isShare reports whether text is a percentage.
+func isShare(text string) bool { return strings.HasSuffix(text, "%") }
+
 // isPart reports whether text says that an order was carried out in part.
 func isPart(text string) bool {
 	lower := strings.ToLower(text)
-	return strings.Contains(lower, "częściow") || strings.Contains(lower, "czesciow")
+	return strings.Contains(lower, "część") || strings.Contains(lower, "części") || strings.Contains(lower, "czesci")
 }
 
 // bondsFor returns how many bonds at lot's price the one amount of amounts pays

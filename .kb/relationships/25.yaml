@@ -1924,3 +1924,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d94dc02b8652
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadtablesbelownumbers
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:11:40.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fedbfd3e463

@@ -2008,3 +2008,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54ae2a38a239
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-lotrow-orderdates
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:10:37.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2632f9ba819f
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-lotrow-orderdates
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:10:38.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28d320a738f5

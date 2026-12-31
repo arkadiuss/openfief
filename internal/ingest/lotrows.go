@@ -55,6 +55,8 @@ type lotRow struct {
 	// shifted says that the row comes from a table that may give each number of
 	// bonds before its series, so the number in the row may be the next one's.
 	shifted bool
+	// headers is how many column headers stand right before the row's first cell.
+	headers int
 }
 
 // cellPatterns are the patterns of the cells. A space that groups a number's
@@ -138,9 +140,11 @@ func splitLotRows(text string) ([]lotRow, []TextLine) {
 }
 
 // rowSplitter splits a text into rows. column holds the lines of one cell each
-// that aren't part of a row yet.
+// that aren't part of a row yet, and headers counts the column headers since the
+// last cell.
 type rowSplitter struct {
 	patterns *cellPatterns
+	headers  int
 	rows     []lotRow
 	leftOut  []TextLine
 	column   []lotRow
@@ -150,10 +154,12 @@ type rowSplitter struct {
 // line, or a row of its own.
 func (s *rowSplitter) take(number int, line string) {
 	cells := s.patterns.lineCells(line)
+	s.headers += s.patterns.headersOf(line)
 	if len(cells) == 0 {
 		return
 	}
-	r := lotRow{number: number, text: s.patterns.gap.ReplaceAllString(line, " "), cells: cells}
+	r := lotRow{number: number, text: s.patterns.gap.ReplaceAllString(line, " "), cells: cells, headers: s.headers}
+	s.headers = 0
 	if len(cells) == 1 {
 		s.column = append(s.column, r)
 		return
@@ -201,18 +207,57 @@ func (s *rowSplitter) endColumn() {
 // columnStarts returns where the rows of column start, and whether the column
 // may give each number of bonds before its series: a number stands alone right
 // before the first row, or one line further up. A number or a date right before
-// the first row is part of it, so the owner sees what doesn't fit.
+// the first row is part of it, so the owner sees what doesn't fit, unless it
+// stands above the table's headers.
 func columnStarts(column []lotRow) ([]int, bool) {
 	out := seriesStarts(column)
-	if len(out) == 0 || out[0] == 0 {
+	if len(out) == 0 {
 		return out, false
 	}
-	first := out[0]
-	before := &column[first-1]
-	if before.counts() || before.has(cellDate) {
-		out[0]--
+	first, shifted := out[0], false
+	for i := first - 1; i >= 0 && i >= first-2; i-- {
+		if aboveTable(column, i, first) {
+			break
+		}
+		shifted = shifted || column[i].counts()
+		if i == first-1 && (column[i].counts() || column[i].has(cellDate)) {
+			out[0] = i
+		}
 	}
-	return out, before.counts() || first > 1 && column[first-2].counts()
+	return out, shifted
+}
+
+// aboveTable reports whether the headers of a table stand between the cell at of
+// column and the row that starts at first, so the cell is no part of the row.
+// Where every row is a card, a header labels each cell: then a cell with a header
+// of its own belongs to a card, and so may one without where a number or a date
+// after it has none either.
+func aboveTable(column []lotRow, at, first int) bool {
+	const tableHeaders = 3 // fewer may be the label of a cell and those of empty ones
+	headers := 0
+	for i := at + 1; i <= first; i++ {
+		headers = max(headers, column[i].headers)
+	}
+	return headers >= tableHeaders || headers > 0 && column[at].headers == 0 && labelled(column[first:])
+}
+
+// labelled reports whether every number and date of the row column starts with
+// has a header right before it.
+func labelled(column []lotRow) bool {
+	named := false
+	for i := range column {
+		c := &column[i]
+		if c.names() {
+			if named {
+				break
+			}
+			named = true
+		}
+		if c.headers == 0 && (c.counts() || c.has(cellDate)) {
+			return false
+		}
+	}
+	return true
 }
 
 // seriesStarts returns where the rows of column start by their series, or by
@@ -220,11 +265,11 @@ func columnStarts(column []lotRow) ([]int, bool) {
 func seriesStarts(column []lotRow) []int {
 	var out []int
 	for i := range column {
-		if !column[i].has(cellSeries) && !column[i].has(cellPurchase) {
+		if !column[i].names() {
 			continue
 		}
 		const orderCells = 2 // an order's kind and date come before its series
-		if i >= orderCells && column[i-1].has(cellDate) && column[i-orderCells].has(cellWord) {
+		if i >= orderCells && column[i-1].has(cellDate) && column[i-orderCells].has(cellWord) && !aboveTable(column, i-1, i) {
 			i -= orderCells
 		}
 		out = append(out, i)
@@ -259,6 +304,9 @@ func joined(lines []lotRow) lotRow {
 // has reports whether r has a cell of kind.
 func (r *lotRow) has(kind cellKind) bool { return len(r.of(kind)) > 0 }
 
+// names reports whether r names a series.
+func (r *lotRow) names() bool { return r.has(cellSeries) || r.has(cellPurchase) }
+
 // counts reports whether r has a number that may count its bonds.
 func (r *lotRow) counts() bool { return r.has(cellNumber) || r.has(cellUnclear) }
 
@@ -287,6 +335,17 @@ func (p *cellPatterns) lineCells(line string) []cell {
 		}
 	}
 	return out
+}
+
+// headersOf returns how many column headers line has.
+func (p *cellPatterns) headersOf(line string) int {
+	n := 0
+	for _, part := range p.gap.Split(line, -1) {
+		if isTableHeader(strings.TrimSpace(part)) {
+			n++
+		}
+	}
+	return n
 }
 
 // partCells returns the cells of a part of a line with no tab and no two spaces
@@ -328,22 +387,41 @@ func markMeasures(cells []cell) {
 		if cells[i].kind != cellNumber {
 			continue
 		}
-		if i > 0 && cells[i-1].kind == cellWord && !countsBonds(lastField(cells[i-1].text)) ||
-			i+1 < len(cells) && cells[i+1].kind == cellWord && !countsBonds(firstField(cells[i+1].text)) {
+		if i > 0 && cells[i-1].kind == cellWord && measuresAfter(cells[i-1].text) ||
+			i+1 < len(cells) && cells[i+1].kind == cellWord && measuresBefore(cells[i+1].text) {
 			cells[i].kind = cellUnclear
 		}
 	}
 }
 
-// firstField and lastField are the first and the last word of text.
-func firstField(text string) string { return strings.Fields(text)[0] }
-func lastField(text string) string  { f := strings.Fields(text); return f[len(f)-1] }
+// measuresAfter reports whether text may say what the number after it measures.
+func measuresAfter(text string) bool {
+	words := measuring(text)
+	return len(words) > 0 && !countsBonds(words[len(words)-1])
+}
+
+// measuresBefore reports whether text may say what the number before it measures.
+// A text that only leads to a date, such as "on", doesn't.
+func measuresBefore(text string) bool {
+	words := measuring(text)
+	switch strings.ToLower(strings.Join(words, " ")) {
+	case "", "on", "dnia", "z dnia":
+		return false
+	}
+	return !countsBonds(words[0])
+}
+
+// measuring returns the words of text without the lone dashes and bars people
+// write between values.
+func measuring(text string) []string {
+	return slices.DeleteFunc(strings.Fields(text), func(w string) bool { return strings.Trim(w, "-–—|") == "" })
+}
 
 // countsBonds reports whether word beside a number leaves it a number of bonds:
 // it names them or says how they were bought.
 func countsBonds(word string) bool {
 	word = strings.ToLower(strings.TrimFunc(word, unicode.IsPunct))
-	return word == "szt" || word == "liczba" || slices.ContainsFunc([]string{"sztuk", "obligacj", "bond", exchangeWord, "zamian"},
+	return word == "szt" || word == "qty" || word == "liczba" || slices.ContainsFunc([]string{"sztuk", "obligacj", "bond", exchangeWord, "zamian"},
 		func(start string) bool { return strings.HasPrefix(word, start) })
 }
 
@@ -371,14 +449,20 @@ func (p *cellPatterns) cutSpaced(text string) (spacedCut, bool) {
 }
 
 // isText reports whether cells are words with numbers among them at most, such
-// as "Page 1 of 3", and not a number alone.
+// as "Page 1 of 3", and not a number alone. The status of an order may have a date
+// too.
 func isText(cells []cell) bool {
 	words := false
+	status := len(cells) > 0 && cells[0].kind == cellWord && strings.HasPrefix(strings.ToLower(cells[0].text), orderDone)
 	for _, c := range cells {
 		switch c.kind { //nolint:exhaustive // every other kind is no text
 		case cellWord:
 			words = true
 		case cellNumber, cellUnclear, cellOddDate, cellOther:
+		case cellDate:
+			if !status {
+				return false
+			}
 		default:
 			return false
 		}
@@ -435,7 +519,7 @@ func (p *cellPatterns) wordCell(w string) cell {
 		return cell{cellNumber, digitsOf(w)}
 	case p.cents.MatchString(w):
 		return cell{cellAmount, w}
-	case p.timeOfDay.MatchString(w):
+	case p.timeOfDay.MatchString(strings.Trim(w, "()")):
 		return cell{cellOther, w}
 	case p.oddDate.MatchString(w):
 		return cell{cellOddDate, w}

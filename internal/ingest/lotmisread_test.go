@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+
 	"github.com/arkadiuss/openfief/internal/ingest"
 )
 
@@ -161,5 +163,136 @@ func TestReadCountsBeforeSeries(t *testing.T) {
 	}
 	if list, err := ingest.ReadBondLotLines("40\nEDO0536\n2026-05-04", onDay(t, "2026-10-29")); err != nil || list.Lines[0].Text != "40 EDO0536 2026-05-04" {
 		t.Errorf("the line reads %+v, %v; want the number in it", list, err)
+	}
+}
+
+// TestReadTablesBelowNumbers checks that a count, a page size or a date above
+// either of the bond service's tables changes none of its rows, however they were
+// copied.
+func TestReadTablesBelowNumbers(t *testing.T) {
+	t.Parallel()
+	held := copies([]string{"Emisja", "Liczba", "Wartość", "Data wykupu"}, [][]string{
+		{"EDO0536", "40", "4 012,00 PLN", "2036-05-04"}, {"COI0827", "31", "3 311,42 PLN", "2027-08-17"},
+	})
+	orders := copies([]string{"Rodzaj dyspozycji", "Data złożenia", "Emisja", "Wartość", "Status"}, [][]string{
+		{"Zakup", "2026-05-12", "EDO0536", "4 000,00 PLN", "Zrealizowana"}, {"Przedterminowy wykup", "2026-10-12", "COI0530", "104,20 PLN", "Zrealizowana"},
+	})
+	tests := []struct {
+		tables map[string]string
+		want   []readLine
+	}{
+		{held, []readLine{{1, "EDO0536 40 2026-05-04 cash matures 2036-05-04", ""}, {2, "COI0827 31 2023-08-17 cash matures 2027-08-17", ""}}},
+		{orders, []readLine{{1, "EDO0536 40 2026-05-12 cash ordered", ""}, {2, "", "An order of the kind “Przedterminowy wykup” adds no lot."}}},
+	}
+	for _, above := range []string{
+		"Moje obligacje\n4", "Pokaż\n10", "Pokaż\n10\nwierszy", "1.000", "Stan na\n2026-10-28", "Stan na\n2026-05-20", "2026-10-28",
+		"4\n2026-10-28", "Stan na\n2026-10-28\n4", "Wykup\n2026-10-28",
+	} {
+		for _, tt := range tests {
+			for name, table := range tt.tables {
+				t.Run(above+" "+name, func(t *testing.T) {
+					t.Parallel()
+					checkRows(t, above+"\n"+table, tt.want)
+				})
+			}
+		}
+	}
+	checkLines(t, "Liczba\n4\nEmisja\nLiczba\nWartość\nData wykupu\nEDO0536\n40\n4 012,00 PLN\n2036-05-04", []readLine{{7, "EDO0536 40 2026-05-04 cash matures 2036-05-04", ""}})
+}
+
+// checkRows is checkLines with the rows numbered from 1, since the line a row
+// starts on depends on how its table was copied.
+func checkRows(t *testing.T, text string, want []readLine) {
+	t.Helper()
+	list, err := ingest.ReadBondLotLines(text, onDay(t, "2026-10-29"))
+	if err != nil {
+		t.Fatalf("ReadBondLotLines: %v", err)
+	}
+	got := readLines(t, list.Lines)
+	for i := range got {
+		got[i].Number = i + 1
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("rows of %q (-want +got):\n%s", text, diff)
+	}
+}
+
+// TestReadLabelledCountsBeforeSeries checks that a header between a number and the
+// series below it doesn't hide that each number belongs to the series after it.
+func TestReadLabelledCountsBeforeSeries(t *testing.T) {
+	t.Parallel()
+	for _, text := range []string{
+		"Liczba/40/Emisja/EDO0536/Data wykupu/2036-05-04/Liczba/30/Emisja/EDO0636/Data wykupu/2036-06-04/Liczba/70",
+		"40/Emisja/EDO0536/Data wykupu/2036-05-04/30/Emisja/EDO0636/Data wykupu/2036-06-04/70",
+		"Liczba\t40/Emisja\tEDO0536/Data wykupu\t2036-05-04/Liczba\t30/Emisja\tEDO0636/Data wykupu\t2036-06-04/Liczba\t70",
+		"Liczba/Emisja/Data wykupu/40/EDO0536/2036-05-04/30/EDO0636/2036-06-04/70",
+		"4/Liczba/Emisja/Data wykupu/40/EDO0536/2036-05-04/30/EDO0636/2036-06-04/70",
+		"2026-05-04/Emisja/EDO0536/40/2026-05-05/Emisja/EDO0536/30",
+	} {
+		t.Run(text, func(t *testing.T) {
+			t.Parallel()
+			list, err := ingest.ReadBondLotLines(strings.ReplaceAll(text, "/", "\n"), onDay(t, "2026-10-29"))
+			if err != nil {
+				t.Fatalf("ReadBondLotLines: %v", err)
+			}
+			for i := range list.Lines {
+				if l := &list.Lines[i]; l.Books() {
+					t.Errorf("line %d reads as %s bonds of %s, want it to need a fix", l.Number, l.Lot.Quantity.Decimal(), l.Lot.Series())
+				}
+			}
+		})
+	}
+}
+
+// TestReadOrderStatus checks that what a page shows beside the status of an order
+// that was carried out doesn't hide it, and that only what may say how much of it
+// was needs a fix.
+func TestReadOrderStatus(t *testing.T) {
+	t.Parallel()
+	const done = "EDO0536 40 2026-05-12 cash ordered"
+	for status, lot := range map[string]string{
+		"Zrealizowana w całości": done, "Zrealizowana (2026-05-14)": done, "Zrealizowana.": done, "Zrealizowana Szczegóły": done,
+		"Zrealizowana 2026-05-14": done, "Zrealizowana (14.05.2026)": done, "Zrealizowana 14.05.2026": done, "Zrealizowana (2026-05-14 12:30)": done,
+		"Zrealizowana - w całości, 2026-05-14 Szczegóły": done, "ZREALIZOWANA": done, "Zrealizowana Pobierz potwierdzenie": done,
+		"Zrealizowana częściowo": "", "Zrealizowana (częściowo)": "", "Zrealizowana w części": "", "Zrealizowana w 50%": "", "Zrealizowana 50%": "",
+		"Zrealizowana nie w całości": "", "Zrealizowana (20)": "", "Zrealizowana 20 z 40": "", "Zrealizowana (20 z 40)": "", "Zrealizowana/20": "",
+		"Zrealizowana Szczegóły częściowo": "", "Zrealizowana w połowie": "", "Zrealizowana w": "",
+	} {
+		for _, gap := range []string{"\t", " ", "\n"} {
+			t.Run(status+gap, func(t *testing.T) {
+				t.Parallel()
+				says := ""
+				if lot == "" {
+					says = saysValue
+				}
+				checkLines(t, strings.Join([]string{"Zakup", "2026-05-12", "EDO0536", "4 000,00 PLN", status}, gap), []readLine{{1, lot, says}})
+			})
+		}
+	}
+}
+
+// TestReadWordsBesideNumbers checks that a dash and the plain words people write
+// between a number of bonds and a date leave the number one, and that nothing that
+// may measure it does.
+func TestReadWordsBesideNumbers(t *testing.T) {
+	t.Parallel()
+	const forty = "EDO0536 40 2026-05-04 cash"
+	for text, lot := range map[string]string{
+		"EDO0536 - 40 - 2026-05-04": forty, "EDO0536 – 40 – 2026-05-04": forty, "EDO0536 | 40 | 2026-05-04": forty,
+		"EDO0536 qty 40 2026-05-04": forty, "EDO0536 qty: 40 2026-05-04": forty, "EDO0536 40 qty 2026-05-04": forty,
+		"EDO0536 szt. 40 2026-05-04": forty, "EDO0536 40 szt 2026-05-04": forty, "EDO0536 40 szt. z dnia 2026-05-04": forty,
+		"EDO0536 40 on 2026-05-04": forty, "EDO0536 40 dnia 2026-05-04": forty, "EDO0536 40 z dnia 2026-05-04": forty,
+		"- EDO0536 40 2026-05-04": forty, "EDO0536 - 40 szt. - 2026-05-04": forty,
+		"EDO0536 wartość - 4000 2026-05-04": "", "EDO0536 4000 - EUR 2026-05-04": "", "EDO0536 on 4 2026-05-04": "", "EDO0536 dnia 4 2026-05-04": "",
+		"EDO0536 4 - tys. 2026-05-04": "", "EDO0536 40 on hold 2026-05-04": "", "EDO0536 40 z 2026-05-04": "",
+	} {
+		t.Run(text, func(t *testing.T) {
+			t.Parallel()
+			says := ""
+			if lot == "" {
+				says = saysNumber
+			}
+			checkLines(t, text, []readLine{{1, lot, says}})
+		})
 	}
 }
