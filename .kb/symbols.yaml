@@ -419712,3 +419712,71 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ingest-lot-misread
+  - id: SYM-lotfix-ingest-lotrows-titled
+    title: titled
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of f9729a14c, 2026-12-31
+      recorded_at: 2026-12-31T19:30:36.212Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-endsuncounted
+    title: endsUncounted
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of f9729a14c, 2026-12-31
+      recorded_at: 2026-12-31T19:30:49.797Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-lotrow-isordertitle
+    title: lotRow.isOrderTitle
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of f9729a14c, 2026-12-31
+      recorded_at: 2026-12-31T19:31:01.126Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotrows-lotrow-hasvalue
+    title: lotRow.hasValue
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of f9729a14c, 2026-12-31
+      recorded_at: 2026-12-31T19:31:11.893Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-misread
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadorderaboveseries
+    title: TestReadOrderAboveSeries
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the review of f9729a14c, 2026-12-31
+      recorded_at: 2026-12-31T19:31:22.513Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread

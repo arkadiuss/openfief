@@ -1980,3 +1980,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a04797e7016
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-lotrow-hasvalue
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:31:18.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86cbb5259587
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-lotrow-hasvalue
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:31:18.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c32dfa0f1c52

@@ -228,6 +228,8 @@ func TestReadLabelledCountsBeforeSeries(t *testing.T) {
 		"Liczba/Emisja/Data wykupu/40/EDO0536/2036-05-04/30/EDO0636/2036-06-04/70",
 		"4/Liczba/Emisja/Data wykupu/40/EDO0536/2036-05-04/30/EDO0636/2036-06-04/70",
 		"2026-05-04/Emisja/EDO0536/40/2026-05-05/Emisja/EDO0536/30",
+		"Liczba/40/Status/Opłata (1 szt.)/Emisja/EDO0536/Data wykupu/2036-05-04/Liczba/30/Status/Opłata (1 szt.)/Emisja/EDO0636/Data wykupu/2036-06-04",
+		"40/Emisja/EDO0536/Data wykupu/2036-05-04/Liczba/30/Emisja/EDO0636/Data wykupu/2036-06-04",
 	} {
 		t.Run(text, func(t *testing.T) {
 			t.Parallel()
@@ -256,6 +258,8 @@ func TestReadOrderStatus(t *testing.T) {
 		"Zrealizowana - w całości, 2026-05-14 Szczegóły": done, "ZREALIZOWANA": done, "Zrealizowana Pobierz potwierdzenie": done,
 		"Zrealizowana częściowo": "", "Zrealizowana (częściowo)": "", "Zrealizowana w części": "", "Zrealizowana w 50%": "", "Zrealizowana 50%": "",
 		"Zrealizowana nie w całości": "", "Zrealizowana (20)": "", "Zrealizowana 20 z 40": "", "Zrealizowana (20 z 40)": "", "Zrealizowana/20": "",
+		"Zrealizowana Szczegóły, pobierz potwierdzenie": done, "Zrealizowana 20:40": done, "Zrealizowana 23:59:59": done,
+		"Zrealizowana Szczegóły 20 z 40": "", "Zrealizowana, zobacz: anulowano 20": "", "Zrealizowana 24:40": "", "Zrealizowana 20:60": "",
 		"Zrealizowana Szczegóły częściowo": "", "Zrealizowana w połowie": "", "Zrealizowana w": "",
 	} {
 		for _, gap := range []string{"\t", " ", "\n"} {
@@ -293,6 +297,36 @@ func TestReadWordsBesideNumbers(t *testing.T) {
 				says = saysNumber
 			}
 			checkLines(t, text, []readLine{{1, lot, says}})
+		})
+	}
+}
+
+// TestReadOrderAboveSeries checks that the kind of an order right above the first
+// series, in a text copied one cell a line, makes that row an order, and that a
+// page's title, also one above the table's headers, doesn't.
+func TestReadOrderAboveSeries(t *testing.T) {
+	t.Parallel()
+	const (
+		row   = "/EDO0536/40/2026-05-04"
+		write = "Remove the line, or write the lot as a series, a number of bonds and a purchase date."
+	)
+	tests := []struct {
+		cells string
+		want  []readLine
+	}{
+		{"Przedterminowy wykup" + row, []readLine{{1, "", "An order of the kind “Przedterminowy wykup” adds no lot."}}},
+		{"Zamiana" + row, []readLine{{1, "", saysStatus}}},
+		{"Sprzedaż" + row, []readLine{{1, "", "OpenFief doesn't know orders of the kind “Sprzedaż”. " + write}}},
+		{"Konto/ZAKUP" + row, []readLine{{2, "", saysStatus}}},
+		{"Wykup" + row, []readLine{{2, "EDO0536 40 2026-05-04 cash", ""}}},
+		{"Przedterminowy wykup/Emisja/Liczba/Data wykupu/EDO0536/40/2036-05-04/Przedterminowy wykup/EDO0636/30/2036-06-04", []readLine{
+			{5, "EDO0536 40 2026-05-04 cash matures 2036-05-04", ""}, {9, "EDO0636 30 2026-06-04 cash matures 2036-06-04", ""},
+		}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.cells, func(t *testing.T) {
+			t.Parallel()
+			checkLines(t, strings.ReplaceAll(tt.cells, "/", "\n"), tt.want)
 		})
 	}
 }

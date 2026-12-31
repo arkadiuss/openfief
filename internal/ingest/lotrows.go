@@ -95,7 +95,7 @@ func newCellPatterns() *cellPatterns {
 		number:     regexp.MustCompile(`^-?\d{1,9}(?:\.\d)?$`),
 		grouped:    regexp.MustCompile(`^` + apart + `$`),
 		rate:       regexp.MustCompile(`^[-+]?\d+(?:[.,]\d+)?%$`),
-		timeOfDay:  regexp.MustCompile(`^\d{1,2}:\d{2}(?::\d{2})?$`),
+		timeOfDay:  regexp.MustCompile(`^(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$`),
 		oddDate:    regexp.MustCompile(`^(?:\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]\d{4}|\d{1,2}[-./]\d{1,2}[-./]\d{2}$)`),
 		digits:     regexp.MustCompile(`^[-+]?\d`),
 		purchase:   regexp.MustCompile(start + `([A-Za-z]{3}\d{4}\s*/\s*\d+)`),
@@ -207,24 +207,45 @@ func (s *rowSplitter) endColumn() {
 // columnStarts returns where the rows of column start, and whether the column
 // may give each number of bonds before its series: a number stands alone right
 // before the first row, or one line further up. A number or a date right before
-// the first row is part of it, so the owner sees what doesn't fit, unless it
-// stands above the table's headers.
+// the first row is part of it, so the owner sees what doesn't fit, and so is the
+// kind of an order there, unless it stands above the table's headers.
 func columnStarts(column []lotRow) ([]int, bool) {
 	out := seriesStarts(column)
 	if len(out) == 0 {
 		return out, false
 	}
+	const near = 2 // how many cells above the first row a number may belong to it
 	first, shifted := out[0], false
-	for i := first - 1; i >= 0 && i >= first-2; i-- {
+	for i := first - 1; i >= max(first-near, 0); i-- {
 		if aboveTable(column, i, first) {
 			break
 		}
 		shifted = shifted || column[i].counts()
-		if i == first-1 && (column[i].counts() || column[i].has(cellDate)) {
+		if i == first-1 && column[i].hasValue() {
 			out[0] = i
 		}
 	}
-	return out, shifted
+	if out[0] == first && titled(column, first) {
+		out[0]--
+	}
+	return out, shifted || endsUncounted(column, out)
+}
+
+// titled reports whether the row that starts by its series at first has the kind of
+// an order right above it, as its own.
+func titled(column []lotRow, first int) bool {
+	return first > 0 && column[first].names() && column[first-1].isOrderTitle() && !aboveTable(column, first-1, first)
+}
+
+// endsUncounted reports whether column has a number above its rows, which start at
+// starts, and none in the last of them although the others count bonds. Then each
+// row may have the number of the next one, whatever stands between.
+func endsUncounted(column []lotRow, starts []int) bool {
+	if !slices.ContainsFunc(column[:starts[0]], func(r lotRow) bool { return r.counts() }) {
+		return false
+	}
+	rows, last := joined(column[starts[0]:]), joined(column[starts[len(starts)-1]:])
+	return rows.counts() && !last.counts()
 }
 
 // aboveTable reports whether the headers of a table stand between the cell at of
@@ -253,7 +274,7 @@ func labelled(column []lotRow) bool {
 			}
 			named = true
 		}
-		if c.headers == 0 && (c.counts() || c.has(cellDate)) {
+		if c.headers == 0 && c.hasValue() {
 			return false
 		}
 	}
@@ -310,6 +331,9 @@ func (r *lotRow) names() bool { return r.has(cellSeries) || r.has(cellPurchase) 
 // counts reports whether r has a number that may count its bonds.
 func (r *lotRow) counts() bool { return r.has(cellNumber) || r.has(cellUnclear) }
 
+// hasValue reports whether r has a number that may count bonds, or a date.
+func (r *lotRow) hasValue() bool { return r.counts() || r.has(cellDate) }
+
 // of returns the texts of r's cells of kind.
 func (r *lotRow) of(kind cellKind) []string {
 	var out []string
@@ -324,6 +348,12 @@ func (r *lotRow) of(kind cellKind) []string {
 // isWord reports whether r is the one word w.
 func (r *lotRow) isWord(w string) bool {
 	return len(r.cells) == 1 && r.cells[0].kind == cellWord && strings.EqualFold(r.cells[0].text, w)
+}
+
+// isOrderTitle reports whether r is nothing but a kind of order that heads no page
+// of the bond service, as "Wykup" alone may.
+func (r *lotRow) isOrderTitle() bool {
+	return slices.ContainsFunc([]string{"przedterminowy wykup", orderPurchase, orderExchange, "sprzedaż"}, r.isWord)
 }
 
 // lineCells returns line's cells, without column headers.

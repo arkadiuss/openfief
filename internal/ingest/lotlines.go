@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 	"unicode"
 
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
@@ -336,7 +337,7 @@ func orderPurpose(kind string, after []string) (BondPurchase, kernel.PublicText,
 
 // doneWhole reports whether status, in lower case, says that an order was
 // carried out and nothing that may take a part of that back: after it come only
-// "w całości", a day, a time or one of the links a page shows beside it.
+// "w całości", days, times and the links a page shows beside it.
 func doneWhole(status string) bool {
 	var words []string
 	for word := range strings.FieldsSeq(status) {
@@ -352,14 +353,19 @@ func doneWhole(status string) bool {
 		words = words[2:]
 	}
 	links := []string{"szczegóły", "pobierz", "pokaż", "zobacz", "więcej", "potwierdzenie", "drukuj"}
-	return len(words) == 0 || slices.Contains(links, words[0])
+	return !slices.ContainsFunc(words, func(w string) bool { return !slices.Contains(links, w) })
 }
 
 // isMoment reports whether word looks like a date or a time, however written.
 func isMoment(word string) bool {
-	parts := strings.FieldsFunc(word, func(r rune) bool { return strings.ContainsRune("-./:", r) })
+	for _, layout := range []string{"15:04", "15:04:05"} {
+		if _, err := time.Parse(layout, word); err == nil {
+			return true
+		}
+	}
+	parts := strings.FieldsFunc(word, func(r rune) bool { return strings.ContainsRune("-./", r) })
 	const dateParts = 3
-	if len(parts) != dateParts && !strings.Contains(word, ":") {
+	if len(parts) != dateParts {
 		return false
 	}
 	return !slices.ContainsFunc(parts, func(p string) bool {

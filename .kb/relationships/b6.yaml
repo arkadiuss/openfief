@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-402564a1bf45
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-lotrow-isordertitle
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:31:07.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-279a80a08e1c
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-lotrow-isordertitle
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:31:07.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d7ec4b9ff06
