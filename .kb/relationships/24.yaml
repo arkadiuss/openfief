@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a63504140cba
+  - type: verified_by
+    from: SCEN-demo-reset-cutover
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:26:56.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aaf532c545c

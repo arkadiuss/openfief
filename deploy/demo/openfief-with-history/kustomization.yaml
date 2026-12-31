@@ -1,0 +1,37 @@
+# The demo with its agent and the agent's history on. Nothing deploys this directory: `task demo:validate` builds it, so
+# the layer in ../history keeps fitting the demo while it is off.
+#
+# To switch it on (docs/dev/demo.md#the-agents-layer), move the three blocks below into ../openfief/kustomization.yaml:
+# the component after ../model in `components:`, the image to the end of `images:`, where scripts/demo/pin-images.sh
+# then pins it, and `replacements:` as it is. Delete this directory in the same change.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../openfief
+components:
+  - ../history
+configurations:
+  - image-fields.yaml
+images:
+  - name: ghcr.io/arkadiuss/openfief/agent-scripted
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+# The agent's image is pinned once, in `images:`; its digest goes from there to the two programs that let it trade.
+replacements:
+  - source:
+      kind: Plugin
+      name: demo-agent
+      fieldPath: spec.image
+      options:
+        delimiter: '@'
+        index: 1
+    targets:
+      - select:
+          kind: Job
+          name: demo-seed
+        fieldPaths:
+          - spec.template.spec.containers.[name=demo-history].env.[name=OPENFIEF_SCRIPTED_AGENT_DIGEST].value
+      - select:
+          kind: Deployment
+          name: openfief-core
+        fieldPaths:
+          - spec.template.spec.containers.[name=core].env.[name=OPENFIEF_SCRIPTED_AGENT_DIGEST].value

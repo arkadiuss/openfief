@@ -21,7 +21,7 @@ func demoHistory(pool *pgxpool.Pool, auth *authConfig) func(ctx context.Context)
 }
 
 // historyComplete says whether the demo marker is there and doesn't say history_complete = false:
-// a marker without that column, as cmd/demo-seed writes it today, has no past to wait for.
+// a marker that doesn't say, as cmd/demo-seed writes it when no history follows, has no past to wait for.
 func historyComplete(ctx context.Context, pool *pgxpool.Pool) (bool, error) {
 	if _, there, err := loadedDemo(pool)(ctx); err != nil || !there {
 		return false, err

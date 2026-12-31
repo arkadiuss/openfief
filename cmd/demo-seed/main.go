@@ -8,13 +8,13 @@
 // It is for demo databases only. It refuses a database that holds ledger or
 // valuation data without the demo marker it writes itself, so it cannot
 // overwrite a real portfolio by accident; --reset-demo empties a marked demo
-// database first, and so does a demo database another build of the loader
-// filled: data stored before the first release is reseeded, not migrated
-// (D-161). It logs internal IDs and counts only, never amounts.
+// database first, and so does a demo database of another version of the
+// dataset and the agent's history (demo.Version): it is reseeded, not migrated
+// (D-161). With --history, so does one whose history isn't complete. It logs internal IDs and counts only, never amounts.
 //
 // Usage:
 //
-//	OPENFIEF_DEMO_DSN=postgres://... demo-seed [--reset-demo] [--today 2026-10-28] [--seed N] [--offline]
+//	OPENFIEF_DEMO_DSN=postgres://... demo-seed [--reset-demo] [--history] [--today 2026-10-28] [--seed N] [--offline]
 package main
 
 import (
@@ -29,6 +29,7 @@ import (
 	"time"
 	_ "time/tzdata" // the distroless image has no zoneinfo for Europe/Warsaw
 
+	"github.com/arkadiuss/openfief/internal/demo"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/valuation/nbp"
 )
@@ -89,10 +90,13 @@ type config struct {
 	// (modelSettingsFile) to store when the database has none; empty stores
 	// nothing, as the demo does until its model is turned on.
 	ModelSettings string
-	// Loader names this build of the loader (loaderBuild): a marked
-	// database another build filled is reseeded (D-161). Empty never
-	// reseeds on its own.
-	Loader string
+	// Version is demo.Version: a marked database of another one is reseeded
+	// (D-161).
+	Version string
+	// History says that the agent's history is played after this load (D-300),
+	// so the marker says that it isn't complete yet, and a demo whose history
+	// broke off is loaded again.
+	History bool
 }
 
 func main() {
@@ -104,9 +108,6 @@ func main() {
 	}
 	if cfg.ModelSettings == "" {
 		cfg.ModelSettings = os.Getenv(modelSettingsEnv)
-	}
-	if cfg.Loader, err = loaderBuild(); err != nil {
-		log.Warn("demo-seed: unknown build, a demo another build loaded is not reseeded", "error", err)
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	err = run(ctx, &cfg, log)
@@ -122,6 +123,7 @@ func main() {
 func parseConfig(args []string, dsn string, now time.Time) (config, error) {
 	fs := flag.NewFlagSet("demo-seed", flag.ContinueOnError)
 	reset := fs.Bool("reset-demo", false, "empty a database marked as a demo database before loading")
+	history := fs.Bool("history", false, "the agent's history is played after this load: the core's trading waits for it, and a demo whose history isn't complete is emptied and loaded again")
 	today := fs.String("today", "", "the dataset's today, YYYY-MM-DD (default: today in Europe/Warsaw)")
 	seed := fs.Uint64("seed", defaultSeed, "seed of the generated history and prices")
 	offline := fs.Bool("offline", false, "use the committed NBP rates instead of fetching them")
@@ -139,7 +141,7 @@ func parseConfig(args []string, dsn string, now time.Time) (config, error) {
 	if *fxSource == "" {
 		return config{}, errNoFXSource
 	}
-	cfg := config{DSN: dsn, Seed: *seed, Reset: *reset, Offline: *offline, NBPURL: *nbpURL, FXSource: *fxSource, Wait: *wait, DBWait: *dbWait, ModelSettings: *modelSettings}
+	cfg := config{DSN: dsn, Seed: *seed, Reset: *reset, Offline: *offline, NBPURL: *nbpURL, FXSource: *fxSource, Wait: *wait, DBWait: *dbWait, ModelSettings: *modelSettings, Version: demo.Version, History: *history}
 	if *today == "" {
 		loc, err := time.LoadLocation("Europe/Warsaw")
 		if err != nil {

@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccbea8220687
+  - type: implements
+    from: SYM-m1-demo-guard-loadrequest
+    to: REQ-demo-reseed-on-new-loader
+    created_at: 2026-12-30T14:37:31.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa894b008ce4
+  - type: covered_by
+    from: SYM-m1-demo-guard-loadrequest
+    to: TEST-demo-dataset
+    created_at: 2026-12-30T14:37:31.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1102128fc37

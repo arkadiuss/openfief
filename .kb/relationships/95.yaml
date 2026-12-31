@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa96b88e780d
+  - type: specified_by
+    from: REQ-demo-history-load
+    to: SCEN-demo-history-load
+    created_at: 2026-12-30T14:37:00.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476e18789323

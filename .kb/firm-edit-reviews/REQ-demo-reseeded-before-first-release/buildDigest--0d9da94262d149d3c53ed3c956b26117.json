@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-demo-reseeded-before-first-release",
+  "sourceFile": "cmd/demo-seed/build.go",
+  "symbol": "buildDigest",
+  "verdict": "keeps",
+  "note": "On 2026-12-30 the author confirmed directly that D-161's period 'before the first release' ended with 2026.11.0-alpha.1. This rule therefore binds nothing after it, and the build digest that enforced it may go. The loader still never migrates a dataset of another version: demo.DecideLoad empties and loads it again; between versions the core's own migrations apply, as D-161 asks from the first release on.",
+  "statementHash": "sha256:26a3c58435021f95af26486e51fd77bf1a25345c088b3d25203842e1228f6c68",
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-30T15:24:09.219Z"
+}

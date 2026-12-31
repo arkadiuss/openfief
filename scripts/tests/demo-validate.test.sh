@@ -73,6 +73,54 @@ fresh
 rm "$work/repo/deploy/demo/model/openrouter.yaml"
 expect "a model layer that does not build" fail "the model layer does not build with the demo"
 
+# The agent's layer (deploy/demo/history) is off: openfief-with-history is the demo with it, and the live demo has none of it.
+fresh
+sed -i 's#^  - ../model$#  - ../model\n  - ../history#' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "the agent's layer in the live demo while it is off" fail "has a part of the agent's layer while it is off: .*the Plugin demo-agent"
+
+fresh
+sed -i 's#value: --allow-turnstile$#&\n      - op: add\n        path: /spec/template/spec/containers/0/args/-\n        value: --trading=simulated#' "$work/repo/deploy/demo/model/kustomization.yaml"
+expect "a core that trades while the agent's layer is off" fail "has a part of the agent's layer while it is off: --trading=simulated"
+
+fresh
+rm "$work/repo/deploy/demo/history/access.yaml"
+expect "an agent's layer that does not build" fail "the agent's layer does not build with the demo"
+
+fresh
+sed -i 's#resourceNames: \[demo-agent\]#resourceNames: [demo-agent, ui]#' "$work/repo/deploy/demo/history/access.yaml"
+expect "a Job that may read another Plugin" fail "may do more than read the Plugin demo-agent"
+
+fresh
+sed -i 's#^  capabilities: \[agent\]#&\n  egress: [api.nbp.pl]#' "$work/repo/deploy/demo/history/agent.yaml"
+expect "a grant that approves more than the agent asks for" fail "does not approve exactly what the agent asks for"
+
+fresh
+sed -i '/^replacements:/,$d' "$work/repo/deploy/demo/openfief-with-history/kustomization.yaml"
+expect "a digest that is not passed on" fail "the core lets another image trade than the one the Plugin demo-agent runs"
+
+# switch_on does what openfief-with-history's comment says: its three blocks go into the live demo, and the directory goes.
+switch_on() {
+  local demo="$work/repo/deploy/demo" off
+  off="$demo/openfief-with-history/kustomization.yaml"
+  sed -i 's#^  - ../model$#  - ../model\n  - ../history#' "$demo/openfief/kustomization.yaml"
+  sed -n '/^images:/,$p' "$off" | sed 1d >>"$demo/openfief/kustomization.yaml"
+  rm -r "$demo/openfief-with-history"
+}
+
+fresh
+switch_on
+expect "the live demo with the agent's layer switched on" pass "every image is pinned by digest"
+
+fresh
+switch_on
+sed -i '/agent-scripted$/,/digest:/d' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "an agent's image that nothing would pin" fail "deploys ghcr.io/arkadiuss/openfief/agent-scripted, which .* does not list under images"
+
+fresh
+switch_on
+sed -i '/^  - ..\/history$/d; s#^  - ../model$#  - ../history\n  - ../model#' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "the agent's layer listed before the model's" fail "the "
+
 # D-208's guards in the model layer: the core's flags, the UI's config and its grant.
 fresh
 sed -i 's/value: --ask-concurrent-calls=3/value: --ask-concurrent-calls=30/' "$work/repo/deploy/demo/model/kustomization.yaml"

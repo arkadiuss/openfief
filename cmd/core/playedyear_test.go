@@ -6,7 +6,9 @@ import (
 	"context"
 	"errors"
 	"io"
+	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -58,17 +60,22 @@ func loadsDemo(t *testing.T, dsn string, today kernel.Date) {
 // TestThePlayedYear plays the demo's history through the core over PostgreSQL, for a year that reaches
 // the drawdown limit after one narrowing and one after three. The sketch of the same year
 // (sketchedYear) has the same steps on the same days and the same value of the fief at each day's
-// end, so what the sketch finds over two years of loading days holds for the core.
+// end, so what the sketch finds over two years of loading days holds for the core. One is played
+// early in the morning and has of that day only the wake after the day before; the other is played
+// after the owner's time of day.
 func TestThePlayedYear(t *testing.T) {
 	t.Parallel()
-	for _, on := range []string{"2026-12-30", "2028-02-29"} {
+	for at, last := range map[string]string{"2026-12-30T06:00:00+01:00": "2026-12-30 00:10", "2028-02-29T10:30:00+01:00": "2028-02-29 10:00"} {
+		on, _, _ := strings.Cut(at, "T")
 		t.Run(on, func(t *testing.T) {
 			t.Parallel()
 			today, err := kernel.ParseDate(on)
 			noErr(t, "today", err)
+			now, err := time.Parse(time.RFC3339, at)
+			noErr(t, "now", err)
 			dsn := emptyDatabase(t)
 			loadsDemo(t, dsn, today)
-			cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Second}
+			cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Second, Now: func() time.Time { return now }}
 			noErr(t, "playing", playPast(t.Context(), cfg, installed{}, quiet()))
 			pool, err := pgxpool.New(t.Context(), dsn)
 			noErr(t, "connecting", err)
@@ -77,6 +84,7 @@ func TestThePlayedYear(t *testing.T) {
 			noErr(t, "the sketch", sketched.play())
 			sameValues(t, pool, sketched)
 			leavesNothing(t, pool)
+			playsUntil(t, pool, now, last)
 			noErr(t, "playing again", playPast(t.Context(), cfg, nil, quiet()))
 		})
 	}
@@ -137,6 +145,26 @@ func leavesNothing(t *testing.T, pool *pgxpool.Pool) {
 	noErr(t, "the audit log", verifyAudit(t.Context(), identitypg.New(pool), nil, io.Discard))
 }
 
+// playsUntil checks that the audit log's last entry is of the minute last, and that neither it nor
+// an order, a fill or an approval has a time after now.
+func playsUntil(t *testing.T, pool *pgxpool.Pool, now time.Time, last string) {
+	t.Helper()
+	var end string
+	var later int
+	noErr(t, "the times of the history", pool.QueryRow(t.Context(), `SELECT
+		(SELECT to_char(max(at AT TIME ZONE 'Europe/Warsaw'), 'YYYY-MM-DD HH24:MI') FROM identity.audit_log),
+		(SELECT count(*) FROM (SELECT at AS t FROM identity.audit_log
+			UNION ALL SELECT requested_at AS t FROM identity.approvals
+			UNION ALL SELECT created_at AS t FROM execution.broker_order
+			UNION ALL SELECT filled_at AS t FROM execution.fill
+			UNION ALL SELECT filled_at AS t FROM simbroker.fill
+			UNION ALL SELECT decided_at AS t FROM fiefs.decision
+			UNION ALL SELECT booked_at AS t FROM fiefs.booking) AS times WHERE t > $1)`, now).Scan(&end, &later))
+	if end != last || later != 0 {
+		t.Errorf("the audit log ends at %s, with %d times after %s, want %s and none", end, later, now, last)
+	}
+}
+
 // notInstalled is a cluster without the agent's Plugin, or with another as it.
 type notInstalled struct{ other *views.PluginRecord }
 
@@ -170,12 +198,38 @@ func TestNoPastIsPlayed(t *testing.T) {
 			t.Cleanup(pool.Close)
 			_, err = pool.Exec(t.Context(), tt.sql)
 			noErr(t, "the database", err)
-			cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Millisecond}
+			cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Millisecond, Now: time.Now}
 			if err := playPast(t.Context(), cfg, tt.agent, quiet()); !errors.Is(err, tt.want) {
 				t.Errorf("the run: %v, want %v", err, tt.want)
 			}
 		})
 	}
+}
+
+// rollsOut is a cluster whose operator still runs the agent's image before when it is first asked, and
+// the scripted one from then on.
+type rollsOut struct{ asked int }
+
+func (r *rollsOut) Plugin(ctx context.Context) (views.PluginRecord, bool, error) {
+	r.asked++
+	if r.asked == 1 {
+		return views.PluginRecord{Instance: "agent-1", Running: "registry.example/agent@" + otherDigest}, true, nil
+	}
+	return installed{}.Plugin(ctx)
+}
+
+// TestTheRunWaitsForARollOut checks that the run waits while the operator still runs another image,
+// and doesn't end for it before its time is over.
+func TestTheRunWaitsForARollOut(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		agent := &rollsOut{}
+		cfg := &pastConfig{Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: defaultAgentWait}
+		r, err := waitsForAgent(t.Context(), agent, cfg, quiet())
+		if err != nil || r.UID != "uid-one" || agent.asked != 2 {
+			t.Errorf("asked %d times: %+v, %v; want the install of the second", agent.asked, r, err)
+		}
+	})
 }
 
 // TestAPastIsPlayedOnce checks that a run doesn't go on from where another stopped, whose owner has
@@ -190,10 +244,10 @@ func TestAPastIsPlayedOnce(t *testing.T) {
 	noErr(t, "the time zone", err)
 	install, _, err := installed{}.Plugin(t.Context())
 	noErr(t, "the install", err)
-	_, closeAll, err := newPlayedYear(t.Context(), dsn, digestList{scriptedDigest}, &install, today, loc, quiet())
+	_, closeAll, err := newPlayedYear(t.Context(), &pastConfig{DSN: dsn, Scripted: digestList{scriptedDigest}}, &install, today, time.Now(), loc, quiet())
 	noErr(t, "beginning", err)
 	closeAll()
-	cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Second}
+	cfg := &pastConfig{DSN: dsn, Agent: "agent-1", Scripted: digestList{scriptedDigest}, Wait: time.Second, Now: time.Now}
 	if err := playPast(t.Context(), cfg, installed{}, quiet()); !errors.Is(err, errPastBegun) {
 		t.Errorf("a second run: %v, want errPastBegun", err)
 	}

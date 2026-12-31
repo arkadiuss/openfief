@@ -1554,20 +1554,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8601f44e6b1b
   - type: implements
-    from: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
-    to: REQ-demo-reset-empties-agent-trading
-    created_at: 2026-12-25T01:03:16.756Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bca26b4ada10
-  - type: covered_by
-    from: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-25T01:03:16.854Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-beb140338df6
-  - type: implements
     from: SYM-m1-cmd-core-trading-unrouted
     to: REQ-core-trading-switch
     created_at: 2026-12-26T01:10:01.083Z

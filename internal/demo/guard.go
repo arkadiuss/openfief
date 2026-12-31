@@ -18,9 +18,16 @@ type DatabaseState struct {
 	// Rows counts the rows of ledger and valuation data: sleeves, accounts,
 	// transactions and valuation inputs.
 	Rows int64
-	// Loader names the build of the loader that loaded a marked database,
-	// as the marker records it; empty when the marker doesn't say.
-	Loader string
+	// Version is the Version a marked database was loaded with, as the marker
+	// records it; empty when the marker doesn't say.
+	Version string
+	// Incomplete reports that the marker says a load of the dataset began and
+	// didn't end. A marker that says nothing of it, as one from before it
+	// recorded that, is of a complete load.
+	Incomplete bool
+	// HistoryComplete reports that the marker says the agent's history was
+	// played to its end.
+	HistoryComplete bool
 }
 
 // LoadAction is what the demo loader does with a database.
@@ -52,18 +59,27 @@ func (a LoadAction) String() string {
 	return fmt.Sprintf("LoadAction(%d)", int(a))
 }
 
-// DecideLoad decides what the demo loader, of build loader, may do with a
-// database in state st, given whether the operator asked to reset the
-// demo. It is the guard that keeps the loader away from real data: a
+// LoadRequest is what the demo loader was started to do.
+type LoadRequest struct {
+	// Reset empties a demo database first, whatever it holds.
+	Reset bool
+	// Version is the loader's Version.
+	Version string
+	// History says that the agent's history is played after the load.
+	History bool
+}
+
+// DecideLoad decides what the demo loader may do for r with a database in
+// state st. It is the guard that keeps the loader away from real data: a
 // database with ledger or valuation data and no demo marker is refused,
 // with or without reset. Only a marked demo database is ever reset: when
-// asked to, or when another build of the loader filled it, so a deploy of
-// changed code reseeds the demo rather than migrating its data (D-161). A
-// loader that doesn't know its build (empty) never reseeds on its own. An
-// empty database is loaded fresh.
-func DecideLoad(st DatabaseState, reset bool, loader string) (LoadAction, error) {
+// asked to, when it holds another version's data, which is loaded again
+// rather than migrated (D-161), when an earlier load of it broke off, or when a
+// history is to follow that isn't complete: that starts from a fresh load alone
+// (D-300). An empty database is loaded fresh.
+func DecideLoad(st DatabaseState, r LoadRequest) (LoadAction, error) {
 	switch {
-	case st.Marked && (reset || (loader != "" && st.Loader != loader)):
+	case st.Marked && (r.Reset || st.Version != r.Version || st.Incomplete || (r.History && !st.HistoryComplete)):
 		return ResetAndLoad, nil
 	case st.Marked:
 		return LoadAgain, nil

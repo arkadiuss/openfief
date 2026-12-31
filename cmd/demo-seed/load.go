@@ -30,11 +30,11 @@ import (
 // errAlreadyLoaded explains a load that the ledger refused because the
 // demo database holds another seed's dataset, or another day's that the load
 // doesn't continue (marker.continuedBy).
-var errAlreadyLoaded = errors.New("the demo database holds another dataset, of another seed or build or of a later day: run with --reset-demo to replace it")
+var errAlreadyLoaded = errors.New("the demo database holds another dataset, of another seed or of a later day: run with --reset-demo to replace it")
 
 // run connects to the database, waits for it to accept connections, at most
 // cfg.DBWait, and loads the demo dataset into it, then stores the demo's model
-// settings when cfg names a file of them.
+// settings when cfg names a file of them. All of it is done alone.
 func run(ctx context.Context, cfg *config, log *slog.Logger) error {
 	pool, err := pgxpool.New(ctx, cfg.DSN)
 	if err != nil {
@@ -44,13 +44,12 @@ func run(ctx context.Context, cfg *config, log *slog.Logger) error {
 	if err := waitForDatabase(ctx, pool.Ping, sleepCtx, cfg.DBWait); err != nil {
 		return err
 	}
-	if err := load(ctx, pool, cfg, log); err != nil {
-		return err
-	}
-	if cfg.ModelSettings == "" {
-		return nil
-	}
-	return applyModelSettings(ctx, pool, cfg.ModelSettings, log)
+	return alone(ctx, pool, log, func(ctx context.Context) error {
+		if err := load(ctx, pool, cfg, log); err != nil || cfg.ModelSettings == "" {
+			return err
+		}
+		return applyModelSettings(ctx, pool, cfg.ModelSettings, log)
+	})
 }
 
 // loader holds the wired use cases of one load.
@@ -67,7 +66,8 @@ type loader struct {
 
 // load checks the database (prepare), migrates it, and loads the dataset
 // for cfg: the registry, the IBKR statements, the direct accounts and the
-// valuation inputs, then waits until every account is valued.
+// valuation inputs, notes in the marker that all of it is in, then waits until
+// every account is valued.
 func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger) error {
 	ds, err := demo.Generate(cfg.Seed, cfg.Today)
 	if err != nil {
@@ -92,6 +92,20 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 	if err != nil {
 		return err
 	}
+	if err := l.dataset(ctx, rates); err != nil {
+		return err
+	}
+	// A load again finds a complete one, in a marker that may not have the column yet.
+	if action != demo.LoadAgain {
+		if err := completes(ctx, pool); err != nil {
+			return err
+		}
+	}
+	return revalue(ctx, pool, l, cfg)
+}
+
+// dataset loads the whole dataset, with rates as its FX rates.
+func (l *loader) dataset(ctx context.Context, rates []valuation.FXRate) error {
 	steps := []func(context.Context) error{l.registry, l.ibkr, l.direct, func(ctx context.Context) error { return l.inputs(ctx, rates) }}
 	for _, step := range steps {
 		if err := step(ctx); err != nil {
@@ -101,23 +115,23 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 			return err
 		}
 	}
-	return revalue(ctx, pool, l, cfg)
+	return nil
 }
 
 // migrate migrates the ledger, valuation and portfolio schemas, after a reset with
 // fresh connections: statements the pool's connections prepared on the
-// dropped tables would fail on the new ones. It also creates the tables of the agents'
-// trading again in the schemas that this reset or an earlier one that broke off left bare;
-// otherwise they are the core's alone.
-func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction, bare []tradingSchema) error {
+// dropped tables would fail on the new ones. It also creates the tables of the core
+// again in the schemas that this reset or an earlier one that broke off left bare;
+// otherwise the core creates its own.
+func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction, bare []coreSchema) error {
 	if action == demo.ResetAndLoad {
 		pool.Reset()
 	}
 	if err := errors.Join(ledgerpg.Migrate(ctx, pool), valuationpg.Migrate(ctx, pool), portfoliopg.Migrate(ctx, pool)); err != nil {
 		return fmt.Errorf("migrating: %w", err)
 	}
-	if err := migrateTrading(ctx, pool, bare); err != nil {
-		return fmt.Errorf("migrating the schemas of the agents' trading: %w", err)
+	if err := migrateCore(ctx, pool, bare); err != nil {
+		return fmt.Errorf("migrating the core's schemas: %w", err)
 	}
 	return nil
 }

@@ -1,0 +1,109 @@
+# What the demo-seed Job may reach once it plays the agent's history. It reads one resource of the cluster, the Plugin
+# demo-agent, because the fief it proposes belongs to that install (D-307): `get` on that name and nothing else.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: demo-seed
+  namespace: openfief
+  labels:
+    app.kubernetes.io/name: demo-seed
+    app.kubernetes.io/part-of: openfief
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: demo-seed
+  namespace: openfief
+  labels:
+    app.kubernetes.io/name: demo-seed
+    app.kubernetes.io/part-of: openfief
+rules:
+  - apiGroups: [openfief.io]
+    resources: [plugins]
+    resourceNames: [demo-agent]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: demo-seed
+  namespace: openfief
+  labels:
+    app.kubernetes.io/name: demo-seed
+    app.kubernetes.io/part-of: openfief
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: demo-seed
+subjects:
+  - kind: ServiceAccount
+    name: demo-seed
+    namespace: openfief
+---
+# With a token in the pod, its ways out are named (D-184), and nothing reaches it:
+#   - the demo's database, on 5432 (../../demo-data's policy admits it there);
+#   - the Kubernetes API server, on 6443 at any address, for the reason the core's policy gives (D-92);
+#   - NBP's rates over HTTPS on the internet, with every private, shared, link-local and loopback range left out, as for
+#     the egress proxy. A NetworkPolicy can't name a host. Without this way the loader uses its committed rates;
+#   - DNS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: demo-seed
+  namespace: openfief
+  labels:
+    app.kubernetes.io/name: demo-seed
+    app.kubernetes.io/part-of: openfief
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: demo-seed
+  policyTypes: [Ingress, Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: openfief-db
+      ports:
+        - protocol: TCP
+          port: 5432
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+        - ipBlock:
+            cidr: ::/0
+      ports:
+        - protocol: TCP
+          port: 6443
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 100.64.0.0/10
+              - 127.0.0.0/8
+              - 169.254.0.0/16
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+        - ipBlock:
+            cidr: ::/0
+            except:
+              - ::1/128
+              - fc00::/7
+              - fe80::/10
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

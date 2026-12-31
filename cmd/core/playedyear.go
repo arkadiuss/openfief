@@ -61,6 +61,10 @@ type playedYear struct {
 	imports *simulatedImport
 	log     *slog.Logger
 
+	// until is when the run began: nothing is played after it, since what the core writes from then on
+	// has to come later.
+	until time.Time
+
 	terms    demo.FiefTerms
 	fief     fiefs.ID
 	progress demo.HistoryProgress
@@ -68,18 +72,18 @@ type playedYear struct {
 	suspendedOn int
 }
 
-// newPlayedYear makes the parts over the demo's database at dsn, with the agent's install.
-func newPlayedYear(ctx context.Context, dsn string, scripted digestList, install *views.PluginRecord, today kernel.Date, loc *time.Location, log *slog.Logger) (*playedYear, func(), error) {
+// newPlayedYear makes the parts over the demo's database, with the agent's install, to play until the time until.
+func newPlayedYear(ctx context.Context, past *pastConfig, install *views.PluginRecord, today kernel.Date, until time.Time, loc *time.Location, log *slog.Logger) (*playedYear, func(), error) {
 	from := demo.GoLive(today)
 	clock := &playedClock{at: time.Date(from.Year(), from.Month(), from.Day(), 0, 0, 0, 0, loc)}
-	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated, Scripted: scripted}}
+	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated, Scripted: past.Scripted}}
 	cfg.EndOfDay.Location = loc
 	cfg.offerApprovals()
-	pool, err := newCorePool(ctx, dsn, len(cfg.Auth.ApprovalKinds)+1)
+	pool, err := newCorePool(ctx, past.DSN, len(cfg.Auth.ApprovalKinds)+1)
 	if err != nil {
 		return nil, nil, err
 	}
-	if openErr := cfg.Trading.open(ctx, dsn); openErr != nil {
+	if openErr := cfg.Trading.open(ctx, past.DSN); openErr != nil {
 		return nil, nil, openErr
 	}
 	closeAll := func() { cfg.Trading.Pools.Close(); pool.Close() }
@@ -88,6 +92,7 @@ func newPlayedYear(ctx context.Context, dsn string, scripted digestList, install
 		closeAll()
 		return nil, nil, err
 	}
+	y.until = until
 	return y, closeAll, nil
 }
 
@@ -144,11 +149,12 @@ func playedOver(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, clock
 	}, nil
 }
 
-// play plays every trading day from go-live to today.
+// play plays every trading day from go-live to today, and today only once the owner's time of day has
+// passed: a demo loaded in the night opens with yesterday as the last day of its history.
 func (y *playedYear) play(ctx context.Context, today kernel.Date) error {
 	n := 0
 	for day := demo.GoLive(today); !day.After(today); day = day.AddDays(1) {
-		if !execution.SimulatedTradingDay(day) {
+		if !execution.SimulatedTradingDay(day) || y.at(day, ownerAt).After(y.until) {
 			continue
 		}
 		if err := y.day(ctx, n, day, today); err != nil {
@@ -165,10 +171,14 @@ func (y *playedYear) play(ctx context.Context, today kernel.Date) error {
 	return y.leaves(ctx)
 }
 
-// day plays one trading day and the wake after its close, unless that is after today.
+// at returns the time of day on the day, in the demo's time zone.
+func (y *playedYear) at(day kernel.Date, clock time.Duration) time.Time {
+	return time.Date(day.Year(), day.Month(), day.Day(), 0, 0, 0, 0, y.loc).Add(clock)
+}
+
+// day plays one trading day and the wake after its close, unless that is after today or still to come.
 func (y *playedYear) day(ctx context.Context, n int, day, today kernel.Date) error {
-	begins := time.Date(day.Year(), day.Month(), day.Day(), 0, 0, 0, 0, y.loc)
-	y.clock.goOn(begins.Add(ownerAt))
+	y.clock.goOn(y.at(day, ownerAt))
 	y.agent.day = n
 	if err := y.round(ctx); err != nil {
 		return err
@@ -182,8 +192,8 @@ func (y *playedYear) day(ctx context.Context, n int, day, today kernel.Date) err
 	if err := y.round(ctx); err != nil {
 		return err
 	}
-	if day.Before(today) {
-		y.clock.goOn(begins.AddDate(0, 0, 1).Add(wokenAfter))
+	if closed := y.at(day.AddDays(1), wokenAfter); day.Before(today) && !closed.After(y.until) {
+		y.clock.goOn(closed)
 		if err := y.round(ctx); err != nil {
 			return err
 		}
