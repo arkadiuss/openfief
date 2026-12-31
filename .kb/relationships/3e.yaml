@@ -1833,3 +1833,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ead382fecbae
+  - type: implements
+    from: SYM-lotfix-views-ui-bondlots-bondlotform-confirmed
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:00:05.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ed43aa24b9d
+  - type: covered_by
+    from: SYM-lotfix-views-ui-bondlots-bondlotform-confirmed
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:00:06.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35d6e7cbb265
+  - type: implements
+    from: SYM-lotfix-views-ui-lotsadded-lotsadded-takecounts
+    to: REQ-ui-bond-lot-list
+    created_at: 2026-12-31T18:00:41.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a52514c0ea
+  - type: covered_by
+    from: SYM-lotfix-views-ui-lotsadded-lotsadded-takecounts
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:00:41.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7141cc0d29da
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:44:41.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be521d43acf

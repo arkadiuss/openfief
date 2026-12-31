@@ -558,6 +558,8 @@ type fakeRead struct {
 	// pluginsUnavailable makes ListPlugins answer UNAVAILABLE, as a core
 	// that can't read its cluster does.
 	pluginsUnavailable bool
+	// pluginsFail makes ListPlugins answer INTERNAL.
+	pluginsFail bool
 	// pricesOf answers ListInstrumentPrices for an ISIN; nil answers with the synthetic
 	// instrument's.
 	pricesOf func(isin string) ([]*viewsv1.InstrumentPrice, error)
@@ -566,6 +568,20 @@ type fakeRead struct {
 	// missing are the inputs the account's holdings lack after the day it
 	// is valued through.
 	missing []*viewsv1.MissingInput
+	// moreAccounts are listed after the synthetic one, and withData is the one
+	// that has a transaction although empty is set.
+	moreAccounts []*viewsv1.Account
+	withData     string
+	// unbound leaves the account without a connector.
+	unbound bool
+	// alsoBound are more connector instances bound to the account.
+	alsoBound []string
+	// plugins, when set, are the installed plugins in place of its own.
+	plugins []*viewsv1.Plugin
+	// asked are the accounts whose transactions were read.
+	asked []string
+	// empty has the account hold nothing and be never valued.
+	empty bool
 	// settled is the day the account is valued through with no revaluation to
 	// come; empty is 2026-03-31 with one pending.
 	settled string
@@ -665,7 +681,7 @@ func (f *fakeRead) ListAccounts(_ context.Context, r *connect.Request[viewsv1.Li
 		return connect.NewResponse(&viewsv1.ListAccountsResponse{Accounts: []*viewsv1.Account{{Id: grantedAccount, Institution: "synthetic-broker", Name: "Granted brokerage"}}}), nil
 	}
 	f.mu.Lock()
-	none, institution, ike := f.noAccounts, f.institution, f.ike
+	none, institution, ike, more := f.noAccounts, f.institution, f.ike, f.moreAccounts
 	f.mu.Unlock()
 	if none {
 		return connect.NewResponse(&viewsv1.ListAccountsResponse{}), nil
@@ -674,7 +690,7 @@ func (f *fakeRead) ListAccounts(_ context.Context, r *connect.Request[viewsv1.Li
 	if ike {
 		acc.TaxWrapper, acc.EarlierPayments = "ike", pln("30000")
 	}
-	return connect.NewResponse(&viewsv1.ListAccountsResponse{Accounts: []*viewsv1.Account{acc}}), nil
+	return connect.NewResponse(&viewsv1.ListAccountsResponse{Accounts: append([]*viewsv1.Account{acc}, more...)}), nil
 }
 
 func (f *fakeRead) GetAccount(_ context.Context, r *connect.Request[viewsv1.GetAccountRequest]) (*connect.Response[viewsv1.GetAccountResponse], error) {
@@ -867,7 +883,12 @@ func (f *fakeRead) ListTransactions(_ context.Context, r *connect.Request[viewsv
 	}
 	f.mu.Lock()
 	f.pageTokens = append(f.pageTokens, r.Msg.GetPageToken())
+	f.asked = append(f.asked, r.Msg.GetAccountId())
+	empty := f.empty && f.withData != r.Msg.GetAccountId()
 	f.mu.Unlock()
+	if empty {
+		return connect.NewResponse(&viewsv1.ListTransactionsResponse{}), nil
+	}
 	resp := &viewsv1.ListTransactionsResponse{Transactions: []*viewsv1.Transaction{{
 		Source: "synthetic", ExternalId: "t1", Kind: viewsv1.TransactionKind_TRANSACTION_KIND_DEPOSIT, Date: "2026-01-02",
 		Description: "Synthetic deposit",
@@ -900,14 +921,20 @@ func (f *fakeRead) ListPlugins(_ context.Context, r *connect.Request[viewsv1.Lis
 		return nil, err
 	}
 	f.mu.Lock()
-	unavailable, noMarketData := f.pluginsUnavailable, f.noMarketData
+	unavailable, fails, noMarketData, installed := f.pluginsUnavailable, f.pluginsFail, f.noMarketData, f.plugins
 	f.mu.Unlock()
 	if unavailable {
 		return nil, codeErr(connect.CodeUnavailable, errPluginsUnavailable)
 	}
+	if fails {
+		return nil, codeErr(connect.CodeInternal, errPluginsUnavailable)
+	}
+	if installed != nil {
+		return connect.NewResponse(&viewsv1.ListPluginsResponse{Plugins: installed}), nil
+	}
 	plugins := []*viewsv1.Plugin{
 		{
-			Instance: "ibkr-main", Image: "registry.example.com/openfief/ibkr-flex@sha256:a1a1", ImageDigest: "sha256:a1a1",
+			Instance: "ibkr-main", Image: "registry.example.com/openfief/ibkr-flex@sha256:a1a1", ImageDigest: "sha256:a1a1", ApprovedInstitutions: []string{"ibkr"},
 			Capabilities: []string{"connector"}, RequestedCapabilities: []string{"connector"},
 			Trust: viewsv1.SignatureTrust_SIGNATURE_TRUST_OPENFIEF_CI, Signer: "openfief-ci", TrustReason: "SignedByTrustedSigner",
 			Phase: "Running", Ready: true,
@@ -963,6 +990,9 @@ func (f *fakeRead) check(h http.Header) error {
 }
 
 func (f *fakeRead) status() *viewsv1.ValuationStatus {
+	if f.empty {
+		return &viewsv1.ValuationStatus{AccountId: accountID}
+	}
 	if f.settled != "" {
 		return &viewsv1.ValuationStatus{AccountId: accountID, ValuedThrough: f.settled, MissingInputs: f.missing}
 	}

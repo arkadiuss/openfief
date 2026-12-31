@@ -1672,20 +1672,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26b2308cd06c
-  - type: covered_by
-    from: SYM-m1-ingest-app-bondlots-bondlots-entered
-    to: TEST-ingest-app-bondlots
-    created_at: 2026-12-31T11:29:15.300Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0db694bb438e
-  - type: implements
-    from: SYM-m1-ingest-app-bondlots-bondlots-entered
-    to: REQ-ingest-bond-lot-list
-    created_at: 2026-12-31T11:29:15.335Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-277c7c962450
   - type: implements
     from: SYM-ownsale-views-ui-sales-selldata-unclosingunpriced
     to: REQ-ui-owner-sales
@@ -1728,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5000471e1494
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-bondlots-entered
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:29:15.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0db694bb438e
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-bondlots-entered
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:29:15.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-277c7c962450
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-feedof
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:59:14.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6164d581774f
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-feedof
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T15:59:14.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-745d57c4469d

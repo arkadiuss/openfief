@@ -1707,3 +1707,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cedc73e68102
+  - type: covered_by
+    from: SYM-m1-views-ui-pluginstatus-starts
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T19:20:57.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ebe7346793
+  - type: implements
+    from: SYM-m1-views-ui-pluginstatus-starts
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T19:20:57.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dc4bc4cdd9b
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrades
+    to: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    created_at: 2026-12-31T19:20:28.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e774886e8f2
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrades
+    to: REQ-decision-d307-3-version-that-asks-for-more-waits
+    created_at: 2026-12-31T19:22:26.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8a25f3cd8d4

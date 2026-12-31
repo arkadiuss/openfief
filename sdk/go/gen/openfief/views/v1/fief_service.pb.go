@@ -1906,8 +1906,9 @@ type Fief struct {
 	// unset.
 	AgentInstalled *bool `protobuf:"varint,34,opt,name=agent_installed,json=agentInstalled,proto3,oneof" json:"agent_installed,omitempty"`
 	// How many of its agent's orders may still be filled, those on their way to the
-	// broker included and the owner's own sales not: what a kill would cancel. Only
-	// GetFief says it; unset when that can't be told, and once the fief is over.
+	// broker included, and neither the owner's own sales nor those being cancelled:
+	// what a kill would stop that nothing else does. Only GetFief says it; unset
+	// when that can't be told, and once the fief is over.
 	OpenOrders    *int32 `protobuf:"varint,35,opt,name=open_orders,json=openOrders,proto3,oneof" json:"open_orders,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

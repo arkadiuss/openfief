@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/bondlots.go",
   "symbol": "BondLots.Add",
   "verdict": "keeps",
-  "note": "The lots still go to PrepareBondLots together with the account they were entered on.",
+  "note": "The account is still handed to add, and from there to prepare with the lots. Only the last parameter changed: from a bool to what the owner confirmed that the lot replaces.",
   "statementHash": "sha256:e31e0605b2b917b168e6353e7fb2b0956fe10b64c10288c425e1750938340a58",
-  "codeHash": "sha256:88c097c6afeca5fe3348969386f81672e0ad7a5720157990776e6deb7ab1cf39",
-  "startLine": 144,
-  "endLine": 156,
-  "recordedAt": "2026-12-31T14:07:18.283Z"
+  "codeHash": "sha256:d73da0c575d33cd61518bcb1d16f460dfc766a7339964c9a59569e9182256e08",
+  "startLine": 166,
+  "endLine": 178,
+  "recordedAt": "2026-12-31T18:27:14.162Z"
 }

@@ -87,6 +87,16 @@
     }
   }
 
+  // The button that creates an account names the step the chosen source of its
+  // data leads to; without this it says only that it creates the account.
+  document.addEventListener('change', function (event) {
+    const words = event.target.dataset && event.target.dataset.button;
+    const button = words && event.target.form && event.target.form.querySelector('[data-source-button]');
+    if (button) {
+      button.textContent = words;
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     menu();
     labelTables(document);

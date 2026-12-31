@@ -1665,3 +1665,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d0f6dfe59ed
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadlabelledcountsbeforeseries
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:12:10.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59b52419ec61
+  - type: specified_by
+    from: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T18:51:05.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5196af74ee5f
+  - type: specified_by
+    from: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    to: SCEN-core-trading-audit-expiry-cause
+    created_at: 2026-12-31T18:51:05.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1947bc3415d
+  - type: specified_by
+    from: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    to: SCEN-core-trading-audit-first-rules
+    created_at: 2026-12-31T18:51:05.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd1baa6d51be

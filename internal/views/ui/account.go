@@ -89,6 +89,11 @@ type accountData struct {
 	// NextSync is when the next of their syncs is due, empty when it isn't known
 	// or can't be relied on.
 	NextSync string
+	// Syncs are the sync statuses of every instance, empty without a bound one.
+	Syncs []*viewsv1.SyncStatus
+	// Empty is how the account's data arrives while it has none (D-314); nil
+	// once it has any.
+	Empty *accountFeed
 	// Total is the account's gross, net and liquidation values with cash
 	// on Date (D-77, D-106); nil when nothing is valued.
 	Total *viewsv1.DateTotal
@@ -120,6 +125,9 @@ type accountData struct {
 	// BondLot is the "Add bond lot" form, shown to the owner on a bond
 	// account's page only (D-9); nil elsewhere.
 	BondLot *bondLotForm
+	// TakesLot says that the core takes a lot for the account now, so the head
+	// offers its entry.
+	TakesLot bool
 	// ManyLots is the "Many lots at once" box beside it (D-315).
 	ManyLots *manyLotsForm
 	// Added are the lots the owner just added, for the notice; nil otherwise.
@@ -282,6 +290,9 @@ func (s *server) accountView(r *http.Request, sess session, form accountForm) (*
 	if formErr := s.ownerForms(r, sess, data, &form); formErr != nil {
 		return nil, &readError{Method: "ListStatementAccounts", Err: formErr}
 	}
+	if method, emptyErr := s.emptyFeed(r, sess, data); emptyErr != nil {
+		return nil, &readError{Method: method, Err: emptyErr}
+	}
 	if method, tabErr := s.accountTab(r, sess, data); tabErr != nil {
 		return nil, &readError{Method: method, Err: tabErr}
 	}
@@ -320,7 +331,8 @@ func (s *server) accountHead(r *http.Request, sess session, data *accountData) (
 	if err != nil {
 		return "ListSyncStatuses", fmt.Errorf("ListSyncStatuses: %w", err)
 	}
-	data.Sync, data.NextSync = syncPill(data.Instances, syncs.Msg.GetStatuses()), nextSync(data.Instances, syncs.Msg.GetStatuses(), s.now())
+	data.Syncs = syncs.Msg.GetStatuses()
+	data.Sync, data.NextSync = syncPill(data.Instances, data.Syncs), nextSync(data.Instances, data.Syncs, s.now())
 	return "", nil
 }
 

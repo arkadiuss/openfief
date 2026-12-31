@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"errors"
 	"net/http"
 	"net/url"
 	"strings"
@@ -44,9 +45,11 @@ type bondLotForm struct {
 	Next bool
 	// Finish says the owner adds this one and is done.
 	Finish bool
-	// Replaces says the account has another lot of the series and day, which the
-	// form asks the owner to confirm, and Replace that they did.
-	Replaces, Replace bool
+	// Replaces names what the owner entered before that the lot replaces, as the
+	// core named it, which the form asks them to confirm, and Replace says that
+	// they did. It covers nothing else the lot may replace.
+	Replaces []string
+	Replace  bool
 	// Error is why the core didn't take the lot.
 	Error string
 }
@@ -74,7 +77,7 @@ func parseBondLotForm(r *http.Request) (*bondLotForm, bool) {
 		return nil, false
 	}
 	return &bondLotForm{
-		Finish: one && finish[0] == thenFinish, Replace: r.PostForm.Get("replace") == "1",
+		Finish: one && finish[0] == thenFinish, Replace: r.PostForm.Get("replace") == "1", Replaces: r.PostForm["replaces"],
 		Series: strings.ToUpper(v[0]), Quantity: v[1], PurchaseDate: v[2], Purchase: v[3], FirstRate: v[4], Margin: v[5], Fee: v[6],
 	}, true
 }
@@ -122,7 +125,7 @@ func (s *server) addBondLot(w http.ResponseWriter, r *http.Request, sess session
 		return
 	}
 	got, err := s.bondLots.AddBondLot(r.Context(), connect.NewRequest(&ingestv1.AddBondLotRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Lot: f.message(), KeepEntered: !f.Replace,
+		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Lot: f.message(), KeepEntered: true, Replaces: f.confirmed(),
 	}))
 	if err == nil {
 		http.Redirect(w, r, lotsAddedHref(id, map[string][]string{enteredAs(got.Msg): {lotKey(f.Series, f.PurchaseDate)}}, !f.Finish), http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
@@ -135,11 +138,40 @@ func (s *server) addBondLot(w http.ResponseWriter, r *http.Request, sess session
 		return
 	}
 	if status, refused := refusalStatus(code); refused {
-		f.Error, f.Replaces = connectMessage(err), f.Replace || code == connect.CodeAlreadyExists
+		f.Error = connectMessage(err)
+		if code == connect.CodeAlreadyExists { // a new question, so a tick given before doesn't answer it
+			f.Replaces, f.Replace = replacesOf(err), false
+		}
 		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Lot: f})
 		return
 	}
 	s.coreFailed(w, r, "AddBondLot", err)
+}
+
+// confirmed is what the owner confirmed that the lot replaces.
+func (f *bondLotForm) confirmed() []string {
+	if !f.Replace {
+		return nil
+	}
+	return f.Replaces
+}
+
+// replacesOf is what the core's refusal err names that lots would replace.
+func replacesOf(err error) []string {
+	ce, ok := errors.AsType[*connect.Error](err)
+	if !ok {
+		return nil
+	}
+	for _, d := range ce.Details() {
+		msg, valueErr := d.Value()
+		if valueErr != nil {
+			continue
+		}
+		if r, is := msg.(*ingestv1.BondLotReplaces); is {
+			return r.GetReplaces()
+		}
+	}
+	return nil
 }
 
 // enteredAs is the query parameter that says what became of a lot: it is new,

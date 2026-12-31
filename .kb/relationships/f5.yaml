@@ -1931,3 +1931,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e16b4968adee
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-asking-askkillclear
+    to: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    created_at: 2026-12-31T19:13:12.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa34e4adf220

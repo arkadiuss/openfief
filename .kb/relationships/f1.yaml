@@ -1931,3 +1931,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d194f266b8a0
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidrequests
+    to: REQ-decision-d275-5-kill-ends-unsigned-requests
+    created_at: 2026-12-31T19:12:38.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef3d44560170

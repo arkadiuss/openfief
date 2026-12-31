@@ -2071,3 +2071,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-899496119d8a
+  - type: specified_by
+    from: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    to: SCEN-plugins-cli-permission-summary
+    created_at: 2026-12-31T18:39:37.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fca8fb0cf0cd
+  - type: specified_by
+    from: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    to: SCEN-ingest-delivery-declared-institution
+    created_at: 2026-12-31T18:39:37.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b44929bdbe8f
+  - type: specified_by
+    from: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    to: SCEN-plugins-secrets-never-platform
+    created_at: 2026-12-31T18:39:37.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f34dc9c1422
+  - type: specified_by
+    from: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    to: SCEN-execution-approval-rechecks-rules
+    created_at: 2026-12-31T18:54:09.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6382a63e9d7
+  - type: specified_by
+    from: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    to: SCEN-execution-corrections-stored
+    created_at: 2026-12-31T18:54:09.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7e264683888
+  - type: specified_by
+    from: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    to: SCEN-execution-decision-quote-stored
+    created_at: 2026-12-31T18:54:10.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-752a8fc6d969

@@ -1791,3 +1791,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef406161ee47
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-accountsource
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:55.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3a59bca04c1
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-accountsource
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:15:55.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-251c23f8c438
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-server-stepsof
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T18:26:58.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44faa9294dfd
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-server-stepsof
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T18:26:58.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43d24714937e
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhoseconnectorstarts
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T19:20:32.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e492a5e9314d
+  - type: implements
+    from: SYM-fq-ui-fiefpricegap
+    to: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    created_at: 2026-12-31T18:40:29.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-338d7622eea0
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-stopped
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:43:12.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dab1274fbbd
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-stopped
+    to: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    created_at: 2026-12-31T18:55:12.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38b30a0dbd0e

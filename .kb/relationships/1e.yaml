@@ -1861,3 +1861,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c12b1000c12
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-feedingconnector
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:26:34.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e90e36e89e4
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-feedingconnector
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T18:26:34.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d11ddc7315f
+  - type: implements
+    from: SYM-lotfix-ingest-app-bondlots-bondlots-keep
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:51:09.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91d53126dc1c
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-bondlots-keep
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:51:10.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-818544e82b1e
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-bondlots-keep
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:51:10.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00bcc558c89b
+  - type: implements
+    from: SYM-m1-execution-app-replacedagent-budgetledger-maysend
+    to: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    created_at: 2026-12-31T19:23:13.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-071b163dcca0
+  - type: implements
+    from: SYM-m1-execution-app-replacedagent-budgetledger-maysend
+    to: REQ-decision-d307-5-reinstalled-agent-is-another-agent
+    created_at: 2026-12-31T19:24:12.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-687d82292b36

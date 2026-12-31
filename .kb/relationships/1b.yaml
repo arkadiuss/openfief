@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98ccbbc24160
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-spacedcut
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:59:44.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f194351464d
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-spacedcut
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:59:44.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68cd8297ccb

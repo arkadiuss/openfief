@@ -2302,3 +2302,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-827b74163d78
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-due
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:03:24.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d021a5328cd7

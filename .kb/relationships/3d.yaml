@@ -552,13 +552,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6336c9b5198a
-  - type: implements
-    from: SYM-ui-sum-money
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:56.317Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2c7ca82bded4
   - type: covered_by
     from: SYM-ui-sum-money
     to: TEST-ui-home-unit
@@ -1714,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-034636f0290e
+  - type: implements
+    from: SYM-ui-sum-money
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:32:52.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bae38057258
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-lastdue
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:03:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5268ae8bdb5

@@ -1,6 +1,6 @@
 ---
 title: An approved fief goes back to proposed on a kill, or when the passkey that approved it is removed.
-status: open
+status: closed
 firmness: firm
 required_evidence: asserted
 text_ref: design-decisions:D-239#13

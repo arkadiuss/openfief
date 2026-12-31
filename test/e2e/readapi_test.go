@@ -62,9 +62,6 @@ const (
 	// core calls (D-253): the core doesn't serve it, though its package also holds the half that
 	// it does.
 	agentService = "openfief.agent.v1.AgentService"
-	// approvalService is where the owner decides on approval requests, which
-	// the core serves only once a kind of request is configured (D-244).
-	approvalService = "openfief.identity.v1.ApprovalService"
 	// corePluginPort is the core's plugin port in its pod (D-115).
 	corePluginPort = 8081
 	// readAPIAttempts is how often one call over Connect and REST is made
@@ -592,13 +589,10 @@ func (a *readAPI) checkNotAllowed(t *testing.T, method, target string) {
 // script token with permission_denied, since only a view plugin acting
 // for an owner session calls the owner services (D-79, D-115); the
 // connector and model-provider contracts, which plugins serve, are 404 on
-// both. So is the approval service: the core doesn't serve it while no kind
-// of request is configured (D-244), as in the install under test. Once one
-// is, it must refuse the script token like the other owner services, and
-// this check fails until it says so. The agent contract is 404 too: agent
-// plugins serve one of its services, and the core doesn't serve the other,
-// their tools, yet. Once it does, that one must refuse the script token, and
-// this check fails until it says so.
+// both, and so is the half of the agent contract that agent plugins serve.
+// What the core serves for agents and for the owner's approvals (D-244),
+// as in the install under test, refuses the script token like the other
+// owner services.
 func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 	t.Helper()
 	probed := 0
@@ -608,7 +602,7 @@ func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 		}
 		want := permissionDenied
 		switch pkg := sd.ParentFile().Package(); {
-		case pkg == connectorPackage, sd.FullName() == agentService, sd.FullName() == modelProviderService, sd.FullName() == approvalService:
+		case pkg == connectorPackage, sd.FullName() == agentService, sd.FullName() == modelProviderService:
 			want = ""
 		}
 		for i := range sd.Methods().Len() {

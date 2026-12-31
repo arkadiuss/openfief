@@ -1616,3 +1616,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cb028f40a3f
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-emptyharness
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:56:58.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01b3aa7ac281
+  - type: verified_by
+    from: SCEN-ui-account-source
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:06:00.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80d4a07a8e35
+  - type: specified_by
+    from: REQ-decision-d246-6-form-suggests-20-percent
+    to: SCEN-ui-owner-changes-fiefs
+    created_at: 2026-12-31T18:55:41.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-655af61e6974
+  - type: specified_by
+    from: REQ-decision-d246-6-form-suggests-20-percent
+    to: SCEN-ui-revoke-owners-sale
+    created_at: 2026-12-31T18:55:42.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c0c2d3934af
+  - type: validates
+    from: TEST-ui-fief-changes
+    to: REQ-decision-d246-6-form-suggests-20-percent
+    created_at: 2026-12-31T18:55:45.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-840317dc0d88
+  - type: validates
+    from: TEST-ui-owner-sales
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:56:13.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12e496897a4c
+  - type: validates
+    from: TEST-ui-owner-sales
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:06:33.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9363aca3a063
+  - type: validates
+    from: TEST-ui-owner-sales
+    to: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    created_at: 2026-12-31T19:07:11.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03fad1573a26
+  - type: validates
+    from: TEST-ui-fief-changes
+    to: REQ-decision-d302-6-buy-only-fief-leaves-sales-to-the-owner
+    created_at: 2026-12-31T19:24:30.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acc4de8ebced

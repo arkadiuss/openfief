@@ -1630,3 +1630,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-274b5fbe757e
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-server-withoutdata
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:42:42.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dba8a198298
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-server-withoutdata
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:42:42.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eb6c1e745b5
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-lotrow-names
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:09:24.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe0216594467
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-lotrow-names
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:09:25.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33047783254c
+  - type: validates
+    from: TEST-core-agent-callers
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:01.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db92c7c9f5e5
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentfiefs-fief
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:01:16.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e45b6b30db9

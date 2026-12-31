@@ -727,13 +727,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-640d29b78063
-  - type: implements
-    from: SYM-ui-over-time-view
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:32.584Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b7834017fc3e
   - type: covered_by
     from: SYM-ui-over-time-view
     to: TEST-ui-home
@@ -1840,3 +1833,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58f6e4735509
+  - type: implements
+    from: SYM-ui-over-time-view
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:36:05.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bdaf8608903
+  - type: validates
+    from: TEST-core-voided-approvals
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:44:02.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5070cd5fb37
+  - type: validates
+    from: TEST-core-kill-clear-approval
+    to: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    created_at: 2026-12-31T19:13:02.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f616656363a
+  - type: validates
+    from: TEST-core-voided-approvals
+    to: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    created_at: 2026-12-31T19:13:03.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d27df1bbfdb

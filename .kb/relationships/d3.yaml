@@ -2295,3 +2295,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dced6fc91cde
+  - type: validates
+    from: TEST-plugins-agent-compile-refuses
+    to: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    created_at: 2026-12-31T18:59:33.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de67e47d2fbe

@@ -1826,3 +1826,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c8f306dc163
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testentryactioninthehead
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:58:42.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d9130c562ea
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-asked
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:01:59.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c17883a9dbe
+  - type: validates
+    from: TEST-identity-sale-order
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:06.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e01f4283dc64
+  - type: validates
+    from: TEST-core-fief-sales
+    to: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    created_at: 2026-12-31T19:14:38.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cca66d112dc
+  - type: validates
+    from: TEST-core-fief-sales
+    to: REQ-decision-d302-2-agent-can-always-sell-what-the-fief-holds
+    created_at: 2026-12-31T19:15:25.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72762b9e6e04
+  - type: validates
+    from: TEST-core-fief-sales
+    to: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    created_at: 2026-12-31T19:16:19.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2a889b63ef6
+  - type: validates
+    from: TEST-core-fief-sales
+    to: REQ-decision-d302-5-tightening-touches-no-routed-order
+    created_at: 2026-12-31T19:17:11.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-233003e713e1
+  - type: implements
+    from: SYM-approval-execution-app-cancelling-gateway-stoplate
+    to: REQ-decision-d306-2-expiry-releases-or-cancels
+    created_at: 2026-12-31T19:19:10.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba637f21b144

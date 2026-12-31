@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d04230d06e56
+  - type: validates
+    from: TEST-core-owner-revokes
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:38.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f66e0438b0bd
+  - type: validates
+    from: TEST-core-owner-revokes
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:48:34.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b97f239dffa0

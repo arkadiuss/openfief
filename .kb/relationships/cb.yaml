@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-473e2ef19849
+  - type: implements
+    from: SYM-plugins-eodhd-config-targets-for
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:37:27.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-514c957328ac

@@ -1903,3 +1903,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51de0e8f03a9
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-fiefsales-test-testafiefspagecountsnoorderbeingcancelled
+    to: TEST-core-fief-sales
+    created_at: 2026-12-31T18:43:16.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0255493d8b24

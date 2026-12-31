@@ -12,10 +12,10 @@
       <span class="pill pill-neutral">Sleeve {{.Sleeve}}</span>
       {{with .Account.TaxWrapper}}<span class="pill pill-neutral">{{wrapper .}}</span>{{end}}
       {{with .Sync}}<span class="pill {{.Class}}">{{.Word}}</span>{{end}}
-      {{template "valuation-status" .Status}}
+      {{if .Empty}}<span class="pill pill-warn">No data yet</span>{{else}}{{template "valuation-status" .Status}}{{end}}
     </p>
   </div>
-  {{if or .UploadForm .EnterCash}}<div class="head-actions">{{if .UploadForm}}<a class="button primary" href="#upload">Upload statement</a>{{end}}{{with .EnterCash}}<a class="button" href="{{.}}">Enter cash balance</a>{{end}}</div>{{end}}
+  {{if or .TakesLot .UploadForm .EnterCash}}<div class="head-actions">{{if .TakesLot}}<a class="button primary" href="{{.TabLink "lots"}}#bond-lot-title">Add bond lot</a>{{end}}{{if .UploadForm}}<a class="button primary" href="#upload">Upload statement</a>{{end}}{{with .EnterCash}}<a class="button" href="{{.}}">Enter cash balance</a>{{end}}</div>{{end}}
 </div>
 {{end}}
 {{end}}
@@ -60,6 +60,7 @@
 </section>
 {{end}}
 
+{{if not .Empty}}
 <section class="figures" aria-label="Value on {{.Date}}">
   {{with .Total}}
   <div class="card figure-card"><p class="label">Gross, with cash</p><p class="figure-value mono">{{money .ValueReporting}}</p><p class="muted note">before any tax or fee{{with .CashReporting}}; cash {{money .}}{{end}}</p></div>
@@ -70,6 +71,7 @@
   {{end}}
   <div class="card figure-card"><p class="label">TWR since {{with .Charts}}{{.Performance.From}}{{end}}</p><p class="figure-value mono">{{with .Return}}<a href="{{$.Data.TabLink "holdings"}}#account-charts-title">{{.}}</a>{{else}}–{{end}}</p><p class="muted note">{{with .Status.GetValuedThrough}}valued through <span class="mono">{{.}}</span>{{else}}not valued yet{{end}}</p></div>
 </section>
+{{end}}
 
 {{template "account-tabs" .}}
 
@@ -125,7 +127,7 @@
     {{range .Tabs}}<a href="{{$d.TabLink .Key}}" hx-get="{{$d.TabFragment .Key}}" hx-target="#account-tabs" hx-swap="outerHTML" hx-push-url="{{$d.TabLink .Key}}"{{if eq .Key $d.Tab}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
   </nav>
   <div class="tab-panel">
-  {{if eq .Tab "holdings"}}{{template "account-holdings" .}}
+  {{if eq .Tab "holdings"}}{{if .Empty}}{{template "account-empty" .}}{{else}}{{template "account-holdings" .}}{{end}}
   {{else if eq .Tab "transactions"}}{{template "account-transactions" .}}
   {{else if eq .Tab "lots"}}{{template "account-lots" .}}
   {{else if eq .Tab "cash"}}{{template "account-cash" .}}
@@ -133,6 +135,54 @@
   {{else}}{{template "account-settings" .}}{{end}}
   </div>
 </section>
+{{end}}
+
+{{/* What an account without data shows on its first tab (D-314): how its data arrives and the one step that brings it. */}}
+{{define "account-empty"}}
+<section class="card"><div class="state">
+{{- $d := .}}{{with .Empty}}
+{{- if eq .Way "lots"}}{{template "kasztan" "asleep"}}<div>
+  <p class="state-title">No bonds entered yet.</p>
+  <p class="muted">OpenFief has no connection to the bond registry. Paste the table from the bond service, or enter your lots one by one.</p>
+  <div class="actions"><a class="button primary" href="{{$d.TabLink "lots"}}#bond-lot-title">Add your bonds</a></div>
+</div>
+{{- else if eq .Way "files"}}{{template "kasztan" "asleep"}}<div>
+  <p class="state-title">Nothing has been booked yet.</p>
+  <p class="muted">This account's data comes from files you export at your broker. The first one seeds the account; later ones add what came after.</p>
+  {{if .Ready}}<div class="actions"><a class="button primary" href="#upload">Upload a statement</a></div>{{else}}<p>Its connector takes no file right now: look again in a moment.</p>{{end}}
+</div>
+{{- else if eq .Way "several"}}<div><span class="pill pill-warn">Not set up</span>
+  <p class="state-title">Nothing has been booked yet.</p>
+  <p class="muted">{{template "feed-several" .}}</p>
+  <div class="actions"><a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Go to Accounts</a></div>
+</div>
+{{- else if or (eq .Way "missing") (eq .Way "unapproved") (eq .Way "starting") (eq .Way "stopped")}}<div>{{template "feed-pill" .}}
+  <p class="state-title">Nothing has been booked yet.</p>
+  <p class="muted">{{template "feed-halted" .}}</p>
+  {{if ne .Way "starting"}}<div class="actions">{{if ne .Way "missing"}}<a class="button primary" href="/plugins">Go to Plugins</a>
+    {{- else if .Syncs}}<a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Connect a connector</a>{{with $d.EnterCash}}<a href="{{.}}">Enter a cash balance instead</a>{{end}}
+    {{- else}}<a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Go to Accounts</a>{{end}}</div>{{end}}
+</div>
+{{- else if eq .Way "sync"}}<div>{{template "feed-pill" .}}
+  <p class="state-title">Nothing has arrived yet.</p>
+  <p class="muted">{{if .Started}}{{.Connector}} is syncing now. What it brings shows here: look again in a moment.
+    {{- else if .Failing}}{{.Connector}} fills this account by itself, but its last sync failed. OpenFief tries again by itself.
+    {{- else if .Synced}}{{.Connector}} fills this account by itself. Its last sync, on {{.Synced}}, brought nothing for this account.
+    {{- else}}{{.Connector}} fills this account by itself. {{with .Due}}Its first sync is due at <span class="mono">{{.}}</span>.{{else}}Its first sync hasn't run yet.{{end}}{{end}}</p>
+  {{if not .Started}}<p>{{if .Failing}}You can also start it now.{{else if .Synced}}Check on the <a href="/accounts">Accounts</a> page which account at your broker is booked here, or sync again.{{else if .Due}}Nothing to do, or start it now.{{else}}You can start it now.{{end}}</p>
+  <form method="post" action="/accounts/{{$d.Account.Id}}/sync"><input type="hidden" name="instance" value="{{.Connector}}">
+    <div class="actions"><button type="submit">Sync now</button></div></form>{{end}}
+</div>
+{{- else if eq .Way "none"}}<div><span class="pill pill-warn">Not set up</span>
+  <p class="state-title">Nothing brings data into this account.</p>
+  <p class="muted">No connector is connected to it, so it stays empty.</p>
+  <div class="actions"><a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Connect a connector</a>{{with $d.EnterCash}}<a href="{{.}}">Enter a cash balance instead</a>{{end}}</div>
+</div>
+{{- else}}{{template "kasztan" "asleep"}}<div>
+  <p class="state-title">No data yet.</p>
+  <p class="muted">Nothing has been booked in this account. Its holdings and value show here once the owner brings its data in.</p>
+</div>{{end}}{{end}}
+</div></section>
 {{end}}
 
 {{define "account-holdings"}}
@@ -228,7 +278,7 @@
     <thead><tr><th scope="col">Instrument</th><th scope="col">Opened</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Cost</th><th scope="col">Origin</th>{{if $.BondLot}}<th scope="col">Correction</th>{{end}}</tr></thead>
     <tbody>
     {{range .Lots}}
-    <tr{{if .Marked}} class="row-new"{{end}}><td><a href="{{$.HoldingLink .Instrument}}">{{instrument .Instrument}}</a>{{template "isin-pending" .Instrument}}{{template "no-longer-updated" .}}{{if .Valuing}} <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Being valued</span> <span class="muted">within a minute</span>{{else if .Reading}} <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waits for a reading</span>{{if .Reading.Loading}} <span class="muted">after the next sync</span>{{end}}{{end}}</td><td class="mono">{{.Opened}}</td><td class="num">{{amount .Quantity}}</td><td class="num">{{money .Cost}}</td>
+    <tr{{if .Marked}} class="row-new"{{end}}><td><a href="{{$.HoldingLink .Instrument}}">{{instrument .Instrument}}</a>{{template "isin-pending" .Instrument}}{{template "no-longer-updated" .}}{{if .Valuing}} <span class="pill pill-neutral">{{template "pill-dots"}}Being valued</span> <span class="muted">within a minute</span>{{else if .Reading}} <span class="pill pill-neutral">{{template "pill-dots"}}Waits for a reading</span>{{if .Reading.Loading}} <span class="muted">after the next sync</span>{{end}}{{end}}</td><td class="mono">{{.Opened}}</td><td class="num">{{amount .Quantity}}</td><td class="num">{{money .Cost}}</td>
       <td>{{if .Opening}}opening lot{{else}}{{.OriginSource}} <span class="mono">{{.OriginExternalId}}</span>{{end}}</td>
       {{if $.BondLot}}<td><form method="post" action="/accounts/{{$.Account.Id}}/bond-lots/delete?tab=lots" class="inline">
         <input type="hidden" name="series" value="{{.Instrument.Symbol}}"><input type="hidden" name="purchase_date" value="{{.Opened}}">
@@ -247,7 +297,7 @@
   {{if .Next}}{{template "lots-added" $.Added}}{{end}}
   {{with .Error}}<p class="alert alert-error" role="alert">{{.}}</p>{{end}}
   {{if .Next}}<p class="muted">The form stays open and keeps the purchase date, so a row of lots goes quickly. Leave the series' terms empty: the connector fills them in.</p>
-  {{else}}<p class="muted">A lot of treasury bonds you bought for cash at 100 PLN each or by exchanging maturing bonds at 99.90 PLN each. Leave the series' terms empty and the connector fills them in; the terms you enter win over its, and the latest entry for a series wins. If the published terms would replace ones you entered, OpenFief asks first. It is booked on its purchase date, as a deposit of its cost and a buy, and lots can be entered in any order. The core hands it to this account's connector; the lot then appears under open lots, valued by the bond rules. Each series and day is one lot: if you enter another for the same day, OpenFief asks before it replaces the first.</p>{{end}}
+  {{else}}<p class="muted">A lot of Polish treasury bonds you bought for cash at 100 PLN each or by exchanging maturing bonds at 99.90 PLN each. Leave the series' terms empty and the connector fills them in; the terms you enter win over its, and the latest entry for a series wins. If the published terms would replace ones you entered, OpenFief asks first. It is booked on its purchase date, as a deposit of its cost and a buy, and lots can be entered in any order. The core hands it to this account's connector; the lot then appears under open lots, valued by the bond rules. Each series and day is one lot: if you enter another for the same day, OpenFief asks before it replaces the first.</p>{{end}}
   <form method="post" action="/accounts/{{$.Account.Id}}/bond-lots?tab=lots#bond-lot-title">
     <div class="fields">
       <div class="field">
@@ -290,7 +340,7 @@
       </div>
     </div>
     </details>
-    {{if .Replaces}}<label class="check"><input type="checkbox" name="replace" value="1" required>Replace what I entered before</label>{{end}}
+    {{if .Replaces}}{{range .Replaces}}<input type="hidden" name="replaces" value="{{.}}">{{end}}<label class="check"><input type="checkbox" name="replace" value="1"{{if .Replace}} checked{{end}}>Replace what I entered before</label>{{end}}
     <div class="actions"><button type="submit" class="primary" name="then" value="another">Add and enter another</button><button type="submit" name="then" value="finish">Add and finish</button></div>
   </form>
 </section>
@@ -316,7 +366,7 @@
   {{if or .New .Changes}}
   <form method="post" action="/accounts/{{$.Account.Id}}/bond-lots/many?tab=lots#many-lots">
     <textarea name="lots" hidden aria-hidden="true">
-{{.Text}}</textarea><input type="hidden" name="confirm" value="1">{{if or .Changes .Terms}}<input type="hidden" name="replace" value="1">{{end}}
+{{.Text}}</textarea><input type="hidden" name="confirm" value="1">{{range .Replaces}}<input type="hidden" name="replaces" value="{{.}}">{{end}}
     <div class="actions"><button type="submit" class="primary">{{$changes := .Changes}}{{with .New}}Add {{template "lot-count" .}}{{with $changes}} and change {{.}}{{end}}{{else}}Change {{template "lot-count" $changes}}{{end}}{{if .Terms}}, replace my terms{{end}}</button></div>
   </form>
   {{end}}

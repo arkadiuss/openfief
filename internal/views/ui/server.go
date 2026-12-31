@@ -427,6 +427,7 @@ func (s *server) recordRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /instruments/{isin}/fee", s.withOwner(s.setBondFee))
 	mux.HandleFunc("POST /accounts/{id}/bond-lots", s.withOwner(s.addBondLot))
 	mux.HandleFunc("POST /accounts/{id}/bond-lots/many", s.withOwner(s.addManyBondLots))
+	mux.HandleFunc("POST /accounts/{id}/sync", s.withOwner(s.syncAccount))
 	mux.HandleFunc("POST /accounts/{id}/bond-lots/delete", s.withOwner(s.deleteBondLot))
 }
 

@@ -1742,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e397f48c1920
+  - type: validates
+    from: TEST-plugins-eodhd-later
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:37:03.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-334cb6ea1f65

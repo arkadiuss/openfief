@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c791b947fa9
+  - type: validates
+    from: TEST-core-fief-changes
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:36.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9317446e6edd
+  - type: validates
+    from: TEST-core-fief-changes
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:48:26.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ab1f7a3091f
+  - type: validates
+    from: TEST-core-fief-changes
+    to: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    created_at: 2026-12-31T18:50:17.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63b8cb5de6df
+  - type: implements
+    from: SYM-approval-execution-app-kills-budgetledger-voidproposed
+    to: REQ-decision-d275-5-kill-ends-unsigned-requests
+    created_at: 2026-12-31T19:12:13.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8170c67e5006

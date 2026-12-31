@@ -58,12 +58,14 @@ var errChartsDiffer = errors.New("the page's charts differ from the read API")
 // overview asks whether its Ask box sends questions to a model (D-203) and
 // which answers one boolean, and SettingsService's GetClientEvents, which a
 // page asks whether the owner left client events on (D-227) and which answers
-// one boolean too. None of them answers a value, a price, a
-// return or an allocation, so every number a chart draws comes from the
-// read API.
+// one boolean too, and ApprovalService's ListApprovals, from which every page's
+// navigation counts what waits for the owner (D-244). None of them is where a
+// chart gets a value, a price, a return or an allocation: every number it draws
+// comes from the read API.
 func uiNonReadCalls() []string {
 	return []string{
 		"/" + identityv1connect.AuthServiceName + "/",
+		identityv1connect.ApprovalServiceListApprovalsProcedure,
 		ingestv1connect.StatementServiceListStatementAccountsProcedure,
 		ingestv1connect.TickerServiceListConfirmedTickersProcedure,
 		modelsv1connect.AskModelServiceGetAskModelProcedure,

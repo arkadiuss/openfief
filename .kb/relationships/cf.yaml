@@ -2197,3 +2197,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3162e11d60ee
+  - type: implements
+    from: SYM-ingest-app-scheduler-told
+    to: REQ-decision-d93-1-sync-request-carries-fief-instruments
+    created_at: 2026-12-31T18:34:56.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b22d3afe76ac
+  - type: implements
+    from: SYM-plugins-needs-approval
+    to: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+    created_at: 2026-12-31T18:39:15.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e64ca211473
+  - type: implements
+    from: SYM-ingest-app-scheduler-told
+    to: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+    created_at: 2026-12-31T18:39:29.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40123dac2e10
+  - type: validates
+    from: TEST-execution-scope
+    to: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    created_at: 2026-12-31T18:51:10.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc152314a879
+  - type: validates
+    from: TEST-execution-scope
+    to: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    created_at: 2026-12-31T19:14:40.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-116ef76f83b7
+  - type: validates
+    from: TEST-execution-scope
+    to: REQ-decision-d302-2-agent-can-always-sell-what-the-fief-holds
+    created_at: 2026-12-31T19:15:26.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d797a20dfc6
+  - type: validates
+    from: TEST-execution-scope
+    to: REQ-decision-d302-3-the-other-rules-apply-to-a-sale-too
+    created_at: 2026-12-31T19:15:56.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee237b26c827
+  - type: implements
+    from: SYM-plugins-needs-approval
+    to: REQ-decision-d307-3-version-that-asks-for-more-waits
+    created_at: 2026-12-31T19:22:15.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d06916378c5

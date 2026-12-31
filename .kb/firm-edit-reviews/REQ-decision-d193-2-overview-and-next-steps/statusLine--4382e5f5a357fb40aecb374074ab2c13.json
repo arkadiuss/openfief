@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d193-2-overview-and-next-steps",
+  "sourceFile": "internal/views/ui/home.go",
+  "symbol": "statusLine",
+  "verdict": "keeps",
+  "note": "Read the diff. One new field counts the accounts that wait for their first data; the status is still one sentence at the top.",
+  "statementHash": "sha256:4909949457fa467caed5cf19d884b90b5793cd27102046a0432f366cfaf2c8a8",
+  "codeHash": "sha256:9cf910d1ec2f3033ad202b00bad6d091bf6fbd7a85f826e9e5e60733fc3633a1",
+  "startLine": 89,
+  "endLine": 100,
+  "recordedAt": "2026-12-31T17:47:47.877Z"
+}

@@ -129,3 +129,26 @@ func TestATighteningTouchesNoRoutedOrder(t *testing.T) {
 		f.want(t, id, "routed working 0")
 	}
 }
+
+// TestAFiefsPageCountsNoOrderBeingCancelled has the agent withdraw one of two orders while the
+// broker doesn't answer the cancel: that one is open still, and a kill would cancel it, but it
+// doesn't stay as it is, so the page leaves it out.
+func TestAFiefsPageCountsNoOrderBeingCancelled(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.placed(t, "stays", execution.SideBuy, 2)
+	f.placed(t, "goes", execution.SideBuy, 2)
+	f.conn.Disconnect()
+	if err := f.gateway.Cancel(t.Context(), "fief-1", "goes", execution.EventCancel); err != nil {
+		t.Logf("the cancel is asked for and not made yet: %v", err)
+	}
+	page, err := f.pages().Fief(t.Context(), "fief-1")
+	noErr(t, "reading the page", err)
+	wantOpenOrders(t, &page, 1)
+	open, err := f.pages().intents.OpenOrders(t.Context(), "fief-1")
+	noErr(t, "listing the open orders", err)
+	if len(open.Cancel) != 2 {
+		t.Errorf("a kill finds %d orders to cancel, want both", len(open.Cancel))
+	}
+}

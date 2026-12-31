@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb13c6248d47
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-stopscope
+    to: REQ-decision-d275-2-kill-stands-until-cleared
+    created_at: 2026-12-31T19:08:19.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab3a8a40171a

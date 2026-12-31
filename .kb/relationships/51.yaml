@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6cccde64e86
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-replaceserror-error
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:53:20.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2864aeed1710
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-replaceserror-error
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:53:20.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9c192600fb5

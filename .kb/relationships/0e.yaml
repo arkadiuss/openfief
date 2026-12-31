@@ -1889,3 +1889,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56478b7e7ea1
+  - type: validates
+    from: TEST-core-fief-voiding
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:43:59.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-788754374d37

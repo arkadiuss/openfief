@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46e8252f8c96
+  - type: specified_by
+    from: REQ-decision-d266-2-signature-covers-the-percentage
+    to: SCEN-execution-owner-sale-signed
+    created_at: 2026-12-31T19:05:00.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99e7a4a5129
+  - type: specified_by
+    from: REQ-decision-d266-2-signature-covers-the-percentage
+    to: SCEN-identity-sale-signed
+    created_at: 2026-12-31T19:05:00.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7d2825a27cf
+  - type: specified_by
+    from: REQ-decision-d266-2-signature-covers-the-percentage
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-31T19:05:00.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9548f8494232

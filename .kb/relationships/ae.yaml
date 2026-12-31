@@ -2099,3 +2099,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dce6b443f424
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountsaysitsfirststep
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:57:30.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe620298020
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-donewhole
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:10:54.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e34e478e8e1
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-donewhole
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:10:54.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f00591a957b
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-defaultschedule
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:02:46.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68f4a2f5b66a
+  - type: specified_by
+    from: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    to: SCEN-identity-kill-signature
+    created_at: 2026-12-31T19:08:35.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a48838df3786
+  - type: specified_by
+    from: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    to: SCEN-execution-kill-trading-off
+    created_at: 2026-12-31T19:08:35.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d145bf1a06cb
+  - type: specified_by
+    from: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    to: SCEN-fiefs-kill-signed
+    created_at: 2026-12-31T19:08:36.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7a3f749cb23

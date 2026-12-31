@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/demo"
 	"github.com/arkadiuss/openfief/internal/ingest"
@@ -116,20 +118,52 @@ func syncBonds(ctx context.Context, dsn string, cl *cluster) result {
 // core's bond lot use case and the connector on port.
 func deleteBondLot(ctx context.Context, dsn string, port int32, key ingest.BondLotKey) result {
 	var res result
-	err := withConnectorDeps(ctx, dsn, quiet(), func(d *connectorDeps) error {
+	err := withBondLots(ctx, dsn, port, func(b *ingestapp.BondLots) {
+		res.batch, res.err = b.Delete(ctx, localUI, "session", demo.BondsAccount, key)
+	})
+	if err != nil {
+		res.err = err
+	}
+	return res
+}
+
+// addBondLot enters lot in the bond account like deleteBondLot, keeping what was
+// entered.
+func addBondLot(ctx context.Context, dsn string, port int32, lot *ingest.BondLot) error {
+	var addErr error
+	err := withBondLots(ctx, dsn, port, func(b *ingestapp.BondLots) {
+		_, addErr = b.Add(ctx, localUI, "session", demo.BondsAccount, lot, ingestapp.Confirmed{})
+	})
+	return errors.Join(err, addErr)
+}
+
+// withBondLots runs fn with the core's bond lot use case over the connector on
+// port.
+func withBondLots(ctx context.Context, dsn string, port int32, fn func(*ingestapp.BondLots)) error {
+	return withConnectorDeps(ctx, dsn, quiet(), func(d *connectorDeps) error {
 		d.entries = &entryCaller{}
 		d.entries.set(connectrpc.NewClient(connectrpc.H2CClient(), func(string) (string, error) {
 			return fmt.Sprintf("http://127.0.0.1:%d", port), nil
 		}, staticTokens{}))
 		// bonds-main books for the treasury bond registry (D-182).
 		d.entries.setDiscovery(bondsDiscovery{})
-		res.batch, res.err = newBondLots(d, everyAccountOwner{}).Delete(ctx, localUI, "session", demo.BondsAccount, key)
+		lots := newBondLots(d, everyAccountOwner{})
+		lots.Audit = changesInTx{pool: d.pool}
+		fn(lots)
 		return nil
 	})
-	if err != nil {
-		res.err = err
+}
+
+// changesInTx makes each change in one transaction, as the audit outbox does,
+// and enters it in no log.
+type changesInTx struct{ pool *pgxpool.Pool }
+
+func (c changesInTx) Audited(ctx context.Context, _, _, _ string, _ []string, change func(context.Context) error) error {
+	db := joined(c.pool)
+	if err := pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error { return change(db.Join(ctx, tx)) }); err != nil {
+		return fmt.Errorf("making the change: %w", err)
 	}
-	return res
+	return nil
 }
 
 // currentKeys returns the external IDs of the bond account's current

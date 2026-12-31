@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a825ec6ff1ae
+  - type: validates
+    from: TEST-orchestration-agent-tools
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:05.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-098527d27403
+  - type: validates
+    from: TEST-orchestration-agent-tools
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:00:06.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bbe67681df6

@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/connectapi/service.go",
   "symbol": "service.AddBondLot",
   "verdict": "keeps",
-  "note": "The form still posts to the core, and the core still hands the lot to the one connector instance bound to the account; new is only that it refuses to replace what the owner entered until they confirm.",
+  "note": "The handler still only turns the message into a lot and calls BondLots.Add. It now also passes on what the owner confirmed: everything without keep_entered, else the names in replaces.",
   "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
-  "codeHash": "sha256:71ce2ca9214ebf937386992584f834289226a6c11d54ad92854b9be12705092c",
+  "codeHash": "sha256:a08b8b4ea31e936395abcbd85297693a5e29a45cba6ba9377f2254773790b9da",
   "startLine": 54,
-  "endLine": 66,
-  "recordedAt": "2026-12-31T14:07:53.913Z"
+  "endLine": 68,
+  "recordedAt": "2026-12-31T18:27:24.050Z"
 }

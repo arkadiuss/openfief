@@ -1784,3 +1784,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc933b4462c1
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-seriesstarts
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:57:06.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f03795d99e18
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-seriesstarts
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:57:06.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf4e8d06301e

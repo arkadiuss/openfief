@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/bondlots.go",
   "symbol": "newBondLots",
   "verdict": "keeps",
-  "note": "The form still posts to the core, and the core still hands the lot to the one connector instance bound to the account; new is only that it refuses to replace what the owner entered until they confirm.",
+  "note": "Only the port Entries is added, a lock in the core's own database. Lots still go to the connector through the core's Connectors.",
   "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
-  "codeHash": "sha256:baf31673cef605f6f62a4a65e0da5d50f9c90dcfb8bd85ad47b9e5b3cb7c2c98",
+  "codeHash": "sha256:a088811118f9cc38d6e2238e98a1877e23dfc86bcccf4441be273858d107c856",
   "startLine": 155,
-  "endLine": 172,
-  "recordedAt": "2026-12-31T14:07:37.289Z"
+  "endLine": 173,
+  "recordedAt": "2026-12-31T18:27:11.076Z"
 }

@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1448f779028a
+  - type: validates
+    from: TEST-identity-revocation-signature
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:46.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6257fdf4c845
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-scopeends
+    to: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    created_at: 2026-12-31T19:17:00.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45f4dff9f3a5

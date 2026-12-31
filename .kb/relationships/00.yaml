@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48453d852c1a
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-lateentry
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:40.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9945a6bcf4b0
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-expire
+    to: REQ-decision-d306-2-expiry-releases-or-cancels
+    created_at: 2026-12-31T19:19:20.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34bf135c86b4

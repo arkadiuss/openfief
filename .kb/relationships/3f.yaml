@@ -2008,3 +2008,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2fd5fe2476e
+  - type: executable_for
+    from: SYM-lotfix-ingest-connectapi-service-test-namedin
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:02:54.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-909f77666d4c
+  - type: implements
+    from: SYM-m1-identity-app-killsignature-auth-finishkill
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:09:24.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe35f7098a3
+  - type: specified_by
+    from: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    to: SCEN-fiefs-agent-upgrade-unseen
+    created_at: 2026-12-31T19:20:16.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-035feaf5d6b4
+  - type: specified_by
+    from: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    to: SCEN-fiefs-agent-upgraded
+    created_at: 2026-12-31T19:20:16.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2616f10d3a3b

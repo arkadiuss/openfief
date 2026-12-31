@@ -1966,3 +1966,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96f112e994f3
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-notdone
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:56:15.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c17f5aada8
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-notdone
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:56:15.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f7b41efe860
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-round
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:57.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d0f703b2b80

@@ -2001,3 +2001,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a202f9018f89
+  - type: implements
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotrequest-getreplaces
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:06:09.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-345a82ebdd4d
+  - type: covered_by
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotrequest-getreplaces
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:06:09.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e2388a36fe6
+  - type: implements
+    from: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:44:54.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20ef17f150c0

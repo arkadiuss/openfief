@@ -2030,16 +2030,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b8ae3298044e
   - type: executable_for
-    from: SYM-m1-views-ui-lotsadded-test-fakebondlots-answers
-    to: TEST-ui-lots-added
-    created_at: 2026-12-31T12:45:03.356Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6cbc02be3dda
-  - type: executable_for
     from: SYM-stays-cmd-core-drawdownwatch-test-testacorrectedpriceendsnosuspension
     to: TEST-core-drawdown-watch
     created_at: 2026-12-31T15:22:30.260Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a7d8258864a
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-fakebondlots-answers
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:03.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cbc02be3dda

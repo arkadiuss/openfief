@@ -1,10 +1,13 @@
 package ingest
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strconv"
 	"strings"
+	"time"
+	"unicode"
 
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -25,6 +28,7 @@ const (
 	orderPurchase = "zakup"
 	orderExchange = "zamiana"
 	orderRedeem   = "wykup"
+	orderSale     = "sprzeda"
 	orderDone     = "zrealizowana"
 )
 
@@ -167,6 +171,10 @@ func (l *BondLotLine) read(r *lotRow) error {
 	if kind := r.orderKind(); kind != "" {
 		return l.readOrder(r, codes[0], kind)
 	}
+	if status := r.unpaid(); status != "" {
+		l.Skipped = notDone(status)
+		return nil
+	}
 	if r.noneLeft() {
 		l.Skipped = "No bonds of this series are left: they matured or were redeemed."
 		return nil
@@ -179,28 +187,74 @@ func badLine(text kernel.PublicText) error {
 	return fmt.Errorf("reading a line: %w", kernel.Refuse(errLotLine, text))
 }
 
-// orderKind is the kind of the order r is, or empty when r is none: the text
-// before its series, unless the row also counts bonds, which no order does.
+// seriesAt is the place of r's series among its cells.
+func (r *lotRow) seriesAt() int {
+	return slices.IndexFunc(r.cells, func(c cell) bool { return c.kind == cellSeries })
+}
+
+// before and after are what r has before and after its series.
+func (r *lotRow) before() *lotRow { return &lotRow{cells: r.cells[:r.seriesAt()]} }
+func (r *lotRow) after() *lotRow  { return &lotRow{cells: r.cells[r.seriesAt():]} }
+
+// orderKind is the kind of the order r is, or empty when r is none. A text
+// before its series that names an order makes it one, whatever numbers the row
+// has, and so does one after it that says the bonds were sold or redeemed. Any
+// other text before the series does when the row counts no bonds, or when it has
+// a status and only the date before the series, as an order does.
 func (r *lotRow) orderKind() string {
-	if r.has(cellNumber) {
+	before, after := r.before().of(cellWord), r.after().of(cellWord)
+	for _, text := range before {
+		if namesOrder(text) {
+			return text
+		}
+	}
+	for _, text := range after {
+		if lower := strings.ToLower(text); strings.Contains(lower, orderSale) || strings.Contains(lower, "wykupion") {
+			return text
+		}
+	}
+	if len(before) == 0 || r.counts() && (len(after) == 0 || !r.datedBefore()) {
 		return ""
 	}
-	for _, c := range r.cells {
-		switch c.kind { //nolint:exhaustive // no other kind says what the row is
-		case cellSeries:
-			return ""
-		case cellWord:
-			return c.text
+	return before[0]
+}
+
+// namesOrder reports whether text names a kind of order OpenFief knows, or says
+// that bonds were sold.
+func namesOrder(text string) bool {
+	for word := range strings.FieldsSeq(strings.ToLower(text)) {
+		word = strings.TrimFunc(word, unicode.IsPunct)
+		if word == orderPurchase || word == orderExchange || word == orderRedeem || strings.HasPrefix(word, orderSale) {
+			return true
+		}
+	}
+	return false
+}
+
+// datedBefore reports whether r has a date, and every one before its series.
+func (r *lotRow) datedBefore() bool { return r.before().has(cellDate) && !r.after().has(cellDate) }
+
+// unpaid is the status of r that says its bonds aren't paid, or were never
+// bought, empty without one.
+func (r *lotRow) unpaid() string {
+	for _, text := range r.of(cellWord) {
+		if lower := strings.ToLower(text); strings.Contains(lower, "oczekuj") || strings.Contains(lower, "anulow") || strings.Contains(lower, "odrzuc") {
+			return text
 		}
 	}
 	return ""
+}
+
+// notDone says that an order with status adds no lot.
+func notDone(status string) kernel.PublicText {
+	return kernel.PublicText("Its status is “" + status + "”. Only orders with the status “Zrealizowana” are added.")
 }
 
 // noneLeft reports whether r is a table's row that counts no bonds any more: it
 // stays while their money isn't paid out, which is the amount it shows.
 func (r *lotRow) noneLeft() bool {
 	numbers := r.of(cellNumber)
-	if len(numbers) != 1 || !r.has(cellAmount) {
+	if len(numbers) != 1 || !r.has(cellAmount) || r.has(cellUnclear) || r.shifted {
 		return false
 	}
 	n, err := kernel.ParseDecimal(numbers[0])
@@ -210,14 +264,19 @@ func (r *lotRow) noneLeft() bool {
 // asLot tells the owner how to write a lot that a copied row doesn't give.
 const asLot = "write the lot as a series, a number of bonds and a purchase date."
 
+// noOrderValue refuses an order that doesn't say for certain how many bonds it
+// brought: its value isn't a number of them, only a part was carried out, or
+// the row has another number too, which may be theirs.
+const noOrderValue = "The number of bonds can't be worked out from the order's value. Instead, " + asLot
+
 // readOrder fills in l from an order of the series code.
 func (l *BondLotLine) readOrder(r *lotRow, code, kind string) error {
-	purchase, skipped, err := orderPurpose(kind, r.of(cellWord)[1:])
+	purchase, skipped, err := orderPurpose(kind, r.after().of(cellWord))
 	if err != nil || skipped != "" {
 		l.Skipped = skipped
 		return err
 	}
-	dates := r.of(cellDate)
+	dates := r.orderDates()
 	if len(dates) != 1 {
 		return badLine("The order's date is missing. Copy the whole row, or " + asLot)
 	}
@@ -234,12 +293,21 @@ func (l *BondLotLine) readOrder(r *lotRow, code, kind string) error {
 	}
 	lot.Purchase, lot.PublishedRates, lot.ReviewedFee = purchase, true, true
 	n, ok := bondsFor(r.of(cellAmount), &lot)
-	if !ok {
-		return badLine("The number of bonds can't be worked out from the order's value. Instead, " + asLot)
+	if !ok || r.counts() || slices.ContainsFunc(r.of(cellOther), isShare) {
+		return badLine(noOrderValue)
 	}
 	lot.Quantity = n
 	l.Lot, l.Ordered = lot, true
 	return nil
+}
+
+// orderDates are the dates of r that may be the order's: those before its series,
+// since one after it may be the day of the status, or else every one.
+func (r *lotRow) orderDates() []string {
+	if dates := r.before().of(cellDate); len(dates) > 0 {
+		return dates
+	}
+	return r.of(cellDate)
 }
 
 // orderPurpose returns how an order of kind bought its bonds, or why it adds no
@@ -257,10 +325,63 @@ func orderPurpose(kind string, after []string) (BondPurchase, kernel.PublicText,
 	if len(after) == 0 {
 		return 0, "", badLine("The order's status is missing, so nothing says whether you hold these bonds. Copy the whole row, or " + asLot)
 	}
-	if !strings.HasPrefix(strings.ToLower(after[0]), orderDone) {
-		return 0, kernel.PublicText("Its status is “" + after[0] + "”. Only orders with the status “Zrealizowana” are added."), nil
+	status := strings.ToLower(after[0])
+	switch {
+	case !strings.HasPrefix(status, orderDone):
+		return 0, notDone(after[0]), nil
+	case !doneWhole(status), slices.ContainsFunc(after, isPart):
+		return 0, "", badLine(noOrderValue)
 	}
 	return purchase, "", nil
+}
+
+// doneWhole reports whether status, in lower case, says that an order was
+// carried out and nothing that may take a part of that back: after it come only
+// "w całości", days, times and the links a page shows beside it.
+func doneWhole(status string) bool {
+	var words []string
+	for word := range strings.FieldsSeq(status) {
+		if word = strings.TrimFunc(word, unicode.IsPunct); word != "" && !isMoment(word) {
+			words = append(words, word)
+		}
+	}
+	if len(words) == 0 || words[0] != orderDone {
+		return false
+	}
+	words = words[1:]
+	if len(words) > 1 && words[0] == "w" && words[1] == "całości" {
+		words = words[2:]
+	}
+	links := []string{"szczegóły", "pobierz", "pokaż", "zobacz", "więcej", "potwierdzenie", "drukuj"}
+	return !slices.ContainsFunc(words, func(w string) bool { return !slices.Contains(links, w) })
+}
+
+// isMoment reports whether word looks like a date or a time, however written.
+func isMoment(word string) bool {
+	for _, layout := range []string{"15:04", "15:04:05"} {
+		if _, err := time.Parse(layout, word); err == nil {
+			return true
+		}
+	}
+	parts := strings.FieldsFunc(word, func(r rune) bool { return strings.ContainsRune("-./", r) })
+	const dateParts = 3
+	if len(parts) != dateParts {
+		return false
+	}
+	return !slices.ContainsFunc(parts, func(p string) bool {
+		n, err := strconv.Atoi(p)
+		const year = 4
+		return err != nil || n < 0 || len(p) > 2 && len(p) != year
+	})
+}
+
+// isShare reports whether text is a percentage.
+func isShare(text string) bool { return strings.HasSuffix(text, "%") }
+
+// isPart reports whether text says that an order was carried out in part.
+func isPart(text string) bool {
+	lower := strings.ToLower(text)
+	return strings.Contains(lower, "część") || strings.Contains(lower, "części") || strings.Contains(lower, "czesci")
 }
 
 // bondsFor returns how many bonds at lot's price the one amount of amounts pays
@@ -270,7 +391,11 @@ func bondsFor(amounts []string, lot *BondLot) (kernel.Quantity, bool) {
 	if len(amounts) != 1 || !ok {
 		return kernel.Quantity{}, false
 	}
-	value, ok := inGrosze(strings.Replace(strings.TrimRight(digitsOf(amounts[0]), "PLNzł"), ",", ".", 1))
+	text, ok := plainAmount(amounts[0])
+	if !ok {
+		return kernel.Quantity{}, false
+	}
+	value, ok := inGrosze(text)
 	if !ok {
 		return kernel.Quantity{}, false
 	}
@@ -279,6 +404,28 @@ func bondsFor(amounts []string, lot *BondLot) (kernel.Quantity, bool) {
 		return kernel.Quantity{}, false
 	}
 	return kernel.NewQuantity(kernel.NewDecimal(value/each, 0)), true
+}
+
+// plainAmount returns an amount as a decimal with a point, without its currency
+// and what groups its digits, or false when a separator may do either, as the
+// one of "4.000 PLN".
+func plainAmount(amount string) (string, bool) {
+	const thousand = 3
+	text := strings.Map(func(r rune) rune {
+		if unicode.IsLetter(r) || unicode.IsSpace(r) || r == '\'' {
+			return -1
+		}
+		return r
+	}, amount)
+	last := strings.LastIndexAny(text, ".,")
+	if last < 0 {
+		return text, true
+	}
+	whole, part := text[:last], text[last+1:]
+	if len(part) == thousand || strings.Contains(whole, text[last:last+1]) {
+		return "", false
+	}
+	return strings.NewReplacer(".", "", ",", "").Replace(whole) + "." + part, true
 }
 
 // inGrosze returns amount, a decimal with a point, in grosze, or false when it
@@ -297,13 +444,13 @@ func inGrosze(amount string) (int64, bool) {
 func (l *BondLotLine) readLot(r *lotRow, code string) error {
 	numbers, dates := r.of(cellNumber), r.of(cellDate)
 	switch {
-	case len(numbers) == 0 && len(dates) == 0:
+	case !r.counts() && len(dates) == 0:
 		return fmt.Errorf("%w: a series alone", errLotLine)
-	case len(numbers) == 0:
+	case r.has(cellUnclear), len(numbers) == 0, len(numbers) == 1 && len(dates) > 0 && r.shifted, slices.ContainsFunc(r.of(cellWord), isPart):
 		return badLine("The number of bonds can't be read. Write it between the series and the date, such as EDO0127 100 2017-01-09.")
 	case len(numbers) > 1:
 		return badLine(kernel.PublicText("More than one number here could be the number of bonds: " + strings.Join(numbers[:len(numbers)-1], ", ") + " and " + numbers[len(numbers)-1] + ". Keep only the right one, without spaces in it."))
-	case len(dates) == 0:
+	case len(dates) == 0, r.has(cellOddDate):
 		return BadLotField("purchase date", "a date such as 2026-01-31", errLotLine)
 	}
 	purchase, err := r.purchase()
@@ -322,18 +469,21 @@ func (l *BondLotLine) readLot(r *lotRow, code string) error {
 // purchase is how r says its bonds were bought: for cash unless it has the word
 // "exchange".
 func (r *lotRow) purchase() (BondPurchase, error) {
+	purchase := PurchaseCash
 	for _, words := range r.of(cellWord) {
-		for word := range strings.FieldsSeq(strings.ToLower(words)) {
-			switch word {
-			case exchangeWord:
-				return PurchaseExchange, nil
-			case orderExchange:
-				return 0, badLine("Write exchange instead of zamiana if you got these bonds by exchanging maturing ones, or remove the word.")
-			}
+		lower := strings.ToLower(words)
+		if strings.Contains(lower, "zamian") {
+			return 0, badLine("Write exchange instead of zamiana if you got these bonds by exchanging maturing ones, or remove the word.")
+		}
+		if strings.Contains(lower, exchangeWord) {
+			purchase = PurchaseExchange
 		}
 	}
-	return PurchaseCash, nil
+	return purchase, nil
 }
+
+// twoDates refuses a line whose dates name more than one purchase date.
+const twoDates = "More than one date here could be the purchase date. Keep only the right one."
 
 // datedLot returns the lot of quantity bonds of the series code that dates
 // place, and the maturity date its purchase date was worked out from, if any. A
@@ -354,9 +504,14 @@ func datedLot(code, quantity string, dates []string) (BondLot, kernel.Date, erro
 		if lot.Purchased, err = boughtBefore(lot.Series(), matures); err != nil {
 			return BondLot{}, kernel.Date{}, err
 		}
+		// Interest accrues to no day before the purchase, so an earlier date
+		// says that they were bought on another day.
+		if slices.ContainsFunc(bought, func(d kernel.Date) bool { return d.Before(lot.Purchased) }) {
+			return BondLot{}, kernel.Date{}, badLine(twoDates)
+		}
 		return lot, matures, nil
 	case len(bought) > 1:
-		return BondLot{}, kernel.Date{}, badLine("More than one date here could be the purchase date. Keep only the right one.")
+		return BondLot{}, kernel.Date{}, badLine(twoDates)
 	case len(bought) == 1:
 		lot.Purchased = bought[0]
 	case len(dates) > 1:
@@ -475,6 +630,18 @@ func (e *EnteredBondLot) SameAs(l *BondLot) bool {
 // Entered is an account's entered lots by their keys.
 type Entered map[BondLotKey]EnteredBondLot
 
+// Replaces names each entered lot that booking lots replaces with another, as it
+// is now, so that a confirmation of one never covers another.
+func (e Entered) Replaces(lots []BondLot) []string {
+	var out []string
+	for i := range lots {
+		if had, ok := e[lots[i].Key()]; ok && !had.SameAs(&lots[i]) {
+			out = append(out, fmt.Sprintf("lot %s %s %s %s", lots[i].Series(), lots[i].Purchased, had.Quantity.Decimal(), had.Cost))
+		}
+	}
+	return out
+}
+
 // Keeps returns nil when booking lots leaves every entered lot as it is, or
 // else an error wrapping ErrBondLotEntered whose public text names the first one
 // that would be replaced and what by.
@@ -538,6 +705,15 @@ func Replaced(own []pl.Terms, delivered []BondTerms) []ReplacedTerms {
 	return out
 }
 
+// Name names the terms that are replaced and those put in their place, as
+// Entered.Replaces names lots.
+func (r *ReplacedTerms) Name() string {
+	of := func(t *pl.Terms) string {
+		return fmt.Sprintf("%s %s %s", t.FirstPeriodRate, t.Margin, t.EarlyRedemptionFee)
+	}
+	return fmt.Sprintf("terms %s %s by %s", r.Series, of(&r.Yours), of(&r.Instead))
+}
+
 // Text tells the owner which terms booking a lot of the series replaces, and
 // with what.
 func (r *ReplacedTerms) Text() kernel.PublicText {
@@ -584,6 +760,40 @@ func KeepsTerms(replaced []ReplacedTerms) error {
 	}
 	return fmt.Errorf("%w: %d series", kernel.Refuse(ErrBondTermsEntered, kernel.PublicText(
 		strings.Join(texts, " ")+" Nothing was added yet. Confirm it, or enter your terms with the lot.")), len(replaced))
+}
+
+// ReplacesError refuses lots that would replace what the owner entered before and
+// didn't confirm. It wraps ErrBondLotEntered, ErrBondTermsEntered or both.
+type ReplacesError struct {
+	// Replaces names everything that would be replaced (Entered.Replaces,
+	// ReplacedTerms.Name).
+	Replaces []string
+	Err      error
+}
+
+// Error implements error.
+func (e *ReplacesError) Error() string { return "replacing what was entered: " + e.Err.Error() }
+
+// Unwrap returns the refusal.
+func (e *ReplacesError) Unwrap() error { return e.Err }
+
+// KeepsAll returns nil when booking lots, which bring terms in place of the
+// owner's, replaces nothing but what confirmed names, or else a *ReplacesError
+// whose public text says what would be replaced.
+func (e Entered) KeepsAll(lots []BondLot, terms []ReplacedTerms, confirmed []string) error {
+	replaces := e.Replaces(lots)
+	for i := range terms {
+		replaces = append(replaces, terms[i].Name())
+	}
+	if !slices.ContainsFunc(replaces, func(r string) bool { return !slices.Contains(confirmed, r) }) {
+		return nil
+	}
+	lot, own := e.Keeps(lots), KeepsTerms(terms)
+	refused := errors.Join(lot, own)
+	if lot != nil && own != nil {
+		refused = kernel.Refuse(refused, kernel.PublicTextOf(lot)+" "+kernel.PublicTextOf(own))
+	}
+	return &ReplacesError{Replaces: replaces, Err: refused}
 }
 
 // bonds writes q bonds in words.
