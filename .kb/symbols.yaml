@@ -418820,3 +418820,83 @@ symbols:
         target: TEST-ui-first-steps
       - type: implements
         target: REQ-ui-first-data-steps
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhileasyncruns
+    title: TestEmptyAccountWhileASyncRuns
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:02:23.228Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountconnectedtwice
+    title: TestEmptyAccountConnectedTwice
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:02:36.306Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-syncfeed
+    title: syncFeed
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: The coordinator session's review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:02:48.597Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-syncstatusof
+    title: syncStatusOf
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: The coordinator session's review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:03:00.511Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-syncruns
+    title: syncRuns
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: The coordinator session's review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:03:11.677Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-server-installedplugins
+    title: server.installedPlugins
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: The coordinator session's review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:03:23.513Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step

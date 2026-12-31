@@ -203,13 +203,16 @@ func (f *fakeRead) ListConnectorBindings(_ context.Context, r *connect.Request[v
 		return nil, err
 	}
 	var unbound bool
-	f.locked(func() { unbound = f.unbound })
+	var also []string
+	f.locked(func() { unbound, also = f.unbound, f.alsoBound })
 	if unbound {
 		return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{}), nil
 	}
-	return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{Bindings: []*viewsv1.ConnectorBinding{
-		{ConnectorInstance: "ibkr-main", AccountId: accountID},
-	}}), nil
+	bindings := []*viewsv1.ConnectorBinding{{ConnectorInstance: "ibkr-main", AccountId: accountID}}
+	for _, instance := range also {
+		bindings = append(bindings, &viewsv1.ConnectorBinding{ConnectorInstance: instance, AccountId: accountID})
+	}
+	return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{Bindings: bindings}), nil
 }
 
 func TestSleevesPage(t *testing.T) {

@@ -37,12 +37,16 @@ type firstDataStep struct {
 	Done, Next bool
 }
 
-// Href is the page that takes the step, empty for one that takes none by hand.
+// Href is the page that takes the step, empty when no page takes it now.
 func (f *firstDataStep) Href() string {
 	switch id := f.Account.GetId(); f.Feed.Way {
-	case feedLots, feedFiles:
+	case feedLots:
 		return firstEntry(id, f.Feed.Way)
-	case feedNone:
+	case feedFiles:
+		if f.Feed.Ready {
+			return firstEntry(id, f.Feed.Way)
+		}
+	case feedNone, feedSeveral:
 		return accountsPath + "#account-" + id
 	}
 	return ""
@@ -64,6 +68,10 @@ func (s *server) readFirstSteps(r *http.Request, sess session, accounts []*views
 	if err != nil {
 		return nil, fmt.Errorf("ListStatementAccounts: %w", err)
 	}
+	installed, err := s.installedPlugins(r, sess)
+	if err != nil {
+		return nil, err
+	}
 	out := &firstSteps{}
 	for _, a := range accounts {
 		step := firstDataStep{Account: a}
@@ -75,7 +83,7 @@ func (s *server) readFirstSteps(r *http.Request, sess session, accounts []*views
 		}
 		instances := boundTo(a.GetId(), bindings.Msg.GetBindings())
 		takesFiles := slices.ContainsFunc(files.Msg.GetAccounts(), func(f *ingestv1.StatementAccount) bool { return f.GetAccountId() == a.GetId() })
-		step.Feed = feedOf(a.GetInstitution(), instances, takesFiles, syncs.Msg.GetStatuses(), s.now())
+		step.Feed = feedOf(a.GetInstitution(), instances, installed, takesFiles, syncs.Msg.GetStatuses(), s.now())
 		out.Accounts = append(out.Accounts, step)
 	}
 	if i := slices.IndexFunc(out.Accounts, func(f firstDataStep) bool { return !f.Done && f.Href() != "" }); i >= 0 {

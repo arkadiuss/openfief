@@ -572,6 +572,8 @@ type fakeRead struct {
 	withData     string
 	// unbound leaves the account without a connector.
 	unbound bool
+	// alsoBound are more connector instances bound to the account.
+	alsoBound []string
 	// empty has the account hold nothing and be never valued.
 	empty bool
 	// settled is the day the account is valued through with no revaluation to

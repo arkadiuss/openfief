@@ -2,7 +2,9 @@ package ui
 
 import (
 	"net/http"
+	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
@@ -27,21 +29,31 @@ func TestFeedOf(t *testing.T) {
 	t.Parallel()
 	now := time.Date(2026, time.December, 31, 12, 0, 0, 0, time.UTC)
 	flex := []string{"flex-main"}
+	two := []string{"old-main", "flex-main"}
 	tests := []struct {
 		name, institution string
-		instances         []string
+		bound, installed  []string
 		files             bool
 		status            *viewsv1.SyncStatus
 		want              accountFeed
 	}{
-		{"no connector", bondInstitution, nil, false, nil, accountFeed{Way: feedNone}},
-		{"bonds", bondInstitution, []string{"bonds-main"}, false, nil, accountFeed{Way: feedLots}},
-		{"statement files", "xtb", []string{"xtb-main"}, true, nil, accountFeed{Way: feedFiles}},
-		{"syncs and takes files", "ibkr", flex, true, &viewsv1.SyncStatus{NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Due: "2026-12-31 18:00 UTC"}},
-		{"never synced, unplanned", "ibkr", flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
-		{"failing", "ibkr", flex, false, &viewsv1.SyncStatus{Failures: 1, NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Failing: true}},
+		{"no connector", bondInstitution, nil, flex, false, nil, accountFeed{Way: feedNone}},
+		{"bonds", bondInstitution, flex, flex, false, nil, accountFeed{Way: feedLots}},
+		{"bonds bound twice", bondInstitution, two, flex, false, nil, accountFeed{Way: feedSeveral, Bonds: true}},
+		{"statement files", "xtb", flex, flex, true, nil, accountFeed{Way: feedFiles, Ready: true}},
+		{"statement files the core takes none of now", "xtb", flex, nil, false, nil, accountFeed{Way: feedFiles}},
+		{"statement files bound twice", "xtb", two, flex, false, nil, accountFeed{Way: feedSeveral}},
+		{"statement files, uninstalled", "xtb", flex, []string{}, false, nil, accountFeed{Way: feedNone}},
+		{"syncs, uninstalled", "ibkr", flex, []string{"nbp-fx"}, false, &viewsv1.SyncStatus{Failures: 1}, accountFeed{Way: feedNone}},
+		{"syncs, its first instance uninstalled", "ibkr", two, flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"a cluster that can't be read", "ibkr", flex, nil, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"an unknown institution with files", "synthetic-bank", flex, flex, true, nil, accountFeed{Way: feedFiles, Ready: true}},
+		{"an unknown institution without", "synthetic-bank", flex, flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"syncs and takes files", "ibkr", flex, flex, true, &viewsv1.SyncStatus{NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Due: "2026-12-31 18:00 UTC"}},
+		{"never synced, unplanned", "ibkr", flex, flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"failing", "ibkr", flex, flex, false, &viewsv1.SyncStatus{Failures: 1, NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Failing: true}},
 		{
-			"synced without bringing any", "ibkr", flex, false, &viewsv1.SyncStatus{LastSuccessAt: "2026-12-31T06:00:00Z", NextSyncAt: "2026-12-31T18:00:00Z"},
+			"synced without bringing any", "ibkr", flex, flex, false, &viewsv1.SyncStatus{LastSuccessAt: "2026-12-31T06:00:00Z", NextSyncAt: "2026-12-31T18:00:00Z"},
 			accountFeed{Way: feedSync, Connector: "flex-main", Due: "2026-12-31 18:00 UTC", Synced: "2026-12-31 06:00 UTC"},
 		},
 	}
@@ -53,7 +65,7 @@ func TestFeedOf(t *testing.T) {
 				tt.status.ConnectorInstance = "flex-main"
 				statuses = append(statuses, tt.status)
 			}
-			if diff := cmp.Diff(tt.want, feedOf(tt.institution, tt.instances, tt.files, statuses, now)); diff != "" {
+			if diff := cmp.Diff(tt.want, feedOf(tt.institution, tt.bound, tt.installed, tt.files, statuses, now)); diff != "" {
 				t.Errorf("feedOf (-want +got):\n%s", diff)
 			}
 		})
@@ -69,9 +81,12 @@ func TestEmptyAccountSaysItsFirstStep(t *testing.T) {
 	wantBody(t, bonds, "No data yet</span>", "No bonds entered yet.", "OpenFief has no connection to the bond registry. Paste the table from the bond service, or enter your lots one by one.", `href="/accounts/acc-synthetic-1?tab=lots#bond-lot-title">Add your bonds</a>`)
 	wantNoBody(t, bonds, "Gross, with cash", "Holdings on", "Over time", "not valued yet")
 	files := emptyHarness(t, "xtb", true).ownersPage(t, emptyAccount)
-	wantBody(t, files, "No statement uploaded yet.", `<a class="button primary" href="#upload">Upload a statement</a>`, `id="upload"`)
+	wantBody(t, files, "Nothing has been booked yet.", `<a class="button primary" href="#upload">Upload a statement</a>`, `id="upload"`)
 	wantNoBody(t, files, "Sync now")
-	h := emptyHarness(t, "ibkr", false)
+	h := emptyHarness(t, "xtb", false)
+	busy := h.ownersPage(t, emptyAccount)
+	wantBody(t, busy, "Nothing has been booked yet.", "Its connector takes no file right now: look again in a moment.")
+	wantNoBody(t, busy, `href="#upload"`, "Sync now")
 	h.read.locked(func() { h.read.unbound = true })
 	none := h.ownersPage(t, emptyAccount)
 	wantBody(t, none, "Not set up</span>", "Nothing brings data into this account.", `href="/accounts#account-acc-synthetic-1">Connect a connector</a>`, "Enter a cash balance instead</a>")
@@ -101,9 +116,56 @@ func TestEmptyAccountWaitsForItsSync(t *testing.T) {
 	synced := h.ownersPage(t, emptyAccount)
 	wantBody(t, synced, "Its last sync, on 2026-03-31 06:00 UTC, brought nothing for this account.", "which account at your broker is booked here", button)
 	wantNoBody(t, synced, "Waiting for the first sync")
-	started := h.ownersPage(t, emptyAccount+"?syncing=1")
-	wantBody(t, started, "ibkr-main is syncing now.")
-	wantNoBody(t, started, button)
+}
+
+// TestEmptyAccountWhileASyncRuns checks that the page says that a sync the owner
+// started runs until an attempt ended since, and not for good.
+func TestEmptyAccountWhileASyncRuns(t *testing.T) {
+	t.Parallel()
+	h := emptyHarness(t, "ibkr", true)
+	now := time.Now().UTC()
+	ago := func(d time.Duration) string { return now.Add(-d).Format(time.RFC3339) }
+	page := func(started string, st *viewsv1.SyncStatus) *httptest.ResponseRecorder {
+		st.ConnectorInstance = "ibkr-main"
+		h.read.locked(func() { h.read.syncs = []*viewsv1.SyncStatus{st} })
+		return h.ownersPage(t, emptyAccount+"?"+url.Values{"syncing": {started}}.Encode())
+	}
+	const button, runs = `<button type="submit">Sync now</button>`, "ibkr-main is syncing now."
+	before := &viewsv1.SyncStatus{LastAttemptAt: ago(time.Hour), Failures: 1}
+	for name, st := range map[string]*viewsv1.SyncStatus{"no attempt yet": {}, "a failure before": before} {
+		rec := page(ago(time.Minute), st)
+		if body := rec.Body.String(); !strings.Contains(body, runs) || strings.Contains(body, button) {
+			t.Errorf("%s: the page doesn't say that the sync runs", name)
+		}
+	}
+	failed := page(ago(2*time.Minute), &viewsv1.SyncStatus{LastAttemptAt: ago(time.Minute), Failures: 1})
+	wantBody(t, failed, "Sync failing</span>", button)
+	wantNoBody(t, failed, runs)
+	empty := page(ago(2*time.Minute), &viewsv1.SyncStatus{LastAttemptAt: ago(time.Minute), LastSuccessAt: ago(time.Minute)})
+	wantBody(t, empty, "brought nothing for this account.", button)
+	wantNoBody(t, empty, runs)
+	for _, started := range []string{ago(syncShownFor + time.Minute), ago(-time.Hour), "1"} {
+		rec := page(started, &viewsv1.SyncStatus{})
+		wantBody(t, rec, button)
+		wantNoBody(t, rec, runs)
+	}
+}
+
+// TestEmptyAccountConnectedTwice checks what an account says that more than one
+// connector is bound to, whose lots and files the core refuses.
+func TestEmptyAccountConnectedTwice(t *testing.T) {
+	t.Parallel()
+	for institution, takes := range map[string]string{"xtb": "files", bondInstitution: "lots"} {
+		h := emptyHarness(t, institution, false)
+		h.read.locked(func() { h.read.alsoBound = []string{"old-main"} })
+		text := "This account is connected to more than one connector, so OpenFief can't tell which one takes its " + takes + ". Delete it on the Accounts page and add it again from one source."
+		rec := h.ownersPage(t, emptyAccount)
+		wantBody(t, rec, "Nothing has been booked yet.", text, `href="/accounts#account-acc-synthetic-1">Go to Accounts</a>`)
+		wantNoBody(t, rec, "Sync now", "Add your bonds", `href="#upload"`)
+		steps := h.ownersPage(t, "/")
+		wantBody(t, steps, text, `href="/accounts#account-acc-synthetic-1">Go to Accounts</a>`)
+		wantNoBody(t, steps, "Sync now")
+	}
 }
 
 // TestSyncNow checks that "Sync now" starts a sync of the account's connector
@@ -114,7 +176,13 @@ func TestSyncNow(t *testing.T) {
 	const at = emptyAccount + "/sync"
 	wantStatus(t, h.serve(t, withSession(formPost(at, url.Values{"instance": {"ibkr-main"}}), readSession)), http.StatusForbidden)
 	wantStatus(t, h.serve(t, withSession(formPost(at, url.Values{}), ownerSession)), http.StatusBadRequest)
-	wantGoesTo(t, h.serve(t, withSession(formPost(at, url.Values{"instance": {"ibkr-main"}}), ownerSession)), emptyAccount+"?syncing=1")
+	rec := h.serve(t, withSession(formPost(at, url.Values{"instance": {"ibkr-main"}}), ownerSession))
+	wantStatus(t, rec, http.StatusSeeOther)
+	started := rec.Header().Get("Location")
+	if !strings.HasPrefix(started, emptyAccount+"?syncing=2") {
+		t.Errorf("Sync now goes to %q, want the account with the time it started", started)
+	}
+	wantBody(t, h.ownersPage(t, started), "ibkr-main is syncing now.")
 	if diff := cmp.Diff([]string{"ibkr-main"}, h.syncs.retried); diff != "" {
 		t.Errorf("syncs started (-want +got):\n%s", diff)
 	}

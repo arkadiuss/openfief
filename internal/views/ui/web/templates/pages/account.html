@@ -147,9 +147,14 @@
   <div class="actions"><a class="button primary" href="{{$d.TabLink "lots"}}#bond-lot-title">Add your bonds</a></div>
 </div>
 {{- else if eq .Way "files"}}{{template "kasztan" "asleep"}}<div>
-  <p class="state-title">No statement uploaded yet.</p>
+  <p class="state-title">Nothing has been booked yet.</p>
   <p class="muted">This account's data comes from files you export at your broker. The first one seeds the account; later ones add what came after.</p>
-  <div class="actions"><a class="button primary" href="#upload">Upload a statement</a></div>
+  {{if .Ready}}<div class="actions"><a class="button primary" href="#upload">Upload a statement</a></div>{{else}}<p>Its connector takes no file right now: look again in a moment.</p>{{end}}
+</div>
+{{- else if eq .Way "several"}}<div><span class="pill pill-warn">Not set up</span>
+  <p class="state-title">Nothing has been booked yet.</p>
+  <p class="muted">{{template "feed-several" .}}</p>
+  <div class="actions"><a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Go to Accounts</a></div>
 </div>
 {{- else if eq .Way "sync"}}<div>{{template "feed-pill" .}}
   <p class="state-title">Nothing has arrived yet.</p>
