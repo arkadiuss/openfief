@@ -84,7 +84,7 @@ func newTokens(pool *pgxpool.Pool, authz *authzConfig, wait time.Duration, now f
 	if closer == nil {
 		closer = nothingToClose{}
 	}
-	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, householdOnly{}, az, now))
+	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, demoMarker{pool: pool}, householdOnly{}, az, now))
 	return tokenAdmin{
 		store: store, tokens: tokens, grants: grants,
 		ping: az.ping, wait: wait, pollEvery: spicedbPollEvery,
@@ -337,7 +337,7 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if installed != nil {
 		dir.plugins = installed
 	}
-	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, dir, az, now)
+	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, demoMarker{pool: pool}, dir, az, now)
 	grants.WithTheses(theses)
 	placements := portfoliopg.New(joined(pool))
 	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}), portfolioapp.WithPlacementObserver(grantCleanup{theses}))

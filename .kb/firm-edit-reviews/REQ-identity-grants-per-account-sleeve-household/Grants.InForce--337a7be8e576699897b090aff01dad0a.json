@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.InForce",
+  "verdict": "keeps",
+  "note": "Read the diff. Account, sleeve and household stay the targets for every holder there was. Only a demo's visitors, a new holder, are limited to one account at a time.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:5e54a6791dc5e6f433ed1d3a455163e83f236f041a32ad7615ec88ca03f0a688",
+  "startLine": 315,
+  "endLine": 321,
+  "recordedAt": "2026-12-31T12:10:03.653Z"
+}

@@ -2092,3 +2092,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d19d99d87a60
+  - type: verified_by
+    from: SCEN-identity-demo-thesis-grant
+    to: TEST-core-demo-thesis-grant
+    created_at: 2026-12-31T11:34:32.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9b94f9d209f
+  - type: verified_by
+    from: SCEN-identity-demo-thesis-grant
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-31T11:34:32.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789df78947c2
+  - type: verified_by
+    from: SCEN-identity-demo-thesis-grant
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-31T11:34:32.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7db788430b2d

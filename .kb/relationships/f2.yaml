@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e41714da3b58
+  - type: implements
+    from: SYM-m1-identity-grant-demosessions
+    to: REQ-identity-demo-thesis-grant
+    created_at: 2026-12-31T11:34:52.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48ba26fbcecf
+  - type: covered_by
+    from: SYM-m1-identity-grant-demosessions
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-31T11:34:53.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c706af367503

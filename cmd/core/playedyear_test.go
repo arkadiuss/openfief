@@ -18,6 +18,7 @@ import (
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
 	"github.com/arkadiuss/openfief/internal/demo"
+	"github.com/arkadiuss/openfief/internal/identity"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
@@ -134,6 +135,10 @@ func leavesNothing(t *testing.T, pool *pgxpool.Pool) {
 		(SELECT count(*) FROM fiefs.fief WHERE state <> 'active' OR mode <> 'autotrade')`).Scan(&ways, &incomplete, &stopped))
 	if ways != 0 || incomplete != 0 || stopped != 0 {
 		t.Errorf("%d passkeys and sessions, %d incomplete demos, %d fiefs that don't autotrade, want none", ways, incomplete, stopped)
+	}
+	given, err := identitypg.New(pool).ThesisGrants(t.Context(), identity.GrantMatch{Holder: identity.DemoSessions()}, true)
+	if err != nil || len(given) != 1 || given[0].Target.ID != string(demo.AgentsAccount) {
+		t.Errorf("the demo's visitors have the theses of %v, %v; want the agents' account's", given, err)
 	}
 	items, err := attentionapp.New(attentionpg.New(joined(pool)), nil, time.Now).List(t.Context())
 	noErr(t, "the Inbox", err)

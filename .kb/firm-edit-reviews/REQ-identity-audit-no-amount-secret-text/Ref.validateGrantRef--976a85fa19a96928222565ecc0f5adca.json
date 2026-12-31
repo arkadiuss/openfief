@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "Ref.validateGrantRef",
   "verdict": "keeps",
-  "note": "Keeps: the grants' references keep their fixed shapes; the wake kind only joins the list of kinds that aren't one. The author allowed checked reviews on 2026-12-24.",
+  "note": "Read the diff. The only ID the new reference takes is '*', so it can't carry an amount, a secret or text.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:1f420be80ad91fa9ab57ca1ce5b69a678b5cabc3704832c2efda2dc14a380257",
-  "startLine": 388,
-  "endLine": 408,
-  "recordedAt": "2026-12-26T20:03:35.252Z"
+  "codeHash": "sha256:3b590d03774dd233ce76406cf626fb5f1d29a7a9b336ac9022cc257ffd6df0f3",
+  "startLine": 390,
+  "endLine": 412,
+  "recordedAt": "2026-12-31T12:09:42.230Z"
 }

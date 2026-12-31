@@ -116,8 +116,8 @@ func (p *GrantPolicy) MayOnFief(ctx context.Context, c identity.Caller, a identi
 }
 
 // sight returns the accounts the grants that a on r follows cover for c. The
-// owner needs none. A demo's sessions see every account, and no thesis: no grant of
-// theses can name them yet.
+// owner needs none. A demo's sessions see every account, and the theses that a grant to
+// them all covers.
 func (p *GrantPolicy) sight(ctx context.Context, c identity.Caller, a identity.FiefAction, r identity.FiefRecord) (identity.FiefSight, error) {
 	if a == identity.FiefActionChange || c.Holder == identity.HolderOwner {
 		return identity.FiefSight{}, nil
@@ -125,7 +125,8 @@ func (p *GrantPolicy) sight(ctx context.Context, c identity.Caller, a identity.F
 	grants := p.grants
 	if a.NeedsThesisGrant(r) {
 		if c.Holder == identity.HolderDemoSession {
-			return identity.FiefSight{}, nil
+			theses, err := NewGrantPolicy(p.theses, p.cover).holderAccounts(ctx, identity.DemoSessions())
+			return identity.FiefSight{Theses: theses}, err
 		}
 		grants = p.theses
 	}

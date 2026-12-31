@@ -140,6 +140,11 @@ func playedOver(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, clock
 	}
 	owners := attentionOwners(auth, origins)
 	checks := append(tradingChecks(pool, books, t, tradingParams(), clock.now), attentionapp.NewPasskeys(newPasskeys{auth: auth}))
+	theses := newThesisGrants(identitypg.New(pool), demoMarker{pool: pool}, &grantDirectory{accounts: books}, authorization{}, clock.now)
+	if _, err := theses.Create(ctx, identity.Actor{Kind: identity.ActorOwner, ID: string(owner.id)}, identity.DemoSessions(),
+		identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: string(demo.AgentsAccount)}); err != nil {
+		return nil, fmt.Errorf("giving the demo's visitors the theses: %w", err)
+	}
 	return &playedYear{
 		trading: t, pool: pool, changes: changes, clock: clock, loc: loc, owner: owner, asking: cfg.Trading.Approvals.fiefs.asking,
 		theses: newTheses(pool, changes, acc, auth, origins, clock.now), store: fiefspg.New(joined(pool), fiefspg.WithClock(clock.now)),

@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/grants.go",
   "symbol": "Grants",
   "verdict": "keeps",
-  "note": "Keeps: Grants only gains a field for the thesis grants. What a grant of accounts covers (an account, a sleeve, the household) and how the owner gives and revokes it is unchanged; read in internal/identity/app/grants.go. The author allowed checked reviews on 2026-12-24.",
+  "note": "Read the diff. Account, sleeve and household stay the targets for every holder there was. Only a demo's visitors, a new holder, are limited to one account at a time.",
   "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
-  "codeHash": "sha256:3d4dd61d66662868e91b01d3c583650291fe01e253168644d9f04d41f244fcf8",
-  "startLine": 99,
-  "endLine": 116,
-  "recordedAt": "2026-12-25T17:00:05.628Z"
+  "codeHash": "sha256:c62a75cdf592b6e9cd041f27056d672e8707e3f9a58d3105590004f69741d32b",
+  "startLine": 123,
+  "endLine": 143,
+  "recordedAt": "2026-12-31T12:09:55.435Z"
 }

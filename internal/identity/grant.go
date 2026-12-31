@@ -20,9 +20,7 @@ const HouseholdID = "home"
 // GrantHolderKind is what kind of party holds a grant.
 type GrantHolderKind string
 
-// The kinds of holder a grant names, a closed set (D-209). The demo
-// authenticator's sessions hold the household grant by the model itself
-// (D-68), never as a stored grant, and the owner needs none.
+// The kinds of holder a grant names, a closed set (D-209). The owner needs none.
 const (
 	// GrantHolderPerson is a viewer, a person with a passkey of their own
 	// (D-65), identified by their ID.
@@ -31,7 +29,19 @@ const (
 	GrantHolderScriptToken GrantHolderKind = "script_token"
 	// GrantHolderViewPlugin is a view plugin, by its instance name (D-27).
 	GrantHolderViewPlugin GrantHolderKind = "view_plugin"
+	// GrantHolderDemoSession is the sessions of a demo's visitors, all of them
+	// together: DemoSessions. They view every account by the model itself (D-68), so
+	// only a thesis grant names them, of one account (D-297, D-300).
+	GrantHolderDemoSession GrantHolderKind = "demo_session"
 )
+
+// demoSessionsID is the ID of the one holder that every demo session is.
+const demoSessionsID = "*"
+
+// DemoSessions returns the holder of what the owner gives a demo's visitors.
+func DemoSessions() GrantHolder {
+	return GrantHolder{Kind: GrantHolderDemoSession, ID: demoSessionsID}
+}
 
 // GrantTargetKind is what a grant lets its holder view.
 type GrantTargetKind string
@@ -140,8 +150,8 @@ func (g *Grant) Validate() error {
 	if err := g.Target.Validate(); err != nil {
 		return err
 	}
-	if g.HolderUID != "" && (g.Holder.Kind != GrantHolderViewPlugin || !isInstallUID(g.HolderUID)) {
-		return fmt.Errorf("%w: only a view plugin has the UID of an install", ErrInvalidGrant)
+	if err := g.validateHolding(); err != nil {
+		return err
 	}
 	if g.CreatedAt.IsZero() {
 		return fmt.Errorf("%w: no time", ErrInvalidGrant)
@@ -167,6 +177,18 @@ func (g *Grant) Revoked(at time.Time) Grant {
 	return out
 }
 
+// validateHolding checks what depends on the kind of holder: a demo's visitors are given one account
+// at a time, and only a view plugin has an install.
+func (g *Grant) validateHolding() error {
+	if g.Holder.Kind == GrantHolderDemoSession && g.Target.Kind != GrantTargetAccount {
+		return fmt.Errorf("%w: a demo's visitors are given one account at a time", ErrInvalidGrant)
+	}
+	if g.HolderUID != "" && (g.Holder.Kind != GrantHolderViewPlugin || !isInstallUID(g.HolderUID)) {
+		return fmt.Errorf("%w: only a view plugin has the UID of an install", ErrInvalidGrant)
+	}
+	return nil
+}
+
 // Validate returns nil when h's ID has the shape its kind's IDs have.
 func (h GrantHolder) Validate() error {
 	switch h.Kind {
@@ -177,6 +199,10 @@ func (h GrantHolder) Validate() error {
 	case GrantHolderViewPlugin:
 		if !isPluginInstanceName(h.ID) {
 			return fmt.Errorf("%w: a view plugin holder is its instance name", ErrInvalidGrant)
+		}
+	case GrantHolderDemoSession:
+		if h.ID != demoSessionsID {
+			return fmt.Errorf("%w: a demo's visitors are one holder", ErrInvalidGrant)
 		}
 	default:
 		return fmt.Errorf("%w: unknown holder kind", ErrInvalidGrant)
@@ -212,6 +238,8 @@ func (h GrantHolder) Ref() Ref {
 		return Ref{Kind: RefPerson, ID: h.ID}
 	case GrantHolderViewPlugin:
 		return Ref{Kind: RefViewPlugin, ID: h.ID}
+	case GrantHolderDemoSession:
+		return Ref{Kind: RefDemoSessions, ID: h.ID}
 	case GrantHolderScriptToken:
 	}
 	return Ref{Kind: RefScriptToken, ID: h.ID}

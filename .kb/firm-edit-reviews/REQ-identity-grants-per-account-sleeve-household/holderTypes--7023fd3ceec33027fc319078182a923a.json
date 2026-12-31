@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/spicedb/syncer.go",
+  "symbol": "holderTypes",
+  "verdict": "keeps",
+  "note": "Read the diff. Account, sleeve and household stay the targets for every holder there was. Only a demo's visitors, a new holder, are limited to one account at a time.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:7b8bafd902924b0c29902b94830dd9a7d83ae8e9a2c38da9da5158af23fdbb63",
+  "startLine": 159,
+  "endLine": 166,
+  "recordedAt": "2026-12-31T12:10:17.145Z"
+}

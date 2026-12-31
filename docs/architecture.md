@@ -254,7 +254,7 @@ flowchart LR
   of --> routes
 ```
 
-Arrows between layers are Flux `dependsOn` edges. The CI side, from signed images to the published artifact, is on the [delivery pipeline](dev/pipeline.md) page. The synthetic data comes from `deploy/demo-data`, a Job that runs `cmd/demo-seed` against the demo database through the same ingest, ledger and valuation paths real data takes; [demo.md](dev/demo.md#demo-data) explains it. The year of an agent's trading that the demo will open with is played by another program, `cmd/core` built with the tag `demohistory`, which a released core is built without; no Job runs it yet. Until that data is there, the core refuses setup steps, because a demo isn't set up by hand.
+Arrows between layers are Flux `dependsOn` edges. The CI side, from signed images to the published artifact, is on the [delivery pipeline](dev/pipeline.md) page. The synthetic data comes from `deploy/demo-data`, a Job that runs `cmd/demo-seed` against the demo database through the same ingest, ledger and valuation paths real data takes; [demo.md](dev/demo.md#demo-data) explains it. The year of an agent's trading that the demo will open with is played by another program, `cmd/core` built with the tag `demohistory`, which a released core is built without; no Job runs it yet. That program also gives the demo's visitors the thesis grant for the agents' account. Until that data is there, the core refuses setup steps, because a demo isn't set up by hand.
 
 ## What is built
 

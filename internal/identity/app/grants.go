@@ -126,7 +126,10 @@ type Grants struct {
 	dir    Directory
 	proj   GrantProjector
 	people PersonReader
-	now    func() time.Time
+	// demo says whether the database is a demo's, whose visitors can be a holder; nil where
+	// they never are.
+	demo DemoMarker
+	now  func() time.Time
 	// ping asks the authorization model whether it answers; nil with the
 	// policy, which has nothing to ask.
 	ping func(context.Context) error
@@ -310,7 +313,11 @@ func (g *Grants) List(ctx context.Context, m identity.GrantMatch, inForceOnly bo
 // InForce returns every grant in force, which the authorization model's
 // reconcile writes as relationships.
 func (g *Grants) InForce(ctx context.Context) ([]identity.Grant, error) {
-	return g.List(ctx, identity.GrantMatch{}, true)
+	all, err := g.List(ctx, identity.GrantMatch{}, true)
+	if err != nil {
+		return nil, err
+	}
+	return g.grantableHere(ctx, all)
 }
 
 // RevokeToken revokes the script token id as Tokens.Revoke does, ends its
@@ -761,8 +768,40 @@ func (g *Grants) require(ctx context.Context, holder identity.GrantHolder, targe
 	return nil
 }
 
+// grantableHere returns grants, without those of a demo's visitors on a database that isn't a
+// demo's.
+func (g *Grants) grantableHere(ctx context.Context, grants []identity.Grant) ([]identity.Grant, error) {
+	others := make([]identity.Grant, 0, len(grants))
+	for i := range grants {
+		if grants[i].Holder.Kind != identity.GrantHolderDemoSession {
+			others = append(others, grants[i])
+		}
+	}
+	if len(others) == len(grants) {
+		return grants, nil
+	}
+	if marked, err := g.demoMarked(ctx); err != nil || !marked {
+		return others, err
+	}
+	return grants, nil
+}
+
+// demoMarked reports whether a demo's visitors can hold a grant here: only on a database with
+// the demo marker.
+func (g *Grants) demoMarked(ctx context.Context) (bool, error) {
+	if g.demo == nil {
+		return false, nil
+	}
+	marked, err := g.demo.DemoMarked(ctx)
+	if err != nil {
+		return false, fmt.Errorf("reading the demo marker: %w", err)
+	}
+	return marked, nil
+}
+
 // holderExists reports whether holder is a script token that may still be
-// used, or an installed view plugin.
+// used, an installed view plugin, an active viewer, or the visitors of a demo
+// on a demo's database.
 func (g *Grants) holderExists(ctx context.Context, holder identity.GrantHolder) (bool, error) {
 	switch holder.Kind {
 	case identity.GrantHolderScriptToken:
@@ -782,6 +821,8 @@ func (g *Grants) holderExists(ctx context.Context, holder identity.GrantHolder) 
 		return ok, nil
 	case identity.GrantHolderPerson:
 		return g.viewerActive(ctx, holder.ID)
+	case identity.GrantHolderDemoSession:
+		return g.demoMarked(ctx)
 	}
 	return false, nil
 }
@@ -1043,7 +1084,8 @@ func (g *Grants) missing(ctx context.Context, m identity.GrantMatch) (bool, erro
 
 // holderGone reports whether a holder is certainly gone: a script token
 // unknown or revoked (an expired one is left, as it is no event), a viewer unknown or
-// revoked. Of a view plugin endReplaced finds out.
+// revoked. Of a view plugin endReplaced finds out, and a demo's visitors never go: without the
+// demo marker InForce leaves their grants out.
 func (g *Grants) holderGone(ctx context.Context, h identity.GrantHolder) (bool, error) {
 	switch h.Kind {
 	case identity.GrantHolderScriptToken:
@@ -1057,7 +1099,7 @@ func (g *Grants) holderGone(ctx context.Context, h identity.GrantHolder) (bool, 
 		return tok.Status(g.now()) == "revoked", nil
 	case identity.GrantHolderPerson:
 		return g.viewerGone(ctx, h.ID)
-	case identity.GrantHolderViewPlugin:
+	case identity.GrantHolderViewPlugin, identity.GrantHolderDemoSession:
 	}
 	return false, nil
 }

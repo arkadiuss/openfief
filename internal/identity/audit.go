@@ -236,7 +236,7 @@ func actionKinds() map[AuditAction][]RefKind {
 // grantRefKinds are the kinds of record a grant entry names: its holder and
 // its target.
 func grantRefKinds() []RefKind {
-	return []RefKind{RefPerson, RefScriptToken, RefViewPlugin, RefAccount, RefSleeve, RefHousehold}
+	return []RefKind{RefPerson, RefScriptToken, RefViewPlugin, RefDemoSessions, RefAccount, RefSleeve, RefHousehold}
 }
 
 // isGrantAction reports whether a is one of the actions whose entries name a
@@ -304,6 +304,8 @@ const (
 	RefEnrollmentCode RefKind = "enrollment_code"
 	// RefScriptToken is a script token, by its ID, never its secret.
 	RefScriptToken RefKind = "script_token"
+	// RefDemoSessions is the visitors of a demo, all of them together (DemoSessions).
+	RefDemoSessions RefKind = "demo_sessions"
 	// RefPerson is a person, by their ID.
 	RefPerson RefKind = "person"
 	// RefViewPlugin is a view plugin, by its instance name.
@@ -352,7 +354,7 @@ func (r Ref) Validate() error {
 		if !isHexID(r.ID) {
 			return fmt.Errorf("%w: a %s reference is its ID", ErrInvalidAuditEntry, r.Kind)
 		}
-	case RefPerson, RefViewPlugin, RefAccount, RefSleeve, RefHousehold:
+	case RefPerson, RefViewPlugin, RefDemoSessions, RefAccount, RefSleeve, RefHousehold:
 		return r.validateGrantRef()
 	case RefPasskey:
 		return r.validatePasskeyRef()
@@ -383,8 +385,8 @@ func (r Ref) validatePasskeyRef() error {
 }
 
 // validateGrantRef checks r's ID when r names what a grant names besides a
-// script token: a person, a view plugin, an account, a sleeve or the
-// household.
+// script token: a person, a view plugin, a demo's visitors, an account, a sleeve
+// or the household.
 func (r Ref) validateGrantRef() error {
 	var ok bool
 	switch r.Kind {
@@ -396,6 +398,8 @@ func (r Ref) validateGrantRef() error {
 		ok = isRecordID(r.ID) && !looksLikeSecret(r.ID)
 	case RefHousehold:
 		ok = r.ID == HouseholdID
+	case RefDemoSessions:
+		ok = r.ID == demoSessionsID
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion, RefApproval,
@@ -426,7 +430,7 @@ func (r Ref) validateModel() error {
 		ok = validMCPTool(r.ID)
 	case RefModelSetting:
 		ok = validModelSetting(r.ID)
-	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve, RefHousehold, RefMaintainerRun,
+	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefDemoSessions, RefAccount, RefSleeve, RefHousehold, RefMaintainerRun,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion, RefApproval,
 		RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefWake, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
@@ -674,7 +678,7 @@ func validateGrantRefs(refs []Ref) error {
 	if len(refs) != grantRefs {
 		return fmt.Errorf("%w: a grant entry names its holder and its target", ErrInvalidAuditEntry)
 	}
-	if !slices.Contains([]RefKind{RefPerson, RefScriptToken, RefViewPlugin}, refs[0].Kind) {
+	if !slices.Contains([]RefKind{RefPerson, RefScriptToken, RefViewPlugin, RefDemoSessions}, refs[0].Kind) {
 		return fmt.Errorf("%w: a grant entry names its holder first", ErrInvalidAuditEntry)
 	}
 	if !slices.Contains([]RefKind{RefAccount, RefSleeve, RefHousehold}, refs[1].Kind) {

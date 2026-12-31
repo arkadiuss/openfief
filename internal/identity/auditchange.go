@@ -350,7 +350,7 @@ func (r Ref) validateChangeRef() error {
 		ok = validSettingOrCount(r)
 	case RefThesis, RefThesisVersion:
 		ok = validThesisRef(r)
-	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve,
+	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefDemoSessions, RefAccount, RefSleeve,
 		RefHousehold, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool, RefApproval,
 		RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefWake, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 	}
@@ -423,7 +423,7 @@ func validThesisRef(r Ref) bool {
 func ParseRefKind(s string) (RefKind, error) {
 	k := RefKind(s)
 	switch k {
-	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve,
+	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefDemoSessions, RefAccount, RefSleeve,
 		RefHousehold, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion, RefApproval,

@@ -54,6 +54,29 @@ func TestThesisGrantsAreKeptApart(t *testing.T) {
 	}
 }
 
+// TestTheVisitorsOfADemoAreOneHolder checks what the table takes of them: the theses of an account
+// as the holder '*', and neither those of a sleeve or the household nor another ID, whatever the
+// domain says; and that the accounts' grants take none of them.
+func TestTheVisitorsOfADemoAreOneHolder(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	store := postgres.New(pool)
+	visitors := newGrant(t, identity.GrantHolderDemoSession, "*", mainAccount(), grantTime())
+	saveThesis(t, store, &visitors, true)
+	wantTheses(t, store, identity.GrantMatch{Holder: identity.DemoSessions()}, true, visitors)
+	for _, row := range []string{
+		"thesis_grants (holder_kind, holder_id, target_kind, target_id, created_at) VALUES ('demo_session', '*', 'household', 'home', now())",
+		"thesis_grants (holder_kind, holder_id, target_kind, target_id, created_at) VALUES ('demo_session', '*', 'sleeve', 'core', now())",
+		"thesis_grants (holder_kind, holder_id, target_kind, target_id, created_at) VALUES ('demo_session', 'd1', 'account', 'main', now())",
+		"thesis_grants (holder_kind, holder_id, target_kind, target_id, created_at) VALUES ('person', '*', 'account', 'main', now())",
+		"grants (holder_kind, holder_id, target_kind, target_id, created_at) VALUES ('demo_session', '*', 'account', 'main', now())",
+	} {
+		if _, err := pool.Exec(t.Context(), "INSERT INTO identity."+row); sqlState(err) != "23514" {
+			t.Errorf("INSERT INTO identity.%s = %v, want a check violation", row, err)
+		}
+	}
+}
+
 // TestAThesisGrantOfNothingIsRefused checks that what the domain calls no grant is
 // not stored.
 func TestAThesisGrantOfNothingIsRefused(t *testing.T) {
