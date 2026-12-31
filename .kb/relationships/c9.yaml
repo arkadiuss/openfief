@@ -2127,3 +2127,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c928c5131ed1
+  - type: specified_by
+    from: REQ-decision-d93-2-fief-instruments-from-request-to-end
+    to: SCEN-ui-fief-without-price
+    created_at: 2026-12-31T18:35:41.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af65a14453b3
+  - type: specified_by
+    from: REQ-decision-d93-2-fief-instruments-from-request-to-end
+    to: SCEN-ingest-fief-instruments
+    created_at: 2026-12-31T18:35:41.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40e3ed0db01a
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-resumekills
+    to: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+    created_at: 2026-12-31T19:11:51.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d8ddd54c210
+  - type: specified_by
+    from: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    to: SCEN-execution-intent-session-close
+    created_at: 2026-12-31T19:17:46.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc6857aeaeef
+  - type: specified_by
+    from: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    to: SCEN-execution-market-asked-last
+    created_at: 2026-12-31T19:17:46.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77ec8c73869a
+  - type: specified_by
+    from: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    to: SCEN-fiefs-rule-set-approved
+    created_at: 2026-12-31T19:17:47.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7d4223d7e3c

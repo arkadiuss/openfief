@@ -1686,3 +1686,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf54a2407b64
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    created_at: 2026-12-31T18:50:58.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7345b889d3a8

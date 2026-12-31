@@ -2015,3 +2015,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f92d2c9472e
+  - type: specified_by
+    from: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T19:03:53.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77eeee92879d
+  - type: specified_by
+    from: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T19:03:53.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1a3cce5853c
+  - type: specified_by
+    from: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    to: SCEN-orchestration-owner-settings
+    created_at: 2026-12-31T19:03:53.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd0405ab5b18
+  - type: validates
+    from: TEST-core-intent-close
+    to: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    created_at: 2026-12-31T19:17:51.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ea45180c1b9

@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-845b746f73a4
+  - type: validates
+    from: TEST-core-fief-value
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:56:11.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a17e44a046f
+  - type: validates
+    from: TEST-core-fief-value
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:10.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-875e4a6e878f
+  - type: validates
+    from: TEST-core-fief-value
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:00.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fd93266c83

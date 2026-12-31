@@ -671,13 +671,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d15a8ea90f9b
-  - type: implements
-    from: SYM-ui-group-by-sleeve
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:06.910Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9c65ef2c2a38
   - type: covered_by
     from: SYM-ui-group-by-sleeve
     to: TEST-ui-home-unit
@@ -2015,3 +2008,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-909e2bdb07ce
+  - type: implements
+    from: SYM-ui-group-by-sleeve
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:27:31.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3470a48a0972
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T18:52:58.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1ad3bb15475
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T18:52:58.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a78685c99bcf
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-orchestration-agent-tools-intents
+    created_at: 2026-12-31T18:52:58.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb0420c7e9d

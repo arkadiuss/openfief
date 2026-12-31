@@ -650,13 +650,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df3592eda63c
-  - type: implements
-    from: SYM-ui-server-over-time
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:56.197Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0cc58e6a82b0
   - type: covered_by
     from: SYM-ui-server-over-time
     to: TEST-ui-home
@@ -1651,3 +1644,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0fed0cffaf2
+  - type: implements
+    from: SYM-ui-server-over-time
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:37:57.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf98cab0512
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadcountsbeforeseries
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T18:01:34.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3651b0a508b5
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-withagent
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:26.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28746eb1551e

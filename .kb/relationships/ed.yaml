@@ -2085,3 +2085,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a09ed8b14c5b
+  - type: validates
+    from: TEST-core-owner-sales
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:02.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4e0c03556d6

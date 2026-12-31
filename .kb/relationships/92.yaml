@@ -1973,3 +1973,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6650a5b7f139
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-lotrow-datedbefore
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:55:43.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-369a40172d00
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-lotrow-datedbefore
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:55:44.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1c5de7fa96
+  - type: specified_by
+    from: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T19:00:01.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b3da166e96c
+  - type: specified_by
+    from: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    to: SCEN-orchestration-agent-tools-capped
+    created_at: 2026-12-31T19:00:01.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d24cb663275
+  - type: specified_by
+    from: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T19:00:01.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-276db7393d76
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    to: REQ-decision-d275-5-kill-ends-unsigned-requests
+    created_at: 2026-12-31T19:12:51.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da49436b8972

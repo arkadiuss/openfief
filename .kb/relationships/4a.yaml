@@ -1805,3 +1805,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1038b79f469
+  - type: specified_by
+    from: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    to: SCEN-identity-revocation-signature
+    created_at: 2026-12-31T18:46:32.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47b22acfd28a
+  - type: specified_by
+    from: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    to: SCEN-fiefs-revocation-signed
+    created_at: 2026-12-31T18:46:32.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fb3a932128e
+  - type: specified_by
+    from: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    to: SCEN-core-no-fief-without-kills
+    created_at: 2026-12-31T18:46:32.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f8306a44458

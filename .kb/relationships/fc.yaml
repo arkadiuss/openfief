@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b8b399bc663
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-withagenttools
+    to: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    created_at: 2026-12-31T18:59:44.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eeabc1c5d71
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentis
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:47.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db0da4c6d0dd

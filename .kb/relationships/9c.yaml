@@ -797,13 +797,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da2fe2eb43ba
-  - type: implements
-    from: SYM-ui-ask-href
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:09.299Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d20d56f7a127
   - type: covered_by
     from: SYM-ui-ask-href
     to: TEST-ui-home
@@ -1889,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e293176c33e
+  - type: implements
+    from: SYM-ui-ask-href
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:34:01.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e9ac82f55ba
+  - type: implements
+    from: SYM-m1-identity-kill-killorder-challenge
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:08:50.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a47b195d137

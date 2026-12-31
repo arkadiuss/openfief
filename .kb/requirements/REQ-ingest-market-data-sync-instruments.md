@@ -1,6 +1,6 @@
 ---
 title: Each sync request to a market-data connector must carry the instruments the owner holds and the model portfolio's targets.
-status: open
+status: closed
 tags:
   - strict-modeling
   - confidence:0.90

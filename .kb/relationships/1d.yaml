@@ -2344,3 +2344,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8c9fdd5281a
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadnumberedorders
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T18:01:22.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efa01b5140d5
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-lateentry-locklotentries
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:12.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-442ec46f830a
+  - type: implements
+    from: SYM-fp-ui-unpriced
+    to: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    created_at: 2026-12-31T18:40:56.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a24ac736f8b6
+  - type: implements
+    from: SYM-approval-cmd-core-fiefactivation-fiefactivation-upgrades
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:37.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d28d3bd62fad

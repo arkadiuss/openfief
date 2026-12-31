@@ -580,13 +580,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9cba6dc1230
-  - type: implements
-    from: SYM-ui-ask-get
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:04.596Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cdcf96f46ae2
   - type: covered_by
     from: SYM-ui-ask-get
     to: TEST-ui-home
@@ -1672,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e77d8fdda84
+  - type: implements
+    from: SYM-ui-ask-get
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:33:37.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb02a9d003c5
+  - type: implements
+    from: SYM-m1-identity-revocation-revocationorder-challenge
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:57.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e6880665488

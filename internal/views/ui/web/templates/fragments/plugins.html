@@ -19,8 +19,8 @@
         {{- else if .RequestedFiefInstruments}}<br><span class="muted">Asks to be told the instruments your fiefs may trade; not approved, so it isn't told.</span>{{end}}
         {{- if .ApprovedInstitutions}}<br><span class="muted">Books for {{range $i, $n := .ApprovedInstitutions}}{{if $i}}, {{end}}<span class="mono ident">{{$n}}</span>{{end}} only.</span>{{end}}
         {{- with unapproved .Institutions .ApprovedInstitutions}}<br><span class="muted">Asks to book for {{range $i, $n := .}}{{if $i}}, {{end}}<span class="mono ident">{{$n}}</span>{{end}}; not approved, so the core refuses its deliveries for them.</span>{{end}}
-        {{- if .BondTerms}}<br><span class="pill pill-neutral">Bond terms</span><br><span class="muted">The treasury bond series terms it delivers value your bonds.</span>
-        {{- else if .RequestedBondTerms}}<br><span class="muted">Delivers treasury bond series terms; not approved, so they are dropped.</span>{{end}}
+        {{- if .BondTerms}}<br><span class="pill pill-neutral">Bond terms</span><br><span class="muted">The Polish treasury bond series terms it delivers value your bonds.</span>
+        {{- else if .RequestedBondTerms}}<br><span class="muted">Delivers Polish treasury bond series terms; not approved, so they are dropped.</span>{{end}}
         {{- if .IndexLevels}}<br><span class="pill pill-neutral">Index levels</span><br><span class="muted">The market index levels it delivers are stored.</span>
         {{- else if .RequestedIndexLevels}}<br><span class="muted">Delivers market index levels; not approved, so they are dropped.</span>{{end}}
         {{- if .IndexReadings}}<br><span class="pill pill-neutral">Index readings</span><br><span class="muted">The CPI and NBP reference rate readings it delivers value your bonds.</span>

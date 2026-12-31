@@ -699,13 +699,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0245aadf30d9
-  - type: implements
-    from: SYM-ui-ask-link
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:14.236Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bef1ebac9c55
   - type: covered_by
     from: SYM-ui-ask-link
     to: TEST-ui-home
@@ -1777,3 +1770,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e53fde427c56
+  - type: implements
+    from: SYM-ui-ask-link
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:34:31.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32539bbe371d
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadgroupednumbers
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T18:01:10.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6e386675d02
+  - type: specified_by
+    from: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    to: SCEN-fiefs-unproven-version-drafts
+    created_at: 2026-12-31T19:22:32.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fef52b891f
+  - type: specified_by
+    from: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    to: SCEN-operator-names-running-image
+    created_at: 2026-12-31T19:22:32.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e628f4353906

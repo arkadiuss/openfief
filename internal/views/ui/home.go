@@ -88,7 +88,9 @@ type askBox struct {
 // connector instances whose sync keeps failing.
 type statusLine struct {
 	ValuedThrough string
-	Open          int
+	// Waiting is how many accounts wait for their first data, while none has any.
+	Waiting int
+	Open    int
 	// More reports that more approval requests wait than Open counts.
 	More bool
 	// Uncounted reports that something else may need the owner: the core couldn't
@@ -100,25 +102,36 @@ type statusLine struct {
 // Sentence writes the status as one sentence.
 func (st statusLine) Sentence() string {
 	var b strings.Builder
-	if st.ValuedThrough == "" {
+	switch {
+	case st.Waiting > 0:
+		b.WriteString(waitingWords(st.Waiting))
+	case st.ValuedThrough == "":
 		b.WriteString("Nothing is valued yet.")
-	} else {
+	default:
 		b.WriteString("Everything is valued through " + st.ValuedThrough + ".")
 	}
-	switch {
-	case st.Open == 0 && st.Uncounted:
-		b.WriteString(" No check needs you.")
-	case st.Open == 0:
-		b.WriteString(" Nothing needs you.")
-	case st.More:
-		b.WriteString(" " + strconv.Itoa(st.Open) + " or more things need you.")
-	default:
-		b.WriteString(" " + answer.Plural(st.Open, "thing needs you.", "things need you."))
-	}
+	b.WriteString(st.needs())
 	for _, inst := range st.Failing {
 		b.WriteString(" The " + inst + " sync keeps failing.")
 	}
 	return b.String()
+}
+
+// needs says how many things need the owner, after a space. It is empty while
+// no account has data and nothing is open: the checks haven't started, so the
+// line doesn't say that they found nothing.
+func (st statusLine) needs() string {
+	switch {
+	case st.Open == 0 && st.Waiting > 0:
+		return ""
+	case st.Open == 0 && st.Uncounted:
+		return " No check needs you."
+	case st.Open == 0:
+		return " Nothing needs you."
+	case st.More:
+		return " " + strconv.Itoa(st.Open) + " or more things need you."
+	}
+	return " " + answer.Plural(st.Open, "thing needs you.", "things need you.")
 }
 
 // sumMoney returns the sum of ms, every one in the same currency; nil for

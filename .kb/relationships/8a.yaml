@@ -1840,3 +1840,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c8714cdebb7
+  - type: implements
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-getreplaces
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:09:23.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16007bc0f7c1
+  - type: covered_by
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-getreplaces
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:09:23.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-450d75f7ccba
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadwordsbesidenumbers
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:12:36.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f8ba4821bc0
+  - type: implements
+    from: SYM-m1-execution-app-replacedagent-budgetledger-endreplaced
+    to: REQ-decision-d307-5-reinstalled-agent-is-another-agent
+    created_at: 2026-12-31T19:24:01.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d67965861372

@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eab5650cf114
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-server-hasdata
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:42:27.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18f6bd72a2c
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-server-hasdata
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:42:27.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd334cb7cd1

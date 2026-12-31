@@ -1889,3 +1889,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90a4abddd943
+  - type: verified_by
+    from: SCEN-ui-first-data-steps
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:35:07.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1c9c9db8c63
+  - type: implements
+    from: SYM-fp-eodhd-targets-addinstruments
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:37:39.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2974b1ef6cdb

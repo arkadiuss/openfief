@@ -1875,3 +1875,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-601780bde221
+  - type: validates
+    from: TEST-fiefs-sale-preview
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:03.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aac919ffdd6
+  - type: specified_by
+    from: REQ-decision-d302-2-agent-can-always-sell-what-the-fief-holds
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T19:15:21.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b8774e9dfd1

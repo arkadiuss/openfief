@@ -1714,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-212a1e57255d
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-knownsources
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:16:18.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70114f40560
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-knownsources
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:16:18.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21ce92100b4a
+  - type: specified_by
+    from: REQ-decision-d302-6-buy-only-fief-leaves-sales-to-the-owner
+    to: SCEN-ui-owner-changes-fiefs
+    created_at: 2026-12-31T19:24:27.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-035d7ac746ee
+  - type: specified_by
+    from: REQ-decision-d302-6-buy-only-fief-leaves-sales-to-the-owner
+    to: SCEN-ui-revoke-owners-sale
+    created_at: 2026-12-31T19:24:27.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc6171e69220

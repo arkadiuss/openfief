@@ -1812,3 +1812,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de7735b10bf2
+  - type: executable_for
+    from: SYM-m1-views-ui-accountsource-test-choice
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:29.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25f8d87cb25a
+  - type: specified_by
+    from: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    to: SCEN-execution-kill-recorded-first
+    created_at: 2026-12-31T19:12:58.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b261c8ea5f09
+  - type: specified_by
+    from: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    to: SCEN-execution-approval-rechecks-rules
+    created_at: 2026-12-31T19:12:58.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95a00f0984ac
+  - type: specified_by
+    from: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    to: SCEN-execution-corrections-stored
+    created_at: 2026-12-31T19:12:58.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-471ac7a6d206

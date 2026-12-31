@@ -1560,3 +1560,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9268c88942fb
+  - type: implements
+    from: SYM-m1-identity-app-revocationsignature-auth-beginrevocation
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:47:29.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e941d89aacf4
+  - type: specified_by
+    from: REQ-decision-d246-9-unknown-value-is-told
+    to: SCEN-core-limits-watched
+    created_at: 2026-12-31T18:57:56.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63c109aa571d
+  - type: specified_by
+    from: REQ-decision-d246-9-unknown-value-is-told
+    to: SCEN-execution-drawdown-check
+    created_at: 2026-12-31T18:57:56.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62734ef6a035
+  - type: specified_by
+    from: REQ-decision-d246-9-unknown-value-is-told
+    to: SCEN-execution-stored-closes
+    created_at: 2026-12-31T18:57:56.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79a4ef9c033e
+  - type: implements
+    from: SYM-m1-fiefs-pricing-checksalepercent
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:34.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-436c6f776d76
+  - type: implements
+    from: SYM-m1-fiefs-pricing-checksalepercent
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:06:52.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef4302003618

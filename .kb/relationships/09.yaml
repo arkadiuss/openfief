@@ -1924,3 +1924,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22ce733e0a21
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testnolotentrythecorerefuses
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:58:42.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e050cafedd90

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-first-run-wizard-outside-demo",
+  "sourceFile": "internal/views/ui/setup.go",
+  "symbol": "setupData.Steps",
+  "verdict": "keeps",
+  "note": "Read the diff. Only the last step's label changes, to First data; the steps and their order are the same.",
+  "statementHash": "sha256:f40aa2edec6f0ec3650e035fae76e272edd00f6a07d07372442fe4f53c762da1",
+  "codeHash": "sha256:54d1abc0397e820636c3e9d4f0664873e2d188c98e9e65e04bef8ffdb89c6513",
+  "startLine": 33,
+  "endLine": 43,
+  "recordedAt": "2026-12-31T17:47:58.402Z"
+}

@@ -28,7 +28,8 @@
 // - A lot, or a list with one, that would replace a lot entered before with
 //   another number of bonds or another cost, or series terms the
 //   owner entered with other published ones, fails with ALREADY_EXISTS while
-//   the request doesn't say the owner confirmed it, and nothing is imported.
+//   the request doesn't say the owner confirmed exactly that, and nothing is
+//   imported. A BondLotReplaces error detail names what it would replace.
 // - Deleting a lot that was never entered fails with INVALID_ARGUMENT, and
 //   nothing is imported.
 // - An account with no connector instance bound to it, or with more than
@@ -235,7 +236,11 @@ type AddBondLotRequest struct {
 	// way, or when it leaves its series' terms to the connector and the
 	// published ones differ from those the owner entered before, so the owner
 	// can confirm that either is replaced (D-315, D-97).
-	KeepEntered   bool `protobuf:"varint,5,opt,name=keep_entered,json=keepEntered,proto3" json:"keep_entered,omitempty"`
+	KeepEntered bool `protobuf:"varint,5,opt,name=keep_entered,json=keepEntered,proto3" json:"keep_entered,omitempty"`
+	// With keep_entered, what the owner confirmed is replaced: the names the
+	// BondLotReplaces detail of the refusal gave. Anything else the lot would
+	// replace is refused again.
+	Replaces      []string `protobuf:"bytes,6,rep,name=replaces,proto3" json:"replaces,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -305,6 +310,62 @@ func (x *AddBondLotRequest) GetKeepEntered() bool {
 	return false
 }
 
+func (x *AddBondLotRequest) GetReplaces() []string {
+	if x != nil {
+		return x.Replaces
+	}
+	return nil
+}
+
+// BondLotReplaces is the error detail of an ALREADY_EXISTS refusal: everything
+// entered before that booking the lot or the list would replace.
+type BondLotReplaces struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// One name for each lot, with its series, purchase date, number of bonds and
+	// cost, and for each series' terms, with the entered and the published ones.
+	// They are for the next request to send back as they are.
+	Replaces      []string `protobuf:"bytes,1,rep,name=replaces,proto3" json:"replaces,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BondLotReplaces) Reset() {
+	*x = BondLotReplaces{}
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BondLotReplaces) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BondLotReplaces) ProtoMessage() {}
+
+func (x *BondLotReplaces) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BondLotReplaces.ProtoReflect.Descriptor instead.
+func (*BondLotReplaces) Descriptor() ([]byte, []int) {
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BondLotReplaces) GetReplaces() []string {
+	if x != nil {
+		return x.Replaces
+	}
+	return nil
+}
+
 type AddBondLotResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The import batch the lot came in by.
@@ -320,7 +381,7 @@ type AddBondLotResponse struct {
 
 func (x *AddBondLotResponse) Reset() {
 	*x = AddBondLotResponse{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[2]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -332,7 +393,7 @@ func (x *AddBondLotResponse) String() string {
 func (*AddBondLotResponse) ProtoMessage() {}
 
 func (x *AddBondLotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[2]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -345,7 +406,7 @@ func (x *AddBondLotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddBondLotResponse.ProtoReflect.Descriptor instead.
 func (*AddBondLotResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{2}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AddBondLotResponse) GetBatchId() string {
@@ -394,7 +455,7 @@ type ReadBondLotsRequest struct {
 
 func (x *ReadBondLotsRequest) Reset() {
 	*x = ReadBondLotsRequest{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[3]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -406,7 +467,7 @@ func (x *ReadBondLotsRequest) String() string {
 func (*ReadBondLotsRequest) ProtoMessage() {}
 
 func (x *ReadBondLotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[3]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -419,7 +480,7 @@ func (x *ReadBondLotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBondLotsRequest.ProtoReflect.Descriptor instead.
 func (*ReadBondLotsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{3}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ReadBondLotsRequest) GetOrigin() string {
@@ -486,7 +547,7 @@ type BondLotLine struct {
 
 func (x *BondLotLine) Reset() {
 	*x = BondLotLine{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[4]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -498,7 +559,7 @@ func (x *BondLotLine) String() string {
 func (*BondLotLine) ProtoMessage() {}
 
 func (x *BondLotLine) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[4]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -511,7 +572,7 @@ func (x *BondLotLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BondLotLine.ProtoReflect.Descriptor instead.
 func (*BondLotLine) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{4}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *BondLotLine) GetNumber() int32 {
@@ -596,7 +657,7 @@ type LeftOutLine struct {
 
 func (x *LeftOutLine) Reset() {
 	*x = LeftOutLine{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[5]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -608,7 +669,7 @@ func (x *LeftOutLine) String() string {
 func (*LeftOutLine) ProtoMessage() {}
 
 func (x *LeftOutLine) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[5]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,7 +682,7 @@ func (x *LeftOutLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeftOutLine.ProtoReflect.Descriptor instead.
 func (*LeftOutLine) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{5}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *LeftOutLine) GetNumber() int32 {
@@ -647,13 +708,16 @@ type ReadBondLotsResponse struct {
 	// with other published ones, a sentence that says which. The owner has to
 	// confirm it.
 	ReplacedTerms []string `protobuf:"bytes,3,rep,name=replaced_terms,json=replacedTerms,proto3" json:"replaced_terms,omitempty"`
+	// Everything entered before that booking the list replaces, as
+	// BondLotReplaces names it, for AddBondLots once the owner confirmed it.
+	Replaces      []string `protobuf:"bytes,4,rep,name=replaces,proto3" json:"replaces,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReadBondLotsResponse) Reset() {
 	*x = ReadBondLotsResponse{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[6]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -665,7 +729,7 @@ func (x *ReadBondLotsResponse) String() string {
 func (*ReadBondLotsResponse) ProtoMessage() {}
 
 func (x *ReadBondLotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[6]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -678,7 +742,7 @@ func (x *ReadBondLotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBondLotsResponse.ProtoReflect.Descriptor instead.
 func (*ReadBondLotsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{6}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ReadBondLotsResponse) GetLines() []*BondLotLine {
@@ -702,6 +766,13 @@ func (x *ReadBondLotsResponse) GetReplacedTerms() []string {
 	return nil
 }
 
+func (x *ReadBondLotsResponse) GetReplaces() []string {
+	if x != nil {
+		return x.Replaces
+	}
+	return nil
+}
+
 type AddBondLotsRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
@@ -710,17 +781,21 @@ type AddBondLotsRequest struct {
 	AccountId string `protobuf:"bytes,3,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	// The list, as ReadBondLots takes it.
 	Text string `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
-	// Whether the owner confirmed that lots or series terms entered before are
-	// changed. Without it a list that would change one fails with
+	// Whether the owner confirmed that the lots and series terms replaces names
+	// are changed. Without it a list that would change one fails with
 	// ALREADY_EXISTS.
-	Replace       bool `protobuf:"varint,5,opt,name=replace,proto3" json:"replace,omitempty"`
+	Replace bool `protobuf:"varint,5,opt,name=replace,proto3" json:"replace,omitempty"`
+	// What the list changes, as ReadBondLots named it when the owner saw it. A
+	// list that would change anything else, also what was entered since, fails
+	// with ALREADY_EXISTS.
+	Replaces      []string `protobuf:"bytes,6,rep,name=replaces,proto3" json:"replaces,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddBondLotsRequest) Reset() {
 	*x = AddBondLotsRequest{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[7]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -732,7 +807,7 @@ func (x *AddBondLotsRequest) String() string {
 func (*AddBondLotsRequest) ProtoMessage() {}
 
 func (x *AddBondLotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[7]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -745,7 +820,7 @@ func (x *AddBondLotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddBondLotsRequest.ProtoReflect.Descriptor instead.
 func (*AddBondLotsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{7}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *AddBondLotsRequest) GetOrigin() string {
@@ -783,6 +858,13 @@ func (x *AddBondLotsRequest) GetReplace() bool {
 	return false
 }
 
+func (x *AddBondLotsRequest) GetReplaces() []string {
+	if x != nil {
+		return x.Replaces
+	}
+	return nil
+}
+
 type AddBondLotsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The import batch the lots came in by.
@@ -801,7 +883,7 @@ type AddBondLotsResponse struct {
 
 func (x *AddBondLotsResponse) Reset() {
 	*x = AddBondLotsResponse{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[8]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -813,7 +895,7 @@ func (x *AddBondLotsResponse) String() string {
 func (*AddBondLotsResponse) ProtoMessage() {}
 
 func (x *AddBondLotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[8]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -826,7 +908,7 @@ func (x *AddBondLotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddBondLotsResponse.ProtoReflect.Descriptor instead.
 func (*AddBondLotsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{8}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *AddBondLotsResponse) GetBatchId() string {
@@ -880,7 +962,7 @@ type DeleteBondLotRequest struct {
 
 func (x *DeleteBondLotRequest) Reset() {
 	*x = DeleteBondLotRequest{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[9]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -892,7 +974,7 @@ func (x *DeleteBondLotRequest) String() string {
 func (*DeleteBondLotRequest) ProtoMessage() {}
 
 func (x *DeleteBondLotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[9]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -905,7 +987,7 @@ func (x *DeleteBondLotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteBondLotRequest.ProtoReflect.Descriptor instead.
 func (*DeleteBondLotRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{9}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteBondLotRequest) GetOrigin() string {
@@ -957,7 +1039,7 @@ type DeleteBondLotResponse struct {
 
 func (x *DeleteBondLotResponse) Reset() {
 	*x = DeleteBondLotResponse{}
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[10]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -969,7 +1051,7 @@ func (x *DeleteBondLotResponse) String() string {
 func (*DeleteBondLotResponse) ProtoMessage() {}
 
 func (x *DeleteBondLotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[10]
+	mi := &file_openfief_ingest_v1_bond_lots_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -982,7 +1064,7 @@ func (x *DeleteBondLotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteBondLotResponse.ProtoReflect.Descriptor instead.
 func (*DeleteBondLotResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{10}
+	return file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DeleteBondLotResponse) GetBatchId() string {
@@ -1018,14 +1100,17 @@ const file_openfief_ingest_v1_bond_lots_proto_rawDesc = "" +
 	"\x19first_period_rate_percent\x18\x04 \x01(\tR\x16firstPeriodRatePercent\x12%\n" +
 	"\x0emargin_percent\x18\x05 \x01(\tR\rmarginPercent\x127\n" +
 	"\x18early_redemption_fee_pln\x18\x06 \x01(\tR\x15earlyRedemptionFeePln\x12<\n" +
-	"\bpurchase\x18\a \x01(\x0e2 .openfief.ingest.v1.BondPurchaseR\bpurchase\"\xc1\x01\n" +
+	"\bpurchase\x18\a \x01(\x0e2 .openfief.ingest.v1.BondPurchaseR\bpurchase\"\xdd\x01\n" +
 	"\x11AddBondLotRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x03 \x01(\tR\taccountId\x12-\n" +
 	"\x03lot\x18\x04 \x01(\v2\x1b.openfief.ingest.v1.BondLotR\x03lot\x12!\n" +
-	"\fkeep_entered\x18\x05 \x01(\bR\vkeepEntered\"\x82\x01\n" +
+	"\fkeep_entered\x18\x05 \x01(\bR\vkeepEntered\x12\x1a\n" +
+	"\breplaces\x18\x06 \x03(\tR\breplaces\"-\n" +
+	"\x0fBondLotReplaces\x12\x1a\n" +
+	"\breplaces\x18\x01 \x03(\tR\breplaces\"\x82\x01\n" +
 	"\x12AddBondLotResponse\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12\x10\n" +
 	"\x03new\x18\x02 \x01(\x05R\x03new\x12!\n" +
@@ -1051,18 +1136,20 @@ const file_openfief_ingest_v1_bond_lots_proto_rawDesc = "" +
 	" \x01(\bR\aordered\"9\n" +
 	"\vLeftOutLine\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\x05R\x06number\x12\x12\n" +
-	"\x04text\x18\x02 \x01(\tR\x04text\"\xb0\x01\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\"\xcc\x01\n" +
 	"\x14ReadBondLotsResponse\x125\n" +
 	"\x05lines\x18\x01 \x03(\v2\x1f.openfief.ingest.v1.BondLotLineR\x05lines\x12:\n" +
 	"\bleft_out\x18\x02 \x03(\v2\x1f.openfief.ingest.v1.LeftOutLineR\aleftOut\x12%\n" +
-	"\x0ereplaced_terms\x18\x03 \x03(\tR\rreplacedTerms\"\x9e\x01\n" +
+	"\x0ereplaced_terms\x18\x03 \x03(\tR\rreplacedTerms\x12\x1a\n" +
+	"\breplaces\x18\x04 \x03(\tR\breplaces\"\xba\x01\n" +
 	"\x12AddBondLotsRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x03 \x01(\tR\taccountId\x12\x12\n" +
 	"\x04text\x18\x04 \x01(\tR\x04text\x12\x18\n" +
-	"\areplace\x18\x05 \x01(\bR\areplace\"\xba\x01\n" +
+	"\areplace\x18\x05 \x01(\bR\areplace\x12\x1a\n" +
+	"\breplaces\x18\x06 \x03(\tR\breplaces\"\xba\x01\n" +
 	"\x13AddBondLotsResponse\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12\x10\n" +
 	"\x03new\x18\x02 \x01(\x05R\x03new\x12!\n" +
@@ -1105,36 +1192,37 @@ func file_openfief_ingest_v1_bond_lots_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_ingest_v1_bond_lots_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_openfief_ingest_v1_bond_lots_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_openfief_ingest_v1_bond_lots_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_openfief_ingest_v1_bond_lots_proto_goTypes = []any{
 	(BondPurchase)(0),             // 0: openfief.ingest.v1.BondPurchase
 	(*BondLot)(nil),               // 1: openfief.ingest.v1.BondLot
 	(*AddBondLotRequest)(nil),     // 2: openfief.ingest.v1.AddBondLotRequest
-	(*AddBondLotResponse)(nil),    // 3: openfief.ingest.v1.AddBondLotResponse
-	(*ReadBondLotsRequest)(nil),   // 4: openfief.ingest.v1.ReadBondLotsRequest
-	(*BondLotLine)(nil),           // 5: openfief.ingest.v1.BondLotLine
-	(*LeftOutLine)(nil),           // 6: openfief.ingest.v1.LeftOutLine
-	(*ReadBondLotsResponse)(nil),  // 7: openfief.ingest.v1.ReadBondLotsResponse
-	(*AddBondLotsRequest)(nil),    // 8: openfief.ingest.v1.AddBondLotsRequest
-	(*AddBondLotsResponse)(nil),   // 9: openfief.ingest.v1.AddBondLotsResponse
-	(*DeleteBondLotRequest)(nil),  // 10: openfief.ingest.v1.DeleteBondLotRequest
-	(*DeleteBondLotResponse)(nil), // 11: openfief.ingest.v1.DeleteBondLotResponse
+	(*BondLotReplaces)(nil),       // 3: openfief.ingest.v1.BondLotReplaces
+	(*AddBondLotResponse)(nil),    // 4: openfief.ingest.v1.AddBondLotResponse
+	(*ReadBondLotsRequest)(nil),   // 5: openfief.ingest.v1.ReadBondLotsRequest
+	(*BondLotLine)(nil),           // 6: openfief.ingest.v1.BondLotLine
+	(*LeftOutLine)(nil),           // 7: openfief.ingest.v1.LeftOutLine
+	(*ReadBondLotsResponse)(nil),  // 8: openfief.ingest.v1.ReadBondLotsResponse
+	(*AddBondLotsRequest)(nil),    // 9: openfief.ingest.v1.AddBondLotsRequest
+	(*AddBondLotsResponse)(nil),   // 10: openfief.ingest.v1.AddBondLotsResponse
+	(*DeleteBondLotRequest)(nil),  // 11: openfief.ingest.v1.DeleteBondLotRequest
+	(*DeleteBondLotResponse)(nil), // 12: openfief.ingest.v1.DeleteBondLotResponse
 }
 var file_openfief_ingest_v1_bond_lots_proto_depIdxs = []int32{
 	0,  // 0: openfief.ingest.v1.BondLot.purchase:type_name -> openfief.ingest.v1.BondPurchase
 	1,  // 1: openfief.ingest.v1.AddBondLotRequest.lot:type_name -> openfief.ingest.v1.BondLot
 	1,  // 2: openfief.ingest.v1.BondLotLine.lot:type_name -> openfief.ingest.v1.BondLot
-	5,  // 3: openfief.ingest.v1.ReadBondLotsResponse.lines:type_name -> openfief.ingest.v1.BondLotLine
-	6,  // 4: openfief.ingest.v1.ReadBondLotsResponse.left_out:type_name -> openfief.ingest.v1.LeftOutLine
-	5,  // 5: openfief.ingest.v1.AddBondLotsResponse.lines:type_name -> openfief.ingest.v1.BondLotLine
+	6,  // 3: openfief.ingest.v1.ReadBondLotsResponse.lines:type_name -> openfief.ingest.v1.BondLotLine
+	7,  // 4: openfief.ingest.v1.ReadBondLotsResponse.left_out:type_name -> openfief.ingest.v1.LeftOutLine
+	6,  // 5: openfief.ingest.v1.AddBondLotsResponse.lines:type_name -> openfief.ingest.v1.BondLotLine
 	2,  // 6: openfief.ingest.v1.BondLotService.AddBondLot:input_type -> openfief.ingest.v1.AddBondLotRequest
-	4,  // 7: openfief.ingest.v1.BondLotService.ReadBondLots:input_type -> openfief.ingest.v1.ReadBondLotsRequest
-	8,  // 8: openfief.ingest.v1.BondLotService.AddBondLots:input_type -> openfief.ingest.v1.AddBondLotsRequest
-	10, // 9: openfief.ingest.v1.BondLotService.DeleteBondLot:input_type -> openfief.ingest.v1.DeleteBondLotRequest
-	3,  // 10: openfief.ingest.v1.BondLotService.AddBondLot:output_type -> openfief.ingest.v1.AddBondLotResponse
-	7,  // 11: openfief.ingest.v1.BondLotService.ReadBondLots:output_type -> openfief.ingest.v1.ReadBondLotsResponse
-	9,  // 12: openfief.ingest.v1.BondLotService.AddBondLots:output_type -> openfief.ingest.v1.AddBondLotsResponse
-	11, // 13: openfief.ingest.v1.BondLotService.DeleteBondLot:output_type -> openfief.ingest.v1.DeleteBondLotResponse
+	5,  // 7: openfief.ingest.v1.BondLotService.ReadBondLots:input_type -> openfief.ingest.v1.ReadBondLotsRequest
+	9,  // 8: openfief.ingest.v1.BondLotService.AddBondLots:input_type -> openfief.ingest.v1.AddBondLotsRequest
+	11, // 9: openfief.ingest.v1.BondLotService.DeleteBondLot:input_type -> openfief.ingest.v1.DeleteBondLotRequest
+	4,  // 10: openfief.ingest.v1.BondLotService.AddBondLot:output_type -> openfief.ingest.v1.AddBondLotResponse
+	8,  // 11: openfief.ingest.v1.BondLotService.ReadBondLots:output_type -> openfief.ingest.v1.ReadBondLotsResponse
+	10, // 12: openfief.ingest.v1.BondLotService.AddBondLots:output_type -> openfief.ingest.v1.AddBondLotsResponse
+	12, // 13: openfief.ingest.v1.BondLotService.DeleteBondLot:output_type -> openfief.ingest.v1.DeleteBondLotResponse
 	10, // [10:14] is the sub-list for method output_type
 	6,  // [6:10] is the sub-list for method input_type
 	6,  // [6:6] is the sub-list for extension type_name
@@ -1153,7 +1241,7 @@ func file_openfief_ingest_v1_bond_lots_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_ingest_v1_bond_lots_proto_rawDesc), len(file_openfief_ingest_v1_bond_lots_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   11,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

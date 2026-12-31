@@ -1987,3 +1987,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3800d675466b
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-judgetoroute
+    to: REQ-decision-d302-5-tightening-touches-no-routed-order
+    created_at: 2026-12-31T19:17:30.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f1833fe17f4

@@ -228,6 +228,8 @@ details.change[open] { padding: var(--space-3); background: var(--sunken); borde
 .state-line p { margin: 0; max-width: none; }
 .state-line p + p { margin-top: var(--space-1); }
 @media (max-width: 719px) { .state-line { flex-direction: column; gap: var(--space-2); } }
+.state .actions { margin-top: var(--space-3); }
+.state .pill { margin-bottom: var(--space-2); }
 .state-line.state-setup { background: var(--warn-soft); color: var(--warn-text); border-left-color: var(--highlight); }
 
 /* Kasztan: at most once per screen, on a light ground the poses are drawn for */
@@ -271,6 +273,50 @@ form + .card { margin-top: var(--space-5); }
 
 /* Phones, mobile first from here: no page scrolls sideways at 360 px. */
 form + .table { margin-top: var(--space-4); }
+/* The steps of a journey: done, next, later. */
+.first-steps { grid-column: 1 / -1; }
+.journey { list-style: none; margin: 0 0 var(--space-3); padding: 0; counter-reset: journey; }
+.journey li {
+  counter-increment: journey; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3); align-items: start;
+  padding: var(--space-3) 0; border-top: 1px solid var(--border);
+}
+.journey li:first-child { border-top: 0; padding-top: 0; }
+.journey li::before {
+  content: counter(journey); display: inline-flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--border-strong); border-radius: var(--radius-pill);
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted);
+}
+.journey li.done::before { content: "\2713"; background: var(--ok-soft); color: var(--ok-text); border-color: transparent; }
+.journey li.next::before { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.journey p { margin: 0; }
+.journey .step-title { font-weight: 600; }
+.journey li.done .step-title { font-weight: 400; }
+.journey .button { white-space: nowrap; }
+@media (max-width: 719px) {
+  .journey li { grid-template-columns: 1.75rem minmax(0, 1fr); }
+  .journey li > .button, .journey li > form { grid-column: 2; justify-self: start; }
+}
+
+/* Where an account's data comes from: one choice per installed connector. */
+.sources { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; border: 0; min-width: 0; }
+.sources legend { font-weight: 600; margin-bottom: var(--space-2); padding: 0; }
+.source {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--space-3); align-items: center;
+  padding: var(--space-3) var(--space-4); border: 1.5px solid var(--border-strong); border-radius: var(--radius); cursor: pointer;
+}
+.source:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.source input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; accent-color: var(--accent); }
+.source .name { font-weight: 600; }
+.source .how { grid-column: 2 / -1; color: var(--muted); font-size: 0.92rem; }
+form:has(.sources):not(:has(input[value="none"]:checked)) .source-institution { display: none; }
+
+/* A command to copy, on a line of its own. */
+.cmd {
+  display: block; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); overflow-x: auto; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 0.88rem; background: var(--sunken); border-radius: var(--radius-input);
+}
+
 /* A row a form has just added, or one that needs a fix. */
 tr.row-new > td:first-child { box-shadow: inset 3px 0 0 var(--highlight); }
 

@@ -706,13 +706,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cba4416277e2
-  - type: implements
-    from: SYM-ui-failing-syncs
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:02.517Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4ebb23d2af6
   - type: covered_by
     from: SYM-ui-failing-syncs
     to: TEST-ui-home-unit
@@ -2001,3 +1994,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3dfabfe7315
+  - type: implements
+    from: SYM-ui-failing-syncs
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:26:52.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-178e2f788191
+  - type: implements
+    from: SYM-lotfix-ingest-app-bondlots-entrylock
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:51:30.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86b10449cdc4
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-entrylock
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:51:30.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d76f0c11fc8
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-entrylock
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:51:30.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c96e88cad64f
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopworking
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:49:45.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d5e62152d7

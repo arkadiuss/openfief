@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d95c971bd7f5
+  - type: validates
+    from: TEST-core-fief-agent-image-waits
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:03.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ef681fb3863
+  - type: implements
+    from: SYM-m1-fiefs-app-agentevals-fiefs-maytrade
+    to: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    created_at: 2026-12-31T19:22:43.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba03434b9c1f

@@ -1707,3 +1707,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc86e38be46a
+  - type: specified_by
+    from: REQ-decision-d240-4-no-capability-tokens
+    to: SCEN-plugins-agent-reaches-core-only
+    created_at: 2026-12-31T18:55:19.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ee27d7a6e9f
+  - type: specified_by
+    from: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T19:14:34.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-101789b8ca5a
+  - type: specified_by
+    from: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    to: SCEN-execution-market-asked-last
+    created_at: 2026-12-31T19:14:34.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9de1d945695f
+  - type: specified_by
+    from: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    to: SCEN-fiefs-rule-set-approved
+    created_at: 2026-12-31T19:14:34.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c08037f5594

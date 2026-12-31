@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d193-2-overview-and-next-steps",
+  "sourceFile": "internal/views/ui/overview.go",
+  "symbol": "server.home",
+  "verdict": "keeps",
+  "note": "Read the diff and withoutData. While no account the session may see was valued or has a transaction, the owner's steps, or the bare accounts for anyone else, take the place of the value and the chart; status, Ask box, Inbox, accounts and activity stay where they were.",
+  "statementHash": "sha256:4909949457fa467caed5cf19d884b90b5793cd27102046a0432f366cfaf2c8a8",
+  "codeHash": "sha256:f1df106501c47718b9a94d2c53212a3be118a4b3efc962ffb4289e0d1359e9d9",
+  "startLine": 248,
+  "endLine": 280,
+  "recordedAt": "2026-12-31T17:47:45.512Z"
+}

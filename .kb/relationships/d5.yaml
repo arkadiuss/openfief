@@ -594,13 +594,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e7c70065ecaf
-  - type: implements
-    from: SYM-ui-month-change
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:20.545Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f1967711d8b4
   - type: covered_by
     from: SYM-ui-month-change
     to: TEST-ui-home-unit
@@ -1574,3 +1567,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e77ec47f1222
+  - type: implements
+    from: SYM-ui-month-change
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:29:25.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1396c2083acc
+  - type: implements
+    from: SYM-m1-cmd-core-fiefapprovals-voidingof
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:45:20.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0d114c723f6
+  - type: specified_by
+    from: REQ-decision-d302-3-the-other-rules-apply-to-a-sale-too
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T19:15:53.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85ee02ad69f7

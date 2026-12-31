@@ -1938,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c7fba6d1541
+  - type: implements
+    from: SYM-gateway-execution-app-submit-judge-ends
+    to: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    created_at: 2026-12-31T19:18:00.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c653353efa0

@@ -85,7 +85,7 @@ func TestPluginsPageDeliveries(t *testing.T) {
 	body := rec.Body.String()
 	_, after, found := strings.Cut(body, "prices-main")
 	row, _, _ := strings.Cut(after, "</tr>")
-	if !found || !strings.Contains(row, ">Index levels<") || !strings.Contains(row, "Delivers treasury bond series terms; not approved, so they are dropped.") {
+	if !found || !strings.Contains(row, ">Index levels<") || !strings.Contains(row, "Delivers Polish treasury bond series terms; not approved, so they are dropped.") {
 		t.Errorf("prices-main's row doesn't show its index levels stored and its bond terms dropped:\n%s", row)
 	}
 	if !strings.Contains(row, "Delivers index readings such as CPI; not approved, so they are dropped.") {

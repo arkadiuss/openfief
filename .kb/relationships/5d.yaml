@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6e5ef14a4e5
+  - type: specified_by
+    from: REQ-ui-first-data-steps
+    to: SCEN-ui-first-data-steps
+    created_at: 2026-12-31T17:35:09.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26c23424081a
+  - type: constrains
+    from: REQ-ui-first-data-steps
+    to: FACT-SUBJECT-UI-FIRST-DATA-STEPS
+    created_at: 2026-12-31T17:35:09.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9942bc3b46c5

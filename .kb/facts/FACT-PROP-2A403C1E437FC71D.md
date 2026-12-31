@@ -20,7 +20,7 @@ claim_key: CLAIM-7C70F33D361A3DBC
 claim_text: The overview must show the status sentence, the value card with the month's change and the year's return, one chart card with Value, Performance and three-values tabs keeping the Tracking began mark, the first three open items with an action each, accounts by sleeve with a status pill and the month's change, the allocation as bars and the recent activity, one column on a phone.
 origin:
   kind: agent
-  recorded_at: '2026-11-06T08:18:08.060Z'
+  recorded_at: '2026-12-31T17:35:36.365Z'
 id: FACT-PROP-2A403C1E437FC71D
 type: fact
 ---

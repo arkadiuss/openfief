@@ -1917,3 +1917,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd87ad01c6a6
+  - type: specified_by
+    from: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-31T19:06:29.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1e21d24577
+  - type: specified_by
+    from: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-31T19:06:29.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb1c0fa6f119
+  - type: specified_by
+    from: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    to: SCEN-ui-owner-sells
+    created_at: 2026-12-31T19:06:29.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-558cda39dfff

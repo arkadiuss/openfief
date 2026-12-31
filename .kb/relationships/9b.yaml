@@ -1826,3 +1826,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7947641b6e1
+  - type: executable_for
+    from: SYM-m1-views-ui-accountsource-test-testaccountsources
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:16.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56dc42c549ad
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-server-isempty
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:58:56.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-920600be8754
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-server-isempty
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T18:58:56.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c59d1fb4c10d
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-testbondlotsreplacenothingenteredmeanwhile
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:26.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c046f343ba7
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-route
+    to: REQ-decision-d302-5-tightening-touches-no-routed-order
+    created_at: 2026-12-31T19:17:41.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d7e511a5d33

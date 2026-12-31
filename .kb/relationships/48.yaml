@@ -839,13 +839,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2ae4e1275c9
-  - type: implements
-    from: SYM-ui-account-links
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:23:18.445Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-17a928886743
   - type: covered_by
     from: SYM-ui-account-links
     to: TEST-ui-home-unit
@@ -1833,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d8cc653efdb
+  - type: implements
+    from: SYM-ui-account-links
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:19:33.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f7f23f9afa1

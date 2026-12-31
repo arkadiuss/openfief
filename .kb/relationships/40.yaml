@@ -1651,3 +1651,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-18056eac4fe8
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-of
+    to: REQ-decision-d291-8-fee-rule-must-be-set
+    created_at: 2026-12-31T19:14:28.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e518050c23dd
+  - type: validates
+    from: TEST-core-replaced-agent
+    to: REQ-decision-d307-5-reinstalled-agent-is-another-agent
+    created_at: 2026-12-31T19:23:30.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23d6b997a669
