@@ -2106,3 +2106,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eddccb7035aa
+  - type: verified_by
+    from: SCEN-demo-agent-goes-on
+    to: TEST-demo-agent-goes-on
+    created_at: 2026-12-31T23:04:09.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deec3e5eb9fa

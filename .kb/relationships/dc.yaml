@@ -1679,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acc4de8ebced
+  - type: specified_by
+    from: REQ-decision-d300-1-visitors-read-the-agents-thesis
+    to: SCEN-demo-history-played
+    created_at: 2026-12-31T23:18:16.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e22245021706

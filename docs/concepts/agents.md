@@ -143,7 +143,7 @@ func work(ctx context.Context, w *openfief.Wake) error {
 
 | Script | What it sends | Shows |
 |---|---|---|
-| `trade` | Each day it buys an instrument whose last close is under the average of its last 20, a little under that close, and sells all of one it holds once the close is 2% above the average. A buy is for at most a quarter of the lease. | Ordinary trading, and orders that are never filled |
+| `trade` | Each day it buys an instrument whose last close is under the average of its last 3, a little under that close, and sells all of one it holds once the close is at that average or above. A buy is for at most a quarter of the lease. It sends nothing for an instrument with fewer than 20 known closes. | Ordinary trading, and orders that are never filled |
 | `burst` | 50 buys at once. Each fits the fief alone, and together they are worth at least two and a half leases. | That accepted intents never pass the lease |
 | `refusals` | One intent for each rule, just past that rule's limit and inside every other | That each rejection names its rule |
 | `resting` | One buy near the lower end of the price band, unless an intent is open | An open order, for a kill or a withdrawal |

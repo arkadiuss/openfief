@@ -142,8 +142,8 @@ func TestTheHistorysFief(t *testing.T) {
 	if limit.Amount().Cmp(spec.MaxNotional.Amount()) > 0 {
 		t.Errorf("the refused buy is worth more than %s, which another rule denies too", spec.MaxNotional)
 	}
-	if got := spec.Expires.Format(time.DateOnly); got != "2028-10-28" {
-		t.Errorf("the agent may trade until %s, want two years after today", got)
+	if got := spec.Expires.Format(time.DateOnly); got != "2036-10-28" {
+		t.Errorf("the agent may trade until %s, want ten years after today", got)
 	}
 	draft, err := demo.HistoryThesis()
 	must(t, err)

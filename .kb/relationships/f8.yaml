@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a11e54598c4c
+  - type: validates
+    from: TEST-demo-history-played
+    to: REQ-decision-d300-1-visitors-read-the-agents-thesis
+    created_at: 2026-12-31T23:18:19.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a7f07c0331e

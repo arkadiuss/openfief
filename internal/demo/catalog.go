@@ -64,10 +64,12 @@ const (
 )
 
 // The cash that AgentsAccount opens with, in the ledger and at the simulated broker alike, since
-// any difference stops the agents' orders, and the flat fee of each of its orders, in PLN.
+// any difference stops the agents' orders, and the flat fee of each of its orders, in PLN. The agent
+// trades every few days for as long as a demo runs, so a higher fee takes its fief to the drawdown
+// limit, where it waits for an owner a demo doesn't have.
 const (
 	agentsCash = 10_000
-	agentsFee  = 5
+	agentsFee  = 1
 )
 
 // AgentsTerms returns the cash that AgentsAccount opens with, and then the fee of each order.

@@ -242,6 +242,10 @@ func (y *playedYear) round(ctx context.Context) error {
 			return fmt.Errorf("the agent's wakes: %w", err)
 		}
 	}
+	// What filled as the last pass placed it is booked on its own day, as a serving core does.
+	if err := y.gateway.ReceiveEvents(ctx); err != nil {
+		return fmt.Errorf("the last fills: %w", err)
+	}
 	return nil
 }
 

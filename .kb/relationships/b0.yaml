@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32c5b1f6c6f8
+  - type: implements
+    from: SYM-m1-cmd-core-playedyear-playedover
+    to: REQ-decision-d300-1-visitors-read-the-agents-thesis
+    created_at: 2026-12-31T23:18:29.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e3002223369
