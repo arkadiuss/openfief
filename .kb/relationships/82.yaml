@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b59c1907533f
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getcloseunknown
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T11:00:19.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dee2604f4e7
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getcloseunknown
+    to: TEST-views-sale-service
+    created_at: 2026-12-31T11:00:19.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cfbdd5942a8

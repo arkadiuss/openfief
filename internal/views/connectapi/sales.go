@@ -52,7 +52,7 @@ func (s *saleService) PreviewSale(ctx context.Context, req *connect.Request[view
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	out := &viewsv1.PreviewSaleResponse{BelowPercent: got.BelowPercent.String(), Trading: got.Trading}
+	out := &viewsv1.PreviewSaleResponse{BelowPercent: got.BelowPercent.String(), Trading: got.Trading, MaxHoldings: pbCount(views.MaxSaleHoldings)}
 	for i := range got.Fiefs {
 		out.Fiefs = append(out.Fiefs, pbSaleFief(&got.Fiefs[i]))
 	}
@@ -62,13 +62,14 @@ func (s *saleService) PreviewSale(ctx context.Context, req *connect.Request[view
 func pbSaleFief(f *views.SaleFief) *viewsv1.SaleFief {
 	out := &viewsv1.SaleFief{
 		FiefId: f.ID, AgentId: f.Agent, SleeveName: f.SleeveName, AccountName: f.AccountName, State: pbState(f.State),
-		Currency: f.Currency.String(), Connected: f.Connected, Sellable: f.Sellable,
+		Currency: f.Currency.String(), Connected: f.Connected, ByHand: f.ByHand, Sellable: f.Sellable,
 	}
 	for i := range f.Holdings {
 		h := &f.Holdings[i]
 		out.Holdings = append(out.Holdings, &viewsv1.SaleHolding{
 			Instrument: pbTraded(h.Instrument), Quantity: h.Units.String(), LatestPrice: pbOptional(h.Latest), LowestPrice: pbOptional(h.Lowest),
 			PriceAgeTradingDays: pbCount(h.AgeTradingDays), OnSaleQuantity: h.OnSale.String(),
+			CloseUnknown: h.CloseUnknown,
 		})
 	}
 	return out
@@ -145,7 +146,7 @@ func (s *saleService) Sell(ctx context.Context, req *connect.Request[viewsv1.Sel
 	for _, f := range got.Fiefs {
 		out.Fiefs = append(out.Fiefs, &viewsv1.SoldFief{
 			FiefId: f.ID, Outcome: fiefWord[viewsv1.SaleOutcome](viewsv1.SaleOutcome_value, "SALE_OUTCOME_", string(f.Outcome)),
-			Orders: pbCount(f.Orders), Unpriced: pbCount(f.Unpriced),
+			Orders: pbCount(f.Orders), Unpriced: pbCount(f.Unpriced), OpenEnded: pbCount(f.OpenEnded),
 		})
 	}
 	return connect.NewResponse(out), nil
@@ -199,6 +200,10 @@ func saleRefusals() []saleRefusal {
 		{selling.ErrTradingOff, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TRADING_OFF},
 		{selling.ErrNotASale, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_NOT_A_SALE},
 		{selling.ErrCancelUnconfirmed, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED},
+		{views.ErrSaleTooLarge, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS},
+		{selling.ErrPlacedByHand, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_PLACED_BY_HAND},
+		{selling.ErrTransactionHeld, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TRANSACTION_HELD},
+		{selling.ErrSaleMovedOn, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_SALE_MOVED_ON},
 	}
 }
 

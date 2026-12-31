@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a47e83f443fa
+  - type: implements
+    from: SYM-revokesale-views-ui-fiefending-enddata-agentsorder
+    to: REQ-ui-revoke-names-each-order
+    created_at: 2026-12-31T11:48:14.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a803a40f8847
+  - type: covered_by
+    from: SYM-revokesale-views-ui-fiefending-enddata-agentsorder
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T11:48:14.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67017911e7e8

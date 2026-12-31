@@ -468,6 +468,42 @@ func TestAnEmptyFiefIsClosedWithAClick(t *testing.T) {
 	wantLocation(t, h.ownersPage(t, endActive), fiefsPath+"/"+activeFiefID)
 }
 
+// TestRevokingLeavesTheOwnersSaleOpen says of the open orders just what a revocation does to each: it
+// cancels the agent's, and the owner's own sale goes on.
+func TestRevokingLeavesTheOwnersSaleOpen(t *testing.T) {
+	t.Parallel()
+	const (
+		agents = "The agent's open orders are cancelled at the broker."
+		byHand = "Its open orders end here. Cancel those you placed yourself at your broker."
+		owners = "A sale you ordered is still open. It goes on after you revoke the fief. You can cancel it on the fief's page."
+	)
+	agentsOrder, sale := &viewsv1.FiefReservation{Id: "sell-1"}, &viewsv1.FiefReservation{Id: "sale-1", Owners: true}
+	for name, tt := range map[string]struct {
+		open        []*viewsv1.FiefReservation
+		unconnected bool
+		wants, not  []string
+	}{
+		"an agent's order":                      {open: []*viewsv1.FiefReservation{agentsOrder}, wants: []string{agents}, not: []string{owners, byHand}},
+		"the owner's sale":                      {open: []*viewsv1.FiefReservation{sale}, wants: []string{owners}, not: []string{agents, byHand}},
+		"both":                                  {open: []*viewsv1.FiefReservation{agentsOrder, sale}, wants: []string{agents, owners}, not: []string{byHand}},
+		"neither":                               {not: []string{agents, owners, byHand}},
+		"an agent's order without a connection": {open: []*viewsv1.FiefReservation{agentsOrder}, unconnected: true, wants: []string{byHand}, not: []string{agents, owners}},
+		"the owner's sale without a connection": {open: []*viewsv1.FiefReservation{sale}, unconnected: true, wants: []string{owners}, not: []string{agents, byHand}},
+	} {
+		h := changesHarness(t)
+		fief := h.changes.fiefOf(activeFiefID)
+		fief.Reservations, fief.Connected = tt.open, !tt.unconnected
+		rec := h.ownersPage(t, endActive)
+		wantStatus(t, rec, http.StatusOK)
+		wantSaid(t, rec, append(tt.wants, "Revoking sells nothing.")...)
+		for _, says := range tt.not {
+			if strings.Contains(html.UnescapeString(rec.Body.String()), says) {
+				t.Errorf("%s: the page says %q", name, says)
+			}
+		}
+	}
+}
+
 // signRevocation begins and finishes a revocation as the page's script does.
 func (h *harness) signRevocation(t *testing.T) *httptest.ResponseRecorder {
 	t.Helper()
@@ -482,7 +518,7 @@ func TestAFiefWithHoldingsIsRevokedWithThePasskey(t *testing.T) {
 	h := changesHarness(t)
 	rec := h.ownersPage(t, endActive)
 	wantStatus(t, rec, http.StatusOK)
-	wantSaid(t, rec, revokeButton, `data-action="`+endActive+`"`, "Its open orders are cancelled at the broker.", "Nothing is sold.", "It can't be undone. For the same thesis, propose a new fief.")
+	wantSaid(t, rec, revokeButton, `data-action="`+endActive+`"`, "The agent's open orders are cancelled at the broker.", "Revoking sells nothing. Once each order is done and booked, what the fief holds is yours, outside any fief.", "It can't be undone. For the same thesis, propose a new fief.")
 	wantNoBody(t, rec, "Close this fief")
 	if h.changes.last() != nil {
 		t.Error("opening the page asked for something")

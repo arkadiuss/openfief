@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e380aa98e92
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testasalesayswhenitends
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:57:30.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9edf69e0d56f

@@ -6,12 +6,12 @@ tags:
   - control-plane
   - decision:D-266
   - decision:D-271
-semantic_text: The owner's sale of a fief stores its sale intents, their reservations and the sale the owner signed in one transaction or stores nothing; what is signed is the percentage below the latest price and the units of each holding the owner was shown, and each limit is worked out from the latest price as the sale is made; a fief that no longer has just those units to sell is refused and nothing of it is sold, while the other fiefs of the same signature are sold; the same signature sells once for each fief, and again returns the sales it made; a holding whose price can't be told is returned for the owner to price and holds back no other; a sale is refused when its quotes are more than ten seconds old, when the fees can't be read or while the audit log takes no entry; a kill, the fief's mode and a missing reconciliation don't stop it.
+semantic_text: The owner's sale of a fief stores its sale intents, their reservations and the sale the owner signed in one transaction or stores nothing; what is signed is the percentage below the latest price and the units of each holding the owner was shown, and each limit is worked out from the latest price as the sale is made; a fief that no longer has just those units to sell is refused and nothing of it is sold, while the other fiefs of the same signature are sold; the same signature sells once for each fief, and again returns the sales it made; a holding whose price can't be told is returned for the owner to price and holds back no other; a sale is refused when its quotes are more than ten seconds old, when the fees can't be read or while the audit log takes no entry; a kill, the fief's mode and a missing reconciliation don't stop it; a sale whose trading session's close nobody can tell has no end, and the preview and the result say so; on an account that has no trading connection now it is refused and stores nothing, unless the core serves the orders the owner places by hand.
 rationale: 'The owner presses once and has to know what was sold: a second sale of the same units, or units they never saw, would be worse than a refusal.'
 origin:
   kind: agent
   ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
-  recorded_at: '2026-12-30T13:32:55.177Z'
+  recorded_at: '2026-12-31T10:55:23.178Z'
 semantic_inventory:
   - claim_key: CLAIM-29A9B528A166FE64
     claim_text: The owner's sale of a fief stores its sale intents, their reservations and the sale the owner signed in one transaction or stores nothing
@@ -76,9 +76,27 @@ semantic_inventory:
       end: 837
     subjects:
       - execution.owner_sale
+  - claim_key: CLAIM-B74DF20F5D3AAC70
+    claim_text: a sale whose trading session's close nobody can tell has no end, and the preview and the result say so
+    role: descriptive
+    status: missing
+    span:
+      start: 839
+      end: 941
+    subjects:
+      - execution.owner_sale
+  - claim_key: CLAIM-6EF446679158E559
+    claim_text: on an account that has no trading connection now it is refused and stores nothing, unless the core serves the orders the owner places by hand
+    role: exception
+    status: ontology_gap
+    span:
+      start: 943
+      end: 1084
+    subjects:
+      - execution.owner_sale
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 52ba4b2e34161850e08e2b91a9a04eafd3f9df07c6626a1f3b1e2971a7e9ab09
+semantic_source_hash: a3e2d877b50c8c69ed517e7adf085a7a8777352fdfad3a919fd7ff90b262fb7e
 logic_claims:
   - CLAIM-29A9B528A166FE64
   - CLAIM-340BE1B2369E0BB2
@@ -87,10 +105,12 @@ logic_claims:
   - CLAIM-C997ED02C5EF1881
   - CLAIM-6509CF1F074F6B41
   - CLAIM-380C95A35CCC82F8
+  - CLAIM-B74DF20F5D3AAC70
+  - CLAIM-6EF446679158E559
 id: REQ-execution-owner-sale
 type: req
 ---
-The owner's sale of a fief stores its sale intents, their reservations and the sale the owner signed in one transaction or stores nothing; what is signed is the percentage below the latest price and the units of each holding the owner was shown, and each limit is worked out from the latest price as the sale is made; a fief that no longer has just those units to sell is refused and nothing of it is sold, while the other fiefs of the same signature are sold; the same signature sells once for each fief, and again returns the sales it made; a holding whose price can't be told is returned for the owner to price and holds back no other; a sale is refused when its quotes are more than ten seconds old, when the fees can't be read or while the audit log takes no entry; a kill, the fief's mode and a missing reconciliation don't stop it.
+The owner's sale of a fief stores its sale intents, their reservations and the sale the owner signed in one transaction or stores nothing; what is signed is the percentage below the latest price and the units of each holding the owner was shown, and each limit is worked out from the latest price as the sale is made; a fief that no longer has just those units to sell is refused and nothing of it is sold, while the other fiefs of the same signature are sold; the same signature sells once for each fief, and again returns the sales it made; a holding whose price can't be told is returned for the owner to price and holds back no other; a sale is refused when its quotes are more than ten seconds old, when the fees can't be read or while the audit log takes no entry; a kill, the fief's mode and a missing reconciliation don't stop it; a sale whose trading session's close nobody can tell has no end, and the preview and the result say so; on an account that has no trading connection now it is refused and stores nothing, unless the core serves the orders the owner places by hand.
 
 ## Context
 

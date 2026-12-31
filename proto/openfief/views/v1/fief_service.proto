@@ -260,6 +260,10 @@ message FiefReservation {
   // What it holds of the lease: a buy's cost at its limit price with its fees,
   // and for a sale only the fee of selling.
   Money held = 6;
+  // Whether it is for a sale the owner ordered themselves (D-271), and not for an
+  // order of the fief's agent. A revocation leaves such a sale open. Only GetFief
+  // says so.
+  bool owners = 7;
 }
 
 // FiefKillScope is what a kill reaches (D-245).

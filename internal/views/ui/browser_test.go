@@ -38,6 +38,9 @@ const (
 	// take it away again ("off"), for the banner on the Audit log page
 	// (D-211).
 	browserAuditBehind = "/test/audit-behind"
+	// browserSale is where they set what there is to sell (browserSetUpSale), and open the page that
+	// sells it.
+	browserSale = "/test/sale"
 	// browserAdvanceClock is where they move the Turnstile UI's clock forward, by the
 	// minutes query parameter, so that the pass a visitor holds (D-208) can expire
 	// without the check waiting half an hour.
@@ -220,6 +223,9 @@ func TestServeForBrowser(t *testing.T) {
 		}
 		h.attention.setAuditBehind(n)
 		http.Redirect(w, r, "/settings/audit", http.StatusSeeOther)
+	})
+	mux.HandleFunc("GET "+browserSale, func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, browserSetUpSale(h.sales, r.URL.Query().Get("is")), http.StatusSeeOther)
 	})
 	srv := &http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: time.Second}
 	stop := 10 * time.Minute

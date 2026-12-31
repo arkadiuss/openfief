@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-384f54537b89
+  - type: executable_for
+    from: SYM-revokesale-cmd-core-gateway-cancelsale-test-testarevocationleavestheownerssaleopen
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-31T11:49:44.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba6e799009ca

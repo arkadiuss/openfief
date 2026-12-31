@@ -1924,3 +1924,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f17e5995b253
+  - type: verified_by
+    from: SCEN-ui-revoke-owners-sale
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T11:48:00.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-463286418bb7
+  - type: verified_by
+    from: SCEN-ui-revoke-owners-sale
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-31T11:48:00.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ec81f00f276
+  - type: verified_by
+    from: SCEN-ui-revoke-owners-sale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T11:48:00.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f035ab237ce8
+  - type: verified_by
+    from: SCEN-ui-revoke-owners-sale
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T11:48:00.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e75c2958ddc0

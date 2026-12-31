@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-151f365f5808
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T10:59:27.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f1a23a07994
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:59:27.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03692f52bdb7

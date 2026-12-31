@@ -135,6 +135,23 @@ func TestAFiefsAgentAndItsUpgrade(t *testing.T) {
 	}
 }
 
+// TestAReservationSaysWhoseOrderItIs tells the owner's own sale from an order of the fief's agent.
+func TestAReservationSaysWhoseOrderItIs(t *testing.T) {
+	t.Parallel()
+	m := money(t, "100", "PLN")
+	c := fiefClient(t, &fiefPorts{fiefs: []views.Fief{{
+		ID: "f", State: "suspended", Lease: m, Usage: views.FiefUsage{Reserved: m, Cost: m, ExitReserve: m, Shortfall: m, Total: m, Left: m},
+		Reservations: []views.FiefReservation{{ID: "sell-1", Sale: true, Limit: m, Held: m}, {ID: "sale-1", Sale: true, Owners: true, Limit: m, Held: m}},
+	}}}, &bytes.Buffer{})
+	got, err := c.GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: "owner", FiefId: "f"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r := got.Msg.GetFief().GetReservations(); len(r) != 2 || r[0].GetOwners() || !r[1].GetOwners() {
+		t.Errorf("the reservations are %v, want just the second to be the owner's", r)
+	}
+}
+
 func TestWhatAFiefCallThatFailsSays(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {

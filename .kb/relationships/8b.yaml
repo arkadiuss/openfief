@@ -1861,3 +1861,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90d82684058d
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-browsersetupsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:57:17.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76177c4a1b09

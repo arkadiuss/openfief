@@ -414593,3 +414593,426 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-history-played
+  - id: SYM-ownsale-cmd-core-manualmode-test-ledgerfixture-withoutmanualorders
+    title: ledgerFixture.withoutManualOrders
+    status: active
+    sourceFile: cmd/core/manualmode_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:55:32.442Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-manual-not-served
+      - type: executable_for
+        target: TEST-core-owner-sales
+  - id: SYM-ownsale-cmd-core-sales-test-testwhyasaleisnotcancelled
+    title: TestWhyASaleIsNotCancelled
+    status: active
+    sourceFile: cmd/core/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:55:42.874Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-sales
+  - id: SYM-ownsale-cmd-core-sales-test-testasaleonanaccountthatlostitsconnection
+    title: TestASaleOnAnAccountThatLostItsConnection
+    status: active
+    sourceFile: cmd/core/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:55:53.577Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-sales
+  - id: SYM-ownsale-cmd-core-sales-test-testasalewhoseclosenobodycantell
+    title: TestASaleWhoseCloseNobodyCanTell
+    status: active
+    sourceFile: cmd/core/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:56:04.698Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-sales
+  - id: SYM-ownsale-cmd-core-sales-cancelrefused
+    title: cancelRefused
+    status: active
+    sourceFile: cmd/core/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:56:15.441Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-execution-app-selling-saleholding
+    title: SaleHolding
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:56:25.715Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-ownsale-execution-app-selling-sold-add
+    title: Sold.add
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:56:36.103Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: covered_by
+        target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-ownsale-execution-app-selling-budgetledger-salecloses
+    title: BudgetLedger.saleCloses
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:56:46.910Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: covered_by
+        target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-ownsale-execution-app-selling-budgetledger-saleconnection
+    title: BudgetLedger.saleConnection
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:56:57.552Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: covered_by
+        target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-ownsale-views-ui-sales-fakes-test-browsersetupsale
+    title: browserSetUpSale
+    status: active
+    sourceFile: internal/views/ui/sales_fakes_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:57:09.415Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-test-testasalesayswhenitends
+    title: TestASaleSaysWhenItEnds
+    status: active
+    sourceFile: internal/views/ui/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:57:22.022Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-test-testtheownerplacestheordersofasalebyhand
+    title: TestTheOwnerPlacesTheOrdersOfASaleByHand
+    status: active
+    sourceFile: internal/views/ui/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:57:38.424Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-soldfief-endwords
+    title: soldFief.endWords
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:57:55.081Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-selldata-count
+    title: sellData.Count
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:58:10.614Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-selldata-toomany
+    title: sellData.TooMany
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:58:28.233Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-selldata-together
+    title: sellData.Together
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:58:46.959Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-selldata-closing
+    title: sellData.Closing
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:59:03.858Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-selldata-unclosing
+    title: sellData.Unclosing
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:59:18.758Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-getmaxholdings
+    title: PreviewSaleResponse.GetMaxHoldings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/sale_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:59:34.303Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-sale-service
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getbyhand
+    title: SaleFief.GetByHand
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/sale_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T10:59:51.480Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-sale-service
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getcloseunknown
+    title: SaleHolding.GetCloseUnknown
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/sale_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T11:00:08.205Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-sale-service
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-soldfief-getopenended
+    title: SoldFief.GetOpenEnded
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/sale_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T11:00:26.686Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-sale-service
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-revokesale-views-ui-fiefending-enddata-agentsorder
+    title: endData.AgentsOrder
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:06.131Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-views-ui-fiefending-enddata-ownsale
+    title: endData.OwnSale
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:19.581Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-views-ui-fiefending-enddata-reserved
+    title: endData.reserved
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:33.198Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-cmd-core-fiefpages-fiefpages-withownsales
+    title: fiefPages.withOwnSales
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:44.780Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-cancel-sale
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getowners
+    title: FiefReservation.GetOwners
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:56.827Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: covered_by
+        target: TEST-views-fief-service
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-views-ui-fiefchanges-test-testrevokingleavestheownerssaleopen
+    title: TestRevokingLeavesTheOwnersSaleOpen
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:10.494Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-revokesale-views-ui-sales-test-testarevokedfiefssaleiscancelledonitspage
+    title: TestARevokedFiefsSaleIsCancelledOnItsPage
+    status: active
+    sourceFile: internal/views/ui/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:23.159Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-sales
+  - id: SYM-revokesale-cmd-core-gateway-cancelsale-test-testarevocationleavestheownerssaleopen
+    title: TestARevocationLeavesTheOwnersSaleOpen
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:36.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale
+  - id: SYM-revokesale-views-connectapi-fiefs-test-testareservationsayswhoseorderitis
+    title: TestAReservationSaysWhoseOrderItIs
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:49.636Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service

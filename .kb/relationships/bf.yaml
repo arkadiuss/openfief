@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2d7b880eca1
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-saleholding
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-31T10:56:31.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eecac732192
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-saleholding
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T10:56:31.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c8a8202fe8
