@@ -346605,17 +346605,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-sale
-  - id: SYM-m1-cmd-core-fiefsale-test-saleof
-    title: saleOf
-    status: active
-    sourceFile: cmd/core/fiefsale_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
-      recorded_at: 2026-12-25T07:04:42.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-sale
   - id: SYM-m1-cmd-core-fiefsale-test-testsaleleaveswhathasnopricetotheowner
     title: TestSaleLeavesWhatHasNoPriceToTheOwner
     status: active
@@ -346662,17 +346651,6 @@ symbols:
         target: TEST-core-fief-sale
   - id: SYM-m1-cmd-core-fiefsale-test-testsalewithoutaconnectionawaitstheowner
     title: TestSaleWithoutAConnectionAwaitsTheOwner
-    status: active
-    sourceFile: cmd/core/fiefsale_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
-      recorded_at: 2026-12-25T07:04:42.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-sale
-  - id: SYM-m1-cmd-core-fiefsale-test-testoneapprovalsellsonce
-    title: TestOneApprovalSellsOnce
     status: active
     sourceFile: cmd/core/fiefsale_test.go
     origin:
