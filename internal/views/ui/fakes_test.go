@@ -566,6 +566,10 @@ type fakeRead struct {
 	// missing are the inputs the account's holdings lack after the day it
 	// is valued through.
 	missing []*viewsv1.MissingInput
+	// unbound leaves the account without a connector.
+	unbound bool
+	// empty has the account hold nothing and be never valued.
+	empty bool
 	// settled is the day the account is valued through with no revaluation to
 	// come; empty is 2026-03-31 with one pending.
 	settled string
@@ -867,7 +871,11 @@ func (f *fakeRead) ListTransactions(_ context.Context, r *connect.Request[viewsv
 	}
 	f.mu.Lock()
 	f.pageTokens = append(f.pageTokens, r.Msg.GetPageToken())
+	empty := f.empty
 	f.mu.Unlock()
+	if empty {
+		return connect.NewResponse(&viewsv1.ListTransactionsResponse{}), nil
+	}
 	resp := &viewsv1.ListTransactionsResponse{Transactions: []*viewsv1.Transaction{{
 		Source: "synthetic", ExternalId: "t1", Kind: viewsv1.TransactionKind_TRANSACTION_KIND_DEPOSIT, Date: "2026-01-02",
 		Description: "Synthetic deposit",
@@ -963,6 +971,9 @@ func (f *fakeRead) check(h http.Header) error {
 }
 
 func (f *fakeRead) status() *viewsv1.ValuationStatus {
+	if f.empty {
+		return &viewsv1.ValuationStatus{AccountId: accountID}
+	}
 	if f.settled != "" {
 		return &viewsv1.ValuationStatus{AccountId: accountID, ValuedThrough: f.settled, MissingInputs: f.missing}
 	}

@@ -89,6 +89,11 @@ type accountData struct {
 	// NextSync is when the next of their syncs is due, empty when it isn't known
 	// or can't be relied on.
 	NextSync string
+	// Syncs are the sync statuses of every instance, empty without a bound one.
+	Syncs []*viewsv1.SyncStatus
+	// Empty is how the account's data arrives while it has none (D-314); nil
+	// once it has any.
+	Empty *accountFeed
 	// Total is the account's gross, net and liquidation values with cash
 	// on Date (D-77, D-106); nil when nothing is valued.
 	Total *viewsv1.DateTotal
@@ -282,6 +287,9 @@ func (s *server) accountView(r *http.Request, sess session, form accountForm) (*
 	if formErr := s.ownerForms(r, sess, data, &form); formErr != nil {
 		return nil, &readError{Method: "ListStatementAccounts", Err: formErr}
 	}
+	if emptyErr := s.emptyFeed(r, sess, data); emptyErr != nil {
+		return nil, &readError{Method: "ListTransactions", Err: emptyErr}
+	}
 	if method, tabErr := s.accountTab(r, sess, data); tabErr != nil {
 		return nil, &readError{Method: method, Err: tabErr}
 	}
@@ -320,7 +328,8 @@ func (s *server) accountHead(r *http.Request, sess session, data *accountData) (
 	if err != nil {
 		return "ListSyncStatuses", fmt.Errorf("ListSyncStatuses: %w", err)
 	}
-	data.Sync, data.NextSync = syncPill(data.Instances, syncs.Msg.GetStatuses()), nextSync(data.Instances, syncs.Msg.GetStatuses(), s.now())
+	data.Syncs = syncs.Msg.GetStatuses()
+	data.Sync, data.NextSync = syncPill(data.Instances, data.Syncs), nextSync(data.Instances, data.Syncs, s.now())
 	return "", nil
 }
 

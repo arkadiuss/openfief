@@ -228,6 +228,8 @@ details.change[open] { padding: var(--space-3); background: var(--sunken); borde
 .state-line p { margin: 0; max-width: none; }
 .state-line p + p { margin-top: var(--space-1); }
 @media (max-width: 719px) { .state-line { flex-direction: column; gap: var(--space-2); } }
+.state .actions { margin-top: var(--space-3); }
+.state .pill { margin-bottom: var(--space-2); }
 .state-line.state-setup { background: var(--warn-soft); color: var(--warn-text); border-left-color: var(--highlight); }
 
 /* Kasztan: at most once per screen, on a light ground the poses are drawn for */

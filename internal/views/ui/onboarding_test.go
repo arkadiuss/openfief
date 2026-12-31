@@ -198,6 +198,11 @@ func (f *fakeRead) ListConnectorBindings(_ context.Context, r *connect.Request[v
 	if err := f.check(r.Header()); err != nil {
 		return nil, err
 	}
+	var unbound bool
+	f.locked(func() { unbound = f.unbound })
+	if unbound {
+		return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{}), nil
+	}
 	return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{Bindings: []*viewsv1.ConnectorBinding{
 		{ConnectorInstance: "ibkr-main", AccountId: accountID},
 	}}), nil

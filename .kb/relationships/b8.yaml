@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1af3780a524
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-server-emptyfeed
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:59:24.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d6c53ada908
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-server-emptyfeed
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T15:59:24.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f86ffcdea3b

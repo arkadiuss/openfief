@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-277c7c962450
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-feedof
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:59:14.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6164d581774f
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-feedof
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T15:59:14.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-745d57c4469d

@@ -106,10 +106,15 @@ An account gets its data in one of three ways, and the pages on the way say the 
 
 | Its data arrives | Title | Text | Next step |
 |---|---|---|---|
-| By hand, bond lots | *No bonds entered yet.* | *This account's lots are entered by hand: OpenFief has no connection to the bond registry. Each lot takes three fields, and you can enter them in any order.* | *Add your first lot* |
+| By hand, bond lots | *No bonds entered yet.* | *OpenFief has no connection to the bond registry. Paste the table from the bond service, or enter your lots one by one.* | *Add your bonds* |
 | By statement files | *No statement uploaded yet.* | *This account's data comes from files you export at your broker. The first one seeds the account; later ones add what came after.* | *Upload a statement* |
 | By sync, before the first one | *Nothing has arrived yet.*, pill *Waiting for the first sync* | *{connector} fills this account by itself. Its first sync is due at {time}. Nothing to do, or start it now.* | *Sync now* |
+| By sync, its time not known | as above | *{connector} fills this account by itself. Its first sync hasn't run yet. You can start it now.* | *Sync now* |
+| By sync, running | *Nothing has arrived yet.*, pill *Syncing* | *{connector} is syncing now. What it brings shows here: look again in a moment.* | none |
+| By sync, failing | *Nothing has arrived yet.*, pill *Sync failing* | *{connector} fills this account by itself, but its last sync failed. OpenFief tries again by itself. You can also start it now.* | *Sync now* |
+| By sync, which brought nothing here | *Nothing has arrived yet.* | *{connector} fills this account by itself. Its last sync, on {time}, brought nothing for this account. Check on the Accounts page which account at your broker is booked here, or sync again.* | *Sync now* |
 | No connector | *Nothing brings data into this account.*, pill *Not set up* | *No connector is connected to it, so it stays empty.* | *Connect a connector*; *Enter a cash balance instead* |
+| Any, for a viewer | *No data yet.* | *Nothing has been booked in this account. Its holdings and value show here once the owner brings its data in.* | none |
 
 - **The entry action sits in the account's head**, beside *Enter cash balance*: *Add bond lot* or *Upload statement*, whichever the account takes.
 - **Lots in a row.** After a lot is added the form stays open as *Add the next lot* and keeps the purchase date; its buttons are *Add and enter another* and *Add and finish*. The notice reads *Added {series}: {n} bonds bought on {day}. It is being valued now, which usually takes under a minute.* The new row carries a pill *Being valued* and *within a minute* in place of its value. A lot whose value waits for an index reading carries *Waits for a reading* and *after the next sync* instead, and under the table *{series} needs {the inflation reading for {month} or the reference rate for {month}} to be valued. The connector brings it with its next sync, by {time}. Nothing to do.* The time and *Nothing to do.* show only while the next sync is known and the connector isn't failing. When the connector has loaded its history and still lacks the reading, no sync is promised: *OpenFief values it once the reading is in.*
