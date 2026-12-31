@@ -22,12 +22,13 @@ import (
 func (s *Store) HeldTransactions(ctx context.Context, fief fiefs.ID) ([]app.HeldTransaction, error) {
 	return listed(ctx, s, "the transactions held for the fief", `
 		SELECT t.intent_id, t.trade_id, t.says FROM (
-			SELECT DISTINCT ON (h.intent_id, h.trade_id) h.account_id, h.intent_id, h.trade_id, h.says
+			SELECT DISTINCT ON (h.intent_id, h.trade_id) h.account_id, h.intent_id, h.trade_id, h.says, h.told_at
 			FROM execution.hand_told h JOIN execution.intent i USING (intent_id)
 			WHERE i.fief_id = $1 AND h.kind = 'by_hand.held' ORDER BY h.intent_id, h.trade_id, h.seq DESC) t
 		WHERE t.says <> '' AND NOT EXISTS (
 			SELECT FROM execution.hand_answer a
-			WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = t.intent_id AND (NOT a.lost OR t.says IN ('lost', 'merged')))
+			WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = t.intent_id
+				AND (NOT a.lost OR (t.says IN ('lost', 'merged') AND (a.is_the_order OR a.answered_at >= t.told_at))))
 		ORDER BY t.intent_id, t.trade_id`, func(row pgx.CollectableRow) (app.HeldTransaction, error) {
 		var h app.HeldTransaction
 		err := row.Scan(&h.Intent, &h.Trade, &h.Why)

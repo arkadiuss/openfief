@@ -1700,13 +1700,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d674853029d8
-  - type: implements
-    from: SYM-m1-fiefs-fill-budget-sell
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:05:03.583Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-443fdae89a2a
   - type: covered_by
     from: SYM-approval-fiefs-app-agentupgrades-agentimages
     to: TEST-core-fief-agent-upgrades
@@ -1868,3 +1861,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c013099e181
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:57:29.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4173490c414c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:57:29.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c66c9652b3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:13:05.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58bb800ed3d9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:13:06.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbea6a39bf53
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:36:03.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80edb49e0728
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:36:03.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b31622b7e1b0
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testwhatafiefneedsfirstissaid
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:05:19.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ad5cc2d3673
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentsince
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T15:06:37.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fd794c54a27
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentsince
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T15:06:37.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7890c92651ae
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:48:22.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fac7fb7f24e
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-testwhatasalethatisrefusedsays
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:44:54.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b59c1907533f

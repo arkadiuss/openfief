@@ -1651,3 +1651,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ad081878910
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefproposing-test-testproposingasksorproposesnothing
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:12:39.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f3b81dc8ec7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:25:44.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15dc00fc22c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:25:44.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c6dfd7f2984
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getholdings
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:39:27.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47938b81a36f
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getholdings
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:39:27.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7122779ad40

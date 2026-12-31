@@ -268,8 +268,8 @@ func (fakeTerms) TaxWrapper(_ context.Context, account ledger.AccountID) (jurisd
 	return "", false, nil
 }
 
-func (fakeTerms) FeeRule(context.Context, ledger.AccountID) (jurisdiction.FeeRule, error) {
-	return jurisdiction.FeeRule{Rate: kernel.NewDecimal(29, -4)}, nil
+func (fakeTerms) FeeRule(context.Context, ledger.AccountID) (jurisdiction.FeeRule, bool, error) {
+	return jurisdiction.FeeRule{Rate: kernel.NewDecimal(29, -4)}, true, nil
 }
 
 func (fakeTerms) ValueSettings(context.Context) (jurisdiction.Settings, error) {

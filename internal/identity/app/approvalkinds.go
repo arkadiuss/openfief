@@ -30,6 +30,9 @@ var (
 	// it may (ApprovalRules.MaxPending), or for a subject that had as many in the
 	// last hour as it may (ApprovalRules.MaxPerHour).
 	ErrTooManyApprovals = errors.New("too many approval requests")
+	// ErrAskedTooOften is the ErrTooManyApprovals of a subject that had as many in the
+	// last hour as it may: only time helps.
+	ErrAskedTooOften = fmt.Errorf("%w for one subject within an hour", ErrTooManyApprovals)
 	// ErrKindWithoutTaker reports a kind whose rules are to be checked again as
 	// the owner approves, without the part that does it.
 	ErrKindWithoutTaker = errors.New("a kind of approval that is checked again as the owner approves has no taker")

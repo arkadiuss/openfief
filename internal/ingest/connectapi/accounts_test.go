@@ -155,8 +155,9 @@ func (m *memTerms) TaxWrapper(_ context.Context, account ledger.AccountID) (juri
 	return w, ok, nil
 }
 
-func (m *memTerms) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error) {
-	return m.fees[account], nil
+func (m *memTerms) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error) {
+	rule, set := m.fees[account]
+	return rule, set, nil
 }
 
 func (m *memTerms) RecordAccountForm(_ context.Context, account ledger.AccountID, _ jurisdiction.Wrapper, form jurisdiction.AccountForm) error {
@@ -229,7 +230,7 @@ func TestAccountServiceRoundTrip(t *testing.T) {
 	}))
 	want := &ingestv1.Account{
 		Id: "ibkr-main", Institution: "ibkr", Name: "IBKR main", Sleeve: "satellite", TaxWrapper: "taxable",
-		FeeRule: &ingestv1.FeeRule{Rate: "0", Minimum: "0", ConversionRate: "0"}, BondPayout: ingestv1.BondPayout_BOND_PAYOUT_CASH,
+		BondPayout:         ingestv1.BondPayout_BOND_PAYOUT_CASH,
 		OpenedOnSeedingDay: true,
 	}
 	if err != nil || !gocmp.Equal(want, created.Msg.GetAccount(), protocmp.Transform()) {
@@ -263,6 +264,26 @@ func TestAccountServiceRoundTrip(t *testing.T) {
 	}
 	if diff := gocmp.Diff([]string{"ibkr-main>ibkr-main", "bonds-main>acc-bonds"}, links.bound); diff != "" || links.brokers[0].Account != "ibkr-main" {
 		t.Errorf("bindings (-want +got):\n%s\nU0000001 mapped to %q", diff, links.brokers[0].Account)
+	}
+}
+
+// TestAccountServiceZeroFeeRule sets a rule that charges nothing, which isn't one that was never
+// set (D-291): an account created without one has none, and keeps the rule it is given.
+func TestAccountServiceZeroFeeRule(t *testing.T) {
+	t.Parallel()
+	reg, links := fixture()
+	c := newAccountsClient(t, reg, links, viewCaller)
+	zero := &ingestv1.FeeRule{Rate: "0", Minimum: "0", ConversionRate: "0"}
+	for _, step := range []struct {
+		what      string
+		set, want *ingestv1.FeeRule
+	}{{"never set", nil, nil}, {"set to nothing", zero, zero}, {"kept", nil, zero}} {
+		got, err := c.UpdateAccount(t.Context(), connect.NewRequest(&ingestv1.UpdateAccountRequest{
+			Origin: local, SessionToken: ownerSession, AccountId: bondsAccount, Name: "Bonds", Sleeve: "bonds", FeeRule: step.set,
+		}))
+		if err != nil || !gocmp.Equal(step.want, got.Msg.GetAccount().GetFeeRule(), protocmp.Transform()) {
+			t.Errorf("%s: %v, %v; want %v", step.what, got, err, step.want)
+		}
 	}
 }
 

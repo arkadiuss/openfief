@@ -1847,3 +1847,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d641813f1e7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:42:00.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd37a9acb629
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:42:00.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f37caa037c0a
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-beginfiefrevocation
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:43:28.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7551e4d7bc55
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-did
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:44:45.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5ceca6b5513
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-saleserviceclient-interface
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:39:50.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-151177f14f54
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-saleserviceclient-interface
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:39:50.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12b7d8f1da59

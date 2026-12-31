@@ -111,8 +111,9 @@ func (m *memTerms) TaxWrapper(_ context.Context, account ledger.AccountID) (juri
 	return w, ok, nil
 }
 
-func (m *memTerms) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, error) {
-	return m.fees[account], nil
+func (m *memTerms) FeeRule(_ context.Context, account ledger.AccountID) (jurisdiction.FeeRule, bool, error) {
+	rule, set := m.fees[account]
+	return rule, set, nil
 }
 
 func (m *memTerms) RecordAccountForm(_ context.Context, account ledger.AccountID, _ jurisdiction.Wrapper, form jurisdiction.AccountForm) error {
@@ -292,18 +293,13 @@ func brokerFee() *jurisdiction.FeeRule {
 	return &jurisdiction.FeeRule{Rate: kernel.NewDecimal(29, -4), Minimum: kernel.NewMoney(kernel.NewDecimal(14, 0), c)}
 }
 
-// entry returns acc in sleeve with wrapper and fee, the zero rule when fee
-// is nil.
+// entry returns acc in sleeve with wrapper and fee, nil for a rule that isn't set.
 func entry(acc ledger.Account, sleeve portfolio.SleeveID, wrapper jurisdiction.Wrapper, fee *jurisdiction.FeeRule) app.AccountEntry {
-	e := app.AccountEntry{Account: acc, Sleeve: sleeve, Wrapper: wrapper}
-	if fee != nil {
-		e.Fee = *fee
-	}
-	return e
+	return app.AccountEntry{Account: acc, Sleeve: sleeve, Wrapper: wrapper, Fee: fee}
 }
 
 // checkTerms fails t unless want's wrapper is recorded for its account,
-// and its fee rule when it is not the zero rule; nothing for no account.
+// and its fee rule when it has one; nothing for no account.
 func checkTerms(t *testing.T, a *app.Accounts, want *app.AccountEntry) {
 	t.Helper()
 	terms, ok := a.Terms.(*memTerms)
@@ -313,7 +309,11 @@ func checkTerms(t *testing.T, a *app.Accounts, want *app.AccountEntry) {
 	if diff := cmp.Diff(want.Wrapper, terms.wrappers[want.ID]); diff != "" {
 		t.Errorf("recorded wrapper (-want +got):\n%s", diff)
 	}
-	if diff := cmp.Diff(want.Fee, terms.fees[want.ID]); diff != "" {
+	var fee *jurisdiction.FeeRule
+	if rule, set := terms.fees[want.ID]; set {
+		fee = &rule
+	}
+	if diff := cmp.Diff(want.Fee, fee); diff != "" {
 		t.Errorf("recorded fee rule (-want +got):\n%s", diff)
 	}
 }

@@ -1679,3 +1679,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5644696657af
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-ceremony
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:15:55.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd32bd5e1a74
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-ceremony
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:15:55.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b5b2f48664
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:50:49.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edf0a6d5be18
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:50:49.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-708454459a1b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:19:24.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72d2ef1139eb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:19:24.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb964a986528
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-modeoptions
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:19:54.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e1ff53e4715
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-modeoptions
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:19:54.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c7ca1f3688b
+  - type: executable_for
+    from: SYM-feerule-fiefs-orderfee-test-testafeepasttheownersrulesuspendsnothing
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:06:49.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-185310c22c43
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-modeoffer
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T18:13:50.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58af05d1d3f8
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-modeoffer
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T18:13:50.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3fdb2bcf77c

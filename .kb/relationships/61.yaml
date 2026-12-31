@@ -1777,3 +1777,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a0b04023fbb
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changesettings
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:08:32.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-119c4639def7
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changesettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:08:32.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed7763c3e80c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:47:29.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-364269340209
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:47:29.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c410e2640b2c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:07:07.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad2d38aedc4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:07:08.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cefd5c73658b
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefattention-fiefattention-oddfees
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2026-12-30T10:59:11.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d03dcfc87920
+  - type: covered_by
+    from: SYM-feerule-cmd-core-fiefattention-fiefattention-oddfees
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T10:59:11.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-621948abfe20
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-money
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:25.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-957da1a9aff0

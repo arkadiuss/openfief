@@ -119,10 +119,10 @@ func TestAFiefsAgentAndItsUpgrade(t *testing.T) {
 	since, m := time.Date(2026, time.March, 2, 9, 0, 0, 0, time.UTC), money(t, "100", "PLN")
 	c := fiefClient(t, &fiefPorts{fiefs: []views.Fief{{
 		ID: "f", State: "active", Lease: m, Usage: views.FiefUsage{Reserved: m, Cost: m, ExitReserve: m, Shortfall: m, Total: m, Left: m},
-		AgentImage: "agent:2", AgentImageSince: since,
+		AgentImage: "agent:2", AgentImageSince: since, AgentInstalled: new(bool),
 	}}}, &bytes.Buffer{})
 	f, err := c.GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: "owner", FiefId: "f"}))
-	if err != nil || f.Msg.GetFief().GetAgentImage() != "agent:2" || !f.Msg.GetFief().GetAgentImageSince().AsTime().Equal(since) {
+	if err != nil || f.Msg.GetFief().GetAgentImage() != "agent:2" || !f.Msg.GetFief().GetAgentImageSince().AsTime().Equal(since) || f.Msg.GetFief().AgentInstalled == nil || f.Msg.GetFief().GetAgentInstalled() {
 		t.Errorf("the fief: %v, %v", f, err)
 	}
 	h, err := c.ListFiefHistory(t.Context(), connect.NewRequest(&viewsv1.ListFiefHistoryRequest{SessionToken: "owner", FiefId: "f"}))

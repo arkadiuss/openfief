@@ -1672,13 +1672,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c5df854a4d7
-  - type: implements
-    from: SYM-m1-fiefs-fief-fief-book
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:03:41.492Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1c8067b562cc
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getdated
     to: TEST-views-fief-waiting
@@ -1833,3 +1826,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3edd1eaa38b
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-lowermode
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:17.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee2e90ee2267
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-lowermode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:17.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d54e002c6a3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:31:05.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-429aa3719368
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:31:05.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c59631ecbc6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-closefief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:40:45.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4443686e7d19
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-closefief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:40:45.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca3928cd2f72
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-rate
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:18:39.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b10a25cf3047
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-rate
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:18:39.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b4e016e27b7
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-book
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:46:03.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e9c01ee047f

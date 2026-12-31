@@ -1980,3 +1980,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d96e68bedaeb
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-owners
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:16:08.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af9d670c52e
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-owners
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:16:08.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-496deceee0c5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:43:32.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d271185e243
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:43:32.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e399287c90b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform-withsettingsof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:16:03.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c73e3ddaceab
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform-withsettingsof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:16:03.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-027dfe01fb42
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-salecalls
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:43:47.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42522c875eac
+  - type: constrains
+    from: REQ-execution-hand-regrouped
+    to: FACT-SUBJECT-EXECUTION-HAND-REGROUPED
+    created_at: 2026-12-30T17:16:30.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-365ee567728e
+  - type: specified_by
+    from: REQ-execution-hand-regrouped
+    to: SCEN-execution-hand-regrouped
+    created_at: 2026-12-30T17:16:30.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb936af64bf

@@ -17,7 +17,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
-	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -267,7 +266,7 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
-		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources)
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
 	var broker executionapp.Broker = f.brokers
 	if f.through != nil {
@@ -1012,6 +1011,6 @@ func TestReplicasBookEventsOnce(t *testing.T) {
 // sellAll has the owner sell what fief-1 holds.
 func (f *gatewayFixture) sellAll(t *testing.T) error {
 	t.Helper()
-	_, err := f.replica.ledger.SellAll(t.Context(), &executionapp.Sale{Fief: "fief-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0)})
+	_, err := f.replica.ledger.SellAll(t.Context(), "fief-1", f.signedSale(t, "fief-1"))
 	return err //nolint:wrapcheck // the test reads the error as it is
 }

@@ -210,7 +210,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	out.AgentId, out.SleeveId, out.SleeveName = f.Agent, f.Sleeve, f.SleeveName
 	out.AccountId, out.AccountName = string(f.Account), f.AccountName
 	out.Mode, out.Gains = pbMode(f.Mode), pbGains(f.Gains)
-	out.Lease, out.Ceiling, out.Usage = pbMoney(f.Lease), pbOptional(f.Ceiling), usage
+	out.Lease, out.Ceiling, out.Usage, out.ExitReserveLacks = pbMoney(f.Lease), pbOptional(f.Ceiling), usage, pbOptional(f.ExitLacks)
 	if f.DrawdownLimit != nil {
 		out.DrawdownLimitPercentOfPeak = f.DrawdownLimit.String()
 	}
@@ -218,7 +218,8 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 		out.Value = &viewsv1.FiefValue{Value: pbMoney(v.Value), Peak: pbMoney(v.Peak), FallPercentOfPeak: v.Fall.String()}
 	}
 	out.LatestValue, out.ValueUnknown, out.DisputedPrices = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued), pbDisputed(f.Disputed)
-	out.AgentImage, out.AgentImageSince = f.AgentImage, pbStamp(f.AgentImageSince)
+	out.AgentImage, out.AgentImageSince, out.AgentInstalled = f.AgentImage, pbStamp(f.AgentImageSince), f.AgentInstalled
+	out.Rules, out.RulesVersion, out.Connected = pbRules(f.Rules), pbCount(f.RulesVersion), f.Connected
 	out.Thesis = pbFiefThesis(&f.Thesis)
 	for i := range f.Holdings {
 		h := &f.Holdings[i]
@@ -269,6 +270,14 @@ func pbKill(k *views.FiefKill) *viewsv1.FiefKill {
 		scope = viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE
 	}
 	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At), Unfinished: k.Unfinished, Uncertain: k.Uncertain}
+}
+
+func pbFiefOrders(orders []views.FiefOrder) []*viewsv1.FiefOrder {
+	out := make([]*viewsv1.FiefOrder, 0, len(orders))
+	for i := range orders {
+		out = append(out, pbFiefOrder(&orders[i]))
+	}
+	return out
 }
 
 func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {

@@ -1,6 +1,7 @@
 package jurisdiction_test
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -115,6 +116,47 @@ func TestSaleCostProperties(t *testing.T) {
 		if foreign.Amount().Cmp(domestic.Amount()) < 0 {
 			t.Errorf("case %d: foreign sale %s costs less than domestic %s", i, foreign, domestic)
 		}
+	}
+}
+
+// TestFeeRuleOrderFee estimates the fee of an order under a rule (D-291): with the rule's own
+// minimum, and only where that is in the order's currency. The conversion counts for an
+// instrument in a foreign currency alone.
+func TestFeeRuleOrderFee(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		rate, min, minIn, conversion string
+		worth, in                    string
+		foreign                      bool
+		want                         string
+	}{
+		"a rate above the minimum":         {"0.0038", "5", "PLN", "0", "2000", "PLN", false, "7.60"},
+		"it isn't rounded":                 {"0.0029", "1", "PLN", "0", "1000.10", "PLN", false, "2.90029"},
+		"the minimum":                      {"0.0038", "5", "PLN", "0.001", "1000", "PLN", false, "5"},
+		"foreign, with its minimum in USD": {"0.0029", "1", "USD", "0.005", "100", "USD", true, "1.50"},
+		"nothing is charged":               {"0", "0", "", "0", "1000", "USD", true, "0"},
+		"a conversion alone":               {"0", "0", "", "0.005", "100", "USD", true, "0.50"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			r := jurisdiction.FeeRule{Rate: dec(t, tt.rate), ConversionRate: dec(t, tt.conversion)}
+			if tt.minIn != "" {
+				r.Minimum = money(t, tt.min, tt.minIn)
+			}
+			worth := money(t, tt.worth, tt.in)
+			got, err := r.OrderFee(worth, tt.foreign)
+			if err != nil || r.In(worth.Currency()) != nil {
+				t.Fatalf("OrderFee = %v, In = %v", err, r.In(worth.Currency()))
+			}
+			if diff := cmp.Diff(money(t, tt.want, tt.in), got); diff != "" {
+				t.Errorf("(-want +got):\n%s", diff)
+			}
+		})
+	}
+	other := jurisdiction.FeeRule{Rate: dec(t, "0.0029"), Minimum: money(t, "5", "PLN")}
+	worth := money(t, "100", "USD")
+	if _, err := other.OrderFee(worth, true); !errors.Is(err, jurisdiction.ErrFeeCurrency) || !errors.Is(other.In(worth.Currency()), jurisdiction.ErrFeeCurrency) {
+		t.Errorf("an order in USD by a rule with its minimum in PLN: %v, want ErrFeeCurrency", err)
 	}
 }
 

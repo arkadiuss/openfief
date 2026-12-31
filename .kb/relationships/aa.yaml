@@ -1791,3 +1791,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f1170a9c820
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-fiefapprovalworld-changes
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:01:27.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e85dde09a198
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:54:54.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53faae758118
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:54:54.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b73469aae7f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-under
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:29:59.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cc822c9c6cd
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-under
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:29:59.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fb9492ca425
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakesales-cancelsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:49:28.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd440cbc596d
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-getfiefs
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:52:32.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaf82de589b5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-getfiefs
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:52:33.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-368ed301fb34

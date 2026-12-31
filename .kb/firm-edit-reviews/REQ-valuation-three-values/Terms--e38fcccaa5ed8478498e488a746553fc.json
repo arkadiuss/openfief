@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-three-values",
+  "sourceFile": "internal/views/app/values.go",
+  "symbol": "Terms",
+  "verdict": "keeps",
+  "note": "The three values come from the same terms; FeeRule now also says whether a rule was set.",
+  "statementHash": "sha256:6fa83977e58274a9bf52df2ad29cef6bf3df15b9053cfd4263defed09b1d6b7d",
+  "codeHash": "sha256:773793e54eb922d7656f95177d60b58b9c30a4a7fa178e0d524f639f3cfa7f03",
+  "startLine": 19,
+  "endLine": 39,
+  "recordedAt": "2026-12-30T11:42:18.191Z"
+}

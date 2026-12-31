@@ -1840,3 +1840,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9f5490fca59
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-isagent
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:11:51.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-376fd169071b
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-isagent
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:11:51.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a4e2d52dddf
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-refusederror-error
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:15:15.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355004d893e0
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-refusederror-error
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:15:15.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ee5c7fe82e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:19.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a55e202abfbd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:19.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f56bfc8cc9a6
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-instruments
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:18:59.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0617ced88ab2
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-instruments
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:18:59.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01437e3d14e6
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:59:54.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3d4ce9739f4
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:59:54.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02a1567326a

@@ -97,23 +97,11 @@ func (f *fiefCash) SleeveAccounts(ctx context.Context, sleeve fiefsapp.SleeveID)
 // what the ledger has besides fills and what the booked ones changed. On another the owner
 // trades by hand and the ledger alone has the cash.
 func (f *fiefCash) AccountCash(ctx context.Context, account ledger.AccountID, c kernel.Currency) (kernel.Money, error) {
-	if !f.connections.has(account) {
-		traded, err := f.fills.Traded(ctx, account)
-		if err != nil {
-			return kernel.Money{}, fmt.Errorf("reading the booked fills: %w", err)
-		}
-		if traded.Fills > 0 {
-			return kernel.Money{}, errFillsUnconnected
-		}
-	}
-	has, fills, err := f.besides(ctx, account)
+	has, err := f.held(ctx, account)
 	if err != nil {
 		return kernel.Money{}, err
 	}
-	for i := range fills {
-		has.Add(&fills[i].Changed)
-	}
-	return kernel.NewMoney(has.Cash[c], c), nil
+	return kernel.NewMoney(has[c], c), nil
 }
 
 // SleeveCash returns the cash of the sleeve's accounts with what their fiefs spent on the
@@ -144,6 +132,27 @@ func (f *fiefCash) SleeveCash(ctx context.Context, sleeve fiefsapp.SleeveID, c k
 func (f *fiefCash) BesidesFills(ctx context.Context, account ledger.AccountID) (execution.Amounts, error) {
 	has, _, err := f.besides(ctx, account)
 	return has, err
+}
+
+// held returns the account's cash in every currency, as AccountCash has it.
+func (f *fiefCash) held(ctx context.Context, account ledger.AccountID) (map[kernel.Currency]kernel.Decimal, error) {
+	if !f.connections.has(account) {
+		traded, err := f.fills.Traded(ctx, account)
+		if err != nil {
+			return nil, fmt.Errorf("reading the booked fills: %w", err)
+		}
+		if traded.Fills > 0 {
+			return nil, errFillsUnconnected
+		}
+	}
+	has, fills, err := f.besides(ctx, account)
+	if err != nil {
+		return nil, err
+	}
+	for i := range fills {
+		has.Add(&fills[i].Changed)
+	}
+	return has.Cash, nil
 }
 
 // besides returns what the account's ledger has until today besides the booked fills, and

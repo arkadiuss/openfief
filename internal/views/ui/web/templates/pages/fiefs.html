@@ -1,7 +1,10 @@
 {{define "page-head"}}
 <div class="page-head">
   <div><h1>{{.Title}}</h1></div>
-  {{if and .Data.Kills.Served .Data.Fiefs}}<div class="actions"><a class="button" href="/fiefs/kill">Kill agents</a></div>{{end}}
+  {{if or .Data.Propose (and .Data.Kills.Served .Data.Fiefs)}}<div class="actions">
+    {{with .Data.Propose}}<a class="button primary" href="{{.}}">Propose a fief</a>{{end}}
+    {{if and .Data.Kills.Served .Data.Fiefs}}<a class="button" href="/fiefs/kill">Kill agents</a>{{end}}
+  </div>{{end}}
 </div>
 {{end}}
 {{define "content"}}

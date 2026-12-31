@@ -1658,3 +1658,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44fd8daafc81
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testproposingfromapage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:03:17.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20797222e4fe
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changerefusedas
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:27:54.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6d512a6e988
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fiefconnections-test-inzloty
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T11:00:03.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-149d1093cd24
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:55:43.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ccaed8533d9
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:55:43.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dccf874f9e8
+  - type: implements
+    from: SYM-regroup-execution-app-handbook-handbook-deniesall
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:24:17.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cd545d4917e
+  - type: covered_by
+    from: SYM-regroup-execution-app-handbook-handbook-deniesall
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:24:17.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d76dd01d13ea
+  - type: covered_by
+    from: SYM-regroup-execution-app-handbook-handbook-deniesall
+    to: TEST-core-hand-parts
+    created_at: 2026-12-30T17:24:17.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-034636f0290e

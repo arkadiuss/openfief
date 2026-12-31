@@ -25,9 +25,11 @@ const (
 	ruleAccount           = "account"
 	ruleAccountCash       = "account_cash"
 	ruleAccountConnection = "account_connection"
+	ruleFeeRule           = "fee_rule"
 	ruleAgentInstalled    = "agent_installed"
 
-	reasonBusy = "busy"
+	reasonBusy    = "busy"
+	reasonUnknown = "unknown"
 )
 
 // refused is a failure of a change with the rule it comes from.
@@ -46,8 +48,9 @@ func refusals() []refused {
 		{ErrSleeveBusy, Refusal{Rule: ruleSleeveCash, Reason: reasonBusy}},
 		{ErrAccountBusy, Refusal{Rule: ruleAccountCash, Reason: reasonBusy}},
 		{ErrFlowUnvalued, Refusal{Rule: ruleFiefValue, Reason: "unvalued"}},
-		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
-		{ErrAgentUnknown, Refusal{Rule: ruleAgentInstalled, Reason: "unknown"}},
+		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: reasonUnknown}},
+		{ErrFeeRuleUnknown, Refusal{Rule: ruleFeeRule, Reason: reasonUnknown}},
+		{ErrAgentUnknown, Refusal{Rule: ruleAgentInstalled, Reason: reasonUnknown}},
 		// The owner can clear it: they grant what the plugin asks for.
 		{ErrAgentNotRunning, Refusal{Rule: ruleAgentInstalled, Reason: "not_running"}},
 		// The owner can clear it: they decide on each intent that waits.
@@ -66,6 +69,7 @@ func refusals() []refused {
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
 		{ErrRulesChanged, Refusal{Rule: ruleChangedSince}},
+		{ErrSettingsChanged, Refusal{Rule: ruleChangedSince}},
 		{ErrNoRuleSet, Refusal{Rule: "rule_set"}},
 		{ErrRuleSetExpired, Refusal{Rule: "rule_set_expired"}},
 		{ErrTooManyRules, Refusal{Rule: "too_many_rules"}},
@@ -77,6 +81,9 @@ func refusals() []refused {
 		{fiefs.ErrAccountSleeve, Refusal{Rule: ruleAccount}},
 		{fiefs.ErrAccountFixed, Refusal{Rule: ruleAccount}},
 		{fiefs.ErrModeConnection, Refusal{Rule: ruleAccountConnection}},
+		{ErrManualNotServed, Refusal{Rule: "manual_mode"}},
+		{ErrNoFeeRule, Refusal{Rule: ruleFeeRule}},
+		{ErrFeeRuleCurrency, Refusal{Rule: "fee_rule_currency"}},
 		{fiefs.ErrAboveCeiling, Refusal{Rule: "lease_ceiling"}},
 		{fiefs.ErrNotAvailable, Refusal{Rule: "lease_usage"}},
 		{ErrFillKept, Refusal{Rule: "kept_fill"}},

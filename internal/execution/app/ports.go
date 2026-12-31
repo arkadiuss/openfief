@@ -56,6 +56,12 @@ var (
 	// because the ledger wasn't compared with the broker lately (D-248). Nothing
 	// is stored, and it may be sent again.
 	ErrUnavailable = errors.New("the intent can't be checked now")
+	// ErrOwnersFees reports that the fees of a fief come from the rule its owner set on the
+	// account, and that it can't be read or gives none (D-291). Sources.Fees fails with it.
+	ErrOwnersFees = errors.New("the owner's fee rule can't be used now")
+	// ErrFiefUnread reports that the fief itself can't be read, so nobody can say whose fees are its
+	// own. Sources.Fees fails with it.
+	ErrFiefUnread = errors.New("the fief can't be read now")
 	// ErrRateLimited reports an intent that wasn't taken because its agent sent as many as
 	// its rules allow, and an earlier one was rejected for that already (Attempts).
 	ErrRateLimited = errors.New("the agent sent as many intents as its rules allow")
@@ -353,6 +359,7 @@ type Requests interface {
 // Money is what the use cases ask about a fief's money of the fiefs' own
 // (fiefsapp.Fiefs).
 type Money interface {
+	FiefModes
 	// Valuation returns the fief's peak and value now, or fails with
 	// fiefsapp.ErrFlowUnvalued.
 	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
@@ -373,17 +380,23 @@ type Money interface {
 	// fief is leased to and is there now: with fiefsapp.ErrAgentReplaced or
 	// fiefsapp.ErrAgentNotInstalled, or with fiefsapp.ErrAgentUnknown while that can't be told.
 	SentBy(ctx context.Context, r *fiefsapp.Record, install string) error
-	// MayTrade fails with fiefsapp.ErrNotEvaluated unless the version that the fief's agent runs
-	// now may trade in mode, and with fiefsapp.ErrAgentUnknown while that can't be told.
-	MayTrade(ctx context.Context, r *fiefsapp.Record, mode fiefs.Mode) error
 	// AgentsOn fails with fiefsapp.ErrAgentsOff while agents are off, or while that can't be told
 	// (D-212). It makes no network call.
 	AgentsOn(ctx context.Context) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
-	// sleeve can't afford the top-up in it, if there is one (D-238). It fails as MayTrade does
-	// for the mode of next.
+	// sleeve can't afford the top-up in it, if there is one (D-238). It fails as ServesMode
+	// and MayTrade do for the mode of next.
 	CheckReapproval(ctx context.Context, was *fiefsapp.Record, next *fiefs.Fief, toppedUp bool) error
+}
+
+// FiefModes says which modes a fief may have beside what its account allows (D-269).
+type FiefModes interface {
+	// MayTrade fails with fiefsapp.ErrNotEvaluated unless the version that the fief's agent runs
+	// now may trade in mode, and with fiefsapp.ErrAgentUnknown while that can't be told.
+	MayTrade(ctx context.Context, r *fiefsapp.Record, mode fiefs.Mode) error
+	// ServesMode fails with fiefsapp.ErrManualNotServed for a mode this core doesn't serve.
+	ServesMode(mode fiefs.Mode) error
 }
 
 // Policy is what the owner set for a fief's rules (D-242): the parameters of
@@ -431,7 +444,10 @@ type Sources interface {
 	// earlier intent, and not from the owner's ledger, or an agent could find out by trying
 	// what the owner holds.
 	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
-	// Fees returns the fee schedule of the fief's broker.
+	// Fees returns the fee schedule of the fief's broker, or on an account without a trading
+	// connection the owner's own rule, which says so (fiefs.OwnersRule). It fails with
+	// ErrOwnersFees when it is that rule that can't be used, and with ErrFiefUnread when it can't
+	// read which account the fief is on.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
 	// ThesisVersions returns the numbers of the versions of its thesis that the fief follows or
 	// followed (D-301).

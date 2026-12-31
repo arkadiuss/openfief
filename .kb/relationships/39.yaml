@@ -1588,3 +1588,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6f957f8faa5
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-refusederror
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:14:59.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-685357e4d2cc
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-refusederror
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:14:59.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1838d831200c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:50:17.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50ac3592129f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:50:17.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a530729f9156
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefending-enddata
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:14:13.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ed5909c092d
+  - type: implements
+    from: SYM-m1-views-ui-fiefending-enddata
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:14:13.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16b38904d2b4
+  - type: supersedes
+    from: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+    created_at: 2026-12-30T11:42:53.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2de5bf85b3e
+  - type: specified_by
+    from: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    to: SCEN-fiefs-fee-breach-one-rule
+    created_at: 2026-12-30T11:42:53.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e76c174a893
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answer
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:27.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af4df1546d59
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answered
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:37.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba3f4e8fced3

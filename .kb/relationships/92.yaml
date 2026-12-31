@@ -1889,3 +1889,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-286f05879da9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-wantfree
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:19.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eca5429e1462
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:17:40.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ac00f52c401
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:17:40.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5674ea52c38
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-getapprovalid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:24:45.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c445a329eab
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-getapprovalid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:24:45.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d58c2291b4ad
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fiefconnections-test-rulebook-feerule
+    to: TEST-core-fief-fees-by-rule
+    created_at: 2026-12-30T10:59:47.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1dae1d7fd60
+  - type: implements
+    from: SYM-feerule-fiefs-fill-budget-feesalone
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2026-12-30T11:05:23.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be47d99c231
+  - type: covered_by
+    from: SYM-feerule-fiefs-fill-budget-feesalone
+    to: TEST-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:05:23.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d637da8f9ae
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-servesmanual
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T18:12:56.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c0ae84cabce
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-servesmanual
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T18:12:57.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df7501363e5e

@@ -123,16 +123,26 @@ func (r *SellAllRequest) reservationFor(in ledger.Instrument, before []Exit) Res
 	return ReservationID(id)
 }
 
-// canSellAll fails unless r carries the owner's approval and an ID, and the
-// fief is suspended, or revoked with its holdings not handed over.
+// canSellAll fails unless r carries the owner's approval, an ID and a percentage a sale takes, and
+// the fief can sell all (CanSellAll).
 func (f *Fief) canSellAll(r *SellAllRequest) error {
 	switch {
 	case r.Approval == "":
 		return fmt.Errorf("%w: a sell-all", ErrApprovalNeeded)
 	case r.ID == "":
 		return fmt.Errorf("%w: a sell-all needs an ID", ErrInvalidFief)
-	case (f.State != StateSuspended && f.State != StateRevoked) || !f.HandedOverAt.IsZero():
+	}
+	if err := f.CanSellAll(); err != nil {
+		return err
+	}
+	return CheckSalePercent(r.BelowPercent)
+}
+
+// CanSellAll fails with ErrNotActive unless the fief is suspended, or revoked with its holdings
+// not handed over.
+func (f *Fief) CanSellAll() error {
+	if (f.State != StateSuspended && f.State != StateRevoked) || !f.HandedOverAt.IsZero() {
 		return fmt.Errorf("%w: a sell-all is for a suspended or revoked fief, not %s", ErrNotActive, f.State)
 	}
-	return checkSalePercent(r.BelowPercent)
+	return nil
 }

@@ -47,8 +47,6 @@ type builtTrading struct {
 	model  *heldModel
 	agents *fakePlugins
 	owner  *signingOwner
-	// asking is what the owner's pages will call.
-	asking *fiefsapp.Asking
 	// cfg and changes are what it was built with.
 	cfg     *serveConfig
 	changes *outbox
@@ -80,7 +78,6 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	b.owner = ownerOf(t, pool, &cfg.Auth)
 	b.trading, _, err = buildTrading(t.Context(), pool, cfg, books, entries, b.access, time.Now, quiet())
 	noErr(t, "the trading", err)
-	b.asking = cfg.Trading.Approvals.fiefs.asking
 	b.switches(t, true)
 	return b
 }

@@ -189,6 +189,58 @@ func TestManualModeFromIntentToFill(t *testing.T) {
 	noErr(t, "handing over", err)
 }
 
+// TestManualModeWithEveryAnswer is the rest of the manual mode's scenario (D-233, criterion 9), on
+// one fief with an intent of each: a purchase in the import may be the first one's order, and the
+// owner says yes before they ever marked it; another may be the second's, and they say no, so it
+// stays their own trade; nobody places the second, which expires; and the third sells what the
+// first bought. The fief is active throughout, and ends with nothing held or reserved.
+func TestManualModeWithEveryAnswer(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	closes := f.at.Add(6 * time.Hour)
+	f.sources.market.Closes, f.sources.opens = closes, closes.Add(16*time.Hour)
+	asked := func(id string, trade fiefs.FillID, is bool) {
+		t.Helper()
+		m := execution.HandMatch{Intent: execution.IntentID(id), Trade: trade}
+		wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(m, execution.HeldWaiting)})
+		got, err := f.hand.Answer(t.Context(), m, execution.HeldWaiting, is, ownerSessionID)
+		noErr(t, "answering", err)
+		wantMatched(t, &got, &executionapp.Matched{})
+	}
+
+	f.submit(t, "fief-1", "yes", execution.SideBuy, 10)
+	f.bought(t, "7", 3, 10, "990")
+	asked("yes", trade(t, "7"), true)
+	f.want(t, "yes", "routed committed 10 at 99 fee 1")
+
+	f.submit(t, "fief-1", "no", execution.SideBuy, 5)
+	f.bought(t, "8", 3, 5, "500")
+	asked("no", trade(t, "8"), false)
+	f.want(t, "no", "awaiting_approval")
+	f.at = f.sources.opens
+	_, err := f.ledger.Expire(t.Context(), "no")
+	noErr(t, "the expiry", err)
+	f.want(t, "no", "released")
+	if got := f.usage(t, "fief-1"); got != "0 990 1 1" {
+		t.Errorf("with the first bought and the second expired, usage is %s, want what the first cost alone", got)
+	}
+
+	f.sources.market.Closes, f.sources.opens = closes.Add(24*time.Hour), closes.Add(40*time.Hour)
+	f.submit(t, "fief-1", "sale", execution.SideSell, 10)
+	_, err = f.hand.MarkPlaced(t.Context(), "sale", marchDay(t, 3), ownerSessionID)
+	noErr(t, "marking", err)
+	sold, err := ledger.NewSell(imported(t, "9", 4), f.in, quantity(10), zloty(t, "1010"), zloty(t, "1"))
+	noErr(t, "the sale", err)
+	f.imported(t, sold)
+	wantMatched(t, f.match(t), &executionapp.Matched{Fills: []execution.HandMatch{{Intent: "sale", Trade: trade(t, "9")}}})
+	f.want(t, "sale", "routed committed 10 at 101 fee 1")
+	wantMatched(t, f.match(t), &executionapp.Matched{})
+	if r := f.get(t, "fief-1"); r.Fief.State != fiefs.StateActive || len(r.Lots) != 0 || len(r.Fief.Budget.Reservations()) != 0 || len(r.Fief.Breaches) != 0 {
+		t.Errorf("the fief is %s with the lots %v, %d reservations and the breaches %v, want it active with none", r.Fief.State, r.Lots, len(r.Fief.Budget.Reservations()), r.Fief.Breaches)
+	}
+	f.told(t, "by_hand.not_the_order", 1)
+}
+
 // TestTransactionImportedBeforeTheMarking checks that the owner is shown the transaction their
 // marking confirms, and that it is the fill at once.
 func TestTransactionImportedBeforeTheMarking(t *testing.T) {

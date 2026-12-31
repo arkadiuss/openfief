@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-sale-fee-rule",
+  "sourceFile": "internal/jurisdiction/fee.go",
+  "symbol": "FeeRule.SaleCost",
+  "verdict": "keeps",
+  "note": "Read in full. The sum moved unchanged into FeeRule.charge; SaleCost still charges the percentage with its minimum plus the conversion percentage for a foreign currency, rounded half up as before. Zero and refused cases are the same.",
+  "statementHash": "sha256:c697ad1d6934945cf15e25a2db527946e4752278edbf075e4ebfc4d7899af547",
+  "codeHash": "sha256:6fa117cf5d1872e340c3ef18e8c29b426ff4035dd2c4fa87cadc062df207ea6b",
+  "startLine": 66,
+  "endLine": 76,
+  "recordedAt": "2026-12-30T17:03:34.342Z"
+}

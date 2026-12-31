@@ -127,7 +127,7 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 		"a revoked fief's holdings": {func(_ *fakeFiefs, f *viewsv1.Fief) {
 			f.State = viewsv1.FiefState_FIEF_STATE_REVOKED
 			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
-		}, "Sell them or hand them over"},
+		}, "What it holds is yours once"},
 		"a record nobody can read": {func(_ *fakeFiefs, f *viewsv1.Fief) { f.Unreadable = true }, "can't say all that waits for you"},
 		"a core that doesn't say it trades": {func(f *fakeFiefs, _ *viewsv1.Fief) {
 			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{}
@@ -165,8 +165,8 @@ func saysNothing(f *viewsv1.Fief, got *viewsv1.GetFiefWaitingResponse, orders *f
 }
 
 // TestNoAnswerButAnEmptyOneIsNothing sets each field of the core's answer in turn, whatever a later
-// core adds to it included: the page may say that nothing waits only for a connection and nothing
-// else.
+// core adds to it included: the page may say that nothing waits only for a connection and the owner's
+// own open sales.
 func TestNoAnswerButAnEmptyOneIsNothing(t *testing.T) {
 	t.Parallel()
 	active, none := &viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_ACTIVE, LatestValue: &viewsv1.FiefLatestValue{}}, &fiefList[fiefOrderRow]{}
@@ -179,7 +179,7 @@ func TestNoAnswerButAnEmptyOneIsNothing(t *testing.T) {
 	for i := range fields.Len() {
 		field, got := fields.Get(i), quietWaits()
 		switch m := got.ProtoReflect(); {
-		case field.Name() == "trading_connection":
+		case field.Name() == "trading_connection", field.Name() == "own_sales": // a sale the owner ordered waits for nobody
 			continue
 		case field.IsList():
 			m.Mutable(field).List().AppendMutable()

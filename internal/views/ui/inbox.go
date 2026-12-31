@@ -685,6 +685,9 @@ func itemLinks(it *viewsv1.AttentionItem) []inboxLink {
 			out = append(out, inboxLink{Href: page, Text: "Book the difference"})
 		}
 	}
+	if page, text := itemSale(it.GetKind(), it.GetSubject()); page != "" {
+		out = append(out, inboxLink{Href: page, Text: text})
+	}
 	return out
 }
 

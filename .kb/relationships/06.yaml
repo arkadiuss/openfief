@@ -1819,3 +1819,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74ec5e155dfc
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-takeback
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:07:54.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc07079d9ee3
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-takeback
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:07:54.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c973f98490a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:04:41.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2098942d392a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:04:41.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08fa5eccac6
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-changerulewords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:10:00.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae19fd0d33e
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-changerulewords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:10:00.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0be3f09883
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-askfiefapproval
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:41:57.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b7598f1300b

@@ -1770,3 +1770,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60ea169d5a5a
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:48.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e22b566e99
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-reject
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:21:52.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-120117302fda
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-changesharness
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:03:22.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5b45b5a369b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-readchoices
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:15.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4ad548b4c41
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-readchoices
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:15.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ce11caa83b7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:28:41.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15b9e077577c
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:28:41.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635ebce9d0ff
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-file-openfief-views-v1-sale-service-proto-init
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:00:30.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f7d28e126fa
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-file-openfief-views-v1-sale-service-proto-init
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:00:30.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ead382fecbae

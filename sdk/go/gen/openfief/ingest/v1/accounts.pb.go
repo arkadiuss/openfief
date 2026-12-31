@@ -136,7 +136,8 @@ type Account struct {
 	// The account's tax wrapper, a key of the jurisdiction pack, such as
 	// "taxable", "ike", "ikze" or "oki" (D-76).
 	TaxWrapper string `protobuf:"bytes,5,opt,name=tax_wrapper,json=taxWrapper,proto3" json:"tax_wrapper,omitempty"`
-	// The fee rule its broker charges a sale (D-78); all zero until set.
+	// The fee rule its broker charges a sale (D-78); unset until the owner sets
+	// one, if only to zero, and sales are taken to cost nothing until then.
 	FeeRule *FeeRule `protobuf:"bytes,6,opt,name=fee_rule,json=feeRule,proto3" json:"fee_rule,omitempty"`
 	// What happens to the coupons and maturities of a hand-entered bond
 	// account (D-135); BOND_PAYOUT_CASH for every other account.
@@ -361,7 +362,9 @@ type CreateAccountRequest struct {
 	// The account's tax wrapper (D-76); empty takes the pack's default,
 	// "taxable" for Poland.
 	TaxWrapper string `protobuf:"bytes,8,opt,name=tax_wrapper,json=taxWrapper,proto3" json:"tax_wrapper,omitempty"`
-	// The fee rule (D-78); unset for the zero rule.
+	// The fee rule (D-78); unset leaves it unset, which isn't a rule that
+	// charges nothing: a fief on an account without a trading connection needs
+	// one set (D-291).
 	FeeRule *FeeRule `protobuf:"bytes,9,opt,name=fee_rule,json=feeRule,proto3" json:"fee_rule,omitempty"`
 	// The payout setting (D-135); unspecified for BOND_PAYOUT_CASH.
 	BondPayout BondPayout `protobuf:"varint,10,opt,name=bond_payout,json=bondPayout,proto3,enum=openfief.ingest.v1.BondPayout" json:"bond_payout,omitempty"`

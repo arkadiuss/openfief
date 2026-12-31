@@ -1763,3 +1763,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6be024ecefc6
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-orask
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:09:21.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-273f39c89539
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-orask
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:09:21.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26d4c974abaf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalrequest-getconditions
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:00:32.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-641f4f16c98b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalrequest-getconditions
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:00:32.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-295f5b5ffb89
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:04:07.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34a1c8383432
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:04:07.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bac769942970
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testaproposedfiefgetsitstermsorisrejected
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:05:47.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b1fb3e1275
+  - type: implements
+    from: SYM-feerule-attention-app-trading-saypastrule
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2026-12-30T11:04:25.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31aaa1e19283
+  - type: covered_by
+    from: SYM-feerule-attention-app-trading-saypastrule
+    to: TEST-attention-app-trading
+    created_at: 2026-12-30T11:04:26.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43fe01cf1673
+  - type: covered_by
+    from: SYM-feerule-attention-app-trading-saypastrule
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:04:26.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06f4d4d127d
+  - type: implements
+    from: SYM-feerule-jurisdiction-fee-feerule-orderfee
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:08:36.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a430bb2bc727
+  - type: covered_by
+    from: SYM-feerule-jurisdiction-fee-feerule-orderfee
+    to: TEST-jurisdiction-order-fee
+    created_at: 2026-12-30T11:08:36.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-102db6b9100e

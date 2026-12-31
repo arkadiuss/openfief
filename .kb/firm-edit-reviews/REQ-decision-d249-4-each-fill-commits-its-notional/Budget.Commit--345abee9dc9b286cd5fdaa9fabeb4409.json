@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "Keeps: each fill still takes its cost and fee from the reservation's notional and adds the cost to the lots; the change is in the breaches alone. The author allowed checked reviews on 2026-12-24.",
+  "note": "What each fill takes from the reservation's notional is untouched; only which breach is raised changed.",
   "statementHash": "sha256:862dd9c662e3bd197c092d576d6d0ce72fd56f1109ef37f0f5d7d17bce1927be",
-  "codeHash": "sha256:fe0182d78d3a3c7cfebadd904c556ef6368cd31dd2230f4c8603ff1f23ee5c20",
-  "startLine": 248,
-  "endLine": 285,
-  "recordedAt": "2026-12-26T15:22:10.633Z"
+  "codeHash": "sha256:0be876009271a14772fc3ce4be3d1a302ab3ce76ccd034721a31209a286c8740",
+  "startLine": 253,
+  "endLine": 290,
+  "recordedAt": "2026-12-30T11:41:28.502Z"
 }

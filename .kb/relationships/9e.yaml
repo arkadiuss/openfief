@@ -1903,3 +1903,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-221710e85a93
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-ending
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:16:54.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74aeef02204c
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-ending
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:16:54.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad9afbb8b263
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-revokefief
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:40:34.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-606bac5d7bfe
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-revokefief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:40:34.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2951b820266
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testeveryrulethatrefusesachangehaswords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:08:18.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87c2c9d8f8a6
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-showagain
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:13:55.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89351e84a2aa
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-showagain
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:13:55.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa70dc962c87
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-askfiefreapproval
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:43:16.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6d22d66ffbf
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getsleevename
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:38:02.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e42832f3cbf9
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getsleevename
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:38:02.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbe14dbaeb9a
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-newregrouping
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:14.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb5764c768da

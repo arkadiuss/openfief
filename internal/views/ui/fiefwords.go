@@ -74,7 +74,7 @@ func voidingWord(v viewsv1.FiefVoiding) fiefWord {
 	return wordFor(map[viewsv1.FiefVoiding]fiefWord{
 		viewsv1.FiefVoiding_FIEF_VOIDING_KILL:            {Label: killLabel, Says: "A kill voided your approval before the fief opened."},
 		viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED: {Label: "Passkey removed", Says: "The passkey that approved it was removed before the fief opened."},
-		viewsv1.FiefVoiding_FIEF_VOIDING_TAKEN_BACK:      {Label: "Approval taken back", Says: "You took your approvals back as you signed out everywhere, before the fief opened."},
+		viewsv1.FiefVoiding_FIEF_VOIDING_TAKEN_BACK:      {Label: "Approval taken back", Says: "You took your approval back before the fief opened."},
 	}, v)
 }
 
@@ -284,6 +284,7 @@ func breachWords(k viewsv1.FiefBreachKind) string {
 		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_HOLDINGS:        "A fill sold more than the fief held.",
 		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_FEE_SCHEDULE:    "A fill's fee was above the broker's fee table.",
 		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_FEE_PAST_RESERVATION: "The fees of an order came to more than was reserved for it, by what the broker's fee table explains. That alone doesn't suspend the fief.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_FEE_RULE:        "A fill's fee was above what the account's fee rule explains. The rule may be off. That alone doesn't suspend the fief.",
 		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_FEE_NOT_CHECKED:      "A fill's fee couldn't be compared with the broker's fee table.",
 	}[k]
 	if words == "" {

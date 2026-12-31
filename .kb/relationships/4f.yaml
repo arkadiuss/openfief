@@ -1665,3 +1665,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01051628e2b8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:07:17.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb178717160d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:07:17.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaf7ffd81134
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:07:36.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61452813fa8c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:07:36.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775739d5bf36
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:13:36.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-419cd3377948
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:13:36.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fb12d6ca57a
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-wantsaid
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:03:52.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12dab69456d4
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-namecurrencies
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:25:44.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbecc0d4fa43
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-namecurrencies
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:25:44.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7fe172531e7
+  - type: specified_by
+    from: REQ-ui-thesis-proposes-fief
+    to: SCEN-ui-thesis-proposes-fief
+    created_at: 2026-12-30T15:01:28.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f60e0617256
+  - type: constrains
+    from: REQ-ui-thesis-proposes-fief
+    to: FACT-SUBJECT-UI-THESIS-PROPOSES-FIEF
+    created_at: 2026-12-30T15:01:28.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd389a9563d0
+  - type: executable_for
+    from: SYM-ownsale-identity-app-salesignature-test-testasignedsaleistheonethatwasasked
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:40:03.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30ff898ded3a

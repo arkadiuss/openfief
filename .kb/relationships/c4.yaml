@@ -1749,13 +1749,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ef3c9789e4b
-  - type: implements
-    from: SYM-m1-fiefs-fill-breaches
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:04:27.699Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fef3b2c097c2
   - type: covered_by
     from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fieflatestvalue-descriptor
     to: TEST-core-fief-waiting
@@ -1924,3 +1917,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc8468302e47
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:11:04.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-553a6ce7547f
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:11:04.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc9b892b6b7e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:57:58.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e8844f73a68
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:57:58.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f36f5a75b04b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-changereason
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:09:40.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7f5666fe03d
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-changereason
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:09:40.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d8ecb7c7051
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-freein
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:25:12.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c173aae87ee3
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-freein
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:25:12.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52e3ec833dfc
+  - type: implements
+    from: SYM-m1-fiefs-fill-breaches
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:48:46.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a81a54b4f2c5
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-fief-priceshown
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:51:11.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a69e62aa7c31
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-fief-priceshown
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:51:11.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98ef53f60740
+  - type: implements
+    from: SYM-ownsale-views-app-selling-selling-sales-sell
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:59:15.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1476351512
+  - type: covered_by
+    from: SYM-ownsale-views-app-selling-selling-sales-sell
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:59:15.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c07daebb699
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-salerefusal
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:01:43.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3a0c42d1b2f
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-salerefusal
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:01:43.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4871e404322d

@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d70f6bef990
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getaccountid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:53:09.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6597a664984
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getaccountid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:53:09.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ecf4f4a2a06

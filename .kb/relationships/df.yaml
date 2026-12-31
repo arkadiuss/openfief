@@ -1763,3 +1763,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1259b7107c34
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-getfiefchoices
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:29:15.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f7ed34d8ffc
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-getfiefchoices
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:29:15.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7b16baf227
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:26:33.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beea3607446b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:26:33.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94895cee6ee9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:30:56.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-778fe4d5340c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:30:56.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d81f2ad6cee
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-fiefof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:44:56.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc5db1f1e768
+  - type: executable_for
+    from: SYM-feerule-cmd-core-fieffeerule-test-handfixture-wantatitslease
+    to: TEST-core-fief-fee-rule
+    created_at: 2026-12-30T11:03:50.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7abbe6175854
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-testonlytheownerisservedsales
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:44:04.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20c859c48da9
+  - type: implements
+    from: SYM-regroup-execution-app-handbook-handbook-unmatched
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:23:33.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ad33646ddab
+  - type: covered_by
+    from: SYM-regroup-execution-app-handbook-handbook-unmatched
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:23:33.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fd0e0bec3c0
+  - type: covered_by
+    from: SYM-regroup-execution-app-handbook-handbook-unmatched
+    to: TEST-core-hand-parts
+    created_at: 2026-12-30T17:23:33.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08ada4b33a41

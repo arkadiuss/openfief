@@ -2162,3 +2162,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea4d88407e65
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-reject
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:07:43.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09ed589062d4
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-reject
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:07:43.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fee2350c804
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-changerefused
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:10:44.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fb07036098a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-changerefused
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:10:44.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4b233f3e2a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:29:11.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43373d9a5dc6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:29:11.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1cfe32f8b65
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-fieffields-conditions
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:27:07.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d47d2f812009
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-fieffields-conditions
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:27:07.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-787ad621119f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-showchangedsince
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:27:50.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c26af53f397
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-showchangedsince
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:27:50.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-712d5694ca27
+  - type: implements
+    from: SYM-feerule-jurisdiction-fee-feerule-in
+    to: REQ-fiefs-owners-fee-rule
+    created_at: 2026-12-30T11:08:25.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6155500d384c
+  - type: covered_by
+    from: SYM-feerule-jurisdiction-fee-feerule-in
+    to: TEST-jurisdiction-order-fee
+    created_at: 2026-12-30T11:08:25.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8350ef170ef
+  - type: implements
+    from: SYM-ownsale-execution-postgres-selling-signedholding
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:55:33.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a30a42ec8b4
+  - type: covered_by
+    from: SYM-ownsale-execution-postgres-selling-signedholding
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:55:33.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb6dac7b5fb
+  - type: covered_by
+    from: SYM-ownsale-execution-postgres-selling-signedholding
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:55:33.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0722d2e36e1
+  - type: implements
+    from: SYM-regroup-execution-handlost-importedtrade-add
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:37.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac25e5e37e60
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-add
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:37.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2970535353fb
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-add
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:37.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31507876288a

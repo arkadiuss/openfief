@@ -1980,3 +1980,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4454408c874c
+  - type: implements
+    from: SYM-feerule-fiefs-app-manual-fiefs-withmanualorders
+    to: REQ-fiefs-manual-mode-served
+    created_at: 2026-12-30T13:18:23.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ab9c7b2d3fa
+  - type: covered_by
+    from: SYM-feerule-fiefs-app-manual-fiefs-withmanualorders
+    to: TEST-core-fief-manual-not-served
+    created_at: 2026-12-30T13:18:23.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ee00946ae94
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:45:21.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4a4fc240dea
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:45:21.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cee946f5c66
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-getexpiresat
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:49:11.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dde29e2c0795
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-getexpiresat
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:49:11.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2fd5fe2476e

@@ -62,6 +62,8 @@ type fiefPages struct {
 	values fiefValuer
 	// connections are the trading connections the core has, none while its trading is off.
 	connections tradingConnections
+	// agents tell whether a fief's agent is still installed, nil where nobody can say.
+	agents *fiefAccess
 	// closes tells which of the instruments a fief may trade have a price today.
 	closes ingestapp.StoredCloses
 	today  func() kernel.Date
@@ -79,12 +81,12 @@ var (
 
 // newFiefPages returns the owner's pages of their fiefs over the core's database. They value a
 // fief just as the check of its drawdown limit does, which runs with t alone: t is nil while the
-// trading is off.
-func newFiefPages(d *connectorDeps, t *trading) *fiefPages {
+// trading is off. agents is nil outside a cluster.
+func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 	db := joined(d.pool)
 	out := &fiefPages{
 		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves, imports: d.ledger,
-		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db),
+		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db), agents: agents,
 	}
 	if t != nil {
 		out.values, out.connections = t.worth, t.connections
@@ -154,15 +156,12 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if err != nil || out.Unreadable || out.Over() {
 		return out, err
 	}
-	if out.Tradable, err = p.tradable(ctx, listed.ID); err != nil {
-		return views.Fief{}, err
+	out.Connected = p.connections.has(out.Account)
+	if failed := p.withRules(ctx, listed.ID, &out); failed != nil {
+		return views.Fief{}, failed
 	}
-	of, err := p.fiefs.AccessOf(ctx, listed.ID)
-	if err != nil {
-		return views.Fief{}, err //nolint:wrapcheck // the store says what it did
-	}
-	if of.Leased() {
-		out.AgentImage, out.AgentImageSince = of.Runs.Image, of.Runs.At
+	if failed := p.withAgent(ctx, listed.ID, &out); failed != nil {
+		return views.Fief{}, failed
 	}
 	return out, nil
 }
@@ -193,6 +192,7 @@ func fiefView(r *fiefsapp.Record) views.Fief {
 	if !f.DrawdownLimit.IsZero() {
 		out.DrawdownLimit = &f.DrawdownLimit
 	}
+	out.ExitLacks = exitLacks(&f.Budget)
 	for i := range budget.Holdings {
 		h := &budget.Holdings[i]
 		out.Holdings = append(out.Holdings, views.FiefHolding{Instrument: h.Instrument, Quantity: h.Units, Cost: costOf(r.Lots, h.Instrument, budget.Lease.Currency()), ExitReserve: h.Exit})
@@ -202,6 +202,19 @@ func fiefView(r *fiefsapp.Record) views.Fief {
 		out.Reservations = append(out.Reservations, views.FiefReservation{ID: string(s.ID), Sale: s.Sale, Instrument: s.Instrument, Quantity: s.Units, Limit: s.Limit, Held: s.Uses()})
 	}
 	return out
+}
+
+// exitLacks is what the exit-fee reserves of all the holdings of b lack, nil for nothing.
+func exitLacks(b *fiefs.Budget) *kernel.Money {
+	var lacks kernel.Decimal
+	for _, s := range b.ExitShortfalls() {
+		lacks = lacks.Add(s.Lacks.Amount())
+	}
+	if lacks.IsZero() {
+		return nil
+	}
+	all := kernel.NewMoney(lacks, b.Lease().Currency())
+	return &all
 }
 
 // costOf is what the lots of an instrument cost. The store read them in the
@@ -281,6 +294,30 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 	return out, nil
 }
 
+// withAgent adds to out what the agent of the fief id was seen to run last, and whether the install
+// that ran it is still there.
+func (p *fiefPages) withAgent(ctx context.Context, id fiefs.ID, out *views.Fief) error {
+	of, err := p.fiefs.AccessOf(ctx, id)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	if !of.Leased() || of.Runs.Image == "" {
+		return nil
+	}
+	out.AgentImage, out.AgentImageSince = of.Runs.Image, of.Runs.At
+	if p.agents == nil {
+		return nil
+	}
+	now, err := p.agents.AgentInstall(ctx, of.Agent)
+	if err != nil {
+		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's page can't say whether its agent is installed", slog.String("error", kernel.LogSafe(err)))
+		return nil
+	}
+	there := now.UID == of.AgentUID
+	out.AgentInstalled = &there
+	return nil
+}
+
 // order reads the intent id with its order, or returns it as unreadable when its rows make none.
 func (p *fiefPages) order(ctx context.Context, id execution.IntentID) (views.FiefOrder, error) {
 	placed, err := p.intents.Intent(ctx, id)
@@ -294,21 +331,27 @@ func (p *fiefPages) order(ctx context.Context, id execution.IntentID) (views.Fie
 	return orderView(&placed), nil
 }
 
-// tradable returns the instruments the fief id may trade and whether each has a price. A
+// withRules gives out the rules of the fief id that hold, and the instruments it may trade by them. A
 // rule set that can't be read gives none: its fief still shows.
-func (p *fiefPages) tradable(ctx context.Context, id fiefs.ID) ([]views.FiefTradable, error) {
+func (p *fiefPages) withRules(ctx context.Context, id fiefs.ID, out *views.Fief) error {
 	set, err := p.fiefs.RuleSet(ctx, id)
 	switch {
 	case errors.Is(err, fiefsapp.ErrNoRuleSet) || (err == nil && set.Voided):
-		return nil, nil
+		return nil
 	case errors.Is(err, fiefsapp.ErrCorrupt):
 		p.log.LogAttrs(ctx, slog.LevelError, "a fief's rule set can't be read", slog.String("error", kernel.LogSafe(err, fiefsapp.ErrCorrupt)))
-		return nil, nil
+		return nil
 	case err != nil:
-		return nil, err //nolint:wrapcheck // the store says what it did
+		return err //nolint:wrapcheck // the store says what it did
 	}
+	out.Rules, out.RulesVersion = rulesView(&set.Rules), set.Version
+	out.Tradable, err = p.tradable(ctx, out.Rules.Instruments)
+	return err
+}
+
+// tradable says of each of the instruments whether it has a price.
+func (p *fiefPages) tradable(ctx context.Context, instruments []ledger.Instrument) ([]views.FiefTradable, error) {
 	today := p.today()
-	instruments := set.Rules.Spec().Instruments
 	out := make([]views.FiefTradable, 0, len(instruments))
 	for _, in := range instruments {
 		priced, err := p.closes.HasCloseBetween(ctx, in, today.AddDays(-tradablePriceDays), today)

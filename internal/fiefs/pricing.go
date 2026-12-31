@@ -89,10 +89,10 @@ const defaultSalePercent = 3
 // sell-all's dialog prices its orders unless the owner changes it: 3 (D-266).
 func DefaultSalePercent() kernel.Decimal { return kernel.NewDecimal(defaultSalePercent, 0) }
 
-// checkSalePercent fails unless below is a percentage a sell-all takes: above
+// CheckSalePercent fails unless below is a percentage a sell-all takes: above
 // 0, since it is always below the quote, and under 100, which would sell for
 // nothing.
-func checkSalePercent(below kernel.Decimal) error {
+func CheckSalePercent(below kernel.Decimal) error {
 	if below.Sign() <= 0 || below.Cmp(hundred()) >= 0 {
 		return fmt.Errorf("%w: a sale is priced above 0 and under 100 percent below the quote", ErrInvalidAmount)
 	}
@@ -110,7 +110,7 @@ func SalePrice(q *Quote, below kernel.Decimal) (kernel.Money, error) {
 	if !q.Usable() {
 		return kernel.Money{}, ErrNoQuote
 	}
-	if err := checkSalePercent(below); err != nil {
+	if err := CheckSalePercent(below); err != nil {
 		return kernel.Money{}, err
 	}
 	const hundredth = -2
@@ -128,6 +128,11 @@ func SalePrice(q *Quote, below kernel.Decimal) (kernel.Money, error) {
 	return kernel.NewMoney(price, q.Price.Currency()), nil
 }
 
+// prices says whether the quote prices a sale by a fief whose lease is in currency c.
+func (q *Quote) prices(c kernel.Currency) bool {
+	return q.Usable() && q.Price.Currency().Equal(c) && q.Tick.Sign() >= 0
+}
+
 // limitFor returns the limit price of the sale of in, by a fief whose lease is
 // in currency c: SalePrice of its quote, or, with no quote that prices it, the
 // price the owner confirmed for it, as it is. A quote prices it if it is
@@ -136,7 +141,7 @@ func SalePrice(q *Quote, below kernel.Decimal) (kernel.Money, error) {
 // owner confirmed a price they were shown for want of a quote.
 func (r *SellAllRequest) limitFor(in ledger.Instrument, c kernel.Currency) (kernel.Money, error) {
 	quote := r.Quotes[in]
-	prices := quote.Usable() && quote.Price.Currency().Equal(c) && quote.Tick.Sign() >= 0
+	prices := quote.prices(c)
 	confirmed, ok := r.Confirmed[in]
 	switch {
 	case ok && prices:

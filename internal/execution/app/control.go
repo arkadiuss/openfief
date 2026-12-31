@@ -20,7 +20,8 @@ import (
 // Only for draft_only it isn't asked for, since every account allows that: lowering a
 // fief to it waits for no account.
 // A more autonomous mode is only for the agent the fief is leased to
-// (fiefsapp.Fiefs.SameAgent).
+// (fiefsapp.Fiefs.SameAgent). A core that doesn't serve manual refuses it with
+// fiefsapp.ErrManualNotServed.
 // In manual the owner places by hand what waits, so the requests to approve those orders end.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
@@ -30,6 +31,21 @@ import (
 // fails with fiefsapp.ErrApprovalSpent when it no longer holds. Another one fails with
 // fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, by fiefs.Approval) (Outcome, error) {
+	return l.changeMode(ctx, fief, to, by, "")
+}
+
+// LowerMode is ChangeMode to a mode that is less autonomous, by the owner in their session
+// ownerSession, which the audit entry names (D-250). It needs no approval, and a mode that is
+// more autonomous fails with fiefs.ErrApprovalNeeded.
+func (l *BudgetLedger) LowerMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, ownerSession fiefsapp.OwnerSessionID) (Outcome, error) {
+	if _, err := ownerSession.Actor(); err != nil {
+		return Outcome{}, fmt.Errorf("lowering a fief's mode: %w", err)
+	}
+	return l.changeMode(ctx, fief, to, "", ownerSession)
+}
+
+// changeMode changes the mode on the approval by, or in the owner's session.
+func (l *BudgetLedger) changeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, by fiefs.Approval, session fiefsapp.OwnerSessionID) (Outcome, error) {
 	d := &fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Asked: fiefsapp.Asked(string(to))}
 	return l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		if done, err := l.decided(ctx, s, d); done != nil || err != nil {
@@ -42,6 +58,9 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if d.Connection, err = l.connectionFor(ctx, s.was, to); err != nil {
 			return err
 		}
+		if bad := l.serves(s.was, to); bad != nil {
+			return bad
+		}
 		next, moved, err := execution.ChangeMode(&s.was.Fief, to, d.Connection, by, intentsOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
@@ -49,7 +68,7 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if err := l.trusts(ctx, s.was, to); err != nil {
 			return err
 		}
-		s.next = next
+		s.next, s.session = next, session
 		s.decide(d)
 		for i := range moved {
 			// Only an intent not yet routed moves, so it has no order.
@@ -71,6 +90,14 @@ func (l *BudgetLedger) connectionFor(ctx context.Context, was *fiefsapp.Record, 
 		return "", fmt.Errorf("asking for the account's connection: %w", err)
 	}
 	return c, nil
+}
+
+// serves fails when to is another mode than the fief of was has, and one this core doesn't serve.
+func (l *BudgetLedger) serves(was *fiefsapp.Record, to fiefs.Mode) error {
+	if was.Fief.Mode == to {
+		return nil
+	}
+	return l.money.ServesMode(to) //nolint:wrapcheck // the fiefs say why
 }
 
 // trusts fails when to is more autonomous than the mode of the fief of was and its agent isn't
@@ -115,11 +142,31 @@ func awaiting(open []Placed) []execution.IntentID {
 // read here (fiefsapp.ErrFlowUnvalued while they can't be): a fief already past it is
 // suspended at once, and the check says to raise an attention item. A repeated change has no check.
 func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval) (Outcome, fiefs.DrawdownCheck, error) {
+	return l.changeSettings(ctx, fief, nil, to, by, "")
+}
+
+// TightenSettings is ChangeSettings by the owner in their session ownerSession, which the audit
+// entry names (D-250), for a change that loosens nothing: any other fails with
+// fiefs.ErrApprovalNeeded. seen are the settings the owner decided on: other ones that hold by
+// now fail with fiefsapp.ErrSettingsChanged, so an old page undoes nothing decided since.
+func (l *BudgetLedger) TightenSettings(ctx context.Context, fief fiefs.ID, seen, to *fiefs.Settings, ownerSession fiefsapp.OwnerSessionID) (Outcome, fiefs.DrawdownCheck, error) {
+	if _, err := ownerSession.Actor(); err != nil {
+		return Outcome{}, fiefs.DrawdownCheck{}, fmt.Errorf("tightening a fief's settings: %w", err)
+	}
+	return l.changeSettings(ctx, fief, seen, to, "", ownerSession)
+}
+
+// changeSettings changes the settings on the approval by, or in the owner's session. seen is nil on
+// an approval, which names the ones it was given over.
+func (l *BudgetLedger) changeSettings(ctx context.Context, fief fiefs.ID, seen, to *fiefs.Settings, by fiefs.Approval, session fiefsapp.OwnerSessionID) (Outcome, fiefs.DrawdownCheck, error) {
 	var check fiefs.DrawdownCheck
 	d := &fiefsapp.Decision{Event: fiefs.EventChangeSettings, Approval: by, Asked: askedSettings(to)}
 	out, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		if done, err := l.decided(ctx, s, d); done != nil || err != nil {
 			return err
+		}
+		if was := s.was.Fief.Settings(); seen != nil && !was.Same(seen) {
+			return fiefsapp.ErrSettingsChanged
 		}
 		// Without them the domain still takes every change that doesn't need them.
 		var now *fiefs.Valuation
@@ -136,7 +183,7 @@ func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fi
 			return fmt.Errorf("the fief: %w", err)
 		}
 		check = found
-		s.next = next
+		s.next, s.session = next, session
 		s.decide(d)
 		return nil
 	})
@@ -229,7 +276,7 @@ func (s *step) suspend(why fiefs.Suspension) error {
 // holdings pass to the owner once its orders are done and settled (HandOver).
 // Only the owner revokes one, with their passkey (D-239): signed names the fief, and it
 // fails with fiefsapp.ErrRevocationUnsigned without a whole signature, which is kept
-// with the fief.
+// with the fief. What waits for the owner about the fief is ended with it.
 func (l *BudgetLedger) Revoke(ctx context.Context, signed *fiefsapp.SignedRevocation) (Outcome, error) {
 	if err := signed.Check(); err != nil {
 		return Outcome{}, fmt.Errorf("revoking a fief: %w", err)
@@ -238,10 +285,13 @@ func (l *BudgetLedger) Revoke(ctx context.Context, signed *fiefsapp.SignedRevoca
 	if err != nil {
 		return Outcome{}, fmt.Errorf("revoking a fief: %w", err)
 	}
-	return l.change(ctx, signed.Fief, func(_ context.Context, s *step) error {
+	return l.change(ctx, signed.Fief, func(ctx context.Context, s *step) error {
 		next, err := s.was.Fief.Revoke(by)
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
+		}
+		if err := l.requests.VoidRequests(ctx, signed.Fief); err != nil {
+			return fmt.Errorf("ending what waits about the fief: %w", err)
 		}
 		s.next, s.event, s.session, s.revocation = next, string(fiefs.EventRevoke), signed.Signature.Session, signed
 		return nil

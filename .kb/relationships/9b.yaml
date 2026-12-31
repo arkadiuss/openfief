@@ -1763,3 +1763,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9db442b151d6
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-choices
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:17:49.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4616c049839
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-choices
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:17:50.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422b90e0d225
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-refusedchange
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:40:35.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2b535ba2a9e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getseen
+    to: TEST-fief-changes-limits
+    created_at: 2026-12-30T16:32:23.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbcc439ce972
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getseen
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T16:32:23.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3ebc699bda9

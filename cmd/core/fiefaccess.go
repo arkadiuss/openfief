@@ -168,6 +168,15 @@ func (f fiefAccess) ThesisVersions(ctx context.Context, fief fiefs.ID) ([]int, e
 	return of[0].Followed, nil
 }
 
+// installs returns f as what tells the installs of the agents, nil outside a cluster, where nobody
+// can say.
+func (f fiefAccess) installs() *fiefAccess {
+	if f.agents == nil {
+		return nil
+	}
+	return &f
+}
+
 // now returns f with the installed plugins as the API server has them now.
 func (f fiefAccess) now() fiefAccess {
 	f.agents = f.live

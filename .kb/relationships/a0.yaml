@@ -1742,3 +1742,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f581a45597a
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:39:55.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b22d2a8e39db
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:39:56.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f41e714f250c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:28.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d78edb975d
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:28.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895df9e151d8

@@ -10,7 +10,7 @@ covers:
   - internal/views/ui/askthesis.go
 ---
 
-A [thesis](../glossary.md) is the claim an agent on an offensive sleeve would act on: what is expected of which instruments over what horizon, what would show it wrong, and what it rests on. The agents are not built yet. What is built is the first step of the road to them: with [opinions](models.md#how-it-works) on, the Ask box's model may suggest a thesis, and the owner may save the suggestion as a *draft* and edit it. A draft is only text. It has no agent, no fief and no lease, and no field for a lease's size; the control plane will later start a fief from a draft as a proposal that always needs the owner's approval (D-229, GR-6).
+A [thesis](../glossary.md) is the claim an agent on an offensive sleeve would act on: what is expected of which instruments over what horizon, what would show it wrong, and what it rests on. It is where an agent starts: with [opinions](models.md#how-it-works) on, the Ask box's model may suggest a thesis, and the owner may save the suggestion as a *draft* and edit it. A draft is only text. It has no agent, no fief and no lease, and no field for a lease's size. The owner proposes a [fief](fiefs.md#what-the-owner-changes) on one, and it always needs their approval (D-229, GR-6).
 
 ## Concepts
 
@@ -29,7 +29,7 @@ flowchart LR
   owner["Owner<br/>(Theses page)"] -- "EditThesis, GetThesis, ListTheses" --> app
   app -- "version + audit entry,<br/>one transaction" --> store[("thesis schema<br/>thesis.thesis, one row per version")]
   app -. "thesis_saved,<br/>thesis_edited" .-> audit["Audit log"]
-  store -. "later: the control plane<br/>starts a fief as a proposal" .-> cp["Control plane (M1)"]
+  store -- "the owner proposes<br/>a fief on it" --> fief["Fief, once approved"]
 ```
 
 ## How it works
@@ -38,7 +38,7 @@ flowchart LR
 
 **The Ask box's card.** A thesis answer is drawn as a card under the answer: the statement, the horizon, the instruments, what would show it wrong and its sources, a note that it is a suggestion from an AI model and not investment advice and holds no lease size, and, for the owner, a *Save as draft thesis* button. The button posts the card's fields with htmx to `POST /settings/theses`, and the card's place says the draft was saved and links to it, so the conversation stays; without htmx it is a plain form that opens the draft. Nothing on the card starts an agent, a fief or a lease.
 
-**The Theses page.** A tab of the settings navigation, for the owner only: the drafts, the most recently changed first; a draft's page with its latest version, a form that saves an edit as a new version, and its version history, each version folded; and the line "Start an agent: arrives with the control plane." A viewer's or a demo's pages have no link to it and it answers them 403.
+**The Theses page.** A tab of the settings navigation, for the owner only: the drafts, the most recently changed first; a draft's page with its latest version, a form that saves an edit as a new version, and its version history, each version folded; and the link *Propose a fief on this thesis*, or the line that no agent can work on it while trading is off. A viewer's or a demo's pages have no link to it and it answers them 403.
 
 ## Decisions
 
@@ -53,6 +53,6 @@ D-229 (the thesis the model may suggest, saved as a draft the owner alone reads,
 
 ## Not built yet
 
-- The control plane: no agent, fief or lease starts from a draft, and no model is sent one.
+- The Ask box's model is sent no saved draft.
 - Deleting a draft. A draft can only be edited into a new version.
 - Script-token access to drafts. It is refused outright, since D-137 names no such record; a later decision may give a token the owner allowed a read of them, which the model already marks T1.

@@ -1763,3 +1763,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6c52bfa5aac
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-getname
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:48:36.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90f64867f0cc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-getname
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:48:36.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-117ea40278be
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:17:07.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0dc9d76f44a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:17:07.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f23d7442b47
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:32:35.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e212cbc482a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:32:36.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4826f463c957
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-rulerefuses
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:40:49.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adeb91048706

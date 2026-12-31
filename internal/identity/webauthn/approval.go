@@ -40,7 +40,13 @@ func (*Ceremonies) FinishRevocation(origin identity.Origin, owner *identity.Pers
 	return finishEvidence(origin, owner, passkeys, order, nonce, credentialJSON)
 }
 
-// challenged is what the owner signs: a request for an approval, a kill or a revocation.
+// FinishSale implements app.Ceremonies: FinishApproval for a sale of what fiefs hold, with
+// VerifySale.
+func (*Ceremonies) FinishSale(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, order *identity.SaleOrder, nonce, credentialJSON []byte) (app.Assertion, identity.ApprovalSignature, error) {
+	return finishEvidence(origin, owner, passkeys, order, nonce, credentialJSON)
+}
+
+// challenged is what the owner signs: a request for an approval, a kill, a revocation or a sale.
 type challenged interface {
 	Challenge(nonce []byte) ([]byte, error)
 }
@@ -91,6 +97,14 @@ func VerifyKill(order *identity.KillOrder, sig *identity.ApprovalSignature) erro
 
 // VerifyRevocation is VerifyKill for the signature kept with a revoked fief (D-239).
 func VerifyRevocation(order *identity.RevocationOrder, sig *identity.ApprovalSignature) error {
+	if order.Origin != sig.Origin {
+		return refused(errOtherOrigin)
+	}
+	return verifyEvidence(order, sig)
+}
+
+// VerifySale is VerifyKill for the signature kept with the owner's sale (D-271).
+func VerifySale(order *identity.SaleOrder, sig *identity.ApprovalSignature) error {
 	if order.Origin != sig.Origin {
 		return refused(errOtherOrigin)
 	}

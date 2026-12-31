@@ -1784,13 +1784,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78e4a34fde21
-  - type: implements
-    from: SYM-m1-execution-order-order-checkfill
-    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
-    created_at: 2026-12-26T15:03:26.450Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2749b782478d
   - type: covered_by
     from: SYM-honest-execution-postgres-fiefneeds-store-bookedbyhand
     to: TEST-core-fief-waiting
@@ -1889,3 +1882,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c1ef09ab266
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-askreapproval
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:19:43.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d03e675e5d53
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-askreapproval
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:19:43.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79593a727758
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:28:42.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-581b2b83ac1e
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:28:43.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52ec44d3145f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-proposepage
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:25.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-779766891538
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-proposepage
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:25.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-334202f74dab
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getexitreservelacks
+    to: TEST-fief-changes-limits
+    created_at: 2026-12-30T16:32:37.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f213f68e34c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getexitreservelacks
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T16:32:37.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e99b63c4f77b
+  - type: constrains
+    from: REQ-valuation-fee-rule-set
+    to: FACT-SUBJECT-JURISDICTION-FEE-RULE-SET
+    created_at: 2026-12-30T10:43:21.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe45094b8254
+  - type: specified_by
+    from: REQ-valuation-fee-rule-set
+    to: SCEN-valuation-fee-rule-unset
+    created_at: 2026-12-30T10:43:22.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbef49dc63d9
+  - type: implements
+    from: SYM-m1-execution-order-order-checkfill
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
+    created_at: 2026-12-30T11:50:18.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c9b0739c9a
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-signedsales
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:43.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fed65abd4166
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsales
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:43.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d096281039a4
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsales
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:43.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6d2b30486b8

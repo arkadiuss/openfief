@@ -33,6 +33,13 @@ var (
 	// ErrNotHeld reports an answer for a transaction that isn't held for the intent any more:
 	// it is another order's fill, or the import lost it.
 	ErrNotHeld = errors.New("the transaction isn't held for the intent")
+	// ErrRestUntold reports a yes to a transaction as lost fills and more of the order
+	// (execution.HeldMerged) of which nobody can tell what the units beyond them cost, or their
+	// fee: it cost no more than the lost ones, or its fee is in another currency than theirs.
+	ErrRestUntold error = &kernel.RefusalError{
+		Text:   "what the transaction has besides the lost fills can't be told",
+		Public: "Some of this transaction's units are booked already, and OpenFief can't tell what the others cost or their fee. Nothing was booked. You can cancel what is left of the order: the fief then keeps what is booked, and this transaction counts as your own trade.",
+	}
 	// ErrHeldForOwner reports an intent that its agent or its expiry can't end, since a
 	// transaction is held for it until the owner has answered.
 	ErrHeldForOwner = errors.New("a transaction may be the intent's order, and the owner hasn't answered yet")
@@ -92,7 +99,9 @@ type HandAnswer struct {
 	// of whether it is another part of the order.
 	Lost bool
 	// InsteadOf are the lost transactions, fills of the intent, that this one is under another
-	// name, by itself or with more of the order, none for any other answer.
+	// name, by itself or with more of the order. For a no to that they are all that were lost by
+	// then, and none for a no from before it named them, which is one to all. Any other answer has
+	// none.
 	InsteadOf []fiefs.FillID
 	Session   fiefsapp.OwnerSessionID
 	At        time.Time
@@ -117,7 +126,7 @@ type HandStore interface {
 	// HandFills returns the account's matches.
 	HandFills(ctx context.Context, account ledger.AccountID) ([]HandFill, error)
 	// KeepHandAnswer stores the owner's answer, once for the transaction and the intent, and
-	// once more where the first was that it isn't a lost one.
+	// again after each that it isn't a lost one.
 	KeepHandAnswer(ctx context.Context, a *HandAnswer) error
 	// HandAnswers returns the owner's answers for the account.
 	HandAnswers(ctx context.Context, account ledger.AccountID) ([]HandAnswer, error)
@@ -265,7 +274,10 @@ func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kern
 //
 // One held as the lost fills and more of the order in one (execution.HeldMerged) is both: a fill
 // is booked for what the transaction has besides the lost ones. A no to either says only that it
-// isn't the lost ones, so it may be matched or held next as a part of what is left.
+// isn't the ones lost by then, so it may be matched or held next as a part of what is left. A yes fails
+// with ErrRestUntold, and books and keeps nothing, where what it has besides them can't be told.
+// One with some of the lost units and new ones, but no more units than were lost, is a yes too:
+// the order then has the right units, at what was booked for them.
 //
 // why is what the owner was asked (Matched.Held). It fails with ErrNotHeld once the transaction
 // isn't held for the intent for that reason any more, but the same answer again changes nothing.
@@ -461,13 +473,17 @@ func (h *HandOrders) take(ctx context.Context, b *handBook, a *HandAnswer, why e
 	if a.At, err = h.ledger.now(ctx); err != nil {
 		return err
 	}
-	if a.Is && ofLost(why) {
-		a.InsteadOf = b.lostLike(&a.HandMatch)
+	if ofLost(why) {
+		a.InsteadOf = b.about(a)
 	}
 	if err := h.store.KeepHandAnswer(ctx, a); err != nil {
 		return fmt.Errorf("keeping the answer: %w", err)
 	}
 	if !a.Is {
+		// Noted here, so that the same question about a fill lost later is news.
+		if err := h.note(ctx, b, &HandNote{HandMatch: a.HandMatch, Kind: eventHeld}, a.At); err != nil {
+			return err
+		}
 		return h.publish(ctx, eventNotTheOrder, &a.HandMatch, a.Session, a.At)
 	}
 	return h.accept(ctx, b, a, why)
@@ -480,7 +496,7 @@ func (h *HandOrders) accept(ctx context.Context, b *handBook, a *HandAnswer, why
 	}
 	t, ok := b.bookable(&a.HandMatch, why)
 	if !ok {
-		return ErrNotHeld
+		return ErrRestUntold
 	}
 	event := eventTheOrder
 	ended := b.ended(a.Intent)

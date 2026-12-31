@@ -1812,3 +1812,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d3f26c3a194
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changemode-x
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:28.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb637743527a
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changemode-x
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:28.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd57574aeeee
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:13:15.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33d1dc1c5fd8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:13:15.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f91a64bc8b49
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefchanges
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:29:12.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ae8111b9ac8
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefchanges
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:29:12.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f819db9e3f5
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testthesaleserviceisonthepluginport
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:36:03.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3cde083ae1c
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-signedsale-check
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:03.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1277d5ac4f
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-check
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:03.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98368ff2362e
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-check
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:03.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f6b3426ed97
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:41:06.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2733b80d4fa
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:41:06.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99bc8675ce17

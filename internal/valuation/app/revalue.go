@@ -233,7 +233,7 @@ func (c *inputCache) accountTerms(ctx context.Context, pack jurisdiction.Pack) (
 	if !recorded {
 		w = jurisdiction.DefaultWrapper(pack)
 	}
-	fee, err := c.store.FeeRule(ctx, c.account)
+	fee, _, err := c.store.FeeRule(ctx, c.account)
 	if err != nil {
 		return nil, fmt.Errorf("loading the fee rule of %s: %w", c.account, err)
 	}
