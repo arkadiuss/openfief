@@ -1135,13 +1135,6 @@ relationships:
     id: rel-42d3de903f6a
   - type: implements
     from: SYM-answer-format-summoney
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-19T11:11:08.207Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-094d4109338a
-  - type: implements
-    from: SYM-answer-format-summoney
     to: REQ-ui-overview-places
     created_at: 2026-11-19T11:11:08.264Z
     created_by: kibi/upsert
@@ -1749,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-209933dc1692
+  - type: implements
+    from: SYM-answer-format-summoney
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:38:42.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2717d913e566

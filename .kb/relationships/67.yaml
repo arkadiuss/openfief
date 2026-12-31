@@ -951,13 +951,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3d6c91f4df1
-  - type: implements
-    from: SYM-ui-sleeve-names
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:43.106Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9a0cca9030d
   - type: covered_by
     from: SYM-ui-sleeve-names
     to: TEST-ui-home-unit
@@ -2099,3 +2092,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3fc1e59f9da
+  - type: implements
+    from: SYM-ui-sleeve-names
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:31:44.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0908c31f2a04
