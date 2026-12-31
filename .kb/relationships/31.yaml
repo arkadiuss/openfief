@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf4e8d06301e
+  - type: specified_by
+    from: REQ-demo-agent-goes-on
+    to: SCEN-demo-agent-goes-on
+    created_at: 2026-12-31T23:04:13.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aed6d3979e0a

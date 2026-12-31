@@ -18,6 +18,8 @@ import (
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
 	"github.com/arkadiuss/openfief/internal/demo"
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -82,6 +84,7 @@ func TestThePlayedYear(t *testing.T) {
 			noErr(t, "connecting", err)
 			t.Cleanup(pool.Close)
 			sketched := newSketchedYear(t, today)
+			sketched.ref = referencesOf(t, pool)
 			noErr(t, "the sketch", sketched.play())
 			sameValues(t, pool, sketched)
 			leavesNothing(t, pool)
@@ -89,6 +92,18 @@ func TestThePlayedYear(t *testing.T) {
 			playsUntil(t, pool, now, last)
 			noErr(t, "playing again", playPast(t.Context(), cfg, nil, quiet()))
 		})
+	}
+}
+
+// referencesOf returns the reference that the core gave the order of an intent, by the ID its agent sent it as.
+func referencesOf(t *testing.T, pool *pgxpool.Pool) func(id string) string {
+	t.Helper()
+	var fief fiefs.ID
+	noErr(t, "the fief", pool.QueryRow(t.Context(), "SELECT fief_id FROM fiefs.fief").Scan(&fief))
+	return func(id string) string {
+		intent, err := execution.NewIntentID(fief, "uid-one", id)
+		noErr(t, "the intent", err)
+		return string(execution.NewClientRef("agent-1", string(demo.OffensiveSleeve), fief, intent))
 	}
 }
 

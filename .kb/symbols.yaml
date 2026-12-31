@@ -421219,3 +421219,69 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-demoyear-test-newsketchedyearon
+    title: newSketchedYearOn
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief that the demo's agent keeps trading after its played history, 2026-12-31
+      recorded_at: 2026-12-31T23:03:31.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agent-goes-on
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-atlimit
+    title: sketchedYear.atLimit
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief that the demo's agent keeps trading after its played history, 2026-12-31
+      recorded_at: 2026-12-31T23:03:31.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agent-goes-on
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-takeswithin
+    title: sketchedYear.takesWithin
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief that the demo's agent keeps trading after its played history, 2026-12-31
+      recorded_at: 2026-12-31T23:03:31.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agent-goes-on
+  - id: SYM-m1-cmd-core-demoyear-test-testthedemosagentgoeson
+    title: TestTheDemosAgentGoesOn
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief that the demo's agent keeps trading after its played history, 2026-12-31
+      recorded_at: 2026-12-31T23:03:31.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agent-goes-on
+  - id: SYM-m1-cmd-core-demoyear-test-sketchedyear-longestwithoutanorder
+    title: sketchedYear.longestWithoutAnOrder
+    status: active
+    sourceFile: cmd/core/demoyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief that the demo's agent keeps trading after its played history, 2026-12-31
+      recorded_at: 2026-12-31T23:11:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-agent-goes-on
+  - id: SYM-m1-cmd-core-playedyear-test-referencesof
+    title: referencesOf
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief that the demo's agent keeps trading after its played history, 2026-12-31
+      recorded_at: 2026-12-31T23:11:46.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played

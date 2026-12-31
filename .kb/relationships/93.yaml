@@ -2253,3 +2253,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-472303f7faee
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-takeswithin
+    to: TEST-demo-agent-goes-on
+    created_at: 2026-12-31T23:03:56.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e70cd81ed4f
