@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc95539e6a12
+  - type: implements
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-these
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:28:35.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-428e2ec19dda
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-these
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:28:35.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fd5c5a8ed8c

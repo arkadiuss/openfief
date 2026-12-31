@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5268ae8bdb5
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefreaders-fiefword-forreader
+    to: REQ-ui-fief-reader-pages
+    created_at: 2026-12-31T20:37:44.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c60dff751cee
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefreaders-fiefword-forreader
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:37:44.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02fa73752424

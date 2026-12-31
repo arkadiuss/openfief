@@ -1931,3 +1931,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a9f89e1ca17
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-readers-views-ordersfor
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:32:53.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-504258f5316c
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-readers-views-ordersfor
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:32:53.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16f68aa0db27
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-checkeachfief
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:52:31.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91cc7512665e

@@ -32,8 +32,8 @@ func TestModelsPageShowsTheSwitchTheProvidersTheTiersAndTheRoutes(t *testing.T) 
 		// The features, the MCP server's too, with where it answers.
 		"Ask box model", "Maintainer", "MCP server", "at /mcp on this address", "script token you allowed to use MCP",
 		`action="/settings/models/features/mcp"`,
-		// The agents', which can't be turned on until something runs them.
-		"Not built yet", "none is started whatever this says",
+		// The agents', with what else they need.
+		`action="/settings/models/features/agents"`, `aria-label="Turn on Agents"`, "none is started whatever this says",
 		// The providers with the terms they declare, prices and flags.
 		`id="providers-title"`, "cloud", "Its models run in a third party&#39;s cloud.", "keeps a request and its answer for 30 days",
 		"does not train models on them", "openai/gpt-x", "0.15 USD", "0.6 USD", "128000",
@@ -49,7 +49,7 @@ func TestModelsPageShowsTheSwitchTheProvidersTheTiersAndTheRoutes(t *testing.T) 
 		// The settings navigation names the page.
 		`<a href="/settings/models" aria-current="page">Models</a>`,
 	)
-	wantNoBody(t, rec, `aria-label="Allow cloud/openai/gpt-x to receive T0" checked`, `action="/settings/models/features/agents"`)
+	wantNoBody(t, rec, `aria-label="Allow cloud/openai/gpt-x to receive T0" checked`)
 	h.modelSettings.locked(func() { h.modelSettings.toggles["agents"] = true })
 	rec = h.serve(t, withSession(request(http.MethodGet, "/settings/models", ""), ownerSession))
 	wantBody(t, rec, `aria-label="Turn off Agents"`)

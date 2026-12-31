@@ -1896,3 +1896,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69f46f5ea06c
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-fakes-test-fakefiefs-found
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:57:00.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7456f0e3931

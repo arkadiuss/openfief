@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3715c1ca639
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-readers-views-readerof
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:31:03.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75483d32625a
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-readers-views-readerof
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:31:03.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0dc83ee92149

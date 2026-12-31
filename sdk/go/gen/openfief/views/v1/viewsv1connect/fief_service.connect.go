@@ -1,11 +1,16 @@
-// OpenFief's contract for the owner's pages of their fiefs (docs/DESIGN.md
-// D-55, D-229, D-235 to D-249). It only reads: nothing here approves, changes
-// or stops a fief.
+// OpenFief's contract for the pages of the fiefs (docs/DESIGN.md D-55, D-229,
+// D-235 to D-249, D-297). It only reads: nothing here approves, changes or stops
+// a fief.
 //
-// A fief's records are the owner's alone. FiefService is no part of the read
-// API (D-137): ReadService serves none of it, so no script token, demo
-// session, MCP client or Ask box reads it, and a viewer's session is refused
-// here.
+// The owner's session reads every fief. A viewer's session and a demo session
+// are readers (D-297): they read the fiefs on the accounts they may view, from
+// each fief's first approval on, and a fief's thesis only with the thesis grant.
+// What a reader isn't given is said where it stands: what waits for the owner,
+// why an approval was voided, and what an agent named its orders. To a reader, a
+// fief they may not see is one that doesn't exist.
+//
+// FiefService is no part of the read API (D-137): ReadService serves none of it,
+// so no script token, MCP client or Ask box reads it.
 //
 // The core serves FiefService on its plugin port (D-115) to the view plugin
 // that serves browsers, and to no other. Calling conventions are the
@@ -13,12 +18,15 @@
 // - Every call carries the view plugin's projected ServiceAccount token
 //   (audience openfief-core, D-27) as "Authorization: Bearer <token>"; a call
 //   without one, or from another plugin, fails with PERMISSION_DENIED.
-// - Every request carries origin and the owner's session_token. A missing,
-//   unknown, expired or revoked session fails with UNAUTHENTICATED; a
-//   read-scoped session, or an origin off the core's allow-list, fails with
-//   PERMISSION_DENIED.
+// - Every request carries origin and the session_token of the browser's session.
+//   A missing, unknown, expired or revoked session fails with UNAUTHENTICATED;
+//   an origin off the core's allow-list, and a reader's call for what waits for
+//   the owner, fails with PERMISSION_DENIED.
 // - A fief that doesn't exist fails with NOT_FOUND, and a page token or size
-//   that is out of range with INVALID_ARGUMENT.
+//   that is out of range with INVALID_ARGUMENT. For a reader both are so for a
+//   fief they may not see too.
+// - While the core can't tell what a reader may see, their calls fail with
+//   UNAVAILABLE.
 //
 // Money, quantities and percentages are decimal strings, never numbers, and
 // every percentage says what it is of. The text an agent writes, its thesis and
@@ -79,7 +87,7 @@ const (
 
 // FiefServiceClient is a client for the openfief.views.v1.FiefService service.
 type FiefServiceClient interface {
-	// HasFiefs says whether there is any fief, for the navigation.
+	// HasFiefs says whether there is any fief the caller may see, for the navigation.
 	HasFiefs(context.Context, *connect.Request[v1.HasFiefsRequest]) (*connect.Response[v1.HasFiefsResponse], error)
 	// ListFiefs returns the fiefs a page at a time: those that are over, closed
 	// or handed over, last, and the newest first otherwise.
@@ -87,15 +95,17 @@ type FiefServiceClient interface {
 	// GetFief returns one fief.
 	GetFief(context.Context, *connect.Request[v1.GetFiefRequest]) (*connect.Response[v1.GetFiefResponse], error)
 	// ListFiefOrders returns what a fief's agent asked to trade and what became
-	// of it, the latest first, a page at a time.
+	// of it, the latest first, a page at a time. Of a fief that doesn't exist the
+	// owner gets none.
 	ListFiefOrders(context.Context, *connect.Request[v1.ListFiefOrdersRequest]) (*connect.Response[v1.ListFiefOrdersResponse], error)
 	// ListFiefHistory returns what happened to a fief, the latest first, a page
 	// at a time: its changes of state with their reasons, the decisions on its
-	// terms and its breaches.
+	// terms and its breaches. A reader gets what happened since its first approval.
+	// Of a fief that doesn't exist the owner gets none.
 	ListFiefHistory(context.Context, *connect.Request[v1.ListFiefHistoryRequest]) (*connect.Response[v1.ListFiefHistoryResponse], error)
 	// GetFiefWaiting returns what of a fief waits for the owner besides its own
 	// approval and the orders that wait for theirs. It answers for a fief whose
-	// record can't be read too.
+	// record can't be read too. It is the owner's alone.
 	GetFiefWaiting(context.Context, *connect.Request[v1.GetFiefWaitingRequest]) (*connect.Response[v1.GetFiefWaitingResponse], error)
 }
 
@@ -191,7 +201,7 @@ func (c *fiefServiceClient) GetFiefWaiting(ctx context.Context, req *connect.Req
 
 // FiefServiceHandler is an implementation of the openfief.views.v1.FiefService service.
 type FiefServiceHandler interface {
-	// HasFiefs says whether there is any fief, for the navigation.
+	// HasFiefs says whether there is any fief the caller may see, for the navigation.
 	HasFiefs(context.Context, *connect.Request[v1.HasFiefsRequest]) (*connect.Response[v1.HasFiefsResponse], error)
 	// ListFiefs returns the fiefs a page at a time: those that are over, closed
 	// or handed over, last, and the newest first otherwise.
@@ -199,15 +209,17 @@ type FiefServiceHandler interface {
 	// GetFief returns one fief.
 	GetFief(context.Context, *connect.Request[v1.GetFiefRequest]) (*connect.Response[v1.GetFiefResponse], error)
 	// ListFiefOrders returns what a fief's agent asked to trade and what became
-	// of it, the latest first, a page at a time.
+	// of it, the latest first, a page at a time. Of a fief that doesn't exist the
+	// owner gets none.
 	ListFiefOrders(context.Context, *connect.Request[v1.ListFiefOrdersRequest]) (*connect.Response[v1.ListFiefOrdersResponse], error)
 	// ListFiefHistory returns what happened to a fief, the latest first, a page
 	// at a time: its changes of state with their reasons, the decisions on its
-	// terms and its breaches.
+	// terms and its breaches. A reader gets what happened since its first approval.
+	// Of a fief that doesn't exist the owner gets none.
 	ListFiefHistory(context.Context, *connect.Request[v1.ListFiefHistoryRequest]) (*connect.Response[v1.ListFiefHistoryResponse], error)
 	// GetFiefWaiting returns what of a fief waits for the owner besides its own
 	// approval and the orders that wait for theirs. It answers for a fief whose
-	// record can't be read too.
+	// record can't be read too. It is the owner's alone.
 	GetFiefWaiting(context.Context, *connect.Request[v1.GetFiefWaitingRequest]) (*connect.Response[v1.GetFiefWaitingResponse], error)
 }
 

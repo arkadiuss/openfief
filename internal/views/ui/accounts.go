@@ -28,7 +28,7 @@ const accountsTitle = "Accounts"
 // instances to pick from, the page the forms return to, and the core's
 // reason when it refused one.
 type accountsData struct {
-	// HasFiefs reports that the page links to the owner\'s fiefs: there is one, or
+	// HasFiefs reports that the page links to the fiefs: there is one, or
 	// the core could not say.
 	HasFiefs  bool
 	Owner     bool

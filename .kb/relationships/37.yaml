@@ -1910,3 +1910,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0255493d8b24
+  - type: implements
+    from: SYM-fiefread-fiefs-postgres-lapsing-store-firstapprovedat
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:30:13.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fcc5de583cd
+  - type: covered_by
+    from: SYM-fiefread-fiefs-postgres-lapsing-store-firstapprovedat
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:30:14.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cfa706ab48
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-fiefports-firstapproval
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:44:55.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0786d487ce7

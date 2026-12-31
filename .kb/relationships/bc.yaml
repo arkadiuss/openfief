@@ -2218,3 +2218,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-546982de4f91
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-these
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:46:11.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0827390f834
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-fief
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:46:24.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ecc7254e6ff
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-orders
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:50:39.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d40646c0758b

@@ -1847,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38b30a0dbd0e
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefaccess-test-checkthesis
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:41:37.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc0a002a9c9e

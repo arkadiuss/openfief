@@ -1,11 +1,16 @@
-// OpenFief's contract for the owner's pages of their fiefs (docs/DESIGN.md
-// D-55, D-229, D-235 to D-249). It only reads: nothing here approves, changes
-// or stops a fief.
+// OpenFief's contract for the pages of the fiefs (docs/DESIGN.md D-55, D-229,
+// D-235 to D-249, D-297). It only reads: nothing here approves, changes or stops
+// a fief.
 //
-// A fief's records are the owner's alone. FiefService is no part of the read
-// API (D-137): ReadService serves none of it, so no script token, demo
-// session, MCP client or Ask box reads it, and a viewer's session is refused
-// here.
+// The owner's session reads every fief. A viewer's session and a demo session
+// are readers (D-297): they read the fiefs on the accounts they may view, from
+// each fief's first approval on, and a fief's thesis only with the thesis grant.
+// What a reader isn't given is said where it stands: what waits for the owner,
+// why an approval was voided, and what an agent named its orders. To a reader, a
+// fief they may not see is one that doesn't exist.
+//
+// FiefService is no part of the read API (D-137): ReadService serves none of it,
+// so no script token, MCP client or Ask box reads it.
 //
 // The core serves FiefService on its plugin port (D-115) to the view plugin
 // that serves browsers, and to no other. Calling conventions are the
@@ -13,12 +18,15 @@
 // - Every call carries the view plugin's projected ServiceAccount token
 //   (audience openfief-core, D-27) as "Authorization: Bearer <token>"; a call
 //   without one, or from another plugin, fails with PERMISSION_DENIED.
-// - Every request carries origin and the owner's session_token. A missing,
-//   unknown, expired or revoked session fails with UNAUTHENTICATED; a
-//   read-scoped session, or an origin off the core's allow-list, fails with
-//   PERMISSION_DENIED.
+// - Every request carries origin and the session_token of the browser's session.
+//   A missing, unknown, expired or revoked session fails with UNAUTHENTICATED;
+//   an origin off the core's allow-list, and a reader's call for what waits for
+//   the owner, fails with PERMISSION_DENIED.
 // - A fief that doesn't exist fails with NOT_FOUND, and a page token or size
-//   that is out of range with INVALID_ARGUMENT.
+//   that is out of range with INVALID_ARGUMENT. For a reader both are so for a
+//   fief they may not see too.
+// - While the core can't tell what a reader may see, their calls fail with
+//   UNAVAILABLE.
 //
 // Money, quantities and percentages are decimal strings, never numbers, and
 // every percentage says what it is of. The text an agent writes, its thesis and
@@ -32,9 +40,9 @@ import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 import "openfief/views/v1/read_service.proto";
 
-// FiefService reads the owner's fiefs.
+// FiefService reads the fiefs.
 service FiefService {
-  // HasFiefs says whether there is any fief, for the navigation.
+  // HasFiefs says whether there is any fief the caller may see, for the navigation.
   rpc HasFiefs(HasFiefsRequest) returns (HasFiefsResponse);
 
   // ListFiefs returns the fiefs a page at a time: those that are over, closed
@@ -45,17 +53,19 @@ service FiefService {
   rpc GetFief(GetFiefRequest) returns (GetFiefResponse);
 
   // ListFiefOrders returns what a fief's agent asked to trade and what became
-  // of it, the latest first, a page at a time.
+  // of it, the latest first, a page at a time. Of a fief that doesn't exist the
+  // owner gets none.
   rpc ListFiefOrders(ListFiefOrdersRequest) returns (ListFiefOrdersResponse);
 
   // ListFiefHistory returns what happened to a fief, the latest first, a page
   // at a time: its changes of state with their reasons, the decisions on its
-  // terms and its breaches.
+  // terms and its breaches. A reader gets what happened since its first approval.
+  // Of a fief that doesn't exist the owner gets none.
   rpc ListFiefHistory(ListFiefHistoryRequest) returns (ListFiefHistoryResponse);
 
   // GetFiefWaiting returns what of a fief waits for the owner besides its own
   // approval and the orders that wait for theirs. It answers for a fief whose
-  // record can't be read too.
+  // record can't be read too. It is the owner's alone.
   rpc GetFiefWaiting(GetFiefWaitingRequest) returns (GetFiefWaitingResponse);
 }
 
@@ -111,6 +121,8 @@ enum FiefVoiding {
   FIEF_VOIDING_PASSKEY_REMOVED = 2;
   // The owner took their approvals back as they signed out everywhere (D-276).
   FIEF_VOIDING_TAKEN_BACK = 3;
+  // It was voided, and why is the owner's alone: all that a reader is told.
+  FIEF_VOIDING_WITHHELD = 4;
 }
 
 // FiefGains is what becomes of a fief's gains (D-237).
@@ -207,7 +219,8 @@ message FiefValue {
 // Ask box's model did, unless the owner edited it.
 message FiefThesis {
   string id = 1;
-  // The version whose text this is, which is the latest: the fief follows it.
+  // The version whose text this is, which is the latest: the fief follows it. To a
+  // reader it is the latest that the fief followed.
   // 0 when the thesis can't be read: only its ID is known then.
   int32 version = 2;
   string statement = 3;
@@ -219,7 +232,7 @@ message FiefThesis {
   // The version the owner read as they approved the fief, 0 when it isn't
   // recorded.
   int32 approved_version = 8;
-  // The thesis's latest version.
+  // The thesis's latest version; to a reader the same as version.
   int32 latest_version = 9;
 }
 
@@ -250,7 +263,7 @@ enum TradeSide {
 
 // FiefReservation is what an open order holds (D-241).
 message FiefReservation {
-  // The ID of the intent it is held for.
+  // The ID of the intent it is held for, as FiefOrder has it.
   string id = 1;
   TradeSide side = 2;
   Instrument instrument = 3;
@@ -279,10 +292,10 @@ message FiefKill {
   FiefKillScope scope = 1;
   google.protobuf.Timestamp killed_at = 2;
   // Whether the core still goes on with it: it hasn't taken all the authority
-  // there was yet.
+  // there was yet. Only the owner is told.
   bool unfinished = 3;
   // Whether nobody can tell that it is over the fief: it is of an agent or a
-  // sleeve, and the fief's own can't be read.
+  // sleeve, and the fief's own can't be read. A reader isn't given such a kill.
   bool uncertain = 4;
 }
 
@@ -315,6 +328,7 @@ message Fief {
   // Unset while nothing values the fief by prices that aren't too old.
   FiefValue value = 16;
 
+  // Unset when thesis_withheld is set.
   FiefThesis thesis = 17;
   repeated FiefHolding holdings = 18;
   repeated FiefReservation reservations = 19;
@@ -335,7 +349,7 @@ message Fief {
   FiefValueUnknown value_unknown = 26;
   // The prices of what it holds or held, needed for its value now or on a day
   // that has none yet, that another source disputes and the owner hasn't
-  // acknowledged (D-112): the newest 50.
+  // acknowledged (D-112): the newest 50. Only the owner is told.
   repeated FiefDisputedPrice disputed_prices = 27;
   // The image that its agent's plugin was seen to run last, under the install
   // that the owner leased the fief to, and since when. Only GetFief gives them;
@@ -353,7 +367,7 @@ message Fief {
   bool connected = 32;
   // What the exit-fee reserves of its holdings lack after a sale that was filled in
   // part; unset for nothing. Approving a suspended fief again puts it back, from
-  // what the fief has available.
+  // what the fief has available. Only the owner is told.
   Money exit_reserve_lacks = 33;
   // Whether the install of its agent's plugin that the owner leased the fief to is
   // still there: false once it was uninstalled, also when another was installed
@@ -362,9 +376,12 @@ message Fief {
   optional bool agent_installed = 34;
   // How many of its agent's orders may still be filled, those on their way to the
   // broker included, and neither the owner's own sales nor those being cancelled:
-  // what a kill would stop that nothing else does. Only GetFief says it; unset
-  // when that can't be told, and once the fief is over.
+  // what a kill would stop that nothing else does. Only GetFief says it, and only
+  // to the owner; unset when that can't be told, and once the fief is over.
   optional int32 open_orders = 35;
+  // Whether the caller has no thesis grant for the fief (D-297), or none of the
+  // versions it followed can be shown under it. It says nothing else of the thesis.
+  bool thesis_withheld = 36;
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).
@@ -462,6 +479,7 @@ message FiefDecision {
 
 // FiefFill is a fill of an order: what the broker did.
 message FiefFill {
+  // Empty for a reader, since a broker may name a fill after its order.
   string id = 1;
   string quantity = 2;
   Money price = 3;
@@ -484,7 +502,8 @@ enum FiefUnaccounted {
 // FiefOrder is an intent of a fief with the order it became, if it did.
 message FiefOrder {
   // The intent's ID: the one the agent gave it, a dot, and what tells it from another fief's or
-  // another install's of that name. The owner's own sale has another.
+  // another install's of that name. The owner's own sale has another. A reader gets a name that
+  // OpenFief derives from it: what an agent names its orders is its own text, as its thesis is.
   string id = 1;
   FiefOrderStatus status = 2;
   google.protobuf.Timestamp submitted_at = 3;
@@ -686,7 +705,7 @@ enum FiefBreachKind {
 // FiefBreach is a breach a fill raised.
 message FiefBreach {
   FiefBreachKind kind = 1;
-  // The fill's ID, empty for one no fill raised.
+  // The fill's ID, empty for one no fill raised, and for a reader, since a broker may name a fill after its order.
   string fill_id = 2;
 }
 
@@ -746,7 +765,7 @@ message ListFiefOrdersRequest {
   string origin = 1;
   string session_token = 2;
   string fief_id = 3;
-  // Only those that wait for the owner.
+  // Only those that wait for the owner, which only the owner may ask for.
   bool awaiting_owner = 4;
   // The most orders to return, 1 to 100; 0 means 20.
   int32 page_size = 5;

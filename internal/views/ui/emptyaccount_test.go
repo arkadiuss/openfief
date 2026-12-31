@@ -59,7 +59,7 @@ func TestFeedOf(t *testing.T) {
 		{"statement files, nothing granted", "xtb", flex, in("NothingGranted"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
 		{"syncs, no grant", "ibkr", flex, in("NoGrant"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
 		{"syncs, blocked", "ibkr", two, in("SignatureNotVerified"), true, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
-		{"statement files, starting", "xtb", flex, in("Progressing"), false, nil, accountFeed{Way: feedStarting, Connector: "flex-main"}},
+		{"statement files, starting", "xtb", flex, in("Progressing"), false, nil, accountFeed{Way: feedStarting, Connector: "flex-main", Diagnosable: true}},
 		{"bonds, waits to be checked", bondInstitution, flex, in("Pending"), false, nil, accountFeed{Way: feedStarting, Connector: "flex-main"}},
 		{"syncs, being removed", "ibkr", flex, in("Removing"), false, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
 		{"syncs, one waits and one runs", "ibkr", two, append([]*viewsv1.Plugin{{Instance: "old-main", Phase: "AwaitingApproval"}}, runs...), false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
@@ -230,16 +230,32 @@ func TestEmptyAccountWhoseConnectorDoesNotRun(t *testing.T) {
 }
 
 // TestEmptyAccountWhoseConnectorStarts checks that an account says that its
-// connector is starting, and is no step for the owner to take.
+// connector is starting, and is no step for the owner to take, and that it
+// leads to the plugin's row while that shows how to see what keeps it from
+// starting: a pod that keeps crashing stays in this phase.
 func TestEmptyAccountWhoseConnectorStarts(t *testing.T) {
 	t.Parallel()
+	const (
+		says = "Its connector ibkr-main is starting. Look again in a few minutes."
+		how  = ` If it doesn't start, <a href="/plugins#plugin-ibkr-main">Plugins</a> shows how to see what keeps it from starting.`
+	)
 	for _, institution := range []string{bondInstitution, "xtb", "ibkr"} {
-		h := emptyHarness(t, institution, false)
-		h.read.locked(func() { h.read.plugins = []*viewsv1.Plugin{{Instance: "ibkr-main", Phase: "Progressing"}} })
-		for _, path := range []string{emptyAccount, "/"} {
-			rec := h.ownersPage(t, path)
-			wantBody(t, rec, `<span class="pill pill-neutral">Starting</span>`, "Its connector ibkr-main is starting. Look again in a few minutes.")
-			wantNoBody(t, rec, "Go to Plugins", "Go to Accounts", "Connect a connector", "Sync now", "Not running", "Add bonds</a>", `class="next"`)
+		for _, phase := range []string{"Progressing", "Pending"} {
+			h := emptyHarness(t, institution, false)
+			h.read.locked(func() { h.read.plugins = []*viewsv1.Plugin{{Instance: "ibkr-main", Phase: phase}} })
+			for _, path := range []string{emptyAccount, "/"} {
+				rec := h.ownersPage(t, path)
+				wantBody(t, rec, `<span class="pill pill-neutral">Starting</span>`, says)
+				wantNoBody(t, rec, "Go to Plugins", "Go to Accounts", "Connect a connector", "Sync now", "Not running", "Add bonds</a>", `class="next"`)
+				if offered := strings.Contains(rec.Body.String(), says+how); offered != (phase == "Progressing") {
+					t.Errorf("%s on %s: leads to the plugin's row: %t", phase, path, offered)
+				}
+			}
+			rec := h.ownersPage(t, pluginsPath)
+			wantBody(t, rec, `<tr id="plugin-ibkr-main">`)
+			if shown := strings.Contains(rec.Body.String(), "describe pods -l openfief.io/plugin=ibkr-main"); shown != (phase == "Progressing") {
+				t.Errorf("%s: the plugins page shows the command: %t", phase, shown)
+			}
 		}
 	}
 }

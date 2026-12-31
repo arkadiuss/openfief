@@ -2281,3 +2281,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f7df7df836c
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefpages-test-bothversions
+    to: TEST-core-fief-pages
+    created_at: 2026-12-31T20:59:26.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20cefe538c05

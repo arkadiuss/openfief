@@ -1756,3 +1756,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b257d31a48e
+  - type: constrains
+    from: REQ-ui-fief-reader-pages
+    to: FACT-SUBJECT-UI-FIEF-READER-PAGES
+    created_at: 2026-12-31T20:28:06.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2af52657134a
+  - type: specified_by
+    from: REQ-ui-fief-reader-pages
+    to: SCEN-ui-fief-reader-pages
+    created_at: 2026-12-31T20:28:06.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a56f4442b156

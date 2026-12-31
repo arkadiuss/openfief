@@ -1924,3 +1924,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92789fec2e70
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-readers-views-readsthesis
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:32:42.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eb26797d7b9
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-readers-views-readsthesis
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:32:42.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3aa482425b0
+  - type: implements
+    from: SYM-fiefread-views-connectapi-fiefs-setopenandthesis
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:33:19.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba91d4e142a2
+  - type: covered_by
+    from: SYM-fiefread-views-connectapi-fiefs-setopenandthesis
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:33:19.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b94c88e5ace5

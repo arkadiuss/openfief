@@ -1,6 +1,7 @@
 package ingest_test
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -302,8 +303,8 @@ func TestReadWordsBesideNumbers(t *testing.T) {
 }
 
 // TestReadOrderAboveSeries checks that the kind of an order right above the first
-// series, in a text copied one cell a line, makes that row an order, and that a
-// page's title, also one above the table's headers, doesn't.
+// series, in a text copied one cell a line, makes that row an order, and that
+// "Zakup" and a page's title, also one above the table's headers, don't.
 func TestReadOrderAboveSeries(t *testing.T) {
 	t.Parallel()
 	const (
@@ -317,7 +318,7 @@ func TestReadOrderAboveSeries(t *testing.T) {
 		{"Przedterminowy wykup" + row, []readLine{{1, "", "An order of the kind “Przedterminowy wykup” adds no lot."}}},
 		{"Zamiana" + row, []readLine{{1, "", saysStatus}}},
 		{"Sprzedaż" + row, []readLine{{1, "", "OpenFief doesn't know orders of the kind “Sprzedaż”. " + write}}},
-		{"Konto/ZAKUP" + row, []readLine{{2, "", saysStatus}}},
+		{"Konto/ZAKUP" + row, []readLine{{3, "EDO0536 40 2026-05-04 cash", ""}}},
 		{"Wykup" + row, []readLine{{2, "EDO0536 40 2026-05-04 cash", ""}}},
 		{"Przedterminowy wykup/Emisja/Liczba/Data wykupu/EDO0536/40/2036-05-04/Przedterminowy wykup/EDO0636/30/2036-06-04", []readLine{
 			{5, "EDO0536 40 2026-05-04 cash matures 2036-05-04", ""}, {9, "EDO0636 30 2026-06-04 cash matures 2036-06-04", ""},
@@ -327,6 +328,31 @@ func TestReadOrderAboveSeries(t *testing.T) {
 		t.Run(tt.cells, func(t *testing.T) {
 			t.Parallel()
 			checkLines(t, strings.ReplaceAll(tt.cells, "/", "\n"), tt.want)
+		})
+	}
+}
+
+// TestReadOrdersWithKindAboveSeries checks a list of orders copied one cell a line, each with its kind
+// right above its series and its date below, after its value, with the columns' names and without them:
+// no order takes the next one's value.
+func TestReadOrdersWithKindAboveSeries(t *testing.T) {
+	t.Parallel()
+	for name, order := range map[string]string{
+		"with names":    "Wartość/%s PLN/Zakup/Emisja/%s/Status/Zrealizowana/Data złożenia/%s",
+		"without names": "%s PLN/Zakup/%s/Zrealizowana/%s",
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			text := fmt.Sprintf(order, "4 000,00", "EDO0536", "2026-05-12") + "/" + fmt.Sprintf(order, "3 000,00", "EDO0636", "2026-06-12")
+			list, err := ingest.ReadBondLotLines(strings.ReplaceAll(text, "/", "\n"), onDay(t, "2026-10-29"))
+			if err != nil {
+				t.Fatalf("ReadBondLotLines: %v", err)
+			}
+			for i := range list.Lines {
+				if l := &list.Lines[i]; l.Books() && l.Lot.Series().String() == "EDO0536" && l.Lot.Quantity.Decimal().String() != "40" {
+					t.Errorf("line %d reads as %s bonds of EDO0536, want 40 or a fix", l.Number, l.Lot.Quantity.Decimal())
+				}
+			}
 		})
 	}
 }

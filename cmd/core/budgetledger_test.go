@@ -14,6 +14,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
@@ -810,6 +811,44 @@ func TestOnlyTheOwnersSessionEndsAFief(t *testing.T) {
 		got := one[string](t, f, "SELECT args->'event'->>'Session' FROM river.river_job WHERE args->'event'->>'Kind' = $1", "fief."+string(id))
 		if got != string(ownerSessionID) {
 			t.Errorf("the event of %s names the session %q, want the owner's", id, got)
+		}
+	}
+}
+
+// TestARevocationsSignatureRevokesOnceAndStaysAsKept revokes a second fief with the nonce of the
+// first one's signature, which the database refuses, and changes the evidence, which it refuses too.
+func TestARevocationsSignatureRevokesOnceAndStaysAsKept(t *testing.T) {
+	t.Parallel()
+	f, ctx := newLedgerFixture(t), t.Context()
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+	first := revoking("fief-1")
+	_, err := f.ledger.Revoke(ctx, first)
+	noErr(t, "revoking", err)
+	kept, err := f.store.SignedRevocation(ctx, "fief-1")
+	noErr(t, "reading the signature", err)
+
+	again := revoking("fief-2")
+	again.Signature.Nonce = first.Signature.Nonce
+	_, err = f.ledger.Revoke(ctx, again)
+	if pgErr, ok := errors.AsType[*pgconn.PgError](err); !ok || pgErr.ConstraintName != "revocation_signature_once" {
+		t.Errorf("revoking another fief with the same nonce: %v, want revocation_signature_once", err)
+	}
+	if got := f.get(t, "fief-2").Fief.State; got != fiefs.StateActive {
+		t.Errorf("refused, the other fief is %s, want active", got)
+	}
+
+	for _, sql := range []string{
+		"UPDATE fiefs.revocation_signature SET origin = 'https://other.example.org'",
+		"DELETE FROM fiefs.revocation_signature", "TRUNCATE fiefs.revocation_signature",
+	} {
+		if _, err := f.pool.Exec(ctx, sql); err == nil {
+			t.Errorf("%s was taken", sql)
+		}
+		after, err := f.store.SignedRevocation(ctx, "fief-1")
+		noErr(t, "reading the signature again", err)
+		if diff := cmp.Diff(kept, after); diff != "" {
+			t.Errorf("the signature after %s (-want +got):\n%s", sql, diff)
 		}
 	}
 }

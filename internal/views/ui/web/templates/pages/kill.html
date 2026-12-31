@@ -50,7 +50,7 @@
   <p>It stands until you clear it with your passkey. After that you approve each fief again.</p>
   {{if .CantClear}}{{template "kill-cant-clear"}}{{end}}
   {{if .NoPasskey}}
-  <p class="alert alert-warn" data-kill-no-passkey><strong>Killing needs a passkey for this address.</strong> Without one you can turn agents and models off in <a href="/settings/models">Settings</a>: then no agent is woken. Orders already open stay open, and an agent at work now may still send one. Cancel those at your broker.</p>
+  <p class="alert alert-warn" data-kill-no-passkey><strong>Killing needs a passkey for this address.</strong> Without one you can turn agents and models off in <a href="/settings/models">Settings</a>: then no agent is woken. Orders already open stay open. An order the agent already asked for may still go out. Cancel those at your broker.</p>
   <div class="actions"><a class="button" href="/fiefs">Cancel</a></div>
   {{else}}
   <p>You confirm it with your passkey.</p>

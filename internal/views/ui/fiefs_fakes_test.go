@@ -32,7 +32,7 @@ var (
 )
 
 // fakeFiefs is an in-memory FiefService: it wants the plugin's token and the
-// owner's session. Without fiefs it has none.
+// owner's session or a reader's (fiefreaders_fakes_test.go). Without fiefs it has none.
 type fakeFiefs struct {
 	viewsv1connect.UnimplementedFiefServiceHandler
 
@@ -61,7 +61,7 @@ func (f *fakeFiefs) HasFiefs(_ context.Context, r *connect.Request[viewsv1.HasFi
 	if f.hasErr != nil {
 		return nil, f.hasErr
 	}
-	return connect.NewResponse(&viewsv1.HasFiefsResponse{Any: len(f.fiefs) > 0}), nil
+	return connect.NewResponse(&viewsv1.HasFiefsResponse{Any: len(f.seen(r.Msg.GetSessionToken(), f.fiefs)) > 0}), nil
 }
 
 // cutPage returns the page of rows that token names, a row's number, and the next one's.
@@ -88,7 +88,7 @@ func (f *fakeFiefs) ListFiefs(_ context.Context, r *connect.Request[viewsv1.List
 	if f.listErr != nil {
 		return nil, f.listErr
 	}
-	got, next, err := cutPage(f.fiefs, r.Msg.GetPageToken(), f.page)
+	got, next, err := cutPage(f.seen(r.Msg.GetSessionToken(), f.fiefs), r.Msg.GetPageToken(), f.page)
 	if err != nil {
 		return nil, err
 	}
@@ -99,7 +99,7 @@ func (f *fakeFiefs) GetFief(_ context.Context, r *connect.Request[viewsv1.GetFie
 	if err := f.admit("GetFief", r.Header(), r.Msg.GetSessionToken()); err != nil {
 		return nil, err
 	}
-	for _, fief := range slices.Concat(f.fiefs, f.unlisted) {
+	for _, fief := range f.seen(r.Msg.GetSessionToken(), slices.Concat(f.fiefs, f.unlisted)) {
 		if fief.GetId() == r.Msg.GetFiefId() {
 			return connect.NewResponse(&viewsv1.GetFiefResponse{Fief: fief}), nil
 		}
@@ -113,6 +113,9 @@ func (f *fakeFiefs) ListFiefOrders(_ context.Context, r *connect.Request[viewsv1
 	}
 	if f.ordersErr != nil {
 		return nil, f.ordersErr
+	}
+	if err := f.found(r.Msg.GetSessionToken(), r.Msg.GetFiefId(), r.Msg.GetAwaitingOwner()); err != nil {
+		return nil, err
 	}
 	var rows []*viewsv1.FiefOrder
 	for _, o := range f.orders[r.Msg.GetFiefId()] {
@@ -134,11 +137,14 @@ func (f *fakeFiefs) ListFiefHistory(_ context.Context, r *connect.Request[viewsv
 	if f.historyErr != nil {
 		return nil, f.historyErr
 	}
+	if err := f.found(r.Msg.GetSessionToken(), r.Msg.GetFiefId(), false); err != nil {
+		return nil, err
+	}
 	got, next, err := cutPage(f.history[r.Msg.GetFiefId()], r.Msg.GetPageToken(), f.page)
 	if err != nil {
 		return nil, err
 	}
-	return connect.NewResponse(&viewsv1.ListFiefHistoryResponse{Entries: got, NextPageToken: next}), nil
+	return connect.NewResponse(&viewsv1.ListFiefHistoryResponse{Entries: entriesFor(r.Msg.GetSessionToken(), got), NextPageToken: next}), nil
 }
 
 func (f *fakeFiefs) GetFiefWaiting(_ context.Context, r *connect.Request[viewsv1.GetFiefWaitingRequest]) (*connect.Response[viewsv1.GetFiefWaitingResponse], error) {
@@ -170,7 +176,10 @@ func (f *fakeFiefs) admit(method string, h http.Header, token string) error {
 	if _, err := scopeOf(token); err != nil {
 		return err
 	}
-	return owner(token)
+	if method == "GetFiefWaiting" {
+		return owner(token)
+	}
+	return nil
 }
 
 func (f *fakeFiefs) called(method string) int {

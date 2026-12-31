@@ -2309,3 +2309,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-687aeffd6b0c
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-testareadersfiefsaysthatitsthesisiswithheld
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:45:23.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db3dcf14a523

@@ -309168,39 +309168,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-access
-  - id: SYM-m1-cmd-core-fiefaccess-test-testfiefsaretheownersalone
-    title: TestFiefsAreTheOwnersAlone
-    status: active
-    sourceFile: cmd/core/fiefaccess_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24
-      recorded_at: 2026-12-24T20:22:24.705Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-access
-  - id: SYM-m1-cmd-core-fiefaccess-test-checkownersfief
-    title: checkOwnersFief
-    status: active
-    sourceFile: cmd/core/fiefaccess_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24
-      recorded_at: 2026-12-24T20:22:31.069Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-access
-  - id: SYM-m1-cmd-core-fiefaccess-test-checkfiefcalls
-    title: checkFiefCalls
-    status: active
-    sourceFile: cmd/core/fiefaccess_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24
-      recorded_at: 2026-12-24T20:22:36.507Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-access
   - id: SYM-m1-cmd-core-fiefaccess-test-checkreadapihasnofief
     title: checkReadAPIHasNoFief
     status: active
@@ -311734,17 +311701,6 @@ symbols:
       kind: agent
       ref: Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24
       recorded_at: 2026-12-24T20:41:27.037Z
-    relationships:
-      - type: executable_for
-        target: TEST-ui-fiefs
-  - id: SYM-m1-views-ui-fiefs-test-testthefiefspagesaretheownersalone
-    title: TestTheFiefsPagesAreTheOwnersAlone
-    status: active
-    sourceFile: internal/views/ui/fiefs_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24
-      recorded_at: 2026-12-24T20:41:34.219Z
     relationships:
       - type: executable_for
         target: TEST-ui-fiefs
@@ -345106,42 +345062,6 @@ symbols:
         target: TEST-core-fief-projection
       - type: implements
         target: REQ-fiefs-shared-from-first-approval
-  - id: SYM-rights-internal-modelrouter-app-settings-test-testafeaturenothingrunsstaysoff
-    title: TestAFeatureNothingRunsStaysOff
-    status: active
-    sourceFile: internal/modelrouter/app/settings_test.go
-    origin:
-      kind: agent
-      ref: The security review's note on the Agents toggle, 2026-12-24
-      recorded_at: 2026-12-25T15:37:33.479Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-unbuilt-feature
-  - id: SYM-rights-internal-modelrouter-connectapi-settings-test-testafeaturenothingrunsisrefused
-    title: TestAFeatureNothingRunsIsRefused
-    status: active
-    sourceFile: internal/modelrouter/connectapi/settings_test.go
-    origin:
-      kind: agent
-      ref: The security review's note on the Agents toggle, 2026-12-24
-      recorded_at: 2026-12-25T15:37:42.430Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-unbuilt-feature
-  - id: SYM-rights-internal-modelrouter-switch-feature-built
-    title: Feature.Built
-    status: active
-    sourceFile: internal/modelrouter/switch.go
-    origin:
-      kind: agent
-      ref: The security review's note on the Agents toggle, 2026-12-24
-      recorded_at: 2026-12-25T15:37:51.509Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-models-unbuilt-feature
-      - type: implements
-        target: REQ-models-unbuilt-feature-off
   - id: SYM-rights-cmd-core-grants-endonuninstall
     title: endOnUninstall
     status: active
@@ -414823,18 +414743,6 @@ symbols:
         target: TEST-demo-agent-layer
       - type: implements
         target: REQ-demo-agent-layer-off
-  - id: SYM-tooling-demo-validate-test-switch-on
-    title: switch_on
-    status: active
-    sourceFile: scripts/tests/demo-validate.test.sh
-    origin:
-      kind: agent
-      ref: Author decisions D-300, D-307, D-256, D-184 and D-17 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
-      recorded_at: 2026-12-30T16:25:30.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: executable_for
-        target: TEST-demo-agent-layer
   - id: SYM-m1-demo-guard-loadrequest
     title: LoadRequest
     status: active
@@ -421212,3 +421120,1880 @@ symbols:
         target: TEST-core-fief-attention
       - type: implements
         target: REQ-attention-undecided-check
+  - id: SYM-fiefread-cmd-core-fiefpages-fiefpages-ids
+    title: fiefPages.IDs
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:28:16.676Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefpages-fiefpages-these
+    title: fiefPages.These
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:28:28.933Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefpages-fiefpages-firstapproval
+    title: fiefPages.FirstApproval
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:28:39.289Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefpages-fiefpages-orderof
+    title: fiefPages.OrderOf
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:28:49.746Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefpages-fiefpages-listed
+    title: fiefPages.listed
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:00.067Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefpages-fiefpages-read
+    title: fiefPages.read
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:10.105Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-thesisaccess-heldtheses-grants
+    title: heldTheses.Grants
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:19.816Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-thesisaccess-heldtheses
+    title: heldTheses
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:29.174Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefreaders-fiefreaders-reader
+    title: fiefReaders.Reader
+    status: active
+    sourceFile: cmd/core/fiefreaders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:39.010Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefreaders-fiefreaders
+    title: fiefReaders
+    status: active
+    sourceFile: cmd/core/fiefreaders.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:48.785Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-execution-postgres-listing-store-hashed
+    title: Store.Hashed
+    status: active
+    sourceFile: internal/execution/postgres/listing.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:29:58.502Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-fiefs-postgres-lapsing-store-firstapprovedat
+    title: Store.FirstApprovedAt
+    status: active
+    sourceFile: internal/fiefs/postgres/lapsing.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:30:08.302Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-access
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-fiefview-views-withreaders
+    title: Views.WithReaders
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:30:17.857Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-fiefview-entriesof
+    title: entriesOf
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:30:27.367Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-fiefview-readers
+    title: Readers
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:30:37.335Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-fiefview-rights
+    title: Rights
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:30:46.811Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-readerof
+    title: Views.readerOf
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:30:56.524Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-sees
+    title: Views.sees
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:31:07.613Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-check
+    title: Views.check
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:31:19.181Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-seen
+    title: Views.seen
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:31:32.104Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-seenof
+    title: Views.seenOf
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:31:45.006Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-listfor
+    title: Views.listFor
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:31:58.583Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-fieffor
+    title: Views.fiefFor
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:32:11.480Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-given
+    title: Views.given
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:32:23.927Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-readsthesis
+    title: Views.readsThesis
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:32:35.605Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-ordersfor
+    title: Views.ordersFor
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:32:46.815Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-views-historyfor
+    title: Views.historyFor
+    status: active
+    sourceFile: internal/views/app/fiefview/readers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:32:58.990Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-reader-use-cases
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-connectapi-fiefs-setopenandthesis
+    title: setOpenAndThesis
+    status: active
+    sourceFile: internal/views/connectapi/fiefs.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:33:12.438Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-service
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-fief-forreader
+    title: Fief.ForReader
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:33:24.760Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-fief-withthesis
+    title: Fief.WithThesis
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:33:38.607Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-fiefthesis-at
+    title: FiefThesis.At
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:33:51.925Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-fieforder-forreader
+    title: FiefOrder.ForReader
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:34:03.933Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-fiefhistoryentry-forreader
+    title: FiefHistoryEntry.ForReader
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:34:20.956Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-voidedforreader
+    title: voidedForReader
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:34:33.275Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-fiefreader-fieforderalias
+    title: FiefOrderAlias
+    status: active
+    sourceFile: internal/views/fiefreader.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:34:54.176Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-for-a-reader
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getthesiswithheld
+    title: Fief.GetThesisWithheld
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:35:13.530Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-service
+      - type: implements
+        target: REQ-views-fief-readers
+  - id: SYM-fiefread-views-ui-fiefs-server-setfieflinks
+    title: server.setFiefLinks
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:35:31.515Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fiefs
+      - type: implements
+        target: REQ-ui-fief-pages-read-only
+  - id: SYM-fiefread-views-ui-fiefs-fiefcrumbs
+    title: fiefCrumbs
+    status: active
+    sourceFile: internal/views/ui/fiefs.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:35:56.581Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fiefs
+      - type: implements
+        target: REQ-ui-fief-pages-read-only
+  - id: SYM-fiefread-views-ui-fiefreaders-server-readerfiefpage
+    title: server.readerFiefPage
+    status: active
+    sourceFile: internal/views/ui/fiefreaders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:36:22.352Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-readers
+      - type: implements
+        target: REQ-ui-fief-reader-pages
+  - id: SYM-fiefread-views-ui-fiefreaders-readerrowof
+    title: readerRowOf
+    status: active
+    sourceFile: internal/views/ui/fiefreaders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:36:39.999Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-readers
+      - type: implements
+        target: REQ-ui-fief-reader-pages
+  - id: SYM-fiefread-views-ui-fiefreaders-fieforderrow-forreader
+    title: fiefOrderRow.forReader
+    status: active
+    sourceFile: internal/views/ui/fiefreaders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:37:03.710Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-readers
+      - type: implements
+        target: REQ-ui-fief-reader-pages
+  - id: SYM-fiefread-views-ui-fiefreaders-fiefword-forreader
+    title: fiefWord.forReader
+    status: active
+    sourceFile: internal/views/ui/fiefreaders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:37:33.927Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-readers
+      - type: implements
+        target: REQ-ui-fief-reader-pages
+  - id: SYM-fiefread-views-ui-fiefreaders-toreader
+    title: toReader
+    status: active
+    sourceFile: internal/views/ui/fiefreaders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:38:08.239Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-readers
+      - type: implements
+        target: REQ-ui-fief-reader-pages
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-newreadersfixture
+    title: newReadersFixture
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:38:45.758Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-demovisitor
+    title: readersFixture.demoVisitor
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:39:23.157Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-testwhoreadsthefiefs
+    title: TestWhoReadsTheFiefs
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:39:56.509Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-wantfiefs
+    title: readersFixture.wantFiefs
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:40:19.926Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checkfieflist
+    title: readersFixture.checkFiefList
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:40:39.054Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-codefor
+    title: codeFor
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:40:50.828Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-everypage
+    title: everyPage
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:41:06.816Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-checkthesis
+    title: checkThesis
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:41:25.428Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checkshared
+    title: readersFixture.checkShared
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:41:44.838Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checksharedhistory
+    title: readersFixture.checkSharedHistory
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:42:02.842Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-testareaderistoldnothingwhilenobodycansay
+    title: TestAReaderIsToldNothingWhileNobodyCanSay
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:42:17.438Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture
+    title: readersFixture
+    status: active
+    sourceFile: cmd/core/fiefaccess_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:42:33.137Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-access
+  - id: SYM-fiefread-views-app-fiefview-fiefview-test-records-ids
+    title: records.IDs
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:42:50.695Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-use-cases
+  - id: SYM-fiefread-views-app-fiefview-fiefview-test-records-these
+    title: records.These
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:43:07.892Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-use-cases
+  - id: SYM-fiefread-views-app-fiefview-fiefview-test-records-firstapproval
+    title: records.FirstApproval
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:43:23.425Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-use-cases
+  - id: SYM-fiefread-views-app-fiefview-fiefview-test-records-orderof
+    title: records.OrderOf
+    status: active
+    sourceFile: internal/views/app/fiefview/fiefview_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:43:37.182Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-use-cases
+  - id: SYM-fiefread-views-connectapi-fiefs-test-fiefports-reader
+    title: fiefPorts.Reader
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:43:51.055Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-views-connectapi-fiefs-test-fiefports-mayonfief
+    title: fiefPorts.MayOnFief
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:44:03.785Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-views-connectapi-fiefs-test-fiefports-ids
+    title: fiefPorts.IDs
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:44:17.313Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-views-connectapi-fiefs-test-fiefports-these
+    title: fiefPorts.These
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:44:32.581Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-views-connectapi-fiefs-test-fiefports-firstapproval
+    title: fiefPorts.FirstApproval
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:44:46.815Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-views-connectapi-fiefs-test-fiefports-orderof
+    title: fiefPorts.OrderOf
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:45:01.260Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-views-connectapi-fiefs-test-testareadersfiefsaysthatitsthesisiswithheld
+    title: TestAReadersFiefSaysThatItsThesisIsWithheld
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:45:15.682Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-checkowner
+    title: shelf.CheckOwner
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:45:27.382Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-reader
+    title: shelf.Reader
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:45:39.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-ids
+    title: shelf.IDs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:45:52.939Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-these
+    title: shelf.These
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:46:04.570Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-fief
+    title: shelf.Fief
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:46:16.427Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-any
+    title: shelf.Any
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:46:29.201Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-list
+    title: shelf.List
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:46:41.768Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-firstapproval
+    title: shelf.FirstApproval
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:46:53.922Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-history
+    title: shelf.History
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:47:07.176Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-orders
+    title: shelf.Orders
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:47:19.595Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-orderof
+    title: shelf.OrderOf
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:47:30.456Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-waiting
+    title: shelf.Waiting
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:47:41.705Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-testcontractareaderspages
+    title: TestContractAReadersPages
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:47:52.229Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-contract-wantpages
+    title: contract.wantPages
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:48:03.211Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-contract-wanteachpage
+    title: contract.wantEachPage
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:48:13.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf
+    title: shelf
+    status: active
+    sourceFile: internal/identity/spicedb/fiefreaders_contract_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:48:23.734Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-readers
+  - id: SYM-fiefread-views-app-fiefview-readers-test-firstapproval
+    title: firstApproval
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:48:33.531Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-newhouse
+    title: newHouse
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:48:43.372Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-checkowner
+    title: house.CheckOwner
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:48:52.915Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-reader
+    title: house.Reader
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:49:03.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-mayonfief
+    title: house.MayOnFief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:49:13.633Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-any
+    title: house.Any
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:49:23.121Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-ids
+    title: house.IDs
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:49:32.623Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-list
+    title: house.List
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:49:42.179Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-these
+    title: house.These
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:49:52.500Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-fief
+    title: house.fief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:51:05.634Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-firstapproval
+    title: house.FirstApproval
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:50:13.233Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-history
+    title: house.History
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:50:23.560Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-orders
+    title: house.Orders
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:50:33.943Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-orderof
+    title: house.OrderOf
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:50:44.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-waiting
+    title: house.Waiting
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:50:54.290Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-index
+    title: house.index
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:51:15.772Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-views
+    title: house.views
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:51:26.231Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-ordernames
+    title: orderNames
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:51:36.065Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-as
+    title: as
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:51:46.023Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-allof
+    title: allOf
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:51:55.608Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testwhoreadswhichfief
+    title: TestWhoReadsWhichFief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:52:04.767Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-checklist
+    title: checkList
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:52:14.461Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-checkeachfief
+    title: checkEachFief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:52:25.152Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-same
+    title: same
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:52:35.374Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-callsabout
+    title: callsAbout
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:52:46.103Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testwhatwaitsfortheowneristheirsalone
+    title: TestWhatWaitsForTheOwnerIsTheirsAlone
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:52:55.882Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testnoothersessionreads
+    title: TestNoOtherSessionReads
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:53:05.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testathesisneedsitsgrant
+    title: TestAThesisNeedsItsGrant
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:53:16.208Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testathesisthatcantbereadisnotwithheld
+    title: TestAThesisThatCantBeReadIsNotWithheld
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:53:26.380Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-unreadthesis-fief
+    title: unreadThesis.Fief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:53:37.410Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testareadersordersandhistory
+    title: TestAReadersOrdersAndHistory
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:53:47.869Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-checkreadersorders
+    title: checkReadersOrders
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:53:58.311Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testagrantendswiththenextcall
+    title: TestAGrantEndsWithTheNextCall
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:54:07.532Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testwithoutananswerthereisnofief
+    title: TestWithoutAnAnswerThereIsNoFief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:54:17.117Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-testhiddenfiefsareskippedapageatatime
+    title: TestHiddenFiefsAreSkippedAPageAtATime
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:54:26.848Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house
+    title: house
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:54:36.722Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-app-fiefview-readers-test-unreadthesis
+    title: unreadThesis
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:54:47.732Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-fiefread-views-fiefreader-test-wholefief
+    title: wholeFief
+    status: active
+    sourceFile: internal/views/fiefreader_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:54:58.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-for-a-reader
+  - id: SYM-fiefread-views-fiefreader-test-testeachfieldofafiefisareadersortheowners
+    title: TestEachFieldOfAFiefIsAReadersOrTheOwners
+    status: active
+    sourceFile: internal/views/fiefreader_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:55:09.640Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-for-a-reader
+  - id: SYM-fiefread-views-fiefreader-test-testareaderisnttoldwhatakillhaslefttodo
+    title: TestAReaderIsntToldWhatAKillHasLeftToDo
+    status: active
+    sourceFile: internal/views/fiefreader_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:55:22.640Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-for-a-reader
+  - id: SYM-fiefread-views-fiefreader-test-testanordersaliashasnothingofitsid
+    title: TestAnOrdersAliasHasNothingOfItsID
+    status: active
+    sourceFile: internal/views/fiefreader_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:55:39.913Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-for-a-reader
+  - id: SYM-fiefread-views-fiefreader-test-testanentryforareaderkeepswhytotheowner
+    title: TestAnEntryForAReaderKeepsWhyToTheOwner
+    status: active
+    sourceFile: internal/views/fiefreader_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:55:57.571Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-for-a-reader
+  - id: SYM-fiefread-views-fiefreader-test-testathesisataversion
+    title: TestAThesisAtAVersion
+    status: active
+    sourceFile: internal/views/fiefreader_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:56:13.166Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-for-a-reader
+  - id: SYM-fiefread-views-ui-fiefreaders-fakes-test-readsfiefs
+    title: readsFiefs
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_fakes_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:56:29.890Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-fakes-test-fakefiefs-seen
+    title: fakeFiefs.seen
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_fakes_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:56:43.101Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-fakes-test-fakefiefs-found
+    title: fakeFiefs.found
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_fakes_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:56:53.393Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-fakes-test-entriesfor
+    title: entriesFor
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_fakes_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:57:06.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-mainof
+    title: mainOf
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:57:16.754Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-testareaderspageshavenothingoftheowners
+    title: TestAReadersPagesHaveNothingOfTheOwners
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:57:29.806Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-checkreaderspage
+    title: checkReadersPage
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:57:42.151Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-testareaderseesthefiefitself
+    title: TestAReaderSeesTheFiefItself
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:57:53.053Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-testareaderofnofieffindsnone
+    title: TestAReaderOfNoFiefFindsNone
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:03.827Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-testareaderistoldwhenthecorecantanswer
+    title: TestAReaderIsToldWhenTheCoreCantAnswer
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:14.416Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-testnowordforareaderspeakstotheowner
+    title: TestNoWordForAReaderSpeaksToTheOwner
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:24.083Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-wordandsays
+    title: wordAndSays
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:33.015Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-titled
+    title: titled
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:41.818Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-fiefwordssaid
+    title: fiefWordsSaid
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:50.837Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-views-ui-fiefreaders-test-orderwordssaid
+    title: orderWordsSaid
+    status: active
+    sourceFile: internal/views/ui/fiefreaders_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:58:59.951Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-readers
+  - id: SYM-fiefread-cmd-core-fiefpages-test-bothversions
+    title: bothVersions
+    status: active
+    sourceFile: cmd/core/fiefpages_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T20:59:20.645Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-pages
+  - id: SYM-fiefread-views-app-fiefview-readers-test-house-fief-exported
+    title: house.Fief
+    status: active
+    sourceFile: internal/views/app/fiefview/readers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+      recorded_at: 2026-12-31T21:42:28.769Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-reader-use-cases
+  - id: SYM-m1-cmd-core-fiefactivation-test-testnoapprovallapseswhilethepastisplayed
+    title: TestNoApprovalLapsesWhileThePastIsPlayed
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-239 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the demo's awaited past, 2026-12-31
+      recorded_at: 2026-12-31T19:01:51.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
+  - id: SYM-m1-modelrouter-app-settings-test-testownerturnsagentsonandoff
+    title: TestOwnerTurnsAgentsOnAndOff
+    status: active
+    sourceFile: internal/modelrouter/app/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-256, D-261, D-300 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on releasing the agents, 2026-12-31, and the author's answer of 2026-12-31 that the demo's played history may turn on the switch and the Ask box's toggle stays the owner's
+      recorded_at: 2026-12-31T19:36:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-agents-toggle
+  - id: SYM-m1-modelrouter-postgres-store-test-testanearlieragentstoggleisturnedoff
+    title: TestAnEarlierAgentsToggleIsTurnedOff
+    status: active
+    sourceFile: internal/modelrouter/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-256, D-261, D-300 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on releasing the agents, 2026-12-31, and the author's answer of 2026-12-31 that the demo's played history may turn on the switch and the Ask box's toggle stays the owner's
+      recorded_at: 2026-12-31T19:36:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-agents-toggle-migration
+  - id: SYM-m1-cmd-core-agents-test-testactivatingsaysthatpermissionsarentenforced
+    title: TestActivatingSaysThatPermissionsArentEnforced
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-256, D-261, D-300 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on releasing the agents, 2026-12-31, and the author's answer of 2026-12-31 that the demo's played history may turn on the switch and the Ask box's toggle stays the owner's
+      recorded_at: 2026-12-31T19:36:13.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-m1-cmd-core-playedyear-test-valueswhatwastraded
+    title: valuesWhatWasTraded
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on walking the demo's own path, 2026-12-31
+      recorded_at: 2026-12-31T19:40:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played
+  - id: SYM-m1-cmd-core-budgetledger-test-testarevocationssignaturerevokesonceandstaysaskept
+    title: TestARevocationsSignatureRevokesOnceAndStaysAsKept
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the tests of the signed revocation's table, 2026-12-31
+      recorded_at: 2026-12-31T21:35:15.525Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadorderswithkindaboveseries
+    title: TestReadOrdersWithKindAboveSeries
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the kind of order above a series, 2026-12-31
+      recorded_at: 2026-12-31T21:48:46.349Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread

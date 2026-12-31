@@ -1882,3 +1882,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-007de1566201
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-fief-exported
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T21:42:36.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bc97106e6e3

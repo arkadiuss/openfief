@@ -2,7 +2,7 @@
 # calls no model, with the owner's approval of the one thing an agent may ask for, its way to the core. The demo's fief
 # belongs to this install (D-307): deleting the Plugin and applying it again makes another agent, whose fief it isn't.
 # spec.manifest must equal the image's signed label, plugins/agent-scripted/manifest.json (`task plugins:labels:check`
-# compares them). The digest is a placeholder that ../openfief's `images:` sets once the layer is on.
+# compares them). The digest is a placeholder that ../openfief's `images:` sets.
 apiVersion: openfief.io/v1alpha1
 kind: Plugin
 metadata:

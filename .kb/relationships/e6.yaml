@@ -2036,3 +2036,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c722682443d3
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefreaders-fieforderrow-forreader
+    to: REQ-ui-fief-reader-pages
+    created_at: 2026-12-31T20:37:14.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21890e7dfa87
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefreaders-fieforderrow-forreader
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:37:14.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b48ead89276

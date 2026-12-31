@@ -118,7 +118,7 @@ An account gets its data in one of three ways, and the pages on the way say the 
 | By lots or files, its connector not installed | *Nothing has been booked yet.*, pill *Not set up* | *Its connector {name} isn't installed. Install it again under the same name, or delete the account on the Accounts page and add it again.* | *Go to Accounts* |
 | By sync, its connector not installed | as above | *Its connector {name} isn't installed, so nothing arrives.* | *Connect a connector*; *Enter a cash balance instead* |
 | Any, its connector waiting for approval | *Nothing has been booked yet.*, pill *Waits for approval* | *Its connector {name} waits for your approval.* | *Go to Plugins* |
-| Any, its connector starting | *Nothing has been booked yet.*, pill *Starting* | *Its connector {name} is starting. Look again in a few minutes.* | none |
+| Any, its connector starting | *Nothing has been booked yet.*, pill *Starting* | *Its connector {name} is starting. Look again in a few minutes. If it doesn't start, Plugins shows how to see what keeps it from starting.* The last sentence is left out until OpenFief has checked the plugin, since the page has nothing to show then. | none; *Plugins* links to its row |
 | Any, its connector not running for another reason | *Nothing has been booked yet.*, pill *Not running* | *Its connector {name} isn't running.* | *Go to Plugins* |
 | No connector | *Nothing brings data into this account.*, pill *Not set up* | *No connector is connected to it, so it stays empty.* | *Connect a connector*; *Enter a cash balance instead* |
 | Any, for a viewer | *No data yet.* | *Nothing has been booked in this account. Its holdings and value show here once the owner brings its data in.* | none |

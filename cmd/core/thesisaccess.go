@@ -47,6 +47,16 @@ func newThesisGrants(store *identitypg.Store, demo identityapp.DemoMarker, dir i
 	return identityapp.NewThesisGrants(store, identityapp.NewTokens(store, now, nil), dir, store, proj, now).WithDemo(demo).WithRepair(az.fellBehind)
 }
 
+// heldTheses reads the thesis grants, for the policy: SpiceDB holds them itself.
+type heldTheses struct{ store *identitypg.Store }
+
+var _ identityapp.GrantReader = heldTheses{}
+
+// Grants implements identityapp.GrantReader.
+func (h heldTheses) Grants(ctx context.Context, m identity.GrantMatch, inForceOnly bool) ([]identity.Grant, error) {
+	return h.store.ThesisGrants(ctx, m, inForceOnly) //nolint:wrapcheck // the store says what it did
+}
+
 // startTheses ends, at start, the thesis grants whose holder or target went while the core
 // was down, and makes SpiceDB hold exactly the others, again until that succeeded. After it
 // the repair of the accounts' grants does the same for these (repairTheses). View plugins are

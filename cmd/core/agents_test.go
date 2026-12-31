@@ -102,6 +102,20 @@ func wantAnswer(t *testing.T, what string, may func(context.Context) error, why 
 	}
 }
 
+// TestActivatingSaysThatPermissionsArentEnforced checks that a core without agents' permissions gives that as the reason,
+// and not that agents are off, and that one where they are off doesn't.
+func TestActivatingSaysThatPermissionsArentEnforced(t *testing.T) {
+	t.Parallel()
+	policy := identityapp.NewGrantPolicy(nil, nil)
+	on := fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: map[modelrouter.Feature]bool{modelrouter.FeatureAgents: true}}}
+	if err := newAgentGate(on, policy, nil).MayActivate(t.Context()); !errors.Is(err, fiefsapp.ErrAgentsNotEnforced) {
+		t.Errorf("agents on: MayActivate = %v, want ErrAgentsNotEnforced", err)
+	}
+	if err := newAgentGate(fakeSwitch{}, policy, nil).MayActivate(t.Context()); err == nil || errors.Is(err, fiefsapp.ErrAgentsNotEnforced) {
+		t.Errorf("agents off: MayActivate = %v, want that they are off", err)
+	}
+}
+
 // TestActivatingAsksNoSpiceDB checks that a core on SpiceDB says whether a fief may
 // become active without a call to it, which no change's transaction makes, and that the
 // switch still decides.

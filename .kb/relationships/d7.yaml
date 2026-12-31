@@ -1742,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b54305adf8eb
+  - type: verified_by
+    from: SCEN-ui-fief-reader-pages
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:28:04.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-856a1804bb2c

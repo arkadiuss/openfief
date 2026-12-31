@@ -111,40 +111,16 @@ model_layer_failures() {
 }
 
 # history_layer_failures prints one line for each way the layer of the demo's agent (deploy/demo/history, docs/dev/demo.md)
-# is wrong, and nothing when it is right. While deploy/demo/openfief-with-history exists the layer is off: that directory
-# is the demo with it, and the live demo ($2, its build) must have no part of it. Once the live demo has the agent, its own
-# build is checked, and each of our images in it must be in the `images:` list that scripts/demo/pin-images.sh pins. The
-# demo with the layer must: build, with every image pinned by digest; have one digest for the agent's image, the core and
+# is wrong, and nothing when it is right. $2 is the build of the live demo, which must: have each of our images in the
+# `images:` list that scripts/demo/pin-images.sh pins; have one digest for the agent's image, the core and
 # the history; load the demo before the history is played; give the API server's token to the history's container alone, to
 # read that Plugin and nothing else; and have a grant that approves what the agent's manifest asks for.
 history_layer_failures() {
-  local dir="$1" live="$2" on built part name
-  [ -d "$dir/history" ] || return 0
-  part="$(gojq -r --yaml-input '
-    (select(.kind == "Plugin" and .metadata.name == "demo-agent") | "the Plugin demo-agent"),
-    (select(.kind == "Job") | .spec.template.spec.containers[] | select(.name == "demo-history") | "the container demo-history"),
-    (select(.kind == "Deployment" and .metadata.name == "openfief-core") | .spec.template.spec.containers[0].args[]
-      | select(startswith("--trading=") or startswith("--scripted-agent-digests=")))' "$live")"
-  built="$(mktemp)"
-  if [ -d "$dir/openfief-with-history" ]; then
-    if [ -n "$part" ]; then
-      echo "the live demo ($dir/openfief) has a part of the agent's layer while it is off: $(tr '\n' ' ' <<<"$part")"
-    fi
-    if ! kustomize build "$dir/openfief-with-history" >"$built" 2>/dev/null; then
-      echo "the agent's layer does not build with the demo ($dir/openfief-with-history)"
-      rm -f "$built"
-      return 0
-    fi
-  else
-    cp "$live" "$built"
-    for name in $(gojq -r --yaml-input '.. | objects | select(has("image")) | .image | strings' "$live" | sed 's/@.*//' | grep '^ghcr.io/arkadiuss/openfief/' | sort -u); do
-      gojq --yaml-input -e --arg n "$name" '.images | any(.[]; .name == $n)' "$dir/openfief/kustomization.yaml" >/dev/null ||
-        echo "the live demo deploys $name, which $dir/openfief/kustomization.yaml does not list under images: nothing would pin it"
-    done
-  fi
-  if [ -n "$(unpinned_images "$built")" ]; then
-    echo "the agent's layer deploys images not pinned by digest: $(unpinned_images "$built" | tr '\n' ' ')"
-  fi
+  local dir="$1" live="$2" name
+  for name in $(gojq -r --yaml-input '.. | objects | select(has("image")) | .image | strings' "$live" | sed 's/@.*//' | grep '^ghcr.io/arkadiuss/openfief/' | sort -u); do
+    gojq --yaml-input -e --arg n "$name" '.images | any(.[]; .name == $n)' "$dir/openfief/kustomization.yaml" >/dev/null ||
+      echo "the live demo deploys $name, which $dir/openfief/kustomization.yaml does not list under images: nothing would pin it"
+  done
   gojq -r --yaml-input -s '
     def one(k; n): map(select(.kind == k and .metadata.name == n))[0] // {};
     def digest: map(select(.name == "OPENFIEF_SCRIPTED_AGENT_DIGEST"))[0].value;
@@ -171,8 +147,7 @@ history_layer_failures() {
           then "the demo-seed Job may do more than read the Plugin demo-agent, or less" else empty end),
         (if ($grant.spec // {}) != {capabilities: ($agent.spec.manifest.capabilities // [])}
           then "the PluginGrant demo-agent does not approve exactly what the agent asks for" else empty end)
-      ] | .[]' "$built"
-  rm -f "$built"
+      ] | .[]' "$live"
 }
 
 # telemetry_failures prints one line for each way the demo's telemetry layer (deploy/demo/telemetry, docs/dev/demo.md#telemetry)

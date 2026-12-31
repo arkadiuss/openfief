@@ -1,5 +1,5 @@
 ---
-title: Only the owner's session, through a view plugin that serves browsers, reads a fief, its orders and its history
+title: Only a browser's session, through a view plugin that serves browsers, reads a fief, its orders and its history
 status: open
 firmness: exploratory
 tags:
@@ -7,23 +7,24 @@ tags:
   - ui
   - decision:D-55
   - decision:D-137
+  - decision:D-297
 origin:
   kind: agent
-  ref: Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24
-  recorded_at: '2026-12-24T19:42:25.009Z'
-semantic_text: Only the owner's session, through a view plugin that serves browsers, reads a fief, its orders and its history; the read API serves nothing about a fief.
-rationale: No decision on main names another reader, so the option that lets less happen stands until one does.
+  ref: Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31
+  recorded_at: '2026-12-31T20:28:09.827Z'
+semantic_text: Only the session of the owner, a viewer or a demo's visitor, through a view plugin that serves browsers, reads a fief, its orders and its history; the read API serves nothing about a fief.
+rationale: D-297 names the readers of an account as those of its fiefs. It names no script token and no other plugin, so these get nothing.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 78d8f24e7633e6119be2c399aa65a144d28260e6ea4d104391d744918d5794f5
+semantic_source_hash: cc5efb305a38cd087881d813549b76e135dcccaec010e11e2838662daa46f000
 semantic_inventory:
-  - claim_key: CLAIM-8B4EC3A8451326BA
-    claim_text: Only the owner's session, through a view plugin that serves browsers, reads a fief, its orders and its history
+  - claim_key: CLAIM-24376190F7125F64
+    claim_text: Only the session of the owner, a viewer or a demo's visitor, through a view plugin that serves browsers, reads a fief, its orders and its history
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 110
+      end: 145
     subjects:
       - views.fief_readers
   - claim_key: CLAIM-BC7D4EBD75342824
@@ -31,22 +32,22 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 112
-      end: 152
+      start: 147
+      end: 187
     subjects:
       - views.fief_readers
 logic_claims:
-  - CLAIM-8B4EC3A8451326BA
+  - CLAIM-24376190F7125F64
   - CLAIM-BC7D4EBD75342824
 id: REQ-views-fiefs-owner-only
 type: req
 ---
-Only the owner's session, through a view plugin that serves browsers, reads a fief, its orders and its history; the read API serves nothing about a fief.
+Only the session of the owner, a viewer or a demo's visitor, through a view plugin that serves browsers, reads a fief, its orders and its history; the read API serves nothing about a fief.
 
 ## Context
 
-No decision on main names another reader, so the option that lets less happen stands until one does. This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
+What a viewer and a visitor are given is REQ-views-fief-readers. This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
 
 ## Source
 
-Author decisions D-55, D-137, D-192, D-235 to D-250 and D-285 in docs/DESIGN.md, with the coordinator session's brief on the fiefs' pages, 2026-12-24.
+Author decisions D-297 and D-300 in docs/DESIGN.md, and the coordinator session's brief on who reads a fief, 2026-12-31.

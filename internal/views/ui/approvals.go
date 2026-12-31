@@ -631,6 +631,8 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 // agent by the rule for the reason, and nothing for any other rule.
 func waitingForAgentWords(rule, reason string) string {
 	switch {
+	case rule == "agents" && reason == "not_enforced":
+		return "agents run only on a core that asks SpiceDB for permissions (--authz=spicedb), and this one doesn't. Start it that way first."
 	case rule == "agents":
 		return "agents are off. Turn them on in Settings first."
 	case rule == ruleAgentInstalled && reason == "not_running":

@@ -1896,3 +1896,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a47b195d137
+  - type: executable_for
+    from: SYM-fiefread-views-fiefreader-test-testareaderisnttoldwhatakillhaslefttodo
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:55:30.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81f948f63e28

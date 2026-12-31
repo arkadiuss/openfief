@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f5bea99c688
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-fiefports-these
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:44:40.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32eaa73bba4

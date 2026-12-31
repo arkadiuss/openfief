@@ -23,6 +23,9 @@ const (
 	// browserSignInViewer is where they get the session of a viewer the
 	// owner granted nothing yet (D-210).
 	browserSignInViewer = "/test/sign-in-viewer"
+	// browserSignInReader is where they get the session of a reader of the fiefs
+	// (D-297): one with the thesis grant when the query has theses.
+	browserSignInReader = "/test/sign-in-reader"
 	// browserEndedSession is where they get a session the core rejects.
 	browserEndedSession = "/test/ended-session"
 	// browserTurnstile is the environment variable that puts Turnstile on the Ask
@@ -199,6 +202,14 @@ func TestServeForBrowser(t *testing.T) {
 	})
 	// Here the browser gets a session the core no longer accepts, as one
 	// that expired or was revoked (D-151's wipe when the session ends).
+	mux.HandleFunc("GET "+browserSignInReader, func(w http.ResponseWriter, r *http.Request) {
+		token := demoSession
+		if r.URL.Query().Has("theses") {
+			token = viewerSession
+		}
+		setSession(w, token, issued(identityv1.SessionScope_SESSION_SCOPE_READ))
+		http.Redirect(w, r, fiefsPath, http.StatusSeeOther)
+	})
 	mux.HandleFunc("GET "+browserEndedSession, func(w http.ResponseWriter, r *http.Request) {
 		setSession(w, "session-ended", issued(identityv1.SessionScope_SESSION_SCOPE_OWNER))
 		http.Redirect(w, r, "/", http.StatusSeeOther)

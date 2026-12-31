@@ -1,6 +1,6 @@
 ---
 title: A feature that nothing runs yet can't be turned on
-status: open
+status: closed
 firmness: exploratory
 tags:
   - models

@@ -3,7 +3,7 @@ title: Quickstart
 description: A ten-minute tour of a running OpenFief on the public demo, with synthetic data, from the overview to the plugins, and where to go next.
 ---
 
-The quickest way to see OpenFief is the public demo at [demo.openfief.dev](https://demo.openfief.dev). It runs a recent build of `main` on one small k3s machine, with a generated portfolio that belongs to no one: about a year of history across two brokers and treasury bonds in an [IKE](glossary.md#other-terms-and-abbreviations), and a practice account that waits for an AI agent, with 10,000 PLN of made-up cash. The demo keeps it valued through today, and nothing you do there changes it.
+The quickest way to see OpenFief is the public demo at [demo.openfief.dev](https://demo.openfief.dev). It runs a recent build of `main` on one small k3s machine, with a generated portfolio that belongs to no one: about a year of history across two brokers and treasury bonds in an [IKE](glossary.md#other-terms-and-abbreviations), and a practice account where a scripted agent, with no AI model, has traded for about a year, starting with 10,000 PLN of made-up cash. The demo keeps it valued through today, and nothing you do there changes it.
 
 This tour shows what an install runs. [Install a release](guides/install.md) sets up your own from a release's signed bundle, and [Expose OpenFief](guides/expose.md) and [Build a plugin](guides/build-a-plugin.md) show the parts you would add.
 
@@ -42,7 +42,7 @@ Open [demo.openfief.dev](https://demo.openfief.dev). The sign-in page offers two
 The overview answers "what do I own, and how is it doing":
 
 - **The total** on today's date, in the reporting currency, PLN: every holding at its stored valuation, plus cash. Amounts keep their own currency everywhere else and are converted only for totals ([Valuation](concepts/valuation.md)).
-- **Accounts**, one per institution account, each in a [sleeve](glossary.md): the offensive part of the portfolio, which agents will one day lease from, or the defensive part, which they never touch ([Portfolio](concepts/portfolio.md)). *Valued through* is the last day the account has stored valuations for. When a price, a rate or an import changes something, a queue revalues the affected days and the date catches up.
+- **Accounts**, one per institution account, each in a [sleeve](glossary.md): the offensive part of the portfolio, which agents lease from, or the defensive part, which they never touch ([Portfolio](concepts/portfolio.md)). *Valued through* is the last day the account has stored valuations for. When a price, a rate or an import changes something, a queue revalues the affected days and the date catches up.
 - **Allocation**, switchable between asset class, currency, institution and sleeve.
 - **Value over time** as a time-weighted return index from go-live, 100 on the first day, so money you pay in or take out doesn't count as performance.
 
@@ -66,10 +66,11 @@ Two pages collect what needs your attention: **Balance assertions** lists every 
 
 ## 5. The plugins
 
-**Plugins** lists the plugin instances running in the cluster:
+**Plugins** lists the plugin instances running in the cluster, among them:
 
 - `nbp`, a connector: it fetches NBP's exchange rates from `api.nbp.pl`, the only host its [grant](glossary.md) allows.
 - `ui`, a view: the page you are reading it on.
+- `demo-agent`, an agent: the script that trades in the practice account. It reaches the core and nothing else ([How agents trade](agents.md)).
 
 The **Trust** column says who signed each image, here OpenFief's CI, and the image digest says exactly which build runs. Plugins are installed, approved and removed with the `openfief` command line, never from the UI ([Plugins](concepts/plugins.md)).
 

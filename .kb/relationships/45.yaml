@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8ea05137bc3
+  - type: implements
+    from: SYM-fiefread-execution-postgres-listing-store-hashed
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:30:04.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c115cb70b849
+  - type: covered_by
+    from: SYM-fiefread-execution-postgres-listing-store-hashed
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:30:04.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d555b6a16d33

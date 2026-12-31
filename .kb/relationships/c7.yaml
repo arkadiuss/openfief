@@ -1637,3 +1637,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccedc6354090
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-firstapproval
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:50:19.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf3e7ceb5217
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testagrantendswiththenextcall
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:12.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b434302c88ea
