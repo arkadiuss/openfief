@@ -2057,3 +2057,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c76cbf451c9d
+  - type: executable_for
+    from: SYM-stays-cmd-core-fiefrules-test-reconciledrules-shape
+    to: TEST-core-fief-sales
+    created_at: 2026-12-31T16:13:10.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d59c08eec55

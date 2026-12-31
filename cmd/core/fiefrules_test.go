@@ -28,6 +28,21 @@ func (s *ruledSources) PolicyVersion(ctx context.Context, fief fiefs.ID) (string
 	return s.FiefRules.PolicyVersion(ctx, fief) //nolint:wrapcheck // the rules' own error
 }
 
+// reconciledRules are the gateway's sources with the fiefs' own rule sets.
+type reconciledRules struct {
+	reconciledSources
+
+	rules *executionapp.FiefRules
+}
+
+func (s *reconciledRules) Policy(ctx context.Context, fief fiefs.ID) (executionapp.Policy, error) {
+	return s.rules.Policy(ctx, fief) //nolint:wrapcheck // the rules' own error
+}
+
+func (s *reconciledRules) PolicyVersion(ctx context.Context, fief fiefs.ID) (string, error) {
+	return s.rules.PolicyVersion(ctx, fief) //nolint:wrapcheck // the rules' own error
+}
+
 // newRuledFixture is the ledger's fixture with each fief judged by its own rule set.
 func newRuledFixture(t *testing.T) *ledgerFixture {
 	t.Helper()

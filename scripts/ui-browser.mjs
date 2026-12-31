@@ -1323,7 +1323,7 @@ async function kills(browser) {
   const button = page.locator('[data-webauthn="kill"]');
   await page.goto(base + '/fiefs/fief-active', { waitUntil: 'networkidle' });
   await Promise.all([page.waitForURL('**/fiefs/kill?**'), page.click('text=Kill this agent')]);
-  check((await page.textContent('#kill-title')).includes('agent-forest') && (await page.textContent('main')).includes('Nothing is sold.'), 'kills: the page does not name the agent, or say that nothing is sold');
+  check((await page.textContent('#kill-title')).includes('agent-forest') && (await page.textContent('main')).includes('A kill sells nothing.'), 'kills: the page does not name the agent, or say that nothing is sold');
   check(await page.locator('[data-kill-stands]').count() === 0, 'kills: opening the page killed the agent');
   await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: false });
   await button.click();

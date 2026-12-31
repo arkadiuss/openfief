@@ -43,7 +43,7 @@
     <li>Each active fief is suspended: its agent can't trade and isn't woken.</li>
     {{if .Trading}}<li>The open orders of these agents are cancelled at the broker.</li>{{end}}
     <li>Orders and approvals that wait for you are ended.</li>
-    <li>Each fief keeps what it holds. Nothing is sold.</li>
+    <li>Each fief keeps what it holds. A kill sells nothing.</li>
     {{if .OwnSales}}<li>A sale you ordered yourself stays open.</li>{{end}}
   </ul>
   {{if and (not .Unread) (not .Trading)}}{{template "kill-trading-off"}}{{end}}

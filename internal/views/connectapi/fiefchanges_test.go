@@ -193,7 +193,7 @@ func changeCalls(t *testing.T) map[string]changeCall {
 	caller := fiefchange.Caller{Origin: "o", SessionToken: "owner"}
 	changed := &viewsv1.FiefChanged{EndedOrders: 2, Suspended: true}
 	return map[string]changeCall{
-		"GetFiefChoices": {asks: "choices", says: &viewsv1.GetFiefChoicesResponse{}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
+		"GetFiefChoices": {asks: "choices", says: &viewsv1.GetFiefChoicesResponse{SuggestedDrawdownLimitPercent: "0"}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
 			return msgOf(c.GetFiefChoices(ctx, connect.NewRequest(&viewsv1.GetFiefChoicesRequest{Origin: "o", SessionToken: s})))
 		}},
 		"ProposeFief": {
@@ -432,6 +432,7 @@ func TestWhatAFiefCanBeIsSaid(t *testing.T) {
 	t.Parallel()
 	p := &changePorts{manual: true, choices: views.FiefChoices{
 		Theses: []views.FiefChoiceThesis{{ID: "thesis-1", Statement: "Demand lasts."}}, Agents: []string{"agent-1"}, AgentsUnknown: true,
+		SuggestedDrawdownLimit: kernel.NewDecimal(125, -1),
 		Sleeves: []views.FiefChoiceSleeve{{ID: "s", Name: "Satellite", Accounts: []views.FiefChoiceAccount{
 			{ID: "account-1", Name: "Broker", Connected: true, Free: []kernel.Money{money(t, "5000.5", "PLN")}}, {ID: "account-2", Name: "Bank", FreeUnknown: true},
 		}}},
@@ -442,6 +443,7 @@ func TestWhatAFiefCanBeIsSaid(t *testing.T) {
 	}
 	want := &viewsv1.GetFiefChoicesResponse{
 		Theses: []*viewsv1.FiefChoiceThesis{{Id: "thesis-1", Statement: "Demand lasts."}}, AgentIds: []string{"agent-1"}, AgentsUnknown: true, ServesManual: true,
+		SuggestedDrawdownLimitPercent: "12.5",
 		Sleeves: []*viewsv1.FiefChoiceSleeve{{Id: "s", Name: "Satellite", Accounts: []*viewsv1.FiefChoiceAccount{
 			{Id: "account-1", Name: "Broker", Connected: true, Free: []*viewsv1.Money{zlotys("5000.5")}}, {Id: "account-2", Name: "Bank", FreeUnknown: true},
 		}}},
@@ -457,15 +459,18 @@ func TestWhatAFiefCanBeIsSaid(t *testing.T) {
 		}
 	}
 
-	rules, pln := coreRules(t), money(t, "5000", "PLN")
+	rules, pln, open := coreRules(t), money(t, "5000", "PLN"), 2
 	f, err := fiefClient(t, &fiefPorts{fiefs: []views.Fief{{
-		ID: "fief-1", State: "active", Lease: pln, Rules: &rules, RulesVersion: 3, Connected: true,
+		ID: "fief-1", State: "active", Lease: pln, Rules: &rules, RulesVersion: 3, Connected: true, OpenOrders: &open,
 		Usage: views.FiefUsage{Reserved: pln, Cost: pln, ExitReserve: pln, Shortfall: pln, Total: pln, Left: pln},
 	}}}, &bytes.Buffer{}).GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: "owner", FiefId: "fief-1"}))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if diff := cmp.Diff(someRules(), f.Msg.GetFief().GetRules(), protocmp.Transform()); diff != "" || f.Msg.GetFief().GetRulesVersion() != 3 || !f.Msg.GetFief().GetConnected() {
-		t.Errorf("the fief's rules %d (-want +got):\n%s", f.Msg.GetFief().GetRulesVersion(), diff)
+	if diff := cmp.Diff(someRules(), f.Msg.GetFief().GetRules(), protocmp.Transform()); diff != "" {
+		t.Errorf("the fief's rules (-want +got):\n%s", diff)
+	}
+	if got, want := [3]any{f.Msg.GetFief().GetRulesVersion(), f.Msg.GetFief().GetConnected(), f.Msg.GetFief().GetOpenOrders()}, [3]any{int32(3), true, int32(2)}; got != want {
+		t.Errorf("the rules' version, the connection and the open orders are %v, want %v", got, want)
 	}
 }

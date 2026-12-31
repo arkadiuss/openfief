@@ -9,7 +9,7 @@
   <p class="pills">{{if .Finished}}<span class="pill pill-ok">Done</span>{{else}}<span class="pill pill-warn">Not finished</span>{{end}}</p>
   <h2 id="killed-title">You killed {{template "kill-of" .Of}}</h2>
   <p class="muted">It stands since <span class="mono">{{.At}}</span>.</p>
-  {{if .Finished}}<p>Every fief it reached is stopped{{if .Trading}}, and the cancels of their agents' open orders are asked for{{end}}. Nothing was sold.</p>
+  {{if .Finished}}<p>Every fief it reached is stopped{{if .Trading}}, and the cancels of their agents' open orders are asked for{{end}}. The kill sold nothing.</p>
   {{else}}<p data-kill-unfinished>Something isn't stopped yet, such as an order the broker hasn't answered for. OpenFief goes on by itself, and you have nothing to do. Reload the page to see how far it is.</p>{{end}}
   {{if .Unread}}<p class="alert alert-warn" role="status">The core didn't say just now what is still open. Reload the page to try again.</p>
   {{else}}

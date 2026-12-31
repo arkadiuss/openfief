@@ -45,9 +45,9 @@ type fiefForm struct {
 }
 
 // newFiefForm is the form of a new fief as it opens: the values the author chose, and nothing where
-// only the owner can say.
-func newFiefForm() fiefForm {
-	return fiefForm{Mode: modeEach, Gains: gainsSweep, Drawdown: "20", Band: "5", Rate: "10", MayBuy: true, MaySell: true}
+// only the owner can say. drawdown is the limit the core suggests.
+func newFiefForm(drawdown string) fiefForm {
+	return fiefForm{Mode: modeEach, Gains: gainsSweep, Drawdown: typedAs(drawdown), Band: "5", Rate: "10", MayBuy: true, MaySell: true}
 }
 
 // postedFiefForm reads a posted form, nil for one that is malformed.

@@ -76,6 +76,8 @@ type FiefChoices struct {
 	Agents        []string
 	AgentsUnknown bool
 	Sleeves       []FiefChoiceSleeve
+	// SuggestedDrawdownLimit is the limit the form starts with, in percent.
+	SuggestedDrawdownLimit kernel.Decimal
 }
 
 // FiefChoiceThesis is a thesis of the owner's.

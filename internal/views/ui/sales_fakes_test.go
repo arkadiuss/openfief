@@ -223,8 +223,8 @@ func (f *fakeFiefs) onSale(fief string, sale *viewsv1.FiefOrder) {
 }
 
 // browserSetUpSale sets what the browser is offered for sale, and returns the page that sells it: "lost" on
-// an account that lost its connection, "many" more holdings than one sale takes, and "open" with a market
-// whose close nobody can tell. A cancel is of an order that the owner places by hand after "by-hand".
+// an account that lost its connection, "many" more holdings than one sale takes, and "open" with a priced
+// holding whose market's close nobody can tell. A cancel is of an order that the owner places by hand after "by-hand".
 func browserSetUpSale(f *fakeSales, is string) string {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -234,7 +234,7 @@ func browserSetUpSale(f *fakeSales, is string) string {
 	case "lost":
 		f.fiefs[0].Connected = false
 	case "open":
-		f.fiefs[0].GetHoldings()[1].CloseUnknown = true
+		f.fiefs[0].GetHoldings()[0].CloseUnknown = true
 	case "by-hand":
 		f.refuses = viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_PLACED_BY_HAND
 	case "many":

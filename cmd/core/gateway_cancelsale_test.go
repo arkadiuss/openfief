@@ -166,6 +166,7 @@ func TestARevocationLeavesTheOwnersSaleOpen(t *testing.T) {
 	if r := page.Reservations; len(r) != 1 || r[0].ID != string(sale) || !r[0].Owners {
 		t.Errorf("before the revocation the page has the reservations %+v, want the owner's sale alone", r)
 	}
+	wantOpenOrders(t, &page, 0)
 	_, err = f.gateway.Revoke(ctx, revoking("fief-1"))
 	noErr(t, "revoking", err)
 	for range 2 {
@@ -175,6 +176,9 @@ func TestARevocationLeavesTheOwnersSaleOpen(t *testing.T) {
 	f.wantFief(t, "fief-1", fiefs.StateRevoked, "")
 	if f.openSale() == "" {
 		t.Error("the revocation cancelled the owner's sale")
+	}
+	if page, err = pages.Fief(ctx, "fief-1"); err != nil || !page.Connected {
+		t.Errorf("the revoked fief's page says connected %t (%v), want its account's connection", page.Connected, err)
 	}
 	waiting, err := pages.Waiting(ctx, "fief-1")
 	noErr(t, "reading what waits", err)

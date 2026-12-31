@@ -220,6 +220,10 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	out.LatestValue, out.ValueUnknown, out.DisputedPrices = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued), pbDisputed(f.Disputed)
 	out.AgentImage, out.AgentImageSince, out.AgentInstalled = f.AgentImage, pbStamp(f.AgentImageSince), f.AgentInstalled
 	out.Rules, out.RulesVersion, out.Connected = pbRules(f.Rules), pbCount(f.RulesVersion), f.Connected
+	if f.OpenOrders != nil {
+		n := pbCount(*f.OpenOrders)
+		out.OpenOrders = &n
+	}
 	out.Thesis = pbFiefThesis(&f.Thesis)
 	for i := range f.Holdings {
 		h := &f.Holdings[i]

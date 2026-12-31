@@ -22,8 +22,8 @@
   <h3>What happens</h3>
   <ul class="bullets">
     <li>Its agent can do nothing with it any more.</li>
-    {{if .AgentsOrder}}<li>{{if .Fief.GetConnected}}The agent's open orders are cancelled at the broker.{{else}}Its open orders end here. Cancel those you placed yourself at your broker.{{end}}</li>{{end}}
-    {{if .OwnSale}}<li>A sale you ordered is still open. It goes on after you revoke the fief. You can cancel it on the fief's page.</li>{{end}}
+    {{if .AgentsOrder}}<li>{{if .Fief.GetConnected}}The agent's open orders are cancelled at the broker.{{else}}The agent's orders that OpenFief hasn't sent yet end here. OpenFief has no trading connection to this account now, so cancel any that is open at your broker there yourself.{{end}}</li>{{end}}
+    {{if .OwnSale}}<li>A sale you ordered is still open. It goes on after you revoke the fief. {{if .Fief.GetConnected}}You can cancel it on the fief's page.{{else}}OpenFief has no trading connection to this account now, so to stop it, cancel it at your broker.{{end}}</li>{{end}}
     <li>Revoking sells nothing. Once each order is done and booked, what the fief holds is yours, outside any fief.</li>
     <li>What waits for your approval about it ends too.</li>
   </ul>
