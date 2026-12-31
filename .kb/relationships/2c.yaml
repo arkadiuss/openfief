@@ -2043,3 +2043,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aeb936af64bf
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondlots-test-checkbondlotlist
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T11:27:48.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5469c3c4c845
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-changedbonds
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:44:53.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d78574109cd
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline-isskipped
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:51:53.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-720aace7aa74
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline-isskipped
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:51:53.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-899496119d8a

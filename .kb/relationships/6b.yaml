@@ -2029,3 +2029,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ace4dd42b35b
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testnextsync
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:05:06.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96a5fba4ebf8

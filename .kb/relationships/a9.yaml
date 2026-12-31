@@ -1847,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7e4aa95814e
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-checktable
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:36:07.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f5e9f3d24dc

@@ -1854,3 +1854,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dfac30bf9b2
+  - type: covered_by
+    from: SYM-m1-jurisdiction-pl-calendar-purchasedates
+    to: TEST-pl-calendar
+    created_at: 2026-12-31T12:44:34.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fad8c1c9bf61
+  - type: implements
+    from: SYM-m1-jurisdiction-pl-calendar-purchasedates
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:44:34.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0924961937a7
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-lotrow-noneleft
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T13:55:05.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43dcd5ecbd83
+  - type: implements
+    from: SYM-m1-ingest-lotlines-lotrow-noneleft
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:55:05.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcf1939c35e1

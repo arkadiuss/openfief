@@ -1868,3 +1868,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2465db258dcd
+  - type: specified_by
+    from: REQ-ui-bond-lots-in-a-row
+    to: SCEN-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T10:52:25.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c0276000e78
+  - type: constrains
+    from: REQ-ui-bond-lots-in-a-row
+    to: FACT-SUBJECT-UI-BOND-LOTS-IN-A-ROW
+    created_at: 2026-12-31T10:52:25.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e4c3e5b5dfe
+  - type: executable_for
+    from: SYM-m1-ingest-app-bondlots-test-testbondlotreplaceslotandterms
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:34:21.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da6993c56bb6

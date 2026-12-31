@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a4be5a2a542
+  - type: verified_by
+    from: SCEN-ui-bond-lot-list
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T10:52:32.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc002715770c

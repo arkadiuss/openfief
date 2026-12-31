@@ -1,6 +1,8 @@
 package pl_test
 
 import (
+	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -97,5 +99,44 @@ func TestCPIMonth(t *testing.T) {
 				t.Errorf("CPIMonth(%s) = %d-%s, want %d-%s", tt.start, y, m, tt.wantYear, tt.wantMonth)
 			}
 		})
+	}
+}
+
+// TestPurchaseDates checks the days bonds that mature on a date can have been
+// bought, for every bond type: one, except at the end of a maturity month
+// shorter than the sale month, and none for a date no purchase leads to.
+func TestPurchaseDates(t *testing.T) {
+	t.Parallel()
+	tests := []struct{ series, matured, want string }{
+		{"OTS0127", "2027-01-31", "2026-10-31"},
+		{"OTS0227", "2027-02-28", "2026-11-28 2026-11-29 2026-11-30"},
+		{"OTS1126", "2026-11-30", "2026-08-30 2026-08-31"},
+		{"ROR0327", "2027-03-15", "2026-03-15"},
+		{"DOR1128", "2028-11-30", "2026-11-30"},
+		{"TOS0229", "2029-02-28", "2026-02-28"},
+		{"COI0230", "2030-02-28", "2026-02-28"},
+		{"COI0232", "2032-02-29", "2028-02-29"},
+		{"EDO0230", "2030-02-28", "2020-02-28 2020-02-29"},
+		{"EDO0230", "2030-02-27", "2020-02-27"},
+		{"EDO0232", "2032-02-29", ""},
+		{"ROS1231", "2031-12-31", "2025-12-31"},
+		{"ROD0138", "2038-01-01", "2026-01-01"},
+		{"EDO0536", "2036-06-04", ""},
+	}
+	for _, tt := range tests {
+		days, err := pl.PurchaseDates(series(t, tt.series), date(t, tt.matured))
+		if err != nil {
+			t.Fatalf("%s: %v", tt.series, err)
+		}
+		texts := make([]string, len(days))
+		for i, d := range days {
+			texts[i] = d.String()
+		}
+		if got := strings.Join(texts, " "); got != tt.want {
+			t.Errorf("%s maturing on %s was bought on %q, want %q", tt.series, tt.matured, got, tt.want)
+		}
+	}
+	if _, err := pl.PurchaseDates(pl.Series{}, date(t, "2030-01-01")); !errors.Is(err, pl.ErrUnknownBondType) {
+		t.Errorf("no series: %v, want ErrUnknownBondType", err)
 	}
 }

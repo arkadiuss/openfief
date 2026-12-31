@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5db40fb352be
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotrow
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:46:31.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fa65f7a357e
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotrow
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:46:31.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d8dab23b61

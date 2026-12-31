@@ -1938,3 +1938,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f06d2ce60a1
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testlotwaitsforareading
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:04:54.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8531228680e
+  - type: specified_by
+    from: REQ-ingest-bond-terms-replace-confirmed
+    to: SCEN-ingest-bond-terms-replace-confirmed
+    created_at: 2026-12-31T12:23:19.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-507b475f53e4
+  - type: constrains
+    from: REQ-ingest-bond-terms-replace-confirmed
+    to: FACT-SUBJECT-INGEST-BOND-TERMS-REPLACEMENT
+    created_at: 2026-12-31T12:23:19.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7a329fbfd71
+  - type: executable_for
+    from: SYM-m1-ingest-app-bondlots-test-owntermslots
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:33:59.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f6636c781f

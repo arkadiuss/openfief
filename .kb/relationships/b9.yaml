@@ -2106,3 +2106,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f1114a3f5cb
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-server-readmanylots
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:52:38.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5edd875f6e8b
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-server-readmanylots
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:52:38.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3abb1ba54c4d

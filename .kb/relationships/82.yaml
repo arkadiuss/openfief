@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cfbdd5942a8
+  - type: specified_by
+    from: REQ-ingest-bond-lot-replace-confirmed
+    to: SCEN-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T10:52:53.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7d77ba765be
+  - type: constrains
+    from: REQ-ingest-bond-lot-replace-confirmed
+    to: FACT-SUBJECT-INGEST-BOND-LOT-REPLACEMENT
+    created_at: 2026-12-31T10:52:53.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb8408c81b4

@@ -1840,3 +1840,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4704dc624b2
+  - type: executable_for
+    from: SYM-m1-ingest-app-bondlots-test-recorder
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:28:21.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aee645c5a22d
+  - type: covered_by
+    from: SYM-m1-ingest-connectapi-service-linemessages
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:59:43.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d6ad3518cbb
+  - type: implements
+    from: SYM-m1-ingest-connectapi-service-linemessages
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:59:43.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23dadbc4a896

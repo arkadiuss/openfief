@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-610a815f824f
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-istext
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:43:28.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12f2ce91823a
+  - type: implements
+    from: SYM-m1-ingest-lotrows-istext
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:43:28.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74e63d4de00f

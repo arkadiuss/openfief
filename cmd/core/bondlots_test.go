@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
+	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/demo"
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -16,6 +17,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/ingest/connectrpc"
 	"github.com/arkadiuss/openfief/internal/ingest/delivery"
 	"github.com/arkadiuss/openfief/internal/ingest/treasurybonds"
+	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	connectorv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1/connectorv1connect"
@@ -39,6 +41,9 @@ func (bondsConnector) ImportBondLots(_ context.Context, req *connect.Request[con
 	if err != nil {
 		return nil, refused(err)
 	}
+	for i := range entries.Lots {
+		publishedTerms(&entries.Lots[i])
+	}
 	m, terms, err := treasurybonds.Mapper{}.Map(&entries, nil, today)
 	if err != nil {
 		return nil, refused(err)
@@ -49,6 +54,21 @@ func (bondsConnector) ImportBondLots(_ context.Context, req *connect.Request[con
 	}
 	d.BondTerms = delivery.BondTerms(terms)
 	return connect.NewResponse(&connectorv1.ImportBondLotsResponse{Delivery: d}), nil
+}
+
+// publishedTerms fills in the terms the owner left to the connector on a lot of
+// EDO0536, as if the ministry's data listed 5.60% then a 2.00% margin; every
+// other series it doesn't list.
+func publishedTerms(l *ingest.BondLot) {
+	if l.Series().String() != "EDO0536" || !l.PublishedRates {
+		return
+	}
+	l.Terms.FirstPeriodRate, l.Terms.Margin, l.PublishedRates = kernel.NewDecimal(56, -3), kernel.NewDecimal(2, -2), false
+	l.Terms.EarlyRedemptionFee, l.Terms.FeeSource, l.ReviewedFee = kernel.NewMoney(kernel.NewDecimal(3, 0), pl.Nominal().Currency()), pl.FeeFromTable, false
+	l.Terms.Attribution = &pl.Attribution{
+		Publisher: "Ministerstwo Finansów", Dataset: "synthetic", License: "CC BY 4.0", URL: "https://example.com/data",
+		Made: l.Purchased, Fetched: time.Date(2026, 10, 1, 8, 0, 0, 0, time.UTC), Processing: "synthetic",
+	}
 }
 
 // refused is the connector's INVALID_ARGUMENT answer to err.
@@ -135,12 +155,53 @@ func TestBondLotService(t *testing.T) {
 		t.Errorf("entering the lot again = %v, %v; want it unchanged (D-18, D-98)", again, err)
 	}
 	checkBondLotRefusals(t, lots, session)
+	checkBondLotList(t, lots, session)
 	checkBondValued(t, srv, session)
 	checkBondLotDeleted(t, lots, session)
 	// Each lot entered and each deletion made is an entry of the owner's (D-211); the entry before the core
 	// found a connector, and the refused calls, left none.
 	entered, deleted := identity.ActionBondLotAdded, identity.ActionBondLotDeleted
-	wantEntriesOf(t, pool, []identity.AuditAction{entered, deleted}, entered, entered, deleted, deleted)
+	// The list booked twice and the lot it replaced are three more.
+	wantEntriesOf(t, pool, []identity.AuditAction{entered, deleted}, entered, entered, entered, entered, entered, deleted, deleted)
+}
+
+// checkBondLotList books a list of two lots at once, again as a form sent
+// twice does, and then with other bonds in the first, which takes the owner's
+// confirmation (D-315), as does a lot whose published terms replace those the
+// owner entered for its series (D-97). A list with a wrong line books nothing.
+func checkBondLotList(t *testing.T, lots bondLotAPI, session string) {
+	t.Helper()
+	const (
+		list  = "OTS1226 5 2026-09-01\nOTS0127 6 2026-10-05"
+		other = "OTS1226 9 2026-09-01"
+	)
+	for _, step := range []struct {
+		name, text                  string
+		replace                     bool
+		refused                     connect.Code
+		added, versioned, unchanged int32
+	}{
+		{name: "a wrong line", text: list + "\nEDO0536 x 2026-05-04", refused: connect.CodeInvalidArgument},
+		{name: "a new deposit and buy of both lots", text: list, added: 4},
+		{name: "the same list again", text: list, unchanged: 4},
+		{name: "another number of bonds", text: other, refused: connect.CodeAlreadyExists},
+		{name: "the published terms in place of the owner's", text: "EDO0536 1 2036-05-05", refused: connect.CodeAlreadyExists},
+		{name: "a confirmed replacement", text: other, replace: true, versioned: 2},
+	} {
+		got, err := lots.AddBondLots(t.Context(), connect.NewRequest(&ingestv1.AddBondLotsRequest{
+			Origin: localUI, SessionToken: session, AccountId: string(demo.BondsAccount), Text: step.text, Replace: step.replace,
+		}))
+		if err != nil {
+			if step.refused == 0 || connect.CodeOf(err) != step.refused {
+				t.Fatalf("%s: %v, want code %v", step.name, err, step.refused)
+			}
+			continue
+		}
+		want := []any{connect.Code(0), step.added, step.versioned, step.unchanged}
+		if diff := cmp.Diff(want, []any{step.refused, got.Msg.GetNew(), got.Msg.GetNewVersions(), got.Msg.GetUnchanged()}); diff != "" {
+			t.Errorf("%s: code, new, new versions and unchanged (-want +got):\n%s", step.name, diff)
+		}
+	}
 }
 
 // checkBondLotDeleted deletes the lot as a correction (D-100): a new version

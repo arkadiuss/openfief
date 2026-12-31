@@ -25,6 +25,10 @@
 //   doesn't match the series or lies in the future, a quantity that is not
 //   a positive whole number, malformed terms) fails with INVALID_ARGUMENT
 //   naming the rule, and nothing is imported.
+// - A lot, or a list with one, that would replace a lot entered before with
+//   another number of bonds or another cost, or series terms the
+//   owner entered with other published ones, fails with ALREADY_EXISTS while
+//   the request doesn't say the owner confirmed it, and nothing is imported.
 // - Deleting a lot that was never entered fails with INVALID_ARGUMENT, and
 //   nothing is imported.
 // - An account with no connector instance bound to it, or with more than
@@ -42,6 +46,16 @@ service BondLotService {
   // the same day again replaces it: its quantity and the series' terms are
   // the ones last entered (D-18).
   rpc AddBondLot(AddBondLotRequest) returns (AddBondLotResponse);
+  // ReadBondLots reads a list of lots, one a line, for the owner to check, and
+  // books nothing (D-315). A wrong line says why in its own problem and isn't
+  // an error of the call; a list without a lot, or with more than 200, fails
+  // with INVALID_ARGUMENT. It asks the connector only when the owner entered
+  // the terms of a series on the list.
+  rpc ReadBondLots(ReadBondLotsRequest) returns (ReadBondLotsResponse);
+  // AddBondLots books every lot of such a list as one import batch in one
+  // transaction, or, with any line wrong, none (INVALID_ARGUMENT). Booking the
+  // same list again changes nothing (D-98).
+  rpc AddBondLots(AddBondLotsRequest) returns (AddBondLotsResponse);
   // DeleteBondLot deletes the lot of a series bought on a day as a
   // correction (D-100): through the same connector, a new version of each
   // of its transactions deletes it and supersedes the old, which stays in
@@ -96,6 +110,12 @@ message AddBondLotRequest {
   // The OpenFief account the lot is in.
   string account_id = 3;
   BondLot lot = 4;
+  // Refuse the lot with ALREADY_EXISTS when the account has one of the same
+  // series and purchase date with another number of bonds or bought another
+  // way, or when it leaves its series' terms to the connector and the
+  // published ones differ from those the owner entered before, so the owner
+  // can confirm that either is replaced (D-315, D-97).
+  bool keep_entered = 5;
 }
 
 message AddBondLotResponse {
@@ -106,6 +126,93 @@ message AddBondLotResponse {
   int32 new = 2;
   int32 new_versions = 3;
   int32 unchanged = 4;
+}
+
+message ReadBondLotsRequest {
+  string origin = 1;
+  string session_token = 2;
+  // The OpenFief account the lots are in.
+  string account_id = 3;
+  // One lot a line: the series, the number of bonds and the purchase or the
+  // maturity date, "YYYY-MM-DD", then "exchange" for bonds bought by exchange,
+  // such as "EDO0127 100 2017-01-09". Or a table copied from the bond service,
+  // with its other columns and the text around it, its cells separated by tabs
+  // or several spaces or each on a line of its own.
+  string text = 4;
+}
+
+// BondLotLine is one line of a list of lots as the core read it.
+message BondLotLine {
+  // Its place in the text, from 1, empty lines counted.
+  int32 number = 1;
+  // The line as written, or the lines of one table row on one.
+  string text = 2;
+  // The lot it names, also when a rule keeps it out; unset when the line can't
+  // be read or is skipped.
+  BondLot lot = 3;
+  // Why the line can't be booked, in words for the owner; empty when it can.
+  string problem = 4;
+  // How many bonds the lot of the same series and purchase date has that the
+  // account already holds; empty without one.
+  string entered_quantity = 5;
+  // Whether booking the line changes that lot: it has another number of bonds
+  // or was bought another way. The owner has to confirm it.
+  bool changes = 6;
+  // What the lot cost in PLN, a decimal such as "2497.5"; empty with a
+  // problem or for a skipped line.
+  string cost_pln = 7;
+  // Why the line adds no lot although nothing is wrong with it, such as an
+  // order that isn't paid, in words for the owner; empty for every other line.
+  string skipped = 8;
+  // The maturity date the purchase date was worked out from, "YYYY-MM-DD";
+  // empty when the line gives the purchase date.
+  string maturity_date = 9;
+  // Whether the line is an order: the number of bonds was worked out from its
+  // value, and the purchase date is the day it was placed.
+  bool ordered = 10;
+}
+
+// LeftOutLine is a line of a list that names no lot, such as a table's title.
+message LeftOutLine {
+  // Its place in the text, from 1, empty lines counted.
+  int32 number = 1;
+  string text = 2;
+}
+
+message ReadBondLotsResponse {
+  repeated BondLotLine lines = 1;
+  // The lines that name no lot, for the owner to see that none was missed.
+  repeated LeftOutLine left_out = 2;
+  // For each series whose terms the owner entered and booking the list replaces
+  // with other published ones, a sentence that says which. The owner has to
+  // confirm it.
+  repeated string replaced_terms = 3;
+}
+
+message AddBondLotsRequest {
+  string origin = 1;
+  string session_token = 2;
+  // The OpenFief account the lots are in.
+  string account_id = 3;
+  // The list, as ReadBondLots takes it.
+  string text = 4;
+  // Whether the owner confirmed that lots or series terms entered before are
+  // changed. Without it a list that would change one fails with
+  // ALREADY_EXISTS.
+  bool replace = 5;
+}
+
+message AddBondLotsResponse {
+  // The import batch the lots came in by.
+  string batch_id = 1;
+  // How many of the batch's transactions were new, new versions of ones
+  // entered before, or unchanged.
+  int32 new = 2;
+  int32 new_versions = 3;
+  int32 unchanged = 4;
+  // The list as read just before it was booked, so each line says whether its
+  // lot was new, entered already, or changed one.
+  repeated BondLotLine lines = 5;
 }
 
 message DeleteBondLotRequest {

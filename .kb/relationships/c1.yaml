@@ -1812,3 +1812,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6c52bfa5aac
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-lotrow-purchase
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:38:33.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19320d30f96f
+  - type: implements
+    from: SYM-m1-ingest-lotlines-lotrow-purchase
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:38:33.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16a4e43d4c87
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-percent
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:40:14.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3773a395ec0
+  - type: implements
+    from: SYM-m1-ingest-lotlines-percent
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:40:14.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58f6e4735509

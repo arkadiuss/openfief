@@ -1686,3 +1686,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7122779ad40
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-readinginwords
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:47:57.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b01b828924d
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-readinginwords
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:47:57.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-282f9bc90c27
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-descriptor
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:58:47.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73d36039dd1d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-descriptor
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:58:47.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-212a1e57255d

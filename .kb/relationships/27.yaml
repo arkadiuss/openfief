@@ -1686,3 +1686,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac8f4cc23d70
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-rowsplitter-take
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:41:39.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc0eb1dcd149
+  - type: implements
+    from: SYM-m1-ingest-lotrows-rowsplitter-take
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:41:39.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d59de248ae
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotrequest-getkeepentered
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:53:17.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a67ce91b603
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotrequest-getkeepentered
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:53:17.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-150e924bc038

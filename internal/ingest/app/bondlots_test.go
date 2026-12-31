@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -140,7 +141,7 @@ func TestBondLotsAdd(t *testing.T) {
 	stores := &fakeStores{}
 	lot := edoLot(t)
 	b := bondLots(t, caller, l, stores, []string{"bonds-main"})
-	got, err := b.Add(t.Context(), "https://ui.example.com", "owner", bondsAccount, &lot)
+	got, err := b.Add(t.Context(), "https://ui.example.com", "owner", bondsAccount, &lot, false)
 	if err != nil {
 		t.Fatalf("Add: %v", err)
 	}
@@ -256,7 +257,7 @@ func TestBondLotsAddRefuses(t *testing.T) {
 			b.Owners = fakeOwners{err: tt.owners}
 			lot := edoLot(t)
 			tt.lot(&lot)
-			if _, err := b.Add(t.Context(), "https://ui.example.com", tt.session, bondsAccount, &lot); !errors.Is(err, tt.wantErr) {
+			if _, err := b.Add(t.Context(), "https://ui.example.com", tt.session, bondsAccount, &lot, false); !errors.Is(err, tt.wantErr) {
 				t.Errorf("Add error = %v, want %v", err, tt.wantErr)
 			}
 			if l.calls != 0 || stores.calls != 0 {
@@ -372,5 +373,172 @@ func TestBondLotsDelete(t *testing.T) {
 	}
 	if _, err := b.Delete(t.Context(), "https://ui.example.com", "owner", bondsAccount, ingest.BondLotKey{Series: lot.Series()}); !errors.Is(err, ingest.ErrInvalidBondLot) {
 		t.Errorf("Delete without a date: %v, want ErrInvalidBondLot", err)
+	}
+}
+
+// twoLots is a list of two synthetic lots, the first edoLot's.
+const twoLots = "EDO0536 40 2026-05-04\nEDO0636 10 2026-06-01"
+
+// TestBondLotsAddLines checks that a list goes to the connector as one batch
+// (D-315), recorded once, and that nothing goes with any line wrong.
+func TestBondLotsAddLines(t *testing.T) {
+	t.Parallel()
+	const origin = "https://ui.example.com"
+	caller := &fakeCaller{delivery: bondDelivery(t, bondsAccount)}
+	b := bondLots(t, caller, &fakeLedger{summary: ingest.ImportSummary{New: 2}}, &fakeStores{}, []string{"bonds-main"})
+	if _, _, err := b.AddLines(t.Context(), origin, "owner", bondsAccount, twoLots+"\nEDO0536 1", true); !errors.Is(err, ingest.ErrBondLotLines) || caller.id != "" {
+		t.Errorf("a list with a wrong line = %v, handed over as %q; want ErrBondLotLines and nothing handed over", err, caller.id)
+	}
+	batch, lines, err := b.AddLines(t.Context(), origin, "owner", bondsAccount, twoLots+" exchange", false)
+	if err != nil || batch.ID != "b-1" || len(lines) != 2 {
+		t.Fatalf("AddLines = %+v, %v, %v; want both lots as b-1", batch, lines, err)
+	}
+	second := caller.lots[1]
+	if diff := cmp.Diff([]ingest.BondLot{lines[0].Lot, lines[1].Lot}, caller.lots) + cmp.Diff([]any{"EDO0636", ingest.PurchaseExchange}, []any{second.Series().String(), second.Purchase}); diff != "" {
+		t.Errorf("handed over (-want +got):\n%s", diff)
+	}
+	if n := len(recorder(t, b).batches); n != 1 {
+		t.Errorf("recorded %d batches, want one", n)
+	}
+}
+
+// TestBondLotsReplaceOnlyConfirmed checks that a list and a single lot that
+// would replace an entered one are refused until the owner confirms it, that
+// reading the list says so, and that the same lot again needs no confirmation.
+func TestBondLotsReplaceOnlyConfirmed(t *testing.T) {
+	t.Parallel()
+	const origin = "https://ui.example.com"
+	delivery := bondDelivery(t, bondsAccount)
+	other := edoLot(t)
+	other.Quantity = kernel.NewQuantity(kernel.NewDecimal(10, 0))
+	same := edoLot(t)
+	tests := []struct {
+		name     string
+		text     string
+		lot      *ingest.BondLot
+		replaces bool
+	}{
+		{"another number of bonds", "EDO0636 10 2026-06-01\nEDO0536 10 2026-05-04", &other, true},
+		{"the same lot", twoLots, &same, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			caller := &fakeCaller{delivery: delivery}
+			b := bondLots(t, caller, &fakeLedger{}, &fakeStores{}, []string{"bonds-main"})
+			b.Booked = fakeTransactions(delivery.Mapping.Transactions)
+			checkHeldLine(t, b, tt.text, tt.replaces)
+			if caller.id != "" {
+				t.Fatalf("reading a list handed it over as %q", caller.id)
+			}
+			_, _, errLines := b.AddLines(t.Context(), origin, "owner", bondsAccount, tt.text, false)
+			_, errLot := b.Add(t.Context(), origin, "owner", bondsAccount, tt.lot, false)
+			if errors.Is(errLines, ingest.ErrBondLotEntered) != tt.replaces || errors.Is(errLot, ingest.ErrBondLotEntered) != tt.replaces || (caller.id == "") != tt.replaces {
+				t.Errorf("without the confirmation: %v and %v, handed over as %q", errLines, errLot, caller.id)
+			}
+			_, _, errLines = b.AddLines(t.Context(), origin, "owner", bondsAccount, tt.text, true)
+			_, errLot = b.Add(t.Context(), origin, "owner", bondsAccount, tt.lot, true)
+			if err := errors.Join(errLines, errLot); err != nil {
+				t.Errorf("with the confirmation: %v", err)
+			}
+		})
+	}
+}
+
+// fakeTerms are the bond series' terms the core has.
+type fakeTerms map[ledger.ISIN]pl.Terms
+
+func (f fakeTerms) AllBondTerms(context.Context) (map[ledger.ISIN]pl.Terms, error) { return f, nil }
+
+// replacedMargin says what the terms ownTermsLots delivers replace.
+const replacedMargin = "You entered the terms of EDO0536 yourself. Adding a lot of it replaces them with the published ones: the margin 2% becomes 1%."
+
+// ownTermsLots returns BondLots whose owner entered the terms of edoLot's
+// series, and what its connector delivers for edoLot: the published ones, with
+// another margin.
+func ownTermsLots(t *testing.T) (*app.BondLots, app.Delivery) {
+	t.Helper()
+	delivery := bondDelivery(t, bondsAccount)
+	yours := delivery.BondTerms[0]
+	published := yours
+	published.Terms.Attribution, published.Terms.FeeSource = &pl.Attribution{}, pl.FeeFromTable
+	published.Terms.Margin = kernel.NewDecimal(1, -2)
+	delivery.BondTerms = []ingest.BondTerms{published}
+	b := bondLots(t, &fakeCaller{delivery: delivery}, &fakeLedger{}, &fakeStores{}, []string{"bonds-main"})
+	b.Terms = fakeTerms{yours.Instrument.ISIN: yours.Terms}
+	return b, delivery
+}
+
+// TestBondLotsReplaceTermsOnlyConfirmed checks that a lot that leaves its terms
+// to the connector is refused, alone and on a list, when the published ones
+// differ from those the owner entered, until the owner confirms it, and that
+// reading the list says so.
+func TestBondLotsReplaceTermsOnlyConfirmed(t *testing.T) {
+	t.Parallel()
+	const origin = "https://ui.example.com"
+	b, _ := ownTermsLots(t)
+	list, err := b.ReadLines(t.Context(), origin, "owner", bondsAccount, twoLots)
+	if err != nil || len(list.Terms) != 1 || string(list.Terms[0].Text()) != replacedMargin {
+		t.Fatalf("ReadLines = %+v, %v; want %q", list, err, replacedMargin)
+	}
+	lot := edoLot(t)
+	lot.PublishedRates, lot.ReviewedFee = true, true
+	recorded := func() int { return len(recorder(t, b).batches) }
+	_, _, errLines := b.AddLines(t.Context(), origin, "owner", bondsAccount, twoLots, false)
+	_, errLot := b.Add(t.Context(), origin, "owner", bondsAccount, &lot, false)
+	if !errors.Is(errLines, ingest.ErrBondTermsEntered) || !errors.Is(errLot, ingest.ErrBondTermsEntered) || recorded() != 0 {
+		t.Errorf("without the confirmation: %v and %v, %d batches", errLines, errLot, recorded())
+	}
+	if want, got := replacedMargin+" Nothing was added yet. Confirm it, or enter your terms with the lot.", string(kernel.PublicTextOf(errLot)); got != want {
+		t.Errorf("the refusal reads %q, want %q", got, want)
+	}
+
+	_, _, errLines = b.AddLines(t.Context(), origin, "owner", bondsAccount, twoLots, true)
+	_, errLot = b.Add(t.Context(), origin, "owner", bondsAccount, &lot, true)
+	if err := errors.Join(errLines, errLot); err != nil || recorded() != 2 {
+		t.Errorf("with the confirmation: %v, %d batches", err, recorded())
+	}
+}
+
+// TestBondLotReplacesLotAndTerms checks that a lot that changes an entered one
+// and the terms the owner entered is refused with both named.
+func TestBondLotReplacesLotAndTerms(t *testing.T) {
+	t.Parallel()
+	b, delivery := ownTermsLots(t)
+	b.Booked = fakeTransactions(delivery.Mapping.Transactions)
+	lot := edoLot(t)
+	lot.Quantity, lot.PublishedRates, lot.ReviewedFee = kernel.NewQuantity(kernel.NewDecimal(1, 0)), true, true
+	_, err := b.Add(t.Context(), "https://ui.example.com", "owner", bondsAccount, &lot, false)
+	text := string(kernel.PublicTextOf(err))
+	if !errors.Is(err, ingest.ErrBondLotEntered) || !errors.Is(err, ingest.ErrBondTermsEntered) ||
+		!strings.Contains(text, "The account already has a lot of EDO0536") || !strings.Contains(text, replacedMargin) {
+		t.Errorf("Add = %v, reads %q; want both named", err, text)
+	}
+}
+
+// recorder returns the batch history of b.
+func recorder(t *testing.T, b *app.BondLots) *fakeRecorder {
+	t.Helper()
+	rec, ok := b.Batches.(*fakeRecorder)
+	if !ok {
+		t.Fatalf("Batches is %T", b.Batches)
+	}
+	return rec
+}
+
+// checkHeldLine checks that reading text names the entered EDO0536 lot at its
+// line alone, and says whether booking the line replaces it.
+func checkHeldLine(t *testing.T, b *app.BondLots, text string, replaces bool) {
+	t.Helper()
+	list, err := b.ReadLines(t.Context(), "https://ui.example.com", "owner", bondsAccount, text)
+	if err != nil {
+		t.Fatalf("ReadLines: %v", err)
+	}
+	lines := list.Lines
+	for i := range lines {
+		held := lines[i].Lot.Series().String() == "EDO0536"
+		if (lines[i].Entered != nil) != held || lines[i].Changes != (held && replaces) {
+			t.Errorf("line %d: entered %v, replaces %t", lines[i].Number, lines[i].Entered, lines[i].Changes)
+		}
 	}
 }
