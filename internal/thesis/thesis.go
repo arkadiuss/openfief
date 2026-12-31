@@ -135,7 +135,7 @@ func (d *Draft) validate() error {
 	}
 	if slices.ContainsFunc(all, MentionsSize) {
 		return fmt.Errorf("%w: a thesis holds no lease size or amount", kernel.Refuse(ErrInvalid,
-			"The thesis names an amount or a lease's size, so it wasn't saved. Leave those out: they are set with the fief."))
+			`The thesis names an amount or uses the word "lease", so it wasn't saved. Leave those out: the lease is set with the fief.`))
 	}
 	return nil
 }

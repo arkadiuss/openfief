@@ -113,6 +113,8 @@ func TestActivatingAsksNoSpiceDB(t *testing.T) {
 	for name, a := range map[string]identityapp.Authorizer{
 		"SpiceDB down": m.watch(authorization{authorizer: fiefKnower{err: errDown}}).authorizer,
 		"no key yet":   gatedAuthorization(gateFor(t, &out)).authorizer,
+		// As the core has it: the gate lists accounts, so the monitor wraps it in a type of its own.
+		"no key yet, watched": m.watch(gatedAuthorization(gateFor(t, &out))).authorizer,
 	} {
 		if err := newAgentGate(fakeSwitch{sw: on}, a, nil).MayActivate(t.Context()); err != nil {
 			t.Errorf("%s: MayActivate = %v, want nil", name, err)

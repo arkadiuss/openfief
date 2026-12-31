@@ -82,7 +82,7 @@ func leaseFief(t *testing.T, o *owner) {
 	t.Helper()
 	instruments := zlotyInstruments(t)
 	saved := o.post(t, &ownerRequest{Path: "/settings/theses", Form: map[string]string{
-		"statement": "A made-up thesis of the end-to-end suite: the agent buys at once what its lease allows.",
+		"statement": "A made-up thesis of the end-to-end suite: these companies keep growing for some weeks.",
 		"horizon":   "short_term", "instruments": strings.Join(instruments, "\n"),
 		"invalidation": "The fief falls to its drawdown limit.", "sources": "The demo's own made-up closes.",
 	}})
@@ -180,7 +180,8 @@ func waitTraded(t *testing.T, k *kube) string {
 	waitFiefSays(t, k, "the fief to stay within its lease", `SELECT CASE WHEN cost + reserved <= lease THEN 'within' ELSE 'past' END || ' its lease: cost ' || cost || ', reserved ' || reserved || ', lease ' || lease
 		FROM fiefs.fief`, "within")
 	if !marketTrades(t, started) || !marketTrades(t, time.Now()) {
-		t.Log("the made-up market is closed today, or its day changes: the orders stay open until the kill cancels them")
+		t.Log("NOT CHECKED: that the orders fill and are booked. The made-up market is closed today, or its day changes, so they stay open until the kill")
+		t.Log("To check it, run the suite on a day from Monday to Friday, before 23:00 in UTC")
 		return wake
 	}
 	waitFiefSays(t, k, "every order to be filled and booked to the fief", `SELECT CASE WHEN count(*) > 0 AND `+openOrders+` = 0 AND count(*) =
