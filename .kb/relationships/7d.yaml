@@ -860,13 +860,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5ef23725c5d
-  - type: implements
-    from: SYM-ui-server-over-time-fragment
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:27:00.888Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b825f26f724d
   - type: covered_by
     from: SYM-ui-server-over-time-fragment
     to: TEST-ui-home
@@ -2015,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fa8148594dd
+  - type: implements
+    from: SYM-ui-server-over-time-fragment
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:38:19.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6845845e892d

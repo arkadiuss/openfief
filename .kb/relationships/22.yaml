@@ -1798,3 +1798,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e26643ef48c6
+  - type: supersedes
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: REQ-decision-d193-1-overview
+    created_at: 2026-12-31T16:17:17.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a50d74e619
+  - type: specified_by
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: SCEN-decision-d193-1-overview
+    created_at: 2026-12-31T16:17:17.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f43741937140
+  - type: constrains
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: FACT-SUBJECT-46E34EF656D14E91
+    created_at: 2026-12-31T16:17:17.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bd1bfe830f7
+  - type: requires_property
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: FACT-PROP-95BBC05849D39D55
+    created_at: 2026-12-31T16:49:31.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4471e1045ec9
+  - type: requires_property
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: FACT-PROP-D193-NEXT-STEPS-WITHOUT-DATA
+    created_at: 2026-12-31T16:49:31.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-048b5bd90e04

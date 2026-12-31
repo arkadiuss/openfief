@@ -147710,12 +147710,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:18:35.359Z
+      recorded_at: 2026-11-06T08:18:35.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-server-hero
@@ -147725,14 +147725,14 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:18:39.774Z
+      recorded_at: 2026-11-06T08:18:39.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: covered_by
         target: TEST-ui-period-chart-link
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
       - type: implements
@@ -147744,12 +147744,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:18:44.193Z
+      recorded_at: 2026-11-06T08:18:44.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-browserproxy-test-proxy-logs-no-query
@@ -148643,12 +148643,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:16.891Z
+      recorded_at: 2026-11-06T08:23:16.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-account-names
@@ -148658,12 +148658,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:21.294Z
+      recorded_at: 2026-11-06T08:23:21.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-account-pill
@@ -148673,12 +148673,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:25.710Z
+      recorded_at: 2026-11-06T08:23:25.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-activity-entry
@@ -148688,12 +148688,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:30.028Z
+      recorded_at: 2026-11-06T08:23:30.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-activity-line
@@ -148703,12 +148703,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:34.452Z
+      recorded_at: 2026-11-06T08:23:34.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-allocation-bar
@@ -148718,12 +148718,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:38.868Z
+      recorded_at: 2026-11-06T08:23:38.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-allocation-bars
@@ -148733,14 +148733,14 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:43.262Z
+      recorded_at: 2026-11-06T08:23:43.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-decision-d195-3-holding-and-bar-link-down
       - type: implements
@@ -148754,12 +148754,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:47.625Z
+      recorded_at: 2026-11-06T08:23:47.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-diff-money
@@ -148769,12 +148769,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:51.962Z
+      recorded_at: 2026-11-06T08:23:51.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-failing-per-account
@@ -148784,12 +148784,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:23:56.471Z
+      recorded_at: 2026-11-06T08:23:56.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-failing-syncs
@@ -148799,12 +148799,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:00.925Z
+      recorded_at: 2026-11-06T08:24:00.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-group-by-sleeve
@@ -148814,12 +148814,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:05.333Z
+      recorded_at: 2026-11-06T08:24:05.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-hero-view
@@ -148829,12 +148829,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:09.793Z
+      recorded_at: 2026-11-06T08:24:09.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-money-change
@@ -148844,12 +148844,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:14.262Z
+      recorded_at: 2026-11-06T08:24:14.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-month-change
@@ -148859,12 +148859,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:18.841Z
+      recorded_at: 2026-11-06T08:24:18.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-needs-of
@@ -148874,12 +148874,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:23.492Z
+      recorded_at: 2026-11-06T08:24:23.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-open-per-account
@@ -148889,12 +148889,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:28.021Z
+      recorded_at: 2026-11-06T08:24:28.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-server-home-data
@@ -148904,12 +148904,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:32.432Z
+      recorded_at: 2026-11-06T08:24:32.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-sleeve-group
@@ -148919,12 +148919,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:36.916Z
+      recorded_at: 2026-11-06T08:24:36.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-sleeve-names
@@ -148934,12 +148934,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:41.485Z
+      recorded_at: 2026-11-06T08:24:41.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-status-line
@@ -148950,12 +148950,12 @@ symbols:
     granularity_reason: module-level-behavior
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:45.407Z
+      recorded_at: 2026-11-06T08:24:45.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-status-line-sentence
@@ -148965,12 +148965,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:50.016Z
+      recorded_at: 2026-11-06T08:24:50.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-sum-money
@@ -148980,12 +148980,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:54.684Z
+      recorded_at: 2026-11-06T08:24:54.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-year-return
@@ -148995,14 +148995,14 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:24:59.314Z
+      recorded_at: 2026-11-06T08:24:59.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: covered_by
         target: TEST-ui-period-opening
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
       - type: implements
@@ -149158,12 +149158,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:02.903Z
+      recorded_at: 2026-11-06T08:26:02.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-ask-href
@@ -149173,12 +149173,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:07.567Z
+      recorded_at: 2026-11-06T08:26:07.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-ask-link
@@ -149188,12 +149188,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:12.513Z
+      recorded_at: 2026-11-06T08:26:12.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-needs-action
@@ -149203,12 +149203,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:17.399Z
+      recorded_at: 2026-11-06T08:26:17.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-over-tab
@@ -149218,12 +149218,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:22.168Z
+      recorded_at: 2026-11-06T08:26:22.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-over-tabs
@@ -149233,12 +149233,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:26.815Z
+      recorded_at: 2026-11-06T08:26:26.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-allocation-tab
       - type: implements
@@ -149251,12 +149251,12 @@ symbols:
     granularity_reason: module-level-behavior
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:30.917Z
+      recorded_at: 2026-11-06T08:26:30.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-over-time-view-fragment-link
@@ -149266,12 +149266,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:35.614Z
+      recorded_at: 2026-11-06T08:26:35.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-over-time-view-link
@@ -149281,12 +149281,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:40.255Z
+      recorded_at: 2026-11-06T08:26:40.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-over-time-view-query
@@ -149296,12 +149296,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:44.928Z
+      recorded_at: 2026-11-06T08:26:44.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-server-ask-fragment
@@ -149311,14 +149311,14 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:49.686Z
+      recorded_at: 2026-11-06T08:26:49.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: covered_by
         target: TEST-ui-turnstile-pass
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
       - type: implements
@@ -149330,12 +149330,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:54.507Z
+      recorded_at: 2026-11-06T08:26:54.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-allocation-tab
       - type: implements
@@ -149347,12 +149347,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-06T08:26:59.252Z
+      recorded_at: 2026-11-06T08:26:59.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-ui-test-helper-group-by-sleeve-summary
@@ -238509,12 +238509,12 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-19T11:11:04.329Z
+      recorded_at: 2026-11-19T11:11:04.000Z
     relationships:
       - type: covered_by
         target: TEST-ui-home-unit
       - type: implements
-        target: REQ-decision-d193-1-overview
+        target: REQ-decision-d193-2-overview-and-next-steps
       - type: implements
         target: REQ-ui-overview-places
   - id: SYM-answer-format-instrumentlabel

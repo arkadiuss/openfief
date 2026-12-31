@@ -1,6 +1,6 @@
 ---
 title: The overview must open with one sentence of status and the Ask box, then the value with its three figures, one chart card, the top of the Inbox with its actions, the accounts grouped by sleeve, and recent activity of imports, syncs, coupons and corrections.
-status: open
+status: closed
 text_ref: design-decisions:D-193#1
 tags:
   - strict-modeling
