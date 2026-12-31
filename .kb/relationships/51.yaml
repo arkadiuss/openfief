@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5cb50554d3cd
+  - type: implements
+    from: SYM-models-modelrouter-switch-switch-allows
+    to: REQ-decision-d212-1-agents-toggle-off-by-default
+    created_at: 2026-12-31T22:32:14.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcca6fd1ad8b

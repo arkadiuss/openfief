@@ -2106,3 +2106,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f0b433577a9
+  - type: specified_by
+    from: REQ-decision-d212-1-agents-toggle-off-by-default
+    to: SCEN-models-switch-default-off
+    created_at: 2026-12-31T22:32:04.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6af6efd1f2b6
+  - type: specified_by
+    from: REQ-decision-d212-1-agents-toggle-off-by-default
+    to: SCEN-models-data-tiers-deny-by-default
+    created_at: 2026-12-31T22:32:04.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-710a0e13ffed
+  - type: specified_by
+    from: REQ-decision-d212-1-agents-toggle-off-by-default
+    to: SCEN-models-switch-gates-calls
+    created_at: 2026-12-31T22:32:04.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e57894fde1f5

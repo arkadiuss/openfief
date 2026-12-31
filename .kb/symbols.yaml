@@ -185497,6 +185497,8 @@ symbols:
       - type: covered_by
         target: TEST-models-app-settings
       - type: implements
+        target: REQ-decision-d212-1-agents-toggle-off-by-default
+      - type: implements
         target: REQ-models-settings-owner-only
   - id: SYM-models-modelrouter-app-settings-settings-set-route
     title: Settings.SetRoute
@@ -187286,6 +187288,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-models-domain
+      - type: implements
+        target: REQ-decision-d212-1-agents-toggle-off-by-default
       - type: implements
         target: REQ-models-switch-default-off
       - type: implements
