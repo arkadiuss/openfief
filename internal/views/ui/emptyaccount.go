@@ -60,6 +60,9 @@ type accountFeed struct {
 	// Syncs says that another connector can feed the account beside the missing
 	// one, with feedMissing: only one that syncs works with two.
 	Syncs bool
+	// Diagnosable says that the plugins page has the command that shows what
+	// keeps the connector from starting, with feedStarting.
+	Diagnosable bool
 	// Due is when its first sync is due, empty when nobody can say.
 	Due string
 	// Failing says that its latest sync failed, and Synced when one last went
@@ -116,7 +119,7 @@ func feedingConnector(bound []string, installed []*viewsv1.Plugin) accountFeed {
 		case waitsForApproval(installed[i]):
 			out = accountFeed{Way: feedUnapproved, Connector: instance}
 		case starts(installed[i]):
-			out = accountFeed{Way: feedStarting, Connector: instance}
+			out = accountFeed{Way: feedStarting, Connector: instance, Diagnosable: pluginStatusOf(installed[i]).Command != ""}
 		default:
 			out = accountFeed{Way: feedStopped, Connector: instance}
 		}

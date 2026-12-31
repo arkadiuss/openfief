@@ -10,7 +10,7 @@
     <thead><tr><th scope="col">Instance</th><th scope="col">Capabilities</th><th scope="col">Trust</th><th scope="col">Status</th><th scope="col">Image digest</th></tr></thead>
     <tbody>
     {{range .Plugins}}
-    <tr>
+    <tr id="plugin-{{.Instance}}">
       <td>{{.Instance}}</td>
       <td>{{range $i, $c := .Capabilities}}{{if $i}}, {{end}}{{$c}}{{else}}none{{end}}{{if .RequestedCapabilities}}<br><span class="muted">requests {{range $i, $c := .RequestedCapabilities}}{{if $i}}, {{end}}{{$c}}{{end}}</span>{{end}}
         {{- if .MarketData}}<br><span class="pill pill-neutral">Market data</span><br><span class="muted">Each sync tells it every instrument you hold and the model portfolio's targets.</span>
