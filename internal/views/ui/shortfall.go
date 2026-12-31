@@ -83,7 +83,7 @@ func lackOf(m *viewsv1.MissingInput) string {
 		return "no price for " + dayInWords(m.GetDate())
 	case "fx_rate":
 		return "no exchange rate for " + dayInWords(m.GetDate())
-	case "index_reading":
+	case reasonIndexReading:
 		names := map[string]string{"cpi": "inflation reading", "reference_rate": "NBP reference rate"}
 		if name, ok := names[m.GetIndex()]; ok {
 			return "no " + name + " for " + monthInWords(m.GetMonth())

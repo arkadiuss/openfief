@@ -392775,20 +392775,6 @@ symbols:
         target: TEST-ingest-connectapi
       - type: implements
         target: REQ-kernel-public-text
-  - id: SYM-public-text-ingest-connectapi-service-badfield
-    title: badField
-    status: active
-    sourceFile: internal/ingest/connectapi/service.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author's message of 2026-12-29 after the first real deployment, that errors be typed and their messages better everywhere, with the coordinator session's brief of the same day
-      recorded_at: 2026-12-29T22:33:48.771Z
-    relationships:
-      - type: covered_by
-        target: TEST-ingest-connectapi
-      - type: implements
-        target: REQ-kernel-public-text
   - id: SYM-public-text-ingest-connectapi-statements-uploadcode
     title: uploadCode
     status: active
@@ -415237,3 +415223,3455 @@ symbols:
         target: TEST-views-fief-changes
       - type: implements
         target: REQ-ui-owner-changes-fiefs
+  - id: SYM-m1-cmd-core-bondlots-test-checkbondlotlist
+    title: checkBondLotList
+    status: active
+    sourceFile: cmd/core/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:27:41.089Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-bond-lots
+  - id: SYM-m1-ingest-app-bondlots-test-testbondlotsaddlines
+    title: TestBondLotsAddLines
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:27:52.420Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-testbondlotsreplaceonlyconfirmed
+    title: TestBondLotsReplaceOnlyConfirmed
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:28:03.090Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-recorder
+    title: recorder
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:28:13.978Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-checkheldline
+    title: checkHeldLine
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:28:25.758Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-bondlots-readlines
+    title: BondLots.ReadLines
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:28:35.840Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-readline
+    title: ReadLine
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:28:45.184Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-addlines
+    title: BondLots.AddLines
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:28:55.032Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-entered
+    title: BondLots.entered
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:29:06.331Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-add
+    title: BondLots.add
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:29:18.848Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-connectapi-service-test-entered
+    title: entered
+    status: active
+    sourceFile: internal/ingest/connectapi/service_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:29:30.726Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi
+  - id: SYM-m1-ingest-connectapi-service-test-entered-currenttransactions
+    title: entered.CurrentTransactions
+    status: active
+    sourceFile: internal/ingest/connectapi/service_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:29:43.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi
+  - id: SYM-m1-ingest-connectapi-service-test-testreadbondlots
+    title: TestReadBondLots
+    status: active
+    sourceFile: internal/ingest/connectapi/service_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:29:55.722Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi
+  - id: SYM-m1-ingest-connectapi-service-test-testaddbondlots
+    title: TestAddBondLots
+    status: active
+    sourceFile: internal/ingest/connectapi/service_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:30:07.728Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi
+  - id: SYM-m1-ingest-connectapi-service-test-testaddbondlotkeepsentered
+    title: TestAddBondLotKeepsEntered
+    status: active
+    sourceFile: internal/ingest/connectapi/service_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:30:20.274Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectapi
+  - id: SYM-m1-ingest-connectapi-service-service-readbondlots
+    title: service.ReadBondLots
+    status: active
+    sourceFile: internal/ingest/connectapi/service.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:30:31.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-connectapi-service-service-addbondlots
+    title: service.AddBondLots
+    status: active
+    sourceFile: internal/ingest/connectapi/service.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:30:43.403Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-connectapi-service-lotmessage
+    title: lotMessage
+    status: active
+    sourceFile: internal/ingest/connectapi/service.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:30:54.166Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-test-onday
+    title: onDay
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:31:05.138Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-readline
+    title: readLine
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:31:17.148Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-readlines
+    title: readLines
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:31:29.385Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreadbondlotlines
+    title: TestReadBondLotLines
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:31:43.094Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreadbondlotlinesbounds
+    title: TestReadBondLotLinesBounds
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:31:55.669Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testenteredbondlotskeep
+    title: TestEnteredBondLotsKeep
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:32:08.245Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-bondlotline
+    title: BondLotLine
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:32:20.832Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-readbondlotlines
+    title: ReadBondLotLines
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:32:33.910Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-connectapi-service-linemessages
+    title: lineMessages
+    status: active
+    sourceFile: internal/ingest/connectapi/service.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:59:36.459Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotline-read
+    title: BondLotLine.Read
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:59:47.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotline-check
+    title: BondLotLine.check
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T11:59:57.673Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-lineproblem
+    title: lineProblem
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:00:27.272Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-parsebondlot
+    title: ParseBondLot
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:00:38.726Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-badlotfield
+    title: BadLotField
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:00:49.929Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-enteredbondlot
+    title: EnteredBondLot
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:00:59.845Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-enteredbondlot-sameas
+    title: EnteredBondLot.SameAs
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:01:08.975Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-entered
+    title: Entered
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:01:19.310Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-entered-keeps
+    title: Entered.Keeps
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:01:29.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bonds
+    title: bonds
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:01:38.788Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-enteredbondlots
+    title: EnteredBondLots
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:01:48.543Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-views-ui-account-nextsync
+    title: nextSync
+    status: active
+    sourceFile: internal/views/ui/account.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:01:58.554Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-bondlots-test-fakebondlots-readbondlots
+    title: fakeBondLots.ReadBondLots
+    status: active
+    sourceFile: internal/views/ui/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:02:08.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-bond-lots
+  - id: SYM-m1-views-ui-bondlots-test-fakebondlots-addbondlots
+    title: fakeBondLots.AddBondLots
+    status: active
+    sourceFile: internal/views/ui/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:02:20.488Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-bond-lots
+  - id: SYM-m1-views-ui-bondlots-test-fakebondlots-booked
+    title: fakeBondLots.booked
+    status: active
+    sourceFile: internal/views/ui/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:02:33.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-bond-lots
+  - id: SYM-m1-views-ui-bondlots-bondlotform-ownterms
+    title: bondLotForm.OwnTerms
+    status: active
+    sourceFile: internal/views/ui/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:02:46.167Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-bond-lots
+      - type: implements
+        target: REQ-ui-bond-lot-entry
+  - id: SYM-m1-views-ui-bondlots-enteredas
+    title: enteredAs
+    status: active
+    sourceFile: internal/views/ui/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:02:58.241Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-bond-lots
+      - type: implements
+        target: REQ-ui-bond-lot-entry
+  - id: SYM-m1-views-ui-lotsadded-test-harness-postlots
+    title: harness.postLots
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:03:10.418Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-wantgoesto
+    title: wantGoesTo
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:03:21.365Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-syntheticlot
+    title: syntheticLot
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:03:31.841Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-onelot
+    title: oneLot
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:03:42.900Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testlotsinarow
+    title: TestLotsInARow
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:03:58.459Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testlotsaddedsaysonlywhatisso
+    title: TestLotsAddedSaysOnlyWhatIsSo
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:04:16.607Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-lacksreading
+    title: lacksReading
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:04:31.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testlotwaitsforareading
+    title: TestLotWaitsForAReading
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:04:45.110Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testnextsync
+    title: TestNextSync
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:04:58.789Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-cmd-core-bondlots-test-publishedterms
+    title: publishedTerms
+    status: active
+    sourceFile: cmd/core/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:33:19.360Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-bond-lots
+  - id: SYM-m1-ingest-app-bondlots-test-faketerms
+    title: fakeTerms
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:33:30.560Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-faketerms-allbondterms
+    title: fakeTerms.AllBondTerms
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:33:42.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-owntermslots
+    title: ownTermsLots
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:33:53.311Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-testbondlotsreplacetermsonlyconfirmed
+    title: TestBondLotsReplaceTermsOnlyConfirmed
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:34:02.678Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-test-testbondlotreplaceslotandterms
+    title: TestBondLotReplacesLotAndTerms
+    status: active
+    sourceFile: internal/ingest/app/bondlots_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:34:14.209Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-bondlots
+  - id: SYM-m1-ingest-app-bondlots-storedterms
+    title: StoredTerms
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:34:25.478Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-readlist
+    title: ReadList
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:34:36.836Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-readlist-lots
+    title: ReadList.lots
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:34:48.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-readlines-x
+    title: BondLots.readLines
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:34:59.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-ownterms
+    title: BondLots.ownTerms
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:35:08.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-prepare
+    title: BondLots.prepare
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:35:17.104Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-bondlots-bondlots-preparekeeping
+    title: BondLots.prepareKeeping
+    status: active
+    sourceFile: internal/ingest/app/bondlots.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:35:25.695Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-app-connectors-prepareddelivery-bondterms
+    title: PreparedDelivery.BondTerms
+    status: active
+    sourceFile: internal/ingest/app/connectors.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:35:34.398Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-bondlots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-test-checklines
+    title: checkLines
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:35:43.488Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-copies
+    title: copies
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:35:52.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-checktable
+    title: checkTable
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:01.449Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreadheldbonds
+    title: TestReadHeldBonds
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:10.341Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreadbondorders
+    title: TestReadBondOrders
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:18.876Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreadunpaidbonds
+    title: TestReadUnpaidBonds
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:27.661Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreplacedterms
+    title: TestReplacedTerms
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:36.961Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-textline
+    title: TextLine
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:46.004Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotlist
+    title: BondLotList
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:36:54.513Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotline-books
+    title: BondLotLine.Books
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:02.822Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotline-read-x
+    title: BondLotLine.read
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:10.890Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-badline
+    title: badLine
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:18.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-lotrow-orderkind
+    title: lotRow.orderKind
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:27.642Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotline-readorder
+    title: BondLotLine.readOrder
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:36.317Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-orderpurpose
+    title: orderPurpose
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:45.936Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondsfor
+    title: bondsFor
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:37:56.177Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-ingrosze
+    title: inGrosze
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:38:06.345Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-bondlotline-readlot
+    title: BondLotLine.readLot
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:38:17.240Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-lotrow-purchase
+    title: lotRow.purchase
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:38:26.726Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-datedlot
+    title: datedLot
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:38:35.919Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-seriesdates
+    title: seriesDates
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:38:44.777Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-datesof
+    title: datesOf
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:38:54.100Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-boughtbefore
+    title: boughtBefore
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:39:03.294Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-samemonth
+    title: sameMonth
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:39:12.482Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-replacedterms
+    title: ReplacedTerms
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:39:26.847Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-ownterms
+    title: OwnTerms
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:39:37.455Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-replaced
+    title: Replaced
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:39:46.709Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-replacedterms-text
+    title: ReplacedTerms.Text
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:39:56.646Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-percent
+    title: percent
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:40:06.829Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-keepsterms
+    title: KeepsTerms
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:40:17.403Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotrows-cellkind
+    title: cellKind
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:40:27.768Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-cell
+    title: cell
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:40:38.772Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-lotrow
+    title: lotRow
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:40:49.131Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-istableheader
+    title: isTableHeader
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:41:00.273Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-splitlotrows
+    title: splitLotRows
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:41:10.013Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-rowsplitter
+    title: rowSplitter
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:41:20.572Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-rowsplitter-take
+    title: rowSplitter.take
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:41:31.194Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-rowsplitter-leaveout
+    title: rowSplitter.leaveOut
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:41:42.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-rowsplitter-endcolumn
+    title: rowSplitter.endColumn
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:41:53.547Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-columnstarts
+    title: columnStarts
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:42:03.448Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-ended
+    title: ended
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:42:13.928Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-joined
+    title: joined
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:42:24.946Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-lotrow-has
+    title: lotRow.has
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:42:35.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-lotrow-of
+    title: lotRow.of
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:42:45.381Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-lotrow-isword
+    title: lotRow.isWord
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:42:55.131Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-istext
+    title: isText
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:43:22.053Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-isgap
+    title: isGap
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:43:40.471Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-digitsof
+    title: digitsOf
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:44:08.813Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-jurisdiction-pl-calendar-test-testpurchasedates
+    title: TestPurchaseDates
+    status: active
+    sourceFile: internal/jurisdiction/pl/calendar_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:44:18.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-pl-calendar
+  - id: SYM-m1-jurisdiction-pl-calendar-purchasedates
+    title: PurchaseDates
+    status: active
+    sourceFile: internal/jurisdiction/pl/calendar.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:44:28.163Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-pl-calendar
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-views-ui-lotsadded-test-readbonds
+    title: readBonds
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:44:37.547Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-changedbonds
+    title: changedBonds
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:44:46.912Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-fakebondlots-answers
+    title: fakeBondLots.answers
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:44:56.875Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testmanylotsatonce
+    title: TestManyLotsAtOnce
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:45:06.326Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testmanylotscounts
+    title: TestManyLotsCounts
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:45:15.409Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testpastedlots
+    title: TestPastedLots
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:45:25.214Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testmanylotswithawrongline
+    title: TestManyLotsWithAWrongLine
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:45:34.908Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testchangedlotsareconfirmed
+    title: TestChangedLotsAreConfirmed
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:45:44.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-test-testmanylotsrefusals
+    title: TestManyLotsRefusals
+    status: active
+    sourceFile: internal/views/ui/lotsadded_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:45:54.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-lots-added
+  - id: SYM-m1-views-ui-lotsadded-lotkey
+    title: lotKey
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:46:04.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotsaddedhref
+    title: lotsAddedHref
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:46:14.170Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotrow
+    title: lotRow
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:46:24.216Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotreading
+    title: lotReading
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:46:34.723Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotsadded
+    title: lotsAdded
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:46:44.538Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotsadded-valuing
+    title: lotsAdded.Valuing
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:46:55.262Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotsadded-one
+    title: lotsAdded.One
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:47:05.964Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotsadded-take
+    title: lotsAdded.take
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:47:16.853Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-server-lots
+    title: server.lots
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:47:27.653Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotrow-awaitvalue
+    title: lotRow.awaitValue
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:47:39.306Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-readinginwords
+    title: readingInWords
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:47:50.244Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-accountdata-readings
+    title: accountData.Readings
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:48:00.850Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-accountdata-sayadded
+    title: accountData.sayAdded
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:48:11.480Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform
+    title: manyLotsForm
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:48:21.746Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-fixes
+    title: manyLotsForm.Fixes
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:48:32.373Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-fixlines
+    title: manyLotsForm.FixLines
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:48:42.947Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-ready
+    title: manyLotsForm.Ready
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:48:53.538Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-had
+    title: manyLotsForm.Had
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:49:03.950Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-held
+    title: manyLotsForm.Held
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:49:14.696Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-orders
+    title: manyLotsForm.Orders
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:49:24.258Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-new
+    title: manyLotsForm.New
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:49:35.471Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-changes
+    title: manyLotsForm.Changes
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:49:51.040Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-count
+    title: manyLotsForm.count
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:50:06.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-keys
+    title: manyLotsForm.keys
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:50:21.160Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-setlines
+    title: manyLotsForm.setLines
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:50:33.828Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotline
+    title: lotLine
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:50:44.455Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotline-exchange
+    title: lotLine.Exchange
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:50:57.853Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotline-cost
+    title: lotLine.Cost
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:51:12.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotline-otherbonds
+    title: lotLine.OtherBonds
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:51:27.905Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-lotline-isskipped
+    title: lotLine.isSkipped
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:51:42.924Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-server-addmanybondlots
+    title: server.addManyBondLots
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:51:58.423Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-server-bookmanylots
+    title: server.bookManyLots
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:52:12.921Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-server-readmanylots
+    title: server.readManyLots
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:52:28.474Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-server-manylotsfailed
+    title: server.manyLotsFailed
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:52:41.925Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-views-ui-lotsadded-numberformat-bonds
+    title: numberFormat.bonds
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:52:55.287Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotrequest-getkeepentered
+    title: AddBondLotRequest.GetKeepEntered
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:53:08.236Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest
+    title: ReadBondLotsRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:53:21.326Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-reset
+    title: ReadBondLotsRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:53:33.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-string
+    title: ReadBondLotsRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:53:43.869Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-protomessage
+    title: ReadBondLotsRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:53:54.813Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-protoreflect
+    title: ReadBondLotsRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:54:05.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-descriptor
+    title: ReadBondLotsRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:54:15.223Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getorigin
+    title: ReadBondLotsRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:54:25.807Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getsessiontoken
+    title: ReadBondLotsRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:54:35.948Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getaccountid
+    title: ReadBondLotsRequest.GetAccountId
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:54:46.193Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-gettext
+    title: ReadBondLotsRequest.GetText
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:54:58.108Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline
+    title: BondLotLine
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:55:09.292Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-reset
+    title: BondLotLine.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:55:19.581Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-string
+    title: BondLotLine.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:55:29.772Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-protomessage
+    title: BondLotLine.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:55:40.248Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-protoreflect
+    title: BondLotLine.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:55:50.158Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-descriptor
+    title: BondLotLine.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:55:59.876Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getnumber
+    title: BondLotLine.GetNumber
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:56:10.072Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-gettext
+    title: BondLotLine.GetText
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:56:21.092Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getlot
+    title: BondLotLine.GetLot
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:56:31.872Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getproblem
+    title: BondLotLine.GetProblem
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:56:41.791Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getenteredquantity
+    title: BondLotLine.GetEnteredQuantity
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:56:51.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getchanges
+    title: BondLotLine.GetChanges
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:57:01.486Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getcostpln
+    title: BondLotLine.GetCostPln
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:57:12.030Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getskipped
+    title: BondLotLine.GetSkipped
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:57:21.656Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getmaturitydate
+    title: BondLotLine.GetMaturityDate
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:57:32.172Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getordered
+    title: BondLotLine.GetOrdered
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:57:42.041Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline
+    title: LeftOutLine
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:57:52.033Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-reset
+    title: LeftOutLine.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:02.034Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-string
+    title: LeftOutLine.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:12.092Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-protomessage
+    title: LeftOutLine.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:21.957Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-protoreflect
+    title: LeftOutLine.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:31.511Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-descriptor
+    title: LeftOutLine.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:41.518Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-getnumber
+    title: LeftOutLine.GetNumber
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:50.459Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-gettext
+    title: LeftOutLine.GetText
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:58:59.438Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse
+    title: ReadBondLotsResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:59:08.455Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-reset
+    title: ReadBondLotsResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:59:17.710Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-string
+    title: ReadBondLotsResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:59:27.172Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-protomessage
+    title: ReadBondLotsResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:59:36.628Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-protoreflect
+    title: ReadBondLotsResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:59:45.915Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-descriptor
+    title: ReadBondLotsResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T12:59:55.497Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-getlines
+    title: ReadBondLotsResponse.GetLines
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:00:05.688Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-getleftout
+    title: ReadBondLotsResponse.GetLeftOut
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:00:16.233Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-getreplacedterms
+    title: ReadBondLotsResponse.GetReplacedTerms
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:00:26.322Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest
+    title: AddBondLotsRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:00:35.951Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-reset
+    title: AddBondLotsRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:00:45.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-string
+    title: AddBondLotsRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:00:53.955Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-protomessage
+    title: AddBondLotsRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:03.360Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-protoreflect
+    title: AddBondLotsRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:12.261Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-descriptor
+    title: AddBondLotsRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:21.705Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-getorigin
+    title: AddBondLotsRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:30.113Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-getsessiontoken
+    title: AddBondLotsRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:38.564Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-getaccountid
+    title: AddBondLotsRequest.GetAccountId
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:47.301Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-gettext
+    title: AddBondLotsRequest.GetText
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:01:56.277Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-getreplace
+    title: AddBondLotsRequest.GetReplace
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:04.669Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse
+    title: AddBondLotsResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:13.031Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-reset
+    title: AddBondLotsResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:21.738Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-string
+    title: AddBondLotsResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:30.513Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-protomessage
+    title: AddBondLotsResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:38.581Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-protoreflect
+    title: AddBondLotsResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:47.048Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-descriptor
+    title: AddBondLotsResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:02:55.626Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getbatchid
+    title: AddBondLotsResponse.GetBatchId
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:04.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getnew
+    title: AddBondLotsResponse.GetNew
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:12.437Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getnewversions
+    title: AddBondLotsResponse.GetNewVersions
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:21.151Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getunchanged
+    title: AddBondLotsResponse.GetUnchanged
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:29.811Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getlines
+    title: AddBondLotsResponse.GetLines
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/bond_lots.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:38.322Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-bondlotserviceclient-readbondlots
+    title: bondLotServiceClient.ReadBondLots
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/ingestv1connect/bond_lots.connect.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:47.209Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-bondlotserviceclient-addbondlots
+    title: bondLotServiceClient.AddBondLots
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/ingestv1connect/bond_lots.connect.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:03:56.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-unimplementedbondlotservicehandler-readbondlots
+    title: UnimplementedBondLotServiceHandler.ReadBondLots
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/ingestv1connect/bond_lots.connect.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:04:05.229Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-unimplementedbondlotservicehandler-addbondlots
+    title: UnimplementedBondLotServiceHandler.AddBondLots
+    status: active
+    sourceFile: sdk/go/gen/openfief/ingest/v1/ingestv1connect/bond_lots.connect.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:04:13.869Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-bond-lots
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-ingest-lotlines-test-testreadbondsbyissue
+    title: TestReadBondsByIssue
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:54:29.318Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-test-testreadopenedbondrow
+    title: TestReadOpenedBondRow
+    status: active
+    sourceFile: internal/ingest/lotlines_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:54:43.925Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-lotlines-lotrow-noneleft
+    title: lotRow.noneLeft
+    status: active
+    sourceFile: internal/ingest/lotlines.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:54:58.008Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-views-ui-lotsadded-manylotsform-matures
+    title: manyLotsForm.Matures
+    status: active
+    sourceFile: internal/views/ui/lotsadded.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T13:55:09.079Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-lots-added
+      - type: implements
+        target: REQ-ui-bond-lots-in-a-row
+  - id: SYM-m1-ingest-lotrows-cellpatterns
+    title: cellPatterns
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:35:58.745Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-newcellpatterns
+    title: newCellPatterns
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:36:08.110Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-cellpatterns-linecells
+    title: cellPatterns.lineCells
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:36:16.847Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-cellpatterns-partcells
+    title: cellPatterns.partCells
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:36:25.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-cellpatterns-wordcells
+    title: cellPatterns.wordCells
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:36:35.347Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-cellpatterns-fieldcells
+    title: cellPatterns.fieldCells
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:36:45.543Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-ingest-lotrows-cellpatterns-wordcell
+    title: cellPatterns.wordCell
+    status: active
+    sourceFile: internal/ingest/lotrows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-315 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T14:36:56.981Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-lot-lines
+      - type: implements
+        target: REQ-ingest-bond-lot-pasted-table
+  - id: SYM-m1-views-ui-emptyaccount-test-emptyharness
+    title: emptyHarness
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:56:49.964Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testfeedof
+    title: TestFeedOf
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:57:04.461Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountsaysitsfirststep
+    title: TestEmptyAccountSaysItsFirstStep
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:57:19.656Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwaitsforitssync
+    title: TestEmptyAccountWaitsForItsSync
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:57:35.120Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testsyncnow
+    title: TestSyncNow
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:57:48.490Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountforaviewer
+    title: TestEmptyAccountForAViewer
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:58:09.219Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testentryactioninthehead
+    title: TestEntryActionInTheHead
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:58:29.128Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-accountfeed
+    title: accountFeed
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:58:47.620Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-feedof
+    title: feedOf
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:59:04.594Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-server-emptyfeed
+    title: server.emptyFeed
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:59:17.507Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-server-syncaccount
+    title: server.syncAccount
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T15:59:28.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step

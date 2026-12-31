@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99bc8675ce17
+  - type: specified_by
+    from: REQ-ingest-bond-lot-pasted-table
+    to: SCEN-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:23:04.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b09304bf2937
+  - type: constrains
+    from: REQ-ingest-bond-lot-pasted-table
+    to: FACT-SUBJECT-INGEST-PASTED-BOND-TABLE
+    created_at: 2026-12-31T12:23:04.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5789b160216d

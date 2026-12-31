@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-534897aa33fc
+  - type: executable_for
+    from: SYM-m1-ingest-connectapi-service-test-entered-currenttransactions
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T11:29:52.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e8039af754c

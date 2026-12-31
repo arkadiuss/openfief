@@ -2029,3 +2029,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-caead66926fc
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-readlist
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:34:45.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4abbe9548dba
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-readlist
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:34:45.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-913ca7045baf
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:50:53.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be1d86646116
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:50:53.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1005912bbda7

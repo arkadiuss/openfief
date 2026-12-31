@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edf69e0d56f
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-testreadheldbonds
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:36:16.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c26af30040

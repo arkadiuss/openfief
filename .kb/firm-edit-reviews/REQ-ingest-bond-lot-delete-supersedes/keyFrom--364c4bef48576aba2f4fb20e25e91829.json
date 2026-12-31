@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/connectapi/service.go",
   "symbol": "keyFrom",
   "verdict": "keeps",
-  "note": "The series and date are read as before; a refusal names the field.",
+  "note": "The deleted lot is named by the same series and purchase date; only the text of an unreadable date's error comes from a shared helper.",
   "statementHash": "sha256:0c66c5d3e23f81f78fe05420edb2fec41630d39d769e8831b7b21a9175735184",
-  "codeHash": "sha256:ce245dd59e6e9dc162b1a75da56469fecb0fe09c46d6baacd5b8473c89a32ebf",
-  "startLine": 84,
-  "endLine": 94,
-  "recordedAt": "2026-12-29T23:03:49.491Z"
+  "codeHash": "sha256:f6f29f8c1bcc3fb97a0c2f91bc8b054975ec4bb39ad4c0c8a3d06e8b6e046814",
+  "startLine": 145,
+  "endLine": 155,
+  "recordedAt": "2026-12-31T14:07:14.181Z"
 }

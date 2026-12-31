@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-statement-upload-file-connectors-only",
+  "sourceFile": "internal/views/ui/account.go",
+  "symbol": "server.ownerForms",
+  "verdict": "keeps",
+  "note": "The upload form is still added only when uploadForm finds the account's connector takes files; the lot forms are separate.",
+  "statementHash": "sha256:b9f98625d0deda269e94fa00e1c3c6f1d64097aac386ea7ad13a4cd5a144a6f5",
+  "codeHash": "sha256:9bf6884c762b7ce9ad1a0a443bb26c42e70e31f7efb2a459f38db85bd6091af3",
+  "startLine": 373,
+  "endLine": 388,
+  "recordedAt": "2026-12-31T14:07:32.578Z"
+}

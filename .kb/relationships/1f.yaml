@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7392fe7359c
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-bondlots-readlines-x
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:35:05.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-248992b14b50
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-bondlots-readlines-x
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:35:05.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c5c3234f8f0

@@ -566,6 +566,15 @@ type fakeRead struct {
 	// missing are the inputs the account's holdings lack after the day it
 	// is valued through.
 	missing []*viewsv1.MissingInput
+	// unbound leaves the account without a connector.
+	unbound bool
+	// empty has the account hold nothing and be never valued.
+	empty bool
+	// settled is the day the account is valued through with no revaluation to
+	// come; empty is 2026-03-31 with one pending.
+	settled string
+	// lots are open lots ListLots lists besides its own.
+	lots []*viewsv1.Lot
 	// lotDates records the date of every ListLots call.
 	lotDates []string
 	// noAccounts makes ListAccounts list none, as on a fresh install.
@@ -837,6 +846,7 @@ func (f *fakeRead) ListLots(_ context.Context, r *connect.Request[viewsv1.ListLo
 	if f.bonds() {
 		lots = append(lots, &viewsv1.Lot{Instrument: pendingBondInstrument(), Opened: "2026-03-02", Quantity: "20", Cost: pln("2000.00")})
 	}
+	f.locked(func() { lots = append(lots, f.lots...) })
 	return connect.NewResponse(&viewsv1.ListLotsResponse{AccountId: accountID, Date: r.Msg.GetDate(), Lots: lots}), nil
 }
 
@@ -861,7 +871,11 @@ func (f *fakeRead) ListTransactions(_ context.Context, r *connect.Request[viewsv
 	}
 	f.mu.Lock()
 	f.pageTokens = append(f.pageTokens, r.Msg.GetPageToken())
+	empty := f.empty
 	f.mu.Unlock()
+	if empty {
+		return connect.NewResponse(&viewsv1.ListTransactionsResponse{}), nil
+	}
 	resp := &viewsv1.ListTransactionsResponse{Transactions: []*viewsv1.Transaction{{
 		Source: "synthetic", ExternalId: "t1", Kind: viewsv1.TransactionKind_TRANSACTION_KIND_DEPOSIT, Date: "2026-01-02",
 		Description: "Synthetic deposit",
@@ -957,6 +971,12 @@ func (f *fakeRead) check(h http.Header) error {
 }
 
 func (f *fakeRead) status() *viewsv1.ValuationStatus {
+	if f.empty {
+		return &viewsv1.ValuationStatus{AccountId: accountID}
+	}
+	if f.settled != "" {
+		return &viewsv1.ValuationStatus{AccountId: accountID, ValuedThrough: f.settled, MissingInputs: f.missing}
+	}
 	return &viewsv1.ValuationStatus{AccountId: accountID, ValuedThrough: "2026-03-31", Pending: true, MissingInputs: f.missing}
 }
 

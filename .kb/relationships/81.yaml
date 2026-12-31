@@ -1763,3 +1763,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d02d6b9d9f1
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-enteredbondlot-sameas
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:01:16.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57134debc488
+  - type: implements
+    from: SYM-m1-ingest-lotlines-enteredbondlot-sameas
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:01:16.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6ebe8825428
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-orders
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:49:32.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b58d741a55b
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-orders
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:49:32.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7841172becc

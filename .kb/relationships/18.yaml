@@ -1987,3 +1987,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19158334a562
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-replaced
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:39:53.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c84b49328b8
+  - type: implements
+    from: SYM-m1-ingest-lotlines-replaced
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:39:53.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4754d0180606
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-reset
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:59:24.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c5b45dbb7e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-reset
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:59:24.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f92d2c9472e

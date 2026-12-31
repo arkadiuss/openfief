@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d195-2-instrument-page",
+  "sourceFile": "internal/views/ui/server.go",
+  "symbol": "server.recordRoutes",
+  "verdict": "keeps",
+  "note": "Read the diff. One owner-only route is new, POST /accounts/{id}/sync for the empty account; the instrument page and its transactions, name and fee routes are unchanged.",
+  "statementHash": "sha256:7a974ed6e9e4472ae435977c51977e8c4e2a833320a609302608e38568d001e8",
+  "codeHash": "sha256:f6d6f72f843668072c7599c2e32ed9fa415ceebab6209e8fec8e226d8145d34a",
+  "startLine": 419,
+  "endLine": 432,
+  "recordedAt": "2026-12-31T16:51:28.844Z"
+}

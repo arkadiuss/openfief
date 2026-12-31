@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9acdf792c80
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getcostpln
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:57:18.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db0395a6fb3d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getcostpln
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:57:18.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40a3dff65da7

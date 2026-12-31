@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"slices"
+	"time"
 
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -85,6 +86,14 @@ type accountData struct {
 	Sleeve    string
 	Sync      *statusPill
 	Instances []string
+	// NextSync is when the next of their syncs is due, empty when it isn't known
+	// or can't be relied on.
+	NextSync string
+	// Syncs are the sync statuses of every instance, empty without a bound one.
+	Syncs []*viewsv1.SyncStatus
+	// Empty is how the account's data arrives while it has none (D-314); nil
+	// once it has any.
+	Empty *accountFeed
 	// Total is the account's gross, net and liquidation values with cash
 	// on Date (D-77, D-106); nil when nothing is valued.
 	Total *viewsv1.DateTotal
@@ -96,7 +105,7 @@ type accountData struct {
 	Holdings   []holdingRow
 	// Lots are the lots open on Picked, or, when the reader picked no day,
 	// today, valued or not, so the owner always sees every lot to delete.
-	Lots   []*viewsv1.Lot
+	Lots   []lotRow
 	Cash   []*viewsv1.Money
 	Checks []*viewsv1.AssertionCheck
 	// Checkpoints are the cash checkpoints the owner entered, with their
@@ -116,6 +125,10 @@ type accountData struct {
 	// BondLot is the "Add bond lot" form, shown to the owner on a bond
 	// account's page only (D-9); nil elsewhere.
 	BondLot *bondLotForm
+	// ManyLots is the "Many lots at once" box beside it (D-315).
+	ManyLots *manyLotsForm
+	// Added are the lots the owner just added, for the notice; nil otherwise.
+	Added *lotsAdded
 	// UploadForm is the owner's "Upload statement" form, shown only on an
 	// account whose bound connector takes statement files (D-109); nil
 	// elsewhere.
@@ -177,6 +190,7 @@ func (d *accountData) tabQuery(tab string) string {
 // refused, to show again; the zero value is a fresh page.
 type accountForm struct {
 	Lot        *bondLotForm
+	Many       *manyLotsForm
 	Checkpoint *checkpointForm
 	Upload     *ingestv1.UploadStatementResponse
 	Error      string
@@ -270,8 +284,11 @@ func (s *server) accountView(r *http.Request, sess session, form accountForm) (*
 	if method, headErr := s.accountHead(r, sess, data); headErr != nil {
 		return nil, &readError{Method: method, Err: headErr}
 	}
-	if formErr := s.ownerForms(r, sess, data, form.Lot); formErr != nil {
+	if formErr := s.ownerForms(r, sess, data, &form); formErr != nil {
 		return nil, &readError{Method: "ListStatementAccounts", Err: formErr}
+	}
+	if emptyErr := s.emptyFeed(r, sess, data); emptyErr != nil {
+		return nil, &readError{Method: "ListTransactions", Err: emptyErr}
 	}
 	if method, tabErr := s.accountTab(r, sess, data); tabErr != nil {
 		return nil, &readError{Method: method, Err: tabErr}
@@ -311,7 +328,8 @@ func (s *server) accountHead(r *http.Request, sess session, data *accountData) (
 	if err != nil {
 		return "ListSyncStatuses", fmt.Errorf("ListSyncStatuses: %w", err)
 	}
-	data.Sync = syncPill(data.Instances, syncs.Msg.GetStatuses())
+	data.Syncs = syncs.Msg.GetStatuses()
+	data.Sync, data.NextSync = syncPill(data.Instances, data.Syncs), nextSync(data.Instances, data.Syncs, s.now())
 	return "", nil
 }
 
@@ -335,10 +353,33 @@ func syncPill(instances []string, statuses []*viewsv1.SyncStatus) *statusPill {
 	return &statusPill{"Synced " + latest[:min(len(latest), len("2006-01-02"))], pillOK}
 }
 
+// nextSync returns when the first of the next syncs of instances is due after
+// now, as people read it. It is "" when none says, or one fails or is overdue,
+// as a stopped connector's is: then nobody can promise what the sync brings.
+func nextSync(instances []string, statuses []*viewsv1.SyncStatus, now time.Time) string {
+	var first time.Time
+	for _, st := range statuses {
+		if !slices.Contains(instances, st.GetConnectorInstance()) {
+			continue
+		}
+		at, err := time.Parse(time.RFC3339, st.GetNextSyncAt())
+		if err != nil || st.GetFailures() > 0 || !at.After(now) {
+			return ""
+		}
+		if first.IsZero() || at.Before(first) {
+			first = at
+		}
+	}
+	if first.IsZero() {
+		return ""
+	}
+	return when(first)
+}
+
 // ownerForms adds, for the owner, the "Upload statement" form when the
 // account's connector takes files (D-109) and a bond account's "Add bond
-// lot" form, with lot as posted, to data.
-func (s *server) ownerForms(r *http.Request, sess session, data *accountData, lot *bondLotForm) error {
+// lot" form and "Many lots at once" box, as posted in form, to data.
+func (s *server) ownerForms(r *http.Request, sess session, data *accountData, form *accountForm) error {
 	if !sess.Owner() {
 		return nil
 	}
@@ -350,7 +391,7 @@ func (s *server) ownerForms(r *http.Request, sess session, data *accountData, lo
 		data.UploadForm = upload
 	}
 	if data.Account.GetInstitution() == bondInstitution {
-		data.BondLot = cmp.Or(lot, &bondLotForm{})
+		data.BondLot, data.ManyLots = cmp.Or(form.Lot, &bondLotForm{}), cmp.Or(form.Many, &manyLotsForm{})
 	}
 	return nil
 }
@@ -367,14 +408,7 @@ func (s *server) accountTab(r *http.Request, sess session, data *accountData) (s
 		data.Transactions = page
 		return "ListTransactions", err
 	case tabLots:
-		// The core's day can be ahead of this clock's UTC one, and no lot is
-		// booked later than the core's, so tomorrow leaves none out.
-		on := cmp.Or(data.Picked, s.today().AddDays(1).String())
-		lots, err := s.read.ListLots(ctx, bearer(&viewsv1.ListLotsRequest{AccountId: id, Date: on}, sess))
-		if err != nil {
-			return "ListLots", fmt.Errorf("ListLots: %w", err)
-		}
-		data.Lots = lots.Msg.GetLots()
+		return s.lots(r, sess, data)
 	case tabCash:
 		cash, err := s.read.ListCash(ctx, bearer(&viewsv1.ListCashRequest{AccountId: id, Date: date}, sess))
 		if err != nil {

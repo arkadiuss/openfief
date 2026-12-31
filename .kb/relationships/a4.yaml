@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d474ed5addc3
+  - type: covered_by
+    from: SYM-m1-ingest-app-connectors-prepareddelivery-bondterms
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:35:40.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5c85c63bf97
+  - type: implements
+    from: SYM-m1-ingest-app-connectors-prepareddelivery-bondterms
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:35:40.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec77fb2deff9

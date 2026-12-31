@@ -2036,3 +2036,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0ad9d226c7b
+  - type: verified_by
+    from: SCEN-ingest-bond-terms-replace-confirmed
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:23:16.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaeafe7c2036

@@ -2225,3 +2225,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71e7c55dc285
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testmanylotswithawrongline
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:41.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e0c915edabe

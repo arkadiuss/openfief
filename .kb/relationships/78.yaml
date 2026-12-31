@@ -2106,3 +2106,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf4367b32962
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-seriesdates
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:38:51.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0c8ccbf8125
+  - type: implements
+    from: SYM-m1-ingest-lotlines-seriesdates
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:38:51.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c74847750a7

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"sync"
 	"testing"
 
@@ -18,6 +19,8 @@ import (
 var (
 	errSeriesMismatch = errors.New("invalid bond lot: EDO0636 bought on 2026-05-04 matures on 2036-05-04")
 	errBondsDown      = errors.New("the connector can't be reached")
+	errNoLots         = errors.New("the list is empty")
+	errEntered        = errors.New("the account already has a lot of this series and day")
 	errNeverEntered   = errors.New("no transaction to delete: EDO0636 bought on 2026-01-02")
 )
 
@@ -32,6 +35,48 @@ type fakeBondLots struct {
 	bearers []string
 	added   []*ingestv1.AddBondLotRequest
 	deleted []*ingestv1.DeleteBondLotRequest
+	// lines answers ReadBondLots, many are the AddBondLots requests, and
+	// entered makes the account have a lot that every one added would replace.
+	lines   []*ingestv1.BondLotLine
+	many    []*ingestv1.AddBondLotsRequest
+	entered bool
+	// leftOut and terms go with lines.
+	leftOut []*ingestv1.LeftOutLine
+	terms   []string
+}
+
+// ReadBondLots answers the fake's lines, and for an empty text as the core does.
+func (f *fakeBondLots) ReadBondLots(_ context.Context, r *connect.Request[ingestv1.ReadBondLotsRequest]) (*connect.Response[ingestv1.ReadBondLotsResponse], error) {
+	if err := owner(r.Msg.GetSessionToken()); err != nil {
+		return nil, err
+	}
+	if r.Msg.GetText() == "" {
+		return nil, codeErr(connect.CodeInvalidArgument, errNoLots)
+	}
+	got := &ingestv1.ReadBondLotsResponse{}
+	f.locked(func() { got.Lines, got.LeftOut, got.ReplacedTerms = f.lines, f.leftOut, f.terms })
+	return connect.NewResponse(got), nil
+}
+
+// AddBondLots answers the fake's lines, unless they would replace
+// one without the owner's confirmation, or the text is "down", as if the
+// connector were.
+func (f *fakeBondLots) AddBondLots(_ context.Context, r *connect.Request[ingestv1.AddBondLotsRequest]) (*connect.Response[ingestv1.AddBondLotsResponse], error) {
+	if err := owner(r.Msg.GetSessionToken()); err != nil {
+		return nil, err
+	}
+	if r.Msg.GetText() == "down" {
+		return nil, codeErr(connect.CodeUnavailable, errBondsDown)
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.entered && !r.Msg.GetReplace() {
+		return nil, codeErr(connect.CodeAlreadyExists, errEntered)
+	}
+	f.many = append(f.many, r.Msg)
+	out := &ingestv1.AddBondLotsResponse{BatchId: "b-3"}
+	out.Lines = f.lines
+	return connect.NewResponse(out), nil
 }
 
 // DeleteBondLot records the deletion; it refuses series EDO0636 as a lot
@@ -68,8 +113,26 @@ func (f *fakeBondLots) AddBondLot(_ context.Context, r *connect.Request[ingestv1
 	case "COI0530":
 		return nil, codeErr(connect.CodeUnavailable, errBondsDown)
 	}
+	var entered bool
+	f.locked(func() { entered = f.entered })
+	if entered && r.Msg.GetKeepEntered() {
+		return nil, codeErr(connect.CodeAlreadyExists, errEntered)
+	}
 	f.locked(func() { f.added = append(f.added, r.Msg) })
+	switch {
+	case entered:
+		return connect.NewResponse(&ingestv1.AddBondLotResponse{BatchId: "b-1", NewVersions: 2}), nil
+	case r.Msg.GetLot().GetSeries() == "TOS0729": // the account has the same lot
+		return connect.NewResponse(&ingestv1.AddBondLotResponse{BatchId: "b-1", Unchanged: 2}), nil
+	}
 	return connect.NewResponse(&ingestv1.AddBondLotResponse{BatchId: "b-1", New: 2}), nil
+}
+
+// booked returns the AddBondLots requests.
+func (f *fakeBondLots) booked() []*ingestv1.AddBondLotsRequest {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return slices.Clone(f.many)
 }
 
 // locked runs fn with the fake's lock held.
@@ -110,7 +173,7 @@ func TestAccountBondLotForm(t *testing.T) {
 	h := bondHarness(t)
 	rec := h.serve(t, withSession(request(http.MethodGet, "/accounts/"+accountID+"?tab=lots", ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, `<h2 id="bond-lot-title">Add bond lot</h2>`, `action="/accounts/`+accountID+`/bond-lots?tab=lots"`,
+	wantBody(t, rec, `<h2 id="bond-lot-title">Add bond lot</h2>`, `action="/accounts/`+accountID+`/bond-lots?tab=lots#bond-lot-title"`,
 		`name="series"`, `name="purchase_date"`, `name="purchase"`, `<option value="exchange"`, `name="first_rate"`, `name="fee"`, "Open lots",
 		`action="/accounts/`+accountID+`/bond-lots/delete?tab=lots"`, `aria-label="Delete the SYN lot bought on 2026-01-02"`,
 		"source: Ministerstwo Finansów, CC BY 4.0, processed by OpenFief", "reviewed table of the issue letters",
@@ -133,14 +196,11 @@ func TestAddBondLot(t *testing.T) {
 	t.Parallel()
 	h := bondHarness(t)
 	rec := h.serve(t, withSession(lotForm("edo0536"), ownerSession))
-	wantStatus(t, rec, http.StatusSeeOther)
-	if loc := rec.Header().Get("Location"); loc != "/accounts/"+accountID+"?tab=lots#lots-title" {
-		t.Errorf("Location = %q, want the account's open lots", loc)
-	}
+	wantGoesTo(t, rec, "/accounts/"+accountID+"?added=EDO0536_2026-05-04&next=1&tab=lots#bond-lot-title")
 	var added []*ingestv1.AddBondLotRequest
 	h.bondLots.locked(func() { added = append(added, h.bondLots.added...) })
 	want := []*ingestv1.AddBondLotRequest{{
-		Origin: "https://ui.example.com", SessionToken: ownerSession, AccountId: accountID,
+		Origin: "https://ui.example.com", SessionToken: ownerSession, AccountId: accountID, KeepEntered: true,
 		Lot: &ingestv1.BondLot{
 			Series: "EDO0536", Quantity: "40", PurchaseDate: "2026-05-04",
 			FirstPeriodRatePercent: "6.80", MarginPercent: "2.00", EarlyRedemptionFeePln: "2.00",

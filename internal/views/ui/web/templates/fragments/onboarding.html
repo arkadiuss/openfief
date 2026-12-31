@@ -169,7 +169,7 @@
     <thead><tr><th scope="col">Account</th><th scope="col">Institution</th><th scope="col">Sleeve</th><th scope="col">Tax wrapper</th><th scope="col">Fed by</th>{{if $d.Owner}}<th scope="col"><span class="sr-only">Change</span></th>{{end}}</tr></thead>
     <tbody>
     {{range $d.Accounts}}
-    <tr>
+    <tr id="account-{{.Account.GetId}}">
       <td><a href="/accounts/{{.Account.GetId}}">{{.Account.GetName}}</a> <span class="muted mono">{{.Account.GetId}}</span></td>
       <td>{{.Account.GetInstitution}}</td><td>{{.Account.GetSleeve}}</td><td>{{wrapper .Account.GetTaxWrapper}}{{with .Account.GetAccountForm}}, {{formLabel .}}{{end}}</td>
       <td>{{range .Instances}}<span class="pill pill-neutral mono">{{.}}</span> {{else}}<span class="muted">no connector</span>{{end}}</td>

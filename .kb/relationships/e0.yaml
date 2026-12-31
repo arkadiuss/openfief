@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edf75d35ac62
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-newcellpatterns
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T14:36:13.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69ac4cc7d2b5
+  - type: implements
+    from: SYM-m1-ingest-lotrows-newcellpatterns
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T14:36:13.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-744acf874983

@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/connectapi/service.go",
   "symbol": "lotFrom",
   "verdict": "keeps",
-  "note": "The entry is read as before and still goes through the core; a refusal names the field.",
+  "note": "The form still posts to the core, and the core still hands the lot to the one connector instance bound to the account; new is only that it refuses to replace what the owner entered until they confirm.",
   "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
-  "codeHash": "sha256:3ec4b0d628f5d550a5b3fd87a7ca4fa3ea1531bd6d6b6c27b8f94eed113f57f4",
-  "startLine": 152,
-  "endLine": 174,
-  "recordedAt": "2026-12-29T23:03:52.570Z"
+  "codeHash": "sha256:4fab6204580a8b919d9b8a30f793d5f2e4a52cf66eee3151c04fd7f79e2ed93f",
+  "startLine": 214,
+  "endLine": 226,
+  "recordedAt": "2026-12-31T14:07:49.619Z"
 }
