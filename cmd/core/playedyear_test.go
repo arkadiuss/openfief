@@ -124,8 +124,19 @@ func sameValues(t *testing.T, pool *pgxpool.Pool, y *sketchedYear) {
 	}
 }
 
+// narrowedByTheOwner checks that the audit log names the owner for each narrowed limit.
+func narrowedByTheOwner(t *testing.T, pool *pgxpool.Pool) {
+	t.Helper()
+	var narrowed, byOthers int
+	noErr(t, "who narrowed the limit", pool.QueryRow(t.Context(), `SELECT count(*), count(*) FILTER (WHERE actor_kind <> 'owner')
+		FROM identity.audit_log WHERE action = 'fief_changed' AND refs @> '[{"kind": "change", "id": "change_settings"}]'`).Scan(&narrowed, &byOthers))
+	if narrowed == 0 || byOthers != 0 {
+		t.Errorf("the audit log has %d changes of the settings, %d of them not the owner's; want some, all theirs", narrowed, byOthers)
+	}
+}
+
 // leavesNothing checks what the run leaves: a past that is complete, no way in, nothing that waits
-// for the owner, and an audit log whose chain verifies.
+// for the owner, the narrowed limits as the owner's, and an audit log whose chain verifies.
 func leavesNothing(t *testing.T, pool *pgxpool.Pool) {
 	t.Helper()
 	var ways, incomplete, stopped int
@@ -133,6 +144,7 @@ func leavesNothing(t *testing.T, pool *pgxpool.Pool) {
 		(SELECT count(*) FROM identity.passkeys) + (SELECT count(*) FROM identity.sessions WHERE revoked_at IS NULL),
 		(SELECT count(*) FROM demo.marker WHERE NOT history_complete),
 		(SELECT count(*) FROM fiefs.fief WHERE state <> 'active' OR mode <> 'autotrade')`).Scan(&ways, &incomplete, &stopped))
+	narrowedByTheOwner(t, pool)
 	if ways != 0 || incomplete != 0 || stopped != 0 {
 		t.Errorf("%d passkeys and sessions, %d incomplete demos, %d fiefs that don't autotrade, want none", ways, incomplete, stopped)
 	}

@@ -414634,3 +414634,14 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-audit
+  - id: SYM-m1-cmd-core-playedyear-test-narrowedbytheowner
+    title: narrowedByTheOwner
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
+      recorded_at: 2026-12-31T12:23:15.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-history-played

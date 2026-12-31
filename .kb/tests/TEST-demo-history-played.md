@@ -6,8 +6,8 @@ verification_scope: integration
 origin:
   kind: agent
   ref: Author decisions D-68, D-183 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
-  recorded_at: '2026-12-30T13:26:23.000Z'
+  recorded_at: '2026-12-31T12:23:15.000Z'
 id: TEST-demo-history-played
 type: test
 ---
-The run plays two loading days' years in a loaded demo's database. The fief's value at each day's end is the sketch's, the fief ends active in autotrade, no passkey, session or open Inbox item is left, the audit log's chain verifies, the demo's marker says that the history is complete, and a second run does nothing. The run refuses a database that isn't a demo's, one that an earlier run left halfway, and an agent that isn't installed, doesn't run or isn't the scripted one.
+The run plays two loading days' years in a loaded demo's database. The fief's value at each day's end is the sketch's, the fief ends active in autotrade, no passkey, session or open Inbox item is left, the audit log names the owner for each narrowed drawdown limit and its chain verifies, the demo's marker says that the history is complete, and a second run does nothing. The run refuses a database that isn't a demo's, one that an earlier run left halfway, and an agent that isn't installed, doesn't run or isn't the scripted one.

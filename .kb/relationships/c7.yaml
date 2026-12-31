@@ -1588,3 +1588,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2f155ce7ff4
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-narrowedbytheowner
+    to: TEST-demo-history-played
+    created_at: 2026-12-31T12:23:36.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5bc0748816e
