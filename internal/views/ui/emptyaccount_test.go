@@ -1,7 +1,9 @@
 package ui
 
 import (
+	"bytes"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -57,7 +59,9 @@ func TestFeedOf(t *testing.T) {
 		{"statement files, nothing granted", "xtb", flex, in("NothingGranted"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
 		{"syncs, no grant", "ibkr", flex, in("NoGrant"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
 		{"syncs, blocked", "ibkr", two, in("SignatureNotVerified"), true, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
-		{"statement files, starting", "xtb", flex, in("Progressing"), false, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
+		{"statement files, starting", "xtb", flex, in("Progressing"), false, nil, accountFeed{Way: feedStarting, Connector: "flex-main"}},
+		{"bonds, waits to be checked", bondInstitution, flex, in("Pending"), false, nil, accountFeed{Way: feedStarting, Connector: "flex-main"}},
+		{"syncs, being removed", "ibkr", flex, in("Removing"), false, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
 		{"syncs, one waits and one runs", "ibkr", two, append([]*viewsv1.Plugin{{Instance: "old-main", Phase: "AwaitingApproval"}}, runs...), false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
 		{"syncs, its first instance uninstalled", "ibkr", two, runs, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
 		{"a cluster that can't be read", "ibkr", flex, nil, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
@@ -225,6 +229,34 @@ func TestEmptyAccountWhoseConnectorDoesNotRun(t *testing.T) {
 	}
 }
 
+// TestEmptyAccountWhoseConnectorStarts checks that an account says that its
+// connector is starting, and is no step for the owner to take.
+func TestEmptyAccountWhoseConnectorStarts(t *testing.T) {
+	t.Parallel()
+	for _, institution := range []string{bondInstitution, "xtb", "ibkr"} {
+		h := emptyHarness(t, institution, false)
+		h.read.locked(func() { h.read.plugins = []*viewsv1.Plugin{{Instance: "ibkr-main", Phase: "Progressing"}} })
+		for _, path := range []string{emptyAccount, "/"} {
+			rec := h.ownersPage(t, path)
+			wantBody(t, rec, `<span class="pill pill-neutral">Starting</span>`, "Its connector ibkr-main is starting. Look again in a few minutes.")
+			wantNoBody(t, rec, "Go to Plugins", "Go to Accounts", "Connect a connector", "Sync now", "Not running", "Add bonds</a>", `class="next"`)
+		}
+	}
+}
+
+// TestAccountNamesTheReadThatFailed checks that a failed read of the plugins is
+// logged as that, not as one of the transactions.
+func TestAccountNamesTheReadThatFailed(t *testing.T) {
+	t.Parallel()
+	var logs bytes.Buffer
+	h := newHarnessLogging(t, slog.New(slog.NewTextHandler(&logs, nil)))
+	h.read.locked(func() { h.read.empty, h.read.pluginsFail = true, true })
+	h.ownersPage(t, emptyAccount)
+	if got := logs.String(); !strings.Contains(got, "method=ListPlugins") {
+		t.Errorf("the log says %q, want method=ListPlugins", got)
+	}
+}
+
 // TestSyncNow checks that "Sync now" starts a sync of the account's connector
 // for the owner alone, and that a refusal shows the core's reason there.
 func TestSyncNow(t *testing.T) {
@@ -292,6 +324,7 @@ func TestNoLotEntryTheCoreRefuses(t *testing.T) {
 		{name: "more than one", alsoBound: []string{"old-main"}, installed: in("Running")},
 		{name: "not installed", installed: []*viewsv1.Plugin{}},
 		{name: "not approved", installed: in("AwaitingApproval")},
+		{name: "starting", installed: in("Progressing")},
 		{name: "not running", installed: in("InvalidConfig")},
 		{name: "running", installed: in("Running"), offered: true},
 		{name: "a cluster that can't be read", unknown: true, offered: true},

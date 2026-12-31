@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-884adf784857
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testaccountnamesthereadthatfailed
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T19:20:44.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c56faa9c85b2

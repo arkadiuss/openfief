@@ -1819,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43d24714937e
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhoseconnectorstarts
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T19:20:32.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e492a5e9314d

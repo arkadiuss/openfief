@@ -290,8 +290,8 @@ func (s *server) accountView(r *http.Request, sess session, form accountForm) (*
 	if formErr := s.ownerForms(r, sess, data, &form); formErr != nil {
 		return nil, &readError{Method: "ListStatementAccounts", Err: formErr}
 	}
-	if emptyErr := s.emptyFeed(r, sess, data); emptyErr != nil {
-		return nil, &readError{Method: "ListTransactions", Err: emptyErr}
+	if method, emptyErr := s.emptyFeed(r, sess, data); emptyErr != nil {
+		return nil, &readError{Method: method, Err: emptyErr}
 	}
 	if method, tabErr := s.accountTab(r, sess, data); tabErr != nil {
 		return nil, &readError{Method: method, Err: tabErr}

@@ -558,6 +558,8 @@ type fakeRead struct {
 	// pluginsUnavailable makes ListPlugins answer UNAVAILABLE, as a core
 	// that can't read its cluster does.
 	pluginsUnavailable bool
+	// pluginsFail makes ListPlugins answer INTERNAL.
+	pluginsFail bool
 	// pricesOf answers ListInstrumentPrices for an ISIN; nil answers with the synthetic
 	// instrument's.
 	pricesOf func(isin string) ([]*viewsv1.InstrumentPrice, error)
@@ -919,10 +921,13 @@ func (f *fakeRead) ListPlugins(_ context.Context, r *connect.Request[viewsv1.Lis
 		return nil, err
 	}
 	f.mu.Lock()
-	unavailable, noMarketData, installed := f.pluginsUnavailable, f.noMarketData, f.plugins
+	unavailable, fails, noMarketData, installed := f.pluginsUnavailable, f.pluginsFail, f.noMarketData, f.plugins
 	f.mu.Unlock()
 	if unavailable {
 		return nil, codeErr(connect.CodeUnavailable, errPluginsUnavailable)
+	}
+	if fails {
+		return nil, codeErr(connect.CodeInternal, errPluginsUnavailable)
 	}
 	if installed != nil {
 		return connect.NewResponse(&viewsv1.ListPluginsResponse{Plugins: installed}), nil

@@ -17,6 +17,11 @@ func waitsForApproval(p *viewsv1.Plugin) bool {
 	return pluginStatusOf(p).Label == approvalLabel
 }
 
+// starts reports whether p is on its way to running, which ends by itself.
+func starts(p *viewsv1.Plugin) bool {
+	return p.GetPhase() == "Progressing" || p.GetPhase() == "Pending"
+}
+
 // pluginStatus is a plugin's status in words with its next step (D-310).
 type pluginStatus struct {
 	// Label is the status pill's word and Tone its tone: ok, neutral, warn or danger.

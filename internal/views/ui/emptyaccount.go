@@ -23,10 +23,12 @@ const (
 	// than one connector instance is bound to it.
 	feedSeveral = "several"
 	// feedMissing is an account whose connector isn't installed, feedUnapproved
-	// one whose connector waits for the owner's approval, and feedStopped one
-	// whose connector doesn't run for another reason.
+	// one whose connector waits for the owner's approval, feedStarting one whose
+	// connector starts, as after each install, upgrade and restart, and
+	// feedStopped one whose connector doesn't run for another reason.
 	feedMissing    = "missing"
 	feedUnapproved = "unapproved"
+	feedStarting   = "starting"
 	feedStopped    = "stopped"
 )
 
@@ -52,7 +54,8 @@ type accountFeed struct {
 	// feedSeveral.
 	Bonds bool
 	// Connector is the instance that syncs the account, with feedSync, or that
-	// doesn't run, with feedMissing, feedUnapproved and feedStopped.
+	// doesn't run, with feedMissing, feedUnapproved, feedStarting and
+	// feedStopped.
 	Connector string
 	// Syncs says that another connector can feed the account beside the missing
 	// one, with feedMissing: only one that syncs works with two.
@@ -96,8 +99,8 @@ func feedOf(institution string, bound []string, installed []*viewsv1.Plugin, fil
 
 // feedingConnector returns the instance of bound that feeds an account: the
 // first that runs, else the first installed, else the first. The way is
-// feedMissing, feedUnapproved or feedStopped when it doesn't run, and empty
-// when it does or installed is nil.
+// feedMissing, feedUnapproved, feedStarting or feedStopped when it doesn't run,
+// and empty when it does or installed is nil.
 func feedingConnector(bound []string, installed []*viewsv1.Plugin) accountFeed {
 	if installed == nil {
 		return accountFeed{Connector: bound[0]}
@@ -112,6 +115,8 @@ func feedingConnector(bound []string, installed []*viewsv1.Plugin) accountFeed {
 		case out.Way != feedMissing:
 		case waitsForApproval(installed[i]):
 			out = accountFeed{Way: feedUnapproved, Connector: instance}
+		case starts(installed[i]):
+			out = accountFeed{Way: feedStarting, Connector: instance}
 		default:
 			out = accountFeed{Way: feedStopped, Connector: instance}
 		}
@@ -169,20 +174,21 @@ func (s *server) installedPlugins(r *http.Request, sess session) ([]*viewsv1.Plu
 // was never valued and the ledger has no transaction of it. For a session that
 // can't bring any in, it only says that there is none. For the owner of a bond
 // account, with data or without, it also says whether the core takes a lot now.
-func (s *server) emptyFeed(r *http.Request, sess session, data *accountData) error {
+// It returns the method that failed with its error.
+func (s *server) emptyFeed(r *http.Request, sess session, data *accountData) (string, error) {
 	empty, err := s.isEmpty(r, sess, data)
 	if err != nil {
-		return err
+		return "ListTransactions", err
 	}
 	if empty {
 		data.Empty = &accountFeed{}
 	}
 	if !sess.Owner() || !empty && data.BondLot == nil {
-		return nil
+		return "", nil
 	}
 	installed, err := s.installedPlugins(r, sess)
 	if err != nil {
-		return err
+		return "ListPlugins", err
 	}
 	feed := feedOf(data.Account.GetInstitution(), data.Instances, installed, data.UploadForm != nil, data.Syncs, s.now())
 	data.TakesLot = data.BondLot != nil && feed.Way == feedLots
@@ -190,7 +196,7 @@ func (s *server) emptyFeed(r *http.Request, sess session, data *accountData) err
 		feed.Started = feed.Way == feedSync && syncRuns(r.URL.Query().Get(syncStartedParam), syncStatusOf(feed.Connector, data.Syncs), s.now())
 		data.Empty = &feed
 	}
-	return nil
+	return "", nil
 }
 
 // isEmpty reports whether data's account was never valued and has no

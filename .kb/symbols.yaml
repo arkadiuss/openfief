@@ -419006,3 +419006,41 @@ symbols:
         target: TEST-ui-empty-account
       - type: implements
         target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhoseconnectorstarts
+    title: TestEmptyAccountWhoseConnectorStarts
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's third review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T19:20:24.854Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-test-testaccountnamesthereadthatfailed
+    title: TestAccountNamesTheReadThatFailed
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's third review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T19:20:37.420Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-pluginstatus-starts
+    title: starts
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: The coordinator session's third review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T19:20:48.304Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
