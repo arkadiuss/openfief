@@ -156,6 +156,13 @@
   <p class="muted">{{template "feed-several" .}}</p>
   <div class="actions"><a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Go to Accounts</a></div>
 </div>
+{{- else if or (eq .Way "missing") (eq .Way "unapproved") (eq .Way "stopped")}}<div>{{template "feed-pill" .}}
+  <p class="state-title">Nothing has been booked yet.</p>
+  <p class="muted">{{template "feed-halted" .}}</p>
+  <div class="actions">{{if ne .Way "missing"}}<a class="button primary" href="/plugins">Go to Plugins</a>
+    {{- else if .Syncs}}<a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Connect a connector</a>{{with $d.EnterCash}}<a href="{{.}}">Enter a cash balance instead</a>{{end}}
+    {{- else}}<a class="button primary" href="/accounts#account-{{$d.Account.Id}}">Go to Accounts</a>{{end}}</div>
+</div>
 {{- else if eq .Way "sync"}}<div>{{template "feed-pill" .}}
   <p class="state-title">Nothing has arrived yet.</p>
   <p class="muted">{{if .Started}}{{.Connector}} is syncing now. What it brings shows here: look again in a moment.

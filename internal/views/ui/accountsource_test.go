@@ -19,7 +19,10 @@ func TestAccountSources(t *testing.T) {
 	}
 	prices := connector("prices-main", "eodhd")
 	prices.MarketData = true
+	both := connector("both-main", "synthetic-broker")
+	both.MarketData, both.RequestedMarketData = true, true
 	got := accountSources([]*viewsv1.Plugin{
+		both,
 		connector("xtb-main", "xtb"), connector("bonds-main", bondInstitution), connector("flex-main", "ibkr"), connector("bank-main", "synthetic-bank"),
 		connector("nbp-fx", "nbp"), prices, connector("waits-main"),
 		{Instance: "ui", Capabilities: []string{"view"}},
@@ -33,6 +36,7 @@ func TestAccountSources(t *testing.T) {
 		{"flex-main/ibkr", "Interactive Brokers", "Create account"},
 		{"bonds-main/treasury-bonds", "Polish treasury bonds", "Create account and add its lots"},
 		{"bank-main/synthetic-bank", "synthetic-bank", "Create account"},
+		{"both-main/synthetic-broker", "synthetic-broker", "Create account"},
 		{"xtb-main/xtb", "XTB", "Create account and upload a statement"},
 	}
 	if diff := cmp.Diff(want, short); diff != "" {
@@ -55,6 +59,8 @@ func TestAddAccountStartsFromItsSource(t *testing.T) {
 		{"files", "source=xtb-main/xtb", "|xtb|core|xtb-main|", "/accounts/x#upload"},
 		{"a sync", "source=ibkr-main/ibkr", "|ibkr|core|ibkr-main|", accountsPath},
 		{"nothing yet", "source=none&institution=synthetic-bank", "|synthetic-bank|core||", accountsPath},
+		{"nothing yet for bonds", "source=none&institution=treasury-bonds", "|treasury-bonds|core||", accountsPath},
+		{"nothing yet for files", "source=none&institution=xtb", "|xtb|core||", accountsPath},
 		{"a broker account wins", "source=xtb-main/xtb&broker=ibkr-main/U0000001", "||core|ibkr-main|U0000001", accountsPath},
 		{"a broker account whose data comes from files", "source=ibkr-main/ibkr&broker=xtb-main/U0000001", "||core|xtb-main|U0000001", "/accounts/x#upload"},
 	}

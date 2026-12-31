@@ -9,6 +9,14 @@ const (
 	toneDanger = "danger"
 )
 
+// approvalLabel is the status pill of a plugin that waits for the owner's approval.
+const approvalLabel = "Waits for approval"
+
+// waitsForApproval reports whether p runs once the owner approves what it asks for.
+func waitsForApproval(p *viewsv1.Plugin) bool {
+	return pluginStatusOf(p).Label == approvalLabel
+}
+
 // pluginStatus is a plugin's status in words with its next step (D-310).
 type pluginStatus struct {
 	// Label is the status pill's word and Tone its tone: ok, neutral, warn or danger.
@@ -58,7 +66,7 @@ type phaseWords struct {
 // pluginPhases is each phase a plugin can have, the operator's Ready reason, in words.
 func pluginPhases() map[string]phaseWords {
 	const cantRun = "Can't run"
-	approval := phaseWords{"Waits for approval", toneWarn, "It runs once what it asks for is approved. See what that is and approve it:", approveStep}
+	approval := phaseWords{approvalLabel, toneWarn, "It runs once what it asks for is approved. See what that is and approve it:", approveStep}
 	badSettings := phaseWords{cantRun, toneDanger, "Its settings in the cluster have an error. See which:", detailsStep}
 	nameInUse := phaseWords{cantRun, toneDanger, "A name it needs in the cluster is already in use. See which:", detailsStep}
 	return map[string]phaseWords{
@@ -70,7 +78,7 @@ func pluginPhases() map[string]phaseWords {
 		"ClusterUnavailable":     {"Can't run now", toneWarn, "It doesn't run, because OpenFief couldn't find or read something it needs in the cluster. OpenFief tries again by itself. See what:", detailsStep},
 		"AwaitingApproval":       approval,
 		// Upgrading can't approve it: that needs the grant it replaces.
-		"NoGrant":                {"Waits for approval", toneWarn, "Nothing is approved for it, because it has no PluginGrant. Apply one with its name that approves what it asks for. See what that is:", detailsStep},
+		"NoGrant":                {approvalLabel, toneWarn, "Nothing is approved for it, because it has no PluginGrant. Apply one with its name that approves what it asks for. See what that is:", detailsStep},
 		"NothingGranted":         approval,
 		"SignatureNotVerified":   {"Blocked", toneDanger, "OpenFief couldn't verify the signature of its image, so it doesn't run. See why:", detailsStep},
 		"InvalidConfig":          {"Config refused", toneDanger, "Its config isn't what the plugin accepts, so it doesn't run. See what is wrong:", detailsStep},

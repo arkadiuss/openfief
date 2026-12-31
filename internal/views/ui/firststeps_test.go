@@ -3,6 +3,7 @@ package ui
 import (
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"testing"
 
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -37,6 +38,21 @@ func TestOverviewOnDayOne(t *testing.T) {
 	rec = h.ownersPage(t, "/")
 	wantBody(t, rec, "hero-title", `id="over-time"`)
 	wantNoBody(t, rec, "Get your data in", "wait for their first data")
+}
+
+// TestOverviewStopsAtTheFirstData checks that the owner's overview reads no
+// further account once one has data: the core loads all of an account's
+// transactions to tell.
+func TestOverviewStopsAtTheFirstData(t *testing.T) {
+	t.Parallel()
+	h := dayOneHarness(t)
+	h.read.locked(func() { h.read.withData = "bank" })
+	h.ownersPage(t, "/")
+	h.read.locked(func() {
+		if slices.Contains(h.read.asked, "other") || !slices.Contains(h.read.asked, "bank") {
+			t.Errorf("accounts read: %v, want none after bank, which has data", h.read.asked)
+		}
+	})
 }
 
 // TestViewersOverviewOnDayOne checks that a viewer's overview lists the

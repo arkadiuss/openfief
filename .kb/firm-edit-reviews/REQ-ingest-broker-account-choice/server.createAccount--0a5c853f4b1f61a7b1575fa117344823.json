@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/accounts.go",
   "symbol": "server.createAccount",
   "verdict": "keeps",
-  "note": "Read the diff. Only the page the owner lands on is chosen from the institution in the core's answer; a reported broker account is picked from the list as before and no number is typed.",
+  "note": "The broker accounts offered are unchanged, and a picked one still sets the connector instance and the broker account of the request. Since the last review a posted source also sets the instance and the institution, a picked broker account wins over a typed institution, and the page the owner lands on follows from the institution, or is the usual one when the request has no instance.",
   "statementHash": "sha256:174468c38607181345728efaa4cdfbc944c480ef3e0f03c173e10313c1a644c2",
-  "codeHash": "sha256:336b843a068653adb9171f34fad4f5226717d3cfdc7c17edacb6c3f97ac98f37",
+  "codeHash": "sha256:18b4e7c624d3900e36d32745c642f16eae990f8587178e428eb193b9e9b8b0ee",
   "startLine": 213,
   "endLine": 235,
-  "recordedAt": "2026-12-31T17:47:53.089Z"
+  "recordedAt": "2026-12-31T18:30:21.899Z"
 }

@@ -418900,3 +418900,83 @@ symbols:
         target: TEST-ui-empty-account
       - type: implements
         target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-accountsource-accountlessinstitutions
+    title: accountlessInstitutions
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: The coordinator session's second review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:26:05.678Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhoseconnectordoesnotrun
+    title: TestEmptyAccountWhoseConnectorDoesNotRun
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's second review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:26:16.029Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-feedingconnector
+    title: feedingConnector
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: The coordinator session's second review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:26:26.990Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-firststeps-test-testoverviewstopsatthefirstdata
+    title: TestOverviewStopsAtTheFirstData
+    status: active
+    sourceFile: internal/views/ui/firststeps_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's second review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:26:38.378Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-first-steps
+  - id: SYM-m1-views-ui-firststeps-server-stepsof
+    title: server.stepsOf
+    status: active
+    sourceFile: internal/views/ui/firststeps.go
+    origin:
+      kind: agent
+      ref: The coordinator session's second review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:26:50.243Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-first-steps
+      - type: implements
+        target: REQ-ui-first-data-steps
+  - id: SYM-m1-views-ui-pluginstatus-waitsforapproval
+    title: waitsForApproval
+    status: active
+    sourceFile: internal/views/ui/pluginstatus.go
+    origin:
+      kind: agent
+      ref: The coordinator session's second review of an account without data, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:27:02.495Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step

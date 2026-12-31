@@ -30,30 +30,43 @@ func TestFeedOf(t *testing.T) {
 	now := time.Date(2026, time.December, 31, 12, 0, 0, 0, time.UTC)
 	flex := []string{"flex-main"}
 	two := []string{"old-main", "flex-main"}
+	runs := []*viewsv1.Plugin{{Instance: "flex-main", Phase: "Running", Ready: true}}
+	other := []*viewsv1.Plugin{{Instance: "nbp-fx", Phase: "Running", Ready: true}}
+	in := func(phase string) []*viewsv1.Plugin { return []*viewsv1.Plugin{{Instance: "flex-main", Phase: phase}} }
 	tests := []struct {
 		name, institution string
-		bound, installed  []string
+		bound             []string
+		installed         []*viewsv1.Plugin
 		files             bool
 		status            *viewsv1.SyncStatus
 		want              accountFeed
 	}{
-		{"no connector", bondInstitution, nil, flex, false, nil, accountFeed{Way: feedNone}},
-		{"bonds", bondInstitution, flex, flex, false, nil, accountFeed{Way: feedLots}},
-		{"bonds bound twice", bondInstitution, two, flex, false, nil, accountFeed{Way: feedSeveral, Bonds: true}},
-		{"statement files", "xtb", flex, flex, true, nil, accountFeed{Way: feedFiles, Ready: true}},
+		{"no connector", bondInstitution, nil, runs, false, nil, accountFeed{Way: feedNone}},
+		{"bonds", bondInstitution, flex, runs, false, nil, accountFeed{Way: feedLots}},
+		{"bonds bound twice", bondInstitution, two, runs, false, nil, accountFeed{Way: feedSeveral, Bonds: true}},
+		{"statement files", "xtb", flex, runs, true, nil, accountFeed{Way: feedFiles, Ready: true}},
 		{"statement files the core takes none of now", "xtb", flex, nil, false, nil, accountFeed{Way: feedFiles}},
-		{"statement files bound twice", "xtb", two, flex, false, nil, accountFeed{Way: feedSeveral}},
-		{"statement files, uninstalled", "xtb", flex, []string{}, false, nil, accountFeed{Way: feedNone}},
-		{"syncs, uninstalled", "ibkr", flex, []string{"nbp-fx"}, false, &viewsv1.SyncStatus{Failures: 1}, accountFeed{Way: feedNone}},
-		{"syncs, its first instance uninstalled", "ibkr", two, flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"statement files bound twice", "xtb", two, runs, false, nil, accountFeed{Way: feedSeveral}},
+		{"statement files, uninstalled", "xtb", flex, []*viewsv1.Plugin{}, false, nil, accountFeed{Way: feedMissing, Connector: "flex-main"}},
+		{"bonds, uninstalled", bondInstitution, flex, other, false, nil, accountFeed{Way: feedMissing, Connector: "flex-main"}},
+		{"bonds bound twice, uninstalled", bondInstitution, two, other, false, nil, accountFeed{Way: feedSeveral, Bonds: true}},
+		{"an unknown institution, uninstalled", "synthetic-bank", flex, other, false, nil, accountFeed{Way: feedMissing, Connector: "flex-main"}},
+		{"syncs, uninstalled", "ibkr", flex, other, false, &viewsv1.SyncStatus{Failures: 1}, accountFeed{Way: feedMissing, Connector: "flex-main", Syncs: true}},
+		{"bonds, waits for approval", bondInstitution, flex, in("AwaitingApproval"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
+		{"statement files, nothing granted", "xtb", flex, in("NothingGranted"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
+		{"syncs, no grant", "ibkr", flex, in("NoGrant"), false, nil, accountFeed{Way: feedUnapproved, Connector: "flex-main"}},
+		{"syncs, blocked", "ibkr", two, in("SignatureNotVerified"), true, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
+		{"statement files, starting", "xtb", flex, in("Progressing"), false, nil, accountFeed{Way: feedStopped, Connector: "flex-main"}},
+		{"syncs, one waits and one runs", "ibkr", two, append([]*viewsv1.Plugin{{Instance: "old-main", Phase: "AwaitingApproval"}}, runs...), false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"syncs, its first instance uninstalled", "ibkr", two, runs, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
 		{"a cluster that can't be read", "ibkr", flex, nil, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
-		{"an unknown institution with files", "synthetic-bank", flex, flex, true, nil, accountFeed{Way: feedFiles, Ready: true}},
-		{"an unknown institution without", "synthetic-bank", flex, flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
-		{"syncs and takes files", "ibkr", flex, flex, true, &viewsv1.SyncStatus{NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Due: "2026-12-31 18:00 UTC"}},
-		{"never synced, unplanned", "ibkr", flex, flex, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
-		{"failing", "ibkr", flex, flex, false, &viewsv1.SyncStatus{Failures: 1, NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Failing: true}},
+		{"an unknown institution with files", "synthetic-bank", flex, runs, true, nil, accountFeed{Way: feedFiles, Ready: true}},
+		{"an unknown institution without", "synthetic-bank", flex, runs, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"syncs and takes files", "ibkr", flex, runs, true, &viewsv1.SyncStatus{NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Due: "2026-12-31 18:00 UTC"}},
+		{"never synced, unplanned", "ibkr", flex, runs, false, nil, accountFeed{Way: feedSync, Connector: "flex-main"}},
+		{"failing", "ibkr", flex, runs, false, &viewsv1.SyncStatus{Failures: 1, NextSyncAt: "2026-12-31T18:00:00Z"}, accountFeed{Way: feedSync, Connector: "flex-main", Failing: true}},
 		{
-			"synced without bringing any", "ibkr", flex, flex, false, &viewsv1.SyncStatus{LastSuccessAt: "2026-12-31T06:00:00Z", NextSyncAt: "2026-12-31T18:00:00Z"},
+			"synced without bringing any", "ibkr", flex, runs, false, &viewsv1.SyncStatus{LastSuccessAt: "2026-12-31T06:00:00Z", NextSyncAt: "2026-12-31T18:00:00Z"},
 			accountFeed{Way: feedSync, Connector: "flex-main", Due: "2026-12-31 18:00 UTC", Synced: "2026-12-31 06:00 UTC"},
 		},
 	}
@@ -165,6 +178,49 @@ func TestEmptyAccountConnectedTwice(t *testing.T) {
 		steps := h.ownersPage(t, "/")
 		wantBody(t, steps, text, `href="/accounts#account-acc-synthetic-1">Go to Accounts</a>`)
 		wantNoBody(t, steps, "Sync now")
+	}
+}
+
+// TestEmptyAccountWhoseConnectorDoesNotRun checks that an account, and its row
+// on the overview, names the connector bound to it that isn't installed, waits
+// for approval or doesn't run, and never offers a second one where the core
+// takes one alone.
+func TestEmptyAccountWhoseConnectorDoesNotRun(t *testing.T) {
+	t.Parallel()
+	const (
+		accounts = `href="/accounts#account-acc-synthetic-1">Go to Accounts</a>`
+		plugins  = `href="/plugins">Go to Plugins</a>`
+		connects = `href="/accounts#account-acc-synthetic-1">Connect a connector</a>`
+		again    = "Its connector ibkr-main isn't installed. Install it again under the same name, or delete the account on the Accounts page and add it again."
+	)
+	waits := []*viewsv1.Plugin{{Instance: "ibkr-main", Phase: "AwaitingApproval"}}
+	stopped := []*viewsv1.Plugin{{Instance: "ibkr-main", Phase: "InvalidConfig"}}
+	tests := []struct {
+		name, institution string
+		installed         []*viewsv1.Plugin
+		pill, text, link  string
+	}{
+		{"bonds, uninstalled", bondInstitution, []*viewsv1.Plugin{}, "Not set up</span>", again, accounts},
+		{"files, uninstalled", "xtb", []*viewsv1.Plugin{}, "Not set up</span>", again, accounts},
+		{"syncs, uninstalled", "ibkr", []*viewsv1.Plugin{}, "Not set up</span>", "Its connector ibkr-main isn't installed, so nothing arrives.", connects},
+		{"bonds, waits", bondInstitution, waits, "Waits for approval</span>", "Its connector ibkr-main waits for your approval.", plugins},
+		{"syncs, waits", "ibkr", waits, "Waits for approval</span>", "Its connector ibkr-main waits for your approval.", plugins},
+		{"files, stopped", "xtb", stopped, "Not running</span>", "Its connector ibkr-main isn't running.", plugins},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			h := emptyHarness(t, tt.institution, false)
+			h.read.locked(func() { h.read.plugins = tt.installed })
+			for _, path := range []string{emptyAccount, "/"} {
+				rec := h.ownersPage(t, path)
+				wantBody(t, rec, tt.pill, tt.text, tt.link)
+				wantNoBody(t, rec, "No connector is connected to it", "Sync now", "Add your bonds", "Add bonds</a>", "Upload a statement", "look again in a moment")
+				if tt.link != connects {
+					wantNoBody(t, rec, "Connect a connector")
+				}
+			}
+		})
 	}
 }
 

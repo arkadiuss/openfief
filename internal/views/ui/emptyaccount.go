@@ -22,6 +22,12 @@ const (
 	// feedSeveral is an account whose lots or files the core refuses, since more
 	// than one connector instance is bound to it.
 	feedSeveral = "several"
+	// feedMissing is an account whose connector isn't installed, feedUnapproved
+	// one whose connector waits for the owner's approval, and feedStopped one
+	// whose connector doesn't run for another reason.
+	feedMissing    = "missing"
+	feedUnapproved = "unapproved"
+	feedStopped    = "stopped"
 )
 
 // syncedInstitution is the institution whose connector takes statement files
@@ -45,8 +51,12 @@ type accountFeed struct {
 	// Bonds says that lots, not files, are what the core refuses, with
 	// feedSeveral.
 	Bonds bool
-	// Connector is the instance that syncs the account, with feedSync.
+	// Connector is the instance that syncs the account, with feedSync, or that
+	// doesn't run, with feedMissing, feedUnapproved and feedStopped.
 	Connector string
+	// Syncs says that another connector can feed the account beside the missing
+	// one, with feedMissing: only one that syncs works with two.
+	Syncs bool
 	// Due is when its first sync is due, empty when nobody can say.
 	Due string
 	// Failing says that its latest sync failed, and Synced when one last went
@@ -58,26 +68,55 @@ type accountFeed struct {
 }
 
 // feedOf returns how the data of an account at institution arrives, from the
-// connector instances bound to it and those installed, whether the core takes
-// statement files for it, and the syncs' statuses. A nil installed is a core
-// that can't say. An institution the pages don't know takes files when the core
-// says so, and is taken to sync otherwise.
-func feedOf(institution string, bound, installed []string, files bool, statuses []*viewsv1.SyncStatus, now time.Time) accountFeed {
-	live := slices.DeleteFunc(slices.Clone(bound), func(instance string) bool {
-		return installed != nil && !slices.Contains(installed, instance)
-	})
+// connector instances bound to it and the installed plugins, whether the core
+// takes statement files for it, and the syncs' statuses. A nil installed is a
+// core that can't say. An institution the pages don't know takes files when the
+// core says so, and is taken to sync otherwise.
+func feedOf(institution string, bound []string, installed []*viewsv1.Plugin, files bool, statuses []*viewsv1.SyncStatus, now time.Time) accountFeed {
 	way := knownSources()[institution].Way
+	syncs := way == feedSync || way == "" && !files
 	switch {
-	case len(live) == 0:
+	case len(bound) == 0:
 		return accountFeed{Way: feedNone}
-	case way == feedSync || way == "" && !files:
-		return syncFeed(live[0], statuses, now)
-	case len(bound) > 1:
+	case !syncs && len(bound) > 1:
 		return accountFeed{Way: feedSeveral, Bonds: way == feedLots}
+	}
+	feeding := feedingConnector(bound, installed)
+	switch {
+	case feeding.Way != "":
+		feeding.Syncs = feeding.Way == feedMissing && way == feedSync
+		return feeding
+	case syncs:
+		return syncFeed(feeding.Connector, statuses, now)
 	case way == feedLots:
 		return accountFeed{Way: feedLots}
 	}
 	return accountFeed{Way: feedFiles, Ready: files}
+}
+
+// feedingConnector returns the instance of bound that feeds an account: the
+// first that runs, else the first installed, else the first. The way is
+// feedMissing, feedUnapproved or feedStopped when it doesn't run, and empty
+// when it does or installed is nil.
+func feedingConnector(bound []string, installed []*viewsv1.Plugin) accountFeed {
+	if installed == nil {
+		return accountFeed{Connector: bound[0]}
+	}
+	out := accountFeed{Way: feedMissing, Connector: bound[0]}
+	for _, instance := range bound {
+		i := slices.IndexFunc(installed, func(p *viewsv1.Plugin) bool { return p.GetInstance() == instance })
+		switch {
+		case i < 0:
+		case installed[i].GetReady():
+			return accountFeed{Connector: instance}
+		case out.Way != feedMissing:
+		case waitsForApproval(installed[i]):
+			out = accountFeed{Way: feedUnapproved, Connector: instance}
+		default:
+			out = accountFeed{Way: feedStopped, Connector: instance}
+		}
+	}
+	return out
 }
 
 // syncFeed returns how far the syncs of the connector instance got.
@@ -112,9 +151,9 @@ func syncRuns(started string, st *viewsv1.SyncStatus, now time.Time) bool {
 	return err != nil || ended.Before(from)
 }
 
-// installedPlugins returns the names of the installed plugin instances, nil
-// when the core can't read its cluster.
-func (s *server) installedPlugins(r *http.Request, sess session) ([]string, error) {
+// installedPlugins returns the installed plugins, nil when the core can't read
+// its cluster.
+func (s *server) installedPlugins(r *http.Request, sess session) ([]*viewsv1.Plugin, error) {
 	got, err := s.read.ListPlugins(r.Context(), bearer(&viewsv1.ListPluginsRequest{}, sess))
 	if connect.CodeOf(err) == connect.CodeUnavailable {
 		return nil, nil
@@ -122,11 +161,8 @@ func (s *server) installedPlugins(r *http.Request, sess session) ([]string, erro
 	if err != nil {
 		return nil, fmt.Errorf("ListPlugins: %w", err)
 	}
-	out := make([]string, 0, len(got.Msg.GetPlugins()))
-	for _, p := range got.Msg.GetPlugins() {
-		out = append(out, p.GetInstance())
-	}
-	return out, nil
+	// None installed is an answer, not a core that can't say.
+	return append([]*viewsv1.Plugin{}, got.Msg.GetPlugins()...), nil
 }
 
 // emptyFeed adds to data how the account's data arrives when it has none: it

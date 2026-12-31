@@ -1861,3 +1861,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c12b1000c12
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-feedingconnector
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:26:34.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e90e36e89e4
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-feedingconnector
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T18:26:34.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d11ddc7315f

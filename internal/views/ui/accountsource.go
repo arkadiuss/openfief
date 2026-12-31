@@ -53,17 +53,17 @@ func knownSources() map[string]knownSource {
 }
 
 // accountSources returns a choice for each institution that a connector of
-// plugins books for, in the order of their names. A connector that brings
-// market data feeds no account.
+// plugins books for, in the order of their names, but those that no account is
+// at. One that also brings market data is a choice like any other.
 func accountSources(plugins []*viewsv1.Plugin) []accountSource {
 	known := knownSources()
 	var out []accountSource
 	for _, p := range plugins {
-		if !isConnector(p) || p.GetMarketData() || p.GetRequestedMarketData() {
+		if !isConnector(p) {
 			continue
 		}
 		for _, id := range p.GetApprovedInstitutions() {
-			if id == exchangeRateInstitution {
+			if slices.Contains(accountlessInstitutions(), id) {
 				continue
 			}
 			k := known[id]
@@ -79,9 +79,11 @@ func accountSources(plugins []*viewsv1.Plugin) []accountSource {
 	return out
 }
 
-// exchangeRateInstitution is what the exchange rate connector books for, which
-// no account is at.
-const exchangeRateInstitution = "nbp"
+// accountlessInstitutions are what the first-party connectors of exchange rates
+// and prices book for, which no account is at.
+func accountlessInstitutions() []string {
+	return []string{"nbp", "eodhd"}
+}
 
 // isConnector reports whether p is a connector, or asks to be one.
 func isConnector(p *viewsv1.Plugin) bool {
@@ -109,8 +111,12 @@ func chosenSource(r *http.Request, req *ingestv1.CreateAccountRequest) {
 
 // afterCreating is where the owner goes once account was created from a posted
 // source or a picked broker account: to the entry its data needs, or to next
-// when nothing is entered by hand.
-func afterCreating(account *ingestv1.Account, next string) string {
+// when nothing is entered by hand or no connector instance was chosen, without
+// which the core takes no entry.
+func afterCreating(account *ingestv1.Account, instance, next string) string {
+	if instance == "" {
+		return next
+	}
 	return cmp.Or(firstEntry(account.GetId(), knownSources()[account.GetInstitution()].Way), next)
 }
 

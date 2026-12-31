@@ -321,17 +321,18 @@
 <section class="card first-steps" aria-labelledby="first-steps-title">
   <div class="card-head"><h2 id="first-steps-title">Get your data in</h2><span class="muted">{{.WithData}} of {{len .Accounts}} {{if eq (len .Accounts) 1}}account has{{else}}accounts have{{end}} data</span></div>
   <ol class="journey">
-  {{range .Accounts}}<li{{if .Done}} class="done"{{else if .Next}} class="next"{{end}}><div><p class="step-title"><a href="/accounts/{{.Account.Id}}">{{.Account.Name}}</a> <span class="muted">· {{.Account.Institution}}</span>{{if and (not .Done) (eq .Feed.Way "sync")}} {{template "feed-pill" .Feed}}{{end}}</p>
+  {{range .Accounts}}<li{{if .Done}} class="done"{{else if .Next}} class="next"{{end}}><div><p class="step-title"><a href="/accounts/{{.Account.Id}}">{{.Account.Name}}</a> <span class="muted">· {{.Account.Institution}}</span>{{if not .Done}} {{template "feed-pill" .Feed}}{{end}}</p>
     <p class="muted">{{if .Done}}Its first data is in.
       {{- else if eq .Feed.Way "lots"}}Its bonds are pasted or entered by hand, and none is there yet.
       {{- else if eq .Feed.Way "files"}}Its data comes from statement files you export at your broker. Nothing is booked from one yet.{{if not .Feed.Ready}} Its connector takes no file right now: look again in a moment.{{end}}
       {{- else if eq .Feed.Way "several"}}{{template "feed-several" .Feed}}
+      {{- else if or (eq .Feed.Way "missing") (eq .Feed.Way "unapproved") (eq .Feed.Way "stopped")}}{{template "feed-halted" .Feed}}
       {{- else if eq .Feed.Way "none"}}No connector is connected to it, so it stays empty.
       {{- else if .Feed.Failing}}It syncs by itself, but its last sync failed. OpenFief tries again by itself.
       {{- else if .Feed.Synced}}It syncs by itself. Its last sync, on {{.Feed.Synced}}, brought nothing for this account.
       {{- else if .Feed.Due}}It syncs by itself; the first sync is due at <span class="mono">{{.Feed.Due}}</span>. Nothing to do.
       {{- else}}It syncs by itself; the first sync hasn't run yet.{{end}}</p></div>
-    {{if .Done}}{{else if .Href}}<a class="button{{if .Next}} primary{{end}}" href="{{.Href}}">{{if eq .Feed.Way "lots"}}Add bonds{{else if eq .Feed.Way "files"}}Upload a statement{{else if eq .Feed.Way "several"}}Go to Accounts{{else}}Connect a connector{{end}}</a>
+    {{if .Done}}{{else if .Href}}<a class="button{{if .Next}} primary{{end}}" href="{{.Href}}">{{if eq .Feed.Way "lots"}}Add bonds{{else if eq .Feed.Way "files"}}Upload a statement{{else if or (eq .Feed.Way "unapproved") (eq .Feed.Way "stopped")}}Go to Plugins{{else if or (eq .Feed.Way "several") (and (eq .Feed.Way "missing") (not .Feed.Syncs))}}Go to Accounts{{else}}Connect a connector{{end}}</a>
     {{- else if eq .Feed.Way "sync"}}<form method="post" action="/accounts/{{.Account.Id}}/sync"><input type="hidden" name="instance" value="{{.Feed.Connector}}"><button type="submit">Sync now</button></form>{{end}}</li>
   {{end}}</ol>
   <p class="muted">The total, the charts and the Inbox fill in as each account gets its data. <a href="/accounts#new-account-name">Add another account</a></p>
@@ -351,4 +352,5 @@
 {{define "feed-several"}}This account is connected to more than one connector, so OpenFief can't tell which one takes its {{if .Bonds}}lots{{else}}files{{end}}. Delete it on the Accounts page and add it again from one source.{{end}}
 
 {{/* Whether an account that a connector fills by itself waits for its first sync, syncs now or fails to. */}}
-{{define "feed-pill"}}{{if .Started}}<span class="pill pill-neutral">{{template "pill-dots"}}Syncing</span>{{else if .Failing}}<span class="pill pill-danger">Sync failing</span>{{else if not .Synced}}<span class="pill pill-neutral">{{template "pill-dots"}}Waiting for the first sync</span>{{end}}{{end}}
+{{define "feed-halted"}}{{if eq .Way "unapproved"}}Its connector {{.Connector}} waits for your approval.{{else if eq .Way "stopped"}}Its connector {{.Connector}} isn't running.{{else if .Syncs}}Its connector {{.Connector}} isn't installed, so nothing arrives.{{else}}Its connector {{.Connector}} isn't installed. Install it again under the same name, or delete the account on the Accounts page and add it again.{{end}}{{end}}
+{{define "feed-pill"}}{{if eq .Way "missing"}}<span class="pill pill-warn">Not set up</span>{{else if eq .Way "unapproved"}}<span class="pill pill-warn">Waits for approval</span>{{else if eq .Way "stopped"}}<span class="pill pill-warn">Not running</span>{{else if ne .Way "sync"}}{{else if .Started}}<span class="pill pill-neutral">{{template "pill-dots"}}Syncing</span>{{else if .Failing}}<span class="pill pill-danger">Sync failing</span>{{else if not .Synced}}<span class="pill pill-neutral">{{template "pill-dots"}}Waiting for the first sync</span>{{end}}{{end}}

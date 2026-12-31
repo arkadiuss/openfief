@@ -574,6 +574,10 @@ type fakeRead struct {
 	unbound bool
 	// alsoBound are more connector instances bound to the account.
 	alsoBound []string
+	// plugins, when set, are the installed plugins in place of its own.
+	plugins []*viewsv1.Plugin
+	// asked are the accounts whose transactions were read.
+	asked []string
 	// empty has the account hold nothing and be never valued.
 	empty bool
 	// settled is the day the account is valued through with no revaluation to
@@ -877,6 +881,7 @@ func (f *fakeRead) ListTransactions(_ context.Context, r *connect.Request[viewsv
 	}
 	f.mu.Lock()
 	f.pageTokens = append(f.pageTokens, r.Msg.GetPageToken())
+	f.asked = append(f.asked, r.Msg.GetAccountId())
 	empty := f.empty && f.withData != r.Msg.GetAccountId()
 	f.mu.Unlock()
 	if empty {
@@ -914,10 +919,13 @@ func (f *fakeRead) ListPlugins(_ context.Context, r *connect.Request[viewsv1.Lis
 		return nil, err
 	}
 	f.mu.Lock()
-	unavailable, noMarketData := f.pluginsUnavailable, f.noMarketData
+	unavailable, noMarketData, installed := f.pluginsUnavailable, f.noMarketData, f.plugins
 	f.mu.Unlock()
 	if unavailable {
 		return nil, codeErr(connect.CodeUnavailable, errPluginsUnavailable)
+	}
+	if installed != nil {
+		return connect.NewResponse(&viewsv1.ListPluginsResponse{Plugins: installed}), nil
 	}
 	plugins := []*viewsv1.Plugin{
 		{

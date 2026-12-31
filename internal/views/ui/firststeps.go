@@ -46,8 +46,10 @@ func (f *firstDataStep) Href() string {
 		if f.Feed.Ready {
 			return firstEntry(id, f.Feed.Way)
 		}
-	case feedNone, feedSeveral:
+	case feedNone, feedSeveral, feedMissing:
 		return accountsPath + "#account-" + id
+	case feedUnapproved, feedStopped:
+		return pluginsPath
 	}
 	return ""
 }
@@ -55,6 +57,22 @@ func (f *firstDataStep) Href() string {
 // readFirstSteps reads whether each of accounts has data, and how the data of
 // the others arrives.
 func (s *server) readFirstSteps(r *http.Request, sess session, accounts []*viewsv1.Account) (*firstSteps, error) {
+	var done []string
+	for _, a := range accounts {
+		has, err := s.hasData(r, sess, a.GetId())
+		if err != nil {
+			return nil, err
+		}
+		if has {
+			done = append(done, a.GetId())
+		}
+	}
+	return s.stepsOf(r, sess, accounts, done)
+}
+
+// stepsOf reads how the data of each of accounts arrives, those in done having
+// theirs already.
+func (s *server) stepsOf(r *http.Request, sess session, accounts []*viewsv1.Account, done []string) (*firstSteps, error) {
 	ctx := r.Context()
 	bindings, err := s.read.ListConnectorBindings(ctx, bearer(&viewsv1.ListConnectorBindingsRequest{}, sess))
 	if err != nil {
@@ -72,15 +90,9 @@ func (s *server) readFirstSteps(r *http.Request, sess session, accounts []*views
 	if err != nil {
 		return nil, err
 	}
-	out := &firstSteps{}
+	out := &firstSteps{WithData: len(done)}
 	for _, a := range accounts {
-		step := firstDataStep{Account: a}
-		if step.Done, err = s.hasData(r, sess, a.GetId()); err != nil {
-			return nil, err
-		}
-		if step.Done {
-			out.WithData++
-		}
+		step := firstDataStep{Account: a, Done: slices.Contains(done, a.GetId())}
 		instances := boundTo(a.GetId(), bindings.Msg.GetBindings())
 		takesFiles := slices.ContainsFunc(files.Msg.GetAccounts(), func(f *ingestv1.StatementAccount) bool { return f.GetAccountId() == a.GetId() })
 		step.Feed = feedOf(a.GetInstitution(), instances, installed, takesFiles, syncs.Msg.GetStatuses(), s.now())
@@ -108,20 +120,20 @@ func (s *server) withoutData(r *http.Request, sess session, accounts []*viewsv1.
 	if len(accounts) == 0 || latestValued(statuses) != "" {
 		return nil
 	}
-	if sess.Owner() {
-		steps, err := s.readFirstSteps(r, sess, accounts)
-		if err == nil && steps.WithData == 0 {
-			data.FirstSteps = steps
-		}
-		return err
-	}
+	// The core loads all of an account's transactions to answer, so the first
+	// one with data ends it.
 	for _, a := range accounts {
 		if has, err := s.hasData(r, sess, a.GetId()); err != nil || has {
 			return err
 		}
 	}
-	data.NoData = accounts
-	return nil
+	if !sess.Owner() {
+		data.NoData = accounts
+		return nil
+	}
+	var err error
+	data.FirstSteps, err = s.stepsOf(r, sess, accounts, nil)
+	return err
 }
 
 // boundTo returns the connector instances bindings bind to account.
