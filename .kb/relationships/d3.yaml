@@ -2260,3 +2260,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d5ce6c4d3b4
+  - type: specified_by
+    from: REQ-execution-halt-stops-orders
+    to: SCEN-e2e-agent-trades-until-killed
+    created_at: 2026-12-31T12:42:16.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b0d02f7f081

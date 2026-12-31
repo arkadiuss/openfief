@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/grant.go",
   "symbol": "Grant.Validate",
   "verdict": "keeps",
-  "note": "Read the diff. Viewers, script tokens and view plugins are checked and granted as before. A demo's visitors are a further holder, of theses alone, refused without the demo marker.",
+  "note": "Keeps: viewers, script tokens and view plugins are granted the same way; only a view plugin's grant carries the UID of its install. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:f0761c3d3ba9a8e42b6df5cb34a1690a2a0a0fd916148641eeb2bec5a28c770f",
-  "startLine": 146,
-  "endLine": 163,
-  "recordedAt": "2026-12-31T12:10:22.936Z"
+  "codeHash": "sha256:18d104f1bc3234d32163b50ead181918e6a252e53adc99af275d102dfe16b096",
+  "startLine": 136,
+  "endLine": 153,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
 }

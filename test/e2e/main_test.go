@@ -47,6 +47,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
+	"github.com/arkadiuss/openfief/internal/plugins"
 	"github.com/arkadiuss/openfief/internal/plugins/egress"
 )
 
@@ -55,7 +56,7 @@ const (
 	// downloaded and checked against its pinned sha256.
 	cnpgManifestEnv = "OPENFIEF_E2E_CNPG_MANIFEST"
 	// installTimeout bounds the whole installation.
-	installTimeout = 15 * time.Minute
+	installTimeout = 35 * time.Minute
 	// rolloutTimeout bounds the CloudNativePG operator's rollout and the
 	// client pods' start.
 	rolloutTimeout = 5 * time.Minute
@@ -133,8 +134,7 @@ func install(ctx context.Context, k *kube, logf func(string, ...any)) error {
 	}
 	var (
 		signers string
-		ui      registryImage
-		model   registryImage
+		images  = map[string]plugins.ImageRef{}
 		exempt  egress.Exemption
 	)
 	steps := []func() error{
@@ -150,12 +150,12 @@ func install(ctx context.Context, k *kube, logf func(string, ...any)) error {
 			if trustErr != nil {
 				return trustErr
 			}
-			var imageErr error
-			if ui, imageErr = reg.image(ctx, uiImage); imageErr != nil {
-				return imageErr
-			}
-			if model, imageErr = reg.image(ctx, modelImage); imageErr != nil {
-				return imageErr
+			for plugin, name := range map[string]string{uiPlugin: uiImage, modelPlugin: modelImage, demoAgentPlugin: agentImage} {
+				image, imageErr := reg.image(ctx, name)
+				if imageErr != nil {
+					return imageErr
+				}
+				images[plugin] = image.cluster
 			}
 			// The connector test installs and uninstalls with the CLI, as the
 			// bundle run's first run does (connector_test.go).
@@ -167,9 +167,10 @@ func install(ctx context.Context, k *kube, logf func(string, ...any)) error {
 			exempt, fixtureErr = installEgressFixture(ctx, k, logf)
 			return fixtureErr
 		},
-		func() error { return installApp(ctx, k, logf, editApp(signers, ui.cluster, model.cluster, exempt)) },
+		func() error { return installApp(ctx, k, logf, editApp(signers, images, exempt)) },
 		func() error { return waitModelLayerReady(ctx, k, logf) },
 		func() error { return installClients(ctx, k, logf) },
+		func() error { return waitDemoHistory(ctx, k, logf) },
 	}
 	for _, step := range steps {
 		if stepErr := step(); stepErr != nil {
@@ -189,6 +190,17 @@ func waitModelLayerReady(ctx context.Context, k *kube, logf func(string, ...any)
 	logf("e2e: waiting for the demo's model layer, Plugin %s, to be ready with the switch off and no key", modelPlugin)
 	if _, err := awaitPluginReady(ctx, k, modelPlugin); err != nil {
 		return fmt.Errorf("waiting for the model layer, Plugin %s: %w", modelPlugin, err)
+	}
+	return nil
+}
+
+// waitDemoHistory waits until the demo-seed Job has loaded the demo and played its agent's history (D-300). No test may
+// start before: the history takes a database without a passkey or a fief for its start, and the core wakes no agent and
+// sends no order until it is complete.
+func waitDemoHistory(ctx context.Context, k *kube, logf func(string, ...any)) error {
+	logf("e2e: waiting for the Job %s to load the demo and play its agent's history", seedJob)
+	if err := seedComplete(ctx, k, historyTimeout); err != nil {
+		return fmt.Errorf("waiting for the demo's data and its agent's history: %w", err)
 	}
 	return nil
 }

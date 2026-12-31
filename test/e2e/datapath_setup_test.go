@@ -541,13 +541,16 @@ type owner struct {
 // ownerRequest is one form owner.mjs sends from the signed-in page: Form
 // URL-encoded, Fields URL-encoded in their order with names that may
 // repeat, or Multipart in its order; or, with Page, a page it opens to
-// read its charts (charts_test.go).
+// read its charts (charts_test.go); or, with Sign, the page Path, on which it
+// confirms with the passkey what the button of that kind asks for
+// (agent_test.go).
 type ownerRequest struct {
 	Path      string            `json:"path,omitempty"`
 	Form      map[string]string `json:"form,omitempty"`
 	Fields    [][2]string       `json:"fields,omitempty"`
 	Multipart []ownerPart       `json:"multipart,omitempty"`
 	Page      string            `json:"page,omitempty"`
+	Sign      string            `json:"sign,omitempty"`
 }
 
 // ownerPart is a multipart form's field, or a file named Filename with its

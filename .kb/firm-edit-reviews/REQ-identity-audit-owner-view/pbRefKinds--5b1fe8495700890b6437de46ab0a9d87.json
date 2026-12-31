@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/service.go",
   "symbol": "pbRefKinds",
   "verdict": "keeps",
-  "note": "Read the diff. One more reference kind is mapped to its API value; who may see the log and how it is filtered are untouched.",
+  "note": "Keeps: the owner's list names every kind of reference, now the wake's too. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
-  "codeHash": "sha256:1d13e66de8c80d3855c764af00a41ab0c7e92e62f849652ba62f85af813575c3",
+  "codeHash": "sha256:bb7d032b5a13cd3b0e17c25ba243f1bf5b994889aa035bff45df30c8ea70c2c5",
   "startLine": 450,
-  "endLine": 494,
-  "recordedAt": "2026-12-31T12:09:47.642Z"
+  "endLine": 493,
+  "recordedAt": "2026-12-26T20:03:35.252Z"
 }

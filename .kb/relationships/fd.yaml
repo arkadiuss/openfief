@@ -2036,3 +2036,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc74522d981a
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-agenttraces
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:42:05.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dae2399f47b5

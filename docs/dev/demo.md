@@ -316,7 +316,7 @@ The core of a demo adds the prices of new trading days itself, so the demo has a
 
 ### The agent's layer
 
-`deploy/demo/history` is a kustomize Component with everything the demo needs for its agent. **It is off**: `deploy/demo/openfief` doesn't list it, so a deploy applies none of it, and the demo has no agent, no simulated broker and no history. [deploy/demo/openfief-with-history](../../deploy/demo/openfief-with-history/kustomization.yaml) is the demo with it on. Nothing deploys that directory; it exists so that `task demo:validate` can build it.
+`deploy/demo/history` is a kustomize Component with everything the demo needs for its agent. **It is off**: `deploy/demo/openfief` doesn't list it, so a deploy applies none of it, and the demo has no agent, no simulated broker and no history. [deploy/demo/openfief-with-history](../../deploy/demo/openfief-with-history/kustomization.yaml) is the demo with it on. Nothing deploys that directory: `task demo:validate` builds it, and the [end-to-end suite](testing.md) installs it on its own clusters, so the agent runs there before it runs on the demo.
 
 | Part | What it is |
 |---|---|
@@ -327,7 +327,7 @@ The core of a demo adds the prices of new trading days itself, so the demo has a
 
 - **Limits.** The second step may use 256 MiB: played from the real binaries against a local PostgreSQL, a year took 90 MiB at most, 25 seconds of CPU and about a minute. The loader keeps its 512 MiB; it took 65. The Job may take an hour instead of 30 minutes, so a second try fits. A new try loads the demo again and plays from the start.
 - **One digest.** The agent's image is pinned once, in `images:`. A kustomize replacement copies its digest from the Plugin into the environment of the core and of the Job, where their arguments read it.
-- **To switch it on**, move the three blocks that `openfief-with-history/kustomization.yaml` names into `deploy/demo/openfief/kustomization.yaml`, and delete that directory. `task demo:validate` then checks the live demo itself, also that every image of ours in it is one that the deploy pins. Two things have to be on `main` before: a loader that knows `--history`, without which the Job fails, and agents released in the core. The images workflow already builds `agent-scripted`; its package has to be public, as [for the others](#deploys).
+- **To switch it on**, move the three blocks that `openfief-with-history/kustomization.yaml` names into `deploy/demo/openfief/kustomization.yaml`, and delete that directory; `test/e2e/overlays/openfief` then builds on `deploy/demo/openfief` again. `task demo:validate` then checks the live demo itself, also that every image of ours in it is one that the deploy pins. Two things have to be on `main` before: a loader that knows `--history`, without which the Job fails, and agents released in the core. The images workflow already builds `agent-scripted`; its package has to be public, as [for the others](#deploys).
 - **If the history stops**, the demo keeps its data and its agent stays paused. The reason, and what to do, is in the log: `k -n openfief logs job/demo-seed -c demo-history`.
 
 ## Market prices on the demo
