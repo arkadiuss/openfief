@@ -26,7 +26,7 @@ semantic_inventory:
       start: 0
       end: 109
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-C343B1CC5989A97C
     claim_text: a page says before the owner sends it what holds at once and what leads to an approval
     role: normative
@@ -35,7 +35,7 @@ semantic_inventory:
       start: 111
       end: 197
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-57ECFE4CA809C420
     claim_text: every wrong field is named at once and what was typed stays
     role: descriptive
@@ -44,7 +44,7 @@ semantic_inventory:
       start: 199
       end: 258
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-0EF537F58890D91E
     claim_text: a page that is out of date changes nothing and shows what holds beside what was sent
     role: descriptive
@@ -53,7 +53,7 @@ semantic_inventory:
       start: 260
       end: 344
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-5C39BF828D60366D
     claim_text: what an approval puts back into the exit-fee reserve is shown with its amount
     role: descriptive
@@ -62,7 +62,7 @@ semantic_inventory:
       start: 346
       end: 423
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-B885568EF7025235
     claim_text: a proposal sent twice makes one fief
     role: descriptive
@@ -71,7 +71,7 @@ semantic_inventory:
       start: 425
       end: 461
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-67A85F960242FE39
     claim_text: a change without an answer is said to be unknown
     role: descriptive
@@ -80,7 +80,7 @@ semantic_inventory:
       start: 463
       end: 511
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-98E4FB7D41D8318D
     claim_text: a drawdown limit is shown beside the fall it has now
     role: descriptive
@@ -89,7 +89,7 @@ semantic_inventory:
       start: 513
       end: 565
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-A6A4C211D0A4A5BA
     claim_text: manual mode is offered only where the core says that it serves it and the account has no trading connection
     role: descriptive
@@ -98,7 +98,7 @@ semantic_inventory:
       start: 567
       end: 674
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-0543C4A773223860
     claim_text: revoking takes one passkey prompt and closing none
     role: descriptive
@@ -107,7 +107,7 @@ semantic_inventory:
       start: 676
       end: 726
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-21AB2537485056D9
     claim_text: with trading off nothing offers a change
     role: descriptive
@@ -116,7 +116,7 @@ semantic_inventory:
       start: 728
       end: 768
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-CF89DC8F6C9C0695
     claim_text: no amount is written to the log
     role: descriptive
@@ -125,7 +125,7 @@ semantic_inventory:
       start: 770
       end: 801
     subjects:
-      - ui.fief_changes
+      - ui.propose_alter_end_forms
 logic_claims:
   - CLAIM-A8799625DB222904
   - CLAIM-C343B1CC5989A97C

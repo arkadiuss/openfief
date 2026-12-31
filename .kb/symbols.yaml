@@ -381379,21 +381379,6 @@ symbols:
         target: TEST-fiefs-signed-kill
       - type: implements
         target: REQ-fiefs-kill-signed
-  - id: SYM-m1-fiefs-app-signedkills-killsignature
-    title: KillSignature
-    status: active
-    sourceFile: internal/fiefs/app/signedkills.go
-    origin:
-      kind: agent
-      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
-      recorded_at: 2026-12-26T19:04:41.211Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-signed-kill
-      - type: implements
-        target: REQ-fiefs-kill-signed
   - id: SYM-m1-fiefs-app-signedkills-signedkill-check
     title: SignedKill.Check
     status: active
@@ -390519,20 +390504,6 @@ symbols:
       recorded_at: 2026-12-27T09:02:30.043Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-signed-revocation
-      - type: implements
-        target: REQ-fiefs-revocation-signed
-  - id: SYM-m1-fiefs-app-signedkills-ownersignature-check
-    title: OwnerSignature.check
-    status: active
-    sourceFile: internal/fiefs/app/signedkills.go
-    origin:
-      kind: agent
-      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's revoke, 2026-12-27
-      recorded_at: 2026-12-27T09:02:38.904Z
-    symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-signed-revocation
@@ -410871,10 +410842,14 @@ symbols:
     origin:
       kind: agent
       ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
-      recorded_at: 2026-12-30T15:04:09.566Z
+      recorded_at: 2026-12-30T15:04:09.000Z
     relationships:
       - type: covered_by
         target: TEST-core-owner-sales
+      - type: covered_by
+        target: TEST-fiefs-signed-kill
+      - type: covered_by
+        target: TEST-fiefs-signed-revocation
       - type: implements
         target: REQ-fiefs-kill-signed
       - type: implements

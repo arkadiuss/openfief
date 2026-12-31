@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab70fbbadf29
+  - type: covered_by
+    from: SYM-ownsale-fiefs-app-signedkills-ownersignature-check
+    to: TEST-fiefs-signed-revocation
+    created_at: 2026-12-31T11:35:31.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6849c13b56ec
+  - type: covered_by
+    from: SYM-ownsale-fiefs-app-signedkills-ownersignature-check
+    to: TEST-fiefs-signed-kill
+    created_at: 2026-12-31T11:35:32.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f06d2ce60a1

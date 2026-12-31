@@ -1980,13 +1980,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee890a062754
-  - type: constrains
-    from: REQ-ui-owner-changes-fiefs
-    to: FACT-SUBJECT-UI-FIEF-CHANGES
-    created_at: 2026-12-30T13:58:57.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-25780724c11a
   - type: executable_for
     from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefiefrules
     to: TEST-ui-fief-changes
@@ -2085,3 +2078,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47717fc0febd
+  - type: constrains
+    from: REQ-ui-owner-changes-fiefs
+    to: FACT-SUBJECT-UI-PROPOSE-ALTER-END-FORMS
+    created_at: 2026-12-31T11:34:05.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b58d05f7b09
