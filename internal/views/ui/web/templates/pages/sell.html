@@ -17,12 +17,13 @@
 {{end}}
 {{if not .Trading}}<p class="alert alert-warn" data-sale-trading-off>Trading is off, so OpenFief can't sell anything. Sell at your broker, or start OpenFief with trading switched on.</p>
 {{else}}
-{{if not .Sold}}<p class="lede">Everything the fief holds is offered for sale at once. Nothing is sold until you confirm it with your passkey.</p>{{end}}
-{{$below := .Below}}
+{{if and .Any (not .Sold) (not .TooMany)}}<p class="lede">Everything the fief holds is offered for sale at once. Nothing is sold until you confirm it with your passkey.</p>{{end}}
+{{$tooMany := .TooMany}}
 {{range .Fiefs}}
 <section class="card" aria-label="Fief{{with .GetAccountName}} in {{.}}{{end}}">
   <h2><a href="{{.Href}}">{{if .GetAccountName}}Fief in {{.GetAccountName}}{{else}}Fief{{end}}</a>{{with .GetSleeveName}} <span class="muted">sleeve <bdi>{{.}}</bdi></span>{{end}}</h2>
   {{if not .GetSellable}}<p data-sale-not-sellable>{{if .Over}}What this fief held is yours already, outside any fief. Sell it at your broker.{{else}}This fief is {{.StateIs}}. You sell what a fief holds only once it is suspended or revoked.{{end}}</p>
+  {{else if .Unconnected}}<p data-sale-no-connection>This fief's account has no trading connection now, so OpenFief can't sell what it holds. Sell it at your broker.</p>
   {{else if not .Rows}}<p class="muted" data-sale-nothing>{{if .OnSale}}Everything it holds is on sale now.{{else}}It holds nothing to sell.{{end}}</p>
   {{else}}
   <div class="table"><table>
@@ -30,17 +31,20 @@
     <tbody>{{range .Rows}}<tr data-sale-holding data-fief="{{.Fief}}" data-isin="{{.GetInstrument.GetIsin}}" data-symbol="{{.GetInstrument.GetSymbol}}" data-units="{{.GetQuantity}}" data-currency="{{.Currency}}"{{if .GetLatestPrice}} data-quoted{{end}}>
       <th scope="row">{{template "fief-instrument" .GetInstrument}}</th><td class="num">{{amount .GetQuantity}}</td>
       {{if .GetLatestPrice}}<td class="num">{{money .GetLatestPrice}}{{with .Age}}<br><span class="muted">{{.}}</span>{{end}}</td><td class="num">{{money .GetLowestPrice}}</td>
+      {{else if $tooMany}}<td class="num">None</td><td class="num">None</td>
       {{else}}<td class="num">None</td><td class="num"><label><span class="muted">Your lowest price, in {{.Currency}}</span><span class="sr-only">, for {{template "fief-instrument" .GetInstrument}}</span><br><input type="text" inputmode="decimal" autocomplete="off" size="10" data-sale-price></label></td>{{end}}
     </tr>{{end}}</tbody>
   </table></div>
-  {{if not .GetConnected}}<p class="help">Its account has no trading connection, so you place these orders at your broker yourself.</p>{{end}}
+  {{if .GetByHand}}<p class="help">Its account has no trading connection, so you place these orders at your broker yourself.</p>{{end}}
   {{end}}
   {{with .OnSale}}<h3>On sale now</h3>
   <ul class="plain" data-sale-on-sale>{{range .}}<li>{{amount .GetOnSaleQuantity}} {{template "fief-instrument" .GetInstrument}}</li>{{end}}</ul>
   <p class="help">These units aren't sold again. The fief's page has the open sales.</p>{{end}}
 </section>
 {{else}}<section class="card"><p class="muted">No fief here holds anything you can sell.</p></section>{{end}}
-{{if .Any}}
+{{if .TooMany}}
+<p class="alert alert-warn" data-sale-too-many>{{if .Together}}There are {{.Count}} holdings to sell here, and one sale takes at most {{.Max}}. Open each fief above and sell from its own page.{{else}}This fief has {{.Count}} holdings to sell, and one sale takes at most {{.Max}}. Sell them at your broker.{{end}}</p>
+{{else if .Any}}
 <section class="card" aria-labelledby="sell-title">
   <h2 id="sell-title">The lowest price</h2>
   <form method="get" action="/fiefs/sell">
@@ -55,9 +59,10 @@
   <h3>What happens</h3>
   <ul class="bullets">
     <li>You sign the {{amount .Below}}% and the units above, not the prices. OpenFief works out each lowest price again from the latest price when you confirm.</li>
-    <li>What isn't sold when the market closes ends then. Your Inbox tells you, and you can sell again at new prices.</li>
+    {{if .Closing}}<li>What isn't sold when the market closes ends then. Your Inbox tells you, and you can sell again at new prices.</li>{{end}}
+    {{with .Unclosing}}<li data-sale-open-ended>OpenFief can't tell when the market closes for {{range $i, $in := .}}{{if $i}}, {{end}}{{template "fief-instrument" $in}}{{end}}. What isn't sold of {{if eq (len .) 1}}it{{else}}these{{end}} stays open until you cancel it.</li>{{end}}
     {{if .Unpriced}}<li>A holding without a latest price stays unsold, unless you give it a lowest price of your own.</li>{{end}}
-    <li>If a fief has changed by then, nothing of it is sold, and this page shows you what it holds now.</li>
+    <li>If a fief has changed by then{{if .Unpriced}}, or a holding you priced has a latest price{{end}}, nothing of it is sold, and this page shows you what it holds now.</li>
     <li>You can cancel an open sale on the fief's page.</li>
   </ul>
   {{if .NoPasskey}}

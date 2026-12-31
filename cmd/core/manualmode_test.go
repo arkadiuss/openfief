@@ -10,6 +10,12 @@ import (
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
+// withoutManualOrders returns the fixture's fiefs of a core that doesn't serve the orders placed by hand.
+func (f *ledgerFixture) withoutManualOrders() *fiefsapp.Fiefs {
+	return fiefsapp.New(f.store, f.sources, f.sources, f.sources, executionpg.New(joined(f.pool)), f.sources, f.outbox).
+		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources)
+}
+
 // TestManualModeNotServed checks that a core that doesn't serve the orders placed by hand gives no
 // fief manual mode (D-291): not when the owner is asked which account it takes, not at its approval,
 // by a change of its mode, or as it becomes active again. The refusal is a rule the owner reads of,
@@ -17,8 +23,7 @@ import (
 func TestManualModeNotServed(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
-	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, executionpg.New(joined(f.pool)), f.sources, f.outbox).
-		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources)
+	bare := f.withoutManualOrders()
 	ledger := executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, bare, f.sources, f.outbox)
 	refused := func(doing string, err error) {
 		t.Helper()

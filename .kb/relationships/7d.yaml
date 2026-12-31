@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f05b7a30a1e5
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testasalewhoseclosenobodycantell
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T10:56:11.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fa8148594dd

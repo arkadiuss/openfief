@@ -10,12 +10,12 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
-  recorded_at: '2026-12-30T13:33:10.941Z'
+  recorded_at: '2026-12-31T10:55:29.778Z'
 rationale: The owner sells to get out, so the page has to say what is sold, at least for what, and what stayed unsold.
-semantic_text: The owner opens the sale of what a fief holds from the page of a suspended or revoked fief, from the page of a finished kill and from the attention items about a suspended fief and an unsold sale; the page shows each holding's units, its latest price with its age and the lowest price it would sell at, 3 percent below unless the owner gives another percentage, and says that the percentage and the units are signed and not the prices; opening the page sells nothing and one passkey prompt sells; afterwards the page says what came of each fief and shows what is left at the same percentage, and a sale without an answer is shown as unknown; with trading off, for an active fief or without a passkey for the address it offers no sale; the page of a fief lists the owner's open sales, and the owner cancels one there without a passkey; a viewer and a demo session get none of the pages.
+semantic_text: The owner opens the sale of what a fief holds from the page of a suspended or revoked fief, from the page of a finished kill and from the attention items about a suspended fief and an unsold sale; the page shows each holding's units, its latest price with its age and the lowest price it would sell at, 3 percent below unless the owner gives another percentage, and says that the percentage and the units are signed and not the prices; opening the page sells nothing and one passkey prompt sells; afterwards the page says what came of each fief and shows what is left at the same percentage, and a sale without an answer is shown as unknown; with trading off, for an active fief, without a passkey for the address, on an account that has no trading connection now while no order is placed by hand, or for more holdings than one sale takes it offers no sale and says why; a sale that stays open until the owner cancels it, since nobody can tell when its market closes, is said to before the signature and after it; a cancel that the core refuses for good says why, and only one the core goes on with is said to be unconfirmed; the page of a fief lists the owner's open sales, and the owner cancels one there without a passkey; a viewer and a demo session get none of the pages.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 8a83a580feea63738d26e82a2119b2e21e38f88b4320a4ab3b90e3854870d153
+semantic_source_hash: 32f9baa218bec1dde972b58805e68199ebfc38eda7d7b88dd16c64173d4b9f8a
 semantic_inventory:
   - claim_key: CLAIM-A2A382F03D95E195
     claim_text: The owner opens the sale of what a fief holds from the page of a suspended or revoked fief, from the page of a finished kill and from the attention items about a suspended fief and an unsold sale
@@ -53,13 +53,31 @@ semantic_inventory:
       end: 640
     subjects:
       - ui.owner_sales
-  - claim_key: CLAIM-001D0677B218E5CB
-    claim_text: with trading off, for an active fief or without a passkey for the address it offers no sale
+  - claim_key: CLAIM-D9B4F5E68AA6E483
+    claim_text: with trading off, for an active fief, without a passkey for the address, on an account that has no trading connection now while no order is placed by hand, or for more holdings than one sale takes it offers no sale and says why
     role: descriptive
     status: missing
     span:
       start: 642
-      end: 733
+      end: 869
+    subjects:
+      - ui.owner_sales
+  - claim_key: CLAIM-A0B023F9766BC125
+    claim_text: a sale that stays open until the owner cancels it, since nobody can tell when its market closes, is said to before the signature and after it
+    role: normative
+    status: ontology_gap
+    span:
+      start: 871
+      end: 1012
+    subjects:
+      - ui.owner_sales
+  - claim_key: CLAIM-4BBA9C2981A5F559
+    claim_text: a cancel that the core refuses for good says why, and only one the core goes on with is said to be unconfirmed
+    role: descriptive
+    status: missing
+    span:
+      start: 1014
+      end: 1124
     subjects:
       - ui.owner_sales
   - claim_key: CLAIM-F4B702AAFEAB597F
@@ -67,8 +85,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 735
-      end: 833
+      start: 1126
+      end: 1224
     subjects:
       - ui.owner_sales
   - claim_key: CLAIM-F16A1A0379A39F1B
@@ -76,8 +94,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 835
-      end: 884
+      start: 1226
+      end: 1275
     subjects:
       - ui.owner_sales
 logic_claims:
@@ -85,13 +103,15 @@ logic_claims:
   - CLAIM-555FC601BCB66A04
   - CLAIM-88998B2970F2966D
   - CLAIM-EFC056DE71DDD1AF
-  - CLAIM-001D0677B218E5CB
+  - CLAIM-D9B4F5E68AA6E483
+  - CLAIM-A0B023F9766BC125
+  - CLAIM-4BBA9C2981A5F559
   - CLAIM-F4B702AAFEAB597F
   - CLAIM-F16A1A0379A39F1B
 id: REQ-ui-owner-sales
 type: req
 ---
-The owner opens the sale of what a fief holds from the page of a suspended or revoked fief, from the page of a finished kill and from the attention items about a suspended fief and an unsold sale; the page shows each holding's units, its latest price with its age and the lowest price it would sell at, 3 percent below unless the owner gives another percentage, and says that the percentage and the units are signed and not the prices; opening the page sells nothing and one passkey prompt sells; afterwards the page says what came of each fief and shows what is left at the same percentage, and a sale without an answer is shown as unknown; with trading off, for an active fief or without a passkey for the address it offers no sale; the page of a fief lists the owner's open sales, and the owner cancels one there without a passkey; a viewer and a demo session get none of the pages.
+The owner opens the sale of what a fief holds from the page of a suspended or revoked fief, from the page of a finished kill and from the attention items about a suspended fief and an unsold sale; the page shows each holding's units, its latest price with its age and the lowest price it would sell at, 3 percent below unless the owner gives another percentage, and says that the percentage and the units are signed and not the prices; opening the page sells nothing and one passkey prompt sells; afterwards the page says what came of each fief and shows what is left at the same percentage, and a sale without an answer is shown as unknown; with trading off, for an active fief, without a passkey for the address, on an account that has no trading connection now while no order is placed by hand, or for more holdings than one sale takes it offers no sale and says why; a sale that stays open until the owner cancels it, since nobody can tell when its market closes, is said to before the signature and after it; a cancel that the core refuses for good says why, and only one the core goes on with is said to be unconfirmed; the page of a fief lists the owner's open sales, and the owner cancels one there without a passkey; a viewer and a demo session get none of the pages.
 
 ## Context
 

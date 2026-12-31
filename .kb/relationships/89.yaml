@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4658cc30b17
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-budgetledger-salecloses
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-31T10:56:53.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e8e7eaaf52a
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-salecloses
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T10:56:53.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ef566452ec
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-salecloses
+    to: TEST-core-fief-sale
+    created_at: 2026-12-31T10:56:53.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9beed95046ce

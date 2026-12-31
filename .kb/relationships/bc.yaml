@@ -2155,3 +2155,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63ffe03d0b4e
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testtheownerplacestheordersofasalebyhand
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:57:48.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6c1fbc3221c

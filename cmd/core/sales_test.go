@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"log/slog"
 	"testing"
 
@@ -52,7 +53,7 @@ func newDeskFixture(t *testing.T) *deskFixture {
 	db := joined(f.pool)
 	f.desk = &saleDesk{
 		signer: f.owner.auth, owners: &ownerSessions{auth: f.owner.auth, origins: cfg.Origins, noSession: selling.ErrNoSession, notOwner: selling.ErrNotOwner},
-		books: f.ledger, fiefs: fiefspg.New(db), orders: executionpg.New(db),
+		books: f.ledger, modes: f.fiefs, fiefs: fiefspg.New(db), orders: executionpg.New(db),
 		names: &fiefPages{fiefs: fiefspg.New(db), accounts: ledgerapp.New(ledgerpg.New(db)), sleeves: portfoliopg.New(db)},
 		log:   slog.New(slog.NewTextHandler(f.log, &slog.HandlerOptions{Level: slog.LevelDebug})),
 	}
@@ -301,6 +302,7 @@ func TestWhatBecomesOfAFiefsSale(t *testing.T) {
 		{nil, views.SaleSold},
 		{fiefs.ErrSaleChanged, views.SaleChanged},
 		{executionapp.ErrUnavailable, views.SaleUnavailable},
+		{executionapp.ErrSaleNotServed, views.SaleNoConnection},
 		{fiefs.ErrNotActive, views.SaleRefused},
 		{fiefsapp.ErrUnknownFief, views.SaleRefused},
 		{errSourceDown, views.SaleFailed},
@@ -308,6 +310,86 @@ func TestWhatBecomesOfAFiefsSale(t *testing.T) {
 		if got := saleOutcome(tt.err); got != tt.want {
 			t.Errorf("%v leaves %s, want %s", tt.err, got, tt.want)
 		}
+	}
+}
+
+// TestWhyASaleIsNotCancelled says of each of the gateway's errors that ends the cancel what is so, and
+// that the core goes on with it just for the others.
+func TestWhyASaleIsNotCancelled(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct{ err, want error }{
+		{executionapp.ErrNotOwnersSale, selling.ErrNotASale},
+		{executionapp.ErrUnknownIntent, selling.ErrUnknown},
+		{executionapp.ErrNoConnection, selling.ErrPlacedByHand},
+		{executionapp.ErrHeldForOwner, selling.ErrTransactionHeld},
+		{&execution.TransitionError{Event: execution.EventCancel}, selling.ErrSaleMovedOn},
+		{executionapp.ErrAccountMissing, nil},
+		{executionapp.ErrOrderNotListed, nil},
+		{errSourceDown, nil},
+	} {
+		if got := cancelRefused(fmt.Errorf("cancelling an order: %w", tt.err)); !errors.Is(got, tt.want) {
+			t.Errorf("%v is told as %v, want %v", tt.err, got, tt.want)
+		}
+	}
+}
+
+// TestASaleOnAnAccountThatLostItsConnection isn't sold by the core, and the preview says that nothing of it
+// is sold here. A core that serves the orders the owner places by hand says that they do.
+func TestASaleOnAnAccountThatLostItsConnection(t *testing.T) {
+	t.Parallel()
+	f, ctx := newDeskFixture(t), t.Context()
+	order := f.shows(t, kernel.NewDecimal(3, 0), "fief-1")
+	f.sources.accounts[0].Connection = fiefs.ConnectionNone
+	seen, err := f.desk.Preview(ctx, &views.SaleOf{Fiefs: []string{"fief-1"}}, nil)
+	noErr(t, "the preview", err)
+	if seen.Fiefs[0].Connected || !seen.Fiefs[0].ByHand {
+		t.Errorf("the preview says %+v, want no connection and orders placed by hand", seen.Fiefs[0])
+	}
+	bare := f.withoutManualOrders()
+	f.desk.modes, f.desk.books = bare, executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, bare, f.sources, f.outbox)
+	seen, err = f.desk.Preview(ctx, &views.SaleOf{Fiefs: []string{"fief-1"}}, nil)
+	noErr(t, "the preview", err)
+	if seen.Fiefs[0].Connected || seen.Fiefs[0].ByHand {
+		t.Errorf("the preview says %+v, want no way to sell", seen.Fiefs[0])
+	}
+	id, cred := f.signs(t, order)
+	got, err := f.desk.Sell(ctx, f.owner.sells(), id, cred)
+	noErr(t, "selling", err)
+	if want := []views.SoldFief{{ID: "fief-1", Outcome: views.SaleNoConnection}}; !cmp.Equal(want, got.Fiefs) {
+		t.Errorf("the sale did %+v, want %+v", got.Fiefs, want)
+	}
+	if n := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.owner_sale"); n != 0 {
+		t.Errorf("%d sales are stored", n)
+	}
+}
+
+// TestASaleWhoseCloseNobodyCanTell has no end, and both the preview and the result say so.
+func TestASaleWhoseCloseNobodyCanTell(t *testing.T) {
+	t.Parallel()
+	f, ctx := newDeskFixture(t), t.Context()
+	unknown := func() bool {
+		seen, err := f.desk.Preview(ctx, &views.SaleOf{Fiefs: []string{"fief-1"}}, nil)
+		noErr(t, "the preview", err)
+		return seen.Fiefs[0].Holdings[0].CloseUnknown
+	}
+	if unknown() {
+		t.Error("the preview doesn't know a close the calendar tells")
+	}
+	f.sources.down = "calendar"
+	if !unknown() {
+		t.Error("the preview doesn't say that nobody can tell the close")
+	}
+	id, cred := f.signs(t, f.shows(t, kernel.NewDecimal(3, 0), "fief-1"))
+	got, err := f.desk.Sell(ctx, f.owner.sells(), id, cred)
+	noErr(t, "selling", err)
+	if want := []views.SoldFief{{ID: "fief-1", Outcome: views.SaleSold, Orders: 1, OpenEnded: 1}}; !cmp.Equal(want, got.Fiefs) {
+		t.Errorf("the sale did %+v, want %+v", got.Fiefs, want)
+	}
+	if n := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.owner_sale JOIN execution.intent USING (intent_id) WHERE expires_at IS NULL"); n != 1 {
+		t.Errorf("%d stored sales have no end, want 1", n)
+	}
+	if unknown() {
+		t.Error("the preview speaks of the close of units that are on sale")
 	}
 }
 

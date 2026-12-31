@@ -8,7 +8,8 @@
 // not over the prices: each limit price is worked out from the latest price once
 // it is signed. A fief that no longer has just those holdings isn't sold, and
 // the others are. The orders are limit orders, and what isn't sold by the close
-// of the trading session ends then (D-306).
+// of the trading session ends then (D-306). A sale whose close can't be told stays
+// open until the owner cancels it.
 //
 // The core serves SaleService on its plugin port (D-115) to the view plugin that
 // serves browsers, and to no other. Calling conventions are the KillService's
@@ -67,8 +68,9 @@ type SaleServiceClient interface {
 	// BeginSale starts a sale: the options ask one of the owner's passkeys on
 	// origin's host to sign exactly these holdings and this percentage. Nothing is
 	// sold yet. It fails with FAILED_PRECONDITION and SaleRefused without a
-	// passkey there and while trading is off, and with INVALID_ARGUMENT for a sale
-	// of nothing.
+	// passkey there, while trading is off and for more holdings than
+	// PreviewSaleResponse.max_holdings, and with INVALID_ARGUMENT for a sale of
+	// nothing.
 	BeginSale(context.Context, *connect.Request[v1.BeginSaleRequest]) (*connect.Response[v1.BeginSaleResponse], error)
 	// Sell takes the signature and orders the sale of each fief. It goes on when
 	// the caller hangs up. It fails with FAILED_PRECONDITION and SaleRefused when
@@ -77,8 +79,8 @@ type SaleServiceClient interface {
 	Sell(context.Context, *connect.Request[v1.SellRequest]) (*connect.Response[v1.SellResponse], error)
 	// CancelSale cancels an order of the owner's own sale. It needs no passkey. It
 	// fails with FAILED_PRECONDITION and SaleRefused for an order that is none,
-	// and while the broker hasn't confirmed the cancel, which the core goes on
-	// asking for.
+	// for one that nothing here can cancel, and while the broker hasn't confirmed
+	// the cancel, which the core goes on asking for.
 	CancelSale(context.Context, *connect.Request[v1.CancelSaleRequest]) (*connect.Response[v1.CancelSaleResponse], error)
 }
 
@@ -156,8 +158,9 @@ type SaleServiceHandler interface {
 	// BeginSale starts a sale: the options ask one of the owner's passkeys on
 	// origin's host to sign exactly these holdings and this percentage. Nothing is
 	// sold yet. It fails with FAILED_PRECONDITION and SaleRefused without a
-	// passkey there and while trading is off, and with INVALID_ARGUMENT for a sale
-	// of nothing.
+	// passkey there, while trading is off and for more holdings than
+	// PreviewSaleResponse.max_holdings, and with INVALID_ARGUMENT for a sale of
+	// nothing.
 	BeginSale(context.Context, *connect.Request[v1.BeginSaleRequest]) (*connect.Response[v1.BeginSaleResponse], error)
 	// Sell takes the signature and orders the sale of each fief. It goes on when
 	// the caller hangs up. It fails with FAILED_PRECONDITION and SaleRefused when
@@ -166,8 +169,8 @@ type SaleServiceHandler interface {
 	Sell(context.Context, *connect.Request[v1.SellRequest]) (*connect.Response[v1.SellResponse], error)
 	// CancelSale cancels an order of the owner's own sale. It needs no passkey. It
 	// fails with FAILED_PRECONDITION and SaleRefused for an order that is none,
-	// and while the broker hasn't confirmed the cancel, which the core goes on
-	// asking for.
+	// for one that nothing here can cancel, and while the broker hasn't confirmed
+	// the cancel, which the core goes on asking for.
 	CancelSale(context.Context, *connect.Request[v1.CancelSaleRequest]) (*connect.Response[v1.CancelSaleResponse], error)
 }
 

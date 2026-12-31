@@ -1441,7 +1441,7 @@ async function sales(browser) {
   check(await sideways(page) <= 0, 'sales: the page of a sale that was ordered scrolls sideways at 360 px');
   await shot(page, 'phone360-light-sold-some-left.png');
   await Promise.all([old.waitForURL('**/fiefs/sell?**sold=**'), old.locator('[data-webauthn="sell"]').click()]);
-  check((await old.textContent('[data-sale-result]')).includes('Nothing was sold. It no longer held just what this page showed.'), 'sales: the old page signed again does not say that nothing was sold');
+  check((await old.textContent('[data-sale-result]')).includes('Nothing was sold. The fief or the price of a holding is no longer as this page showed.'), 'sales: the old page signed again does not say that nothing was sold');
   await shot(old, 'phone360-light-sell-changed.png');
   await page.fill('[data-sale-price]', '9,40');
   const before = page.url();
@@ -1451,6 +1451,29 @@ async function sales(browser) {
   await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
   check(await page.getByRole('button', { name: 'Cancel this sale' }).count() === 2, 'sales: the page of the fief does not list both sales');
   await shot(page, 'phone360-light-fief-own-sales.png');
+  // What can't be sold here offers no sale: on an account that lost its connection, and more than one sale takes.
+  await page.goto(base + '/test/sale?is=lost', { waitUntil: 'networkidle' });
+  check(await page.locator('[data-sale-no-connection]').isVisible() && await button.count() === 0, 'sales: an account without a connection is offered a sale');
+  await shot(page, 'phone360-light-sell-no-connection.png');
+  await page.goto(base + '/test/sale?is=many', { waitUntil: 'networkidle' });
+  check((await page.textContent('[data-sale-too-many]')).includes('There are 202 holdings to sell here, and one sale takes at most 200.') && await button.count() === 0, 'sales: more holdings than one sale takes are offered');
+  await page.locator('[data-sale-too-many]').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(out, 'phone360-light-sell-too-many.png') });
+  // What nobody can tell the close of stays open, which the page says before and after.
+  await page.goto(base + '/test/sale?is=open', { waitUntil: 'networkidle' });
+  check(await page.locator('[data-sale-open-ended]').isVisible(), 'sales: the page does not say that a sale stays open');
+  check(await sideways(page) <= 0, 'sales: the page of a sale that stays open scrolls sideways at 360 px');
+  await shot(page, 'phone360-light-sell-open-ended.png');
+  await page.fill('[data-sale-price]', '9,40');
+  await Promise.all([page.waitForURL('**/fiefs/sell?**sold=**'), button.click()]);
+  check((await page.textContent('[data-sale-result]')).includes('1 of them stays open until you cancel it'), 'sales: the result does not say that a sale stays open');
+  await shot(page, 'phone360-light-sold-open-ended.png');
+  await page.goto(base + '/test/sale?is=by-hand', { waitUntil: 'networkidle' });
+  await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/sell/cancel'), page.getByRole('button', { name: 'Cancel this sale' }).first().click()]);
+  check((await page.textContent('main')).includes('so cancel it there'), 'sales: a cancel of an order placed by hand does not say who cancels it');
+  await shot(page, 'phone360-light-sale-not-cancelled.png');
+  await page.goto(base + '/test/sale', { waitUntil: 'networkidle' });
   await ctx.close();
 }
 
