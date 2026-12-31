@@ -1924,3 +1924,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4cc614c9288
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-close
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:12.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99cd7a673295
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-close
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:20:12.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-788d8c55193f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:56:59.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-694b82b38630
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:56:59.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6bf8d45c48f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:26:50.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ff359300dd1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:26:50.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ae8322eb189
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-x
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:38:27.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5eac3cd5bee
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-x
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:38:27.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a3f002000f5
+  - type: verified_by
+    from: SCEN-ui-owner-changes-fiefs
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T13:58:55.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26f94fa681e7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-formerrors
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:38.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-464a502a1e03
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-formerrors
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:38.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19c3fc908a08
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getpriceagetradingdays
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:42:22.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea9db4d2943
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getpriceagetradingdays
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:42:22.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01545031f770

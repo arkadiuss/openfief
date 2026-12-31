@@ -56,15 +56,17 @@ type step struct {
 	unbooked *UnbookedFill
 	// changed are the intents it moved, their orders with them.
 	changed []Placed
-	// sales are the owner's new sale intents, on approval (SellAll).
+	// sales are the owner's new sale intents, on the sale they signed (SellAll).
 	sales []execution.Intent
+	sale  *SignedSale
 	// ends are when the sales of each instrument do.
 	ends map[ledger.Instrument]time.Time
 	// event is what it does to the fief itself, if anything, and approval the
 	// owner's approval of it.
 	event    string
 	approval fiefs.Approval
-	// session is the owner's session behind a revoke or a settling.
+	// session is the owner's session behind a revoke, a settling, or a change of the fief that
+	// needs no approval.
 	session fiefsapp.OwnerSessionID
 	// by is who made the change, when no session of the owner's did, and swept are the
 	// intents that stopping the fief released, which the core did.
@@ -384,7 +386,9 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 func (s *step) moved() []fiefsapp.Event {
 	out := make([]fiefsapp.Event, 0, len(s.sales)+len(s.changed))
 	for i := range s.sales {
-		out = append(out, (&Placed{Intent: s.sales[i]}).event(s.approval))
+		e := (&Placed{Intent: s.sales[i]}).event("")
+		e.Session = s.session
+		out = append(out, e)
 	}
 	for i := range s.changed {
 		out = append(out, s.changes(&s.changed[i])...)

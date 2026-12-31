@@ -50,7 +50,7 @@ func causeWords(cause string) (string, error) {
 		return "You killed it, or what it belongs to", nil
 	case "lease_breach":
 		return "It broke the limits of its lease", nil
-	case "drawdown_limit":
+	case ruleDrawdownLimit:
 		return "It fell to its drawdown limit", nil
 	case "reconciliation_mismatch":
 		return "Its books and the broker's report didn't match", nil

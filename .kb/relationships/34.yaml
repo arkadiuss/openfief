@@ -1728,3 +1728,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-536f1aca4058
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:45:39.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ca75aa7e403
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:45:39.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af3cc7c9734
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:52:07.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-966d2e2a61d1
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:52:07.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd0d1d2536c1
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:02.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c5654bb57e1

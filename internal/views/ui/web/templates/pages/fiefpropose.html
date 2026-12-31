@@ -1,0 +1,93 @@
+{{/* Where the owner proposes a fief, and sets the terms of one that is only proposed (D-239). It signs nothing. */}}
+{{define "page-head"}}
+{{template "breadcrumb" .Data.Crumbs}}
+<h1>{{.Title}}</h1>
+{{end}}
+{{define "text-options"}}{{range .}}<option value="{{.Key}}"{{if .On}} selected{{end}}>{{.Text}}</option>{{end}}{{end}}
+{{define "fief-account"}}<div class="field"><label for="account">Account</label>
+  <select id="account" name="account" aria-describedby="account-help">{{template "text-options" .}}</select>
+  <p class="help" id="account-help">It trades here, for good. Another account takes another fief.</p></div>{{end}}
+{{define "content"}}
+{{with .Data}}
+{{if .Fief}}
+<p class="lede">It is only proposed. It gets its lease and starts once you set its terms and approve them. You read it all once more on the next page, and approve it there with your passkey.</p>
+{{else}}
+<p class="lede">You lease part of a sleeve to one agent, for one thesis. Nothing starts from this page: you read it all once more on the next one, and approve it there with your passkey.</p>
+{{end}}
+{{if .Errors}}{{template "form-errors" formErrors "Nothing was sent yet:" .Errors}}{{end}}
+{{if .Needs}}
+<div class="card state">{{template "kasztan" "asleep"}}<div><p class="state-title">Something is missing before you can propose a fief.</p>
+  <ul class="bullets" data-fief-needs>{{range .Needs}}<li>{{.Says}}{{with .Command}} You install one from your terminal, with <code>{{.}}</code>.{{end}} <a href="{{.Href}}">{{.Link}}</a></li>{{end}}</ul></div></div>
+<div class="actions"><a class="button" href="/fiefs">Cancel</a></div>
+{{else}}
+<form method="post" action="{{if .Fief}}/fiefs/terms/{{.Fief.GetId}}{{else}}/fiefs/new{{end}}">
+<section class="card" aria-labelledby="who-title">
+  <h2 id="who-title">Who, and for what</h2>
+  {{if .Fief}}
+  {{template "shown-text" .Fief.Statement}}
+  <dl class="facts">
+    <div><dt>Agent</dt><dd>{{template "shown-id" .Fief.Agent}}</dd></div>
+    <div><dt>Sleeve</dt><dd>{{or .Fief.GetSleeveName .Fief.GetSleeveId}}</dd></div>
+    {{if .Fief.GetAccountId}}<div><dt>Account</dt><dd>{{or .Fief.GetAccountName .Fief.GetAccountId}}</dd></div>{{end}}
+    <div><dt>Lease</dt><dd class="mono">{{money .Fief.GetLease}}</dd></div>
+  </dl>
+  <p class="help">The lease and the thesis are as proposed. For others, reject this one and propose a new one.</p>
+  {{if not .Fief.GetAccountId}}{{if .Accounts}}<div class="fields">{{template "fief-account" .Accounts}}</div>{{else}}<p class="alert alert-warn">No account of its sleeve has free cash in the currency of its lease. <a href="/accounts">Open the accounts</a></p>{{end}}{{end}}
+  {{else}}
+  <input type="hidden" name="id" value="{{.Form.ID}}">
+  <div class="field"><label for="thesis">Thesis</label>
+    <select id="thesis" name="thesis" aria-describedby="thesis-help">{{template "text-options" .Theses}}</select>
+    <p class="help" id="thesis-help">One of your <a href="/settings/theses">theses</a>. The fief follows its text when you change it.</p></div>
+  <div class="fields">
+    <div class="field"><label for="agent">Agent</label>
+      <select id="agent" name="agent" aria-describedby="agent-help">{{template "text-options" .Agents}}</select>
+      <p class="help" id="agent-help">One of the agents you installed.{{if .AgentsUnknown}} The core didn't say just now which are installed.{{end}}</p></div>
+    <div class="field"><label for="sleeve">Sleeve</label>
+      <select id="sleeve" name="sleeve" aria-describedby="sleeve-help">{{template "text-options" .Sleeves}}</select>
+      <p class="help" id="sleeve-help">The offensive sleeve the money comes from.</p></div>
+    {{template "fief-account" .Accounts}}
+    <div class="field"><label for="lease">Lease</label>{{template "fief-money" typed "lease" .Form.Lease .Form.Currency}}
+      <p class="help" id="lease-help">The most it may use.{{if eq (len .Free) 1}}{{range .Free}} <span class="mono">{{money .Free}}</span> of the sleeve and of this account is free.{{end}}{{end}}</p></div>
+  </div>
+  {{if gt (len .Free) 1}}
+  <p class="help">Free for a lease now:</p>
+  <ul class="bullets">{{range .Free}}<li><span class="mono">{{money .Free}}</span> in {{.Name}}{{if $.Data.ManySleeves}}, from {{.SleeveName}}{{end}}</li>{{end}}</ul>
+  {{end}}
+  {{end}}
+  {{range .Unsaid}}<p class="help">OpenFief can't say just now what is free in {{.}}. Reload the page to try again.</p>{{end}}
+</section>
+<section class="card" aria-labelledby="mode-title">
+  <h2 id="mode-title">What the agent may do on its own</h2>
+  {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
+  {{range .Hand}}<p class="help">{{.}} has a trading connection, so you place no order by hand there.</p>{{end}}
+  {{if .Manual}}{{else if .Hand}}{{range .NoHand}}<p class="help">OpenFief can't trade in {{.}} yet, so choose draft-only for a fief there.</p>{{end}}
+  {{else if .NoHand}}<p class="help">OpenFief can't trade in this account yet, so choose draft-only.</p>{{end}}
+</section>
+<section class="card" aria-labelledby="gains-title">
+  <h2 id="gains-title">Gains and losses</h2>
+  {{range .Form.Growth}}{{template "fief-pick" pick "gains" .}}{{end}}
+  <div class="fields">
+    <div class="field"><label for="ceiling">Ceiling, for compound</label>{{template "fief-money" typed "ceiling" .Form.Ceiling .Form.Currency}}
+      <p class="help" id="ceiling-help">The most the lease may grow to.</p></div>
+    <div class="field"><label for="drawdown">Drawdown limit</label>{{template "fief-money" typed "drawdown" .Form.Drawdown "%"}}
+      <p class="help" id="drawdown-help">The fief is suspended when it falls this far below its highest value. Nothing is sold by itself.</p></div>
+  </div>
+</section>
+<section class="card" aria-labelledby="rules-title">
+  <h2 id="rules-title">Rules for its orders</h2>
+  <p class="muted">OpenFief refuses every order outside them. The agent can read them.</p>
+  {{template "fief-rules" .Form}}
+</section>
+<div class="actions"><button type="submit" class="primary">Go on to your approval</button><a class="button" href="{{if .Fief}}{{.Fief.Href}}{{else}}/fiefs{{end}}">Cancel</a></div>
+</form>
+{{end}}
+{{with .Fief}}
+<section class="card" aria-labelledby="reject-title">
+  <h2 id="reject-title">Reject it</h2>
+  <p>The fief ends at once, and nothing is leased. What waits for your approval about it ends too.</p>
+  <p>A closed fief never opens again. For the same thesis, propose a new one.</p>
+  <form method="post" action="/fiefs/terms/{{.GetId}}/reject" class="actions"><button type="submit">Reject this fief</button></form>
+</section>
+{{end}}
+{{end}}
+{{end}}

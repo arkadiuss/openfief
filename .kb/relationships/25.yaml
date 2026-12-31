@@ -1833,3 +1833,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-501cee91ea4c
+  - type: specified_by
+    from: REQ-views-owner-changes-fiefs
+    to: SCEN-views-owner-changes-fiefs
+    created_at: 2026-12-30T10:55:03.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e68438f58ae2
+  - type: constrains
+    from: REQ-views-owner-changes-fiefs
+    to: FACT-SUBJECT-VIEWS-FIEF-CHANGES
+    created_at: 2026-12-30T10:55:03.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c86cbc99e51
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-askapproval
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:21:42.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48da27e331e5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getagentids
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:42:54.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce462c1de977
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getagentids
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:42:54.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6182d8e40b12
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:21:27.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76d61ae9c326
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:21:27.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82073db198e1
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-testasaleofnothingisrefused
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:44:20.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31416603652f
+  - type: implements
+    from: SYM-ownsale-identity-app-salesignature-auth-finishsale
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:53:34.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19fff22b8626
+  - type: covered_by
+    from: SYM-ownsale-identity-app-salesignature-auth-finishsale
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:53:34.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32dcb308e6aa
+  - type: verified_by
+    from: SCEN-execution-fill-waits-for-its-fief
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-30T16:48:05.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-603f22a5ee79

@@ -39,6 +39,7 @@ func TestRefusalOf(t *testing.T) {
 		{fmt.Errorf("naming the agent: %w", app.ErrAgentUnknown), app.Refusal{Rule: "agent_installed", Reason: "unknown"}, true},
 		{app.ErrAgentReplaced, app.Refusal{Rule: "agent_replaced"}, true},
 		{app.ErrNotEvaluated, app.Refusal{Rule: "agent_eval"}, true},
+		{fmt.Errorf("tightening: %w", app.ErrSettingsChanged), app.Refusal{Rule: "changed_since"}, true},
 		{app.ErrManualNotServed, app.Refusal{Rule: "manual_mode"}, true},
 		{app.ErrNoFeeRule, app.Refusal{Rule: "fee_rule"}, true},
 		{fmt.Errorf("%w: %w", app.ErrFeeRuleUnknown, context.DeadlineExceeded), app.Refusal{Rule: "fee_rule", Reason: "unknown"}, true},

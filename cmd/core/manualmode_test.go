@@ -54,4 +54,11 @@ func TestManualModeNotServed(t *testing.T) {
 	_, err = ledger.ChangeMode(t.Context(), "fief-2", fiefs.ModeManual, newApproval())
 	refused("raising it to manual", err)
 	has("fief-2", fiefs.StateActive, fiefs.ModeDraftOnly)
+
+	offers := func(by *fiefsapp.Fiefs) bool {
+		return (&fiefChanges{asking: &fiefsapp.Asking{}, trading: &trading{fiefs: by}}).ServesManual()
+	}
+	if offers(bare) || !offers(bare.WithManualOrders()) || (&fiefChanges{}).ServesManual() {
+		t.Error("a form offers manual mode where the core doesn't serve it, or doesn't where it does")
+	}
 }

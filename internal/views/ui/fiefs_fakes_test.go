@@ -148,7 +148,10 @@ func (f *fakeFiefs) GetFiefWaiting(_ context.Context, r *connect.Request[viewsv1
 	if f.waitsErr != nil {
 		return nil, f.waitsErr
 	}
-	if got := f.waits[r.Msg.GetFiefId()]; got != nil {
+	f.mu.Lock()
+	got := f.waits[r.Msg.GetFiefId()]
+	f.mu.Unlock()
+	if got != nil {
 		return connect.NewResponse(got), nil
 	}
 	return connect.NewResponse(quietWaits()), nil
@@ -212,6 +215,7 @@ func (f *fakeFiefs) useFiefs() {
 	f.fiefs = []*viewsv1.Fief{
 		{
 			Id: activeFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(30), AgentId: "agent-forest",
+			AgentImage: "made-up/agent-forest:1.2.0", AgentImageSince: fiefTime(31), AgentInstalled: new(true),
 			SleeveId: "sleeve-offensive", SleeveName: "Offensive", AccountId: accountID, AccountName: "Agents EUR",
 			Mode: viewsv1.FiefMode_FIEF_MODE_APPROVE_EACH, Lease: eur("1000.00"), Gains: viewsv1.FiefGains_FIEF_GAINS_COMPOUND, Ceiling: eur("1500.00"),
 			DrawdownLimitPercentOfPeak: "20",

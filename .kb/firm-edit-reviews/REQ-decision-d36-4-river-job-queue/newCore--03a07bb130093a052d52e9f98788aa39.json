@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "The jobs still run on River; the views get one more port.",
+  "note": "Read the diff. One more argument in the last statement hands the fief pages the list of installed agents; the River client and the revaluation jobs are built and passed on as before.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:d6027a738ee11fbc6f5db256796679a0bde4394c7e0a4b6401e531b1f5bf82e9",
+  "codeHash": "sha256:22bd87d61f6d21946b17f1a245dcaa2d763bd18689f69c854db46be2eefc1e67",
   "startLine": 205,
   "endLine": 267,
-  "recordedAt": "2026-12-29T23:29:10.239Z"
+  "recordedAt": "2026-12-30T17:44:09.542Z"
 }

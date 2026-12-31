@@ -1938,3 +1938,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee6203551aac
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-testonlytheownerchangesafief
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:26:49.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63ca5aa7c7e8
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-newdeskfixture
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:33:31.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-481eec42f324
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakesales-previewsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:48:49.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c5c4b1eb93
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-allmodes
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T18:13:39.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-479d83494e6a
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-allmodes
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T18:13:39.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7c80e5523c

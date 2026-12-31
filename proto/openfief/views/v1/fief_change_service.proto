@@ -1,0 +1,349 @@
+// OpenFief's contract for what the owner decides about their fiefs
+// (docs/DESIGN.md D-239, D-250, D-265, D-270): proposing one, setting its terms,
+// changing it, approving it again, and ending it.
+//
+// What gives an agent more never happens here: a new fief, another lease, a more
+// autonomous mode, looser rules or settings and a re-approval only make a request
+// that waits for the owner's passkey (proto/openfief/identity/v1/approval.proto),
+// whose ID the answer has. What gives it less holds at once, in the owner's
+// session alone. Revoking ends a fief for good and takes a signature of its own:
+// BeginFiefRevocation asks for it and RevokeFief takes it and revokes at once.
+//
+// The core serves FiefChangeService on its plugin port (D-115) to the view plugin
+// that serves browsers, and to no other. Calling conventions are the
+// FiefService's (fief_service.proto): the plugin's token, and the origin and the
+// owner's session_token in every request. A viewer's or a demo session fails with
+// PERMISSION_DENIED. No refusal says an amount.
+syntax = "proto3";
+
+package openfief.views.v1;
+
+import "google/protobuf/timestamp.proto";
+import "openfief/views/v1/fief_service.proto";
+import "openfief/views/v1/read_service.proto";
+
+// FiefChangeService changes fiefs for the owner. Each call fails with
+// FAILED_PRECONDITION and FiefChangeRefused when the core doesn't make the change,
+// with INVALID_ARGUMENT for a value that is none, and with NOT_FOUND for a fief
+// that isn't there.
+service FiefChangeService {
+  // GetFiefChoices says what a new fief can be made of.
+  rpc GetFiefChoices(GetFiefChoicesRequest) returns (GetFiefChoicesResponse);
+
+  // ProposeFief stores a new fief and the request for its approval, both or
+  // neither. The caller makes up the fief's ID, so that a proposal sent twice makes
+  // one fief: the second fails with FIEF_CHANGE_REFUSAL_REASON_EXISTS.
+  rpc ProposeFief(ProposeFiefRequest) returns (ProposeFiefResponse);
+
+  // AskFiefApproval asks for the approval of a fief that is proposed, on the
+  // terms. It replaces a request that waits.
+  rpc AskFiefApproval(AskFiefApprovalRequest) returns (AskFiefApprovalResponse);
+
+  // RejectFief closes a fief that is only proposed, and ends the requests about
+  // it that wait.
+  rpc RejectFief(RejectFiefRequest) returns (RejectFiefResponse);
+
+  // TakeBackFiefApproval takes the approval of a fief back that isn't active yet:
+  // it is proposed again.
+  rpc TakeBackFiefApproval(TakeBackFiefApprovalRequest) returns (TakeBackFiefApprovalResponse);
+
+  // ChangeFiefLease asks for the approval of another lease of an active fief.
+  rpc ChangeFiefLease(ChangeFiefLeaseRequest) returns (ChangeFiefLeaseResponse);
+
+  // ChangeFiefMode sets a less autonomous mode at once (D-268), and asks for the
+  // approval of a more autonomous one.
+  rpc ChangeFiefMode(ChangeFiefModeRequest) returns (ChangeFiefModeResponse);
+
+  // ChangeFiefRules tightens the rules at once, and asks for the approval of ones
+  // that loosen any of them.
+  rpc ChangeFiefRules(ChangeFiefRulesRequest) returns (ChangeFiefRulesResponse);
+
+  // ChangeFiefSettings tightens the gains setting, its ceiling and the drawdown
+  // limit at once, and asks for the approval of ones that loosen any (D-265).
+  rpc ChangeFiefSettings(ChangeFiefSettingsRequest) returns (ChangeFiefSettingsResponse);
+
+  // AskFiefReapproval asks for the approval that makes a suspended fief active
+  // again (D-270).
+  rpc AskFiefReapproval(AskFiefReapprovalRequest) returns (AskFiefReapprovalResponse);
+
+  // BeginFiefRevocation starts revoking an active or suspended fief: the options
+  // ask one of the owner's passkeys on origin's host to sign exactly this fief.
+  // Nothing is revoked yet.
+  rpc BeginFiefRevocation(BeginFiefRevocationRequest) returns (BeginFiefRevocationResponse);
+
+  // RevokeFief takes the signature and revokes the fief of the ceremony at once.
+  // It goes on when the caller hangs up. Its open orders are cancelled by the core
+  // afterwards, whatever this answers.
+  rpc RevokeFief(RevokeFiefRequest) returns (RevokeFiefResponse);
+
+  // CloseFief closes a fief that holds nothing and has no order open.
+  rpc CloseFief(CloseFiefRequest) returns (CloseFiefResponse);
+}
+
+message GetFiefChoicesRequest {
+  string origin = 1;
+  string session_token = 2;
+  // Whether only to say that the core takes changes: the answer is empty then. A
+  // core that takes none fails with FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED either
+  // way.
+  bool served_only = 3;
+}
+
+message GetFiefChoicesResponse {
+  // The owner's theses, the one saved last first.
+  repeated FiefChoiceThesis theses = 1;
+  // The plugin instances of the installed agents, by name.
+  repeated string agent_ids = 2;
+  // Set when it isn't known which agents are installed.
+  bool agents_unknown = 3;
+  // The offensive sleeves (GR-6), by name.
+  repeated FiefChoiceSleeve sleeves = 4;
+  // Whether a fief can get manual mode, in which the owner places the orders by
+  // hand (D-291). No form offers it otherwise. Set with served_only too.
+  bool serves_manual = 5;
+}
+
+message FiefChoiceThesis {
+  string id = 1;
+  string statement = 2;
+}
+
+message FiefChoiceSleeve {
+  string id = 1;
+  string name = 2;
+  repeated FiefChoiceAccount accounts = 3;
+}
+
+message FiefChoiceAccount {
+  string id = 1;
+  string name = 2;
+  // Whether it has a trading connection (D-269).
+  bool connected = 3;
+  // The most a new lease on it can be, in each currency with any: its cash and its
+  // sleeve's without what their fiefs still have to spend (D-238, D-285). The
+  // approval checks it again.
+  repeated Money free = 4;
+  // Set when that can't be told now.
+  bool free_unknown = 5;
+}
+
+// FiefSettings are a fief's settings beside its rules (D-265).
+message FiefSettings {
+  FiefGains gains = 1;
+  // The most the lease may grow to; set only when gains compound.
+  Money ceiling = 2;
+  // In percent of the peak, above 0 and at most 100 (D-246).
+  string drawdown_limit_percent = 3;
+}
+
+// FiefConditions are the owner's terms for a fief.
+message FiefConditions {
+  // Empty when the fief names one already, or its sleeve has only one that takes
+  // the mode.
+  string account_id = 1;
+  FiefMode mode = 2;
+  FiefRules rules = 3;
+  FiefSettings settings = 4;
+}
+
+message ProposeFiefRequest {
+  string origin = 1;
+  string session_token = 2;
+  // The new fief's ID, made up by the caller: 1 to 128 letters, digits, ".", "_"
+  // and "-", starting with a letter or a digit.
+  string fief_id = 3;
+  string agent_id = 4;
+  string sleeve_id = 5;
+  string thesis_id = 6;
+  Money lease = 7;
+  FiefConditions conditions = 8;
+}
+
+message ProposeFiefResponse {
+  // The request for the owner's approval.
+  string approval_id = 1;
+}
+
+message AskFiefApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  FiefConditions conditions = 4;
+}
+
+message AskFiefApprovalResponse {
+  string approval_id = 1;
+}
+
+message RejectFiefRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message RejectFiefResponse {}
+
+message TakeBackFiefApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message TakeBackFiefApprovalResponse {}
+
+message ChangeFiefLeaseRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  Money lease = 4;
+}
+
+message ChangeFiefLeaseResponse {
+  string approval_id = 1;
+}
+
+// FiefChanged is what became of a change that may hold at once.
+message FiefChanged {
+  // The request for the owner's approval; empty when the change holds already.
+  string approval_id = 1;
+  // How many orders that waited for the owner, or for the broker, the change ended
+  // (D-268).
+  int32 ended_orders = 2;
+  // Whether the change suspended the fief: its drawdown limit is narrower than its
+  // fall (D-265).
+  bool suspended = 3;
+}
+
+message ChangeFiefModeRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  FiefMode mode = 4;
+}
+
+message ChangeFiefModeResponse {
+  FiefChanged changed = 1;
+}
+
+message ChangeFiefRulesRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  // Fief.rules_version as the owner saw it. Another one that holds by now fails
+  // with the rule "changed_since".
+  int32 seen_version = 4;
+  FiefRules rules = 5;
+}
+
+message ChangeFiefRulesResponse {
+  FiefChanged changed = 1;
+}
+
+message ChangeFiefSettingsRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  FiefSettings settings = 4;
+  // The fief's settings as the owner saw them. Other ones that hold by now fail
+  // with the rule "changed_since", unless they are the settings asked for.
+  FiefSettings seen = 5;
+}
+
+message ChangeFiefSettingsResponse {
+  FiefChanged changed = 1;
+}
+
+message AskFiefReapprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  // The mode and the drawdown limit it goes on with. Its gains setting and its
+  // rules stay.
+  FiefMode mode = 4;
+  string drawdown_limit_percent = 5;
+  // Whether to add to the lease just what losses and fees took from it. What the
+  // exit-fee reserves of its holdings lack (Fief.exit_reserve_lacks) is put back
+  // either way, since no fief goes on without it, and the owner's approval says so.
+  bool restore_lease = 6;
+}
+
+message AskFiefReapprovalResponse {
+  string approval_id = 1;
+}
+
+message BeginFiefRevocationRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message BeginFiefRevocationResponse {
+  // Names the ceremony in RevokeFief; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialRequestOptionsJSON, for
+  // PublicKeyCredential.parseRequestOptionsFromJSON. Its challenge is made from
+  // the fief.
+  string options_json = 2;
+  // When the ceremony expires.
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+// RevokeFiefRequest has no fief: what is revoked is what BeginFiefRevocation
+// asked to sign.
+message RevokeFiefRequest {
+  string origin = 1;
+  string session_token = 2;
+  // BeginFiefRevocationResponse.ceremony_id.
+  string ceremony_id = 3;
+  // AuthenticationResponseJSON: the assertion's toJSON().
+  string credential_json = 4;
+}
+
+message RevokeFiefResponse {
+  // The fief that is revoked.
+  string fief_id = 1;
+}
+
+message CloseFiefRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message CloseFiefResponse {}
+
+// FiefChangeRefusalReason is why the core didn't make a change.
+enum FiefChangeRefusalReason {
+  FIEF_CHANGE_REFUSAL_REASON_UNSPECIFIED = 0;
+  // This core trades nowhere, so it takes no change of a fief.
+  FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED = 1;
+  // A fief has that ID.
+  FIEF_CHANGE_REFUSAL_REASON_EXISTS = 2;
+  // The fief is suspended, and this would give its agent more (D-270).
+  FIEF_CHANGE_REFUSAL_REASON_LOOSER_WHILE_SUSPENDED = 3;
+  // The fief to close holds something, or one of its orders is open.
+  FIEF_CHANGE_REFUSAL_REASON_NOT_EMPTY = 4;
+  // The owner has no passkey on origin's host.
+  FIEF_CHANGE_REFUSAL_REASON_NO_PASSKEY = 5;
+  // The signature isn't one of the revocation by a passkey the owner has now.
+  FIEF_CHANGE_REFUSAL_REASON_NOT_SIGNED = 6;
+  // The ceremony is used, expired or another session's.
+  FIEF_CHANGE_REFUSAL_REASON_CEREMONY_OVER = 7;
+  // A rule of the fiefs refuses it, which FiefChangeRefused names.
+  FIEF_CHANGE_REFUSAL_REASON_RULE = 8;
+  // The owner asked for as many approvals of the kind for the fief in the last hour
+  // as they may.
+  FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN = 9;
+  // As many requests of the kind wait for the owner as may, over all fiefs.
+  FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT = 10;
+}
+
+// FiefChangeRefused is the detail of a FAILED_PRECONDITION of this service.
+message FiefChangeRefused {
+  FiefChangeRefusalReason reason = 1;
+  // The rule that refused it, such as "sleeve_cash"; set only with
+  // FIEF_CHANGE_REFUSAL_REASON_RULE.
+  string rule = 2;
+  // Why the same change may pass later, such as "busy"; empty when it can't.
+  string later = 3;
+}

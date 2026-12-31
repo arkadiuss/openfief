@@ -23,13 +23,9 @@ const thesesPath = "/settings/theses"
 // draft's own page shows all of it.
 const listPreviewRunes = 160
 
-// The words of a draft thesis the page and its notices share.
-const (
-	thesisHint = "Start an agent: arrives with the control plane."
-	// thesisNote says what a draft is and is not (D-229).
-	thesisNote = "A draft has no agent, no fief and no lease, and no lease size: it is only text, which only you can read. " +
-		"An agent starts from one later, as a proposal that always needs your approval."
-)
+// thesisNote says what a draft is and is not (D-229).
+const thesisNote = "A draft has no agent, no fief and no lease, and no lease size: it is only text, which only you can read. " +
+	"An agent starts from one as a fief that you propose, and it always needs your approval."
 
 // thesesData is what the Theses page shows.
 type thesesData struct {
@@ -57,8 +53,9 @@ type thesisData struct {
 	Versions      []thesisVersionView
 	Form          draftForm
 	Action        string
-	Hint          string
 	Note          string
+	// Propose is the page that proposes a fief on it; empty while the core takes none.
+	Propose string
 }
 
 // thesisVersionView is one saved text of a draft thesis, in words.
@@ -155,7 +152,10 @@ func (s *server) renderThesis(w http.ResponseWriter, r *http.Request, sess sessi
 		return
 	}
 	t := got.Msg.GetThesis()
-	data := &thesisData{ID: t.GetId(), Action: thesesPath + "/" + t.GetId(), Hint: thesisHint, Note: thesisNote, Error: refusal}
+	data := &thesisData{ID: t.GetId(), Action: thesesPath + "/" + t.GetId(), Note: thesisNote, Error: refusal}
+	if s.takesChanges(r, sess) {
+		data.Propose = proposePath + "?" + url.Values{thesisParam: {t.GetId()}}.Encode()
+	}
 	vs := t.GetVersions()
 	for i, v := range slices.Backward(vs) {
 		data.Versions = append(data.Versions, versionView(v, i == len(vs)-1))

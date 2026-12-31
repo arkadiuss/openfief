@@ -1,0 +1,53 @@
+{{/* Where the owner sets on what terms a suspended fief can go on (D-239, D-267, D-270). It signs nothing. */}}
+{{define "page-head"}}
+{{template "breadcrumb" .Data.Crumbs}}
+<h1>{{.Title}}</h1>
+{{end}}
+{{define "content"}}
+{{with .Data}}
+<p class="lede">The fief goes on with the lease, the thesis and the rules it has. Nothing starts from this page: you read it all once more on the next one, and approve it there with your passkey.</p>
+{{if .Errors}}{{template "form-errors" formErrors "Nothing was sent yet:" .Errors}}{{end}}
+{{if .Why.Label}}
+<section class="banner" aria-labelledby="why-title">
+  <h2 id="why-title" class="eyebrow">Why it is suspended</h2>
+  <p><strong>{{.Why.Label}}.</strong> {{.Why.Says}}</p>
+</section>
+{{end}}
+{{if .Killed}}
+<p class="alert alert-warn" data-fief-killed>A kill over this fief stands. Clear it first. <a href="/fiefs">Open the kills that stand</a></p>
+<div class="actions"><a class="button" href="{{.Fief.Href}}">Back to the fief</a></div>
+{{else}}
+<form method="post" action="{{.Action}}">
+<section class="card" aria-labelledby="mode-title">
+  <h2 id="mode-title">What the agent may do on its own</h2>
+  {{range .Form.Modes}}{{template "fief-pick" pick "mode" .}}{{end}}
+  {{if not (or .Fief.GetConnected .Fief.Manual)}}<p class="help">{{if .DraftOnly}}OpenFief can't trade in this account yet, so it stays draft-only.{{else}}The account has no trading connection now, so the fief can only go on as draft-only.{{end}}</p>{{end}}
+</section>
+<section class="card" aria-labelledby="limit-title">
+  <h2 id="limit-title">Drawdown limit</h2>
+  {{if .Fief.Worth.Fall}}<p><strong>The fief is {{amount .Fief.Worth.Fall}}% below its highest value now.</strong> The limit has to be wider than that. Its highest value is never reset.</p>
+  {{else}}<p class="alert alert-warn">Nobody can say now what the fief is worth, and this needs it. Its page says why.</p>{{end}}
+  <div class="fields"><div class="field"><label for="drawdown">Drawdown limit</label>{{template "fief-money" typed "drawdown" .Form.Drawdown "%"}}
+    <p class="help" id="drawdown-help">The fief is suspended when it falls this far below its highest value. Nothing is sold by itself.</p></div></div>
+</section>
+{{with .Lost}}
+<section class="card" aria-labelledby="lost-title">
+  <h2 id="lost-title">What it lost</h2>
+  <p>Losses and fees took <span class="mono">{{money .}}</span> of the lease, so the fief has that much less to use.</p>
+  <label class="check"><input type="checkbox" name="restore" value="1"{{if $.Data.Form.Restore}} checked{{end}}>Give it that back from the sleeve</label>
+  <p class="help">The lease itself stays <span class="mono">{{money $.Data.Fief.GetLease}}</span>.</p>
+</section>
+{{end}}
+{{with .Lacks}}
+<section class="card" aria-labelledby="fees-title" data-fief-fees>
+  <h2 id="fees-title">Fees of selling</h2>
+  <p>The fief keeps money for the fees of selling what it holds, and <span class="mono">{{money .}}</span> of that is missing: a sale that was filled only in part used it up. The fief can't go on without it, so your approval puts it back, from what the fief has available.</p>
+  {{if $.Data.NeedsLost}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so give it back what it lost as well.</p>
+  {{else if $.Data.TooLittle}}<p class="alert alert-warn">It has only <span class="mono">{{money $.Data.Left}}</span> available, so it can't be approved again{{if $.Data.Sell}} now. You can <a href="{{$.Data.Sell}}">sell what it holds</a>, or <a href="{{$.Data.End}}">end it</a>.{{else}}. You can <a href="{{$.Data.End}}">end it</a>.{{end}}</p>{{end}}
+</section>
+{{end}}
+<div class="actions">{{if not .TooLittle}}<button type="submit" class="primary">Go on to your approval</button>{{end}}<a class="button" href="{{.Fief.Href}}">Cancel</a></div>
+</form>
+{{end}}
+{{end}}
+{{end}}

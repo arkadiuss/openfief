@@ -1798,6 +1798,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2624839a89e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:12:02.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a6e622bddc
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:12:02.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d601163f60d5
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-proposedata-keepsaccount
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:55.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8588ed9cee42
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-proposedata-keepsaccount
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:55.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5859da03d3d0
   - type: executable_for
     from: SYM-feerule-cmd-core-fieffeerule-test-testimportedfeeabovetheownersrule
     to: TEST-core-fief-fee-rule

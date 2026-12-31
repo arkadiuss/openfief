@@ -1637,3 +1637,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c722b2975c07
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changesettings-x
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:50.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ed8e0ff5656
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changesettings-x
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:50.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22b0e8b6b2de
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:01:53.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53010ccc0699
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:01:53.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-291f532147f2
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:47:13.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1449e6526ce1
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:47:13.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef165340abc5
+  - type: executable_for
+    from: SYM-regroup-execution-handmatch-test-lostfill
+    to: TEST-execution-hand-match
+    created_at: 2026-12-30T17:21:40.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b2308cd06c

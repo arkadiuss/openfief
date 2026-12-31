@@ -1714,6 +1714,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d02009065bb1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-enum
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:39:01.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc4d7a761e0b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-enum
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:39:01.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-862c7755ab05
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-holdsnowwords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:13:03.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6959b76ad34d
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-holdsnowwords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:13:03.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeef24dea96e
   - type: implements
     from: SYM-m1-fiefs-fill-budget-checklease
     to: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-fees-alone
@@ -1721,3 +1749,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b10555a2400
+  - type: implements
+    from: SYM-ownsale-views-sale-salefief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:56:12.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36dc09c99c0c
+  - type: covered_by
+    from: SYM-ownsale-views-sale-salefief
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:56:12.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e70b0c8a3970
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-soldfief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:05:57.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e539fb97eb2
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-soldfief
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:05:57.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42c343e8f02d

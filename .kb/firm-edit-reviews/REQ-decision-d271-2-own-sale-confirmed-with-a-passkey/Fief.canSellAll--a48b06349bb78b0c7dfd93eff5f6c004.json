@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d271-2-own-sale-confirmed-with-a-passkey",
+  "sourceFile": "internal/fiefs/sellall.go",
+  "symbol": "Fief.canSellAll",
+  "verdict": "keeps",
+  "note": "Read in full. The state check moved into CanSellAll so the page can ask it first; canSellAll still refuses without the owner's own passkey approval, and nothing but the owner's separate confirmation calls it.",
+  "statementHash": "sha256:84578c9abd6efed910f8fefccc5d2eecd5a474e698af5cc059829a6614f833ef",
+  "codeHash": "sha256:143fbc59e42ce21f2481aefc0f29fe57d5e2deb5174927dc720488743892849a",
+  "startLine": 128,
+  "endLine": 139,
+  "recordedAt": "2026-12-30T15:41:01.269Z"
+}

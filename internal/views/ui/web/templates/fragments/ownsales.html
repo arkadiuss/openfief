@@ -1,0 +1,11 @@
+{{/* The sales the owner ordered of a fief that are open, and the way to sell what it holds (D-271). */}}
+{{define "fief-own-sales"}}
+{{if .Open}}
+<h3>Sales you ordered</h3>
+<ul class="plain fief-orders">{{range .Open}}
+  {{template "fief-lost-order" .}}
+  <li><form method="post" action="/fiefs/sell/cancel"><input type="hidden" name="order" value="{{.GetId}}"><input type="hidden" name="fief" value="{{.Fief}}"><div class="actions"><button type="submit">Cancel this sale</button></div></form></li>{{end}}
+</ul>
+{{end}}
+{{with .Sell}}<p><a class="button" href="{{.}}">Sell what it holds</a></p>{{end}}
+{{end}}

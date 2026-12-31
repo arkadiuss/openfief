@@ -171,13 +171,62 @@
   // kill has a passkey sign the kill the page shows, which the core then does at
   // once (D-275). When no answer comes to the signature, or one that says
   // nothing, the kill may have run all the same: the page opens again and says so.
-  async function kill(button) {
-    const scope = { scope: button.dataset.scope, id: button.dataset.id };
-    const begin = await postJSON('/fiefs/kill/sign/begin', scope);
+  function kill(button) {
+    return signed(button, '/fiefs/kill', { scope: button.dataset.scope, id: button.dataset.id });
+  }
+
+  // revoke has a passkey sign that the fief ends, which the core then does at once
+  // (D-239). When no answer comes, the fief's page opens and says so.
+  function revoke(button) {
+    return signed(button, button.dataset.action, {});
+  }
+
+  // signed has a passkey sign what the page under path shows, scope naming it, and
+  // opens where the answer leads, or the button's own address when there is none.
+  async function signed(button, path, scope) {
+    const begin = await postJSON(path + '/sign/begin', scope);
     const credential = await assertion(begin.options);
     let done;
     try {
-      done = await postJSON('/fiefs/kill/sign/finish', { ...scope, ceremonyId: begin.ceremonyId, credential: credential });
+      done = await postJSON(path + '/sign/finish', { ...scope, ceremonyId: begin.ceremonyId, credential: credential });
+    } catch (err) {
+      if (err.answered) {
+        throw err;
+      }
+      done = {};
+    }
+    if (!done || typeof done.redirect !== 'string' || !done.redirect) {
+      done = { redirect: button.dataset.unsure };
+    }
+    window.location.assign(done.redirect);
+  }
+
+  // shownSale is the sale as the page shows it: each holding's units, and the price
+  // the owner typed for one without a latest price.
+  function shownSale(below) {
+    const holdings = Array.from(document.querySelectorAll('[data-sale-holding]'), function (row) {
+      const typed = row.querySelector('[data-sale-price]');
+      return {
+        fief: row.dataset.fief, isin: row.dataset.isin, symbol: row.dataset.symbol, units: row.dataset.units,
+        currency: row.dataset.currency, quoted: 'quoted' in row.dataset, price: typed ? typed.value : '',
+      };
+    });
+    return { below: below, holdings: holdings };
+  }
+
+  // sell has a passkey sign the percentage and the units the page shows, which the
+  // core then sells (D-271). A percentage typed since the prices were worked out
+  // has none on the page, so it is refused. No answer means what it does for a kill.
+  async function sell(button) {
+    const typed = document.getElementById('sale-below');
+    if (typed && typed.value.trim().replace(',', '.') !== button.dataset.below) {
+      throw new Error('You changed the percentage. Show the prices for it first.');
+    }
+    const begin = await postJSON('/fiefs/sell/sign/begin', shownSale(button.dataset.below));
+    const credential = await assertion(begin.options);
+    let done;
+    try {
+      done = await postJSON('/fiefs/sell/sign/finish', { ceremonyId: begin.ceremonyId, credential: credential });
     } catch (err) {
       if (err.answered) {
         throw err;
@@ -211,6 +260,10 @@
         return approve(button);
       case 'kill':
         return kill(button);
+      case 'revoke':
+        return revoke(button);
+      case 'sell':
+        return sell(button);
       case 'sign':
         return sign(button);
       default:

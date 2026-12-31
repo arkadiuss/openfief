@@ -1847,3 +1847,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d93c4b40a24
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-withoutaccount
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:48.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0affd9e2ac7
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeclient
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:24:30.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd580df3fa3
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-somerules
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:24:54.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d28f372538af
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-pickone
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:20.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0628d75679e
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-pickone
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:20.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-261814f2a56f
+  - type: executable_for
+    from: SYM-m1-views-ui-thesis-test-testadraftthesisleadstoafiefonit
+    to: TEST-ui-theses
+    created_at: 2026-12-30T15:06:46.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f21850078ec3
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-deskfixture
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:33:20.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65ab032dbed1
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testtheownercancelstheirsale
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:35:30.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-962733e29b8b

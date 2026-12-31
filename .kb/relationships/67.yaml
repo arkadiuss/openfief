@@ -2064,3 +2064,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c543e401be9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:53:20.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ce0cf09a1cb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:53:20.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49cd9989f18c
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-madeuprules
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:41:16.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-305d544efba6

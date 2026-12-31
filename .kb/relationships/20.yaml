@@ -1735,3 +1735,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6fefa235068
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-rulesview
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:10:32.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4936a274f5c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-rulesview
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:10:32.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bff3837256ba
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:20:12.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a83804ef471
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:20:12.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f957b98ddb8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:31:23.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d418e51b9c0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:31:23.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eebab4f4169d
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefieflease
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:42:31.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1257e74fd429
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-signedsale-fiefs
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:23.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ebe14badff7
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-fiefs
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:23.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e28c6988443
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-fiefs
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:23.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9959c937ae94

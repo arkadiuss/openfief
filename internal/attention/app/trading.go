@@ -431,9 +431,9 @@ func (o *FeesPastReserved) side() string {
 
 func sayPastRule(o *FeesPastReserved) saying {
 	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(
-		"The import shows a fee of a %s of %s by fief %q that the account's fee rule doesn't explain, so the rule may be off. "+
-			"The fee is booked as the import has it and suspends nothing. "+countTowardTheLease+
-			"Check what your broker charges, and correct the account's sale commission, minimum or currency conversion on the Accounts page. Then resolve this.",
+		"The import's fee for a %s of %s by fief %q is above the account's fee rule, or the rule couldn't be read then. "+
+			"It is booked and suspends nothing. "+countTowardTheLease+
+			"Compare it with what your broker charges. If the rule is off, correct the account's sale commission, minimum or currency conversion on the Accounts page. Then resolve this.",
 		o.side(), cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
 }
 

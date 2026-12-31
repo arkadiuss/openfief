@@ -1623,3 +1623,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a398d30a4ee
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform-seen
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:29:10.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be8a0a417bd7
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform-seen
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:29:11.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-479dc1280e54
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-pastlease
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T17:39:45.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09ee02719c5c
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-pastlease
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T17:39:45.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e631bda11725
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleservicehandler
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:02:26.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f2d82a5d17
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleservicehandler
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:02:26.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f939806c1aa2

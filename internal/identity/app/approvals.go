@@ -473,7 +473,7 @@ func (a *Approvals) checkRate(ctx context.Context, item *identity.ApprovalItem, 
 		return fmt.Errorf("counting the subject's requests: %w", err)
 	}
 	if n >= cmp.Or(a.kinds[item.Kind].MaxPerHour, DefaultMaxPerHour) {
-		return fmt.Errorf("%w: %d of kind %s for this subject within an hour", ErrTooManyApprovals, n, item.Kind)
+		return fmt.Errorf("%w: %d of kind %s", ErrAskedTooOften, n, item.Kind)
 	}
 	return nil
 }

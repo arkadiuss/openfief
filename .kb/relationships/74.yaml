@@ -2211,6 +2211,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-290e18497b09
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesrequest
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:40:01.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7ac5e49074a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesrequest
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:40:01.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aab5bcb7a26
   - type: implements
     from: SYM-feerule-execution-app-killsonly-nomoney-servesmode
     to: REQ-fiefs-manual-mode-served

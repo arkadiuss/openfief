@@ -2267,3 +2267,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b59cc96d82e3
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-in
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:38.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b2d45c8d694
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-in
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:20:38.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f07e3175e3f6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-gettheses
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:42:43.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c46d781995f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-gettheses
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:42:43.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd7503a3cb99
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-rulewindow
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:19:28.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22f4975ec706
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-rulewindow
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:19:28.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d167495f25c7
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getonsalequantity
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:11:16.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a18181a4791f
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getonsalequantity
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:11:17.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e7bfd705298

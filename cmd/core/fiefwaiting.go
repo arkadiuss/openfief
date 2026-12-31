@@ -62,7 +62,7 @@ func (p *fiefPages) Waiting(ctx context.Context, id string) (views.FiefWaiting, 
 		return views.FiefWaiting{}, err //nolint:wrapcheck // the store says what it did
 	}
 	var out views.FiefWaiting
-	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted, p.unwatched, p.inboxItems} {
+	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted, p.unwatched, p.ownSales, p.inboxItems} {
 		if err := read(ctx, fief, account, &out); err != nil {
 			return views.FiefWaiting{}, err
 		}
@@ -246,6 +246,22 @@ func (p *fiefPages) unwatched(ctx context.Context, fief fiefs.ID, account ledger
 			return err
 		}
 		out.Unwatched = append(out.Unwatched, o)
+	}
+	return nil
+}
+
+// ownSales adds the sales the owner ordered that may still be filled (D-271).
+func (p *fiefPages) ownSales(ctx context.Context, fief fiefs.ID, _ ledger.AccountID, out *views.FiefWaiting) error {
+	open, err := p.intents.OpenOrders(ctx, fief)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	for _, id := range cutTo(out, open.Sales) {
+		o, err := p.order(ctx, id.Intent)
+		if err != nil {
+			return err
+		}
+		out.OwnSales = append(out.OwnSales, o)
 	}
 	return nil
 }

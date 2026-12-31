@@ -25,7 +25,7 @@ func (s *Fiefs) VoidApprovalSignedAs(ctx context.Context, id fiefs.ID, by fiefs.
 		if stored == nil || stored.Fief != id || stored.Event != fiefs.EventApprove || stored.Replaced {
 			return nil
 		}
-		if err = s.voidApproval(ctx, id, why); errors.Is(err, fiefs.ErrTransition) {
+		if err = s.voidApproval(ctx, id, why, ""); errors.Is(err, fiefs.ErrTransition) {
 			return nil // it is active, or not approved any more
 		}
 		return err

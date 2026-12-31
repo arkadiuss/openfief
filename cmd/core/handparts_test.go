@@ -4,11 +4,13 @@ import (
 	"errors"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -258,8 +260,8 @@ func (f *handFixture) asks(t *testing.T, want map[string]execution.HeldWhy) {
 }
 
 // TestLostPartBesideTheRest has the import bring back a booked part of six units under another
-// name together with the other four: true answers book ten units, in either order, and only the
-// one of six units is asked about as the lost one.
+// name together with the other four: each is asked about as the lost one, since either may have
+// units of it, and true answers book ten units, in either order.
 func TestLostPartBesideTheRest(t *testing.T) {
 	t.Parallel()
 	for name, restFirst := range map[string]bool{"the lost one first": false, "the rest first": true} {
@@ -267,8 +269,11 @@ func TestLostPartBesideTheRest(t *testing.T) {
 			t.Parallel()
 			f := partBooked(t, 6)
 			f.buys(t, 3, 20, []int64{4, 6})
-			f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldPart, "21": execution.HeldLost})
+			f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldLost, "21": execution.HeldLost})
 			if restFirst {
+				_, err := f.hand.Answer(t.Context(), pair(t, "20"), execution.HeldLost, false, ownerSessionID)
+				noErr(t, "answering", err)
+				f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldPart, "21": execution.HeldLost})
 				f.answer(t, pair(t, "20"), true)
 				f.fills(t, "2 2 10")
 			}
@@ -398,6 +403,77 @@ func TestPartMergedWithMoreOfTheRest(t *testing.T) {
 		f.asks(t, map[string]execution.HeldWhy{})
 		f.want(t, "buy-1", "routed committed 4 at 99 fee 1, 6 at 99 fee 1")
 	})
+}
+
+// TestMergedWithAFeeInAnotherCurrency has the import replace a booked part of four units, with its
+// fee of 1 PLN, by one transaction of six with a fee in euro. What the two others cost in fees
+// can't be told: a yes is refused, in words for the owner, and books and keeps nothing. The
+// owner can then cancel what is left of the order, as they are told.
+func TestMergedWithAFeeInAnotherCurrency(t *testing.T) {
+	t.Parallel()
+	f := partBooked(t, 4)
+	euro, err := kernel.ParseCurrency("EUR")
+	noErr(t, "the currency", err)
+	tx, err := ledger.NewBuy(imported(t, "20", 3), f.in, quantity(6), zloty(t, "594"), kernel.NewMoney(kernel.NewDecimal(1, 0), euro))
+	noErr(t, "the purchase", err)
+	f.imported(t, tx)
+	for range 2 {
+		f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldMerged})
+		_, err = f.hand.Answer(t.Context(), pair(t, "20"), execution.HeldMerged, true, ownerSessionID)
+		if told := kernel.PublicTextOf(err); !errors.Is(err, executionapp.ErrRestUntold) || told == kernel.TextFailed {
+			t.Errorf("a yes: %v, told as %q, want ErrRestUntold with a text", err, told)
+		}
+	}
+	f.want(t, "buy-1", "routed partially_filled 4 at 99 fee 1")
+	noErr(t, "cancelling the rest", f.hand.Cancel(t.Context(), "buy-1", ownerSessionID))
+	f.asks(t, map[string]execution.HeldWhy{})
+	f.fills(t, "1 1 4")
+	f.state(t, "fief-1", fiefs.StateActive)
+	if n := f.reservations(t); n != 0 {
+		t.Errorf("%d reservations are left, want none", n)
+	}
+}
+
+// TestANoIsAboutTheFillsLostByThen has the owner say that a transaction isn't the lost part, and yes
+// to one that merges both. Once the import has the first two again, the same transaction is asked
+// about anew, since it may be what was booked from the merged one. That is a question to the
+// router too, and a yes books nothing.
+func TestANoIsAboutTheFillsLostByThen(t *testing.T) {
+	t.Parallel()
+	f := partBooked(t, 4)
+	later := func() { f.at = f.at.Add(time.Minute) }
+	says := func(why execution.HeldWhy, id string, is bool) {
+		t.Helper()
+		later()
+		_, err := f.hand.Answer(t.Context(), pair(t, id), why, is, ownerSessionID)
+		noErr(t, "answering", err)
+		later()
+	}
+	f.buys(t, 3, 20, []int64{3})
+	f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldLost})
+	says(execution.HeldLost, "20", false)
+	f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldPart})
+	f.gone(t, "20")
+	merged, err := ledger.NewBuy(imported(t, "21", 3), f.in, quantity(7), zloty(t, "693"), zloty(t, "2"))
+	noErr(t, "the purchase", err)
+	f.imported(t, merged)
+	f.asks(t, map[string]execution.HeldWhy{"21": execution.HeldMerged})
+	says(execution.HeldMerged, "21", true)
+	f.fills(t, "2 2 7")
+	f.gone(t, "21")
+	f.buys(t, 3, 7, []int64{4})
+	f.buys(t, 3, 20, []int64{3})
+	f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldLost})
+	held, err := executionpg.New(joined(f.pool)).HeldByHand(t.Context(), "buy-1")
+	noErr(t, "looking for what is held", err)
+	page, err := f.byHand().Waiting(t.Context(), "fief-1")
+	noErr(t, "reading what waits", err)
+	if !held || len(page.Held) != 1 {
+		t.Errorf("held is %t, and the page has %+v, want the question on both", held, page.Held)
+	}
+	says(execution.HeldLost, "20", true)
+	f.asks(t, map[string]execution.HeldWhy{})
+	f.fills(t, "2 2 7")
 }
 
 // TestTwoPartsMergedIntoOne has the import replace two booked parts by one transaction, with the

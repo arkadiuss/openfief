@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9523214e1641
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-settingsof
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:36:30.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-798600e8a6ac
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-settingsof
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:36:30.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa397feb915

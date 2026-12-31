@@ -1504,3 +1504,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54554a6af9ea
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testloweringthemodesayswhatitended
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:04:18.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78bd9431c2ef
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:16:38.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5737bd56d23
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:16:38.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a58e3669642
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:21:42.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbed53caf833
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:21:42.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42a93128801e
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-beginsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:03:01.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cac50eb6979
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-beginsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:03:01.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-392f5ba62cd2

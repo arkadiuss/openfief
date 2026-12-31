@@ -1763,6 +1763,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ac5afd11ffb
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-beginrevocation
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:08:52.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11fac222232a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-beginrevocation
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:08:52.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e48bd55101bf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:03:53.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4043c9df31cd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:03:53.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6fe25b77816
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:11:53.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16cb222be5e3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:11:53.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7945a008b4d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-amount
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:17:20.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb431895aad4
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-amount
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:17:20.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08c934d0623
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-changeroutes
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:22:58.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7e1f480da7d
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-changeroutes
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:22:58.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a41395e137c
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchangeslimits-test-testafiefthatonlylacksitsexitreservegoeson
+    to: TEST-fief-changes-limits
+    created_at: 2026-12-30T16:26:31.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7f3e17ef784
   - type: implements
     from: SYM-feerule-attention-app-trading-feespastreserved-side
     to: REQ-fiefs-fee-past-owners-rule
@@ -1784,3 +1861,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cd8d08bdb79
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:57:08.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-483b0a6e3126
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:57:08.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ff65f896f82

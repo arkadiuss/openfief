@@ -1973,3 +1973,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc35dbfb57b2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:03:26.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edfda21b6d7b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:03:26.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a35f5e99596
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:14:25.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a103446d9029
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:14:25.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfcff9f942e7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:15:38.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42bcb53610d8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:15:38.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d4f8c0c4aa6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:22:34.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f71fc9e0f525
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:22:34.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-755271494507
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getminturnover
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:37:55.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21246991c680
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getminturnover
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:37:55.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eddcd1c6ee7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-askfiefreapproval
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:43:55.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c73d2262b927
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-askfiefreapproval
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:43:55.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c178e7af1c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefused-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:59:15.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-626708942d55
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefused-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:59:15.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4c07309c3ef

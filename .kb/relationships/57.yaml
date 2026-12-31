@@ -1630,3 +1630,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9aff60df66f0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:59:46.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57c81d6d3ba3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:59:46.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b57d795f8aca
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-beginfiefrevocation
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:44:05.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8e06b11e33d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-beginfiefrevocation
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:44:05.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d4e0af9ca17
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-budgetledger-previewsale
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:53.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d365f7b0c19d
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-previewsale
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:53.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afb504f92bcd
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-previewsale
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:53.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b25180b0ada
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-books-booked
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:18:06.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf54a2407b64
