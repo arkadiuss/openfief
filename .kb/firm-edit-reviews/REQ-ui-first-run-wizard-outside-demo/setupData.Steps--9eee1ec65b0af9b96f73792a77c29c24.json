@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-first-run-wizard-outside-demo",
+  "sourceFile": "internal/views/ui/setup.go",
+  "symbol": "setupData.Steps",
+  "verdict": "keeps",
+  "note": "Read the diff. Only the label of the second step is shorter; the steps and their order are the same, and when the wizard shows isn't decided here.",
+  "statementHash": "sha256:f40aa2edec6f0ec3650e035fae76e272edd00f6a07d07372442fe4f53c762da1",
+  "codeHash": "sha256:8c42ad3d744325dacdafb56126c357a92edfabeb86b701e0bf263e00ac7ebb97",
+  "startLine": 29,
+  "endLine": 39,
+  "recordedAt": "2026-12-31T17:21:04.189Z"
+}

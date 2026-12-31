@@ -218,20 +218,37 @@
   <h2 id="add-account-title">Add an account</h2>
   <form method="post" action="/accounts">
     <input type="hidden" name="next" value="{{$d.Next}}">
+    {{if $d.InstancesUnknown}}
+    <div class="field"><label for="new-account-instance">Connector instance</label>
+      <select id="new-account-instance" name="instance" aria-describedby="new-account-instance-help"><option value="">None yet</option>{{range $d.Instances}}<option value="{{.}}">{{.}}</option>{{end}}</select>
+      <p class="help" id="new-account-instance-help">The installed plugin that brings this account's data in. The core can't read its cluster now, so only connectors it has seen are listed.</p></div>
+    {{else}}
+    <fieldset class="sources">
+      <legend>Where does its data come from?</legend>
+      {{range $d.Sources}}<label class="source"><input type="radio" name="source" value="{{.Value}}" required data-button="{{.Button}}"><span class="name">{{.Name}}</span><span class="muted mono">{{.Instance}}</span><span class="how">{{.How}}</span></label>
+      {{end}}<label class="source"><input type="radio" name="source" value="none" required data-button="Create account"><span class="name">Nothing yet</span><span></span><span class="how">Create the account now and connect it later. It stays empty until then.</span></label>
+    </fieldset>
+    {{end}}
     <div class="fields">
+      <div class="field source-institution"><label for="new-account-institution">Institution</label><input id="new-account-institution" name="institution" maxlength="64" autocomplete="off" aria-describedby="new-account-institution-help"><p class="help" id="new-account-institution-help">{{if $d.InstancesUnknown}}Its ID, such as <code>ibkr</code>, <code>xtb</code> or <code>treasury-bonds</code>. Leave it empty to take the broker account's.{{else}}Only for an account nothing feeds yet: the ID its connector uses, such as <code>ibkr</code>, <code>xtb</code> or <code>treasury-bonds</code>.{{end}}</p></div>
       <div class="field"><label for="new-account-name">Name</label><input id="new-account-name" name="name" required maxlength="100" autocomplete="off" aria-describedby="new-account-name-help"><p class="help" id="new-account-name-help">Its ID is made from the name and never changes.</p></div>
       <div class="field"><label for="new-account-sleeve">Sleeve</label>{{template "sleeve-select" (sleeveSelect "new-account-sleeve" $d.Sleeves "")}}</div>
-      {{template "terms-fields" (terms "new-account" $d.Wrappers nil $d.Terms)}}
-      <div class="field"><label for="new-account-instance">Connector instance</label>
-        <select id="new-account-instance" name="instance" aria-describedby="new-account-instance-help"><option value="">None yet</option>{{range $d.Instances}}<option value="{{.}}">{{.}}</option>{{end}}</select>
-        <p class="help" id="new-account-instance-help">The installed plugin that brings this account's data in.{{if $d.InstancesUnknown}} The core can't read its cluster now, so only connectors it has seen are listed.{{end}}</p></div>
+      {{template "wrapper-fields" (terms "new-account" $d.Wrappers nil $d.Terms)}}
       {{with $d.Unmapped}}<div class="field"><label for="new-account-broker">Broker account</label>
         <select id="new-account-broker" name="broker" aria-describedby="new-account-broker-help"><option value="">None</option>{{range .}}<option value="{{.GetConnectorInstance}}/{{.GetId}}">{{.GetId}} ({{.GetConnectorInstance}})</option>{{end}}</select>
         <p class="help" id="new-account-broker-help">An account your connector reported; picking one also picks its connector.</p></div>{{end}}
-      <div class="field"><label for="new-account-institution">Institution</label><input id="new-account-institution" name="institution" maxlength="64" autocomplete="off" aria-describedby="new-account-institution-help"><p class="help" id="new-account-institution-help">Its ID, such as <code>ibkr</code>, <code>xtb</code> or <code>treasury-bonds</code>. Leave it empty to take the broker account's.</p></div>
     </div>
-    <div class="actions"><button type="submit">Create account</button></div>
+    <details class="change"><summary>Fees and other details: optional now, changeable later</summary>
+    <div class="fields">{{template "fee-fields" (terms "new-account" $d.Wrappers nil $d.Terms)}}</div>
+    </details>
+    <div class="actions"><button type="submit" class="primary" data-source-button>Create account</button></div>
   </form>
+</section>
+<section class="card" aria-labelledby="no-institution-title">
+  <h2 id="no-institution-title">Don't see your institution?</h2>
+  <p class="muted">A connector plugin brings each institution's data in, and the list above shows the ones installed here. Installing one is done with the command-line tool; it appears here once it runs.</p>
+  <code class="cmd">openfief plugin install &lt;name&gt; --version &lt;version&gt;</code>
+  <p class="muted"><a href="https://openfief.dev/docs/guides/install/">See how to install one</a> in the install guide.</p>
 </section>
 {{end}}
 
@@ -267,7 +284,9 @@
 {{end}}
 
 {{/* An account's tax wrapper (D-76), its form (D-147), its earlier payments (D-149), sale fee rule (D-78) and mark of being opened on its seeding day (D-168). */}}
-{{define "terms-fields"}}
+{{define "terms-fields"}}{{template "wrapper-fields" .}}{{template "fee-fields" .}}{{end}}
+
+{{define "wrapper-fields"}}
 <div class="field"><label for="{{.Prefix}}-wrapper">Tax wrapper</label>
   <select id="{{.Prefix}}-wrapper" name="tax_wrapper">{{$cur := .Wrapper}}{{range $i, $w := .Wrappers}}<option value="{{$w}}"{{if or (eq $w $cur) (and (not $cur) (eq $i 0))}} selected{{end}}>{{wrapper $w}}</option>{{end}}</select></div>
 {{if .Forms}}<div class="field"><label for="{{.Prefix}}-form">OKI account form</label>
@@ -276,6 +295,9 @@
 {{if .EarlierPayments}}<div class="field"><label for="{{.Prefix}}-paid">Paid in before tracking</label>
   <div class="unit"><input id="{{.Prefix}}-paid" name="earlier_payments" value="{{.Paid}}" inputmode="decimal" size="12" autocomplete="off" aria-describedby="{{.Prefix}}-paid-help"><span>{{.PaidCurrency}}</span></div>
   <p class="help" id="{{.Prefix}}-paid-help">The total you paid into this IKE before OpenFief's record of it begins. An early return is taxed on what is withdrawn above what was paid in, so while the record starts from a starting balance, its liquidation value stays missing until you enter it. Empty keeps it.</p></div>{{end}}
+{{end}}
+
+{{define "fee-fields"}}
 <div class="field"><label for="{{.Prefix}}-fee-rate">Sale commission</label>
   <div class="unit"><input id="{{.Prefix}}-fee-rate" name="fee_rate" value="{{.Rate}}" inputmode="decimal" size="6" autocomplete="off" aria-describedby="{{.Prefix}}-fee-help"><span>%</span></div>
   <p class="help" id="{{.Prefix}}-fee-help">Of the value sold, for the liquidation value. On an account that OpenFief can't trade on, a fief's fees come from these three too, a buy's as well as a sale's, so set them before you approve a fief there: 0 if your broker charges nothing. Empty keeps them; a new account has none.</p></div>

@@ -343,7 +343,7 @@ func TestAccountForms(t *testing.T) {
 	}
 	rec := h.serve(t, withSession(form("/accounts", "name=Other&sleeve=core&broker=ibkr-main/U0000002&next=/setup?step%3Daccounts"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "mapped to another account", "Accounts and connectors")
+	wantBody(t, rec, "mapped to another account", `aria-current="step">Accounts</a>`)
 	rec = h.serve(t, withSession(form("/accounts", "name=X&sleeve=core"), readSession))
 	wantStatus(t, rec, http.StatusForbidden)
 }

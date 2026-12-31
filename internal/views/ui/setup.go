@@ -29,7 +29,7 @@ type setupData struct {
 func (d *setupData) Steps() []setupStep {
 	steps := []setupStep{
 		{Key: stepSleeves, Label: "Sleeves"},
-		{Key: stepAccounts, Label: "Accounts and connectors"},
+		{Key: stepAccounts, Label: "Accounts"},
 		{Key: stepDone, Label: "Done"},
 	}
 	for i := range steps {

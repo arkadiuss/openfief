@@ -8,7 +8,7 @@
 {{template "sleeve-forms" .Sleeves}}
 <div class="actions"><a class="button primary" href="/setup?step=accounts">Continue to accounts</a></div>
 {{else if eq .Step "accounts"}}
-<p class="lede">Create an account for each account you hold at an institution, and connect it to the connector plugin that feeds it. A broker connector lists the accounts it found, so you pick them instead of typing account numbers.</p>
+<p class="lede">Create an account for each account you hold at an institution. Start with where its data comes from: that decides what you do next. A broker connector lists the accounts it found, so you pick them instead of typing account numbers.</p>
 {{template "account-forms" .Accounts}}
 <div class="actions"><a class="button primary" href="/setup?step=done">Finish setup</a><a class="button" href="/setup?step=sleeves">Back to sleeves</a></div>
 {{else}}

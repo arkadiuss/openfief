@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12b44403d08b
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-accountsources
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:16:30.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e4437fafa0c
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-accountsources
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:16:30.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-231909513517

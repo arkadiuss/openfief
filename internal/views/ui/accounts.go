@@ -35,6 +35,9 @@ type accountsData struct {
 	Accounts  []accountEntry
 	Sleeves   []*viewsv1.Sleeve
 	Instances []string
+	// Sources are where a new account's data can come from (D-314), empty when
+	// no connector that feeds accounts is installed.
+	Sources []accountSource
 	// InstancesUnknown says the core can't read its cluster, so the
 	// instances offered are only those it has seen.
 	InstancesUnknown bool
@@ -107,34 +110,35 @@ func (s *server) loadAccounts(r *http.Request, sess session, next string) (*acco
 		}
 		data.Accounts = append(data.Accounts, e)
 	}
-	data.Instances, data.InstancesUnknown = s.connectorInstances(r, sess, bindings.Msg.GetBindings(), data.Brokers)
+	s.connectorInstances(r, sess, data, bindings.Msg.GetBindings())
 	return data, nil
 }
 
-// connectorInstances returns the installed connector instances, in name
-// order, to bind accounts to. When the core can't read its cluster it
-// returns those the core has seen, bound or reporting broker accounts, and
-// true.
-func (s *server) connectorInstances(r *http.Request, sess session, bindings []*viewsv1.ConnectorBinding, brokers []*ingestv1.BrokerAccount) ([]string, bool) {
+// connectorInstances adds to data the installed connector instances, in name
+// order, to bind accounts to, and the sources a new account can have. When the
+// core can't read its cluster these are the instances the core has seen, bound
+// or reporting broker accounts, and no source.
+func (s *server) connectorInstances(r *http.Request, sess session, data *accountsData, bindings []*viewsv1.ConnectorBinding) {
 	var out []string
 	plugins, err := s.read.ListPlugins(r.Context(), bearer(&viewsv1.ListPluginsRequest{}, sess))
 	if err == nil {
 		for _, p := range plugins.Msg.GetPlugins() {
-			if slices.Contains(p.GetCapabilities(), connectorCapability) || slices.Contains(p.GetRequestedCapabilities(), connectorCapability) {
+			if isConnector(p) {
 				out = append(out, p.GetInstance())
 			}
 		}
 		slices.Sort(out)
-		return out, false
+		data.Instances, data.Sources = out, accountSources(plugins.Msg.GetPlugins())
+		return
 	}
 	for _, b := range bindings {
 		out = append(out, b.GetConnectorInstance())
 	}
-	for _, b := range brokers {
+	for _, b := range data.Brokers {
 		out = append(out, b.GetConnectorInstance())
 	}
 	slices.Sort(out)
-	return slices.Compact(out), true
+	data.Instances, data.InstancesUnknown = slices.Compact(out), true
 }
 
 // accountsPage shows the accounts, the connector instances bound to each
@@ -203,7 +207,9 @@ func brokerChoice(v string) brokerPick {
 // (D-147), sale fee rule (D-78), its mark of being opened on its seeding
 // day (D-168), and the connector instance that feeds it, or a broker
 // account that instance reported, picked from a list so the owner never
-// types an account number (D-72).
+// types an account number (D-72). The choice of where its data comes from sets
+// the instance and the institution, and the owner then goes to the first entry
+// that data needs (D-314).
 func (s *server) createAccount(w http.ResponseWriter, r *http.Request, sess session) {
 	instance := r.PostFormValue("instance")
 	broker := ""
@@ -211,13 +217,20 @@ func (s *server) createAccount(w http.ResponseWriter, r *http.Request, sess sess
 		pick := brokerChoice(choice)
 		instance, broker = pick.Instance, pick.ID
 	}
-	_, err := s.accounts.CreateAccount(r.Context(), connect.NewRequest(&ingestv1.CreateAccountRequest{
+	req := &ingestv1.CreateAccountRequest{
 		Origin: sess.Origin, SessionToken: sess.Token, Name: strings.TrimSpace(r.PostFormValue("name")),
 		Institution: strings.TrimSpace(r.PostFormValue("institution")), Sleeve: r.PostFormValue("sleeve"),
 		ConnectorInstance: instance, BrokerAccount: broker,
 		TaxWrapper: r.PostFormValue("tax_wrapper"), FeeRule: postedFeeRule(r), AccountForm: r.PostFormValue("account_form"),
 		OpenedOnSeedingDay: r.PostFormValue("opened_on_seeding_day") != "",
-	}))
+	}
+	chosenSource(r, req)
+	got, err := s.accounts.CreateAccount(r.Context(), connect.NewRequest(req))
+	if err == nil && r.PostFormValue("source") != "" {
+		next := returnTo(r.PostFormValue("next"), accountsPath)
+		http.Redirect(w, r, firstStep(got.Msg.GetAccount().GetId(), req.GetInstitution(), next), http.StatusSeeOther)
+		return
+	}
 	s.accountEntryDone(w, r, sess, "CreateAccount", err)
 }
 

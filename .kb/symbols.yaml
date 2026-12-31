@@ -418454,3 +418454,139 @@ symbols:
         target: TEST-ui-empty-account
       - type: implements
         target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-accountsource-test-testaccountsources
+    title: TestAccountSources
+    status: active
+    sourceFile: internal/views/ui/accountsource_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:15:09.225Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-test-choice
+    title: choice
+    status: active
+    sourceFile: internal/views/ui/accountsource_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:15:21.432Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-test-testaddaccountstartsfromitssource
+    title: TestAddAccountStartsFromItsSource
+    status: active
+    sourceFile: internal/views/ui/accountsource_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:15:33.015Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-accountsource
+    title: accountSource
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:15:47.566Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-knownsource
+    title: knownSource
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:15:59.119Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-knownsources
+    title: knownSources
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:16:10.477Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-accountsources
+    title: accountSources
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:16:22.443Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-isconnector
+    title: isConnector
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:16:33.987Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-chosensource
+    title: chosenSource
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:16:47.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source
+  - id: SYM-m1-views-ui-accountsource-firststep
+    title: firstStep
+    status: active
+    sourceFile: internal/views/ui/accountsource.go
+    origin:
+      kind: agent
+      ref: Author decisions D-314 and D-317 in section 4 of docs/DESIGN.md, docs/dev/guidance.md and the coordinator session's brief on lot entry, 2026-12-31
+      recorded_at: 2026-12-31T17:17:02.243Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-account-source
+      - type: implements
+        target: REQ-ui-account-source

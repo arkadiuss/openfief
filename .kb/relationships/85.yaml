@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc3637a5044c
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-chosensource
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:16:57.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c43662b52f19
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-chosensource
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:16:57.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed2448b021f1

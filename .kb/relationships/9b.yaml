@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7947641b6e1
+  - type: executable_for
+    from: SYM-m1-views-ui-accountsource-test-testaccountsources
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:16.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56dc42c549ad

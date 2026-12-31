@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7841172becc
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-isconnector
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:16:43.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3bf6525daff
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-isconnector
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:16:43.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f3918a1cc55

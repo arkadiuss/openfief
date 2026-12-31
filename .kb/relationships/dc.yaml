@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b3aa7ac281
+  - type: verified_by
+    from: SCEN-ui-account-source
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:06:00.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80d4a07a8e35

@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66b3591ef653
+  - type: specified_by
+    from: REQ-ui-account-source
+    to: SCEN-ui-account-source
+    created_at: 2026-12-31T17:06:02.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe2639d10a1c
+  - type: constrains
+    from: REQ-ui-account-source
+    to: FACT-SUBJECT-UI-ACCOUNT-SOURCE
+    created_at: 2026-12-31T17:06:02.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-884adf784857

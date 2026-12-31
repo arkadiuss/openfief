@@ -1,0 +1,122 @@
+package ui
+
+import (
+	"cmp"
+	"net/http"
+	"net/url"
+	"slices"
+	"strings"
+
+	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
+)
+
+// noSource is the posted choice of an account that nothing feeds yet.
+const noSource = "none"
+
+// createAccountWords is the button that creates an account with no step after it.
+const createAccountWords = "Create account"
+
+// accountSource is a choice of where a new account's data comes from (D-314):
+// an installed connector and an institution it books for.
+type accountSource struct {
+	// Value is what the form posts: "instance/institution".
+	Value, Instance string
+	// Name is the institution's, and How a sentence on how its data arrives.
+	Name, How string
+	// Button names the step that follows creating the account.
+	Button string
+}
+
+// knownSource is what the pages say of an institution's data, by its ID, until
+// connectors declare it themselves.
+type knownSource struct {
+	Name, How, Way, Button string
+}
+
+// knownSources are the institutions the first-party connectors book for.
+func knownSources() map[string]knownSource {
+	return map[string]knownSource{
+		bondInstitution: {
+			Name: "Polish treasury bonds", Way: feedLots, Button: "Create account and add its lots",
+			How: "You paste your bonds from the bond service or enter them by hand. OpenFief values them.",
+		},
+		"xtb": {
+			Name: "XTB", Way: feedFiles, Button: "Create account and upload a statement",
+			How: "You upload statement files you export from xStation.",
+		},
+		syncedInstitution: {
+			Name: "Interactive Brokers", Way: feedSync, Button: createAccountWords,
+			How: "It syncs by itself. You can also upload a Flex statement.",
+		},
+	}
+}
+
+// accountSources returns a choice for each institution that a connector of
+// plugins books for, in the order of their names. A connector that brings
+// market data feeds no account.
+func accountSources(plugins []*viewsv1.Plugin) []accountSource {
+	known := knownSources()
+	var out []accountSource
+	for _, p := range plugins {
+		if !isConnector(p) || p.GetMarketData() || p.GetRequestedMarketData() {
+			continue
+		}
+		for _, id := range p.GetApprovedInstitutions() {
+			if id == exchangeRateInstitution {
+				continue
+			}
+			k := known[id]
+			out = append(out, accountSource{
+				Value: p.GetInstance() + "/" + id, Instance: p.GetInstance(), Name: cmp.Or(k.Name, id),
+				How: cmp.Or(k.How, "This connector brings its data in."), Button: cmp.Or(k.Button, createAccountWords),
+			})
+		}
+	}
+	slices.SortStableFunc(out, func(a, b accountSource) int {
+		return cmp.Or(strings.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)), strings.Compare(a.Instance, b.Instance))
+	})
+	return out
+}
+
+// exchangeRateInstitution is what the exchange rate connector books for, which
+// no account is at.
+const exchangeRateInstitution = "nbp"
+
+// isConnector reports whether p is a connector, or asks to be one.
+func isConnector(p *viewsv1.Plugin) bool {
+	return slices.Contains(p.GetCapabilities(), connectorCapability) || slices.Contains(p.GetRequestedCapabilities(), connectorCapability)
+}
+
+// chosenSource fills req's connector instance and institution from the posted
+// choice of a source. A picked broker account, which names both itself, wins
+// over it, and so does a form without the choice.
+func chosenSource(r *http.Request, req *ingestv1.CreateAccountRequest) {
+	source := r.PostFormValue("source")
+	if source == "" {
+		return
+	}
+	if req.GetBrokerAccount() != "" {
+		req.Institution = ""
+		return
+	}
+	if source == noSource {
+		req.ConnectorInstance = ""
+		return
+	}
+	req.ConnectorInstance, req.Institution, _ = strings.Cut(source, "/")
+}
+
+// firstStep is where the owner goes once the account id was created at
+// institution from a posted source: to the entry its data needs, or to next when
+// nothing is entered by hand.
+func firstStep(id, institution, next string) string {
+	at := "/accounts/" + url.PathEscape(id)
+	switch knownSources()[institution].Way {
+	case feedLots:
+		return at + "?" + url.Values{tabParam: {tabLots}}.Encode() + "#bond-lot-title"
+	case feedFiles:
+		return at + "#upload"
+	}
+	return next
+}
