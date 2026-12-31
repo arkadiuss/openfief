@@ -34,6 +34,18 @@ func historyComplete(ctx context.Context, pool *pgxpool.Pool) (bool, error) {
 	return complete, nil
 }
 
+// untilComplete returns what says that a job waits: while complete says no. A nil complete never
+// has one wait.
+func untilComplete(complete func(ctx context.Context) (bool, error)) func(ctx context.Context) (bool, error) {
+	if complete == nil {
+		return nil
+	}
+	return func(ctx context.Context) (bool, error) {
+		done, err := complete(ctx)
+		return !done && err == nil, err
+	}
+}
+
 // whileComplete calls run while complete says yes, looking every so often, until ctx ends. Once
 // it says no, run's context ends, and run is called again when it says yes. While complete fails,
 // what it said last stands. A nil complete always says yes.

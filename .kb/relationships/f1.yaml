@@ -1924,3 +1924,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af344e73e39d
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefattention-test-comparedmeanwhile-lastcompared
+    to: TEST-core-fief-attention
+    created_at: 2026-12-31T16:46:41.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d194f266b8a0

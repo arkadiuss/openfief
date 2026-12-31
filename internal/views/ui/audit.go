@@ -292,8 +292,9 @@ func (n *auditNames) ref(r *identityv1.AuditRef) string {
 	id := r.GetId()
 	switch r.GetKind() {
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_PERSON, identityv1.AuditRefKind_AUDIT_REF_KIND_SCRIPT_TOKEN,
-		identityv1.AuditRefKind_AUDIT_REF_KIND_VIEW_PLUGIN, identityv1.AuditRefKind_AUDIT_REF_KIND_ACCOUNT,
-		identityv1.AuditRefKind_AUDIT_REF_KIND_SLEEVE, identityv1.AuditRefKind_AUDIT_REF_KIND_HOUSEHOLD:
+		identityv1.AuditRefKind_AUDIT_REF_KIND_VIEW_PLUGIN, identityv1.AuditRefKind_AUDIT_REF_KIND_DEMO_SESSIONS,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_ACCOUNT, identityv1.AuditRefKind_AUDIT_REF_KIND_SLEEVE,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_HOUSEHOLD:
 		return n.holderOrTarget(r)
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_ENROLLMENT_CODE:
 		if name, ok := n.invites[id]; ok {
@@ -415,6 +416,8 @@ func (n *auditNames) holderOrTarget(r *identityv1.AuditRef) string {
 		return named(n.tokens, "Script token", id, "not listed")
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_VIEW_PLUGIN:
 		return "View plugin " + id
+	case identityv1.AuditRefKind_AUDIT_REF_KIND_DEMO_SESSIONS:
+		return "Visitors of this demo"
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_ACCOUNT:
 		return named(n.accounts, "Account", id, "removed")
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_SLEEVE:

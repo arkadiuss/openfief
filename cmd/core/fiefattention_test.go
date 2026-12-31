@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -263,6 +264,54 @@ func TestACoreThatStartsTellsOfNoLateComparison(t *testing.T) {
 	f.conn.Reconnect()
 	noErr(t, "a round", next.gateway.Run(t.Context()))
 	n.wantOpen(t)
+}
+
+// comparedMeanwhile are the records of the trading, with what happens once the comparisons are read.
+type comparedMeanwhile struct {
+	executionapp.NeedsOwner
+
+	then func()
+}
+
+func (c comparedMeanwhile) LastCompared(ctx context.Context, accounts []ledger.AccountID) ([]executionapp.Compared, error) {
+	found, err := c.NeedsOwner.LastCompared(ctx, accounts)
+	c.then()
+	return found, err //nolint:wrapcheck // as the records themselves
+}
+
+// TestAComparisonUnderWayIsNotLate starts a core after a time in which none ran, and has the check
+// come while the first comparison is stored, and the comparison be made while the check runs: the
+// owner is told of neither, since the account is compared.
+func TestAComparisonUnderWayIsNotLate(t *testing.T) {
+	t.Parallel()
+	f := newTold(t)
+	f.holds(t)
+	f.clock.pass(2 * f.params.Stale)
+	core := func(g *executionapp.Gateway, then func()) *fiefAttention {
+		return &fiefAttention{
+			fiefs: f.store, orders: comparedMeanwhile{NeedsOwner: executionpg.New(joined(f.pool)), then: then}, gateway: g, books: heldAccounts{gatewayAccount},
+			trading: tradingConnections{{account: gatewayAccount}}, stale: freshFor, now: f.clock.now,
+		}
+	}
+	notLate := func(when string, late []attentionapp.LateComparison, err error) {
+		if len(late) > 0 || err != nil && !errors.Is(err, attentionapp.ErrUndecided) {
+			t.Errorf("%s: %v, %v; want none that is late", when, late, err)
+		}
+	}
+	first, checked := f.newReplica(t), false
+	first.gatewayStore.before = map[string]func(){"Compared": func() {
+		late, err := core(first.gateway, func() {}).LateComparisons(t.Context())
+		notLate("while the comparison is stored", late, err)
+		checked = true
+	}}
+	second := f.newReplica(t)
+	late, err := core(second.gateway, func() { noErr(t, "a round", second.gateway.Run(t.Context())) }).LateComparisons(t.Context())
+	notLate("compared while the check runs", late, err)
+	f.clock.pass(2 * f.params.Stale)
+	noErr(t, "a round", first.gateway.Run(t.Context()))
+	if !checked {
+		t.Error("no check came while the comparison was stored")
+	}
 }
 
 // TestAnAccountTheLedgerLacksIsNoBrokerThatIsAway has a trading connection to an account that

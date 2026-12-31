@@ -1966,6 +1966,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cbe0a3c3519
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-testagenttradesuntilitiskilled
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:40:10.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5b891c1b8a3
   - type: verified_by
     from: SCEN-demo-agent-layer-off
     to: TEST-demo-agent-layer
@@ -2001,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3436466c6dda
+  - type: executable_for
+    from: SYM-m1-cmd-core-servedpast-test-toldoftheswitch-permissionsenforced
+    to: TEST-core-demo-past-served
+    created_at: 2026-12-31T15:29:05.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14cb6d908b47

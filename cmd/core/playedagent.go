@@ -75,7 +75,11 @@ func newPlayedAgent(t *trading, install playedInstall, log *slog.Logger) *played
 		func(next connect.UnaryFunc) connect.UnaryFunc {
 			return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
 				req.Header().Set("Authorization", "Bearer "+string(install.Agent))
-				return next(ctx, req)
+				answer, err := next(ctx, req)
+				if why, refused := openfief.CallRefusal(err); refused {
+					return nil, fmt.Errorf("%w (%s)", err, why)
+				}
+				return answer, err
 			}
 		})))
 	return &playedAgent{core: core, install: install, log: log}

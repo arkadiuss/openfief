@@ -52,9 +52,17 @@ func (y *playedYear) act(ctx context.Context, s *demo.HistoryStep) error {
 	return fmt.Errorf("%w: no act %s", demo.ErrHistory, s.Act)
 }
 
-// narrows gives the fief a drawdown limit of so many percent, which needs no approval.
+// narrows gives the fief a drawdown limit of so many percent, which needs no approval: the owner
+// does it in their session, over the settings the fief has.
 func (y *playedYear) narrows(ctx context.Context, percent int64) error {
-	if _, _, err := y.ledger.ChangeSettings(ctx, y.fief, &fiefs.Settings{Gains: fiefs.GainsSweep, DrawdownLimit: kernel.NewDecimal(percent, 0)}, ""); err != nil {
+	r, err := y.store.Read(ctx, y.fief)
+	if err != nil {
+		return fmt.Errorf("the fief's settings: %w", err)
+	}
+	was := r.Fief.Settings()
+	to := was
+	to.DrawdownLimit = kernel.NewDecimal(percent, 0)
+	if _, _, err := y.ledger.TightenSettings(ctx, y.fief, &was, &to, fiefsapp.OwnerSessionID(y.owner.id)); err != nil {
 		return fmt.Errorf("changing the fief's settings: %w", err)
 	}
 	return nil

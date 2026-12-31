@@ -5,9 +5,9 @@ sourceFile: cmd/core/demohistory_test.go
 verification_scope: integration
 origin:
   kind: agent
-  ref: Author decision D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's history, 2026-12-30
-  recorded_at: '2026-12-30T12:59:01.000Z'
+  ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+  recorded_at: '2026-12-31T15:25:19.000Z'
 id: TEST-core-demo-past
 type: test
 ---
-The marker before the demo is loaded, as the loader writes it and with a past that is played; the loops while the past is open, complete, unknown and loaded again; and the simulated broker, the stores, a kill and its step included, and the price band's market data by the clock of a past and by the database's. An agent whose fief became active and a wake recorded meanwhile, before and after the past is complete.
+The marker before the demo is loaded, as the loader writes it and with a past that is played; the loops while the past is open, complete, unknown and loaded again; and the simulated broker, the stores, a kill and its step included, and the price band's market data by the clock of a past and by the database's. The jobs of the trading that come up over River while the past is played, on a fief with no wake, with one recorded and with one that runs and is long overdue, and once the past is complete; and a queue that waits, one that doesn't and one that can't tell.

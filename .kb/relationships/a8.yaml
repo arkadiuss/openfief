@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d51754e32114
+  - type: implements
+    from: SYM-m1-cmd-core-attention-attention-waitingwhile
+    to: REQ-core-demo-past-awaited
+    created_at: 2026-12-31T15:58:16.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffc90d77ead2
+  - type: covered_by
+    from: SYM-m1-cmd-core-attention-attention-waitingwhile
+    to: TEST-core-demo-past-served
+    created_at: 2026-12-31T15:58:16.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0a67ca465ec

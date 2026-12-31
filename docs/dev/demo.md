@@ -225,6 +225,7 @@ The prices of the year depend on the day the demo is loaded, so when the limit i
 - It makes the trading that `serve` makes, with the clock of the past ([demohistory.go](../../cmd/core/demohistory.go)), and on each trading day has every loop of it run once at 10:00, again after the owner's part, and at 00:10, when the agent wakes for the close. The agent is the scripted one's own script, called through the same contract, in the run's process.
 - It never gets ahead of the real clock, so what the core writes afterwards comes later than all of it. A demo loaded before 10:00 has no trades of that day yet, and one loaded before 00:10 none of the wake after the day before: the serving core goes on from there.
 - The owner is real to the core. The run enrolls a passkey through an enrollment link, signs in with it on each day, and signs every approval and the kill. At the end the owner resolves the notice of that passkey, and the run removes the passkey, ends its sessions and notes `history_complete` in the demo marker in one transaction, with the audit entry. The private key is never stored. The core itself never removes an owner's last passkey.
+- It gives the demo's visitors the thesis grant for the agents' account, as the owner and with its audit entry, so they read the fief's thesis and its agent's reviews beside its numbers (D-297, [Identity](../concepts/identity.md)). No page takes that grant back yet. Once a demo has it, rolling the demo back to an older core means loading the demo again: the older core knows no such holder.
 - The Inbox's checks run each evening, so its items have the days they happened on. None is left for the owner.
 - It turns models and agents on in Settings, as the fief goes on trading in the demo. While `modelrouter.Feature.Built` is false for agents, Settings refuses that, so the run stores the agents' toggle itself, with its audit entry.
 - It takes the lock of the demo's loaders, refuses a database without the demo marker, migrates it to its own version before it plays anything, and does nothing when the history is complete. It never goes on from a run that broke off: it says so, and the demo has to be loaded again.
@@ -236,7 +237,22 @@ The prices of the year depend on the day the demo is loaded, so when the limit i
 | `--scripted-agent-digests` | none | The digests of the scripted agent's images, as the core has them (D-256). |
 | `--wait` | `10m` | How long to wait for the agent's plugin to run. |
 
-A year takes about a minute on PostgreSQL. When it stops, its message names the day, the trading day and the cause. `task test:pg` plays two years ([playedyear_test.go](../../cmd/core/playedyear_test.go)): one that reaches the drawdown limit after one narrowing and one after three. It compares the fief's value at each day's end with the sketch's, and checks that no passkey, session or open item is left and that the audit log's chain verifies.
+A year takes about a minute on PostgreSQL. When it stops, its message names the day, the trading day and the cause. A call the core refused is named with the contract's reason, such as `CALL_REFUSAL_REASON_WAKE_OVER`. `task test:pg` plays two years ([playedyear_test.go](../../cmd/core/playedyear_test.go)): one that reaches the drawdown limit after one narrowing and one after three. It compares the fief's value at each day's end with the sketch's, and checks that no passkey, session or open item is left and that the audit log's chain verifies.
+
+### The core while the history is played
+
+The core serves the demo from the same database while the run plays it, by today's clock. To that clock every wake and every approval of the history is overdue, so the core leaves them alone until the marker says that the history is complete. It looks every 5 seconds and goes on by itself then.
+
+| Part of the core | While the history is played |
+|---|---|
+| The trading's loops: the order gateway, the drawdown limits, the waiting intents, activation, the hand-over of what revoked fiefs hold | Don't run ([demohistory.go](../../cmd/core/demohistory.go)). |
+| The River jobs that look at the fiefs, run and stop wakes and forget old ones | End at once and do nothing (`Job.Waits` in [worker.go](../../internal/valuation/postgres/worker.go)). So do those the run itself asks for: it does their work itself. |
+| The River job that ends expired approvals | The same. |
+| The hourly import of the simulated broker's fills | Imports nothing. The run imports them at its end. |
+| The Inbox's checks | Don't run. The run has its own, by the time it plays. |
+| The audit log's writer, the placing of new fiefs in SpiceDB, revaluations and the day's prices | Run as always: none judges a fief, a wake or an approval by the time. |
+
+`TestAServingCoreLeavesThePastAlone` plays a year next to such a core, whose jobs come up all the time, and has it take the trading on afterwards ([servedpast_test.go](../../cmd/core/servedpast_test.go)).
 
 **The loader.** `demo-seed` reads the database URL from `OPENFIEF_DEMO_DSN` and loads the dataset through the paths real data takes. It exits once every account is valued through today.
 
@@ -259,7 +275,7 @@ Before it writes anything, the loader checks the database. It refuses a database
 
 **When to raise the version.** Raise `demo.Version` when a load or the agent's history gives other data than before. Two tests fail when that happens and the version is the same: `TestTheVersionNamesTheDataset` compares a digest of the dataset and the owner's steps, and `TestTheVersionNamesTheAgentsYear` one of the agent's trades and the fief's value each day. Neither sees a change of the loader alone, such as a posting it stores differently, so raise it by hand then.
 
-**With `--history`** the marker says that the agent's history isn't complete yet (`history_complete` is false), and the demo's trading waits until the run above has played it. A load with that flag empties a demo whose history isn't complete and starts over, since a history that broke off can't be continued. Without the flag the marker says nothing of a history, and nothing waits. The Job doesn't pass it yet, since no Job runs that program.
+**With `--history`** the marker says that the agent's history isn't complete yet (`history_complete` is false), and the demo's core does nothing about agents until the run above has played it ([below](#the-core-while-the-history-is-played)). A load with that flag empties a demo whose history isn't complete and starts over, since a history that broke off can't be continued. Without the flag the marker says nothing of a history, and nothing waits. The Job doesn't pass it yet, since no Job runs that program.
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -315,7 +331,7 @@ The core of a demo adds the prices of new trading days itself, so the demo has a
 
 ### The agent's layer
 
-`deploy/demo/history` is a kustomize Component with everything the demo needs for its agent. **It is off**: `deploy/demo/openfief` doesn't list it, so a deploy applies none of it, and the demo has no agent, no simulated broker and no history. [deploy/demo/openfief-with-history](../../deploy/demo/openfief-with-history/kustomization.yaml) is the demo with it on. Nothing deploys that directory; it exists so that `task demo:validate` can build it.
+`deploy/demo/history` is a kustomize Component with everything the demo needs for its agent. **It is off**: `deploy/demo/openfief` doesn't list it, so a deploy applies none of it, and the demo has no agent, no simulated broker and no history. [deploy/demo/openfief-with-history](../../deploy/demo/openfief-with-history/kustomization.yaml) is the demo with it on. Nothing deploys that directory: `task demo:validate` builds it, and the [end-to-end suite](testing.md) installs it on its own clusters, so the agent runs there before it runs on the demo.
 
 | Part | What it is |
 |---|---|
@@ -326,7 +342,7 @@ The core of a demo adds the prices of new trading days itself, so the demo has a
 
 - **Limits.** The second step may use 256 MiB: played from the real binaries against a local PostgreSQL, a year took 90 MiB at most, 25 seconds of CPU and about a minute. The loader keeps its 512 MiB; it took 65. The Job may take an hour instead of 30 minutes, so a second try fits. A new try loads the demo again and plays from the start.
 - **One digest.** The agent's image is pinned once, in `images:`. A kustomize replacement copies its digest from the Plugin into the environment of the core and of the Job, where their arguments read it.
-- **To switch it on**, move the three blocks that `openfief-with-history/kustomization.yaml` names into `deploy/demo/openfief/kustomization.yaml`, and delete that directory. `task demo:validate` then checks the live demo itself, also that every image of ours in it is one that the deploy pins. Two things have to be on `main` before: a loader that knows `--history`, without which the Job fails, and agents released in the core. The images workflow already builds `agent-scripted`; its package has to be public, as [for the others](#deploys).
+- **To switch it on**, move the three blocks that `openfief-with-history/kustomization.yaml` names into `deploy/demo/openfief/kustomization.yaml`, and delete that directory; `test/e2e/overlays/openfief` then builds on `deploy/demo/openfief` again. `task demo:validate` then checks the live demo itself, also that every image of ours in it is one that the deploy pins. Two things have to be on `main` before: a loader that knows `--history`, without which the Job fails, and agents released in the core. The images workflow already builds `agent-scripted`; its package has to be public, as [for the others](#deploys).
 - **If the history stops**, the demo keeps its data and its agent stays paused. The reason, and what to do, is in the log: `k -n openfief logs job/demo-seed -c demo-history`.
 
 ## Market prices on the demo

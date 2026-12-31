@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Keeps: viewers, tokens and view plugins still get their grants from the same table, reconciled and ended as before; beside that SpiceDB is now kept in step with the fiefs. The author allowed checked reviews on 2026-12-24.",
+  "note": "Read the merged function. Viewers, script tokens and view plugins still get their grants from the same table, reconciled and ended as before; only the grants of theses also ask whether the database is marked as a demo, for the visitors of one.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:2d43da0a179557eb0d05755aac02e50f27cacc01130ae9e1e4007a99d144e2cc",
-  "startLine": 324,
-  "endLine": 357,
-  "recordedAt": "2026-12-26T04:54:11.766Z"
+  "codeHash": "sha256:639f4bad6c84195956cd7e36ab23fff2022702b0be65f97c84039b77898236c5",
+  "startLine": 326,
+  "endLine": 359,
+  "recordedAt": "2026-12-31T17:50:21.366Z"
 }

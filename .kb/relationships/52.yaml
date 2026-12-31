@@ -1910,3 +1910,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ff9bd62aa41
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-checkendedwaketakesnoorder
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T14:35:35.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6f0ceb36b7a

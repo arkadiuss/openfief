@@ -1777,3 +1777,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-984cf95d7218
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-markettrades
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:41:25.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc933b4462c1

@@ -1868,3 +1868,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74ec5e155dfc
+  - type: executable_for
+    from: SYM-m1-cmd-core-servedpast-test-servesdemo
+    to: TEST-core-demo-past-served
+    created_at: 2026-12-31T15:28:05.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d659e9d5b3e8

@@ -58,12 +58,11 @@ func (t ThesisSyncer) UnprojectGrants(ctx context.Context, grants []identity.Gra
 	return nil
 }
 
-// ReconcileThesisGrants makes SpiceDB hold exactly the thesis grants load returns
-// and, with demo, the one that gives a demo's sessions every thesis: nobody has a thesis
-// without a grant, so demo is only for a grant the owner gave them. It needs the model in place,
+// ReconcileThesisGrants makes SpiceDB hold exactly the thesis grants load returns:
+// nobody has a thesis without one, a demo's sessions neither. It needs the model in place,
 // which Reconcile writes, so it runs after that; load runs under the Syncer's
 // lock, as Reconcile's does.
-func (s *Syncer) ReconcileThesisGrants(ctx context.Context, demo bool, load func(context.Context) ([]identity.Grant, error)) error {
+func (s *Syncer) ReconcileThesisGrants(ctx context.Context, load func(context.Context) ([]identity.Grant, error)) error {
 	if err := s.lock(ctx); err != nil {
 		return fmt.Errorf("reconciling the thesis grants in SpiceDB: %w", err)
 	}
@@ -73,11 +72,7 @@ func (s *Syncer) ReconcileThesisGrants(ctx context.Context, demo bool, load func
 		if err != nil {
 			return nil, fmt.Errorf("loading them: %w", err)
 		}
-		want, err := thesisTuples(grants)
-		if err != nil || !demo {
-			return want, err
-		}
-		return append(want, Tuple{Resource: ref(typeHousehold, householdID), Relation: relThesisReader, Subject: ref(typeDemoSession, wildcardID)}), nil
+		return thesisTuples(grants)
 	}, []*v1.RelationshipFilter{
 		{ResourceType: typeAccount, OptionalRelation: relThesisViewer},
 		{ResourceType: typeSleeve, OptionalRelation: relThesisViewer},

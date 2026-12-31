@@ -519,8 +519,9 @@ func (k *kube) dumpEvents(ctx context.Context, logf func(string, ...any)) {
 // run when it restarted.
 func (k *kube) dumpLogs(ctx context.Context, logf func(string, ...any), p *corev1.Pod) {
 	tail := int64(logTail)
-	for i := range p.Status.ContainerStatuses {
-		cs := &p.Status.ContainerStatuses[i]
+	statuses := slices.Concat(p.Status.InitContainerStatuses, p.Status.ContainerStatuses)
+	for i := range statuses {
+		cs := &statuses[i]
 		for _, previous := range []bool{false, true} {
 			if previous && cs.RestartCount == 0 {
 				continue

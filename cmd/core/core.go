@@ -84,7 +84,7 @@ func newTokens(pool *pgxpool.Pool, authz *authzConfig, wait time.Duration, now f
 	if closer == nil {
 		closer = nothingToClose{}
 	}
-	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, householdOnly{}, az, now))
+	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, demoMarker{pool: pool}, householdOnly{}, az, now))
 	return tokenAdmin{
 		store: store, tokens: tokens, grants: grants,
 		ping: az.ping, wait: wait, pollEvery: spicedbPollEvery,
@@ -263,7 +263,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, &acc, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return withFiefsOwner(&core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps, agentTrading, acc.fiefs.installs()), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, pool, cfg, auth, askCallers, now, log)
+	return withFiefsOwner(&core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps, agentTrading, acc.fiefs.installs()), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn.waitingWhile(untilComplete(demoHistory(pool, &cfg.Auth))), authz: acc.closer, access: acc, trading: agentTrading}, pool, cfg, auth, askCallers, now, log)
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the
@@ -337,7 +337,7 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if installed != nil {
 		dir.plugins = installed
 	}
-	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, dir, az, now)
+	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, demoMarker{pool: pool}, dir, az, now)
 	grants.WithTheses(theses)
 	placements := portfoliopg.New(joined(pool))
 	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}), portfolioapp.WithPlacementObserver(grantCleanup{theses}))

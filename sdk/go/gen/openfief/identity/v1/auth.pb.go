@@ -905,6 +905,9 @@ const (
 	AuditRefKind_AUDIT_REF_KIND_ORDER AuditRefKind = 55
 	// A wake of a fief's agent, by its number.
 	AuditRefKind_AUDIT_REF_KIND_WAKE AuditRefKind = 56
+	// The visitors of a demo, all of them together: the holder of a thesis
+	// grant. Its id is always "*".
+	AuditRefKind_AUDIT_REF_KIND_DEMO_SESSIONS AuditRefKind = 57
 )
 
 // Enum value maps for AuditRefKind.
@@ -951,6 +954,7 @@ var (
 		54: "AUDIT_REF_KIND_CAUSE",
 		55: "AUDIT_REF_KIND_ORDER",
 		56: "AUDIT_REF_KIND_WAKE",
+		57: "AUDIT_REF_KIND_DEMO_SESSIONS",
 	}
 	AuditRefKind_value = map[string]int32{
 		"AUDIT_REF_KIND_UNSPECIFIED":       0,
@@ -994,6 +998,7 @@ var (
 		"AUDIT_REF_KIND_CAUSE":             54,
 		"AUDIT_REF_KIND_ORDER":             55,
 		"AUDIT_REF_KIND_WAKE":              56,
+		"AUDIT_REF_KIND_DEMO_SESSIONS":     57,
 	}
 )
 
@@ -7109,7 +7114,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +
 	"\x15AUDIT_OUTCOME_REFUSED\x10\x02\x12\x18\n" +
 	"\x14AUDIT_OUTCOME_FAILED\x10\x03\x12\x16\n" +
-	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xd3\t\n" +
+	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xf5\t\n" +
 	"\fAuditRefKind\x12\x1e\n" +
 	"\x1aAUDIT_REF_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_REF_KIND_SESSION\x10\x01\x12\x1a\n" +
@@ -7152,7 +7157,8 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x15AUDIT_REF_KIND_CHANGE\x105\x12\x18\n" +
 	"\x14AUDIT_REF_KIND_CAUSE\x106\x12\x18\n" +
 	"\x14AUDIT_REF_KIND_ORDER\x107\x12\x17\n" +
-	"\x13AUDIT_REF_KIND_WAKE\x108*\x99\x01\n" +
+	"\x13AUDIT_REF_KIND_WAKE\x108\x12 \n" +
+	"\x1cAUDIT_REF_KIND_DEMO_SESSIONS\x109*\x99\x01\n" +
 	"\x0fGrantHolderKind\x12!\n" +
 	"\x1dGRANT_HOLDER_KIND_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18GRANT_HOLDER_KIND_PERSON\x10\x01\x12\"\n" +

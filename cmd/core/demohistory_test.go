@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"sync/atomic"
 	"testing"
@@ -9,13 +10,15 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/riverqueue/river"
 
 	"github.com/arkadiuss/openfief/internal/demo"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
-	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
+	"github.com/arkadiuss/openfief/internal/orchestration/jobs"
 	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
-	"github.com/arkadiuss/openfief/internal/orchestration/runnertest"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
 // TestTheDemosPast reads the marker as the loader writes it, and as one that plays a past does.
@@ -175,38 +178,49 @@ func TestTheMarketOfAPast(t *testing.T) {
 	}
 }
 
-// TestNoAgentIsWokenBeforeThePastIsComplete has a fief become active while the demo's past is
-// played, and a wake that was recorded meanwhile: no agent is woken, none counts as not reached,
-// and once the past is complete the same wake runs.
+// TestNoAgentIsWokenBeforeThePastIsComplete has the jobs of the trading come up while the demo's
+// past is played: none does anything, so a fief that is active has no wake, and one of the past
+// that has run since long ago by today's clock goes on running. Once the past is complete the same
+// jobs take that wake for one whose core crashed.
 func TestNoAgentIsWokenBeforeThePastIsComplete(t *testing.T) {
 	t.Parallel()
 	b, ctx := startsAFief(t), t.Context()
 	noErr(t, "comparing the account", b.gateway.Run(ctx))
-	runner := &runnertest.Runner{}
-	woken := 0
-	runner.OnRun(func(context.Context, *orchestrationapp.Wake) error { woken++; return nil })
-	complete := false
-	b.wakes.Runner, b.wakes.history = runner, func(context.Context) (bool, error) { return complete, nil }
-	noErr(t, "looking at the fief early", b.wakes.Consider(ctx, "fief-1"))
+	var complete atomic.Bool
+	b.history = func(context.Context) (bool, error) { return complete.Load(), nil }
+	vstore, err := valuationpg.NewStore(b.pool)
+	noErr(t, "the valuation store", err)
+	client, err := valuationpg.NewClient(b.pool, vstore, ledgerpg.New(b.pool), &valuationpg.Config{
+		Concurrency: 1, EndOfDay: valuationpg.DailyAt{Location: time.UTC}, Pack: jurisdictionPack(), Today: valuationpg.TodayIn(time.UTC, time.Now), Logger: quiet(), Jobs: b.jobs(),
+	})
+	noErr(t, "river", err)
+	noErr(t, "starting", client.Start(ctx))
+	t.Cleanup(func() { noErr(t, "stopping", client.Stop(context.WithoutCancel(ctx))) })
+	comesUp := func(job river.JobArgs) {
+		t.Helper()
+		in, insertErr := client.Insert(t.Context(), job, nil)
+		noErr(t, "asking for "+job.Kind(), insertErr)
+		(&ledgerFixture{pool: b.pool}).until(t, fmt.Sprintf("SELECT state = 'completed' FROM river.river_job WHERE id = %d", in.Job.ID))
+	}
+	comesUp(jobs.Consider{Fief: "fief-1"})
 	if got := b.wakesOf(t); len(got) != 0 {
 		t.Errorf("before the past is complete the wakes are %q", got)
 	}
-	complete = true
-	noErr(t, "looking at the fief", b.wakes.Consider(ctx, "fief-1"))
+	noErr(t, "the past looking at the fief", b.wakes.Consider(ctx, "fief-1"))
 	open, err := b.wakes.Store.OpenWake(ctx, "fief-1")
 	noErr(t, "the wake", err)
-	complete = false
-	left, err := b.wakes.Run(ctx, open.ID)
-	noErr(t, "running it early", err)
-	unwoken, err := b.wakes.Unwoken(ctx)
-	noErr(t, "the agents nobody woke", err)
-	if got := b.wakesOf(t); left.State.Ended() || woken != 0 || len(unwoken) != 0 || !slices.Equal(got, []string{"activation recorded"}) {
-		t.Errorf("a wake that came early: %q, %d agents woken, told of %v; want it left as it was", got, woken, unwoken)
+	comesUp(jobs.Run{Wake: open.ID})
+	if got := b.wakesOf(t); !slices.Equal(got, []string{"activation recorded"}) {
+		t.Errorf("a wake of the past that came up is %q, want it left as it was", got)
 	}
-	complete = true
-	_, err = b.wakes.Run(ctx, open.ID)
-	noErr(t, "running it", err)
-	if got := b.wakesOf(t); woken != 1 || !slices.Equal(got, []string{"activation done"}) {
-		t.Errorf("once the past is complete: %q, %d agents woken", got, woken)
+	_, err = b.pool.Exec(ctx, "UPDATE orchestration.wake SET state = 'running', started_at = recorded_at, overdue_at = recorded_at")
+	noErr(t, "the past running it", err)
+	comesUp(jobs.Consider{Fief: "fief-1"})
+	comesUp(jobs.Forget{})
+	if got := b.wakesOf(t); !slices.Equal(got, []string{"activation running"}) {
+		t.Errorf("a wake that the past runs is %q, want it left running", got)
 	}
+	complete.Store(true)
+	comesUp(jobs.Consider{Fief: "fief-1"})
+	(&ledgerFixture{pool: b.pool}).until(t, "SELECT EXISTS (SELECT FROM orchestration.wake WHERE failure = 'core_lost')")
 }

@@ -1763,3 +1763,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7c96c8fcb8c
+  - type: implements
+    from: SYM-m1-identity-grant-grant-validateholding
+    to: REQ-identity-demo-thesis-grant
+    created_at: 2026-12-31T11:35:13.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64fba25b5ccf
+  - type: covered_by
+    from: SYM-m1-identity-grant-grant-validateholding
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-31T11:35:13.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a4684fad927
+  - type: verified_by
+    from: SCEN-e2e-agent-trades-until-killed
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:42:12.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98af16d98405

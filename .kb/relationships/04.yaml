@@ -1840,6 +1840,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-102db6b9100e
+  - type: specified_by
+    from: REQ-identity-demo-thesis-grant
+    to: SCEN-identity-demo-thesis-grant
+    created_at: 2026-12-31T11:34:36.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7eed1eef394
   - type: executable_for
     from: SYM-m1-cmd-core-demoyear-test-sketchedyear-wake
     to: TEST-demo-history-sketched

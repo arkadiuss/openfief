@@ -64,9 +64,8 @@ definition household {
 	permission change_accounts = owner
 
 	// thesis_reader is granted the theses of every fief of the household,
-	// apart from what a reader sees. A demo's sessions have it only where the owner's
-	// grant gives it to them.
-	relation thesis_reader: person | script_token | view_plugin | demo_session:*
+	// apart from what a reader sees. A demo's sessions are granted an account's.
+	relation thesis_reader: person | script_token | view_plugin
 
 	// view_accounts is viewing every account of the household.
 	permission view_accounts = change_accounts + reader
@@ -87,8 +86,9 @@ definition account {
 	relation viewer: person | script_token | view_plugin
 
 	// thesis_viewer is granted the theses of this account's fiefs, apart from
-	// what a viewer sees.
-	relation thesis_viewer: person | script_token | view_plugin
+	// what a viewer sees. A demo's sessions have it only where the owner's grant
+	// gives it to them (D-297, D-300).
+	relation thesis_viewer: person | script_token | view_plugin | demo_session:*
 
 	// change is changing the account or anything recorded in it.
 	permission change = household->change_accounts

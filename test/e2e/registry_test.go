@@ -58,24 +58,30 @@ var (
 	// errClusterRegistry reports a cluster address the operator would read
 	// only over HTTPS.
 	errClusterRegistry = errors.New(clusterRegistryEnv + " must be a private IPv4 address and port")
+	// errAgentDigest reports a workload that doesn't take the scripted agent's digest once.
+	errAgentDigest = errors.New("the scripted agent's digest has no one place")
 )
 
 // pluginImages are the plugin images task e2e:images pushes to the
 // registry, which the suite signs: the NBP FX connector, the built-in UI,
 // which the operator deploys for the demo's ui instance (editApp), the
 // model-provider model-openai, which it deploys for the demo's openrouter
-// instance (the model layer, included and off), and the
+// instance (the model layer, included and off), the scripted agent, which
+// it deploys for the demo's agent and TestAgentTradesUntilItIsKilled
+// installs once more, and the
 // suite's synthetic connector's two images (test/e2e/connector), and the
 // XTB connector, which isolation_test.go installs, and the IBKR Flex, EODHD
 // and treasury bond connectors, which the data path installs
 // (datapath_test.go). The Ghostfolio shard's task e2e:images builds only
-// the UI, model-openai and the Ghostfolio view (ghostfolio_test.go), which
-// are all it signs.
+// the UI, model-openai, the scripted agent and the Ghostfolio view
+// (ghostfolio_test.go), which are all it signs.
 func pluginImages() []string {
 	if os.Getenv(shardEnv) == shardGhostfolio {
-		return []string{uiImage, modelImage, ghostfolioImage}
+		return []string{uiImage, modelImage, agentImage, ghostfolioImage}
 	}
-	return []string{fxImage, uiImage, modelImage, connectorImage, connectorEgressImage, xtbImage, ibkrImage, eodhdImage, bondsImage}
+	return []string{
+		fxImage, uiImage, modelImage, agentImage, connectorImage, connectorEgressImage, xtbImage, ibkrImage, eodhdImage, bondsImage,
+	}
 }
 
 // pluginResource is the operator's Plugin resource.
@@ -193,19 +199,24 @@ func trustSigner(ctx context.Context, k *kube, reg suiteRegistry, logf func(stri
 // editApp returns the changes the suite makes to the demo's application
 // layer: the operator's pod template gets the trusted signers' hash, and the
 // demo's Plugin ui the built-in UI's image in the suite's registry, which
-// the suite signed, as the cluster names it; and the egress proxy, when
-// exempt is set, the test-only exemption of D-215 (egressallowed_test.go).
-func editApp(signersHash string, ui, model plugins.ImageRef, exempt egress.Exemption) func(*unstructured.Unstructured) error {
+// the suite signed, as the cluster names it, and so do openrouter and
+// demo-agent theirs; the core and the demo-seed Job the digest of that
+// agent's image, as the demo's own layer copies it from the Plugin; and the
+// egress proxy, when exempt is set, the test-only exemption of D-215
+// (egressallowed_test.go).
+func editApp(signersHash string, demoImages map[string]plugins.ImageRef, exempt egress.Exemption) func(*unstructured.Unstructured) error {
 	return func(obj *unstructured.Unstructured) error {
-		switch {
-		case exempt.IsSet() && obj.GetKind() == "Deployment" && obj.GetName() == proxyService:
-			return exemptProxy(obj, exempt)
-		case obj.GetKind() == "Deployment" && obj.GetName() == operatorDeployment:
+		switch obj.GetKind() + " " + obj.GetName() {
+		case "Deployment " + proxyService:
+			if exempt.IsSet() {
+				return exemptProxy(obj, exempt)
+			}
+		case "Deployment " + operatorDeployment:
 			return annotateOperator(obj, signersHash)
-		case obj.GetKind() == "Plugin" && obj.GetName() == uiPlugin:
-			return setPluginImage(obj, ui)
-		case obj.GetKind() == "Plugin" && obj.GetName() == modelPlugin:
-			return setPluginImage(obj, model)
+		case "Deployment " + coreDeployment, "Job " + seedJob:
+			return setAgentDigest(obj, demoImages[demoAgentPlugin].Digest())
+		case "Plugin " + uiPlugin, "Plugin " + modelPlugin, "Plugin " + demoAgentPlugin:
+			return setPluginImage(obj, demoImages[obj.GetName()])
 		}
 		return nil
 	}
@@ -215,6 +226,37 @@ func editApp(signersHash string, ui, model plugins.ImageRef, exempt egress.Exemp
 func setPluginImage(obj *unstructured.Unstructured, image plugins.ImageRef) error {
 	if err := unstructured.SetNestedField(obj.Object, image.String(), "spec", "image"); err != nil {
 		return fmt.Errorf("plugin %s: %w", obj.GetName(), err)
+	}
+	return nil
+}
+
+// setAgentDigest gives the containers of obj that take the digest of the scripted agent's image digest: the core and
+// the run that plays the demo's history let no other image trade without an eval (D-256).
+func setAgentDigest(obj *unstructured.Unstructured, digest string) error {
+	path := []string{"spec", "template", "spec", "containers"}
+	containers, _, err := unstructured.NestedSlice(obj.Object, path...)
+	if err != nil {
+		return fmt.Errorf("%s: %w", obj.GetName(), err)
+	}
+	set := 0
+	for _, c := range containers {
+		container, isMap := c.(map[string]any)
+		env, isList := container["env"].([]any)
+		if !isMap || !isList {
+			continue
+		}
+		for _, e := range env {
+			if v, ok := e.(map[string]any); ok && v["name"] == agentDigestEnv {
+				v["value"] = digest
+				set++
+			}
+		}
+	}
+	if set != 1 {
+		return fmt.Errorf("%w: %s sets %s %d times", errAgentDigest, obj.GetName(), agentDigestEnv, set)
+	}
+	if err := unstructured.SetNestedSlice(obj.Object, containers, path...); err != nil {
+		return fmt.Errorf("%s: %w", obj.GetName(), err)
 	}
 	return nil
 }

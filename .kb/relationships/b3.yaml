@@ -1707,6 +1707,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a6830945871
+  - type: specified_by
+    from: REQ-core-fief-activation
+    to: SCEN-e2e-agent-trades-until-killed
+    created_at: 2026-12-31T12:42:13.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c2ed613a39
   - type: implements
     from: SYM-m1-cmd-core-playedacts-playedyear-agentid
     to: REQ-demo-history-played
