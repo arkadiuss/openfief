@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"slices"
 
 	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
@@ -301,10 +302,15 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 	return out, nil
 }
 
-// openOrders counts the orders of the fief's agent that a kill would cancel, nil when they can't be
-// told: the fief's page is there without that too.
+// openOrders counts the open orders of the fief's agent that stay as they are, nil when they can't be
+// told: the fief's page is there without that too. The cancels are read after the orders, so one
+// asked for in between leaves its order out.
 func (p *fiefPages) openOrders(ctx context.Context, id fiefs.ID) *int {
 	open, err := p.intents.OpenOrders(ctx, id)
+	var ending []execution.IntentID
+	if err == nil && len(open.Cancel) > 0 {
+		ending, err = p.intents.ToBeCancelled(ctx, id)
+	}
 	if err != nil {
 		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's page can't say how many of its orders are open", slog.String("error", kernel.LogSafe(err)))
 		return nil
@@ -312,7 +318,12 @@ func (p *fiefPages) openOrders(ctx context.Context, id fiefs.ID) *int {
 	if len(open.NotListed) > 0 {
 		return nil
 	}
-	n := len(open.Cancel)
+	n := 0
+	for i := range open.Cancel {
+		if !slices.Contains(ending, open.Cancel[i].Intent) {
+			n++
+		}
+	}
 	return &n
 }
 
