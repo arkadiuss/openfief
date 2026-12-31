@@ -69,7 +69,7 @@ func (g agentGate) MayActivate(ctx context.Context) error {
 		return err
 	}
 	switch g.rights.(type) {
-	case monitored, gatedAuthorizer, *spicedb.Authorizer:
+	case monitored, monitoredLister, gatedAuthorizer, *spicedb.Authorizer:
 		return nil
 	}
 	return g.enforced(ctx) // the others answer without a call
