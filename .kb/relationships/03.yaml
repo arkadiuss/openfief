@@ -1896,3 +1896,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-865f35734fa0
+  - type: specified_by
+    from: REQ-decision-d306-5-owners-sale-ends-with-its-session
+    to: SCEN-execution-order-expires
+    created_at: 2026-12-31T19:19:27.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-886a3d70ee78
+  - type: specified_by
+    from: REQ-decision-d306-5-owners-sale-ends-with-its-session
+    to: SCEN-execution-manual-expires
+    created_at: 2026-12-31T19:19:27.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f442441928a9
+  - type: specified_by
+    from: REQ-decision-d306-5-owners-sale-ends-with-its-session
+    to: SCEN-execution-owner-sale-ends
+    created_at: 2026-12-31T19:19:27.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad5c2185b0f4

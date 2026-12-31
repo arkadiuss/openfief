@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30b8bdb8a516
+  - type: validates
+    from: TEST-orchestration-decide
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:41:53.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2b11a5c8a86

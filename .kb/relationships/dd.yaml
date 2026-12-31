@@ -1840,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87be02bd59ec
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-thesis
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:00:36.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33ca2b3bf944

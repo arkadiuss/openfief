@@ -1875,3 +1875,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-770704132938
+  - type: validates
+    from: TEST-core-gateway-finished-kill
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:48:31.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1acc47f930c0
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    created_at: 2026-12-31T19:07:19.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3524b1cc53b7
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-decision-d306-2-expiry-releases-or-cancels
+    created_at: 2026-12-31T19:18:39.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedc491b2ca3
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-decision-d306-5-owners-sale-ends-with-its-session
+    created_at: 2026-12-31T19:20:00.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-622c61b43aac

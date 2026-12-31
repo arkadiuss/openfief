@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7092f702384
+  - type: validates
+    from: TEST-core-fief-router
+    to: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    created_at: 2026-12-31T19:16:17.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72b056f5dafb
+  - type: validates
+    from: TEST-core-fief-router
+    to: REQ-decision-d306-2-expiry-releases-or-cancels
+    created_at: 2026-12-31T19:18:30.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6639b7f3db

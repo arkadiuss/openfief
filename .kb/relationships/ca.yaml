@@ -2015,3 +2015,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-909e2bdb07ce
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T18:52:58.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1ad3bb15475
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T18:52:58.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a78685c99bcf
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-orchestration-agent-tools-intents
+    created_at: 2026-12-31T18:52:58.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb0420c7e9d

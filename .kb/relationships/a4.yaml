@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec77fb2deff9
+  - type: validates
+    from: TEST-core-fief-waiting
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:01.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0810354b33ea

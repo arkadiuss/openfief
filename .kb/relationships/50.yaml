@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-212a1e57255d
+  - type: specified_by
+    from: REQ-decision-d302-6-buy-only-fief-leaves-sales-to-the-owner
+    to: SCEN-ui-owner-changes-fiefs
+    created_at: 2026-12-31T19:24:27.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-035d7ac746ee
+  - type: specified_by
+    from: REQ-decision-d302-6-buy-only-fief-leaves-sales-to-the-owner
+    to: SCEN-ui-revoke-owners-sale
+    created_at: 2026-12-31T19:24:27.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc6171e69220

@@ -1896,3 +1896,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98981b507bd0
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saysuspended
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:56:44.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a33cbea9ed8a
+  - type: implements
+    from: SYM-m1-fiefs-pricing-defaultsalepercent
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:06:41.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a6e721e846f
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-enterupgrade
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:14.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc52df02327d

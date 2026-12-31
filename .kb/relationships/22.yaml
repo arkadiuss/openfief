@@ -1798,3 +1798,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e26643ef48c6
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-closelapsed
+    to: REQ-decision-d239-15-approved-lasts-seven-days
+    created_at: 2026-12-31T18:46:23.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63b52c5409c7
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:24.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f69267f71c5
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:10.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85abb0dafa3b
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentprices-closes
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:01:44.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e33338dfd4cb

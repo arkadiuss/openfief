@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30b40d754f90
+  - type: validates
+    from: TEST-ingest-app-pricing
+    to: REQ-decision-d93-1-sync-request-carries-fief-instruments
+    created_at: 2026-12-31T18:34:39.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-964d06863b45
+  - type: validates
+    from: TEST-ingest-app-pricing
+    to: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+    created_at: 2026-12-31T18:38:37.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32ef94545fa5

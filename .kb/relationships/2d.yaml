@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26850d657770
+  - type: validates
+    from: TEST-attention-scope
+    to: REQ-decision-d196-1-agent-trading-items-follow-the-groups
+    created_at: 2026-12-31T18:41:09.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be9d635a089

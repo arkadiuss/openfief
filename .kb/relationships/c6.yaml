@@ -1980,3 +1980,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a04797e7016
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-drawdowncheck
+    to: REQ-decision-d246-10-suspension-from-a-corrected-price-stands
+    created_at: 2026-12-31T18:59:21.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af475ecdda76

@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99b85dac92e7
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-authority-readiness
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:04.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8197ae16f3f
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:49:06.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6c6c9decfb1

@@ -1700,3 +1700,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8019aa69f5d3
+  - type: specified_by
+    from: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    to: SCEN-execution-drawdown-check
+    created_at: 2026-12-31T18:56:07.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c900146dd33
+  - type: specified_by
+    from: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    to: SCEN-execution-stored-closes
+    created_at: 2026-12-31T18:56:07.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bf23a08cbae
+  - type: specified_by
+    from: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    to: SCEN-fiefs-peak-history
+    created_at: 2026-12-31T18:56:07.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-536ec1906b96

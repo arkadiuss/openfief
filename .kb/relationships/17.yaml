@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d7c850ae8a4
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-share
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:38:23.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e1309b71546

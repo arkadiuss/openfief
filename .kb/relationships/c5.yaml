@@ -1910,3 +1910,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a57c93d8f2eb
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-newfiefform
+    to: REQ-decision-d246-6-form-suggests-20-percent
+    created_at: 2026-12-31T18:55:57.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65fd886b08c5
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-consider
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:03:37.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43452adafdfe
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-consider
+    to: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    created_at: 2026-12-31T19:04:20.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24949c42d57f
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-begin
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:06:13.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d107c38a1bd

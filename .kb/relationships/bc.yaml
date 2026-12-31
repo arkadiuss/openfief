@@ -2183,3 +2183,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c1fbc3221c
+  - type: implements
+    from: SYM-m1-execution-scope-paramsof
+    to: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    created_at: 2026-12-31T18:51:36.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ecb94441f46
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-verifyagent
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:16.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e802f6b32fb
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-verifyagent
+    to: REQ-decision-d240-4-no-capability-tokens
+    created_at: 2026-12-31T18:55:33.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e01b205fe00
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-closes
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:00:49.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-546982de4f91

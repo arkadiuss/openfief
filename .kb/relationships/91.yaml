@@ -2015,3 +2015,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14cb6d908b47
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:41:47.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e89948aa3f88
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-aftersuspension
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:57:00.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f884663e642b
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:02:33.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f6b156d2b63
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    created_at: 2026-12-31T19:03:57.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-424ee1ea8776
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-preview
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:07:02.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0c08953b3ac
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d275-2-kill-stands-until-cleared
+    created_at: 2026-12-31T19:07:38.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4cd6f8d34f4

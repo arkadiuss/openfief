@@ -2155,3 +2155,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67cd695e67d1
+  - type: specified_by
+    from: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    to: SCEN-execution-approval-rechecks-rules
+    created_at: 2026-12-31T18:50:11.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf6da78d4646
+  - type: specified_by
+    from: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    to: SCEN-execution-corrections-stored
+    created_at: 2026-12-31T18:50:11.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bde47199c122
+  - type: specified_by
+    from: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    to: SCEN-execution-decision-quote-stored
+    created_at: 2026-12-31T18:50:12.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84dcb587d6e
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-view-fief-shows
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:01:03.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edb99f012144
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-sell
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:06:23.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6af6a1f932fc

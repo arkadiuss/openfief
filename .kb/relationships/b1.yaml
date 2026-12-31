@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4eedfeb83664
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-installof
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:31.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0031cf865d7c

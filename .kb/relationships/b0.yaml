@@ -1987,3 +1987,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ffd7004e8f8
+  - type: implements
+    from: SYM-m1-fiefs-app-signedkills-signedkill-check
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:09:36.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32c5b1f6c6f8

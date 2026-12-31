@@ -2246,3 +2246,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20fdc71078b1
+  - type: implements
+    from: SYM-m1-fiefs-app-agents-fiefs-agentson
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:43:26.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ead7cb1d97f7
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-in
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:46.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edecd7e7d687
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-in
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:00:14.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fe9d5617cdd
+  - type: validates
+    from: TEST-identity-kill-signature
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:08:42.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33612ffb00c4

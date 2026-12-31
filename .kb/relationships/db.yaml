@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c9213fd35a0
+  - type: validates
+    from: TEST-core-fief-rules-guards
+    to: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    created_at: 2026-12-31T19:14:37.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7878d153c370
+  - type: validates
+    from: TEST-core-fief-rules-guards
+    to: REQ-decision-d302-5-tightening-touches-no-routed-order
+    created_at: 2026-12-31T19:17:10.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c0cec9ec827
+  - type: validates
+    from: TEST-core-fief-rules-guards
+    to: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    created_at: 2026-12-31T19:17:49.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54292274a4db

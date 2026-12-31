@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e53fde427c56
+  - type: specified_by
+    from: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    to: SCEN-fiefs-unproven-version-drafts
+    created_at: 2026-12-31T19:22:32.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fef52b891f
+  - type: specified_by
+    from: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    to: SCEN-operator-names-running-image
+    created_at: 2026-12-31T19:22:32.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e628f4353906

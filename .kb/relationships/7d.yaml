@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fa8148594dd
+  - type: implements
+    from: SYM-approval-cmd-core-killapproval-fiefapprovals-requestkillclear
+    to: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    created_at: 2026-12-31T19:13:44.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-380531105216

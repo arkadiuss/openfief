@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3dfabfe7315
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopworking
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:49:45.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d5e62152d7

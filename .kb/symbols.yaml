@@ -2962,6 +2962,8 @@ symbols:
       - type: implements
         target: REQ-AUTO-761F6500ECFC0316
       - type: implements
+        target: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+      - type: implements
         target: REQ-ingest-delivery-declared-institution
       - type: implements
         target: REQ-plugins-manifest-validation
@@ -3323,6 +3325,10 @@ symbols:
         target: TEST-plugins-plugin-grant
       - type: implements
         target: REQ-AUTO-8EA5542EFA92FFCD
+      - type: implements
+        target: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+      - type: implements
+        target: REQ-decision-d307-3-version-that-asks-for-more-waits
       - type: implements
         target: REQ-ingest-market-data-list-declared-granted
       - type: implements
@@ -3724,6 +3730,8 @@ symbols:
         target: TEST-plugins-effective
       - type: implements
         target: REQ-AUTO-12177128A788CEDC
+      - type: implements
+        target: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
       - type: implements
         target: REQ-plugins-effective-intersection
   - id: SYM-plugins-effective
@@ -85711,6 +85719,10 @@ symbols:
       - type: covered_by
         target: TEST-ingest-marketdata
       - type: implements
+        target: REQ-decision-d93-1-sync-request-carries-fief-instruments
+      - type: implements
+        target: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+      - type: implements
         target: REQ-ingest-market-data-scope-declared
       - type: implements
         target: REQ-ingest-market-data-sync-instruments
@@ -85831,6 +85843,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-plugins-eodhd-connector
+      - type: implements
+        target: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
       - type: implements
         target: REQ-ingest-market-data-watch-list
       - type: implements
@@ -90691,6 +90705,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-plugins-cli-render
+      - type: implements
+        target: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
       - type: implements
         target: REQ-ingest-bond-terms-index-levels-declared-approved
       - type: implements
@@ -124916,6 +124932,10 @@ symbols:
       - type: covered_by
         target: TEST-ingest-app-scheduler
       - type: implements
+        target: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+      - type: implements
+        target: REQ-decision-d93-1-sync-request-carries-fief-instruments
+      - type: implements
         target: REQ-ingest-market-data-list-declared-granted
       - type: implements
         target: REQ-ingest-market-data-scope-declared
@@ -138409,6 +138429,8 @@ symbols:
         target: REQ-attention-group-of-kind
       - type: implements
         target: REQ-attention-inbox-groups
+      - type: implements
+        target: REQ-decision-d196-1-agent-trading-items-follow-the-groups
   - id: SYM-attention-scope
     title: Scope
     sourceFile: internal/attention/scope.go
@@ -257843,6 +257865,8 @@ symbols:
       - type: implements
         target: REQ-decision-d239-11-closing-needs-every-holding-sold
       - type: implements
+        target: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+      - type: implements
         target: REQ-fiefs-ended-by-the-owner
       - type: implements
         target: REQ-fiefs-lifecycle
@@ -262754,6 +262778,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d246-10-suspension-from-a-corrected-price-stands
+      - type: implements
         target: REQ-fiefs-drawdown-limit
   - id: SYM-m1-fiefs-drawdown-fief-checkdrawdown
     title: Fief.CheckDrawdown
@@ -263756,6 +263782,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+      - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-checksalepercent
     title: CheckSalePercent
@@ -263769,6 +263797,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
+      - type: implements
+        target: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
       - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-saleprice
@@ -263785,6 +263817,8 @@ symbols:
         target: TEST-fiefs-sellall
       - type: implements
         target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+      - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
       - type: implements
         target: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
       - type: implements
@@ -264622,6 +264656,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d302-3-the-other-rules-apply-to-a-sale-too
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-builtinrule-check
@@ -265685,6 +265721,8 @@ symbols:
       - type: covered_by
         target: TEST-core-budget-ledger
       - type: implements
+        target: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+      - type: implements
         target: REQ-execution-stop-releases-intents
   - id: SYM-m1-execution-app-control-budgetledger-handover
     title: BudgetLedger.HandOver
@@ -265922,6 +265960,8 @@ symbols:
       - type: covered_by
         target: TEST-core-budget-ledger
       - type: implements
+        target: REQ-decision-d302-5-tightening-touches-no-routed-order
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-app-orders-budgetledger-deny
     title: BudgetLedger.Deny
@@ -265955,6 +265995,12 @@ symbols:
         target: TEST-core-fief-rules
       - type: implements
         target: REQ-core-trading-audit-expiry-cause
+      - type: implements
+        target: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+      - type: implements
+        target: REQ-decision-d306-2-expiry-releases-or-cancels
+      - type: implements
+        target: REQ-decision-d306-5-owners-sale-ends-with-its-session
       - type: implements
         target: REQ-execution-lifecycle
       - type: implements
@@ -267129,6 +267175,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-app-fiefs-fiefs-move
@@ -273526,6 +273574,8 @@ symbols:
       - type: implements
         target: REQ-decision-d238-2-leases-within-the-sleeves-cash
       - type: implements
+        target: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+      - type: implements
         target: REQ-fiefs-sleeve-cash
   - id: SYM-tooling-test-reusable-signing-guard-pr-writes
     title: pr_writes
@@ -278103,6 +278153,8 @@ symbols:
       - type: implements
         target: REQ-decision-d245-3-kill-cancels-agents-orders-and-suspends
       - type: implements
+        target: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+      - type: implements
         target: REQ-decision-d282-1-kill-leaves-the-owners-sale-working
       - type: implements
         target: REQ-execution-cancel-without-ledger
@@ -278142,6 +278194,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
       - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-cancel
@@ -278199,6 +278253,8 @@ symbols:
       - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
+        target: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+      - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-stopstray
     title: Gateway.stopStray
@@ -278212,6 +278268,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
       - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-stopintent
@@ -279491,6 +279549,8 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-outages
       - type: implements
+        target: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+      - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-stopfiefs
     title: Gateway.stopFiefs
@@ -279504,6 +279564,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-outages
+      - type: implements
+        target: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
       - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-stoprouted
@@ -282936,6 +282998,10 @@ symbols:
       - type: covered_by
         target: TEST-core-budget-ledger-races
       - type: implements
+        target: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+      - type: implements
+        target: REQ-decision-d275-2-kill-stands-until-cleared
+      - type: implements
         target: REQ-fiefs-global-kill-stands
   - id: SYM-m1-fiefs-app-kills-fiefs-checkwake
     title: Fiefs.CheckWake
@@ -282951,6 +283017,8 @@ symbols:
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-decision-d275-2-kill-stands-until-cleared
       - type: implements
         target: REQ-fiefs-global-kill-stands
   - id: SYM-m1-fiefs-postgres-kills-store-killsover
@@ -296155,6 +296223,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+      - type: implements
         target: REQ-fiefs-voided-approval
   - id: SYM-m1-fiefs-fief-fief-voidapproval
     title: Fief.VoidApproval
@@ -296170,6 +296240,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-decision-d239-13-approved-back-to-proposed
+      - type: implements
+        target: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
       - type: implements
         target: REQ-decision-d275-1-kill-voids-approvals
       - type: implements
@@ -296419,6 +296491,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
       - type: implements
         target: REQ-fiefs-voided-approval-stored
   - id: SYM-m1-fiefs-app-fiefs-fiefs-voidapproval
@@ -297118,6 +297192,8 @@ symbols:
       - type: covered_by
         target: TEST-core-voided-approvals
       - type: implements
+        target: REQ-decision-d275-2-kill-stands-until-cleared
+      - type: implements
         target: REQ-execution-kill-recorded-first
   - id: SYM-m1-execution-app-kills-budgetledger-killeach
     title: BudgetLedger.KillEach
@@ -297135,6 +297211,8 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: covered_by
         target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-decision-d275-4-kill-runs-as-soon-as-signed
       - type: implements
         target: REQ-execution-kill-recorded-first
   - id: SYM-m1-execution-app-kills-budgetledger-resumekills
@@ -297154,6 +297232,8 @@ symbols:
       - type: covered_by
         target: TEST-core-voided-approvals
       - type: implements
+        target: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+      - type: implements
         target: REQ-execution-kill-recorded-first
   - id: SYM-m1-execution-app-kills-budgetledger-clearkill
     title: BudgetLedger.ClearKill
@@ -297169,6 +297249,8 @@ symbols:
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
       - type: implements
         target: REQ-fiefs-global-kill-stands
   - id: SYM-m1-execution-app-kills-budgetledger-within
@@ -297223,6 +297305,8 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: covered_by
         target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-decision-d275-2-kill-stands-until-cleared
       - type: implements
         target: REQ-execution-kill-recorded-first
   - id: SYM-m1-execution-app-kills-budgetledger-finishkill
@@ -297296,6 +297380,8 @@ symbols:
       - type: covered_by
         target: TEST-core-voided-approvals
       - type: implements
+        target: REQ-decision-d275-2-kill-stands-until-cleared
+      - type: implements
         target: REQ-execution-kill-recorded-first
   - id: SYM-m1-execution-app-kills-budgetledger-stopeach
     title: BudgetLedger.stopEach
@@ -297349,6 +297435,8 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: covered_by
         target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-decision-d275-5-kill-ends-unsigned-requests
       - type: implements
         target: REQ-execution-kill-recorded-first
   - id: SYM-m1-execution-app-kills-step-kill
@@ -298261,6 +298349,8 @@ symbols:
         target: TEST-core-gateway-kill-sales
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-decision-d275-4-kill-runs-as-soon-as-signed
       - type: implements
         target: REQ-execution-halt-stops-orders
       - type: implements
@@ -302382,6 +302472,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-limits
+      - type: implements
+        target: REQ-decision-d306-2-expiry-releases-or-cancels
       - type: implements
         target: REQ-execution-expired-not-placed
   - id: SYM-gateway-execution-app-placing-gateway-givesup
@@ -306841,6 +306933,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-rules
       - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
+      - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
     title: FiefRules.PolicyVersion
@@ -307180,6 +307274,10 @@ symbols:
       - type: covered_by
         target: TEST-execution-scope
       - type: implements
+        target: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+      - type: implements
+        target: REQ-decision-d302-2-agent-can-always-sell-what-the-fief-holds
+      - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-newfiefpolicy
     title: NewFiefPolicy
@@ -307193,6 +307291,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-scope
+      - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
       - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-paramsof
@@ -307208,6 +307308,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-scope
       - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
+      - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-policyversion
     title: PolicyVersion
@@ -307221,6 +307323,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-scope
+      - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
       - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-scopeside
@@ -307236,6 +307340,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-scope
       - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
+      - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-scopenotional
     title: scopeNotional
@@ -307250,6 +307356,10 @@ symbols:
       - type: covered_by
         target: TEST-execution-scope
       - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
+      - type: implements
+        target: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+      - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-scopeexpiry
     title: scopeExpiry
@@ -307263,6 +307373,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-scope
+      - type: implements
+        target: REQ-decision-d240-1-core-holds-each-fiefs-scope
+      - type: implements
+        target: REQ-decision-d302-4-expired-scope-rejects-every-intent
       - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-fiefs-app-rulesets-storedruleset
@@ -307410,6 +307524,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-decision-d302-5-tightening-touches-no-routed-order
       - type: implements
         target: REQ-fiefs-rule-set-approved
   - id: SYM-m1-fiefs-postgres-ruleset-rulesetrow
@@ -307872,6 +307988,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-decision-d302-4-expired-scope-rejects-every-intent
       - type: implements
         target: REQ-fiefs-rule-set
   - id: SYM-m1-fiefs-rulesetchange-ruleset-tightened
@@ -318970,6 +319088,8 @@ symbols:
       - type: covered_by
         target: TEST-orchestration-schedule
       - type: implements
+        target: REQ-decision-d260-1-default-wake-schedule
+      - type: implements
         target: REQ-orchestration-wake-schedule
   - id: SYM-orch-internal-orchestration-schedule-schedule-check
     title: Schedule.Check
@@ -319012,6 +319132,8 @@ symbols:
       - type: covered_by
         target: TEST-orchestration-schedule
       - type: implements
+        target: REQ-decision-d260-1-default-wake-schedule
+      - type: implements
         target: REQ-orchestration-wake-schedule
   - id: SYM-orch-internal-orchestration-schedule-schedule-next
     title: Schedule.Next
@@ -319025,6 +319147,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-decision-d260-1-default-wake-schedule
       - type: implements
         target: REQ-orchestration-wake-schedule
   - id: SYM-orch-internal-orchestration-schedule-schedule-dues
@@ -319361,6 +319485,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
       - type: implements
         target: REQ-orchestration-asleep
   - id: SYM-orch-internal-orchestration-decide-cause-capped
@@ -319840,6 +319966,8 @@ symbols:
       - type: covered_by
         target: TEST-core-wakes
       - type: implements
+        target: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+      - type: implements
         target: REQ-orchestration-one-wake
   - id: SYM-orch-internal-orchestration-app-wakes-wakes-consider
     title: Wakes.Consider
@@ -319853,6 +319981,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-wakes
+      - type: implements
+        target: REQ-decision-d260-1-default-wake-schedule
+      - type: implements
+        target: REQ-decision-d260-2-scheduled-wake-runs-the-agent
       - type: implements
         target: REQ-orchestration-asleep
       - type: implements
@@ -319873,6 +320005,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-wakes
+      - type: implements
+        target: REQ-decision-d260-2-scheduled-wake-runs-the-agent
       - type: implements
         target: REQ-orchestration-asleep
       - type: implements
@@ -320052,6 +320186,8 @@ symbols:
       - type: covered_by
         target: TEST-core-wakes
       - type: implements
+        target: REQ-decision-d260-1-default-wake-schedule
+      - type: implements
         target: REQ-orchestration-wake-schedule
   - id: SYM-orch-internal-orchestration-app-wakes-wakes-scheduleof
     title: Wakes.scheduleOf
@@ -320065,6 +320201,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-wakes
+      - type: implements
+        target: REQ-decision-d260-1-default-wake-schedule
       - type: implements
         target: REQ-orchestration-wake-schedule
   - id: SYM-orch-internal-orchestration-app-wakes-wakes-audit
@@ -322658,6 +322796,8 @@ symbols:
       - type: covered_by
         target: TEST-core-wakes-kill
       - type: implements
+        target: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+      - type: implements
         target: REQ-orchestration-stopping
   - id: SYM-orch-internal-orchestration-app-calls-wakes-maycall
     title: Wakes.mayCall
@@ -322671,6 +322811,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-wakes-kill
+      - type: implements
+        target: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
       - type: implements
         target: REQ-orchestration-stopping
   - id: SYM-orch-internal-orchestration-app-needsowner-failing
@@ -324721,6 +324863,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-decision-d260-2-scheduled-wake-runs-the-agent
       - type: implements
         target: REQ-orchestration-repeat
   - id: SYM-m1-orchestration-app-wakes-attempt
@@ -328250,6 +328394,8 @@ symbols:
         target: TEST-core-fief-attention
       - type: implements
         target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
   - id: SYM-tradeatt-internal-attention-app-trading-whysuspended
     title: whySuspended
     status: active
@@ -328282,6 +328428,8 @@ symbols:
         target: TEST-core-fief-attention
       - type: implements
         target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
   - id: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
     title: sayUnaccounted
     status: active
@@ -333393,6 +333541,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-voiding
       - type: implements
+        target: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+      - type: implements
         target: REQ-fiefs-removed-passkey-voids
   - id: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-approvesnew
     title: fiefApprovalWorld.approvesNew
@@ -334819,6 +334969,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-value
+      - type: implements
+        target: REQ-decision-d246-10-suspension-from-a-corrected-price-stands
+      - type: implements
+        target: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+      - type: implements
+        target: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
       - type: implements
         target: REQ-execution-drawdown-check
   - id: SYM-fiefvalue-execution-app-drawdown-reaches
@@ -337832,6 +337988,8 @@ symbols:
         target: TEST-core-agent-gate
       - type: implements
         target: REQ-core-agents-gate
+      - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
   - id: SYM-rights-cmd-core-agents-agentgate-permissionsenforced
     title: agentGate.PermissionsEnforced
     status: active
@@ -341545,6 +341703,8 @@ symbols:
       - type: covered_by
         target: TEST-core-kill-clear-approval
       - type: implements
+        target: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+      - type: implements
         target: REQ-fiefs-kill-clear-approval
   - id: SYM-approval-fiefs-app-askingkills-asking-takekillclear
     title: Asking.TakeKillClear
@@ -341558,6 +341718,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
       - type: implements
         target: REQ-fiefs-kill-clear-approval
   - id: SYM-approval-fiefs-app-askingkills-asking-killclear
@@ -341586,6 +341748,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
       - type: implements
         target: REQ-fiefs-kill-clear-approval
   - id: SYM-approval-cmd-core-killapproval-killclearformat
@@ -342776,6 +342940,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-kill-requests
       - type: implements
+        target: REQ-decision-d275-5-kill-ends-unsigned-requests
+      - type: implements
         target: REQ-fiefs-kill-ends-requests
   - id: SYM-approval-execution-app-ports-requests
     title: Requests
@@ -342822,6 +342988,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-kill-requests
+      - type: implements
+        target: REQ-decision-d275-5-kill-ends-unsigned-requests
       - type: implements
         target: REQ-fiefs-kill-ends-requests
   - id: SYM-approval-cmd-core-fiefkillrequests-test-testkillendswhattheownerwasasked
@@ -342925,6 +343093,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-lapsing
       - type: implements
+        target: REQ-decision-d239-15-approved-lasts-seven-days
+      - type: implements
         target: REQ-fiefs-approval-lapses
   - id: SYM-approval-fiefs-app-lapsing-fiefs-expirelapsed
     title: Fiefs.expireLapsed
@@ -342939,6 +343109,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-lapsing
       - type: implements
+        target: REQ-decision-d239-15-approved-lasts-seven-days
+      - type: implements
         target: REQ-fiefs-approval-lapses
   - id: SYM-approval-fiefs-app-lapsing-fiefs-stilllasts
     title: Fiefs.stillLasts
@@ -342952,6 +343124,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-decision-d239-15-approved-lasts-seven-days
       - type: implements
         target: REQ-fiefs-approval-lapses
   - id: SYM-approval-fiefs-postgres-lapsing-store-approveduntil
@@ -343075,6 +343249,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-order-requests
+      - type: implements
+        target: REQ-decision-d275-5-kill-ends-unsigned-requests
       - type: implements
         target: REQ-execution-order-request-ends
   - id: SYM-approval-execution-app-ledger-budgetledger-endorderrequests
@@ -344085,6 +344261,8 @@ symbols:
       - type: covered_by
         target: TEST-core-activation-switch
       - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+      - type: implements
         target: REQ-fiefs-activation-needs-agents-on
   - id: SYM-rights-cmd-core-agents-agentgate-toggled
     title: agentGate.toggled
@@ -344098,6 +344276,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
       - type: implements
         target: REQ-fiefs-activation-needs-agents-on
   - id: SYM-rights-cmd-core-agents-test-testactivatingasksnospicedb
@@ -344197,6 +344377,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
       - type: implements
         target: REQ-fiefs-activation-needs-agents-on
   - id: SYM-rights-cmd-core-mcpnokey-test-testmcpwithoutspicedbskey
@@ -346431,6 +346613,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-sale
       - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
+      - type: implements
         target: REQ-execution-owner-sale
   - id: SYM-m1-execution-app-selling-saleprices
     title: salePrices
@@ -346465,6 +346649,8 @@ symbols:
         target: TEST-core-fief-order-expiry
       - type: covered_by
         target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
       - type: implements
         target: REQ-execution-owner-sale
       - type: implements
@@ -346686,6 +346872,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-scope
+      - type: implements
+        target: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+      - type: implements
+        target: REQ-decision-d302-2-agent-can-always-sell-what-the-fief-holds
       - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-beforemarket-ofsales
@@ -346936,6 +347126,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-value
       - type: implements
+        target: REQ-decision-d246-9-unknown-value-is-told
+      - type: implements
         target: REQ-execution-drawdown-check
   - id: SYM-fiefvalue-fiefs-drawdown-suspendedatlimit
     title: Fief.SuspendedAtLimit
@@ -347016,6 +347208,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-scope
       - type: implements
+        target: REQ-decision-d302-4-expired-scope-rejects-every-intent
+      - type: implements
         target: REQ-execution-fief-scope-rules
   - id: SYM-m1-execution-scope-ruleparams-expires
     title: RuleParams.expires
@@ -347043,6 +347237,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-decision-d302-4-expired-scope-rejects-every-intent
       - type: implements
         target: REQ-execution-approval-rechecks-rules
   - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-soldafterahigh
@@ -347195,6 +347391,8 @@ symbols:
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-decision-d306-2-expiry-releases-or-cancels
       - type: implements
         target: REQ-execution-approval-rechecks-rules
       - type: implements
@@ -350018,6 +350216,8 @@ symbols:
       - type: covered_by
         target: TEST-plugins-eodhd-connector
       - type: implements
+        target: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+      - type: implements
         target: REQ-plugins-eodhd-requested-instruments
   - id: SYM-fp-eodhd-targets-addindices
     title: targets.addIndices
@@ -350550,6 +350750,8 @@ symbols:
       - type: covered_by
         target: TEST-ingest-app-pricing
       - type: implements
+        target: REQ-decision-d93-1-sync-request-carries-fief-instruments
+      - type: implements
         target: REQ-ingest-fief-instruments
   - id: SYM-fp-ingest-pricingscope-scope
     title: PricingScope.scope
@@ -350597,6 +350799,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-decision-d93-2-fief-instruments-from-request-to-end
       - type: implements
         target: REQ-ingest-fief-instruments
   - id: SYM-fp-fiefs-scantradable
@@ -350727,6 +350931,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-prices
       - type: implements
+        target: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+      - type: implements
         target: REQ-ui-fief-without-price
   - id: SYM-fp-ui-server-fiefprices
     title: server.fiefPrices
@@ -350740,6 +350946,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-prices
       - type: implements
+        target: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+      - type: implements
         target: REQ-ui-fief-without-price
   - id: SYM-fp-ui-unpriced
     title: unpriced
@@ -350752,6 +350960,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
       - type: implements
         target: REQ-ui-fief-without-price
   - id: SYM-fp-test-ui-testfiefpricesource
@@ -351077,6 +351287,8 @@ symbols:
       - type: covered_by
         target: TEST-plugins-eodhd-later
       - type: implements
+        target: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+      - type: implements
         target: REQ-plugins-eodhd-holdings-all-day
   - id: SYM-fq-eodhd-syncrun-share
     title: syncRun.share
@@ -351089,6 +351301,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
       - type: implements
         target: REQ-plugins-eodhd-holdings-all-day
   - id: SYM-fq-eodhd-syncrun-answeredtoday
@@ -351154,6 +351368,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
       - type: implements
         target: REQ-plugins-eodhd-holdings-all-day
       - type: implements
@@ -351261,6 +351477,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ingest-app-scheduler
+      - type: implements
+        target: REQ-decision-d93-1-sync-request-carries-fief-instruments
       - type: implements
         target: REQ-ingest-fief-instruments
       - type: implements
@@ -351772,6 +351990,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
       - type: implements
         target: REQ-ui-fief-without-price
   - id: SYM-fq-eodhd-watermark-quiet
@@ -356188,6 +356408,8 @@ symbols:
         target: TEST-attention-app-trading
       - type: implements
         target: REQ-attention-limits-unwatched
+      - type: implements
+        target: REQ-decision-d246-9-unknown-value-is-told
   - id: SYM-m1-attention-app-trading-sayunjudged
     title: sayUnjudged
     status: active
@@ -356216,6 +356438,8 @@ symbols:
         target: TEST-attention-app-trading
       - type: implements
         target: REQ-attention-limits-unwatched
+      - type: implements
+        target: REQ-decision-d246-9-unknown-value-is-told
   - id: SYM-m1-attention-app-trading-afternovalue
     title: afterNoValue
     status: active
@@ -361215,6 +361439,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-value
       - type: implements
+        target: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+      - type: implements
+        target: REQ-decision-d246-9-unknown-value-is-told
+      - type: implements
         target: REQ-execution-drawdown-latest-prices
   - id: SYM-fiefvalue-fiefs-worth-book-valueunless
     title: Book.valueUnless
@@ -361228,6 +361456,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-value
+      - type: implements
+        target: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
       - type: implements
         target: REQ-fiefs-value
   - id: SYM-fiefvalue-fiefs-app-worth-valuehistory-bought
@@ -365213,6 +365443,8 @@ symbols:
       - type: covered_by
         target: TEST-core-intent-close
       - type: implements
+        target: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+      - type: implements
         target: REQ-execution-intent-session-close
   - id: SYM-gateway-execution-simulatedvenue-simulatedclose
     title: SimulatedClose
@@ -365230,6 +365462,8 @@ symbols:
         target: TEST-core-order-approval
       - type: covered_by
         target: TEST-execution-simulated-close
+      - type: implements
+        target: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
       - type: implements
         target: REQ-execution-intent-session-close
       - type: implements
@@ -365515,6 +365749,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-tradable
       - type: implements
+        target: REQ-decision-d93-2-fief-instruments-from-request-to-end
+      - type: implements
         target: REQ-ingest-fief-instruments
   - id: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
     title: pricedForFiefs.requested
@@ -365529,6 +365765,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-tradable
       - type: implements
+        target: REQ-decision-d93-2-fief-instruments-from-request-to-end
+      - type: implements
         target: REQ-ingest-fief-instruments
   - id: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-listed
     title: pricedForFiefs.listed
@@ -365542,6 +365780,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-decision-d93-2-fief-instruments-from-request-to-end
       - type: implements
         target: REQ-ingest-fief-instruments
   - id: SYM-approval-cmd-core-fieftradable-test-testinstrumentsofarequestedfiefarepriced
@@ -365567,6 +365807,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-decision-d93-2-fief-instruments-from-request-to-end
       - type: implements
         target: REQ-ingest-fief-instruments
   - id: SYM-approval-execution-app-control-budgetledger-trusts
@@ -365798,6 +366040,8 @@ symbols:
         target: TEST-core-fief-agent-upgrades
       - type: implements
         target: REQ-core-fief-activation
+      - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-activate
@@ -366983,6 +367227,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-agent-upgrades
       - type: implements
+        target: REQ-decision-d307-1-upgrade-needs-no-new-approval
+      - type: implements
         target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
@@ -367001,6 +367247,10 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-agent-upgrades
       - type: implements
+        target: REQ-decision-d307-1-upgrade-needs-no-new-approval
+      - type: implements
+        target: REQ-decision-d307-3-version-that-asks-for-more-waits
+      - type: implements
         target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
@@ -367018,6 +367268,8 @@ symbols:
         target: TEST-core-fief-agent-image-waits
       - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-decision-d307-1-upgrade-needs-no-new-approval
       - type: implements
         target: REQ-fiefs-agent-running-image
       - type: implements
@@ -367050,6 +367302,8 @@ symbols:
         target: TEST-core-fief-agent-image-waits
       - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
       - type: implements
         target: REQ-fiefs-agent-running-image
       - type: implements
@@ -367174,6 +367428,8 @@ symbols:
         target: TEST-core-fief-agent-image-waits
       - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
       - type: implements
         target: REQ-fiefs-agent-running-image
       - type: implements
@@ -367999,6 +368255,8 @@ symbols:
         target: TEST-core-approval-lapses-untraded
       - type: implements
         target: REQ-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-decision-d239-15-approved-lasts-seven-days
   - id: SYM-m1-cmd-core-tradingloop-core-runtrading
     title: core.runTrading
     status: active
@@ -370481,6 +370739,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-session-times
       - type: implements
+        target: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+      - type: implements
         target: REQ-execution-owner-sale-ends
   - id: SYM-approval-execution-app-fiefrules-marketdata-sessionopens
     title: MarketData.SessionOpens
@@ -370540,6 +370800,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-order-expiry
       - type: implements
+        target: REQ-decision-d306-2-expiry-releases-or-cancels
+      - type: implements
         target: REQ-execution-manual-expires
   - id: SYM-approval-execution-app-orders-waitsbyhand
     title: waitsByHand
@@ -370567,6 +370829,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-decision-d306-2-expiry-releases-or-cancels
       - type: implements
         target: REQ-execution-order-expires
       - type: implements
@@ -370677,6 +370941,10 @@ symbols:
         target: TEST-attention-sale-unsold
       - type: covered_by
         target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+      - type: implements
+        target: REQ-decision-d306-5-owners-sale-ends-with-its-session
       - type: implements
         target: REQ-execution-owner-sale-ends
   - id: SYM-approval-cmd-core-fiefexpiry-test-handfixture-expires
@@ -379766,6 +380034,8 @@ symbols:
       - type: covered_by
         target: TEST-core-replaced-agent
       - type: implements
+        target: REQ-decision-d307-5-reinstalled-agent-is-another-agent
+      - type: implements
         target: REQ-execution-orders-of-lost-install
   - id: SYM-m1-execution-app-replacedagent-budgetledger-unfit
     title: BudgetLedger.unfit
@@ -379781,6 +380051,10 @@ symbols:
         target: TEST-core-replaced-agent
       - type: covered_by
         target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+      - type: implements
+        target: REQ-decision-d307-5-reinstalled-agent-is-another-agent
       - type: implements
         target: REQ-execution-orders-of-lost-install
       - type: implements
@@ -379826,6 +380100,8 @@ symbols:
       - type: covered_by
         target: TEST-core-replaced-agent
       - type: implements
+        target: REQ-decision-d307-5-reinstalled-agent-is-another-agent
+      - type: implements
         target: REQ-execution-orders-of-lost-install
   - id: SYM-m1-execution-app-replacedagent-budgetledger-maysend
     title: BudgetLedger.maySend
@@ -379841,6 +380117,10 @@ symbols:
         target: TEST-core-replaced-agent
       - type: covered_by
         target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+      - type: implements
+        target: REQ-decision-d307-5-reinstalled-agent-is-another-agent
       - type: implements
         target: REQ-execution-orders-of-lost-install
       - type: implements
@@ -379900,6 +380180,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-replaced-agent
+      - type: implements
+        target: REQ-decision-d307-5-reinstalled-agent-is-another-agent
       - type: implements
         target: REQ-execution-orders-of-lost-install
   - id: SYM-m1-fiefs-app-agentinstalls-fiefs-sentby
@@ -380149,6 +380431,8 @@ symbols:
       - type: covered_by
         target: TEST-core-replaced-agent
       - type: implements
+        target: REQ-decision-d302-5-tightening-touches-no-routed-order
+      - type: implements
         target: REQ-execution-orders-of-lost-install
   - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sender
     title: ledgerFixture.sender
@@ -380232,6 +380516,8 @@ symbols:
       - type: covered_by
         target: TEST-core-scripted-agents
       - type: implements
+        target: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+      - type: implements
         target: REQ-fiefs-unproven-version-drafts
   - id: SYM-m1-fiefs-app-agentevals-agentevals
     title: AgentEvals
@@ -380275,6 +380561,8 @@ symbols:
       - type: covered_by
         target: TEST-core-scripted-agents
       - type: implements
+        target: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+      - type: implements
         target: REQ-fiefs-unproven-version-drafts
   - id: SYM-m1-fiefs-app-agentevals-fiefs-evaluated
     title: Fiefs.evaluated
@@ -380288,6 +380576,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-scripted-agents
+      - type: implements
+        target: REQ-decision-d307-4-beyond-draft-only-after-the-eval
       - type: implements
         target: REQ-fiefs-unproven-version-drafts
   - id: SYM-m1-cmd-core-scriptedagents-test-testonlythescriptedagentneedsnoeval
@@ -380391,6 +380681,8 @@ symbols:
       - type: covered_by
         target: TEST-core-submit-checks
       - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+      - type: implements
         target: REQ-execution-global-pause
   - id: SYM-m1-execution-app-submit-budgetledger-thesisversion
     title: BudgetLedger.thesisVersion
@@ -380418,6 +380710,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-submit-checks
+      - type: implements
+        target: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+      - type: implements
+        target: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
       - type: implements
         target: REQ-execution-global-pause
   - id: SYM-m1-cmd-core-fiefaccess-fiefaccess-thesisversions
@@ -380906,6 +381202,8 @@ symbols:
       - type: covered_by
         target: TEST-core-owner-kills
       - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
+      - type: implements
         target: REQ-views-owner-kills
   - id: SYM-m1-cmd-core-kills-killswitch-kill
     title: killSwitch.Kill
@@ -380919,6 +381217,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-owner-kills
+      - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
+      - type: implements
+        target: REQ-decision-d275-4-kill-runs-as-soon-as-signed
       - type: implements
         target: REQ-views-owner-kills
   - id: SYM-m1-cmd-core-kills-killswitch-askclear
@@ -380947,6 +381249,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-owner-kills
+      - type: implements
+        target: REQ-decision-d275-4-kill-runs-as-soon-as-signed
       - type: implements
         target: REQ-views-owner-kills
   - id: SYM-m1-cmd-core-kills-killswitch-sleevenames
@@ -381392,6 +381696,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-signed-kill
       - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
+      - type: implements
         target: REQ-fiefs-kill-signed
   - id: SYM-m1-fiefs-postgres-kills-store-signedkill
     title: Store.SignedKill
@@ -381584,6 +381890,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-kill-signature
       - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
+      - type: implements
         target: REQ-identity-kill-signature
   - id: SYM-m1-identity-app-killsignature-auth-finishkill
     title: Auth.FinishKill
@@ -381597,6 +381905,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-kill-signature
+      - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
       - type: implements
         target: REQ-identity-kill-signature
   - id: SYM-m1-identity-kill-test-killorder
@@ -381707,6 +382017,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-kill-order
       - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
+      - type: implements
         target: REQ-identity-kill-signature
   - id: SYM-m1-identity-webauthn-approval-ceremonies-finishkill
     title: Ceremonies.FinishKill
@@ -381763,6 +382075,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-kill-evidence
+      - type: implements
+        target: REQ-decision-d275-3-kill-needs-the-owners-passkey
       - type: implements
         target: REQ-identity-kill-signature
   - id: SYM-m1-identity-webauthn-approval-verifyevidence
@@ -386568,6 +386882,10 @@ symbols:
         target: TEST-core-agent-callers
       - type: implements
         target: REQ-core-agent-caller-install
+      - type: implements
+        target: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+      - type: implements
+        target: REQ-decision-d240-4-no-capability-tokens
   - id: SYM-m1-cmd-core-agentcallers-agentcallers-installof
     title: agentCallers.installOf
     status: active
@@ -386582,6 +386900,8 @@ symbols:
         target: TEST-core-agent-callers
       - type: implements
         target: REQ-core-agent-caller-install
+      - type: implements
+        target: REQ-decision-d240-2-scope-found-from-the-plugin-identity
   - id: SYM-m1-cmd-core-agentcallers-installreviewer
     title: installReviewer
     status: active
@@ -386624,6 +386944,8 @@ symbols:
       - type: covered_by
         target: TEST-core-agent-tools
       - type: implements
+        target: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-cmd-core-agenttools-agentfiefs
     title: agentFiefs
@@ -386653,6 +386975,8 @@ symbols:
       - type: covered_by
         target: TEST-core-agent-tools
       - type: implements
+        target: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-cmd-core-agenttools-agentfiefs-fief
     title: agentFiefs.Fief
@@ -386667,6 +386991,8 @@ symbols:
       - type: covered_by
         target: TEST-core-agent-tools
       - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-cmd-core-agenttools-agentfiefview
     title: agentFiefView
@@ -386680,6 +387006,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-decision-d253-3-agent-may-read-every-limit
       - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-cmd-core-agenttools-agentinstrument
@@ -386709,6 +387037,8 @@ symbols:
       - type: covered_by
         target: TEST-core-agent-tools
       - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-cmd-core-agenttools-agentprices
     title: agentPrices
@@ -386737,6 +387067,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
       - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-cmd-core-agenttools-agentintents
@@ -387242,6 +387574,8 @@ symbols:
       - type: covered_by
         target: TEST-orchestration-agent-tools
       - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-tools-tools-thesis
     title: Tools.Thesis
@@ -387255,6 +387589,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
       - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-tools-tools-closes
@@ -387270,6 +387606,8 @@ symbols:
       - type: covered_by
         target: TEST-orchestration-agent-tools
       - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-tools-tools-in
     title: Tools.in
@@ -387283,6 +387621,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-orchestration-agent-tools
+      - type: implements
+        target: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+      - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
       - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-tools-notnow
@@ -387418,6 +387760,8 @@ symbols:
       - type: covered_by
         target: TEST-core-agent-tools
       - type: implements
+        target: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-view-event
     title: Event
@@ -387478,6 +387822,8 @@ symbols:
       - type: covered_by
         target: TEST-core-agent-tools
       - type: implements
+        target: REQ-decision-d253-3-agent-may-read-every-limit
+      - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-view-fief-shows
     title: Fief.shows
@@ -387491,6 +387837,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-decision-d253-2-agent-sees-its-own-fief-alone
       - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-app-agenttools-view-thesis
@@ -387594,6 +387942,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-agent-tools
+      - type: implements
+        target: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
       - type: implements
         target: REQ-orchestration-agent-tools-own
   - id: SYM-m1-orchestration-connectapi-tools-callerkey
@@ -389525,6 +389875,8 @@ symbols:
       - type: covered_by
         target: TEST-core-order-approval
       - type: implements
+        target: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+      - type: implements
         target: REQ-execution-order-approval-void
   - id: SYM-m1-execution-app-asking-voided
     title: voided
@@ -390507,6 +390859,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-signed-revocation
       - type: implements
+        target: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+      - type: implements
         target: REQ-fiefs-revocation-signed
   - id: SYM-m1-fiefs-postgres-revocations-queuerevocation
     title: queueRevocation
@@ -390642,6 +390996,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-revocation-signature
       - type: implements
+        target: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+      - type: implements
         target: REQ-identity-revocation-signature
   - id: SYM-m1-identity-app-revocationsignature-auth-finishrevocation
     title: Auth.FinishRevocation
@@ -390655,6 +391011,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-revocation-signature
+      - type: implements
+        target: REQ-decision-d239-16-revoking-takes-the-owners-passkey
       - type: implements
         target: REQ-identity-revocation-signature
   - id: SYM-m1-identity-revocation-test-revocationorder
@@ -390735,6 +391093,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-revocation-order
       - type: implements
+        target: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+      - type: implements
         target: REQ-identity-revocation-signature
   - id: SYM-m1-identity-webauthn-approval-ceremonies-finishrevocation
     title: Ceremonies.FinishRevocation
@@ -390762,6 +391122,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-revocation-evidence
+      - type: implements
+        target: REQ-decision-d239-16-revoking-takes-the-owners-passkey
       - type: implements
         target: REQ-identity-revocation-signature
   - id: SYM-m1-identity-webauthn-revocation-test-testverifyrevocation
@@ -396502,6 +396864,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-proposing
+      - type: implements
+        target: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
       - type: implements
         target: REQ-fiefs-proposed-with-request
   - id: SYM-m1-views-app-fiefchange-fiefchange-refusederror
@@ -403872,6 +404236,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-changes
       - type: implements
+        target: REQ-decision-d246-6-form-suggests-20-percent
+      - type: implements
         target: REQ-ui-owner-changes-fiefs
   - id: SYM-m1-views-ui-fiefforms-postedfiefform
     title: postedFiefForm
@@ -405260,6 +405626,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-version
       - type: implements
+        target: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+      - type: implements
         target: REQ-ui-fief-agent-version
   - id: SYM-m1-views-ui-thesis-test-testadraftthesisleadstoafiefonit
     title: TestADraftThesisLeadsToAFiefOnIt
@@ -405709,6 +406077,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-version
       - type: implements
+        target: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+      - type: implements
         target: REQ-ui-fief-agent-version
   - id: SYM-m1-cmd-core-fiefupgrades-test-testafiefspagetellsanuninstalledagent
     title: TestAFiefsPageTellsAnUninstalledAgent
@@ -405774,6 +406144,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-fief-version
+      - type: implements
+        target: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
       - type: implements
         target: REQ-ui-fief-agent-version
   - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getagentinstalled
@@ -405945,6 +406317,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-fees-by-rule
       - type: implements
+        target: REQ-decision-d291-8-fee-rule-must-be-set
+      - type: implements
         target: REQ-fiefs-owners-fee-rule
   - id: SYM-feerule-cmd-core-fiefconnections-ownersrules-of
     title: ownersRules.of
@@ -405960,6 +406334,8 @@ symbols:
         target: TEST-core-fief-fee-rule
       - type: covered_by
         target: TEST-core-fief-fees-by-rule
+      - type: implements
+        target: REQ-decision-d291-8-fee-rule-must-be-set
       - type: implements
         target: REQ-fiefs-owners-fee-rule
   - id: SYM-feerule-cmd-core-fiefconnections-ownersfees-fee
@@ -406135,6 +406511,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-decision-d291-8-fee-rule-must-be-set
       - type: implements
         target: REQ-fiefs-owners-fee-rule
   - id: SYM-feerule-fiefs-fill-budget-feesalone
@@ -409086,6 +409464,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sale-preview
       - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
+      - type: implements
         target: REQ-execution-owner-sale
   - id: SYM-ownsale-fiefs-salepreview-fief-priceas
     title: Fief.priceAs
@@ -409199,6 +409579,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-sale-order
+      - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
       - type: implements
         target: REQ-identity-sale-signature
   - id: SYM-ownsale-identity-app-salesignature-pendingsale
@@ -410065,6 +410447,8 @@ symbols:
       - type: covered_by
         target: TEST-core-owner-sales
       - type: implements
+        target: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+      - type: implements
         target: REQ-execution-owner-sale
       - type: implements
         target: REQ-ui-owner-sales
@@ -410081,6 +410465,8 @@ symbols:
       - type: covered_by
         target: TEST-core-owner-sales
       - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
+      - type: implements
         target: REQ-execution-owner-sale
       - type: implements
         target: REQ-ui-owner-sales
@@ -410096,6 +410482,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-decision-d266-2-signature-covers-the-percentage
       - type: implements
         target: REQ-execution-owner-sale
       - type: implements
@@ -414921,6 +415309,8 @@ symbols:
       - type: covered_by
         target: TEST-core-owner-sales
       - type: implements
+        target: REQ-decision-d306-5-owners-sale-ends-with-its-session
+      - type: implements
         target: REQ-execution-owner-sale
   - id: SYM-ownsale-execution-app-selling-budgetledger-salecloses
     title: BudgetLedger.saleCloses
@@ -414936,6 +415326,8 @@ symbols:
         target: TEST-core-fief-sale
       - type: covered_by
         target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-decision-d306-5-owners-sale-ends-with-its-session
       - type: implements
         target: REQ-execution-owner-sale
   - id: SYM-ownsale-execution-app-selling-budgetledger-saleconnection

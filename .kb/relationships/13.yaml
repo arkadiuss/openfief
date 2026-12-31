@@ -2064,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c459dde5efc
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-revoke
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:48:08.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-065ab58f8c03

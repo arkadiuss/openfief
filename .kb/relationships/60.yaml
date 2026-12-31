@@ -2036,3 +2036,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a2a25669745
+  - type: implements
+    from: SYM-fq-ingest-scheduler-marketdatascope
+    to: REQ-decision-d93-1-sync-request-carries-fief-instruments
+    created_at: 2026-12-31T18:35:09.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3badc0f24c99
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:05.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8fa3b0462ec
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:06:32.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fad1e5f105e8

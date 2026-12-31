@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-034636f0290e
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-lastdue
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:03:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5268ae8bdb5

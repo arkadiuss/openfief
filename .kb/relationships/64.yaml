@@ -2092,3 +2092,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e80f4e515d3
+  - type: validates
+    from: TEST-core-submit-checks
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:41:43.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d965f6b41904
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-tools-toolsservice
+    to: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    created_at: 2026-12-31T18:59:56.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4039a961ba10

@@ -1700,3 +1700,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d45c337a0103
+  - type: validates
+    from: TEST-core-kills-in-time
+    to: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+    created_at: 2026-12-31T19:10:14.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9140dd15b94

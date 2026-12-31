@@ -1882,3 +1882,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-975fd95f7aa9
+  - type: validates
+    from: TEST-core-approvals-taken-back
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:43:54.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ba5a4f13aaa
+  - type: validates
+    from: TEST-plugins-agent-manifest
+    to: REQ-decision-d240-4-no-capability-tokens
+    created_at: 2026-12-31T18:55:23.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0d78a5cabe
+  - type: validates
+    from: TEST-plugins-agent-manifest
+    to: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    created_at: 2026-12-31T18:59:34.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1281ea5fbc9
+  - type: specified_by
+    from: REQ-decision-d260-1-default-wake-schedule
+    to: SCEN-orchestration-wake-schedule
+    created_at: 2026-12-31T19:02:29.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-474086569776
+  - type: specified_by
+    from: REQ-decision-d260-1-default-wake-schedule
+    to: SCEN-orchestration-owner-settings
+    created_at: 2026-12-31T19:02:29.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1357c38f1678
+  - type: specified_by
+    from: REQ-decision-d260-1-default-wake-schedule
+    to: SCEN-orchestration-event-wakes
+    created_at: 2026-12-31T19:02:30.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-197c78fec9f1

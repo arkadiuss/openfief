@@ -2029,3 +2029,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-465d5f6eaef8
+  - type: validates
+    from: TEST-plugins-fief-instruments
+    to: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+    created_at: 2026-12-31T18:38:40.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e9072e2165a
+  - type: specified_by
+    from: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    to: SCEN-execution-order-expires
+    created_at: 2026-12-31T19:07:07.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-782d473515ee
+  - type: specified_by
+    from: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    to: SCEN-ui-owner-sells
+    created_at: 2026-12-31T19:07:07.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b643f263528
+  - type: specified_by
+    from: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    to: SCEN-execution-manual-expires
+    created_at: 2026-12-31T19:07:07.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afc5fc770596

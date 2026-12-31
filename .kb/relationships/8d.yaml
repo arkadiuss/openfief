@@ -1889,3 +1889,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3edd1eaa38b
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-mayactivate
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:31.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0c54382b005
+  - type: validates
+    from: TEST-core-agent-tools
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:03.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9898fdfb769
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    created_at: 2026-12-31T18:54:57.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1f71d8a2c34
+  - type: validates
+    from: TEST-core-agent-tools
+    to: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    created_at: 2026-12-31T18:59:31.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc83bf9066d4
+  - type: validates
+    from: TEST-core-agent-tools
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:00:04.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcd2d23626ed
+  - type: validates
+    from: TEST-core-agent-tools
+    to: REQ-decision-d253-3-agent-may-read-every-limit
+    created_at: 2026-12-31T19:01:56.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb9df4623f8b
+  - type: validates
+    from: TEST-core-agent-tools
+    to: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    created_at: 2026-12-31T19:03:56.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18e38661e094
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: REQ-decision-d275-2-kill-stands-until-cleared
+    created_at: 2026-12-31T19:07:47.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5f96d93a928

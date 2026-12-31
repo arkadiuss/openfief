@@ -2015,3 +2015,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e31f5a5d1c4
+  - type: specified_by
+    from: REQ-decision-d239-15-approved-lasts-seven-days
+    to: SCEN-core-approval-lapses-untraded
+    created_at: 2026-12-31T18:45:29.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5a048650a38
+  - type: specified_by
+    from: REQ-decision-d239-15-approved-lasts-seven-days
+    to: SCEN-fiefs-approval-lapses
+    created_at: 2026-12-31T18:45:29.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e049d717582
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
+    to: REQ-decision-d291-8-fee-rule-must-be-set
+    created_at: 2026-12-31T19:14:15.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df23ab152eed

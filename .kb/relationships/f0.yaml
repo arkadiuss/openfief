@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96f112e994f3
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-round
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:57.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d0f703b2b80

@@ -1868,3 +1868,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b75e7d005220
+  - type: specified_by
+    from: REQ-decision-d275-5-kill-ends-unsigned-requests
+    to: SCEN-fiefs-kill-ends-requests
+    created_at: 2026-12-31T19:11:59.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baa761e8ea31
+  - type: specified_by
+    from: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    to: SCEN-fiefs-agent-upgrade-unseen
+    created_at: 2026-12-31T19:20:59.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-820c06878b61
+  - type: specified_by
+    from: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    to: SCEN-fiefs-agent-runs-nothing
+    created_at: 2026-12-31T19:20:59.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04400805158
+  - type: specified_by
+    from: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    to: SCEN-fiefs-agent-upgrade-old-sight
+    created_at: 2026-12-31T19:20:59.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ec613f20de3

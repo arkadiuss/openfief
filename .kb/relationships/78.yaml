@@ -2120,3 +2120,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c74847750a7
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-sellall
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:54.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd269d0b0b5c

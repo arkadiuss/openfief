@@ -1609,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5bc0748816e
+  - type: specified_by
+    from: REQ-decision-d253-3-agent-may-read-every-limit
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T19:01:51.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54408e8af0cf
+  - type: specified_by
+    from: REQ-decision-d253-3-agent-may-read-every-limit
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T19:01:52.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6749d6ef10ef
+  - type: specified_by
+    from: REQ-decision-d253-3-agent-may-read-every-limit
+    to: SCEN-orchestration-agent-tools-intents
+    created_at: 2026-12-31T19:01:52.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccedc6354090

@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f1e6a466542
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-calls-wakes-maycall
+    to: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    created_at: 2026-12-31T18:54:42.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c722682443d3

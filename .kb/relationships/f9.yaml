@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a202f9018f89
+  - type: implements
+    from: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:44:54.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20ef17f150c0

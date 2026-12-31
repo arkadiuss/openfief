@@ -2008,3 +2008,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66b3591ef653
+  - type: implements
+    from: SYM-ingest-new-market-data-scope
+    to: REQ-decision-d93-1-sync-request-carries-fief-instruments
+    created_at: 2026-12-31T18:35:33.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f537bfdcbc7
+  - type: implements
+    from: SYM-ingest-new-market-data-scope
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:37:14.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ada7615f487e
+  - type: validates
+    from: TEST-core-drawdown-watch
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:08.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89ae5ce8173b
+  - type: validates
+    from: TEST-core-drawdown-watch
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:57:58.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbfbfafb2038
+  - type: validates
+    from: TEST-core-drawdown-watch
+    to: REQ-decision-d246-10-suspension-from-a-corrected-price-stands
+    created_at: 2026-12-31T18:58:57.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74c11fb42d56
