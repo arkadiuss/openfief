@@ -421212,3 +421212,15 @@ symbols:
         target: TEST-core-fief-attention
       - type: implements
         target: REQ-attention-undecided-check
+  - id: SYM-m1-cmd-core-budgetledger-test-testarevocationssignaturerevokesonceandstaysaskept
+    title: TestARevocationsSignatureRevokesOnceAndStaysAsKept
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-239 in section 4 of docs/DESIGN.md with the coordinator session's brief on the tests of the signed revocation's table, 2026-12-31
+      recorded_at: 2026-12-31T21:35:15.525Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
