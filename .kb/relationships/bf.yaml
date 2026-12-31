@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-165638bec968
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-namesorder
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:55:28.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb7434b3a606
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-namesorder
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:55:28.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-017ca2dcb71e

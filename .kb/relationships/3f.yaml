@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2fd5fe2476e
+  - type: executable_for
+    from: SYM-lotfix-ingest-connectapi-service-test-namedin
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:02:54.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-909f77666d4c

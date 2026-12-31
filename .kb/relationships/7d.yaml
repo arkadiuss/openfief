@@ -2015,3 +2015,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fa8148594dd
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-entered-keepsall
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:53:57.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0359dc65d535
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-entered-keepsall
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:53:57.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ed454b50f31
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-lotrow-seriesat
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:54:33.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aedb177c5944
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-lotrow-seriesat
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:54:33.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7a5cbb77ff6

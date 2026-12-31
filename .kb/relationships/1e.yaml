@@ -1861,3 +1861,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c12b1000c12
+  - type: implements
+    from: SYM-lotfix-ingest-app-bondlots-bondlots-keep
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:51:09.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91d53126dc1c
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-bondlots-keep
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:51:10.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-818544e82b1e
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-bondlots-keep
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:51:10.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00bcc558c89b

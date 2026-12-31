@@ -94,6 +94,24 @@ type StoredTerms interface {
 	AllBondTerms(ctx context.Context) (map[ledger.ISIN]pl.Terms, error)
 }
 
+// EntryLock lets one entry of bond lots at a time decide what it replaces.
+// *ingest/postgres.Store implements it.
+type EntryLock interface {
+	// LockLotEntries waits for every other entry that holds the lock, and holds
+	// it until the transaction ctx carries ends.
+	LockLotEntries(ctx context.Context) error
+}
+
+// Confirmed is what the owner confirmed that lots replace.
+type Confirmed struct {
+	// Everything says that the caller doesn't ask to keep what was entered.
+	Everything bool
+	// Replaces names what the owner was asked about, as an
+	// ingest.ReplacesError or ReadList.Replaces does. A lot that replaces
+	// anything else is refused.
+	Replaces []string
+}
+
 // BondLots takes treasury bond lots the owner enters by hand in the
 // built-in UI (D-9) and hands each to the connector instance bound to its
 // account, which maps it; the core imports what it delivers like any
@@ -109,6 +127,9 @@ type BondLots struct {
 	// lots are entered already; nil tells neither anything, so only the lot's
 	// own transactions are deleted.
 	Booked AccountTransactions
+	// Entries lets one entry of lots at a time decide what it replaces; nil lets
+	// them all.
+	Entries EntryLock
 	// Terms reads the series' terms, to tell the owner before a lot replaces
 	// those they entered with the published ones (D-97); nil tells nothing.
 	Terms StoredTerms
@@ -140,15 +161,16 @@ type BondLots struct {
 // Entering the same lot again imports nothing new. A lot that would replace
 // another of its series and day is refused with ingest.ErrBondLotEntered, and one
 // that would replace terms the owner entered with other published ones with
-// ingest.ErrBondTermsEntered, unless replace says that the owner confirmed it.
-func (b *BondLots) Add(ctx context.Context, origin, sessionToken string, account ledger.AccountID, lot *ingest.BondLot, replace bool) (ingest.Batch, error) {
+// ingest.ErrBondTermsEntered, in an *ingest.ReplacesError, unless confirmed names
+// it. Both are decided in the transaction that books the lot.
+func (b *BondLots) Add(ctx context.Context, origin, sessionToken string, account ledger.AccountID, lot *ingest.BondLot, confirmed Confirmed) (ingest.Batch, error) {
 	if err := mayChange(ctx, b.Owners, origin, sessionToken, account); err != nil {
 		return ingest.Batch{}, fmt.Errorf("adding a bond lot: %w", err)
 	}
 	if err := lot.Validate(b.Today()); err != nil {
 		return ingest.Batch{}, fmt.Errorf("adding a bond lot: %w", err)
 	}
-	batch, err := b.add(ctx, origin, sessionToken, account, []ingest.BondLot{*lot}, replace)
+	batch, err := b.add(ctx, origin, sessionToken, account, []ingest.BondLot{*lot}, confirmed)
 	if err != nil {
 		return ingest.Batch{}, fmt.Errorf("adding a bond lot: %w", err)
 	}
@@ -181,6 +203,9 @@ func (b *BondLots) ReadLines(ctx context.Context, origin, sessionToken string, a
 		return nil, fmt.Errorf("reading bond lots: %w", err)
 	}
 	out.Terms = ingest.Replaced(own, prepared.BondTerms())
+	for i := range out.Terms {
+		out.Replaces = append(out.Replaces, out.Terms[i].Name())
+	}
 	return out, nil
 }
 
@@ -192,6 +217,9 @@ type ReadList struct {
 	// Terms are the terms the owner entered that booking the list replaces with
 	// the published ones.
 	Terms []ingest.ReplacedTerms
+	// Replaces names every lot and terms booking the list replaces, for the
+	// owner to confirm.
+	Replaces []string
 }
 
 // lots are the lots booking the list books.
@@ -220,10 +248,10 @@ type ReadLine struct {
 // and returns the lines as ReadLines read them just before (D-315). With any
 // line wrong, or only skipped ones, it books none, wrapping
 // ingest.ErrBondLotLines; otherwise it fails as Add does, also when a lot would
-// change another, or terms the owner entered, without the owner's replace.
+// change another, or terms the owner entered, that confirmed doesn't name.
 // Booking the same list again, as a form sent twice does, changes nothing
 // (D-98).
-func (b *BondLots) AddLines(ctx context.Context, origin, sessionToken string, account ledger.AccountID, text string, replace bool) (ingest.Batch, []ReadLine, error) {
+func (b *BondLots) AddLines(ctx context.Context, origin, sessionToken string, account ledger.AccountID, text string, confirmed []string) (ingest.Batch, []ReadLine, error) {
 	list, err := b.readLines(ctx, origin, sessionToken, account, text)
 	if err != nil {
 		return ingest.Batch{}, nil, fmt.Errorf("adding bond lots: %w", err)
@@ -238,7 +266,7 @@ func (b *BondLots) AddLines(ctx context.Context, origin, sessionToken string, ac
 		return ingest.Batch{}, nil, fmt.Errorf("adding bond lots: %w: every line is skipped", kernel.Refuse(ingest.ErrBondLotLines,
 			"No line of the list adds a lot, so nothing was added."))
 	}
-	batch, err := b.add(ctx, origin, sessionToken, account, lots, replace)
+	batch, err := b.add(ctx, origin, sessionToken, account, lots, Confirmed{Replaces: confirmed})
 	if err != nil {
 		return ingest.Batch{}, nil, fmt.Errorf("adding bond lots: %w", err)
 	}
@@ -301,6 +329,7 @@ func (b *BondLots) readLines(ctx context.Context, origin, sessionToken string, a
 			out.Lines[i].Entered, out.Lines[i].Changes = &had, !had.SameAs(&l.Lot)
 		}
 	}
+	out.Replaces = entered.Replaces(out.lots())
 	return out, nil
 }
 
@@ -342,55 +371,59 @@ func (b *BondLots) prepare(ctx context.Context, account ledger.AccountID, lots [
 	return instance, prepared, err
 }
 
-// prepareKeeping is prepare for lots the owner didn't confirm to replace
-// anything with. It refuses lots that would replace an entered one, or the terms
-// the owner entered for their series, and names both when both would be.
-func (b *BondLots) prepareKeeping(ctx context.Context, account ledger.AccountID, lots []ingest.BondLot) (string, *PreparedDelivery, error) {
+// keep refuses lots that would replace what the owner entered before and
+// confirmed doesn't name: another lot of the same series and day, or the terms of
+// a series. Without prepared, what the connector delivers for them, it can't tell
+// which terms would be, and then leaves lots of such a series for later.
+func (b *BondLots) keep(ctx context.Context, account ledger.AccountID, lots []ingest.BondLot, prepared *PreparedDelivery, confirmed Confirmed) error {
+	if confirmed.Everything {
+		return nil
+	}
 	entered, err := b.entered(ctx, account)
 	if err != nil {
-		return "", nil, err
+		return err
 	}
 	own, err := b.ownTerms(ctx, lots)
 	if err != nil {
-		return "", nil, err
+		return err
 	}
-	kept := entered.Keeps(lots)
-	if kept != nil && len(own) == 0 {
-		return "", nil, fmt.Errorf("without the owner's confirmation: %w", kept)
-	}
-	instance, prepared, err := b.prepare(ctx, account, lots)
-	if err != nil {
-		return "", nil, err
-	}
-	terms := ingest.KeepsTerms(ingest.Replaced(own, prepared.BondTerms()))
+	var terms []ingest.ReplacedTerms
 	switch {
-	case kept != nil && terms != nil:
-		both := errors.Join(kept, terms)
-		return "", nil, fmt.Errorf("without the owner's confirmation: %w", kernel.Refuse(both, kernel.PublicTextOf(kept)+" "+kernel.PublicTextOf(terms)))
-	case kept != nil:
-		return "", nil, fmt.Errorf("without the owner's confirmation: %w", kept)
-	case terms != nil:
-		return "", nil, fmt.Errorf("without the owner's confirmation: %w", terms)
+	case prepared != nil:
+		terms = ingest.Replaced(own, prepared.BondTerms())
+	case len(own) > 0:
+		return nil
 	}
-	return instance, prepared, nil
+	if err := entered.KeepsAll(lots, terms, confirmed.Replaces); err != nil {
+		return fmt.Errorf("without the owner's confirmation: %w", err)
+	}
+	return nil
 }
 
-// add hands lots, checked already and with replace confirmed, to the one
-// connector instance bound to account and imports and records what it delivers
-// as one audited change.
-func (b *BondLots) add(ctx context.Context, origin, sessionToken string, account ledger.AccountID, lots []ingest.BondLot, replace bool) (ingest.Batch, error) {
+// add hands lots, checked already, to the one connector instance bound to
+// account and imports and records what it delivers as one audited change. What
+// they replace is decided in the change's transaction, where no other entry
+// comes between, and before the connector is asked where that can be told.
+func (b *BondLots) add(ctx context.Context, origin, sessionToken string, account ledger.AccountID, lots []ingest.BondLot, confirmed Confirmed) (ingest.Batch, error) {
+	if err := b.keep(ctx, account, lots, nil, confirmed); err != nil {
+		return ingest.Batch{}, err
+	}
 	// The connector is asked before the change's transaction opens: no network
 	// call is made inside it (D-211). Only its writes are the change.
-	prepare := b.prepareKeeping
-	if replace {
-		prepare = b.prepare
-	}
-	instance, prepared, err := prepare(ctx, account, lots)
+	instance, prepared, err := b.prepare(ctx, account, lots)
 	if err != nil {
 		return ingest.Batch{}, err
 	}
 	var batch ingest.Batch
 	err = audited(ctx, b.Audit, origin, sessionToken, auditBondLotAdded, []string{accountRef(account), instanceRef(instance)}, func(ctx context.Context) error {
+		if b.Entries != nil {
+			if lockErr := b.Entries.LockLotEntries(ctx); lockErr != nil {
+				return fmt.Errorf("locking the entries of lots: %w", lockErr)
+			}
+		}
+		if keepErr := b.keep(ctx, account, lots, prepared, confirmed); keepErr != nil {
+			return keepErr
+		}
 		var importErr error
 		if batch, importErr = b.Connectors.Commit(ctx, prepared); importErr != nil {
 			return fmt.Errorf("import bond lots into %s: %w", instance, importErr)

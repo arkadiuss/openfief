@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c8714cdebb7
+  - type: implements
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-getreplaces
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:09:23.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16007bc0f7c1
+  - type: covered_by
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-getreplaces
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:09:23.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-450d75f7ccba

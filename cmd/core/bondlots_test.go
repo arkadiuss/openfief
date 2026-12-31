@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http/httptest"
 	"slices"
@@ -177,7 +178,7 @@ func checkBondLotList(t *testing.T, lots bondLotAPI, session string) {
 	)
 	for _, step := range []struct {
 		name, text                  string
-		replace                     bool
+		replace, shown              bool
 		refused                     connect.Code
 		added, versioned, unchanged int32
 	}{
@@ -186,11 +187,20 @@ func checkBondLotList(t *testing.T, lots bondLotAPI, session string) {
 		{name: "the same list again", text: list, unchanged: 4},
 		{name: "another number of bonds", text: other, refused: connect.CodeAlreadyExists},
 		{name: "the published terms in place of the owner's", text: "EDO0536 1 2036-05-05", refused: connect.CodeAlreadyExists},
-		{name: "a confirmed replacement", text: other, replace: true, versioned: 2},
+		{name: "a replacement the owner wasn't shown", text: other, replace: true, refused: connect.CodeAlreadyExists},
+		{name: "a confirmed replacement", text: other, replace: true, shown: true, versioned: 2},
 	} {
-		got, err := lots.AddBondLots(t.Context(), connect.NewRequest(&ingestv1.AddBondLotsRequest{
-			Origin: localUI, SessionToken: session, AccountId: string(demo.BondsAccount), Text: step.text, Replace: step.replace,
-		}))
+		req := &ingestv1.AddBondLotsRequest{Origin: localUI, SessionToken: session, AccountId: string(demo.BondsAccount), Text: step.text, Replace: step.replace}
+		if step.shown {
+			read, err := lots.ReadBondLots(t.Context(), connect.NewRequest(&ingestv1.ReadBondLotsRequest{
+				Origin: localUI, SessionToken: session, AccountId: string(demo.BondsAccount), Text: step.text,
+			}))
+			if err != nil {
+				t.Fatalf("%s: reading the list: %v", step.name, err)
+			}
+			req.Replaces = read.Msg.GetReplaces()
+		}
+		got, err := lots.AddBondLots(t.Context(), connect.NewRequest(req))
 		if err != nil {
 			if step.refused == 0 || connect.CodeOf(err) != step.refused {
 				t.Fatalf("%s: %v, want code %v", step.name, err, step.refused)
@@ -201,6 +211,57 @@ func checkBondLotList(t *testing.T, lots bondLotAPI, session string) {
 		if diff := cmp.Diff(want, []any{step.refused, got.Msg.GetNew(), got.Msg.GetNewVersions(), got.Msg.GetUnchanged()}); diff != "" {
 			t.Errorf("%s: code, new, new versions and unchanged (-want +got):\n%s", step.name, diff)
 		}
+	}
+}
+
+// TestTwoLotsOfOneDayAtOnce enters two lots of one series and day at the same
+// time, each before the other is booked: one is booked, and the other is refused
+// with it named, never booked over it unasked (D-315).
+func TestTwoLotsOfOneDayAtOnce(t *testing.T) {
+	t.Parallel()
+	r := newBondRace(t)
+	gate := newGate()
+	r.conn.gmu.Lock()
+	r.conn.delete = gate
+	r.conn.gmu.Unlock()
+	purchased, err := kernel.ParseDate("2026-05-04")
+	if err != nil {
+		t.Fatalf("ParseDate: %v", err)
+	}
+	const entries = 2
+	errs := make(chan error, entries)
+	for n := range entries {
+		lot := ingest.BondLot{Terms: edoTerms(t), Quantity: kernel.NewQuantity(kernel.NewDecimal(int64(n)+1, 0)), Purchased: purchased, Purchase: ingest.PurchaseCash}
+		go func() { errs <- addBondLot(t.Context(), r.dsn, r.port, &lot) }()
+	}
+	for range entries {
+		<-gate.started // both were checked, and neither is booked
+	}
+	close(gate.release)
+	first, second := <-errs, <-errs
+	if first != nil {
+		first, second = second, first
+	}
+	refused, ok := errors.AsType[*ingest.ReplacesError](second)
+	if first != nil || !ok || len(refused.Replaces) != 1 {
+		t.Errorf("entering both = %v and %v; want one booked and the other refused with it named", first, second)
+	}
+	// The account's other lot, and the deposit and the buy of the one booked.
+	if keys := currentKeys(t, r.dsn); len(keys) != 3 {
+		t.Errorf("current transactions %v, want three", keys)
+	}
+}
+
+// edoTerms are synthetic terms of EDO0536 the owner entered.
+func edoTerms(t *testing.T) pl.Terms {
+	t.Helper()
+	s, err := pl.ParseSeries("EDO0536")
+	if err != nil {
+		t.Fatalf("ParseSeries: %v", err)
+	}
+	return pl.Terms{
+		Series: s, FirstPeriodRate: kernel.NewDecimal(68, -3), Margin: kernel.NewDecimal(2, -2),
+		EarlyRedemptionFee: kernel.NewMoney(kernel.NewDecimal(2, 0), pl.Nominal().Currency()), FeeSource: pl.FeeEntered,
 	}
 }
 

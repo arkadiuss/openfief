@@ -330,7 +330,7 @@
       </div>
     </div>
     </details>
-    {{if .Replaces}}<label class="check"><input type="checkbox" name="replace" value="1" required>Replace what I entered before</label>{{end}}
+    {{if .Replaces}}{{range .Replaces}}<input type="hidden" name="replaces" value="{{.}}">{{end}}<label class="check"><input type="checkbox" name="replace" value="1"{{if .Replace}} checked{{end}}>Replace what I entered before</label>{{end}}
     <div class="actions"><button type="submit" class="primary" name="then" value="another">Add and enter another</button><button type="submit" name="then" value="finish">Add and finish</button></div>
   </form>
 </section>
@@ -356,7 +356,7 @@
   {{if or .New .Changes}}
   <form method="post" action="/accounts/{{$.Account.Id}}/bond-lots/many?tab=lots#many-lots">
     <textarea name="lots" hidden aria-hidden="true">
-{{.Text}}</textarea><input type="hidden" name="confirm" value="1">{{if or .Changes .Terms}}<input type="hidden" name="replace" value="1">{{end}}
+{{.Text}}</textarea><input type="hidden" name="confirm" value="1">{{range .Replaces}}<input type="hidden" name="replaces" value="{{.}}">{{end}}
     <div class="actions"><button type="submit" class="primary">{{$changes := .Changes}}{{with .New}}Add {{template "lot-count" .}}{{with $changes}} and change {{.}}{{end}}{{else}}Change {{template "lot-count" $changes}}{{end}}{{if .Terms}}, replace my terms{{end}}</button></div>
   </form>
   {{end}}

@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83b2acdc708d
+  - type: implements
+    from: SYM-lotfix-views-ui-lotsadded-valuing
+    to: REQ-ui-bond-lot-list
+    created_at: 2026-12-31T18:00:59.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5c9185b2d39
+  - type: covered_by
+    from: SYM-lotfix-views-ui-lotsadded-valuing
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:00:59.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df4ded7ae752

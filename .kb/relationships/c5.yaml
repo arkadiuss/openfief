@@ -1896,17 +1896,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1804e80b5e28
-  - type: covered_by
-    from: SYM-m1-ingest-app-bondlots-bondlots-preparekeeping
-    to: TEST-ingest-app-bondlots
-    created_at: 2026-12-31T12:35:31.773Z
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-bondlots-test-edoterms
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T18:03:20.725Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a709eb95df6f
-  - type: implements
-    from: SYM-m1-ingest-app-bondlots-bondlots-preparekeeping
-    to: REQ-ingest-bond-lot-list
-    created_at: 2026-12-31T12:35:31.801Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a57c93d8f2eb
+    id: rel-550d89b2aa61

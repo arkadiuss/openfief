@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48453d852c1a
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-lateentry
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:40.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9945a6bcf4b0

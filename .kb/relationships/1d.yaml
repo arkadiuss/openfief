@@ -2344,3 +2344,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8c9fdd5281a
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadnumberedorders
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T18:01:22.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efa01b5140d5
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-lateentry-locklotentries
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:12.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-442ec46f830a

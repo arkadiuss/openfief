@@ -56,7 +56,9 @@ func (s *service) AddBondLot(ctx context.Context, req *connect.Request[ingestv1.
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	b, err := s.lots.Add(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), ledger.AccountID(req.Msg.GetAccountId()), &lot, !req.Msg.GetKeepEntered())
+	b, err := s.lots.Add(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), ledger.AccountID(req.Msg.GetAccountId()), &lot, app.Confirmed{
+		Everything: !req.Msg.GetKeepEntered(), Replaces: req.Msg.GetReplaces(),
+	})
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
@@ -87,7 +89,7 @@ func (s *service) ReadBondLots(ctx context.Context, req *connect.Request[ingestv
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	out := &ingestv1.ReadBondLotsResponse{Lines: lineMessages(list.Lines)}
+	out := &ingestv1.ReadBondLotsResponse{Lines: lineMessages(list.Lines), Replaces: list.Replaces}
 	for _, l := range list.LeftOut {
 		out.LeftOut = append(out.LeftOut, &ingestv1.LeftOutLine{Number: count(l.Number), Text: l.Text})
 	}
@@ -99,7 +101,11 @@ func (s *service) ReadBondLots(ctx context.Context, req *connect.Request[ingestv
 
 // AddBondLots books every lot of a list, or none.
 func (s *service) AddBondLots(ctx context.Context, req *connect.Request[ingestv1.AddBondLotsRequest]) (*connect.Response[ingestv1.AddBondLotsResponse], error) {
-	b, lines, err := s.lots.AddLines(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), ledger.AccountID(req.Msg.GetAccountId()), req.Msg.GetText(), req.Msg.GetReplace())
+	var confirmed []string
+	if req.Msg.GetReplace() {
+		confirmed = req.Msg.GetReplaces()
+	}
+	b, lines, err := s.lots.AddLines(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), ledger.AccountID(req.Msg.GetAccountId()), req.Msg.GetText(), confirmed)
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
@@ -172,10 +178,25 @@ func count(n int) int32 {
 func (s *service) fail(ctx context.Context, err error) *connect.Error {
 	if code, refused := bondLotCode(err); refused {
 		s.log.LogAttrs(ctx, slog.LevelInfo, "bond lot call refused", slog.String("code", code.String()), slog.String("error", app.LogSafe(err)))
-		return connect.NewError(code, kernel.PublicTextOf(err))
+		out := connect.NewError(code, kernel.PublicTextOf(err))
+		if replaces, ok := errors.AsType[*ingest.ReplacesError](err); ok {
+			s.addReplaces(ctx, out, replaces)
+		}
+		return out
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "bond lot call failed", slog.String("error", app.LogSafe(err)))
 	return connect.NewError(connect.CodeInternal, kernel.TextFailed)
+}
+
+// addReplaces has out name what the refused lots would replace, for the owner to
+// confirm.
+func (s *service) addReplaces(ctx context.Context, out *connect.Error, e *ingest.ReplacesError) {
+	detail, err := connect.NewErrorDetail(&ingestv1.BondLotReplaces{Replaces: e.Replaces})
+	if err != nil {
+		s.log.LogAttrs(ctx, slog.LevelError, "adding an error detail failed", slog.String("error", kernel.LogSafe(err)))
+		return
+	}
+	out.AddDetail(detail)
 }
 
 // bondLotCode returns the Connect code of a refusal, or false for a failure

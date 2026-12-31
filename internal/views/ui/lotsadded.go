@@ -24,17 +24,28 @@ const (
 	nextLotParam     = "next"
 	// keySeparator is between two keys.
 	keySeparator = "."
+	// maxNamedLots is how many lots the query names. Of more it gives only how
+	// many there are: every proxy logs an address, and the browser gets it in a
+	// header.
+	maxNamedLots = 5
 )
 
 // lotKey names an open lot in the query by its series and purchase date.
 func lotKey(series, purchased string) string { return series + "_" + purchased }
 
 // lotsAddedHref is the account's Lots tab saying which lots were just entered,
-// their keys by the parameter that says what became of them: at the form for
-// the next one, or at the open lots.
+// their keys by the parameter that says what became of them, or only how many
+// for more than maxNamedLots: at the form for the next one, or at the open lots.
 func lotsAddedHref(id string, keys map[string][]string, next bool) string {
-	q := url.Values{tabParam: {tabLots}}
+	q, n := url.Values{tabParam: {tabLots}}, 0
+	for _, of := range keys {
+		n += len(of)
+	}
 	for param, of := range keys {
+		if n > maxNamedLots {
+			q.Set(param, strconv.Itoa(len(of)))
+			continue
+		}
 		q.Set(param, strings.Join(of, keySeparator))
 	}
 	at := "#lots-title"
@@ -68,9 +79,13 @@ type lotReading struct {
 	Loading bool
 }
 
-// lotsAdded are the lots the owner just entered, as the ledger has them.
+// lotsAdded are the lots the owner just entered, as the ledger has them, or only
+// how many when the query doesn't name them.
 type lotsAdded struct {
 	Lots []lotRow
+	// accountValuing says that the account is being valued, and so are lots
+	// just entered that the query doesn't name.
+	accountValuing bool
 	// Added, Changed and Had are how many of them were new, changed one entered
 	// before, and were in the account already.
 	Added, Changed, Had int
@@ -78,8 +93,11 @@ type lotsAdded struct {
 
 // Valuing reports whether any of them is being valued.
 func (a *lotsAdded) Valuing() bool {
-	return slices.ContainsFunc(a.Lots, func(l lotRow) bool { return l.Valuing })
+	return a.accountValuing || slices.ContainsFunc(a.Lots, func(l lotRow) bool { return l.Valuing })
 }
+
+// valuing reports whether a revaluation is under way.
+func valuing(st *viewsv1.ValuationStatus) bool { return st.GetPending() || st.GetRunning() }
 
 // One returns the lot when it is the only one.
 func (a *lotsAdded) One() *lotRow {
@@ -87,6 +105,20 @@ func (a *lotsAdded) One() *lotRow {
 		return nil
 	}
 	return &a.Lots[0]
+}
+
+// takeCounts reads how many lots were entered from a query that names none, and
+// reports whether it says so.
+func (a *lotsAdded) takeCounts(q url.Values, st *viewsv1.ValuationStatus) bool {
+	n := 0
+	for param, count := range map[string]*int{addedParam: &a.Added, changedLotsParam: &a.Changed, hadParam: &a.Had} {
+		if v, err := strconv.ParseUint(q.Get(param), 10, 8); err == nil {
+			*count = int(v)
+			n += int(v)
+		}
+	}
+	a.accountValuing = a.Added+a.Changed > 0 && valuing(st)
+	return n > maxNamedLots
 }
 
 // take counts row when the query q names it, and marks it when it is new or
@@ -135,7 +167,7 @@ func (s *server) lots(r *http.Request, sess session, data *accountData) (string,
 			entered.Lots = append(entered.Lots, row)
 		}
 	}
-	if len(entered.Lots) > 0 {
+	if len(entered.Lots) > 0 || data.BondLot != nil && entered.takeCounts(q, data.Status) {
 		data.sayAdded(entered, q.Has(nextLotParam))
 	}
 	return "", nil
@@ -146,7 +178,7 @@ func (s *server) lots(r *http.Request, sess session, data *accountData) (string,
 // lot was bought or the owner just entered it, or the series lacks an index
 // reading.
 func (l *lotRow) awaitValue(st *viewsv1.ValuationStatus) {
-	if (st.GetPending() || st.GetRunning()) && (l.Marked || st.GetValuedThrough() < l.GetOpened()) {
+	if valuing(st) && (l.Marked || st.GetValuedThrough() < l.GetOpened()) {
 		l.Valuing = true
 		return
 	}
@@ -201,6 +233,10 @@ type manyLotsForm struct {
 	// whose terms the owner entered that booking the list replaces them.
 	LeftOut []*ingestv1.LeftOutLine
 	Terms   []string
+	// Replaces names everything entered before that booking the list replaces, as
+	// the core named it. The confirmation carries it, so it covers only what the
+	// table showed.
+	Replaces []string
 	// Error is why the core didn't take the list.
 	Error string
 }
@@ -321,8 +357,9 @@ func (l lotLine) isSkipped() bool { return l.GetSkipped() != "" }
 // addManyBondLots has the core read the posted list and shows it as a table
 // (ReadBondLots), and once the owner confirms that, has it book every lot
 // (AddBondLots). The button that confirms names how many lots it changes, and
-// the owner's own terms it replaces, and only then says so to the core. The list travels with the confirmation and the
-// core reads it again, so nothing is booked that a line forbids.
+// the owner's own terms it replaces. The list travels with the confirmation, and so
+// does what the table said it replaces: the core reads the list again, books
+// nothing that a line forbids, and asks again before it replaces anything else.
 func (s *server) addManyBondLots(w http.ResponseWriter, r *http.Request, sess session) {
 	if err := r.ParseForm(); err != nil || len(r.PostForm["lots"]) != 1 {
 		s.errorPage(w, r, http.StatusBadRequest, "The bond lot form is malformed.")
@@ -347,9 +384,9 @@ func (s *server) addManyBondLots(w http.ResponseWriter, r *http.Request, sess se
 // bookManyLots books the list the owner confirmed. When that fails, the table
 // stays with the reason, or, when the list can't be read either, the list alone.
 func (s *server) bookManyLots(w http.ResponseWriter, r *http.Request, sess session, f *manyLotsForm) {
-	id := r.PathValue("id")
+	id, replaces := r.PathValue("id"), r.PostForm["replaces"]
 	got, err := s.bondLots.AddBondLots(r.Context(), connect.NewRequest(&ingestv1.AddBondLotsRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Text: f.Text, Replace: r.PostForm.Get("replace") == "1",
+		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Text: f.Text, Replace: len(replaces) > 0, Replaces: replaces,
 	}))
 	if err != nil {
 		if readErr := s.readManyLots(r, sess, f); readErr != nil {
@@ -371,7 +408,7 @@ func (s *server) readManyLots(r *http.Request, sess session, f *manyLotsForm) er
 		return fmt.Errorf("ReadBondLots: %w", err)
 	}
 	f.setLines(got.Msg.GetLines())
-	f.LeftOut, f.Terms = got.Msg.GetLeftOut(), got.Msg.GetReplacedTerms()
+	f.LeftOut, f.Terms, f.Replaces = got.Msg.GetLeftOut(), got.Msg.GetReplacedTerms(), got.Msg.GetReplaces()
 	return nil
 }
 

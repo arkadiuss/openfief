@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec77fb2deff9
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-couponrace-test-changesintx
+    to: TEST-core-bond-lot-sync-race
+    created_at: 2026-12-31T18:04:18.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45081426af67
+  - type: executable_for
+    from: SYM-lotfix-views-ui-lotsadded-test-testmanylotsstayoutoftheaddress
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:05:46.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff9acf8dae5d

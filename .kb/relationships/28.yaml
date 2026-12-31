@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e31f5a5d1c4
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-ispart
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:56:32.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7606b6ca698
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-ispart
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:56:32.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c738af285ff
