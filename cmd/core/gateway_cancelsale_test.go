@@ -166,6 +166,7 @@ func TestARevocationLeavesTheOwnersSaleOpen(t *testing.T) {
 	if r := page.Reservations; len(r) != 1 || r[0].ID != string(sale) || !r[0].Owners {
 		t.Errorf("before the revocation the page has the reservations %+v, want the owner's sale alone", r)
 	}
+	wantOpenOrders(t, &page, 0)
 	_, err = f.gateway.Revoke(ctx, revoking("fief-1"))
 	noErr(t, "revoking", err)
 	for range 2 {

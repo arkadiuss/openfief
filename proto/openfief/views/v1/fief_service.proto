@@ -360,6 +360,10 @@ message Fief {
   // since. Only GetFief says it; unset while nobody can say, and with agent_image
   // unset.
   optional bool agent_installed = 34;
+  // How many of its agent's orders may still be filled, those on their way to the
+  // broker included and the owner's own sales not: what a kill would cancel. Only
+  // GetFief says it; unset when that can't be told, and once the fief is over.
+  optional int32 open_orders = 35;
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).

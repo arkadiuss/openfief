@@ -94,6 +94,14 @@ func (w *worthNow) Current(context.Context, *fiefsapp.Record) (fiefsapp.WorthNow
 	return fiefsapp.WorthNow{Strict: &w.v, Latest: &w.v}, w.err
 }
 
+// wantOpenOrders fails the test unless the page counts n open orders of the fief's agent.
+func wantOpenOrders(t *testing.T, page *views.Fief, n int) {
+	t.Helper()
+	if diff := cmp.Diff(&n, page.OpenOrders); diff != "" {
+		t.Errorf("the open orders of the agent (-want +got):\n%s", diff)
+	}
+}
+
 // TestAFiefsPageHasItsWholeBudget reads an active fief that holds units, has a buy
 // open and a kill of another agent standing: its terms, the parts of its usage and
 // what is left, and the names of what it is on.
@@ -114,7 +122,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	pages.values = &worthNow{v: fiefs.Valuation{Peak: zloty(t, "5000"), Value: zloty(t, "4999")}}
 	got, err := pages.Fief(t.Context(), "fief-1")
 	noErr(t, "reading the page", err)
-	limit, fall := kernel.NewDecimal(20, 0), kernel.NewDecimal(2, -2)
+	limit, fall, open := kernel.NewDecimal(20, 0), kernel.NewDecimal(2, -2), 1
 	want := views.Fief{
 		ID: "fief-1", State: "active", Since: f.at, Agent: "agent-1", Sleeve: "sleeve-1", SleeveName: "Satellite", Account: "account-1", AccountName: "Agents",
 		Mode: "autotrade", Lease: zloty(t, "5000"), Gains: "sweep", DrawdownLimit: &limit,
@@ -132,12 +140,16 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			Instruments: []ledger.Instrument{f.in}, MayBuy: true, MaySell: true, LargestBuy: zloty(t, "2000"), Expires: f.at.Add(30 * 24 * time.Hour),
 			BandPercent: kernel.NewDecimal(10, 0), MaxOrders: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
 		},
-		RulesVersion: 1, Connected: true,
+		RulesVersion: 1, Connected: true, OpenOrders: &open,
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 		AgentImage:   "registry.example/agent-1:1", AgentImageSince: f.at,
 	}
 	if diff := cmp.Diff(want, got, asViews()); diff != "" {
 		t.Errorf("the page (-want +got):\n%s", diff)
+	}
+	f.exec(t, "UPDATE execution.broker_order SET broker_order_id = '' WHERE intent_id = 'buy-2'")
+	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.OpenOrders != nil {
+		t.Errorf("with an order whose row doesn't say which it is the page counts %v (%v), want it to say nothing", got.OpenOrders, err)
 	}
 	pages.theses = fiefNames{noThesis: true}
 	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Mode != "autotrade" || !cmp.Equal(views.FiefThesis{ID: fiefThesis, Approved: 1}, got.Thesis) {

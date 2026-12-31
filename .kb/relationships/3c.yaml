@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-daac94103d25
+  - type: executable_for
+    from: SYM-stays-cmd-core-fiefrules-test-reconciledrules-policyversion
+    to: TEST-core-fief-sales
+    created_at: 2026-12-31T15:21:16.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3c9d715824b

@@ -8,7 +8,7 @@
 {{define "fief-rules"}}
 <div class="field"><label for="instruments">Instruments it may buy</label>
   <textarea id="instruments" name="instruments" class="mono" rows="3" autocomplete="off" spellcheck="false" aria-describedby="instruments-help">{{.Instruments}}</textarea>
-  <p class="help" id="instruments-help">One to a line: the ISIN, then the symbol. It can always sell what it holds.</p></div>
+  <p class="help" id="instruments-help">One to a line: the ISIN, then the symbol. If it may sell, it can always sell what it holds. If it may only buy, every sale is up to you.</p></div>
 <div class="fields">
   <div class="field"><label for="largest">Largest purchase</label>{{template "fief-money" typed "largest" .Largest .Currency}}
     <p class="help" id="largest-help">The most one order may buy for, at its limit price.</p></div>

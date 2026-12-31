@@ -1686,3 +1686,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b3e79552738
+  - type: implements
+    from: SYM-stays-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getopenorders
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-31T16:13:33.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-039a55d4f100
+  - type: covered_by
+    from: SYM-stays-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getopenorders
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T16:13:33.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bf1dcf4fb6d
+  - type: covered_by
+    from: SYM-stays-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getopenorders
+    to: TEST-views-fief-changes
+    created_at: 2026-12-31T16:13:33.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3afa15fff140

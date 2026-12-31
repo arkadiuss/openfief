@@ -349,8 +349,9 @@ func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fief
 }
 
 // saleServed fails with ErrSaleNotServed where saleConnection does, before anything else a sale needs is
-// read: what fails of that may pass, and this doesn't by trying again. A sale that was made already is
-// found later, whatever became of the connection, and so is a fief that can't be sold.
+// read: what fails of that may pass, and this doesn't by trying again. A sale that was made already passes
+// whatever became of the connection, and sellAll returns it once the audit log and the fees can be read.
+// So does a fief that can't be sold, which sell refuses.
 func (l *BudgetLedger) saleServed(ctx context.Context, fief fiefs.ID, sale *SignedSale) error {
 	rec, err := l.fiefs.Read(ctx, fief)
 	if err != nil {

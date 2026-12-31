@@ -37,7 +37,7 @@
     {{else}}
     {{if not (or .Fief.GetConnected .Fief.Manual)}}<p class="help">The account has no trading connection now, so draft-only is the only mode the fief can change to.</p>{{end}}
     {{if and .More (not .Suspended)}}<p><strong>More on its own</strong> than now takes your passkey, on the next page. It holds for orders the agent sends from then on.</p>{{end}}
-    {{if .Less}}<p><strong>Less on its own</strong> holds at once. Going to draft-only ends the orders that wait for you{{with .Waits}}: {{.}}{{end}}.</p>
+    {{if .Less}}<p><strong>Less on its own</strong> holds at once. Going to draft-only ends the orders that wait for you{{with .Waits}}: {{.}}{{end}}.{{with .Stays}} {{.}}{{end}}</p>
     {{else if .Suspended}}<p>It is in the strictest mode already.</p>{{end}}
     {{end}}
     {{if or .Less (and .More (not .Suspended))}}<div class="actions"><button type="submit">Change the mode</button></div>{{end}}
@@ -45,7 +45,7 @@
 </section>
 <section class="card" aria-labelledby="rules-title">
   <h2 id="rules-title">Rules for its orders</h2>
-  <p>{{if .Suspended}}Tighter rules hold at once.{{else}}Looser rules take your passkey, on the next page. Tighter ones hold at once.{{end}}</p>
+  <p>{{if .Suspended}}Tighter rules hold at once.{{else}}Looser rules take your passkey, on the next page. Tighter ones hold at once.{{end}}{{with .Stays}} {{.}}{{end}}</p>
   <form method="post" action="{{.Action}}/rules">
     <input type="hidden" name="seen" value="{{.Form.SeenRules}}">
     {{template "fief-rules" .Form}}

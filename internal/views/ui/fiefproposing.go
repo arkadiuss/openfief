@@ -181,7 +181,7 @@ func (s *server) proposePage(w http.ResponseWriter, r *http.Request, sess sessio
 	if from == nil {
 		return
 	}
-	form := newFiefForm()
+	form := newFiefForm(from.GetSuggestedDrawdownLimitPercent())
 	form.ID, form.Thesis = strings.ToLower(rand.Text()), r.URL.Query().Get(thesisParam)
 	s.showPropose(w, r, sess, http.StatusOK, proposeOf(from, nil, &form, nil))
 }
@@ -432,7 +432,7 @@ func (s *server) fiefTermsPage(w http.ResponseWriter, r *http.Request, sess sess
 	if from == nil {
 		return
 	}
-	form := newFiefForm()
+	form := newFiefForm(from.GetSuggestedDrawdownLimitPercent())
 	form.withTermsOf(f.Fief)
 	s.showPropose(w, r, sess, http.StatusOK, proposeOf(from, f, &form, nil))
 }

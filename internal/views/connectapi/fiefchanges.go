@@ -50,7 +50,7 @@ func (s *fiefChangeService) GetFiefChoices(ctx context.Context, req *connect.Req
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	out := &viewsv1.GetFiefChoicesResponse{AgentIds: got.Agents, AgentsUnknown: got.AgentsUnknown, ServesManual: s.changes.ServesManual()}
+	out := &viewsv1.GetFiefChoicesResponse{AgentIds: got.Agents, AgentsUnknown: got.AgentsUnknown, ServesManual: s.changes.ServesManual(), SuggestedDrawdownLimitPercent: got.SuggestedDrawdownLimit.String()}
 	for _, t := range got.Theses {
 		out.Theses = append(out.Theses, &viewsv1.FiefChoiceThesis{Id: t.ID, Statement: t.Statement})
 	}

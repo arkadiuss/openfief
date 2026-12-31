@@ -390,6 +390,9 @@ func TestFreeForANewFief(t *testing.T) {
 	c := f.choices(nil)
 	got, err := c.read(t.Context())
 	noErr(t, "reading the choices", err)
+	if !got.SuggestedDrawdownLimit.Equal(fiefs.SuggestedDrawdownLimit()) {
+		t.Errorf("the suggested drawdown limit is %s, want %s", got.SuggestedDrawdownLimit, fiefs.SuggestedDrawdownLimit())
+	}
 	if ids := sleeveIDs(got.Sleeves); !slices.Equal(ids, []string{"satellite", "sleeve-1"}) {
 		t.Fatalf("the sleeves are %q, want only the offensive ones", ids)
 	}

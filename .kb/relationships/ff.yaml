@@ -2078,3 +2078,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dd7647dd4a7
+  - type: implements
+    from: SYM-stays-views-ui-fiefchanging-stayswords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-31T15:19:49.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce284d3b5864
+  - type: covered_by
+    from: SYM-stays-views-ui-fiefchanging-stayswords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T15:19:50.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292c0a7d766e

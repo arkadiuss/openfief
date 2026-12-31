@@ -169,6 +169,7 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if failed := p.withOwnSales(ctx, &out); failed != nil {
 		return views.Fief{}, failed
 	}
+	out.OpenOrders = p.openOrders(ctx, listed.ID)
 	return out, nil
 }
 
@@ -298,6 +299,21 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 		out = append(out, o)
 	}
 	return out, nil
+}
+
+// openOrders counts the orders of the fief's agent that a kill would cancel, nil when they can't be
+// told: the fief's page is there without that too.
+func (p *fiefPages) openOrders(ctx context.Context, id fiefs.ID) *int {
+	open, err := p.intents.OpenOrders(ctx, id)
+	if err != nil {
+		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's page can't say how many of its orders are open", slog.String("error", kernel.LogSafe(err)))
+		return nil
+	}
+	if len(open.NotListed) > 0 {
+		return nil
+	}
+	n := len(open.Cancel)
+	return &n
 }
 
 // withOwnSales says which of the reservations of f are of sales the owner ordered (D-271).

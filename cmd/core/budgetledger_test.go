@@ -1188,6 +1188,29 @@ func TestSleeveLeasesStayWithinItsCash(t *testing.T) {
 	noErr(t, "raising into what the closed fief gave back", f.fiefs.ChangeLease(t.Context(), "fief-1", lease("5000"), newApproval()))
 }
 
+// TestAClosedFiefFreesItsLease has a fief that was active keep its lease from another one of its
+// sleeve, also while it is suspended, until the owner closes it (D-239).
+func TestAClosedFiefFreesItsLease(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.sources.cash = zloty(t, "8000")
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.propose(t, "fief-2", "8000")
+	approve := func() error {
+		return f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade))
+	}
+	if err := approve(); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("with the fief active: %v, want ErrSleeveCash", err)
+	}
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending", err)
+	if err := approve(); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("with the fief suspended: %v, want ErrSleeveCash", err)
+	}
+	noErr(t, "closing", f.fiefs.Close(t.Context(), "fief-1", ownerSessionID))
+	noErr(t, "approving on what the closed fief gave back", approve())
+}
+
 // TestTopUpStaysWithinTheSleevesCash checks that a reactivation's top-up is
 // refused while the sleeve's leases are more than its cash, or that isn't known,
 // and that a reactivation without one asks nothing of it (D-238).

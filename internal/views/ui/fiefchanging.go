@@ -60,6 +60,8 @@ type changeData struct {
 	More, Less bool
 	// Waits says how many orders wait for the owner; empty when nobody can say.
 	Waits string
+	// Stays says how many open orders a lower mode and tighter rules leave as they are (staysWords).
+	Stays string
 	// Fallen reports that the fief is below its highest value now, and Unvalued that nobody can say.
 	Fallen, Unvalued bool
 	// Compounds reports that its gains raise the lease now.
@@ -79,7 +81,7 @@ func (s *server) fiefChangePage(w http.ResponseWriter, r *http.Request, sess ses
 
 // formNow is the form with everything as the fief has it.
 func formNow(f *fiefRow) fiefForm {
-	out := newFiefForm()
+	out := newFiefForm("")
 	out.Lease = typedAs(f.GetLease().GetAmount())
 	out.withTermsOf(f.Fief)
 	out.seesNow(f.Fief)
@@ -100,7 +102,7 @@ func (s *server) showChange(w http.ResponseWriter, r *http.Request, sess session
 	data := &changeData{
 		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modes, f.GetRules()),
 		Crumbs: changeCrumbs(f, "Change it"), Errors: wrong, Sent: sent, Action: fiefChangePath + "/" + url.PathEscape(f.GetId()), Again: againPathOf(f.GetId()),
-		More: len(modes) > 1 && modes[len(modes)-1].mode != f.GetMode(), Less: f.GetMode() != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY, Waits: waitsNow(&waiting),
+		More: len(modes) > 1 && modes[len(modes)-1].mode != f.GetMode(), Less: f.GetMode() != viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY, Waits: waitsNow(&waiting), Stays: staysWords(f.Fief),
 		Fallen: !isZero(f.Worth.Fall), Unvalued: f.Worth.Fall == "", Compounds: f.GetGains() == viewsv1.FiefGains_FIEF_GAINS_COMPOUND,
 	}
 	s.show(w, r, status, "fiefchange", page{Title: fiefChangeTitle, OfFiefs: true, Session: &sess, Data: data})
@@ -126,6 +128,24 @@ func waitsNow(waiting *fiefList[fiefOrderRow]) string {
 		return "none now"
 	}
 	return strconv.Itoa(len(waiting.Rows)) + " now"
+}
+
+// staysWords says how many of the orders of the fief's agent are open, which a lower mode and tighter
+// rules leave alone and a kill stops (D-268, D-302). It is empty where there is none or nobody can say,
+// and where that isn't so: those of a fief that is suspended or killed are being cancelled, and a kill
+// stops none that OpenFief has no trading connection for or that the owner places by hand.
+func staysWords(f *viewsv1.Fief) string {
+	if f.GetState() != viewsv1.FiefState_FIEF_STATE_ACTIVE || len(f.GetKills()) > 0 || !f.GetConnected() || f.GetMode() == viewsv1.FiefMode_FIEF_MODE_MANUAL {
+		return ""
+	}
+	switch n := f.GetOpenOrders(); {
+	case n < 1:
+		return ""
+	case n == 1:
+		return "1 of its orders is open and stays as it is. A kill stops it."
+	default:
+		return strconv.Itoa(int(n)) + " of its orders are open and stay as they are. A kill stops them."
+	}
 }
 
 // changeFief sends one of the page's forms: the lease, the mode, the rules or the settings. What gives
@@ -331,7 +351,7 @@ func holdsNowWords(what string, q url.Values, f *viewsv1.Fief) string {
 		return "The new rules hold now, for every order that is checked from here on, one that already waits included."
 	case changedSettings:
 		if q.Has(suspendedParam) && f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED {
-			return "The new settings hold now. The fief had fallen as far as the new drawdown limit already, so it is suspended. Nothing was sold."
+			return "The new settings hold now. The fief had fallen as far as the new drawdown limit already, so it is suspended. The suspension sold nothing."
 		}
 		return "The new settings hold now."
 	}

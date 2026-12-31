@@ -83,6 +83,9 @@ type Fief struct {
 	Rules        *FiefRules
 	RulesVersion int
 	Connected    bool
+	// OpenOrders is how many of its agent's orders a kill would cancel, nil when nobody can say. Only
+	// a fief read alone has it.
+	OpenOrders *int
 	// ExitLacks is what the exit-fee reserves of its holdings lack, nil for nothing.
 	ExitLacks *kernel.Money
 
