@@ -421224,3 +421224,15 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
+  - id: SYM-lotfix-ingest-lotmisread-test-testreadorderswithkindaboveseries
+    title: TestReadOrdersWithKindAboveSeries
+    status: active
+    sourceFile: internal/ingest/lotmisread_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-315 in section 4 of docs/DESIGN.md, and the coordinator session's brief on the kind of order above a series, 2026-12-31
+      recorded_at: 2026-12-31T21:48:46.349Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-misread

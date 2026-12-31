@@ -350,10 +350,12 @@ func (r *lotRow) isWord(w string) bool {
 	return len(r.cells) == 1 && r.cells[0].kind == cellWord && strings.EqualFold(r.cells[0].text, w)
 }
 
-// isOrderTitle reports whether r is nothing but a kind of order that heads no page
-// of the bond service, as "Wykup" alone may.
+// isOrderTitle reports whether r is nothing but a kind of order that makes the row
+// below it one. "Wykup" alone may head a page of the bond service, so it is none,
+// and neither is "Zakup": a row of a list that takes the one above it may take the
+// next order's value too, and so count the wrong number of bonds.
 func (r *lotRow) isOrderTitle() bool {
-	return slices.ContainsFunc([]string{"przedterminowy wykup", orderPurchase, orderExchange, "sprzedaż"}, r.isWord)
+	return slices.ContainsFunc([]string{"przedterminowy wykup", orderExchange, "sprzedaż"}, r.isWord)
 }
 
 // lineCells returns line's cells, without column headers.
