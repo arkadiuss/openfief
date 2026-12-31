@@ -61,7 +61,7 @@
     <li>You sign the {{amount .Below}}% and the units above, not the prices. OpenFief works out each lowest price again from the latest price when you confirm.</li>
     {{if .Closing}}<li>What isn't sold when the market closes ends then. Your Inbox tells you, and you can sell again at new prices.</li>{{end}}
     {{with .Unclosing}}<li data-sale-open-ended>OpenFief can't tell when the market closes for {{range $i, $in := .}}{{if $i}}, {{end}}{{template "fief-instrument" $in}}{{end}}. What isn't sold of {{if eq (len .) 1}}it{{else}}these{{end}} stays open until you cancel it.</li>{{end}}
-    {{if .Unpriced}}<li>A holding without a latest price stays unsold, unless you give it a lowest price of your own.</li>{{end}}
+    {{if .Unpriced}}<li>A holding without a latest price stays unsold, unless you give it a lowest price of your own.{{with .UnclosingUnpriced}} If you do, what isn't sold of {{range $i, $in := .}}{{if $i}}, {{end}}{{template "fief-instrument" $in}}{{end}} stays open until you cancel it, since OpenFief can't tell when the market closes.{{end}}</li>{{end}}
     <li>If a fief has changed by then{{if .Unpriced}}, or a holding you priced has a latest price{{end}}, nothing of it is sold, and this page shows you what it holds now.</li>
     <li>You can cancel an open sale on the fief's page.</li>
   </ul>

@@ -229,7 +229,7 @@ func (f *fakeFiefs) useFiefs() {
 			Reservations: []*viewsv1.FiefReservation{{Id: "intent-waiting", Side: viewsv1.TradeSide_TRADE_SIDE_BUY, Instrument: madeUpFund("SYNF", "Synthetic Fund"), Quantity: "15", LimitPrice: eur("10.00"), Held: eur("150.50")}},
 		},
 		{
-			Id: suspendedFiefID, State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, StateSince: fiefTime(80), AgentId: "agent-river",
+			Id: suspendedFiefID, Connected: true, State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, StateSince: fiefTime(80), AgentId: "agent-river",
 			SleeveId: "sleeve-offensive", SleeveName: "Offensive", AccountId: "agents-two", AccountName: "Agents two",
 			Mode: viewsv1.FiefMode_FIEF_MODE_AUTOTRADE, Lease: eur("500.00"), Gains: viewsv1.FiefGains_FIEF_GAINS_SWEEP, DrawdownLimitPercentOfPeak: "25",
 			Usage: &viewsv1.FiefUsage{

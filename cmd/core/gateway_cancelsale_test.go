@@ -176,6 +176,9 @@ func TestARevocationLeavesTheOwnersSaleOpen(t *testing.T) {
 	if f.openSale() == "" {
 		t.Error("the revocation cancelled the owner's sale")
 	}
+	if page, err = pages.Fief(ctx, "fief-1"); err != nil || !page.Connected {
+		t.Errorf("the revoked fief's page says connected %t (%v), want its account's connection", page.Connected, err)
+	}
 	waiting, err := pages.Waiting(ctx, "fief-1")
 	noErr(t, "reading what waits", err)
 	if len(waiting.OwnSales) != 1 || waiting.OwnSales[0].ID != string(sale) {

@@ -474,8 +474,9 @@ func TestRevokingLeavesTheOwnersSaleOpen(t *testing.T) {
 	t.Parallel()
 	const (
 		agents = "The agent's open orders are cancelled at the broker."
-		byHand = "Its open orders end here. Cancel those you placed yourself at your broker."
+		byHand = "The agent's orders that OpenFief hasn't sent yet end here. OpenFief has no trading connection to this account now, so cancel any that is open at your broker there yourself."
 		owners = "A sale you ordered is still open. It goes on after you revoke the fief. You can cancel it on the fief's page."
+		lost   = "A sale you ordered is still open. It goes on after you revoke the fief. OpenFief has no trading connection to this account now, so to stop it, cancel it at your broker."
 	)
 	agentsOrder, sale := &viewsv1.FiefReservation{Id: "sell-1"}, &viewsv1.FiefReservation{Id: "sale-1", Owners: true}
 	for name, tt := range map[string]struct {
@@ -487,8 +488,8 @@ func TestRevokingLeavesTheOwnersSaleOpen(t *testing.T) {
 		"the owner's sale":                      {open: []*viewsv1.FiefReservation{sale}, wants: []string{owners}, not: []string{agents, byHand}},
 		"both":                                  {open: []*viewsv1.FiefReservation{agentsOrder, sale}, wants: []string{agents, owners}, not: []string{byHand}},
 		"neither":                               {not: []string{agents, owners, byHand}},
-		"an agent's order without a connection": {open: []*viewsv1.FiefReservation{agentsOrder}, unconnected: true, wants: []string{byHand}, not: []string{agents, owners}},
-		"the owner's sale without a connection": {open: []*viewsv1.FiefReservation{sale}, unconnected: true, wants: []string{owners}, not: []string{agents, byHand}},
+		"an agent's order without a connection": {open: []*viewsv1.FiefReservation{agentsOrder}, unconnected: true, wants: []string{byHand}, not: []string{agents, owners, lost}},
+		"the owner's sale without a connection": {open: []*viewsv1.FiefReservation{sale}, unconnected: true, wants: []string{lost}, not: []string{agents, byHand, owners}},
 	} {
 		h := changesHarness(t)
 		fief := h.changes.fiefOf(activeFiefID)

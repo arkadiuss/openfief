@@ -414834,7 +414834,7 @@ symbols:
     origin:
       kind: agent
       ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
-      recorded_at: 2026-12-31T10:59:18.758Z
+      recorded_at: 2026-12-31T13:50:55.454Z
     relationships:
       - type: covered_by
         target: TEST-ui-owner-sales
@@ -415016,3 +415016,69 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-views-fief-service
+  - id: SYM-ownsale-cmd-core-sales-test-testasalemadeisfoundwithoutaconnection
+    title: TestASaleMadeIsFoundWithoutAConnection
+    status: active
+    sourceFile: cmd/core/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T13:45:43.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-sales
+  - id: SYM-ownsale-views-ui-sales-test-testanunpricedholdingstaysopenonlyifitissold
+    title: TestAnUnpricedHoldingStaysOpenOnlyIfItIsSold
+    status: active
+    sourceFile: internal/views/ui/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T13:45:54.278Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-sales
+  - id: SYM-ownsale-execution-app-selling-budgetledger-saleserved
+    title: BudgetLedger.saleServed
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T13:46:04.821Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-owner-sales
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-ownsale-views-ui-sales-selldata-unclosingunpriced
+    title: sellData.UnclosingUnpriced
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T13:46:16.023Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales
+  - id: SYM-ownsale-views-ui-sales-selldata-unclosing-by-price
+    title: sellData.unclosing
+    status: active
+    sourceFile: internal/views/ui/sales.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
+      recorded_at: 2026-12-31T13:51:11.862Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-owner-sales
+      - type: implements
+        target: REQ-ui-owner-sales

@@ -333,7 +333,7 @@ func TestOwnerIsToldOfAKill(t *testing.T) {
 		_, err := ownerKills(t.Context(), f.replica.ledger, scope)
 		noErr(t, "killing", err)
 	}
-	says(t, f.wantOpen(t, "kill-stands agent/agent-1"), "kill-stands agent/agent-1", "nothing was sold")
+	says(t, f.wantOpen(t, "kill-stands agent/agent-1"), "kill-stands agent/agent-1", "the kill sold nothing")
 	noErr(t, "clearing", f.replica.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
 	says(t, f.wantOpen(t, "fief-suspended account-1/fief-1"), "fief-suspended account-1/fief-1", "your kill stopped it")
 }

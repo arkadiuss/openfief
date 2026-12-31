@@ -63,7 +63,7 @@ type fiefRow struct {
 	Meter     []meterPart
 	// Used is the usage in percent of the lease; empty when the core gave none.
 	Used string
-	// Manual is whether the core serves manual mode; only the pages that change a fief ask.
+	// Manual is whether the core serves manual mode; only a fief's own pages ask.
 	Manual bool
 	// Worth is what it is worth, as far as that is known.
 	Worth fiefWorth
@@ -292,8 +292,11 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		Why: whyHeld(f), Kills: killsOf(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
 		Unsure: unsure, Changed: changedWordsOf(r.URL.Query(), f),
 	}
-	if !f.GetUnreadable() && s.takesChanges(r, sess) {
-		data.Changes = changesOf(f)
+	if !f.GetUnreadable() {
+		var takes bool
+		if takes, data.Manual = s.changesServed(r, sess); takes {
+			data.Changes = changesOf(f)
+		}
 	}
 	if k, named := killNamed(killsAgent, f.GetAgentId()); named && s.kills != nil && !data.Over {
 		data.Kill = k.Href()
@@ -305,7 +308,7 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.fiefsFailed(w, r, "GetFief", err)
 		return
 	}
-	data.Sales = s.ownSalesOf(f, data.Waits.OwnSales)
+	data.Sales = s.ownSalesOf(f, data.Manual, data.Waits.OwnSales)
 	data.Asks = asksOf(f, &data.Waits, &data.Waiting)
 	s.show(w, r, http.StatusOK, "fief", page{Title: fiefTitle, Session: &sess, Data: data})
 }

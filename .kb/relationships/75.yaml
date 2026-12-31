@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3c9a9673f58
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing-by-price
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T13:51:20.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa205de0d837
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing-by-price
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T13:51:20.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-975fd95f7aa9

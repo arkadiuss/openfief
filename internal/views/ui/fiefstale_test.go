@@ -98,9 +98,18 @@ func TestTheFeesOfSellingArePutBackOpenly(t *testing.T) {
 	rec = h.post(t, againSuspended, typed)
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantSaid(t, rec, feesNeedSale)
-	if words := (&againData{TooLittle: true}).lacksFor(true); words != feesTooLittle {
-		t.Errorf("where the core sells nothing the page says %q", words)
-	}
+
+	// Without a trading connection nothing can be sold here, unless the owner places the orders by hand.
+	fief.Connected = false
+	rec = h.ownersPage(t, againSuspended)
+	wantSaid(t, rec, "so it can't be approved again. You can <a href=\""+fiefEndPath+"/"+suspendedFiefID+"\">end it</a>.")
+	wantNoBody(t, rec, "sell what it holds")
+	typed.Set("mode", modeDraft)
+	rec = h.post(t, againSuspended, typed)
+	wantStatus(t, rec, http.StatusBadRequest)
+	wantSaid(t, rec, feesTooLittle)
+	h.changes.choices.ServesManual = true
+	wantSaid(t, h.ownersPage(t, againSuspended), "sell what it holds")
 }
 
 // TestAFiefThatLostItsConnectionIsNotDraftOnly shows a fief in approve-each whose account has no trading

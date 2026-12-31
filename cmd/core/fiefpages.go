@@ -153,10 +153,13 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 		return views.Fief{}, err
 	}
 	out, err := p.readFief(ctx, listed, around)
-	if err != nil || out.Unreadable || out.Over() {
+	if err != nil || out.Unreadable {
 		return out, err
 	}
 	out.Connected = p.connections.has(out.Account)
+	if out.Over() {
+		return out, nil
+	}
 	if failed := p.withRules(ctx, listed.ID, &out); failed != nil {
 		return views.Fief{}, failed
 	}

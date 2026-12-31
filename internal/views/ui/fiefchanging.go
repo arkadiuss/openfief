@@ -370,7 +370,7 @@ type againData struct {
 	// that it isn't even then.
 	NeedsLost, TooLittle bool
 	// End is the page that ends the fief, and Sell the one that sells what it holds, which makes what
-	// it lacks go away; Sell is empty where the core sells nothing.
+	// it lacks go away; Sell is empty where the core can't sell it.
 	End, Sell string
 }
 
@@ -434,7 +434,7 @@ func (s *server) againOf(f *fiefRow, form *fiefForm, wrong []string) *againData 
 	data := &againData{
 		Fief: f, Form: termsFormOf(form, f.GetLease().GetCurrency(), modeOptions(form.Mode, f.offer()), nil),
 		Crumbs: changeCrumbs(f, "Approve it again"), Errors: wrong, Action: againPathOf(f.GetId()), Why: whyHeld(f.Fief), Killed: len(f.GetKills()) > 0,
-		End: fiefEndPath + "/" + url.PathEscape(f.GetId()), Sell: s.ownSalesOf(f.Fief, nil).Sell,
+		End: fiefEndPath + "/" + url.PathEscape(f.GetId()), Sell: s.ownSalesOf(f.Fief, f.Manual, nil).Sell,
 	}
 	if lost := f.GetUsage().GetShortfall(); !isZero(lost.GetAmount()) {
 		data.Lost = lost

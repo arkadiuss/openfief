@@ -179,6 +179,9 @@ func (l *BudgetLedger) sellAll(ctx context.Context, fief fiefs.ID, sale *SignedS
 	if err := sale.Check(); err != nil {
 		return Sold{}, err
 	}
+	if err := l.saleServed(ctx, fief, sale); err != nil {
+		return Sold{}, err
+	}
 	if err := l.sources.AuditLog(ctx); err != nil {
 		return Sold{}, fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
 	}
@@ -343,6 +346,31 @@ func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fief
 	}
 	s.next, s.sales, s.ends, s.sale, s.session, s.same = next, sales, p.closes, p.sale, p.sale.Signature.Session, len(sales) == 0
 	return unpriced, nil
+}
+
+// saleServed fails with ErrSaleNotServed where saleConnection does, before anything else a sale needs is
+// read: what fails of that may pass, and this doesn't by trying again. A sale that was made already is
+// found later, whatever became of the connection, and so is a fief that can't be sold.
+func (l *BudgetLedger) saleServed(ctx context.Context, fief fiefs.ID, sale *SignedSale) error {
+	rec, err := l.fiefs.Read(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("reading the fief: %w", err)
+	}
+	if sellable := rec.Fief.CanSellAll() == nil; !sellable {
+		return nil
+	}
+	_, refused := l.saleConnection(ctx, &rec)
+	if refused == nil {
+		return nil
+	}
+	before, err := l.soldBefore(ctx, fief, sale)
+	if err != nil {
+		return err
+	}
+	if len(before) > 0 {
+		return nil
+	}
+	return refused
 }
 
 // saleConnection returns the connection of the fief's account, or fails with ErrSaleNotServed for one

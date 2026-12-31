@@ -256,9 +256,9 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"If it wasn't you, act now: sign in at the broker, cancel what you don't know, change the password and call them. " +
 			"It is booked on the account, outside any fief; a fief it leaves short is suspended. If it was you, resolve this.",
 		"fief-suspended account-1/fief-1": `Fief "fief-1" is suspended: its value fell as far below its highest as the limit you set allows. ` +
-			"It sends no new orders and keeps what it holds; nothing is sold by itself. " +
+			"It sends no new orders, and the suspension sells nothing. " +
 			"Decide whether to sell what it holds, approve it again with a wider limit, or revoke it.",
-		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended and keep what they hold; nothing was sold. " +
+		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended, and the kill sold nothing. " +
 			"No agent in it is woken or can trade. To go on, clear the kill, then approve each fief again: clearing starts nothing by itself.",
 		"fief-limit-unchecked account-1/fief-1": `Fief "fief-1" trades while its drawdown limit can't be checked: the latest price of ETF1 is from before the fief last bought it, so it may show a loss there isn't. ` +
 			"Nothing suspends it for falling too far meanwhile. Check that prices arrive for everything it holds. " +
