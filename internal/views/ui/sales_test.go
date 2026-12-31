@@ -313,6 +313,18 @@ func TestAnOpenSaleIsCancelledOnItsFiefsPage(t *testing.T) {
 	}
 }
 
+// TestARevokedFiefsSaleIsCancelledOnItsPage has the page of a revoked fief list the owner's open sale with
+// the way to cancel it, as the page that revokes says.
+func TestARevokedFiefsSaleIsCancelledOnItsPage(t *testing.T) {
+	t.Parallel()
+	h := salesHarness(t)
+	h.fiefs.waits[revokedFiefID] = &viewsv1.GetFiefWaitingResponse{TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED, OwnSales: []*viewsv1.FiefOrder{{
+		Id: "sale-1", Side: viewsv1.TradeSide_TRADE_SIDE_SELL, Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "51", FilledQuantity: "0", LimitPrice: eur("9.22"),
+		Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_WORKING, Owners: true,
+	}}}
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+revokedFiefID), "Sales you ordered", `name="order" value="sale-1"`, `name="fief" value="`+revokedFiefID+`"`, "Cancel this sale")
+}
+
 func TestOnlyTheOwnerSells(t *testing.T) {
 	t.Parallel()
 	h := salesHarness(t)

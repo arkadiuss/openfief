@@ -412695,3 +412695,123 @@ symbols:
         target: TEST-views-sale-service
       - type: implements
         target: REQ-ui-owner-sales
+  - id: SYM-revokesale-views-ui-fiefending-enddata-agentsorder
+    title: endData.AgentsOrder
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:06.131Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-views-ui-fiefending-enddata-ownsale
+    title: endData.OwnSale
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:19.581Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-views-ui-fiefending-enddata-reserved
+    title: endData.reserved
+    status: active
+    sourceFile: internal/views/ui/fiefending.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:33.198Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-cmd-core-fiefpages-fiefpages-withownsales
+    title: fiefPages.withOwnSales
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:44.780Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-cancel-sale
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getowners
+    title: FiefReservation.GetOwners
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:48:56.827Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-changes
+      - type: covered_by
+        target: TEST-views-fief-service
+      - type: implements
+        target: REQ-ui-revoke-names-each-order
+  - id: SYM-revokesale-views-ui-fiefchanges-test-testrevokingleavestheownerssaleopen
+    title: TestRevokingLeavesTheOwnersSaleOpen
+    status: active
+    sourceFile: internal/views/ui/fiefchanges_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:10.494Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-changes
+  - id: SYM-revokesale-views-ui-sales-test-testarevokedfiefssaleiscancelledonitspage
+    title: TestARevokedFiefsSaleIsCancelledOnItsPage
+    status: active
+    sourceFile: internal/views/ui/sales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:23.159Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-owner-sales
+  - id: SYM-revokesale-cmd-core-gateway-cancelsale-test-testarevocationleavestheownerssaleopen
+    title: TestARevocationLeavesTheOwnersSaleOpen
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:36.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale
+  - id: SYM-revokesale-views-connectapi-fiefs-test-testareservationsayswhoseorderitis
+    title: TestAReservationSaysWhoseOrderItIs
+    status: active
+    sourceFile: internal/views/connectapi/fiefs_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-239 and D-271 in section 4 of docs/DESIGN.md, with the sentences the author approved for the page that revokes as the coordinator session relayed them, 2026-12-31
+      recorded_at: 2026-12-31T11:49:49.636Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-service

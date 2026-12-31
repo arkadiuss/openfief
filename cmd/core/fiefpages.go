@@ -163,6 +163,9 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if failed := p.withAgent(ctx, listed.ID, &out); failed != nil {
 		return views.Fief{}, failed
 	}
+	if failed := p.withOwnSales(ctx, &out); failed != nil {
+		return views.Fief{}, failed
+	}
 	return out, nil
 }
 
@@ -292,6 +295,22 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 		out = append(out, o)
 	}
 	return out, nil
+}
+
+// withOwnSales says which of the reservations of f are of sales the owner ordered (D-271).
+func (p *fiefPages) withOwnSales(ctx context.Context, f *views.Fief) error {
+	for i := range f.Reservations {
+		r := &f.Reservations[i]
+		if !r.Sale {
+			continue
+		}
+		placed, err := p.intents.Intent(ctx, execution.IntentID(r.ID))
+		if err != nil && !errors.Is(err, executionapp.ErrUnknownIntent) {
+			return err //nolint:wrapcheck // the store says what it did
+		}
+		r.Owners = placed.Intent.Origin == execution.OriginSellAll
+	}
+	return nil
 }
 
 // withAgent adds to out what the agent of the fief id was seen to run last, and whether the install

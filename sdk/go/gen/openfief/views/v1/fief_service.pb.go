@@ -1673,7 +1673,11 @@ type FiefReservation struct {
 	LimitPrice *Money `protobuf:"bytes,5,opt,name=limit_price,json=limitPrice,proto3" json:"limit_price,omitempty"`
 	// What it holds of the lease: a buy's cost at its limit price with its fees,
 	// and for a sale only the fee of selling.
-	Held          *Money `protobuf:"bytes,6,opt,name=held,proto3" json:"held,omitempty"`
+	Held *Money `protobuf:"bytes,6,opt,name=held,proto3" json:"held,omitempty"`
+	// Whether it is for a sale the owner ordered themselves (D-271), and not for an
+	// order of the fief's agent. A revocation leaves such a sale open. Only GetFief
+	// says so.
+	Owners        bool `protobuf:"varint,7,opt,name=owners,proto3" json:"owners,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1748,6 +1752,13 @@ func (x *FiefReservation) GetHeld() *Money {
 		return x.Held
 	}
 	return nil
+}
+
+func (x *FiefReservation) GetOwners() bool {
+	if x != nil {
+		return x.Owners
+	}
+	return false
 }
 
 // FiefKill is a kill over a fief that the owner hasn't cleared.
@@ -4480,7 +4491,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"instrument\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\tR\bquantity\x12,\n" +
 	"\x04cost\x18\x03 \x01(\v2\x18.openfief.views.v1.MoneyR\x04cost\x12;\n" +
-	"\fexit_reserve\x18\x04 \x01(\v2\x18.openfief.views.v1.MoneyR\vexitReserve\"\x97\x02\n" +
+	"\fexit_reserve\x18\x04 \x01(\v2\x18.openfief.views.v1.MoneyR\vexitReserve\"\xaf\x02\n" +
 	"\x0fFiefReservation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x120\n" +
 	"\x04side\x18\x02 \x01(\x0e2\x1c.openfief.views.v1.TradeSideR\x04side\x12=\n" +
@@ -4490,7 +4501,8 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\bquantity\x18\x04 \x01(\tR\bquantity\x129\n" +
 	"\vlimit_price\x18\x05 \x01(\v2\x18.openfief.views.v1.MoneyR\n" +
 	"limitPrice\x12,\n" +
-	"\x04held\x18\x06 \x01(\v2\x18.openfief.views.v1.MoneyR\x04held\"\xb9\x01\n" +
+	"\x04held\x18\x06 \x01(\v2\x18.openfief.views.v1.MoneyR\x04held\x12\x16\n" +
+	"\x06owners\x18\a \x01(\bR\x06owners\"\xb9\x01\n" +
 	"\bFiefKill\x126\n" +
 	"\x05scope\x18\x01 \x01(\x0e2 .openfief.views.v1.FiefKillScopeR\x05scope\x127\n" +
 	"\tkilled_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bkilledAt\x12\x1e\n" +

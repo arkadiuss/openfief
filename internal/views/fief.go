@@ -226,10 +226,12 @@ type FiefHolding struct {
 	ExitReserve kernel.Money
 }
 
-// FiefReservation is what an open order holds of a fief's lease (D-241).
+// FiefReservation is what an open order holds of a fief's lease (D-241). Owners says that the order is a
+// sale the owner ordered themselves (D-271), which only the fief's own page asks.
 type FiefReservation struct {
 	ID         string
 	Sale       bool
+	Owners     bool
 	Instrument ledger.Instrument
 	Quantity   kernel.Quantity
 	Limit      kernel.Money

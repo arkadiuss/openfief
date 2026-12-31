@@ -72,7 +72,7 @@ service FiefChangeService {
   rpc BeginFiefRevocation(BeginFiefRevocationRequest) returns (BeginFiefRevocationResponse);
 
   // RevokeFief takes the signature and revokes the fief of the ceremony at once.
-  // It goes on when the caller hangs up. Its open orders are cancelled by the core
+  // It goes on when the caller hangs up. Its agent's open orders are cancelled by the core
   // afterwards, whatever this answers.
   rpc RevokeFief(RevokeFiefRequest) returns (RevokeFiefResponse);
 

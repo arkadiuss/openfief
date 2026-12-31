@@ -330,7 +330,7 @@ While the core takes changes of a fief ([What the owner changes](fiefs.md#what-t
 - **What the owner typed.** Everything wrong is named at once, above the form, and what was typed stays. An amount that can be read in two ways, such as `1.000`, is asked for again. The largest purchase, the least turnover and the day the rules end start empty: those are the owner's to say.
 - **Something is missing.** Without a thesis, an agent, an offensive sleeve, an account in one or free cash, the page that proposes a fief says which, with a link to where the owner adds it.
 - **Sent twice, proposed once.** The form carries the new fief's ID, so a second click leads to the fief that is there. When the core doesn't answer, the fief's page says that nobody can say yet whether the change holds.
-- **Ending it.** A fief that holds nothing and has no open order is closed with a click. Any other is revoked, which takes the owner's passkey, runs as soon as it is signed and sells nothing (D-239).
+- **Ending it.** A fief that holds nothing and has no open order is closed with a click. Any other is revoked, which takes the owner's passkey, runs as soon as it is signed and sells nothing (D-239). It cancels the agent's open orders. While a sale the owner ordered is open the page says that it goes on, and the revoked fief's page still has the way to cancel it.
 
 ### Killing agents
 

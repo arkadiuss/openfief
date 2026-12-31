@@ -152,3 +152,36 @@ func TestOwnerCancelsNoAgentsOrderAsASale(t *testing.T) {
 	f.run(t)
 	f.wantBroker(t, 1, 1)
 }
+
+// TestARevocationLeavesTheOwnersSaleOpen revokes a fief whose sale by the owner is open at the broker:
+// the gateway cancels nothing of it, the fief's page still lists it, and the owner cancels it then.
+func TestARevocationLeavesTheOwnersSaleOpen(t *testing.T) {
+	t.Parallel()
+	f, ctx := newGatewayFixture(t), t.Context()
+	f.halted(t)
+	f.saleOpen(t)
+	sale, pages := f.saleID(t), f.pages()
+	page, err := pages.Fief(ctx, "fief-1")
+	noErr(t, "reading the page", err)
+	if r := page.Reservations; len(r) != 1 || r[0].ID != string(sale) || !r[0].Owners {
+		t.Errorf("before the revocation the page has the reservations %+v, want the owner's sale alone", r)
+	}
+	_, err = f.gateway.Revoke(ctx, revoking("fief-1"))
+	noErr(t, "revoking", err)
+	for range 2 {
+		f.clock.pass(past)
+		f.run(t)
+	}
+	f.wantFief(t, "fief-1", fiefs.StateRevoked, "")
+	if f.openSale() == "" {
+		t.Error("the revocation cancelled the owner's sale")
+	}
+	waiting, err := pages.Waiting(ctx, "fief-1")
+	noErr(t, "reading what waits", err)
+	if len(waiting.OwnSales) != 1 || waiting.OwnSales[0].ID != string(sale) {
+		t.Errorf("the revoked fief's page lists the sales %+v, want %s", waiting.OwnSales, sale)
+	}
+	noErr(t, "cancelling the sale", f.gateway.CancelSale(ctx, &executionapp.OpenSale{Fief: "fief-1", OpenOrder: executionapp.OpenOrder{Intent: sale}}, ownerSessionID))
+	f.run(t)
+	f.wantSaleEnded(t, sale, 0, "released cancelled 0")
+}

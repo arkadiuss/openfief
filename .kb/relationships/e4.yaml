@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c8588de5bf7
+  - type: implements
+    from: SYM-revokesale-cmd-core-fiefpages-fiefpages-withownsales
+    to: REQ-ui-revoke-names-each-order
+    created_at: 2026-12-31T11:48:51.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea7310a2c9e4
+  - type: covered_by
+    from: SYM-revokesale-cmd-core-fiefpages-fiefpages-withownsales
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-31T11:48:51.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b3f2f55fa80

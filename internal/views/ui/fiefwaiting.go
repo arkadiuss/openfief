@@ -125,7 +125,7 @@ func fiefNeeds(f *viewsv1.Fief) string {
 		return "This fief is suspended. It goes on only when you approve it again."
 	case viewsv1.FiefState_FIEF_STATE_REVOKED:
 		if f.GetHandedOverAt() == nil && len(f.GetHoldings()) > 0 {
-			return "You revoked this fief. What it holds is yours once each of its orders is done and booked. Nothing is sold."
+			return "You revoked this fief. What it holds is yours once each of its orders is done and booked. Revoking sells nothing."
 		}
 		return ""
 	case viewsv1.FiefState_FIEF_STATE_APPROVED, viewsv1.FiefState_FIEF_STATE_ACTIVE, viewsv1.FiefState_FIEF_STATE_CLOSED:

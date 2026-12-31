@@ -1812,3 +1812,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74a081321cb8
+  - type: executable_for
+    from: SYM-revokesale-views-connectapi-fiefs-test-testareservationsayswhoseorderitis
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T11:49:58.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28984be41507

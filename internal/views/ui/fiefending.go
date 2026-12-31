@@ -3,6 +3,7 @@ package ui
 import (
 	"net/http"
 	"net/url"
+	"slices"
 
 	"connectrpc.com/connect"
 
@@ -38,6 +39,18 @@ func (s *server) fiefEndPage(w http.ResponseWriter, r *http.Request, sess sessio
 	}
 	data.NoPasskey = !data.Empty && s.noPasskeyHere(r, sess)
 	s.show(w, r, http.StatusOK, "fiefend", page{Title: fiefEndTitle, OfFiefs: true, Session: &sess, Data: data})
+}
+
+// AgentsOrder reports whether an order of the fief's agent is open, and OwnSale whether a sale is that the
+// owner ordered: a revocation cancels the first and leaves the second.
+func (d *endData) AgentsOrder() bool { return d.reserved(false) }
+
+// OwnSale is AgentsOrder's.
+func (d *endData) OwnSale() bool { return d.reserved(true) }
+
+// reserved reports whether an open order is the owner's, or else the agent's.
+func (d *endData) reserved(owners bool) bool {
+	return slices.ContainsFunc(d.Fief.GetReservations(), func(r *viewsv1.FiefReservation) bool { return r.GetOwners() == owners })
 }
 
 // closeFief closes a fief that holds nothing.
