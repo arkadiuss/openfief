@@ -164,7 +164,8 @@ func (d *Discovery) ModelProviderInstances(context.Context) ([]string, error) {
 
 // Declarations returns what the running version of instance declares in
 // its manifest (D-112, D-109, D-123): its Plugin resource's
-// status.deployed.manifest, the version the operator verified and runs,
+// status.deployed.manifest, the version the operator verified and runs, or
+// that of the one before while another image starts,
 // and status.effective for what the grant approves of it.
 // An instance with no such resource, or nothing running, declares nothing.
 func (d *Discovery) Declarations(_ context.Context, instance string) (ingest.Declarations, error) {
@@ -197,15 +198,20 @@ func (d *Discovery) Declarations(_ context.Context, instance string) (ingest.Dec
 // status.effective.indexReadings (D-186); a field that is missing or of another type
 // declares nothing. Of a market-data connector it also reads where the running
 // image comes from.
+//
+// While another image starts, status.deployed is empty and status.effective stays. The
+// manifest is then that of status.lastDeployed, so that a delivery the old version sent isn't
+// taken for one of a connector that declares nothing. Runs stays false, since nothing does.
 func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 	flag := func(fields ...string) bool {
 		v, found, err := unstructured.NestedBool(u.Object, append([]string{"status"}, fields...)...)
 		return found && err == nil && v
 	}
+	version := declaring(u)
 	d := ingest.Declarations{
 		Runs:             textOf(u, "status", "deployed", "image") != "",
-		CrossCheckPrices: flag("deployed", "manifest", "crossCheckPrices"),
-		StatementFiles:   flag("deployed", "manifest", "statementFiles"),
+		CrossCheckPrices: flag(version, "manifest", "crossCheckPrices"),
+		StatementFiles:   flag(version, "manifest", "statementFiles"),
 		MarketData:       flag("effective", "marketData"),
 		FiefInstruments:  flag("effective", "fiefInstruments"),
 		BondTerms:        flag("effective", "bondTerms"),
@@ -222,6 +228,20 @@ func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 		d.Repository, d.Signer = deployedRepository(u), deployedSigner(u)
 	}
 	return d
+}
+
+// declaring returns the field of a Plugin resource's status that has the version whose manifest
+// counts: lastDeployed while another image starts, and else deployed. Without status.effective
+// nothing runs or starts, so what ran last says nothing.
+func declaring(u *unstructured.Unstructured) string {
+	has := func(field string) bool {
+		_, found, err := unstructured.NestedMap(u.Object, "status", field)
+		return found && err == nil
+	}
+	if !has("deployed") && has("effective") {
+		return "lastDeployed"
+	}
+	return "deployed"
 }
 
 // deployedRepository returns the repository of a Plugin resource's running image,

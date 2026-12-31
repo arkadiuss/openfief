@@ -27,13 +27,14 @@
         {{- else if .RequestedIndexReadings}}<br><span class="muted">Delivers index readings such as CPI; not approved, so they are dropped.</span>{{end}}</td>
       <td>{{template "trust-badge" .Trust}}<br><span class="muted">{{trust .Trust}}{{if .Signer}}: <span class="mono ident">{{.Signer}}</span>{{end}}</span>{{if .TrustReason}}<br><span class="muted">{{.TrustReason}}</span>{{end}}
         {{- if .UntrustedSigners}}<br><span class="muted">Signed only by a signer you don't trust:{{range $i, $s := .UntrustedSigners}}{{if $i}},{{end}} <span class="mono ident">{{$s}}</span>{{end}}. It runs once you add that signer to your trusted signers; if you don't know it, the image may be forged.</span>{{end}}</td>
-      <td>{{.Phase}}
+      <td>{{with .Status}}<span class="pill pill-{{.Tone}}">{{.Label}}</span>{{with .Why}}<br><span class="muted">{{.}}</span>{{end}}{{if .Command}}{{if $.Owner}}<br><code>{{.Command}}</code>{{else}}<br><span class="muted">Only the owner can do this.</span>{{end}}{{end}}{{end}}
         {{- if .MissingPrices}}<br><span class="pill pill-warn">Prices missing</span>{{range .MissingPrices}}<br><span class="muted">{{.}}</span>{{end}}{{with .NoPrices}}<br><span class="muted">{{.}}</span>{{end}}{{end}}</td>
       <td><code title="{{.Image}}">{{.ImageDigest}}</code></td>
     </tr>
     {{end}}
     </tbody>
   </table></div>
+  {{if .Owner}}<p class="muted">Looking for another institution? Each connector is a plugin of its own, installed with <code>openfief plugin install &lt;name&gt; --version &lt;version&gt;</code>.</p>{{end}}
   {{else}}
   <div class="state">{{template "kasztan" "asleep"}}<div>
     <p class="state-title">No plugins installed.</p>

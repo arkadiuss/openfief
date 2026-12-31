@@ -1798,27 +1798,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2624839a89e
-  - type: implements
-    from: SYM-m1-fiefs-postgres-store-withclock
-    to: REQ-core-demo-past-clock
-    created_at: 2026-12-30T11:08:43.095Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d1a9c5fbc0de
-  - type: covered_by
-    from: SYM-m1-fiefs-postgres-store-withclock
-    to: TEST-core-demo-past
-    created_at: 2026-12-30T11:08:43.188Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ad46899fbc42
-  - type: executable_for
-    from: SYM-m1-cmd-demo-seed-coreschemas-test-waitsforlock
-    to: TEST-demo-seed-once-written
-    created_at: 2026-12-30T17:28:29.409Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2dfac30bf9b2
   - type: covered_by
     from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
     to: TEST-core-fief-changes
@@ -1854,3 +1833,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-204b2a7b3a90
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-withclock
+    to: REQ-core-demo-past-clock
+    created_at: 2026-12-30T11:08:43.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1a9c5fbc0de
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-withclock
+    to: TEST-core-demo-past
+    created_at: 2026-12-30T11:08:43.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad46899fbc42
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-waitsforlock
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:28:29.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dfac30bf9b2

@@ -1623,20 +1623,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff5dbefc9c5d
-  - type: implements
-    from: SYM-m1-cmd-demo-seed-guard-completes
-    to: REQ-demo-broken-load-starts-over
-    created_at: 2026-12-30T17:27:21.056Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-910c5225bd70
-  - type: covered_by
-    from: SYM-m1-cmd-demo-seed-guard-completes
-    to: TEST-demo-seed-broken-off
-    created_at: 2026-12-30T17:27:21.122Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d02d6b9d9f1
   - type: covered_by
     from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changerules
     to: TEST-core-fief-changes
@@ -1763,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0ae9c1bf257
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-guard-completes
+    to: REQ-demo-broken-load-starts-over
+    created_at: 2026-12-30T17:27:21.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-910c5225bd70
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-guard-completes
+    to: TEST-demo-seed-broken-off
+    created_at: 2026-12-30T17:27:21.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d02d6b9d9f1

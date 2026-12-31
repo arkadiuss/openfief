@@ -1847,6 +1847,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aff7b3690393
+  - type: specified_by
+    from: REQ-ingest-declared-while-starting
+    to: SCEN-ingest-declared-while-starting
+    created_at: 2026-12-30T11:21:59.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db53f85f242b
   - type: executable_for
     from: SYM-m1-cmd-core-fiefchangesserved-test-testfiefchangesareservedwiththetrading
     to: TEST-core-fief-changes-served

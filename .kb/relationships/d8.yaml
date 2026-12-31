@@ -1742,20 +1742,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1962556f662
-  - type: implements
-    from: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
-    to: REQ-demo-reset-empties-agent-trading
-    created_at: 2026-12-30T14:38:20.155Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-341ff3d508bd
-  - type: covered_by
-    from: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-30T14:38:20.290Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-06d0ba17a201
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getsessiontoken
     to: TEST-core-fief-changes
@@ -1791,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50c52aaf0f5e
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:38:20.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-341ff3d508bd
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:38:20.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06d0ba17a201

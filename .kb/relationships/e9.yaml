@@ -1490,13 +1490,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-634a6a996aa2
-  - type: executable_for
-    from: SYM-m1-cmd-core-playedyear-test-rollsout-plugin
-    to: TEST-demo-history-played
-    created_at: 2026-12-30T17:29:42.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f8d957c3b6b4
   - type: covered_by
     from: SYM-m1-views-ui-fiefproposing-fiefpathof
     to: TEST-ui-fief-changes
@@ -1518,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc39ee736be0
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-rollsout-plugin
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T17:29:42.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8d957c3b6b4

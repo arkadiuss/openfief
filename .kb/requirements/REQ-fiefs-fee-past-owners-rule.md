@@ -25,7 +25,7 @@ semantic_inventory:
       start: 0
       end: 220
     subjects:
-      - fiefs.fee_past_owners_rule
+      - fiefs.unexplained_fill_fee
   - claim_key: CLAIM-833FB4AC8872C98D
     claim_text: past_fee_rule suspends nothing, whatever the size of the fee, also when the fee takes the usage past the lease
     role: normative
@@ -34,7 +34,7 @@ semantic_inventory:
       start: 222
       end: 332
     subjects:
-      - fiefs.fee_past_owners_rule
+      - fiefs.unexplained_fill_fee
   - claim_key: CLAIM-D50C2CE0E813AC83
     claim_text: the later parts of an order whose fees used up its reservation don't suspend the fief either
     role: descriptive
@@ -43,7 +43,7 @@ semantic_inventory:
       start: 334
       end: 426
     subjects:
-      - fiefs.fee_past_owners_rule
+      - fiefs.unexplained_fill_fee
   - claim_key: CLAIM-B6ED5ABB91626B6D
     claim_text: while the usage is past the lease nothing is available for a buy
     role: descriptive
@@ -52,7 +52,7 @@ semantic_inventory:
       start: 428
       end: 492
     subjects:
-      - fiefs.fee_past_owners_rule
+      - fiefs.unexplained_fill_fee
   - claim_key: CLAIM-2700773F17152AF0
     claim_text: an attention item, one for each order, tells the owner to check the account's fee rule
     role: descriptive
@@ -61,7 +61,7 @@ semantic_inventory:
       start: 494
       end: 580
     subjects:
-      - fiefs.fee_past_owners_rule
+      - fiefs.unexplained_fill_fee
   - claim_key: CLAIM-5A51A9F4BCB99A15
     claim_text: a fill priced past its limit, or of more units than its order had left, suspends the fief there as on any account
     role: descriptive
@@ -70,7 +70,7 @@ semantic_inventory:
       start: 582
       end: 695
     subjects:
-      - fiefs.fee_past_owners_rule
+      - fiefs.unexplained_fill_fee
 logic_claims:
   - CLAIM-85935FC2F73228BF
   - CLAIM-833FB4AC8872C98D

@@ -1693,6 +1693,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d146daef9790
+  - type: implements
+    from: SYM-m1-views-ui-pluginstatus-ownerstep
+    to: REQ-ui-plugin-status-words
+    created_at: 2026-12-30T11:28:22.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de049f99a458
+  - type: covered_by
+    from: SYM-m1-views-ui-pluginstatus-ownerstep
+    to: TEST-ui-plugin-status-words
+    created_at: 2026-12-30T11:28:23.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7839e75495fe
   - type: executable_for
     from: SYM-m1-demo-history-test-must
     to: TEST-demo-history-script

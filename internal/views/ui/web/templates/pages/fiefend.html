@@ -22,8 +22,9 @@
   <h3>What happens</h3>
   <ul class="bullets">
     <li>Its agent can do nothing with it any more.</li>
-    {{if .Fief.GetReservations}}<li>{{if .Fief.GetConnected}}Its open orders are cancelled at the broker.{{else}}Its open orders end here. Cancel those you placed yourself at your broker.{{end}}</li>{{end}}
-    <li>Nothing is sold. Once each order is done and booked, what it holds is yours, outside any fief.</li>
+    {{if .AgentsOrder}}<li>{{if .Fief.GetConnected}}The agent's open orders are cancelled at the broker.{{else}}Its open orders end here. Cancel those you placed yourself at your broker.{{end}}</li>{{end}}
+    {{if .OwnSale}}<li>A sale you ordered is still open. It goes on after you revoke the fief. You can cancel it on the fief's page.</li>{{end}}
+    <li>Revoking sells nothing. Once each order is done and booked, what the fief holds is yours, outside any fief.</li>
     <li>What waits for your approval about it ends too.</li>
   </ul>
   <p>It can't be undone. For the same thesis, propose a new fief.</p>

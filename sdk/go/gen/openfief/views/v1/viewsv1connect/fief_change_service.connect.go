@@ -127,7 +127,7 @@ type FiefChangeServiceClient interface {
 	// Nothing is revoked yet.
 	BeginFiefRevocation(context.Context, *connect.Request[v1.BeginFiefRevocationRequest]) (*connect.Response[v1.BeginFiefRevocationResponse], error)
 	// RevokeFief takes the signature and revokes the fief of the ceremony at once.
-	// It goes on when the caller hangs up. Its open orders are cancelled by the core
+	// It goes on when the caller hangs up. Its agent's open orders are cancelled by the core
 	// afterwards, whatever this answers.
 	RevokeFief(context.Context, *connect.Request[v1.RevokeFiefRequest]) (*connect.Response[v1.RevokeFiefResponse], error)
 	// CloseFief closes a fief that holds nothing and has no order open.
@@ -344,7 +344,7 @@ type FiefChangeServiceHandler interface {
 	// Nothing is revoked yet.
 	BeginFiefRevocation(context.Context, *connect.Request[v1.BeginFiefRevocationRequest]) (*connect.Response[v1.BeginFiefRevocationResponse], error)
 	// RevokeFief takes the signature and revokes the fief of the ceremony at once.
-	// It goes on when the caller hangs up. Its open orders are cancelled by the core
+	// It goes on when the caller hangs up. Its agent's open orders are cancelled by the core
 	// afterwards, whatever this answers.
 	RevokeFief(context.Context, *connect.Request[v1.RevokeFiefRequest]) (*connect.Response[v1.RevokeFiefResponse], error)
 	// CloseFief closes a fief that holds nothing and has no order open.

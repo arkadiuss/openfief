@@ -1924,34 +1924,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cbc25b1b84e
-  - type: implements
-    from: SYM-m1-cmd-core-playedagent-keptanswer-writeheader
-    to: REQ-demo-history-played
-    created_at: 2026-12-30T13:37:08.345Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-75e86774590b
-  - type: covered_by
-    from: SYM-m1-cmd-core-playedagent-keptanswer-writeheader
-    to: TEST-demo-history-played
-    created_at: 2026-12-30T13:37:08.540Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ff5aff09802b
-  - type: implements
-    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
-    to: REQ-demo-reset-empties-agent-trading
-    created_at: 2026-12-30T14:38:36.882Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-06fdc3da02ea
-  - type: covered_by
-    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-30T14:38:37.011Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-47717fc0febd
   - type: executable_for
     from: SYM-m1-views-connectapi-fiefchanges-test-changeports-close
     to: TEST-views-fief-changes
@@ -2008,13 +1980,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee890a062754
-  - type: constrains
-    from: REQ-ui-owner-changes-fiefs
-    to: FACT-SUBJECT-UI-FIEF-CHANGES
-    created_at: 2026-12-30T13:58:57.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-25780724c11a
   - type: executable_for
     from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefiefrules
     to: TEST-ui-fief-changes
@@ -2051,6 +2016,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4471b88c0c1e
   - type: implements
+    from: SYM-m1-cmd-core-playedagent-keptanswer-writeheader
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:37:08.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e86774590b
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-keptanswer-writeheader
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:37:08.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff5aff09802b
+  - type: implements
     from: SYM-ownsale-identity-sale-saleorderholding
     to: REQ-identity-sale-signature
     created_at: 2026-12-30T13:51:51.324Z
@@ -2085,3 +2064,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e3daa9d2737
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:38:36.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06fdc3da02ea
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:38:37.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47717fc0febd
+  - type: constrains
+    from: REQ-ui-owner-changes-fiefs
+    to: FACT-SUBJECT-UI-PROPOSE-ALTER-END-FORMS
+    created_at: 2026-12-31T11:34:05.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b58d05f7b09

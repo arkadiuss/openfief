@@ -106,6 +106,12 @@ func TestASaleThatCantBeIsNotOffered(t *testing.T) {
 				held.OnSaleQuantity, held.Quantity = held.GetQuantity(), "0"
 			}
 		}, "Everything it holds is on sale now."},
+		"its account lost its connection": {func(h *harness) { h.sales.fiefs[0].Connected = false }, "data-sale-no-connection"},
+		"more than one sale takes":        {func(h *harness) { h.sales.most = 1 }, "This fief has 2 holdings to sell, and one sale takes at most 1. Sell them at your broker."},
+		"more than one takes of several": {func(h *harness) {
+			h.sales.most = 3
+			h.sales.fiefs = append(h.sales.fiefs, saleOfTwo())
+		}, "There are 4 holdings to sell here, and one sale takes at most 3. Open each fief above and sell from its own page."},
 		"no fief holds any":  {func(h *harness) { h.sales.fiefs = nil }, "No fief here holds anything you can sell."},
 		"no passkey is here": {func(h *harness) { h.auth.noPasskey = true }, "data-sale-no-passkey"},
 	} {
@@ -174,11 +180,12 @@ func TestASaleSaysWhatCameOfEachFief(t *testing.T) {
 	wantNoBody(t, h.ownersPage(t, sellPath+"?"+forged.Encode()), "What came of your sale")
 
 	for outcome, wants := range map[viewsv1.SaleOutcome]string{
-		viewsv1.SaleOutcome_SALE_OUTCOME_CHANGED:     "It no longer held just what this page showed.",
-		viewsv1.SaleOutcome_SALE_OUTCOME_UNAVAILABLE: "Try again in a moment.",
-		viewsv1.SaleOutcome_SALE_OUTCOME_REFUSED:     "no longer suspended, or its account has what it held",
-		viewsv1.SaleOutcome_SALE_OUTCOME_FAILED:      "Nobody can say yet whether it was sold.",
-		99:                                           "Nobody can say yet whether it was sold.",
+		viewsv1.SaleOutcome_SALE_OUTCOME_CHANGED:       "The fief or the price of a holding is no longer as this page showed.",
+		viewsv1.SaleOutcome_SALE_OUTCOME_UNAVAILABLE:   "Try again in a moment.",
+		viewsv1.SaleOutcome_SALE_OUTCOME_REFUSED:       "no longer suspended, or its account has what it held",
+		viewsv1.SaleOutcome_SALE_OUTCOME_NO_CONNECTION: "Nothing was sold. The fief&#39;s account has no trading connection now",
+		viewsv1.SaleOutcome_SALE_OUTCOME_FAILED:        "Nobody can say yet whether it was sold.",
+		99:                                             "Nobody can say yet whether it was sold.",
 	} {
 		h.sales.outcomes = map[string]*viewsv1.SoldFief{suspendedFiefID: {FiefId: suspendedFiefID, Outcome: outcome}}
 		rec := h.ownersPage(t, h.signSale(t))
@@ -202,7 +209,64 @@ func TestASecondPressOnAnOldPageSellsNothing(t *testing.T) {
 	rec := h.ownersPage(t, press())
 	wantBody(t, rec, "1 sale is ordered. 1 holding without a price stays unsold.", "On sale now", "51 <bdi>", `data-units="4"`, sellButton)
 	wantNoBody(t, rec, `data-units="51"`)
-	wantBody(t, h.ownersPage(t, press()), "It no longer held just what this page showed.", `data-units="4"`)
+	wantBody(t, h.ownersPage(t, press()), "The fief or the price of a holding is no longer as this page showed.", `data-units="4"`)
+}
+
+// TestASaleSaysWhenItEnds says before and after the signature what becomes of what isn't sold: it ends
+// as the market closes, or, where nobody can tell when that is, stays open until the owner cancels it.
+func TestASaleSaysWhenItEnds(t *testing.T) {
+	t.Parallel()
+	const (
+		ends  = "What isn't sold when the market closes ends then. Your Inbox tells you"
+		stays = "data-sale-open-ended"
+	)
+	for _, tt := range []struct {
+		name          string
+		unknown       []bool
+		orders, open  int32
+		before, after []string
+		not           string
+	}{
+		{"both close", []bool{false, false}, 2, 0, []string{ends}, []string{"2 sales are ordered. What isn&#39;t sold when the market closes ends then"}, stays},
+		{
+			"one can't be told",
+			[]bool{false, true},
+			2, 1,
+			[]string{ends, stays, "What isn't sold of it stays open until you cancel it."},
+			[]string{"1 of them stays open until you cancel it", "What isn&#39;t sold of the others when the market closes ends then"},
+			"of these stays open",
+		},
+		{
+			"neither can",
+			[]bool{true, true},
+			2, 2,
+			[]string{stays, "What isn't sold of these stays open until you cancel it."},
+			[]string{"2 sales are ordered. OpenFief can&#39;t tell when the market closes, so what isn&#39;t sold stays open until you cancel it"},
+			ends,
+		},
+	} {
+		h := salesHarness(t)
+		for i, held := range h.sales.fiefs[0].GetHoldings() {
+			held.CloseUnknown = tt.unknown[i]
+		}
+		rec := h.ownersPage(t, sellSuspended)
+		wantBody(t, rec, tt.before...)
+		wantNoBody(t, rec, tt.not)
+		h.sales.outcomes = map[string]*viewsv1.SoldFief{suspendedFiefID: {FiefId: suspendedFiefID, Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_SOLD, Orders: tt.orders, OpenEnded: tt.open}}
+		wantBody(t, h.ownersPage(t, h.signSale(t)), tt.after...)
+	}
+}
+
+// TestTheOwnerPlacesTheOrdersOfASaleByHand offers a sale without a trading connection just where the core
+// serves what the owner places by hand.
+func TestTheOwnerPlacesTheOrdersOfASaleByHand(t *testing.T) {
+	t.Parallel()
+	h := salesHarness(t)
+	const offered = "Everything the fief holds is offered for sale at once."
+	h.sales.fiefs[0].Connected = false
+	wantNoBody(t, h.ownersPage(t, sellSuspended), offered)
+	h.sales.fiefs[0].Connected, h.sales.fiefs[0].ByHand = false, true
+	wantBody(t, h.ownersPage(t, sellSuspended), offered, sellButton, "so you place these orders at your broker yourself.")
 }
 
 func TestASaleThatSoldNothingSaysWhy(t *testing.T) {
@@ -247,6 +311,18 @@ func TestAnOpenSaleIsCancelledOnItsFiefsPage(t *testing.T) {
 	if code := post(); code != http.StatusConflict {
 		t.Errorf("a cancel that isn't confirmed answers %d", code)
 	}
+}
+
+// TestARevokedFiefsSaleIsCancelledOnItsPage has the page of a revoked fief list the owner's open sale with
+// the way to cancel it, as the page that revokes says.
+func TestARevokedFiefsSaleIsCancelledOnItsPage(t *testing.T) {
+	t.Parallel()
+	h := salesHarness(t)
+	h.fiefs.waits[revokedFiefID] = &viewsv1.GetFiefWaitingResponse{TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED, OwnSales: []*viewsv1.FiefOrder{{
+		Id: "sale-1", Side: viewsv1.TradeSide_TRADE_SIDE_SELL, Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "51", FilledQuantity: "0", LimitPrice: eur("9.22"),
+		Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_WORKING, Owners: true,
+	}}}
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+revokedFiefID), "Sales you ordered", `name="order" value="sale-1"`, `name="fief" value="`+revokedFiefID+`"`, "Cancel this sale")
 }
 
 func TestOnlyTheOwnerSells(t *testing.T) {

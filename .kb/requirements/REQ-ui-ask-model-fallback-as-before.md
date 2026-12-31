@@ -1,7 +1,7 @@
 ---
-title: 'With the switch off, the Ask box''s toggle off, no route for it or a core that can''t say, the Ask box behaves exactly as before there was a model: fixed commands only, with the I can''t answer that yet text and the commands it understands.'
+title: 'With the switch off, the Ask box''s toggle off, no route for it or a core that can''t say, the Ask box answers questions exactly as before there was a model: fixed commands only, with the I can''t answer that yet text and the commands it understands.'
 status: open
-semantic_text: 'With the switch off, the Ask box''s toggle off, no route for it or a core that can''t say, the Ask box behaves exactly as before there was a model: fixed commands only, with the I can''t answer that yet text and the commands it understands.'
+semantic_text: 'With the switch off, the Ask box''s toggle off, no route for it or a core that can''t say, the Ask box answers questions exactly as before there was a model: fixed commands only, with the I can''t answer that yet text and the commands it understands.'
 origin:
   kind: agent
   ref: M2 brief (the Ask box's model, D-203) on the model router, 2026-11-13
@@ -9,23 +9,23 @@ origin:
 firmness: default
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: fd1336b62710bd0e0665b7a60b7961ba2766ed9e9dd61f222d60c8e372825ca9
+semantic_source_hash: ed924ca35d6628e9142920e002f851a5cdd02cec384c2e6add7b4044b7319feb
 semantic_inventory:
-  - claim_key: CLAIM-C8C7F56C0C1FCA4D
-    claim_text: 'With the switch off, the Ask box''s toggle off, no route for it or a core that can''t say, the Ask box behaves exactly as before there was a model: fixed commands only, with the I can''t answer that yet text and the commands it understands'
+  - claim_key: CLAIM-1237EFA4F9C6AC10
+    claim_text: 'With the switch off, the Ask box''s toggle off, no route for it or a core that can''t say, the Ask box answers questions exactly as before there was a model: fixed commands only, with the I can''t answer that yet text and the commands it understands'
     role: normative
     status: ontology_gap
     span:
       start: 0
-      end: 236
+      end: 246
     subjects:
       - ask_box.model_off_fallback
 logic_claims:
-  - CLAIM-C8C7F56C0C1FCA4D
+  - CLAIM-1237EFA4F9C6AC10
 id: REQ-ui-ask-model-fallback-as-before
 type: req
 ---
-With the switch off, the Ask box's toggle off, no route for it or a core that can't say, the Ask box behaves exactly as before there was a model: fixed commands only, with the I can't answer that yet text and the commands it understands.
+With the switch off, the Ask box's toggle off, no route for it or a core that can't say, the Ask box answers questions exactly as before there was a model: fixed commands only, with the I can't answer that yet text and the commands it understands.
 
 ## Context
 

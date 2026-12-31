@@ -26,6 +26,7 @@
   <p class="pending-line"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="ask-pending-label">Working on it&hellip;</span></p>
 </div>
 {{with .Suggestions}}<div class="chips chips-row" role="group" aria-label="Suggestions">{{range .}}<a class="chip" href="{{askLink .}}" hx-post="/ask" hx-vals="{{askVals .}}">{{.}}</a>{{end}}</div>{{end}}
+{{if .Off}}<p class="muted ask-off">Answers commands from {{if .Owner}}your own record{{else}}the record shared with you{{end}}. AI answers are off.{{if .Owner}} <a href="/settings/models">Turn them on in Settings</a>{{else}} Only the owner can turn them on.{{end}}</p>{{end}}
 {{if .Model}}<details class="ask-howto"><summary>How this works</summary><p class="muted" id="ask-help">Commands answer at once from your own record and never leave it. Any other question goes to the model the owner set up, with the cards it reads from your record to answer it. It can only read through the same commands and changes nothing; OpenFief never logs the question or the answer.</p></details>
 {{else}}<details class="ask-howto"><summary>How this works</summary><p class="muted" id="ask-help">Commands for now: OpenFief answers from your own record and the question never leaves it. The box holds no AI model.</p></details>{{end}}
 </div>

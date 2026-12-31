@@ -1882,6 +1882,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-375acb2954d8
+  - type: implements
+    from: SYM-m1-ingest-kube-discovery-declaring
+    to: REQ-ingest-declared-while-starting
+    created_at: 2026-12-30T11:23:16.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27637468ac5e
+  - type: covered_by
+    from: SYM-m1-ingest-kube-discovery-declaring
+    to: TEST-ingest-kube
+    created_at: 2026-12-30T11:23:16.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d473053ab5c0
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-descriptor
     to: TEST-core-fief-changes

@@ -72,6 +72,11 @@ type askBox struct {
 	// model (D-203): the box says so, since the question then leaves the
 	// UI for the model the owner chose.
 	Model bool
+	// Off is true when the core said that no model answers here (D-312). It is
+	// false when the core couldn't say.
+	Off bool
+	// Owner is true for the owner, who alone can turn AI answers on.
+	Owner bool
 	// TurnstileSiteKey, when set, is the public key of the Turnstile widget the
 	// box shows beside the field (D-208); empty shows none.
 	TurnstileSiteKey string

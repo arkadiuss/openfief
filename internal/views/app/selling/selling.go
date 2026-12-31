@@ -15,7 +15,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/views"
 )
 
-// Errors of the use cases, besides views.ErrInvalidSale and views.ErrInvalidKillScope.
+// Errors of the use cases, besides views.ErrInvalidSale, views.ErrSaleTooLarge and views.ErrInvalidKillScope.
 var (
 	// ErrNoSession reports a session token that is missing, unknown, expired or
 	// revoked.
@@ -70,6 +70,23 @@ var (
 	ErrCancelUnconfirmed error = &kernel.RefusalError{
 		Text:   "the broker has not confirmed the cancel",
 		Public: "The broker hasn't confirmed the cancel yet. OpenFief goes on asking. Look at the fief again in a moment.",
+	}
+	// ErrPlacedByHand reports a cancel of an order that the owner places at the broker by hand.
+	ErrPlacedByHand error = &kernel.RefusalError{
+		Text:   "the order is placed by hand",
+		Public: "You place this order at your broker yourself, so nothing was cancelled. Cancel it there.",
+	}
+	// ErrTransactionHeld reports a cancel of an order that a transaction may be, which the owner hasn't
+	// said yet.
+	ErrTransactionHeld error = &kernel.RefusalError{
+		Text:   "a transaction may be the order",
+		Public: "An imported transaction may be this order, so nothing was cancelled. Only you can say whether it is.",
+	}
+	// ErrSaleMovedOn reports a cancel of an order that changed meanwhile, so that there was nothing to
+	// cancel any more.
+	ErrSaleMovedOn error = &kernel.RefusalError{
+		Text:   "the sale moved on meanwhile",
+		Public: "This sale changed just as you cancelled it, so nothing was cancelled. Look at the fief as it is now.",
 	}
 )
 

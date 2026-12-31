@@ -19,6 +19,8 @@ type pluginList struct {
 	// PricesUnknown reports that the core couldn't say how the syncs stand, so that nobody
 	// can tell now whether prices of a listed market-data connector are missing.
 	PricesUnknown bool
+	// Owner is true for the owner, who alone can act on a plugin's status.
+	Owner bool
 }
 
 // pluginRow is an installed plugin and, for a market-data connector whose
@@ -27,6 +29,7 @@ type pluginList struct {
 type pluginRow struct {
 	*viewsv1.Plugin
 
+	Status        pluginStatus
 	MissingPrices []string
 	NoPrices      string
 }
@@ -49,9 +52,9 @@ func (s *server) loadPlugins(r *http.Request, sess session) (pluginList, error) 
 	if err != nil {
 		s.log.WarnContext(r.Context(), "listing the sync statuses for the plugins", "code", connect.CodeOf(err).String())
 		plugins := resp.Msg.GetPlugins()
-		return pluginList{Plugins: pluginRows(plugins, nil), PricesUnknown: slices.ContainsFunc(plugins, (*viewsv1.Plugin).GetMarketData)}, nil
+		return pluginList{Owner: sess.Owner(), Plugins: pluginRows(plugins, nil), PricesUnknown: slices.ContainsFunc(plugins, (*viewsv1.Plugin).GetMarketData)}, nil
 	}
-	return pluginList{Plugins: pluginRows(resp.Msg.GetPlugins(), syncs.Msg.GetStatuses())}, nil
+	return pluginList{Owner: sess.Owner(), Plugins: pluginRows(resp.Msg.GetPlugins(), syncs.Msg.GetStatuses())}, nil
 }
 
 // pluginRows joins plugins with the statuses of their syncs.
@@ -63,7 +66,7 @@ func pluginRows(plugins []*viewsv1.Plugin, statuses []*viewsv1.SyncStatus) []plu
 	out := make([]pluginRow, 0, len(plugins))
 	for _, p := range plugins {
 		st := of[p.GetInstance()]
-		out = append(out, pluginRow{Plugin: p, MissingPrices: answer.MissingPricesNotes(st), NoPrices: answer.NoPricesNote(st)})
+		out = append(out, pluginRow{Plugin: p, Status: pluginStatusOf(p), MissingPrices: answer.MissingPricesNotes(st), NoPrices: answer.NoPricesNote(st)})
 	}
 	return out
 }
@@ -96,18 +99,18 @@ type trustBadge struct {
 func badgeOf(t viewsv1.SignatureTrust) trustBadge {
 	switch t {
 	case viewsv1.SignatureTrust_SIGNATURE_TRUST_VERIFIED:
-		return trustBadge{Label: "Verified", Tone: "ok"}
+		return trustBadge{Label: "Verified", Tone: toneOK}
 	case viewsv1.SignatureTrust_SIGNATURE_TRUST_OWNER:
-		return trustBadge{Label: "Yours", Tone: "neutral"}
+		return trustBadge{Label: "Yours", Tone: toneNeutral}
 	case viewsv1.SignatureTrust_SIGNATURE_TRUST_OPENFIEF_CI,
 		viewsv1.SignatureTrust_SIGNATURE_TRUST_PUBLISHER,
 		viewsv1.SignatureTrust_SIGNATURE_TRUST_TRUSTED_SIGNER:
-		return trustBadge{Label: "Unreviewed", Tone: "warn"}
+		return trustBadge{Label: "Unreviewed", Tone: toneWarn}
 	case viewsv1.SignatureTrust_SIGNATURE_TRUST_REFUSED,
 		viewsv1.SignatureTrust_SIGNATURE_TRUST_NOT_CHECKED,
 		viewsv1.SignatureTrust_SIGNATURE_TRUST_UNSPECIFIED:
 	}
-	return trustBadge{Label: "Blocked", Tone: "danger"}
+	return trustBadge{Label: "Blocked", Tone: toneDanger}
 }
 
 // trustLabel names a plugin's signature trust in full, the detail under

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d193-1-overview",
+  "sourceFile": "internal/views/ui/home.go",
+  "symbol": "askBox",
+  "verdict": "keeps",
+  "note": "The overview's parts and their order are untouched; the Ask box only gains a line under its field while AI answers are off.",
+  "statementHash": "sha256:602b9e577444e65400a609e94feb617b33a15456c5590fcf07ad6e68abaaad8e",
+  "codeHash": "sha256:112154d83f29e9389a98cdd85589933b61f67e4ab22a22676e892c44d678e4cf",
+  "startLine": 67,
+  "endLine": 83,
+  "recordedAt": "2026-12-30T11:52:34.076Z"
+}

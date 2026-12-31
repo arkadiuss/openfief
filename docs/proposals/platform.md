@@ -35,5 +35,6 @@ Interface outlines, not code. Every plugin also follows D-11, D-13, D-16, D-17, 
 
 - **[P-48] Each target's drawdown in its own currency.** A target's own max drawdown (D-54) is computed in the target's own currency, as drawdowns are usually quoted, so it can use the target's whole history. The model's drawdown is in the reporting currency (D-62), like its backtest.
 - **[P-49] Cross rates through PLN.** When the reporting currency (D-62) isn't PLN, M0 converts with NBP table A cross rates: an amount in X becomes X→PLN divided by reporting-currency→PLN, on the same table. One FX source then serves any reporting currency until another FX plugin exists, and tax keeps using NBP directly (D-20). NBP's history starts on 2002-01-02 (R-17). Resolves T-12 if accepted.
+- **[P-122] The model portfolio's address says that it is off.** While the model portfolio is off (D-52), its address answers with a page that says so and, for the owner, links to the setting, in place of an error page (D-310). It still appears in no navigation and in no read API answer.
 - **[T-12]** Reporting currency vs exchange rates. D-62 makes the reporting currency a setting, but D-20 converts amounts with NBP table A, which quotes every currency only against PLN. A reporting currency other than PLN needs cross rates through PLN or another FX plugin. Proposed: P-49. Deferred past M0 (D-201).
 

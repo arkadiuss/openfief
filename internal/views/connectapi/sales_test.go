@@ -163,6 +163,13 @@ func TestASaleOfNothingIsRefused(t *testing.T) {
 	if _, err := c.BeginSale(t.Context(), connect.NewRequest(&viewsv1.BeginSaleRequest{SessionToken: "owner", BelowPercent: "3"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
 		t.Errorf("beginning one of no holdings: %v", err)
 	}
+	many := aSaleOf("owner", func(*viewsv1.SaleOrderHolding) {})
+	for len(many.GetHoldings()) <= views.MaxSaleHoldings {
+		many.Holdings = append(many.Holdings, many.GetHoldings()[0])
+	}
+	if _, err := c.BeginSale(t.Context(), connect.NewRequest(many)); saleReason(err) != viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS {
+		t.Errorf("beginning one of %d holdings: %v", len(many.GetHoldings()), err)
+	}
 	if len(p.asked) != 0 {
 		t.Errorf("the core was asked %q", p.asked)
 	}
@@ -189,14 +196,17 @@ func TestWhatASaleSays(t *testing.T) {
 	in := ledger.Instrument{ISIN: isin, Symbol: "SYNF"}
 	p := &salePorts{
 		preview: views.SalePreview{BelowPercent: kernel.NewDecimal(3, 0), Trading: true, Fiefs: []views.SaleFief{{
-			ID: "fief-1", Agent: "agent-1", SleeveName: "Offensive", AccountName: "Agents", State: "suspended", Currency: pln, Connected: true, Sellable: true,
+			ID: "fief-1", Agent: "agent-1", SleeveName: "Offensive", AccountName: "Agents", State: "suspended", Currency: pln, ByHand: true, Sellable: true,
 			Holdings: []views.SaleHolding{
 				{Instrument: in, Units: kernel.NewQuantity(kernel.NewDecimal(2, 0)), Latest: money("9.50"), Lowest: money("9.22"), AgeTradingDays: 1},
-				{Instrument: in, Units: kernel.NewQuantity(kernel.NewDecimal(3, 0)), OnSale: kernel.NewQuantity(kernel.NewDecimal(4, 0))},
+				{Instrument: in, Units: kernel.NewQuantity(kernel.NewDecimal(3, 0)), OnSale: kernel.NewQuantity(kernel.NewDecimal(4, 0)), CloseUnknown: true},
 			},
 		}}},
 		result: views.SaleResult{BelowPercent: kernel.NewDecimal(3, 0), Fiefs: []views.SoldFief{
-			{ID: "fief-1", Outcome: views.SaleSold, Orders: 2, Unpriced: 1}, {ID: "fief-2", Outcome: views.SaleChanged}, {ID: "fief-3", Outcome: views.SaleFailed},
+			{ID: "fief-1", Outcome: views.SaleSold, Orders: 2, Unpriced: 1, OpenEnded: 1},
+			{ID: "fief-2", Outcome: views.SaleChanged},
+			{ID: "fief-3", Outcome: views.SaleFailed},
+			{ID: "fief-4", Outcome: views.SaleNoConnection},
 		}},
 	}
 	c := saleClient(t, p, &bytes.Buffer{})
@@ -205,11 +215,11 @@ func TestWhatASaleSays(t *testing.T) {
 		t.Fatal(err)
 	}
 	traded := &viewsv1.Instrument{Isin: saleISIN, Symbol: "SYNF"}
-	want := &viewsv1.PreviewSaleResponse{BelowPercent: "3", Trading: true, Fiefs: []*viewsv1.SaleFief{{
-		FiefId: "fief-1", AgentId: "agent-1", SleeveName: "Offensive", AccountName: "Agents", State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, Currency: "PLN", Connected: true, Sellable: true,
+	want := &viewsv1.PreviewSaleResponse{BelowPercent: "3", Trading: true, MaxHoldings: 200, Fiefs: []*viewsv1.SaleFief{{
+		FiefId: "fief-1", AgentId: "agent-1", SleeveName: "Offensive", AccountName: "Agents", State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, Currency: "PLN", ByHand: true, Sellable: true,
 		Holdings: []*viewsv1.SaleHolding{
 			{Instrument: traded, Quantity: "2", LatestPrice: &viewsv1.Money{Amount: "9.5", Currency: "PLN"}, LowestPrice: &viewsv1.Money{Amount: "9.22", Currency: "PLN"}, PriceAgeTradingDays: 1, OnSaleQuantity: "0"},
-			{Instrument: traded, Quantity: "3", OnSaleQuantity: "4"},
+			{Instrument: traded, Quantity: "3", OnSaleQuantity: "4", CloseUnknown: true},
 		},
 	}}}
 	if diff := cmp.Diff(want, seen.Msg, protocmp.Transform()); diff != "" {
@@ -228,9 +238,10 @@ func TestWhatASaleSays(t *testing.T) {
 		t.Fatal(err)
 	}
 	did := &viewsv1.SellResponse{BelowPercent: "3", Fiefs: []*viewsv1.SoldFief{
-		{FiefId: "fief-1", Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_SOLD, Orders: 2, Unpriced: 1},
+		{FiefId: "fief-1", Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_SOLD, Orders: 2, Unpriced: 1, OpenEnded: 1},
 		{FiefId: "fief-2", Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_CHANGED},
 		{FiefId: "fief-3", Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_FAILED},
+		{FiefId: "fief-4", Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_NO_CONNECTION},
 	}}
 	if diff := cmp.Diff(did, sold.Msg, protocmp.Transform()); diff != "" {
 		t.Errorf("the sale (-want +got):\n%s", diff)
@@ -256,6 +267,10 @@ func TestWhatASaleThatIsRefusedSays(t *testing.T) {
 		{selling.ErrTradingOff, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TRADING_OFF},
 		{selling.ErrNotASale, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_NOT_A_SALE},
 		{selling.ErrCancelUnconfirmed, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED},
+		{views.ErrSaleTooLarge, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS},
+		{selling.ErrPlacedByHand, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_PLACED_BY_HAND},
+		{selling.ErrTransactionHeld, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TRANSACTION_HELD},
+		{selling.ErrSaleMovedOn, connect.CodeFailedPrecondition, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_SALE_MOVED_ON},
 		{errUnread, connect.CodeInternal, 0},
 	} {
 		p, log := &salePorts{}, &bytes.Buffer{}

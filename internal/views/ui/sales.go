@@ -113,6 +113,9 @@ type saleFief struct {
 	StateIs string
 	// Over reports that the fief is revoked, and its account has what it held.
 	Over bool
+	// Unconnected reports that it has units to sell and nothing here can sell them, since its account has
+	// no trading connection now. It has no Rows then.
+	Unconnected bool
 	// Rows are the holdings with units to sell, and OnSale those with units that open sales have.
 	Rows   []saleRow
 	OnSale []*viewsv1.SaleHolding
@@ -120,10 +123,11 @@ type saleFief struct {
 
 // soldFief is what the last sale from the page did for a fief.
 type soldFief struct {
-	ID       string `json:"id"`
-	Outcome  int32  `json:"outcome"`
-	Orders   int32  `json:"orders"`
-	Unpriced int32  `json:"unpriced"`
+	ID        string `json:"id"`
+	Outcome   int32  `json:"outcome"`
+	Orders    int32  `json:"orders"`
+	Unpriced  int32  `json:"unpriced"`
+	OpenEnded int32  `json:"openEnded"`
 
 	// Account is the name of its account, as the page's card of the fief has it.
 	Account string `json:"-"`
@@ -138,11 +142,13 @@ func (f *soldFief) Says() string {
 	case viewsv1.SaleOutcome_SALE_OUTCOME_SOLD:
 		return f.soldWords()
 	case viewsv1.SaleOutcome_SALE_OUTCOME_CHANGED:
-		return "Nothing was sold. It no longer held just what this page showed. Look at it below as it is now, and sell again."
+		return "Nothing was sold. The fief or the price of a holding is no longer as this page showed. Look at it below as it is now, and sell again."
 	case viewsv1.SaleOutcome_SALE_OUTCOME_UNAVAILABLE:
 		return "Nothing was sold. OpenFief couldn't read all it needs for a sale just now. Try again in a moment."
 	case viewsv1.SaleOutcome_SALE_OUTCOME_REFUSED:
 		return "Nothing was sold. By now the fief is no longer suspended, or its account has what it held. Look at it below as it is now."
+	case viewsv1.SaleOutcome_SALE_OUTCOME_NO_CONNECTION:
+		return "Nothing was sold. The fief's account has no trading connection now, so sell at your broker."
 	case viewsv1.SaleOutcome_SALE_OUTCOME_FAILED, viewsv1.SaleOutcome_SALE_OUTCOME_UNSPECIFIED:
 	}
 	return "Nobody can say yet whether it was sold. The fief's page lists the sales that are open."
@@ -156,7 +162,20 @@ func (f *soldFief) soldWords() string {
 	if f.Orders == 0 {
 		return "Nothing was sold." + left
 	}
-	return countWords(int(f.Orders), "sale is", "sales are") + " ordered." + left + " What isn't sold when the market closes ends then, and your Inbox tells you."
+	return countWords(int(f.Orders), "sale is", "sales are") + " ordered." + left + f.endWords()
+}
+
+// endWords says when the sales end that aren't filled.
+func (f *soldFief) endWords() string {
+	switch {
+	case f.OpenEnded == 0:
+		return " What isn't sold when the market closes ends then, and your Inbox tells you."
+	case f.OpenEnded >= f.Orders:
+		return " OpenFief can't tell when the market closes, so what isn't sold stays open until you cancel it on the fief's page."
+	}
+	return " " + countWords(int(f.OpenEnded), "of them stays open until you cancel it on the fief's page, since OpenFief can't tell when its market closes.",
+		"of them stay open until you cancel them on the fief's page, since OpenFief can't tell when their market closes.") +
+		" What isn't sold of the others when the market closes ends then, and your Inbox tells you."
 }
 
 // sellData is what sellPath shows.
@@ -175,17 +194,52 @@ type sellData struct {
 	Unsure bool
 	// Sold is what the last sale from the page did.
 	Sold []soldFief
+	// Max is how many holdings one sale takes, 0 for a core that doesn't say.
+	Max int
+}
+
+// Count is how many holdings there are to sell.
+func (d *sellData) Count() int {
+	n := 0
+	for i := range d.Fiefs {
+		n += len(d.Fiefs[i].Rows)
+	}
+	return n
+}
+
+// TooMany reports whether these are more holdings than one sale takes, and Together whether they are
+// several fiefs', each of which has a page of its own to sell from.
+func (d *sellData) TooMany() bool { return d.Max > 0 && d.Count() > d.Max }
+
+// Together is TooMany's.
+func (d *sellData) Together() bool {
+	n := 0
+	for i := range d.Fiefs {
+		if len(d.Fiefs[i].Rows) > 0 {
+			n++
+		}
+	}
+	return n > 1
+}
+
+// Closing reports whether it can be told of any holding when its market closes.
+func (d *sellData) Closing() bool { return len(d.Unclosing()) < d.Count() }
+
+// Unclosing are the instruments to sell of which nobody can tell when their market closes.
+func (d *sellData) Unclosing() []*viewsv1.Instrument {
+	var out []*viewsv1.Instrument
+	for i := range d.Fiefs {
+		for _, r := range d.Fiefs[i].Rows {
+			if r.GetCloseUnknown() {
+				out = append(out, r.GetInstrument())
+			}
+		}
+	}
+	return out
 }
 
 // Any reports whether there is anything to sell.
-func (d *sellData) Any() bool {
-	for i := range d.Fiefs {
-		if len(d.Fiefs[i].Rows) > 0 {
-			return true
-		}
-	}
-	return false
-}
+func (d *sellData) Any() bool { return d.Count() > 0 }
 
 // Unpriced reports whether a holding has no latest price.
 func (d *sellData) Unpriced() bool {
@@ -240,7 +294,7 @@ func (s *server) sellPage(w http.ResponseWriter, r *http.Request, sess session) 
 		return
 	}
 	data := &sellData{
-		Crumbs: killCrumbs("Sell"), Of: of, Below: got.Msg.GetBelowPercent(), Trading: got.Msg.GetTrading(),
+		Crumbs: killCrumbs("Sell"), Of: of, Below: got.Msg.GetBelowPercent(), Trading: got.Msg.GetTrading(), Max: int(got.Msg.GetMaxHoldings()),
 		Unsure: q.Has(unsureParam), Sold: s.saleResult(q.Get(sellResultParam), sess), NoPasskey: s.noPasskeyHere(r, sess),
 	}
 	data.Here = sellPath + "?" + of.query(data.Below).Encode()
@@ -272,6 +326,9 @@ func saleFiefOf(f *viewsv1.SaleFief) saleFief {
 			row.Age = countWords(int(n), "trading day", "trading days") + " old"
 		}
 		out.Rows = append(out.Rows, row)
+	}
+	if len(out.Rows) > 0 && !f.GetConnected() && !f.GetByHand() {
+		out.Unconnected, out.Rows = true, nil
 	}
 	return out
 }
@@ -377,7 +434,7 @@ func (s *server) sellFinish(w http.ResponseWriter, r *http.Request, sess session
 	result := make([]soldFief, 0, len(got.Msg.GetFiefs()))
 	for _, f := range got.Msg.GetFiefs() {
 		of.Fiefs = append(of.Fiefs, f.GetFiefId())
-		result = append(result, soldFief{ID: f.GetFiefId(), Outcome: int32(f.GetOutcome()), Orders: f.GetOrders(), Unpriced: f.GetUnpriced()})
+		result = append(result, soldFief{ID: f.GetFiefId(), Outcome: int32(f.GetOutcome()), Orders: f.GetOrders(), Unpriced: f.GetUnpriced(), OpenEnded: f.GetOpenEnded()})
 	}
 	q := of.query(got.Msg.GetBelowPercent())
 	q.Set(sellResultParam, s.saleProof(result, sess))
@@ -460,6 +517,10 @@ func saleRefusalWords(reason viewsv1.SaleRefusalReason) string {
 		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TRADING_OFF:        "Nothing was done. Trading is off, so OpenFief can reach no broker.",
 		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_NOT_A_SALE:         "Nothing was cancelled. That order isn't a sale you ordered.",
 		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED: "The broker hasn't confirmed the cancel yet. OpenFief goes on asking. Look at the fief again in a moment.",
+		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS:  "Nothing was sold. These are more holdings than one sale takes. Sell from each fief's own page.",
+		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_PLACED_BY_HAND:     "Nothing was cancelled. You place this order at your broker yourself, so cancel it there.",
+		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_TRANSACTION_HELD:   "Nothing was cancelled. An imported transaction may be this order, and only you can say whether it is. The fief's page lists it.",
+		viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_SALE_MOVED_ON:      "Nothing was cancelled. This sale changed just as you cancelled it. Look at the fief as it is now.",
 	}[reason]
 }
 

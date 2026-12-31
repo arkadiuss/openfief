@@ -186,6 +186,40 @@ func TestDeployedDeclarations(t *testing.T) {
 	}
 }
 
+// TestDeclarationsWhileAnotherImageStarts checks that a connector keeps what it declared while
+// the operator starts another image of it, though none runs, and that what ran last declares
+// nothing once nothing starts, or once the new version runs.
+func TestDeclarationsWhileAnotherImageStarts(t *testing.T) {
+	t.Parallel()
+	declares := map[string]any{"manifest": map[string]any{"crossCheckPrices": true, "statementFiles": true}}
+	effective := map[string]any{"capabilities": []any{"connector"}, "institutions": []any{"ibkr"}}
+	ibkr := []ingest.InstitutionID{"ibkr"}
+	for name, tt := range map[string]struct {
+		status map[string]any
+		want   ingest.Declarations
+	}{
+		"another image starts": {
+			map[string]any{"lastDeployed": declares, "effective": effective},
+			ingest.Declarations{CrossCheckPrices: true, StatementFiles: true, Institutions: ibkr},
+		},
+		"an outage stopped it": {map[string]any{"lastDeployed": declares}, ingest.Declarations{}},
+		"the new version runs": {
+			map[string]any{"lastDeployed": declares, "deployed": map[string]any{"image": "registry.invalid/broker:2"}, "effective": effective},
+			ingest.Declarations{Runs: true, Institutions: ibkr},
+		},
+		"the first version starts": {map[string]any{"effective": effective}, ingest.Declarations{Institutions: ibkr}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			u := plugin("ibkr-main", false, "connector")
+			u.Object["status"] = tt.status
+			if diff := cmp.Diff(tt.want, kube.DeployedDeclarations(u)); diff != "" {
+				t.Errorf("DeployedDeclarations() (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 // TestDeployedDeclarationsOrigin checks where a market-data connector's running image is
 // said to come from: the signer only while the signature in the status is that image's.
 func TestDeployedDeclarationsOrigin(t *testing.T) {

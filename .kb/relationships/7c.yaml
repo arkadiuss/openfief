@@ -1840,6 +1840,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9f5490fca59
+  - type: executable_for
+    from: SYM-m1-ingest-kube-discovery-test-testdeclarationswhileanotherimagestarts
+    to: TEST-ingest-kube
+    created_at: 2026-12-30T11:23:30.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5fb426cfb2a
   - type: covered_by
     from: SYM-m1-cmd-core-fiefchoices-isagent
     to: TEST-core-fief-changes

@@ -1659,20 +1659,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cdb5875dbcca
   - type: executable_for
-    from: SYM-m1-cmd-core-demohistory-test-testthestoresofapast
-    to: TEST-core-demo-past
-    created_at: 2026-12-30T11:09:28.983Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-18f48a62a126
-  - type: executable_for
-    from: SYM-m1-cmd-demo-seed-load-test-testloaderstaketurns
-    to: TEST-demo-seed-broken-off
-    created_at: 2026-12-30T17:28:16.974Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-151f365f5808
-  - type: executable_for
     from: SYM-m1-views-connectapi-fiefchanges-test-testwhatafiefcanbeissaid
     to: TEST-views-fief-changes
     created_at: 2026-12-30T11:28:10.589Z
@@ -1701,6 +1687,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-44be2e37f960
   - type: executable_for
+    from: SYM-m1-cmd-core-demohistory-test-testthestoresofapast
+    to: TEST-core-demo-past
+    created_at: 2026-12-30T11:09:28.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18f48a62a126
+  - type: executable_for
     from: SYM-ownsale-cmd-core-sales-test-testwhatbecomesofafiefssale
     to: TEST-core-owner-sales
     created_at: 2026-12-30T13:35:48.079Z
@@ -1728,3 +1721,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-040df089a592
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-load-test-testloaderstaketurns
+    to: TEST-demo-seed-broken-off
+    created_at: 2026-12-30T17:28:16.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-151f365f5808
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T10:59:27.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f1a23a07994
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:59:27.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03692f52bdb7

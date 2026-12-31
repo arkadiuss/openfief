@@ -1819,13 +1819,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d89dfcc313
-  - type: specified_by
-    from: REQ-execution-resent-intent-told-taken
-    to: SCEN-execution-resent-intent-told-taken
-    created_at: 2026-12-30T10:43:32.860Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b3edd1eaa38b
   - type: covered_by
     from: SYM-m1-execution-app-control-budgetledger-lowermode
     to: TEST-core-owner-tightens
@@ -1889,3 +1882,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9c01ee047f
+  - type: specified_by
+    from: REQ-execution-resent-intent-told-taken
+    to: SCEN-execution-resent-intent-told-taken
+    created_at: 2026-12-30T10:43:32.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3edd1eaa38b

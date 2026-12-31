@@ -1756,27 +1756,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9494152b80b5
-  - type: implements
-    from: SYM-m1-cmd-core-playedagent-withoutnetwork
-    to: REQ-demo-history-played
-    created_at: 2026-12-30T13:35:53.743Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-89ea8df2e616
-  - type: covered_by
-    from: SYM-m1-cmd-core-playedagent-withoutnetwork
-    to: TEST-demo-history-played
-    created_at: 2026-12-30T13:35:53.873Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f8dcb5376b59
-  - type: executable_for
-    from: SYM-m1-cmd-demo-seed-coreschemas-test-dropped
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-30T14:40:43.725Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7a0b04023fbb
   - type: covered_by
     from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changesettings
     to: TEST-core-fief-changes
@@ -1833,6 +1812,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-621948abfe20
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-withoutnetwork
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:35:53.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89ea8df2e616
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-withoutnetwork
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:35:53.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8dcb5376b59
   - type: executable_for
     from: SYM-regroup-execution-app-handregroup-test-regrouping-money
     to: TEST-execution-hand-regrouped
@@ -1840,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-957da1a9aff0
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-dropped
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:40:43.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a0b04023fbb

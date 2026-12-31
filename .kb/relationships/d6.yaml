@@ -2260,6 +2260,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69691f853752
+  - type: specified_by
+    from: REQ-ui-ask-says-ai-off
+    to: SCEN-ui-ask-says-ai-off
+    created_at: 2026-12-30T11:21:11.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b59cc96d82e3
   - type: covered_by
     from: SYM-m1-views-app-fiefchange-fiefchange-in
     to: TEST-views-fief-changes

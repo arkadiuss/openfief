@@ -41,11 +41,16 @@ type saleDesk struct {
 	owners *ownerSessions
 	// books prices and orders the sales, and gateway cancels them. Both are nil while trading is off.
 	books interface {
-		PreviewSale(ctx context.Context, fief fiefs.ID, below kernel.Decimal) ([]fiefs.SaleHolding, error)
+		PreviewSale(ctx context.Context, fief fiefs.ID, below kernel.Decimal) ([]executionapp.SaleHolding, error)
 		SellAll(ctx context.Context, fief fiefs.ID, sale *executionapp.SignedSale) (executionapp.Sold, error)
 	}
 	gateway interface {
 		CancelSale(ctx context.Context, s *executionapp.OpenSale, ownerSession fiefsapp.OwnerSessionID) error
+	}
+	// modes says whether this core serves the orders that the owner places by hand; nil while trading is
+	// off.
+	modes interface {
+		ServesMode(mode fiefs.Mode) error
 	}
 	fiefs   *fiefspg.Store
 	orders  *executionpg.Store
@@ -74,7 +79,7 @@ func withSales(c *core, pool *pgxpool.Pool, cfg *serveConfig, auth *identityapp.
 		fiefs: fiefspg.New(db), orders: executionpg.New(db), names: newFiefPages(c.deps, c.trading, nil), log: log,
 	}
 	if t := c.trading; t != nil {
-		desk.books, desk.gateway, desk.trading = t.ledger, t.gateway, t.connections
+		desk.books, desk.gateway, desk.trading, desk.modes = t.ledger, t.gateway, t.connections, t.fiefs
 	}
 	path, handler := connectapi.NewSales(selling.New(desk.owners, desk), identityconnect.NewCallerInterceptor(browser, log), log)
 	mux := http.NewServeMux()
@@ -163,7 +168,7 @@ func (d *saleDesk) Sell(ctx context.Context, by selling.Caller, ceremony string,
 			d.log.LogAttrs(ctx, slog.LevelError, "a sale of the owner's failed", slog.String("fief", string(id)),
 				slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
 		}
-		out.Fiefs = append(out.Fiefs, views.SoldFief{ID: string(id), Outcome: outcome, Orders: len(sold.Intents), Unpriced: len(sold.Unpriced)})
+		out.Fiefs = append(out.Fiefs, views.SoldFief{ID: string(id), Outcome: outcome, Orders: len(sold.Intents), Unpriced: len(sold.Unpriced), OpenEnded: sold.OpenEnded})
 	}
 	return out, nil
 }
@@ -177,6 +182,8 @@ func saleOutcome(err error) views.SaleOutcome {
 		return views.SaleChanged
 	case errors.Is(err, executionapp.ErrUnavailable):
 		return views.SaleUnavailable
+	case errors.Is(err, executionapp.ErrSaleNotServed):
+		return views.SaleNoConnection
 	case errors.Is(err, fiefs.ErrNotActive), errors.Is(err, fiefsapp.ErrUnknownFief), errors.Is(err, fiefs.ErrInvalidAmount):
 		return views.SaleRefused
 	}
@@ -201,17 +208,32 @@ func (d *saleDesk) Cancel(ctx context.Context, by selling.Caller, order string) 
 		return err //nolint:wrapcheck // the store says what it did
 	}
 	err = d.gateway.CancelSale(ctx, &executionapp.OpenSale{Fief: fief, OpenOrder: executionapp.OpenOrder{Intent: id}}, fiefsapp.OwnerSessionID(session))
-	switch {
-	case err == nil:
+	if err == nil {
 		return nil
-	case errors.Is(err, executionapp.ErrNotOwnersSale):
-		return fmt.Errorf("%w: %w", selling.ErrNotASale, err)
-	case errors.Is(err, executionapp.ErrUnknownIntent):
-		return fmt.Errorf("%w: %w", selling.ErrUnknown, err)
+	}
+	if is := cancelRefused(err); is != nil {
+		return fmt.Errorf("%w: %w", is, err)
 	}
 	d.log.LogAttrs(ctx, slog.LevelError, "cancelling a sale of the owner's isn't done; the gateway goes on with it",
 		slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
 	return fmt.Errorf("%w: %w", selling.ErrCancelUnconfirmed, err)
+}
+
+// cancelRefused returns the sales' error for one of the gateway's that it doesn't go on after, and nil
+// for any other.
+func cancelRefused(err error) error {
+	for _, r := range []struct{ of, is error }{
+		{executionapp.ErrNotOwnersSale, selling.ErrNotASale},
+		{executionapp.ErrUnknownIntent, selling.ErrUnknown},
+		{executionapp.ErrNoConnection, selling.ErrPlacedByHand},
+		{executionapp.ErrHeldForOwner, selling.ErrTransactionHeld},
+		{execution.ErrTransition, selling.ErrSaleMovedOn},
+	} {
+		if errors.Is(err, r.of) {
+			return r.is
+		}
+	}
+	return nil
 }
 
 // fiefsOf returns the fiefs that of names. A fief or an order there isn't fails with
@@ -255,6 +277,7 @@ func (d *saleDesk) fief(ctx context.Context, id fiefs.ID, around *fiefSurroundin
 	if !out.Sellable || d.books == nil {
 		return out, nil
 	}
+	out.ByHand = !out.Connected && d.modes.ServesMode(fiefs.ModeManual) == nil
 	ctx, cancel := context.WithTimeout(ctx, quotesWithin)
 	defer cancel()
 	held, err := d.books.PreviewSale(ctx, id, below)
@@ -262,7 +285,7 @@ func (d *saleDesk) fief(ctx context.Context, id fiefs.ID, around *fiefSurroundin
 		return views.SaleFief{}, err //nolint:wrapcheck // the ledger says what failed
 	}
 	for i := range held {
-		h := views.SaleHolding{Instrument: held[i].Instrument, Units: held[i].Units, OnSale: held[i].OnSale}
+		h := views.SaleHolding{Instrument: held[i].Instrument, Units: held[i].Units, OnSale: held[i].OnSale, CloseUnknown: held[i].CloseUnknown}
 		if held[i].Priced() {
 			h.Latest, h.Lowest, h.AgeTradingDays = &held[i].Quote.Price, &held[i].Limit, held[i].Quote.AgeTradingDays
 		}

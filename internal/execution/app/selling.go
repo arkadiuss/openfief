@@ -78,6 +78,10 @@ func (s *SignedSale) shown(fief fiefs.ID) []fiefs.ShownHolding {
 	return out
 }
 
+// ErrSaleNotServed reports a sell-all of a fief whose account has no trading connection now, in a core
+// that doesn't serve the orders the owner places by hand: its orders would wait for good.
+var ErrSaleNotServed = errors.New("the account has no trading connection, and this core serves no orders placed by hand")
+
 // Sold is what came of a SignedSale for one fief.
 type Sold struct {
 	Outcome
@@ -88,6 +92,9 @@ type Sold struct {
 	// Unpriced are the holdings left unsold for want of a price, for the owner to price in
 	// another sale (D-271). It is empty for a repeated one.
 	Unpriced []fiefs.Unpriced
+	// OpenEnded is how many of the sales have no end, since nobody could tell when their session
+	// closes: each stays open until the owner cancels it.
+	OpenEnded int
 	// Repeated says that the signed sale had sold for the fief before, so nothing changed.
 	Repeated bool
 }
@@ -101,10 +108,18 @@ type SignedSales interface {
 	SalesOf(ctx context.Context, fief fiefs.ID, sale fiefs.Approval) ([]execution.IntentID, error)
 }
 
+// SaleHolding is a holding of a sell-all as PreviewSale has it. CloseUnknown says that nobody can tell
+// now when its session closes, so that a sale of it would have no end.
+type SaleHolding struct {
+	fiefs.SaleHolding
+
+	CloseUnknown bool
+}
+
 // PreviewSale returns what a sale of everything the suspended or revoked fief holds would sell now,
-// at which lowest prices for the percentage below the quotes, and which holdings have no price. It
-// changes nothing.
-func (l *BudgetLedger) PreviewSale(ctx context.Context, fief fiefs.ID, below kernel.Decimal) ([]fiefs.SaleHolding, error) {
+// at which lowest prices for the percentage below the quotes, and which holdings have no price or no
+// close that anybody can tell. It changes nothing.
+func (l *BudgetLedger) PreviewSale(ctx context.Context, fief fiefs.ID, below kernel.Decimal) ([]SaleHolding, error) {
 	rec, err := l.fiefs.Read(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("previewing a sale: reading the fief: %w", err)
@@ -117,9 +132,15 @@ func (l *BudgetLedger) PreviewSale(ctx context.Context, fief fiefs.ID, below ker
 	if err != nil {
 		return nil, fmt.Errorf("previewing a sale: %w", err)
 	}
-	out, err := rec.Fief.PreviewSale(quotes, below)
+	holdings, err := rec.Fief.PreviewSale(quotes, below)
 	if err != nil {
 		return nil, fmt.Errorf("previewing a sale: %w", err)
+	}
+	closes := l.saleCloses(ctx, held)
+	out := make([]SaleHolding, 0, len(holdings))
+	for i := range holdings {
+		_, known := closes[holdings[i].Instrument]
+		out = append(out, SaleHolding{SaleHolding: holdings[i], CloseUnknown: holdings[i].Units.Sign() > 0 && !known})
 	}
 	return out, nil
 }
@@ -141,7 +162,11 @@ func (l *BudgetLedger) PreviewSale(ctx context.Context, fief fiefs.ID, below ker
 // One that sold nothing of the fief, since no holding had a price, isn't stored.
 //
 // Each sale ends at the close of the trading session it is for (D-306), and the owner is told of
-// one that leaves units unsold (NeedsOwner.UnsoldSales). One whose close can't be told has no end.
+// one that leaves units unsold (NeedsOwner.UnsoldSales). One whose close can't be told has no end,
+// which Sold.OpenEnded says.
+//
+// On an account without a trading connection the sales await the owner, who places them by hand. In a
+// core that doesn't serve that it fails with ErrSaleNotServed.
 func (l *BudgetLedger) SellAll(ctx context.Context, fief fiefs.ID, sale *SignedSale) (Sold, error) {
 	out, err := l.sellAll(ctx, fief, sale)
 	if err != nil {
@@ -168,14 +193,27 @@ func (l *BudgetLedger) sellAll(ctx context.Context, fief fiefs.ID, sale *SignedS
 			return bad
 		}
 		if len(before) > 0 {
-			out.Intents, out.Repeated, s.same = before, true, true
+			out.Repeated, s.same = true, true
+			for i := range before {
+				out.add(&before[i].Intent, before[i].ExpiresAt)
+			}
 			return nil
 		}
 		out.Unpriced, bad = l.sell(ctx, s, p)
-		out.Intents = s.sales
+		for i := range s.sales {
+			out.add(&s.sales[i], s.ends[s.sales[i].Instrument])
+		}
 		return bad
 	})
 	return out, err
+}
+
+// add adds the sale i, which ends at the time end, zero for one without an end.
+func (s *Sold) add(i *execution.Intent, end time.Time) {
+	s.Intents = append(s.Intents, *i)
+	if end.IsZero() {
+		s.OpenEnded++
+	}
 }
 
 // salePrices is what a sale is priced with, read before the transaction at the time at.
@@ -185,13 +223,13 @@ type salePrices struct {
 	shown   []fiefs.ShownHolding
 	request fiefs.SellAllRequest
 	fees    fiefs.FeeSchedule
-	// closes are when the sessions of the holdings' instruments end.
+	// closes are when the sessions of the holdings' instruments end, without those nobody can tell.
 	closes map[ledger.Instrument]time.Time
 }
 
 // priceSale reads the fees and the latest quote of each holding of the fief that the owner was shown.
 func (l *BudgetLedger) priceSale(ctx context.Context, fief fiefs.ID, sale *SignedSale) (*salePrices, error) {
-	p := &salePrices{sale: sale, shown: sale.shown(fief), closes: map[ledger.Instrument]time.Time{}, request: fiefs.SellAllRequest{
+	p := &salePrices{sale: sale, shown: sale.shown(fief), request: fiefs.SellAllRequest{
 		ID: saleID(fief, sale.Approval()), Approval: sale.Approval(), BelowPercent: sale.BelowPercent,
 	}}
 	var err error
@@ -208,13 +246,24 @@ func (l *BudgetLedger) priceSale(ctx context.Context, fief fiefs.ID, sale *Signe
 	if p.request.Quotes, err = l.saleQuotes(ctx, held); err != nil {
 		return nil, err
 	}
+	// A sale whose close isn't known goes out all the same, since it only sheds risk.
+	p.closes = l.saleCloses(ctx, held)
+	return p, nil
+}
+
+// saleCloses returns when the session of each of the instruments ends, without those nobody can tell.
+func (l *BudgetLedger) saleCloses(ctx context.Context, held []ledger.Instrument) map[ledger.Instrument]time.Time {
+	out, asked := map[ledger.Instrument]time.Time{}, map[ledger.Instrument]bool{}
 	for _, in := range held {
-		// While it isn't known the sale goes out all the same, since it only sheds risk.
-		if closes, failed := l.sources.SessionCloses(ctx, in); failed == nil {
-			p.closes[in] = closes
+		if asked[in] {
+			continue
+		}
+		asked[in] = true
+		if closes, failed := l.sources.SessionCloses(ctx, in); failed == nil && !closes.IsZero() {
+			out[in] = closes
 		}
 	}
-	return p, nil
+	return out
 }
 
 // saleQuotes returns the latest quote of each of the instruments that has one. One that can't be read
@@ -245,25 +294,25 @@ func saleID(fief fiefs.ID, sale fiefs.Approval) string {
 }
 
 // soldBefore returns the intents the signed sale made for the fief already.
-func (l *BudgetLedger) soldBefore(ctx context.Context, fief fiefs.ID, sale *SignedSale) ([]execution.Intent, error) {
+func (l *BudgetLedger) soldBefore(ctx context.Context, fief fiefs.ID, sale *SignedSale) ([]Placed, error) {
 	ids, err := l.store.SalesOf(ctx, fief, sale.Approval())
 	if err != nil {
 		return nil, fmt.Errorf("looking for the sale's intents: %w", err)
 	}
-	var out []execution.Intent
+	var out []Placed
 	for _, id := range ids {
 		p, err := l.store.Intent(ctx, id)
 		if err != nil {
 			return nil, fmt.Errorf("reading a sale: %w", err)
 		}
-		out = append(out, p.Intent)
+		out = append(out, p)
 	}
 	return out, nil
 }
 
 // sell makes the step the sale priced with p, and returns what has no price. It fails with
-// fiefs.ErrSaleChanged when the fief isn't as the owner was shown it, and with ErrUnavailable when
-// the quotes are too old.
+// fiefs.ErrSaleChanged when the fief isn't as the owner was shown it, with ErrUnavailable when the
+// quotes are too old, and with ErrSaleNotServed when nobody could place the orders.
 func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fiefs.Unpriced, error) {
 	at, err := l.now(ctx)
 	if err != nil {
@@ -280,13 +329,13 @@ func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fief
 	if refused := s.was.Fief.CanSellAll(); refused != nil {
 		return nil, refused //nolint:wrapcheck // it says what was refused
 	}
+	account, err := l.saleConnection(ctx, s.was)
+	if err != nil {
+		return nil, err
+	}
 	request, err := s.was.Fief.PriceShown(&p.request, p.shown)
 	if err != nil {
 		return nil, err //nolint:wrapcheck // it says what was refused
-	}
-	account, err := l.money.Connection(ctx, s.was)
-	if err != nil {
-		return nil, fmt.Errorf("reading the account's connection: %w", err)
 	}
 	next, sales, unpriced, err := execution.SellAll(&s.was.Fief, &request, account, p.fees)
 	if err != nil {
@@ -294,6 +343,22 @@ func (l *BudgetLedger) sell(ctx context.Context, s *step, p *salePrices) ([]fief
 	}
 	s.next, s.sales, s.ends, s.sale, s.session, s.same = next, sales, p.closes, p.sale, p.sale.Signature.Session, len(sales) == 0
 	return unpriced, nil
+}
+
+// saleConnection returns the connection of the fief's account, or fails with ErrSaleNotServed for one
+// without any in a core where nobody can place an order by hand.
+func (l *BudgetLedger) saleConnection(ctx context.Context, was *fiefsapp.Record) (fiefs.Connection, error) {
+	account, err := l.money.Connection(ctx, was)
+	if err != nil {
+		return "", fmt.Errorf("reading the account's connection: %w", err)
+	}
+	if account == fiefs.ConnectionTrading {
+		return account, nil
+	}
+	if bad := l.money.ServesMode(fiefs.ModeManual); bad != nil {
+		return "", fmt.Errorf("%w: %w", ErrSaleNotServed, bad)
+	}
+	return account, nil
 }
 
 // insertSales stores the sale intents the step made, on the sale the owner signed.

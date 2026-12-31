@@ -233,7 +233,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	for i := range f.Reservations {
 		r := &f.Reservations[i]
 		out.Reservations = append(out.Reservations, &viewsv1.FiefReservation{
-			Id: r.ID, Side: pbSide(r.Sale), Instrument: pbTraded(r.Instrument), Quantity: r.Quantity.String(), LimitPrice: pbMoney(r.Limit), Held: pbMoney(r.Held),
+			Id: r.ID, Side: pbSide(r.Sale), Instrument: pbTraded(r.Instrument), Quantity: r.Quantity.String(), LimitPrice: pbMoney(r.Limit), Held: pbMoney(r.Held), Owners: r.Owners,
 		})
 	}
 	out.Suspension, out.Voided, out.HandedOverAt = pbSuspension(f.Suspension), pbVoided(f.Voided), pbStamp(f.HandedOverAt)

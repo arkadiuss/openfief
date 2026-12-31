@@ -1938,20 +1938,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7861f75e4cb3
-  - type: implements
-    from: SYM-m1-cmd-core-nopast-pastplayer
-    to: REQ-core-plays-no-past
-    created_at: 2026-12-30T13:44:28.177Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-52fb2d4c1dc4
-  - type: covered_by
-    from: SYM-m1-cmd-core-nopast-pastplayer
-    to: TEST-core-plays-no-past
-    created_at: 2026-12-30T13:44:28.396Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-138610ec538c
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchanged-string
     to: TEST-core-fief-changes
@@ -2001,6 +1987,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fd3db6cb227
+  - type: implements
+    from: SYM-m1-cmd-core-nopast-pastplayer
+    to: REQ-core-plays-no-past
+    created_at: 2026-12-30T13:44:28.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52fb2d4c1dc4
+  - type: covered_by
+    from: SYM-m1-cmd-core-nopast-pastplayer
+    to: TEST-core-plays-no-past
+    created_at: 2026-12-30T13:44:28.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-138610ec538c
   - type: executable_for
     from: SYM-ownsale-views-ui-sales-test-testasalethatsoldnothingsayswhy
     to: TEST-ui-owner-sales

@@ -2169,13 +2169,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fd937581fb2
-  - type: executable_for
-    from: SYM-m1-cmd-core-playedyear-test-playsuntil
-    to: TEST-demo-history-played
-    created_at: 2026-12-30T15:36:39.070Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-315927467e07
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-descriptor
     to: TEST-core-fief-changes
@@ -2267,3 +2260,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b0d02f7f081
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-playsuntil
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T15:36:39.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-315927467e07

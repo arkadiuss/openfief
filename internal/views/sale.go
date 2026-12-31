@@ -16,6 +16,12 @@ var ErrInvalidSale error = &kernel.RefusalError{
 	Public: "This names nothing that can be sold, so nothing was sold. Open the page again.",
 }
 
+// ErrSaleTooLarge reports a sale of more than MaxSaleHoldings holdings.
+var ErrSaleTooLarge error = &kernel.RefusalError{
+	Text:   "the sale has more holdings than one takes",
+	Public: "These are more holdings than one sale takes, so nothing was sold. Sell from each fief's own page.",
+}
+
 // SaleOf is what the owner sells everything of (D-245, D-246): the fiefs named, the fief that an order
 // is of, or every fief in a kill's scope. Just one of them is set.
 type SaleOf struct {
@@ -48,12 +54,15 @@ type SalePreview struct {
 }
 
 // SaleFief is a fief with what the owner's sale of it would sell. Sellable says that it is suspended or
-// revoked: another one's holdings are its agent's to sell.
+// revoked: another one's holdings are its agent's to sell. Connected says that its account has a trading
+// connection now, and ByHand that it has none and this core serves the orders the owner places by hand.
+// Without either nothing of it is sold here.
 type SaleFief struct {
 	ID, Agent, SleeveName, AccountName, State string
 
 	Currency  kernel.Currency
 	Connected bool
+	ByHand    bool
 	Sellable  bool
 	Holdings  []SaleHolding
 }
@@ -68,6 +77,9 @@ type SaleHolding struct {
 	// would sell at the least.
 	Latest, Lowest *kernel.Money
 	AgeTradingDays int
+	// CloseUnknown says that nobody can tell now when its trading session closes, so that a sale of it
+	// would stay open until the owner cancels it.
+	CloseUnknown bool
 }
 
 // SalePricing is how a holding is priced, by the words the fiefs context keeps them by.
@@ -96,10 +108,13 @@ type SaleOrderHolding struct {
 	Price      *kernel.Money
 }
 
-// Validate returns nil, or an error wrapping ErrInvalidSale.
+// Validate returns nil, or an error wrapping ErrInvalidSale or ErrSaleTooLarge.
 func (o *SaleOrder) Validate() error {
-	if len(o.Holdings) == 0 || len(o.Holdings) > MaxSaleHoldings {
+	if len(o.Holdings) == 0 {
 		return ErrInvalidSale
+	}
+	if len(o.Holdings) > MaxSaleHoldings {
+		return ErrSaleTooLarge
 	}
 	for i := range o.Holdings {
 		if h := &o.Holdings[i]; h.Fief == "" || h.Units.Sign() <= 0 || !h.priced() {
@@ -127,7 +142,8 @@ type SaleOutcome string
 const (
 	// SaleSold: its sales are ordered, but for the holdings without a price.
 	SaleSold SaleOutcome = "sold"
-	// SaleChanged: it no longer has just what the owner was shown, so nothing of it is sold.
+	// SaleChanged: it no longer has just what the owner was shown, or a holding they priced has a latest
+	// price now, so nothing of it is sold.
 	SaleChanged SaleOutcome = "changed"
 	// SaleUnavailable: what a sale needs can't be read now, so nothing of it is sold.
 	SaleUnavailable SaleOutcome = "unavailable"
@@ -135,14 +151,17 @@ const (
 	SaleRefused SaleOutcome = "refused"
 	// SaleFailed: it isn't known whether anything of it is sold.
 	SaleFailed SaleOutcome = "failed"
+	// SaleNoConnection: its account has no trading connection now, so nothing of it is sold.
+	SaleNoConnection SaleOutcome = "no_connection"
 )
 
 // SoldFief is what the sale did for one fief: how many orders it made, and how many holdings have no
-// price and stay unsold.
+// price and stay unsold. OpenEnded are those of the orders that stay open until the owner cancels them,
+// since nobody could tell when their trading session closes.
 type SoldFief struct {
-	ID               string
-	Outcome          SaleOutcome
-	Orders, Unpriced int
+	ID                          string
+	Outcome                     SaleOutcome
+	Orders, Unpriced, OpenEnded int
 }
 
 // SaleResult is what a signed sale did, fief by fief in the order they were signed.

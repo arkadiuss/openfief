@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/overview.go",
   "symbol": "server.home",
   "verdict": "keeps",
-  "note": "Waiting approval requests are added to the count of open items. The page's parts and their order are the same. The author allowed checked reviews on 2026-12-24.",
+  "note": "The overview's parts and their order are untouched; the Ask box only gains a line under its field while AI answers are off.",
   "statementHash": "sha256:602b9e577444e65400a609e94feb617b33a15456c5590fcf07ad6e68abaaad8e",
-  "codeHash": "sha256:15ef006f1169e6d591c792c728d42d923fa49ba55664a311027340b31e36ee10",
+  "codeHash": "sha256:6d2e87deb8e7bbe97b71daf0f2da09b13504fd96b956174966128f0900eb96d1",
   "startLine": 243,
-  "endLine": 270,
-  "recordedAt": "2026-12-24T13:43:17.785Z"
+  "endLine": 272,
+  "recordedAt": "2026-12-30T11:52:38.055Z"
 }

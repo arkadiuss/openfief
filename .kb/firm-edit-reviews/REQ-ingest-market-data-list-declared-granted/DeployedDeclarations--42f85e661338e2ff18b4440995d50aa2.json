@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/kube/discovery.go",
   "symbol": "DeployedDeclarations",
   "verdict": "keeps",
-  "note": "Keeps: one field is new, whether a version is deployed; every other flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Still read from status.effective, which the operator sets only when the manifest declares it and the grant approves it; those lines are unchanged.",
   "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
-  "codeHash": "sha256:a0675b62bd39acce6359ee000ba0df51c2205e16167f92de0b9851325ba784ca",
-  "startLine": 200,
-  "endLine": 225,
-  "recordedAt": "2026-12-25T23:13:09.923Z"
+  "codeHash": "sha256:584c5b0d14112600ad886e0dce92f4c140d132003f9a61bdf86115341bdd40fb",
+  "startLine": 205,
+  "endLine": 231,
+  "recordedAt": "2026-12-30T11:21:32.163Z"
 }

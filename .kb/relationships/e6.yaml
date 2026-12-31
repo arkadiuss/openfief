@@ -1924,13 +1924,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bc79b686e8e
-  - type: executable_for
-    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-ended
-    to: TEST-demo-history-sketched
-    created_at: 2026-12-30T13:00:49.424Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-554abb753e68
   - type: covered_by
     from: SYM-m1-views-app-fiefchange-fiefchange-new
     to: TEST-views-fief-changes
@@ -1973,6 +1966,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edd47415ee4d
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-ended
+    to: TEST-demo-history-sketched
+    created_at: 2026-12-30T13:00:49.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-554abb753e68
   - type: implements
     from: SYM-ownsale-cmd-core-sales-saledesk-cancel
     to: REQ-execution-owner-sale

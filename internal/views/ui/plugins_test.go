@@ -24,13 +24,22 @@ func TestPluginsPage(t *testing.T) {
 			wantStatus(t, rec, http.StatusOK)
 			wantBody(t, rec, `href="/plugins"`, "Installed plugins",
 				"ibkr-main", "connector", "Unreviewed", "Signed by OpenFief", "openfief-ci", "Running", "sha256:a1a1",
-				"ui-local", "requests view", "Blocked", "Refused", "UntrustedSigner", "SignatureNotVerified",
+				"ui-local", "requests view", "Blocked", "Refused", "UntrustedSigner", ">Blocked</span>",
+				"OpenFief couldn&#39;t verify the signature of its image",
 				"Signed only by a signer you don't trust:", "the image may be forged",
 				"https://example.com/stranger/.github/workflows/sign.yml@refs/heads/main (issuer https://token.actions.githubusercontent.com)")
 			if forms := strings.Count(rec.Body.String(), "<form"); forms != 1 {
 				t.Errorf("%d forms on the plugins page, want only sign-out", forms)
 			}
-			wantNoBody(t, rec, "<button type=\"submit\">", `action="/plugins`)
+			wantNoBody(t, rec, "<button type=\"submit\">", `action="/plugins`, "SignatureNotVerified")
+			// Only the owner is told what to type; the others read whose step it is.
+			if step := "kubectl -n openfief describe plugin.openfief.io/ui-local"; token == ownerSession {
+				wantBody(t, rec, step, "openfief plugin install &lt;name&gt;")
+				wantNoBody(t, rec, "Only the owner can do this.")
+			} else {
+				wantBody(t, rec, "Only the owner can do this.")
+				wantNoBody(t, rec, step, "openfief plugin install")
+			}
 			// The session reads the settings and the open attention items, then the plugins and their syncs.
 			if got := seen(h.read, func() []string { return h.read.bearers }); len(got) != 4 || slices.ContainsFunc(got, func(b string) bool { return b != "Bearer "+token }) {
 				t.Errorf("read API bearers = %q, want the session's token four times", got)

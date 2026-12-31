@@ -1651,20 +1651,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-accdcb71091d
-  - type: implements
-    from: SYM-m1-cmd-core-playedacts-playedyear-agentid
-    to: REQ-demo-history-played
-    created_at: 2026-12-30T13:33:55.457Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9301d7a4f0d0
-  - type: covered_by
-    from: SYM-m1-cmd-core-playedacts-playedyear-agentid
-    to: TEST-demo-history-played
-    created_at: 2026-12-30T13:33:55.561Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f042a8f991dd
   - type: covered_by
     from: SYM-m1-cmd-core-fiefchanges-settingsof
     to: TEST-core-fief-changes
@@ -1728,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28c2ed613a39
+  - type: implements
+    from: SYM-m1-cmd-core-playedacts-playedyear-agentid
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:33:55.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9301d7a4f0d0
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedacts-playedyear-agentid
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:33:55.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f042a8f991dd

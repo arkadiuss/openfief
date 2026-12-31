@@ -28,6 +28,8 @@ type fakeSales struct {
 	cancelled string
 	open      bool
 	noTrading bool
+	// most is how many holdings one sale takes, 0 for a core that doesn't say.
+	most int32
 	// outcomes are what comes of each fief's sale, sold for one that has none.
 	outcomes map[string]*viewsv1.SoldFief
 	// ordered, if set, is told of each sale that is ordered.
@@ -69,7 +71,7 @@ func (f *fakeSales) PreviewSale(_ context.Context, r *connect.Request[viewsv1.Pr
 	for _, s := range f.fiefs { // a sale changes them while this answer is written
 		fiefs = append(fiefs, proto.CloneOf(s))
 	}
-	return connect.NewResponse(&viewsv1.PreviewSaleResponse{Fiefs: fiefs, BelowPercent: below, Trading: !f.noTrading}), nil
+	return connect.NewResponse(&viewsv1.PreviewSaleResponse{Fiefs: fiefs, BelowPercent: below, Trading: !f.noTrading, MaxHoldings: f.most}), nil
 }
 
 func (f *fakeSales) BeginSale(_ context.Context, r *connect.Request[viewsv1.BeginSaleRequest]) (*connect.Response[viewsv1.BeginSaleResponse], error) {
@@ -156,6 +158,9 @@ func (f *fakeSales) sellAll(id string) *viewsv1.SoldFief {
 			continue
 		}
 		out.Orders++
+		if h.GetCloseUnknown() {
+			out.OpenEnded++
+		}
 		f.order(id, h, cmp.Or(h.GetLowestPrice(), as.GetPrice()))
 	}
 	return out
@@ -215,4 +220,30 @@ func (f *fakeFiefs) onSale(fief string, sale *viewsv1.FiefOrder) {
 	next := proto.CloneOf(f.waits[fief])
 	next.OwnSales = append(next.OwnSales, sale)
 	f.waits[fief] = next
+}
+
+// browserSetUpSale sets what the browser is offered for sale, and returns the page that sells it: "lost" on
+// an account that lost its connection, "many" more holdings than one sale takes, and "open" with a market
+// whose close nobody can tell. A cancel is of an order that the owner places by hand after "by-hand".
+func browserSetUpSale(f *fakeSales, is string) string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.fiefs, f.most, f.refuses = []*viewsv1.SaleFief{saleOfTwo()}, 200, viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_UNSPECIFIED
+	to := sellFiefHref(suspendedFiefID)
+	switch is {
+	case "lost":
+		f.fiefs[0].Connected = false
+	case "open":
+		f.fiefs[0].GetHoldings()[1].CloseUnknown = true
+	case "by-hand":
+		f.refuses = viewsv1.SaleRefusalReason_SALE_REFUSAL_REASON_PLACED_BY_HAND
+	case "many":
+		other := saleOfTwo()
+		for len(other.GetHoldings()) < 200 {
+			other.Holdings = append(other.Holdings, proto.CloneOf(other.GetHoldings()[0]))
+		}
+		f.fiefs = append(f.fiefs, other)
+		to = sellKilledHref(killOf{Kind: killsAgent, ID: "agent-river"})
+	}
+	return to
 }

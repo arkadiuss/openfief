@@ -1630,20 +1630,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a473fae028e5
-  - type: implements
-    from: SYM-m1-cmd-core-playedacts-playedyear-resolves
-    to: REQ-demo-history-played
-    created_at: 2026-12-30T13:34:34.175Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-014590c850db
-  - type: covered_by
-    from: SYM-m1-cmd-core-playedacts-playedyear-resolves
-    to: TEST-demo-history-played
-    created_at: 2026-12-30T13:34:34.333Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-21f20cc6054b
   - type: executable_for
     from: SYM-feerule-ingest-connectapi-accounts-test-testaccountservicezerofeerule
     to: TEST-ingest-fee-rule-set
@@ -1665,6 +1651,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d0b17d69842
+  - type: implements
+    from: SYM-m1-cmd-core-playedacts-playedyear-resolves
+    to: REQ-demo-history-played
+    created_at: 2026-12-30T13:34:34.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-014590c850db
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedacts-playedyear-resolves
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T13:34:34.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f20cc6054b
   - type: implements
     from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-string
     to: REQ-ui-owner-sales

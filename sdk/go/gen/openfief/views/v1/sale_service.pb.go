@@ -8,7 +8,8 @@
 // not over the prices: each limit price is worked out from the latest price once
 // it is signed. A fief that no longer has just those holdings isn't sold, and
 // the others are. The orders are limit orders, and what isn't sold by the close
-// of the trading session ends then (D-306).
+// of the trading session ends then (D-306). A sale whose close can't be told stays
+// open until the owner cancels it.
 //
 // The core serves SaleService on its plugin port (D-115) to the view plugin that
 // serves browsers, and to no other. Calling conventions are the KillService's
@@ -101,7 +102,8 @@ const (
 	SaleOutcome_SALE_OUTCOME_UNSPECIFIED SaleOutcome = 0
 	// Its sales are ordered, but for the holdings without a price.
 	SaleOutcome_SALE_OUTCOME_SOLD SaleOutcome = 1
-	// It no longer has just what the owner was shown, so nothing of it is sold.
+	// It no longer has just what the owner was shown, or a holding they priced has a
+	// latest price now, so nothing of it is sold.
 	SaleOutcome_SALE_OUTCOME_CHANGED SaleOutcome = 2
 	// What a sale needs can't be read now, so nothing of it is sold.
 	SaleOutcome_SALE_OUTCOME_UNAVAILABLE SaleOutcome = 3
@@ -109,6 +111,8 @@ const (
 	SaleOutcome_SALE_OUTCOME_REFUSED SaleOutcome = 4
 	// It isn't known whether anything of it is sold.
 	SaleOutcome_SALE_OUTCOME_FAILED SaleOutcome = 5
+	// Its account has no trading connection now, so nothing of it is sold.
+	SaleOutcome_SALE_OUTCOME_NO_CONNECTION SaleOutcome = 6
 )
 
 // Enum value maps for SaleOutcome.
@@ -120,14 +124,16 @@ var (
 		3: "SALE_OUTCOME_UNAVAILABLE",
 		4: "SALE_OUTCOME_REFUSED",
 		5: "SALE_OUTCOME_FAILED",
+		6: "SALE_OUTCOME_NO_CONNECTION",
 	}
 	SaleOutcome_value = map[string]int32{
-		"SALE_OUTCOME_UNSPECIFIED": 0,
-		"SALE_OUTCOME_SOLD":        1,
-		"SALE_OUTCOME_CHANGED":     2,
-		"SALE_OUTCOME_UNAVAILABLE": 3,
-		"SALE_OUTCOME_REFUSED":     4,
-		"SALE_OUTCOME_FAILED":      5,
+		"SALE_OUTCOME_UNSPECIFIED":   0,
+		"SALE_OUTCOME_SOLD":          1,
+		"SALE_OUTCOME_CHANGED":       2,
+		"SALE_OUTCOME_UNAVAILABLE":   3,
+		"SALE_OUTCOME_REFUSED":       4,
+		"SALE_OUTCOME_FAILED":        5,
+		"SALE_OUTCOME_NO_CONNECTION": 6,
 	}
 )
 
@@ -175,18 +181,30 @@ const (
 	SaleRefusalReason_SALE_REFUSAL_REASON_NOT_A_SALE SaleRefusalReason = 5
 	// The cancel is asked for, and the broker hasn't confirmed it yet.
 	SaleRefusalReason_SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED SaleRefusalReason = 6
+	// The sale has more holdings than one takes.
+	SaleRefusalReason_SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS SaleRefusalReason = 7
+	// The owner places the order at the broker by hand, so just they can cancel it.
+	SaleRefusalReason_SALE_REFUSAL_REASON_PLACED_BY_HAND SaleRefusalReason = 8
+	// A transaction may be the order, and the owner hasn't said yet whether it is.
+	SaleRefusalReason_SALE_REFUSAL_REASON_TRANSACTION_HELD SaleRefusalReason = 9
+	// The sale moved on as it was to be cancelled.
+	SaleRefusalReason_SALE_REFUSAL_REASON_SALE_MOVED_ON SaleRefusalReason = 10
 )
 
 // Enum value maps for SaleRefusalReason.
 var (
 	SaleRefusalReason_name = map[int32]string{
-		0: "SALE_REFUSAL_REASON_UNSPECIFIED",
-		1: "SALE_REFUSAL_REASON_NO_PASSKEY",
-		2: "SALE_REFUSAL_REASON_NOT_SIGNED",
-		3: "SALE_REFUSAL_REASON_CEREMONY_OVER",
-		4: "SALE_REFUSAL_REASON_TRADING_OFF",
-		5: "SALE_REFUSAL_REASON_NOT_A_SALE",
-		6: "SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED",
+		0:  "SALE_REFUSAL_REASON_UNSPECIFIED",
+		1:  "SALE_REFUSAL_REASON_NO_PASSKEY",
+		2:  "SALE_REFUSAL_REASON_NOT_SIGNED",
+		3:  "SALE_REFUSAL_REASON_CEREMONY_OVER",
+		4:  "SALE_REFUSAL_REASON_TRADING_OFF",
+		5:  "SALE_REFUSAL_REASON_NOT_A_SALE",
+		6:  "SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED",
+		7:  "SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS",
+		8:  "SALE_REFUSAL_REASON_PLACED_BY_HAND",
+		9:  "SALE_REFUSAL_REASON_TRANSACTION_HELD",
+		10: "SALE_REFUSAL_REASON_SALE_MOVED_ON",
 	}
 	SaleRefusalReason_value = map[string]int32{
 		"SALE_REFUSAL_REASON_UNSPECIFIED":        0,
@@ -196,6 +214,10 @@ var (
 		"SALE_REFUSAL_REASON_TRADING_OFF":        4,
 		"SALE_REFUSAL_REASON_NOT_A_SALE":         5,
 		"SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED": 6,
+		"SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS":  7,
+		"SALE_REFUSAL_REASON_PLACED_BY_HAND":     8,
+		"SALE_REFUSAL_REASON_TRANSACTION_HELD":   9,
+		"SALE_REFUSAL_REASON_SALE_MOVED_ON":      10,
 	}
 )
 
@@ -323,7 +345,9 @@ type PreviewSaleResponse struct {
 	Fiefs        []*SaleFief `protobuf:"bytes,1,rep,name=fiefs,proto3" json:"fiefs,omitempty"`
 	BelowPercent string      `protobuf:"bytes,2,opt,name=below_percent,json=belowPercent,proto3" json:"below_percent,omitempty"`
 	// Whether this core trades. When it doesn't, nothing can be sold.
-	Trading       bool `protobuf:"varint,3,opt,name=trading,proto3" json:"trading,omitempty"`
+	Trading bool `protobuf:"varint,3,opt,name=trading,proto3" json:"trading,omitempty"`
+	// How many holdings one sale takes at the most.
+	MaxHoldings   int32 `protobuf:"varint,4,opt,name=max_holdings,json=maxHoldings,proto3" json:"max_holdings,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -379,6 +403,13 @@ func (x *PreviewSaleResponse) GetTrading() bool {
 	return false
 }
 
+func (x *PreviewSaleResponse) GetMaxHoldings() int32 {
+	if x != nil {
+		return x.MaxHoldings
+	}
+	return 0
+}
+
 // SaleFief is a fief with what a sale of it would sell.
 type SaleFief struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
@@ -390,13 +421,16 @@ type SaleFief struct {
 	State       FiefState `protobuf:"varint,5,opt,name=state,proto3,enum=openfief.views.v1.FiefState" json:"state,omitempty"`
 	// The currency of its lease, which every price here is in.
 	Currency string `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`
-	// Whether its account has a trading connection. The owner places the orders of
-	// another by hand.
+	// Whether its account has a trading connection now. Without one nothing of it is
+	// sold here, unless by_hand is set.
 	Connected bool `protobuf:"varint,7,opt,name=connected,proto3" json:"connected,omitempty"`
 	// Whether it is suspended or revoked, so that the owner sells what it holds.
 	Sellable bool `protobuf:"varint,8,opt,name=sellable,proto3" json:"sellable,omitempty"`
 	// What it holds, on sale already or not.
-	Holdings      []*SaleHolding `protobuf:"bytes,9,rep,name=holdings,proto3" json:"holdings,omitempty"`
+	Holdings []*SaleHolding `protobuf:"bytes,9,rep,name=holdings,proto3" json:"holdings,omitempty"`
+	// Whether its account has no trading connection and this core serves the orders
+	// that the owner places at the broker by hand (D-269).
+	ByHand        bool `protobuf:"varint,10,opt,name=by_hand,json=byHand,proto3" json:"by_hand,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -494,6 +528,13 @@ func (x *SaleFief) GetHoldings() []*SaleHolding {
 	return nil
 }
 
+func (x *SaleFief) GetByHand() bool {
+	if x != nil {
+		return x.ByHand
+	}
+	return false
+}
+
 type SaleHolding struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	Instrument *Instrument            `protobuf:"bytes,1,opt,name=instrument,proto3" json:"instrument,omitempty"`
@@ -508,8 +549,11 @@ type SaleHolding struct {
 	PriceAgeTradingDays int32 `protobuf:"varint,5,opt,name=price_age_trading_days,json=priceAgeTradingDays,proto3" json:"price_age_trading_days,omitempty"`
 	// The units that open sales have reserved. No other sale sells them.
 	OnSaleQuantity string `protobuf:"bytes,6,opt,name=on_sale_quantity,json=onSaleQuantity,proto3" json:"on_sale_quantity,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Whether it can't be told now when its trading session closes. A sale of it made
+	// while that is so has no end: it stays open until the owner cancels it.
+	CloseUnknown  bool `protobuf:"varint,7,opt,name=close_unknown,json=closeUnknown,proto3" json:"close_unknown,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SaleHolding) Reset() {
@@ -582,6 +626,13 @@ func (x *SaleHolding) GetOnSaleQuantity() string {
 		return x.OnSaleQuantity
 	}
 	return ""
+}
+
+func (x *SaleHolding) GetCloseUnknown() bool {
+	if x != nil {
+		return x.CloseUnknown
+	}
+	return false
 }
 
 // SaleOrderHolding is a holding as the owner was shown it.
@@ -668,7 +719,7 @@ type BeginSaleRequest struct {
 	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	BelowPercent string                 `protobuf:"bytes,3,opt,name=below_percent,json=belowPercent,proto3" json:"below_percent,omitempty"`
 	// Every holding with units to sell that PreviewSale said of the fiefs that are
-	// sold, 200 at the most.
+	// sold, PreviewSaleResponse.max_holdings at the most.
 	Holdings      []*SaleOrderHolding `protobuf:"bytes,4,rep,name=holdings,proto3" json:"holdings,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -926,7 +977,10 @@ type SoldFief struct {
 	Outcome SaleOutcome            `protobuf:"varint,2,opt,name=outcome,proto3,enum=openfief.views.v1.SaleOutcome" json:"outcome,omitempty"`
 	Orders  int32                  `protobuf:"varint,3,opt,name=orders,proto3" json:"orders,omitempty"`
 	// How many holdings have no price and stay unsold.
-	Unpriced      int32 `protobuf:"varint,4,opt,name=unpriced,proto3" json:"unpriced,omitempty"`
+	Unpriced int32 `protobuf:"varint,4,opt,name=unpriced,proto3" json:"unpriced,omitempty"`
+	// How many of the orders have no end, since it couldn't be told when their
+	// trading session closes.
+	OpenEnded     int32 `protobuf:"varint,5,opt,name=open_ended,json=openEnded,proto3" json:"open_ended,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -985,6 +1039,13 @@ func (x *SoldFief) GetOrders() int32 {
 func (x *SoldFief) GetUnpriced() int32 {
 	if x != nil {
 		return x.Unpriced
+	}
+	return 0
+}
+
+func (x *SoldFief) GetOpenEnded() int32 {
+	if x != nil {
+		return x.OpenEnded
 	}
 	return 0
 }
@@ -1141,11 +1202,12 @@ const file_openfief_views_v1_sale_service_proto_rawDesc = "" +
 	"\bfief_ids\x18\x03 \x03(\tR\afiefIds\x12\x19\n" +
 	"\border_id\x18\x04 \x01(\tR\aorderId\x122\n" +
 	"\x05scope\x18\x05 \x01(\v2\x1c.openfief.views.v1.KillScopeR\x05scope\x12#\n" +
-	"\rbelow_percent\x18\x06 \x01(\tR\fbelowPercent\"\x87\x01\n" +
+	"\rbelow_percent\x18\x06 \x01(\tR\fbelowPercent\"\xaa\x01\n" +
 	"\x13PreviewSaleResponse\x121\n" +
 	"\x05fiefs\x18\x01 \x03(\v2\x1b.openfief.views.v1.SaleFiefR\x05fiefs\x12#\n" +
 	"\rbelow_percent\x18\x02 \x01(\tR\fbelowPercent\x12\x18\n" +
-	"\atrading\x18\x03 \x01(\bR\atrading\"\xc8\x02\n" +
+	"\atrading\x18\x03 \x01(\bR\atrading\x12!\n" +
+	"\fmax_holdings\x18\x04 \x01(\x05R\vmaxHoldings\"\xe1\x02\n" +
 	"\bSaleFief\x12\x17\n" +
 	"\afief_id\x18\x01 \x01(\tR\x06fiefId\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12\x1f\n" +
@@ -1156,7 +1218,9 @@ const file_openfief_views_v1_sale_service_proto_rawDesc = "" +
 	"\bcurrency\x18\x06 \x01(\tR\bcurrency\x12\x1c\n" +
 	"\tconnected\x18\a \x01(\bR\tconnected\x12\x1a\n" +
 	"\bsellable\x18\b \x01(\bR\bsellable\x12:\n" +
-	"\bholdings\x18\t \x03(\v2\x1e.openfief.views.v1.SaleHoldingR\bholdings\"\xc1\x02\n" +
+	"\bholdings\x18\t \x03(\v2\x1e.openfief.views.v1.SaleHoldingR\bholdings\x12\x17\n" +
+	"\aby_hand\x18\n" +
+	" \x01(\bR\x06byHand\"\xe6\x02\n" +
 	"\vSaleHolding\x12=\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
@@ -1165,7 +1229,8 @@ const file_openfief_views_v1_sale_service_proto_rawDesc = "" +
 	"\flatest_price\x18\x03 \x01(\v2\x18.openfief.views.v1.MoneyR\vlatestPrice\x12;\n" +
 	"\flowest_price\x18\x04 \x01(\v2\x18.openfief.views.v1.MoneyR\vlowestPrice\x123\n" +
 	"\x16price_age_trading_days\x18\x05 \x01(\x05R\x13priceAgeTradingDays\x12(\n" +
-	"\x10on_sale_quantity\x18\x06 \x01(\tR\x0eonSaleQuantity\"\xf0\x01\n" +
+	"\x10on_sale_quantity\x18\x06 \x01(\tR\x0eonSaleQuantity\x12#\n" +
+	"\rclose_unknown\x18\a \x01(\bR\fcloseUnknown\"\xf0\x01\n" +
 	"\x10SaleOrderHolding\x12\x17\n" +
 	"\afief_id\x18\x01 \x01(\tR\x06fiefId\x12=\n" +
 	"\n" +
@@ -1193,12 +1258,14 @@ const file_openfief_views_v1_sale_service_proto_rawDesc = "" +
 	"\x0fcredential_json\x18\x04 \x01(\tR\x0ecredentialJson\"f\n" +
 	"\fSellResponse\x121\n" +
 	"\x05fiefs\x18\x01 \x03(\v2\x1b.openfief.views.v1.SoldFiefR\x05fiefs\x12#\n" +
-	"\rbelow_percent\x18\x02 \x01(\tR\fbelowPercent\"\x91\x01\n" +
+	"\rbelow_percent\x18\x02 \x01(\tR\fbelowPercent\"\xb0\x01\n" +
 	"\bSoldFief\x12\x17\n" +
 	"\afief_id\x18\x01 \x01(\tR\x06fiefId\x128\n" +
 	"\aoutcome\x18\x02 \x01(\x0e2\x1e.openfief.views.v1.SaleOutcomeR\aoutcome\x12\x16\n" +
 	"\x06orders\x18\x03 \x01(\x05R\x06orders\x12\x1a\n" +
-	"\bunpriced\x18\x04 \x01(\x05R\bunpriced\"k\n" +
+	"\bunpriced\x18\x04 \x01(\x05R\bunpriced\x12\x1d\n" +
+	"\n" +
+	"open_ended\x18\x05 \x01(\x05R\topenEnded\"k\n" +
 	"\x11CancelSaleRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x19\n" +
@@ -1210,14 +1277,15 @@ const file_openfief_views_v1_sale_service_proto_rawDesc = "" +
 	"\x18SALE_PRICING_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14SALE_PRICING_PERCENT\x10\x01\x12\x16\n" +
 	"\x12SALE_PRICING_PRICE\x10\x02\x12\x15\n" +
-	"\x11SALE_PRICING_LEFT\x10\x03*\xad\x01\n" +
+	"\x11SALE_PRICING_LEFT\x10\x03*\xcd\x01\n" +
 	"\vSaleOutcome\x12\x1c\n" +
 	"\x18SALE_OUTCOME_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11SALE_OUTCOME_SOLD\x10\x01\x12\x18\n" +
 	"\x14SALE_OUTCOME_CHANGED\x10\x02\x12\x1c\n" +
 	"\x18SALE_OUTCOME_UNAVAILABLE\x10\x03\x12\x18\n" +
 	"\x14SALE_OUTCOME_REFUSED\x10\x04\x12\x17\n" +
-	"\x13SALE_OUTCOME_FAILED\x10\x05*\x9c\x02\n" +
+	"\x13SALE_OUTCOME_FAILED\x10\x05\x12\x1e\n" +
+	"\x1aSALE_OUTCOME_NO_CONNECTION\x10\x06*\xc0\x03\n" +
 	"\x11SaleRefusalReason\x12#\n" +
 	"\x1fSALE_REFUSAL_REASON_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1eSALE_REFUSAL_REASON_NO_PASSKEY\x10\x01\x12\"\n" +
@@ -1225,7 +1293,12 @@ const file_openfief_views_v1_sale_service_proto_rawDesc = "" +
 	"!SALE_REFUSAL_REASON_CEREMONY_OVER\x10\x03\x12#\n" +
 	"\x1fSALE_REFUSAL_REASON_TRADING_OFF\x10\x04\x12\"\n" +
 	"\x1eSALE_REFUSAL_REASON_NOT_A_SALE\x10\x05\x12*\n" +
-	"&SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED\x10\x062\xe7\x02\n" +
+	"&SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED\x10\x06\x12)\n" +
+	"%SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS\x10\a\x12&\n" +
+	"\"SALE_REFUSAL_REASON_PLACED_BY_HAND\x10\b\x12(\n" +
+	"$SALE_REFUSAL_REASON_TRANSACTION_HELD\x10\t\x12%\n" +
+	"!SALE_REFUSAL_REASON_SALE_MOVED_ON\x10\n" +
+	"2\xe7\x02\n" +
 	"\vSaleService\x12\\\n" +
 	"\vPreviewSale\x12%.openfief.views.v1.PreviewSaleRequest\x1a&.openfief.views.v1.PreviewSaleResponse\x12V\n" +
 	"\tBeginSale\x12#.openfief.views.v1.BeginSaleRequest\x1a$.openfief.views.v1.BeginSaleResponse\x12G\n" +
