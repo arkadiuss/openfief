@@ -30,7 +30,7 @@
 
 <section class="tabs"><nav class="tab-list" aria-label="Account sections"><a href="#">Holdings</a><a href="#">Transactions</a><a href="#" aria-current=page>Lots</a><a href="#">Cash</a><a href="#">Reconciliation</a><a href="#">Account settings</a></nav>
 <div class="tab-panel">
-<p class="alert alert-info" role="status">Added <span class="mono">EDO0536</span>: 50 bonds bought on 12 May 2026. It is valued after the connector&rsquo;s next sync, in a few minutes.</p>
+<p class="alert alert-info" role="status">Added <span class="mono">EDO0536</span>: 50 bonds bought on 12 May 2026. It is being valued now, which usually takes under a minute.</p>
 <section class="card">
   <h2>Open lots on 2026-12-29</h2>
   <div class="table stack"><table>
@@ -38,9 +38,18 @@
     <tbody>
       <tr><td><a href="#">EDO1226</a></td><td class="mono">2016-12-01</td><td class="num">200</td><td class="num">20&nbsp;000,00&nbsp;PLN</td><td class="num">31&nbsp;904,00&nbsp;PLN</td><td><button class="danger">Delete</button></td></tr>
       <tr><td><a href="#">COI0727</a></td><td class="mono">2023-07-14</td><td class="num">120</td><td class="num">12&nbsp;000,00&nbsp;PLN</td><td class="num">14&nbsp;318,40&nbsp;PLN</td><td><button class="danger">Delete</button></td></tr>
-      <tr class="row-new"><td><a href="#">EDO0536</a> <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waiting for its first valuation</span></td><td class="mono">2026-05-12</td><td class="num">50</td><td class="num">5&nbsp;000,00&nbsp;PLN</td><td class="num muted">after the next sync</td><td><button class="danger">Delete</button></td></tr>
+      <tr class="row-new"><td><a href="#">EDO0536</a> <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Being valued</span></td><td class="mono">2026-05-12</td><td class="num">50</td><td class="num">5&nbsp;000,00&nbsp;PLN</td><td class="num muted">within a minute</td><td><button class="danger">Delete</button></td></tr>
     </tbody></table></div>
   <p class="muted">3 lots, 37&nbsp;000,00&nbsp;PLN paid in. Oldest first, as FIFO consumes them.</p>
+</section>
+<p class="cap">The same row when its value waits for a reading the connector has yet to bring</p>
+<section class="card">
+  <div class="table stack"><table>
+    <thead><tr><th scope="col">Instrument</th><th scope="col">Opened</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Value today</th><th scope="col">Correction</th></tr></thead>
+    <tbody>
+      <tr class="row-new"><td><a href="#">EDO0536</a> <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waits for a reading</span></td><td class="mono">2026-05-12</td><td class="num">50</td><td class="num">5&nbsp;000,00&nbsp;PLN</td><td class="num muted">after the next sync</td><td><button class="danger">Delete</button></td></tr>
+    </tbody></table></div>
+  <p class="muted">EDO0536 needs the inflation reading for March 2026 to be valued. The connector brings it with its next sync, by <span class="mono">18:40</span>. Nothing to do.</p>
 </section>
 <section class="card" id="add-lot">
   <h2>Add the next lot</h2>
