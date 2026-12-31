@@ -249,6 +249,7 @@ The core serves the demo from the same database while the run plays it, by today
 | The River jobs that look at the fiefs, run and stop wakes and forget old ones | End at once and do nothing (`Job.Waits` in [worker.go](../../internal/valuation/postgres/worker.go)). So do those the run itself asks for: it does their work itself. |
 | The River job that ends expired approvals | The same. |
 | The hourly import of the simulated broker's fills | Imports nothing. The run imports them at its end. |
+| The closing of approvals that lapsed, in a core with trading off | Doesn't run ([tradingloop.go](../../cmd/core/tradingloop.go)). |
 | The Inbox's checks | Don't run. The run has its own, by the time it plays. |
 | The audit log's writer, the placing of new fiefs in SpiceDB, revaluations and the day's prices | Run as always: none judges a fief, a wake or an approval by the time. |
 

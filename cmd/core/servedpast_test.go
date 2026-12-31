@@ -73,7 +73,7 @@ func servesDemo(t *testing.T, dsn string, log *slog.Logger) *servedDemo {
 		fiefs.rights = playedAgents{}
 	}
 	noErr(t, "starting its workers", c.river.Start(context.WithoutCancel(ctx)))
-	c.startTrading(ctx, pool, log)
+	c.startTrading(ctx, pool, demoHistory(pool, &cfg.Auth), log)
 	go c.audit.run(ctx)
 	go c.attention.run(ctx, 50*time.Millisecond, log)
 	stop := inBackground(ctx, func(ctx context.Context) {

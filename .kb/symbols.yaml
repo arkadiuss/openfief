@@ -418998,3 +418998,14 @@ symbols:
         target: TEST-core-fief-attention
       - type: implements
         target: REQ-attention-undecided-check
+  - id: SYM-m1-cmd-core-fiefactivation-test-testnoapprovallapseswhilethepastisplayed
+    title: TestNoApprovalLapsesWhileThePastIsPlayed
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-239 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the demo's awaited past, 2026-12-31
+      recorded_at: 2026-12-31T19:01:51.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
