@@ -107,16 +107,22 @@ func chosenSource(r *http.Request, req *ingestv1.CreateAccountRequest) {
 	req.ConnectorInstance, req.Institution, _ = strings.Cut(source, "/")
 }
 
-// firstStep is where the owner goes once the account id was created at
-// institution from a posted source: to the entry its data needs, or to next when
-// nothing is entered by hand.
-func firstStep(id, institution, next string) string {
+// afterCreating is where the owner goes once account was created from a posted
+// source or a picked broker account: to the entry its data needs, or to next
+// when nothing is entered by hand.
+func afterCreating(account *ingestv1.Account, next string) string {
+	return cmp.Or(firstEntry(account.GetId(), knownSources()[account.GetInstitution()].Way), next)
+}
+
+// firstEntry is the form that brings the account id its first data when that
+// arrives by hand, empty when it doesn't.
+func firstEntry(id, way string) string {
 	at := "/accounts/" + url.PathEscape(id)
-	switch knownSources()[institution].Way {
+	switch way {
 	case feedLots:
 		return at + "?" + url.Values{tabParam: {tabLots}}.Encode() + "#bond-lot-title"
 	case feedFiles:
 		return at + "#upload"
 	}
-	return next
+	return ""
 }

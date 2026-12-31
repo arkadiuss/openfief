@@ -56,6 +56,7 @@ func TestAddAccountStartsFromItsSource(t *testing.T) {
 		{"a sync", "source=ibkr-main/ibkr", "|ibkr|core|ibkr-main|", accountsPath},
 		{"nothing yet", "source=none&institution=synthetic-bank", "|synthetic-bank|core||", accountsPath},
 		{"a broker account wins", "source=xtb-main/xtb&broker=ibkr-main/U0000001", "||core|ibkr-main|U0000001", accountsPath},
+		{"a broker account whose data comes from files", "source=ibkr-main/ibkr&broker=xtb-main/U0000001", "||core|xtb-main|U0000001", "/accounts/x#upload"},
 	}
 	for _, tt := range tests {
 		wantGoesTo(t, h.serve(t, withSession(form(accountsPath, "name=Mine&sleeve=core&next=/accounts&"+tt.body), ownerSession)), tt.to)

@@ -1805,3 +1805,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f3918a1cc55
+  - type: verified_by
+    from: SCEN-decision-d193-1-overview
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:36:01.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12461ca1024b

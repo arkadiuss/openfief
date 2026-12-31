@@ -10,13 +10,18 @@
 {{else if eq .Step "accounts"}}
 <p class="lede">Create an account for each account you hold at an institution. Start with where its data comes from: that decides what you do next. A broker connector lists the accounts it found, so you pick them instead of typing account numbers.</p>
 {{template "account-forms" .Accounts}}
-<div class="actions"><a class="button primary" href="/setup?step=done">Finish setup</a><a class="button" href="/setup?step=sleeves">Back to sleeves</a></div>
+<div class="actions"><a class="button primary" href="/setup?step=done">Continue to first data</a><a class="button" href="/setup?step=sleeves">Back to sleeves</a></div>
 {{else}}
-<div class="card state">{{template "kasztan" "seal"}}<div>
-  <p class="state-title">OpenFief is set up.</p>
-  <p class="muted">Each connector fills its accounts on its next sync. Install more plugins with the <code>openfief</code> command-line tool, then connect them on the <a href="/accounts">Accounts</a> page. Sleeves and kinds stay editable on the <a href="/sleeves">Sleeves</a> page.</p>
-  <div class="actions"><a class="button primary" href="/">Go to the overview</a></div>
+{{if .FirstSteps.Accounts}}{{template "first-steps" .FirstSteps}}
+<p class="muted">Sleeves and kinds stay editable on the <a href="/sleeves">Sleeves</a> page.</p>
+<div class="actions"><a class="button" href="/">Go to the overview</a></div>
+{{else}}
+<div class="card state">{{template "kasztan" "asleep"}}<div>
+  <p class="state-title">No accounts yet.</p>
+  <p class="muted">Data arrives in an account, so create one first for each account you hold at an institution.</p>
+  <div class="actions"><a class="button primary" href="/setup?step=accounts">Add an account</a><a class="button" href="/">Go to the overview</a></div>
 </div></div>
+{{end}}
 {{end}}
 {{end}}
 {{end}}

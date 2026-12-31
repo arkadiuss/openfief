@@ -228,7 +228,7 @@ func (s *server) createAccount(w http.ResponseWriter, r *http.Request, sess sess
 	got, err := s.accounts.CreateAccount(r.Context(), connect.NewRequest(req))
 	if err == nil && r.PostFormValue("source") != "" {
 		next := returnTo(r.PostFormValue("next"), accountsPath)
-		http.Redirect(w, r, firstStep(got.Msg.GetAccount().GetId(), req.GetInstitution(), next), http.StatusSeeOther)
+		http.Redirect(w, r, afterCreating(got.Msg.GetAccount(), next), http.StatusSeeOther)
 		return
 	}
 	s.accountEntryDone(w, r, sess, "CreateAccount", err)

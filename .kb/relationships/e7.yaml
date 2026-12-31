@@ -1966,3 +1966,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd18b019227c
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-waitingwords
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:43:09.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63c3e04e6c8d
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-waitingwords
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:43:09.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79a25ad6718e

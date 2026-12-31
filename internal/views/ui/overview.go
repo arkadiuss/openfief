@@ -99,6 +99,11 @@ type overviewData struct {
 	Hero     heroView
 	Accounts []accountRow
 	Sleeves  []sleeveGroup
+	// FirstSteps are the accounts with the step that brings each its first
+	// data, in place of the total and the charts while none has any (D-314).
+	// Anyone but the owner gets the accounts alone, in NoData.
+	FirstSteps *firstSteps
+	NoData     []*viewsv1.Account
 	// Total is the portfolio's gross, net and liquidation values with cash
 	// on Date; nil when the date has no total.
 	Total   *viewsv1.DateTotal
@@ -248,13 +253,16 @@ func (s *server) home(r *http.Request, sess session, date kernel.Date, accounts 
 	for _, a := range data.Accounts {
 		data.Flagged += a.Flagged
 	}
+	if stepsErr := s.withoutData(r, sess, accounts, statuses, data); stepsErr != nil {
+		return "first steps", stepsErr
+	}
 	if data.FlaggedPrices, err = s.flaggedPriceChecks(r, sess); err != nil {
 		return "ListPriceChecks", err
 	}
 	if homeErr := s.homeData(r, sess, data); homeErr != nil {
 		return "overview", homeErr
 	}
-	data.Status = statusLine{ValuedThrough: latestValued(statuses), Open: data.Open + sess.Inbox.Approvals.Open, More: sess.Inbox.Approvals.More, Uncounted: sess.Inbox.Approvals.Unknown, Failing: data.Failing}
+	data.Status = statusLine{ValuedThrough: latestValued(statuses), Open: data.Open + sess.Inbox.Approvals.Open, More: sess.Inbox.Approvals.More, Uncounted: sess.Inbox.Approvals.Unknown, Failing: data.Failing, Waiting: data.FirstSteps.waiting()}
 	model := s.askModelFor(r, sess)
 	data.Ask.Model, data.Ask.Off = model == askModelOn, model == askModelOff
 	data.Ask.Owner = sess.Owner()

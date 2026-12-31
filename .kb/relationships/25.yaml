@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db6bc6ef544a
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-firstdatastep-href
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:41:58.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b0818d8801d
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-firstdatastep-href
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:41:58.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a808ba8ca2a7

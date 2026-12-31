@@ -566,6 +566,10 @@ type fakeRead struct {
 	// missing are the inputs the account's holdings lack after the day it
 	// is valued through.
 	missing []*viewsv1.MissingInput
+	// moreAccounts are listed after the synthetic one, and withData is the one
+	// that has a transaction although empty is set.
+	moreAccounts []*viewsv1.Account
+	withData     string
 	// unbound leaves the account without a connector.
 	unbound bool
 	// empty has the account hold nothing and be never valued.
@@ -669,7 +673,7 @@ func (f *fakeRead) ListAccounts(_ context.Context, r *connect.Request[viewsv1.Li
 		return connect.NewResponse(&viewsv1.ListAccountsResponse{Accounts: []*viewsv1.Account{{Id: grantedAccount, Institution: "synthetic-broker", Name: "Granted brokerage"}}}), nil
 	}
 	f.mu.Lock()
-	none, institution, ike := f.noAccounts, f.institution, f.ike
+	none, institution, ike, more := f.noAccounts, f.institution, f.ike, f.moreAccounts
 	f.mu.Unlock()
 	if none {
 		return connect.NewResponse(&viewsv1.ListAccountsResponse{}), nil
@@ -678,7 +682,7 @@ func (f *fakeRead) ListAccounts(_ context.Context, r *connect.Request[viewsv1.Li
 	if ike {
 		acc.TaxWrapper, acc.EarlierPayments = "ike", pln("30000")
 	}
-	return connect.NewResponse(&viewsv1.ListAccountsResponse{Accounts: []*viewsv1.Account{acc}}), nil
+	return connect.NewResponse(&viewsv1.ListAccountsResponse{Accounts: append([]*viewsv1.Account{acc}, more...)}), nil
 }
 
 func (f *fakeRead) GetAccount(_ context.Context, r *connect.Request[viewsv1.GetAccountRequest]) (*connect.Response[viewsv1.GetAccountResponse], error) {
@@ -871,7 +875,7 @@ func (f *fakeRead) ListTransactions(_ context.Context, r *connect.Request[viewsv
 	}
 	f.mu.Lock()
 	f.pageTokens = append(f.pageTokens, r.Msg.GetPageToken())
-	empty := f.empty
+	empty := f.empty && f.withData != r.Msg.GetAccountId()
 	f.mu.Unlock()
 	if empty {
 		return connect.NewResponse(&viewsv1.ListTransactionsResponse{}), nil

@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/accounts.go",
   "symbol": "server.createAccount",
   "verdict": "keeps",
-  "note": "Read the diff and chosenSource. A reported broker account picked from the list still sets the connector instance and the broker account and wins over the chosen source; without one, the source sets instance and institution. The owner types no broker account number.",
+  "note": "Read the diff. Only the page the owner lands on is chosen from the institution in the core's answer; a reported broker account is picked from the list as before and no number is typed.",
   "statementHash": "sha256:174468c38607181345728efaa4cdfbc944c480ef3e0f03c173e10313c1a644c2",
-  "codeHash": "sha256:3d00332ca0d6145ff732fccc09baaff011deb41516b226ac188a076b0c3e2b7f",
+  "codeHash": "sha256:336b843a068653adb9171f34fad4f5226717d3cfdc7c17edacb6c3f97ac98f37",
   "startLine": 213,
   "endLine": 235,
-  "recordedAt": "2026-12-31T17:21:01.142Z"
+  "recordedAt": "2026-12-31T17:47:53.089Z"
 }

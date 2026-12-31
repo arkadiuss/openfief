@@ -7,6 +7,7 @@ import (
 	"connectrpc.com/connect"
 
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
 // The first-run wizard's steps (D-73), in order.
@@ -22,6 +23,9 @@ type setupData struct {
 	Step     string
 	Sleeves  *sleevesData
 	Accounts *accountsData
+	// FirstSteps are the accounts with what brings each its first data (D-314),
+	// on the last step.
+	FirstSteps *firstSteps
 }
 
 // Steps lists the wizard's steps for its progress list, each with whether
@@ -30,7 +34,7 @@ func (d *setupData) Steps() []setupStep {
 	steps := []setupStep{
 		{Key: stepSleeves, Label: "Sleeves"},
 		{Key: stepAccounts, Label: "Accounts"},
-		{Key: stepDone, Label: "Done"},
+		{Key: stepDone, Label: "First data"},
 	}
 	for i := range steps {
 		steps[i].Current = steps[i].Key == d.Step
@@ -77,6 +81,15 @@ func (s *server) renderSetup(w http.ResponseWriter, r *http.Request, sess sessio
 		}
 		data.Accounts.Error = message
 	case stepDone:
+		accounts, listErr := s.read.ListAccounts(r.Context(), bearer(&viewsv1.ListAccountsRequest{}, sess))
+		if listErr != nil {
+			s.coreFailed(w, r, "ListAccounts", listErr)
+			return
+		}
+		if data.FirstSteps, err = s.readFirstSteps(r, sess, accounts.Msg.GetAccounts()); err != nil {
+			s.coreFailed(w, r, "first steps", err)
+			return
+		}
 	default:
 		data.Step = stepSleeves
 		if data.Sleeves, err = s.loadSleeves(r, sess, setupSleeves); err != nil {

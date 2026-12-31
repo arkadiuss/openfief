@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d193-2-overview-and-next-steps",
+  "sourceFile": "internal/views/ui/home.go",
+  "symbol": "statusLine.Sentence",
+  "verdict": "keeps",
+  "note": "Read the diff. While accounts wait for their first data the sentence counts them and leaves out that nothing needs the owner; every other case has the same words as before.",
+  "statementHash": "sha256:4909949457fa467caed5cf19d884b90b5793cd27102046a0432f366cfaf2c8a8",
+  "codeHash": "sha256:b3536d230d4559220edee5a480eda1916f1ac67cbace68a7388d8e0bc1f6a339",
+  "startLine": 103,
+  "endLine": 118,
+  "recordedAt": "2026-12-31T17:47:50.495Z"
+}

@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c9213fd35a0
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-server-readfirststeps
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:42:12.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de6864aa42ad
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-server-readfirststeps
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:42:12.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de96a4b4606a

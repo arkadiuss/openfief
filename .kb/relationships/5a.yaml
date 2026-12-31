@@ -1826,3 +1826,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30b8bdb8a516
+  - type: requires_property
+    from: REQ-ui-overview-places
+    to: FACT-PROP-UI-OVERVIEW-ACCOUNTS-WITHOUT-DATA
+    created_at: 2026-12-31T17:35:57.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78db4ee7b1d3
+  - type: executable_for
+    from: SYM-m1-views-ui-firststeps-test-testviewersoverviewondayone
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:40:28.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d75076e0c83
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-firststeps-waiting
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:41:29.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-276c3525ce4e
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-firststeps-waiting
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:41:29.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f541e9d6bab9

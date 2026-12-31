@@ -1980,3 +1980,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d3d47f6b8f6
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-firststeps
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:41:14.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cd0238b65b5
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-firststeps
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:41:14.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38f5e538bf50

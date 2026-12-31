@@ -173,8 +173,6 @@
 </div></section>
 {{end}}
 
-{{define "feed-pill"}}{{if .Started}}<span class="pill pill-neutral">{{template "pill-dots"}}Syncing</span>{{else if .Failing}}<span class="pill pill-danger">Sync failing</span>{{else if not .Synced}}<span class="pill pill-neutral">{{template "pill-dots"}}Waiting for the first sync</span>{{end}}{{end}}
-
 {{define "account-holdings"}}
 <section class="card" aria-labelledby="holdings-title">
   <h2 id="holdings-title">Holdings on {{.Date}}</h2>

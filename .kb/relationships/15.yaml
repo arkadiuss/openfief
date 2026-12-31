@@ -1882,3 +1882,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10f825cc210a
+  - type: verified_by
+    from: SCEN-ui-first-data-steps
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:35:07.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1c9c9db8c63

@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"fmt"
 	"net/http"
 	"net/url"
 	"slices"
@@ -76,12 +75,8 @@ func (s *server) emptyFeed(r *http.Request, sess session, data *accountData) err
 	if data.Status.GetValuedThrough() != "" {
 		return nil
 	}
-	got, err := s.read.ListTransactions(r.Context(), bearer(&viewsv1.ListTransactionsRequest{AccountId: data.Account.GetId(), PageSize: 1}, sess))
-	if err != nil {
-		return fmt.Errorf("ListTransactions: %w", err)
-	}
-	if len(got.Msg.GetTransactions()) > 0 {
-		return nil
+	if has, err := s.hasData(r, sess, data.Account.GetId()); err != nil || has {
+		return err
 	}
 	feed := accountFeed{}
 	if sess.Owner() {
