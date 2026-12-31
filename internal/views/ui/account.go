@@ -125,6 +125,9 @@ type accountData struct {
 	// BondLot is the "Add bond lot" form, shown to the owner on a bond
 	// account's page only (D-9); nil elsewhere.
 	BondLot *bondLotForm
+	// TakesLot says that the core takes a lot for the account now, so the head
+	// offers its entry.
+	TakesLot bool
 	// ManyLots is the "Many lots at once" box beside it (D-315).
 	ManyLots *manyLotsForm
 	// Added are the lots the owner just added, for the notice; nil otherwise.

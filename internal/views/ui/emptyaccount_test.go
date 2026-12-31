@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -270,4 +271,47 @@ func TestEntryActionInTheHead(t *testing.T) {
 	}
 	wantNoBody(t, h.serve(t, withSession(request(http.MethodGet, emptyAccount, ""), readSession)), "Add bond lot")
 	wantNoBody(t, h.ownersPage(t, emptyAccount), "No bonds entered yet.")
+}
+
+// TestNoLotEntryTheCoreRefuses checks that a bond account's head offers no lot
+// entry, with data or without, while the core would refuse the lot.
+func TestNoLotEntryTheCoreRefuses(t *testing.T) {
+	t.Parallel()
+	in := func(phase string) []*viewsv1.Plugin {
+		return []*viewsv1.Plugin{{Instance: "ibkr-main", Phase: phase, Ready: phase == "Running"}}
+	}
+	tests := []struct {
+		name      string
+		unbound   bool
+		alsoBound []string
+		installed []*viewsv1.Plugin
+		unknown   bool
+		offered   bool
+	}{
+		{name: "no connector", unbound: true, installed: in("Running")},
+		{name: "more than one", alsoBound: []string{"old-main"}, installed: in("Running")},
+		{name: "not installed", installed: []*viewsv1.Plugin{}},
+		{name: "not approved", installed: in("AwaitingApproval")},
+		{name: "not running", installed: in("InvalidConfig")},
+		{name: "running", installed: in("Running"), offered: true},
+		{name: "a cluster that can't be read", unknown: true, offered: true},
+	}
+	for _, tt := range tests {
+		for _, empty := range []bool{true, false} {
+			t.Run(fmt.Sprintf("%s, empty %t", tt.name, empty), func(t *testing.T) {
+				t.Parallel()
+				h := bondHarness(t)
+				h.read.locked(func() {
+					h.read.empty, h.read.unbound, h.read.alsoBound = empty, tt.unbound, tt.alsoBound
+					h.read.plugins, h.read.pluginsUnavailable = tt.installed, tt.unknown
+				})
+				rec := h.ownersPage(t, emptyAccount)
+				wantStatus(t, rec, http.StatusOK)
+				wantBody(t, rec, "Enter cash balance</a>")
+				if offered := strings.Contains(rec.Body.String(), "Add bond lot</a>"); offered != tt.offered {
+					t.Errorf("the head offers a lot entry: %t, want %t", offered, tt.offered)
+				}
+			})
+		}
+	}
 }

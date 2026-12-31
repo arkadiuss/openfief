@@ -418980,3 +418980,29 @@ symbols:
         target: TEST-ui-empty-account
       - type: implements
         target: REQ-ui-empty-account-first-step
+  - id: SYM-m1-views-ui-emptyaccount-test-testnolotentrythecorerefuses
+    title: TestNoLotEntryTheCoreRefuses
+    status: active
+    sourceFile: internal/views/ui/emptyaccount_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's order on the bond lot entry in an account's head, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:58:34.872Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ui-empty-account
+  - id: SYM-m1-views-ui-emptyaccount-server-isempty
+    title: server.isEmpty
+    status: active
+    sourceFile: internal/views/ui/emptyaccount.go
+    origin:
+      kind: agent
+      ref: The coordinator session's order on the bond lot entry in an account's head, 2026-12-31, on the author's decision D-314 in section 4 of docs/DESIGN.md
+      recorded_at: 2026-12-31T18:58:46.716Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-empty-account
+      - type: implements
+        target: REQ-ui-empty-account-first-step

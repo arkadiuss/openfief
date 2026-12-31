@@ -167,16 +167,17 @@ func (s *server) installedPlugins(r *http.Request, sess session) ([]*viewsv1.Plu
 
 // emptyFeed adds to data how the account's data arrives when it has none: it
 // was never valued and the ledger has no transaction of it. For a session that
-// can't bring any in, it only says that there is none.
+// can't bring any in, it only says that there is none. For the owner of a bond
+// account, with data or without, it also says whether the core takes a lot now.
 func (s *server) emptyFeed(r *http.Request, sess session, data *accountData) error {
-	if data.Status.GetValuedThrough() != "" {
-		return nil
-	}
-	if has, err := s.hasData(r, sess, data.Account.GetId()); err != nil || has {
+	empty, err := s.isEmpty(r, sess, data)
+	if err != nil {
 		return err
 	}
-	data.Empty = &accountFeed{}
-	if !sess.Owner() {
+	if empty {
+		data.Empty = &accountFeed{}
+	}
+	if !sess.Owner() || !empty && data.BondLot == nil {
 		return nil
 	}
 	installed, err := s.installedPlugins(r, sess)
@@ -184,9 +185,22 @@ func (s *server) emptyFeed(r *http.Request, sess session, data *accountData) err
 		return err
 	}
 	feed := feedOf(data.Account.GetInstitution(), data.Instances, installed, data.UploadForm != nil, data.Syncs, s.now())
-	feed.Started = feed.Way == feedSync && syncRuns(r.URL.Query().Get(syncStartedParam), syncStatusOf(feed.Connector, data.Syncs), s.now())
-	data.Empty = &feed
+	data.TakesLot = data.BondLot != nil && feed.Way == feedLots
+	if empty {
+		feed.Started = feed.Way == feedSync && syncRuns(r.URL.Query().Get(syncStartedParam), syncStatusOf(feed.Connector, data.Syncs), s.now())
+		data.Empty = &feed
+	}
 	return nil
+}
+
+// isEmpty reports whether data's account was never valued and has no
+// transaction.
+func (s *server) isEmpty(r *http.Request, sess session, data *accountData) (bool, error) {
+	if data.Status.GetValuedThrough() != "" {
+		return false, nil
+	}
+	has, err := s.hasData(r, sess, data.Account.GetId())
+	return err == nil && !has, err
 }
 
 // syncAccount has the core sync the connector instance of an account at once,

@@ -15,7 +15,7 @@
       {{if .Empty}}<span class="pill pill-warn">No data yet</span>{{else}}{{template "valuation-status" .Status}}{{end}}
     </p>
   </div>
-  {{if or .BondLot .UploadForm .EnterCash}}<div class="head-actions">{{if .BondLot}}<a class="button primary" href="{{.TabLink "lots"}}#bond-lot-title">Add bond lot</a>{{end}}{{if .UploadForm}}<a class="button primary" href="#upload">Upload statement</a>{{end}}{{with .EnterCash}}<a class="button" href="{{.}}">Enter cash balance</a>{{end}}</div>{{end}}
+  {{if or .TakesLot .UploadForm .EnterCash}}<div class="head-actions">{{if .TakesLot}}<a class="button primary" href="{{.TabLink "lots"}}#bond-lot-title">Add bond lot</a>{{end}}{{if .UploadForm}}<a class="button primary" href="#upload">Upload statement</a>{{end}}{{with .EnterCash}}<a class="button" href="{{.}}">Enter cash balance</a>{{end}}</div>{{end}}
 </div>
 {{end}}
 {{end}}
