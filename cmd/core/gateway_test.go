@@ -83,6 +83,13 @@ func (s *flakyStore) End(ctx context.Context, p *executionapp.Placement, state e
 	return s.Store.End(ctx, p, state, at) //nolint:wrapcheck // as the store itself
 }
 
+func (s *flakyStore) Compared(ctx context.Context, c *executionapp.Comparison, before int64, at time.Time) (int64, error) {
+	if err := s.enter(ctx, "Compared"); err != nil {
+		return 0, err
+	}
+	return s.Store.Compared(ctx, c, before, at) //nolint:wrapcheck // as the store itself
+}
+
 func (s *flakyStore) Booked(ctx context.Context, r *executionapp.Received, o executionapp.EventOutcome, at time.Time) (bool, error) {
 	if err := s.enter(ctx, "Booked"); err != nil {
 		return false, err

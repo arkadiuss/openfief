@@ -96,10 +96,9 @@ func (g *Gateway) ReconcileAccount(ctx context.Context, account ledger.AccountID
 	if err != nil {
 		return Comparison{}, fmt.Errorf("reading the latest comparison: %w", err)
 	}
+	// Only once it is kept: until then the one before still looks like the latest (Tried).
+	defer g.triedTo(account)
 	books, figures, cause := g.bothSides(ctx, &c)
-	g.mu.Lock()
-	g.tried[account] = true
-	g.mu.Unlock()
 	if cause == nil {
 		before := books.StillAbout(latest.Complete.Findings, latest.Complete.Started, g.params.Settle)
 		c.Findings = execution.Judge(execution.Compare(books, figures), before, g.unseen(&latest, c.Started), c.Started, g.params.Patience)

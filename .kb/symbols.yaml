@@ -389351,48 +389351,6 @@ symbols:
         target: TEST-core-demo-past
       - type: implements
         target: REQ-core-demo-past-awaited
-  - id: SYM-m1-cmd-core-agentwakes-agentwakes-consider
-    title: agentWakes.Consider
-    status: active
-    sourceFile: cmd/core/agentwakes.go
-    origin:
-      kind: agent
-      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
-      recorded_at: 2026-12-27T05:33:38.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-demo-past
-      - type: implements
-        target: REQ-core-demo-past-awaited
-  - id: SYM-m1-cmd-core-agentwakes-agentwakes-unwoken
-    title: agentWakes.Unwoken
-    status: active
-    sourceFile: cmd/core/agentwakes.go
-    origin:
-      kind: agent
-      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
-      recorded_at: 2026-12-27T05:33:38.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-demo-past
-      - type: implements
-        target: REQ-core-demo-past-awaited
-  - id: SYM-m1-cmd-core-agentwakes-agentwakes-waits
-    title: agentWakes.waits
-    status: active
-    sourceFile: cmd/core/agentwakes.go
-    origin:
-      kind: agent
-      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's request for the demo's seed run, 2026-12-27
-      recorded_at: 2026-12-27T05:33:38.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-demo-past
-      - type: implements
-        target: REQ-core-demo-past-awaited
   - id: SYM-m1-cmd-core-demohistory-test-testthedemospast
     title: TestTheDemosPast
     status: active
@@ -415328,3 +415286,197 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-agent
+  - id: SYM-m1-cmd-core-servedpast-test-serveddemo
+    title: servedDemo
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-cmd-core-servedpast-test-servesdemo
+    title: servesDemo
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-cmd-core-servedpast-test-serveddemo-asksforjobs
+    title: servedDemo.asksForJobs
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-cmd-core-servedpast-test-toldoftheswitch
+    title: toldOfTheSwitch
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-cmd-core-servedpast-test-toldoftheswitch-permissionsenforced
+    title: toldOfTheSwitch.PermissionsEnforced
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-cmd-core-servedpast-test-testtheplayedagentsayswhyitmaynotcall
+    title: TestThePlayedAgentSaysWhyItMayNotCall
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-cmd-core-servedpast-test-testaservingcoreleavesthepastalone
+    title: TestAServingCoreLeavesThePastAlone
+    status: active
+    sourceFile: cmd/core/servedpast_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past-served
+  - id: SYM-m1-valuation-postgres-waiting-test-testjobswait
+    title: TestJobsWait
+    status: active
+    sourceFile: internal/valuation/postgres/waiting_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-past
+  - id: SYM-m1-valuation-postgres-worker-waiting
+    title: waiting
+    status: active
+    sourceFile: internal/valuation/postgres/worker.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-demohistory-untilcomplete
+    title: untilComplete
+    status: active
+    sourceFile: cmd/core/demohistory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:25:19.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-attention-attention-waitingwhile
+    title: attention.waitingWhile
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T15:57:58.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-past-served
+      - type: implements
+        target: REQ-core-demo-past-awaited
+  - id: SYM-m1-cmd-core-fiefattention-test-comparedmeanwhile
+    title: comparedMeanwhile
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-286 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T16:46:02.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-comparedmeanwhile-lastcompared
+    title: comparedMeanwhile.LastCompared
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-286 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T16:46:02.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-testacomparisonunderwayisnotlate
+    title: TestAComparisonUnderWayIsNotLate
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-286 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T16:46:02.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-gateway-test-flakystore-compared
+    title: flakyStore.Compared
+    status: active
+    sourceFile: cmd/core/gateway_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-286 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T16:46:02.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation
+  - id: SYM-m1-execution-app-gateway-gateway-triedto
+    title: Gateway.triedTo
+    status: active
+    sourceFile: internal/execution/app/gateway.go
+    origin:
+      kind: agent
+      ref: Author decision D-286 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the end-to-end trial in which a serving core ended the wakes of the played history, 2026-12-31
+      recorded_at: 2026-12-31T16:46:02.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check

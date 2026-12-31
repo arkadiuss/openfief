@@ -301,7 +301,7 @@ What the consumer holds, such as a reservation, stays held until its ender succe
 
 What a consumer ends itself, with a new request, `Withdraw` or `Void`, it lets go of in its own transaction, and there a failure fails its call: a kill is whole or not at all. An ender that ignores its limit there holds up that call, since only the consumer can end its own transaction. Only a kind that isn't served is owed there too. A new request also settles what is owed for its subject first, and fails when that does. Otherwise a late release of the old request could take what is held for the new one.
 
-Expired requests are ended by a job of the core, `identity.expire_approvals`, at its start and every minute ([approvals.go](../../cmd/core/approvals.go)), one by one, each in its own transaction. Then it withdraws what no longer stands and has the consumers let go of what is owed. Two replicas, or the job and an approval given just before the expiry, may meet: the second finds the request ended and leaves it.
+Expired requests are ended by a job of the core, `identity.expire_approvals`, at its start and every minute ([approvals.go](../../cmd/core/approvals.go)), one by one, each in its own transaction. Then it withdraws what no longer stands and has the consumers let go of what is owed. Two replicas, or the job and an approval given just before the expiry, may meet: the second finds the request ended and leaves it. On a demo it waits while the [history is played](../dev/demo.md#the-core-while-the-history-is-played).
 
 The core's owner side and its consumers are given the same `ApprovalKinds`, a kind's lifetime, taker and ender in one place, and refuse to begin or use a request of a kind that isn't there. Ending one always works.
 

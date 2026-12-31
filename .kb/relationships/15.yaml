@@ -1882,3 +1882,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10f825cc210a
+  - type: executable_for
+    from: SYM-m1-cmd-core-servedpast-test-testtheplayedagentsayswhyitmaynotcall
+    to: TEST-core-demo-past-served
+    created_at: 2026-12-31T15:29:25.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90a4abddd943

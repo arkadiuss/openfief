@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Read the diff. One more argument in the last statement hands the fief pages the list of installed agents; the River client and the revaluation jobs are built and passed on as before.",
+  "note": "Read the diff. Only the Inbox checks are given the condition that the demo's history is complete; the River client and the revaluation jobs are built and passed on as before.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:22bd87d61f6d21946b17f1a245dcaa2d763bd18689f69c854db46be2eefc1e67",
+  "codeHash": "sha256:8bd962fd31552b3a62fbb9e3313ed7c375c4b86a621deeca1875ce28287bc247",
   "startLine": 205,
   "endLine": 267,
-  "recordedAt": "2026-12-30T17:44:09.542Z"
+  "recordedAt": "2026-12-31T17:13:43.961Z"
 }

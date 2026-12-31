@@ -80,6 +80,28 @@ type Job struct {
 	Register func(*river.Workers) error
 	// Periodic are the job's periodic inserts.
 	Periodic []*river.PeriodicJob
+	// Waits says that none of the queue's jobs may do anything now. One that comes up
+	// meanwhile ends without a word, so whatever asked for it has to ask again. Nil
+	// never waits.
+	Waits func(ctx context.Context) (bool, error)
+}
+
+// waiting ends the jobs of the queues that wait (Job.Waits) before their workers see them.
+func waiting(jobs []Job) river.WorkerMiddlewareFunc {
+	waits := map[string]func(ctx context.Context) (bool, error){}
+	for i := range jobs {
+		if jobs[i].Waits != nil {
+			waits[jobs[i].Queue] = jobs[i].Waits
+		}
+	}
+	return func(ctx context.Context, job *rivertype.JobRow, work func(context.Context) error) error {
+		if ask := waits[job.Queue]; ask != nil {
+			if waits, err := ask(ctx); waits || err != nil {
+				return err
+			}
+		}
+		return work(ctx)
+	}
 }
 
 // DailyAt is a River schedule that fires once a day at Hour:Minute in
@@ -172,6 +194,7 @@ func NewClient(pool *pgxpool.Pool, store *Store, l Ledger, cfg *Config) (*river.
 		Queues:       queues,
 		Workers:      workers,
 		Plugins:      cfg.Plugins,
+		Middleware:   []rivertype.Middleware{waiting(cfg.Jobs)},
 		PeriodicJobs: periodic,
 	})
 	if err != nil {

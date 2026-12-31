@@ -255,7 +255,7 @@ func (y *playedYear) wakesAgent(ctx context.Context) error {
 	const most = 10
 	for range most {
 		if err := y.wakes.Consider(ctx, y.fief); err != nil {
-			return err
+			return fmt.Errorf("looking at the fief: %w", err)
 		}
 		w, err := y.wakes.Store.OpenWake(ctx, y.fief)
 		if err != nil {

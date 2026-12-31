@@ -200,6 +200,10 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 	if err != nil {
 		return nil, err
 	}
+	// Asked before the comparisons are read: one made in between isn't in what was read.
+	untried := slices.DeleteFunc(slices.Clone(compared), func(a ledger.AccountID) bool {
+		return f.gateway == nil || !f.trading.has(a) || f.gateway.Tried(a)
+	})
 	found, err := f.orders.LastCompared(ctx, compared)
 	if err != nil {
 		return nil, fmt.Errorf("reading the comparisons: %w", err)
@@ -208,7 +212,7 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 	if len(found) == 0 {
 		return nil, nil
 	}
-	return f.late(ctx, found)
+	return f.late(ctx, found, untried)
 }
 
 // UnwatchedOrders returns the accounts with orders that may be open at a broker the core isn't
@@ -498,9 +502,9 @@ func (f *fiefAttention) differences(ctx context.Context, accounts []ledger.Accou
 }
 
 // late returns those of the accounts, whose last comparison is too old, that the owner is told
-// of. It fails with errNotCompared while this core hasn't tried to compare one: after a time in
-// which none ran, every comparison is old.
-func (f *fiefAttention) late(ctx context.Context, old []executionapp.Compared) ([]attentionapp.LateComparison, error) {
+// of. It fails with errNotCompared when one of them is among the untried, which this core hadn't
+// tried to compare: after a time in which none ran, every comparison is old.
+func (f *fiefAttention) late(ctx context.Context, old []executionapp.Compared, untried []ledger.AccountID) ([]attentionapp.LateComparison, error) {
 	known, err := f.books.Accounts(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("reading the ledger's accounts: %w", err)
@@ -516,7 +520,7 @@ func (f *fiefAttention) late(ctx context.Context, old []executionapp.Compared) (
 		if missing && !slices.ContainsFunc(used, func(u fiefsapp.AccountInUse) bool { return u.Account == c.Account && u.Trades }) {
 			continue // the connection is to an account the owner doesn't have, and no fief trades there
 		}
-		if f.gateway != nil && f.trading.has(c.Account) && !f.gateway.Tried(c.Account) {
+		if slices.Contains(untried, c.Account) {
 			return nil, errNotCompared
 		}
 		out = append(out, attentionapp.LateComparison{Account: c.Account, Last: c.Complete, Missing: missing})
