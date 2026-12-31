@@ -442,7 +442,7 @@ func TestReadBondLots(t *testing.T) {
 			Lot: &ingestv1.BondLot{Series: "EDO0536", Quantity: "3", PurchaseDate: "2026-05-13", Purchase: cash},
 		},
 		{Number: 8, Text: "DOR1028 / 41 2026-10-12 5", Skipped: "Not paid yet, so you don't hold these bonds."},
-	}, LeftOut: []*ingestv1.LeftOutLine{{Number: 9, Text: "Razem"}}}
+	}, LeftOut: []*ingestv1.LeftOutLine{{Number: 9, Text: "Razem"}}, Replaces: []string{heldLot}}
 	if diff := cmp.Diff(want, got.Msg, protocmp.Transform()); diff != "" || c.lots != nil {
 		t.Errorf("lines (-want +got), with %v handed over:\n%s", c.lots, diff)
 	}
@@ -453,13 +453,17 @@ func TestReadBondLots(t *testing.T) {
 func TestAddBondLots(t *testing.T) {
 	t.Parallel()
 	const replacing = "EDO0536 9 2026-05-12"
+	shown := []string{heldLot}
 	tests := []struct {
 		name, session, account, text string
 		replace                      bool
+		shown                        []string
 		want                         connect.Code
 	}{
 		{name: "two lots", session: ownerSession, account: bondsAccount, text: "EDO0536 40 2026-05-04\nEDO0636 1 2026-06-01"},
-		{name: "a replaced lot, confirmed", session: ownerSession, account: bondsAccount, text: replacing, replace: true},
+		{name: "a replaced lot, confirmed", session: ownerSession, account: bondsAccount, text: replacing, replace: true, shown: shown},
+		{name: "a replaced lot the owner wasn't shown", session: ownerSession, account: bondsAccount, text: replacing, replace: true, want: connect.CodeAlreadyExists},
+		{name: "a replaced lot only shown", session: ownerSession, account: bondsAccount, text: replacing, shown: shown, want: connect.CodeAlreadyExists},
 		{name: "a replaced lot", session: ownerSession, account: bondsAccount, text: replacing, want: connect.CodeAlreadyExists},
 		{name: "a wrong line", session: ownerSession, account: bondsAccount, text: "EDO0536 40", want: connect.CodeInvalidArgument},
 		{name: "only a skipped line", session: ownerSession, account: bondsAccount, text: "DOR1028 / 41  2026-10-12  5", want: connect.CodeInvalidArgument},
@@ -472,7 +476,7 @@ func TestAddBondLots(t *testing.T) {
 			t.Parallel()
 			c := &caller{}
 			got, err := newClient(t, c, importer{}, viewCaller).AddBondLots(t.Context(), connect.NewRequest(&ingestv1.AddBondLotsRequest{
-				Origin: local, SessionToken: tt.session, AccountId: tt.account, Text: tt.text, Replace: tt.replace,
+				Origin: local, SessionToken: tt.session, AccountId: tt.account, Text: tt.text, Replace: tt.replace, Replaces: tt.shown,
 			}))
 			if err != nil {
 				if tt.want == 0 || connect.CodeOf(err) != tt.want || c.lots != nil {
@@ -488,17 +492,54 @@ func TestAddBondLots(t *testing.T) {
 	}
 }
 
+// heldLot names the lot the account of heldTransactions has, as a refusal does.
+const heldLot = "lot EDO0536 2026-05-12 7 700 PLN"
+
 // TestAddBondLotKeepsEntered checks that a single lot replaces an entered one
-// only for a caller that doesn't ask to keep it.
+// only for a caller that doesn't ask to keep it, or that names it as confirmed,
+// and that a refusal names it.
 func TestAddBondLotKeepsEntered(t *testing.T) {
 	t.Parallel()
 	l := &ingestv1.BondLot{Series: "EDO0536", Quantity: "9", PurchaseDate: "2026-05-12"}
-	for keep, want := range map[bool]connect.Code{true: connect.CodeAlreadyExists, false: 0} {
+	tests := []struct {
+		name     string
+		keep     bool
+		replaces []string
+		want     []string
+	}{
+		{"keeping it", true, nil, []string{heldLot}},
+		{"with another lot confirmed", true, []string{"lot EDO0536 2026-05-13 7 700 PLN"}, []string{heldLot}},
+		{"confirmed", true, []string{heldLot}, nil},
+		{"not keeping it", false, nil, nil},
+	}
+	for _, tt := range tests {
 		_, err := newClient(t, &caller{}, importer{}, viewCaller).AddBondLot(t.Context(), connect.NewRequest(&ingestv1.AddBondLotRequest{
-			Origin: local, SessionToken: ownerSession, AccountId: bondsAccount, Lot: l, KeepEntered: keep,
+			Origin: local, SessionToken: ownerSession, AccountId: bondsAccount, Lot: l, KeepEntered: tt.keep, Replaces: tt.replaces,
 		}))
-		if err == nil && want != 0 || err != nil && connect.CodeOf(err) != want {
-			t.Errorf("keeping entered lots %t: %v, want code %v", keep, err, want)
+		if (err != nil) != (tt.want != nil) || err != nil && connect.CodeOf(err) != connect.CodeAlreadyExists {
+			t.Errorf("%s: %v, want it refused: %t", tt.name, err, tt.want != nil)
+		}
+		if diff := cmp.Diff(tt.want, namedIn(t, err)); diff != "" {
+			t.Errorf("%s: the refusal names (-want +got):\n%s", tt.name, diff)
 		}
 	}
+}
+
+// namedIn returns what the BondLotReplaces detail of err names.
+func namedIn(t *testing.T, err error) []string {
+	t.Helper()
+	ce, ok := errors.AsType[*connect.Error](err)
+	if !ok {
+		return nil
+	}
+	for _, d := range ce.Details() {
+		msg, valueErr := d.Value()
+		if valueErr != nil {
+			t.Fatalf("the refusal's detail: %v", valueErr)
+		}
+		if r, is := msg.(*ingestv1.BondLotReplaces); is {
+			return r.GetReplaces()
+		}
+	}
+	return nil
 }

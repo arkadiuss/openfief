@@ -361,6 +361,32 @@ func TestASaleOnAnAccountThatLostItsConnection(t *testing.T) {
 	if n := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.owner_sale"); n != 0 {
 		t.Errorf("%d sales are stored", n)
 	}
+
+	// The connection doesn't come back by trying again, as what else fails may, so the answer names it.
+	for _, down := range []string{"fees", "audit"} {
+		f.sources.down = down
+		if _, err := f.desk.books.SellAll(ctx, "fief-1", f.signedSale(t, "fief-1")); saleOutcome(err) != views.SaleNoConnection {
+			t.Errorf("without a connection and with the %s down the sale did %q (%v), want %q", down, saleOutcome(err), err, views.SaleNoConnection)
+		}
+	}
+}
+
+// TestASaleMadeIsFoundWithoutAConnection returns the sales a signature made already, though the account
+// lost its connection since.
+func TestASaleMadeIsFoundWithoutAConnection(t *testing.T) {
+	t.Parallel()
+	f, ctx := newDeskFixture(t), t.Context()
+	bare := f.withoutManualOrders()
+	books := executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, bare, f.sources, f.outbox)
+	signed := f.signedSale(t, "fief-1")
+	first, err := books.SellAll(ctx, "fief-1", signed)
+	noErr(t, "selling", err)
+	f.sources.accounts[0].Connection = fiefs.ConnectionNone
+	again, err := books.SellAll(ctx, "fief-1", signed)
+	noErr(t, "selling again", err)
+	if len(first.Intents) != 1 || !again.Repeated || len(again.Intents) != 1 || again.Intents[0].ID != first.Intents[0].ID {
+		t.Errorf("the same signature made %+v and then %+v, want the first sale again", first.Intents, again)
+	}
 }
 
 // TestASaleWhoseCloseNobodyCanTell has no end, and both the preview and the result say so.

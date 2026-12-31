@@ -1777,3 +1777,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b5a02ff0443
+  - type: implements
+    from: SYM-lotfix-ingest-postgres-store-store-locklotentries
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:52:06.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4f6e571f503
+  - type: covered_by
+    from: SYM-lotfix-ingest-postgres-store-store-locklotentries
+    to: TEST-ingest-pg-entry-lock
+    created_at: 2026-12-31T17:52:06.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82b2d81bf84c
+  - type: covered_by
+    from: SYM-lotfix-ingest-postgres-store-store-locklotentries
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:52:07.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2a90578c967

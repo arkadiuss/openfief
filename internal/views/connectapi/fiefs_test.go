@@ -122,7 +122,7 @@ func TestAFiefsAgentAndItsUpgrade(t *testing.T) {
 		AgentImage: "agent:2", AgentImageSince: since, AgentInstalled: new(bool),
 	}}}, &bytes.Buffer{})
 	f, err := c.GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: "owner", FiefId: "f"}))
-	if err != nil || f.Msg.GetFief().GetAgentImage() != "agent:2" || !f.Msg.GetFief().GetAgentImageSince().AsTime().Equal(since) || f.Msg.GetFief().AgentInstalled == nil || f.Msg.GetFief().GetAgentInstalled() {
+	if err != nil || f.Msg.GetFief().GetAgentImage() != "agent:2" || !f.Msg.GetFief().GetAgentImageSince().AsTime().Equal(since) || f.Msg.GetFief().AgentInstalled == nil || f.Msg.GetFief().GetAgentInstalled() || f.Msg.GetFief().OpenOrders != nil {
 		t.Errorf("the fief: %v, %v", f, err)
 	}
 	h, err := c.ListFiefHistory(t.Context(), connect.NewRequest(&viewsv1.ListFiefHistoryRequest{SessionToken: "owner", FiefId: "f"}))

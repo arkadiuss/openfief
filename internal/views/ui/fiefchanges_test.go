@@ -368,7 +368,7 @@ func TestAnActiveFiefIsChanged(t *testing.T) {
 	h.wantAsked(t, &viewsv1.ChangeFiefSettingsRequest{FiefId: activeFiefID, Settings: &viewsv1.FiefSettings{
 		Gains: viewsv1.FiefGains_FIEF_GAINS_COMPOUND, Ceiling: eur("1200"), DrawdownLimitPercent: "4.5",
 	}, Seen: &viewsv1.FiefSettings{Gains: viewsv1.FiefGains_FIEF_GAINS_COMPOUND, Ceiling: eur("1500.00"), DrawdownLimitPercent: "20"}})
-	wantSaid(t, h.ownersPage(t, rec.Header().Get("Location")), "so it is suspended. Nothing was sold.")
+	wantSaid(t, h.ownersPage(t, rec.Header().Get("Location")), "so it is suspended. The suspension sold nothing.")
 
 	wantStatus(t, h.post(t, changeActive+"/thesis", nil), http.StatusNotFound)
 }
@@ -395,6 +395,44 @@ func TestTheChangePageShowsWhatHolds(t *testing.T) {
 	h.fiefs.ordersErr = codeErr(connect.CodeUnavailable, nil)
 	h.changes.fiefOf(activeFiefID).Connected = true
 	wantStatus(t, h.ownersPage(t, changeActive), http.StatusOK)
+}
+
+// TestTheChangePageSaysWhichOrdersStay checks the open orders that a lower mode and tighter rules leave
+// alone (D-268, D-302): said for those two and not for the settings, whose drawdown limit may suspend the
+// fief, and nowhere when there is none, nobody can say, or the orders don't stay or a kill can't stop them.
+func TestTheChangePageSaysWhichOrdersStay(t *testing.T) {
+	t.Parallel()
+	const one, more = "1 of its orders is open and stays as it is. A kill stops it.", "3 of its orders are open and stay as they are. A kill stops them."
+	h := changesHarness(t)
+	fief := h.changes.fiefOf(activeFiefID)
+	fief.Mode = viewsv1.FiefMode_FIEF_MODE_AUTOTRADE
+	for n, says := range map[int32]string{1: one, 3: more} {
+		fief.OpenOrders = &n
+		rec := h.ownersPage(t, changeActive)
+		wantSaid(t, rec, "that wait for you: 1 now. "+says, "Tighter ones hold at once. "+says+"</p>\n  <form method=\"post\" action=\""+changeActive+"/rules\">")
+		if got := strings.Count(rec.Body.String(), says); got != 2 {
+			t.Errorf("the page says it of %d orders %d times, want for the mode and the rules", n, got)
+		}
+	}
+	for name, less := range map[string]func(f *viewsv1.Fief){
+		"none":      func(f *viewsv1.Fief) { f.OpenOrders = new(int32) },
+		"not told":  func(f *viewsv1.Fief) { f.OpenOrders = nil },
+		"suspended": func(f *viewsv1.Fief) { f.State = viewsv1.FiefState_FIEF_STATE_SUSPENDED },
+		"killed": func(f *viewsv1.Fief) {
+			f.Kills = []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_EVERYTHING}}
+		},
+		"unconnected": func(f *viewsv1.Fief) { f.Connected = false },
+		"by hand":     func(f *viewsv1.Fief) { f.Mode = viewsv1.FiefMode_FIEF_MODE_MANUAL },
+	} {
+		h := changesHarness(t)
+		fief := h.changes.fiefOf(activeFiefID)
+		less(fief)
+		rec := h.ownersPage(t, changeActive)
+		wantStatus(t, rec, http.StatusOK)
+		if strings.Contains(rec.Body.String(), "of its orders") {
+			t.Errorf("%s: the page says that orders stay", name)
+		}
+	}
 }
 
 func TestASuspendedFiefIsOnlyMadeStricter(t *testing.T) {
@@ -474,8 +512,9 @@ func TestRevokingLeavesTheOwnersSaleOpen(t *testing.T) {
 	t.Parallel()
 	const (
 		agents = "The agent's open orders are cancelled at the broker."
-		byHand = "Its open orders end here. Cancel those you placed yourself at your broker."
+		byHand = "The agent's orders that OpenFief hasn't sent yet end here. OpenFief has no trading connection to this account now, so cancel any that is open at your broker there yourself."
 		owners = "A sale you ordered is still open. It goes on after you revoke the fief. You can cancel it on the fief's page."
+		lost   = "A sale you ordered is still open. It goes on after you revoke the fief. OpenFief has no trading connection to this account now, so to stop it, cancel it at your broker."
 	)
 	agentsOrder, sale := &viewsv1.FiefReservation{Id: "sell-1"}, &viewsv1.FiefReservation{Id: "sale-1", Owners: true}
 	for name, tt := range map[string]struct {
@@ -487,8 +526,8 @@ func TestRevokingLeavesTheOwnersSaleOpen(t *testing.T) {
 		"the owner's sale":                      {open: []*viewsv1.FiefReservation{sale}, wants: []string{owners}, not: []string{agents, byHand}},
 		"both":                                  {open: []*viewsv1.FiefReservation{agentsOrder, sale}, wants: []string{agents, owners}, not: []string{byHand}},
 		"neither":                               {not: []string{agents, owners, byHand}},
-		"an agent's order without a connection": {open: []*viewsv1.FiefReservation{agentsOrder}, unconnected: true, wants: []string{byHand}, not: []string{agents, owners}},
-		"the owner's sale without a connection": {open: []*viewsv1.FiefReservation{sale}, unconnected: true, wants: []string{owners}, not: []string{agents, byHand}},
+		"an agent's order without a connection": {open: []*viewsv1.FiefReservation{agentsOrder}, unconnected: true, wants: []string{byHand}, not: []string{agents, owners, lost}},
+		"the owner's sale without a connection": {open: []*viewsv1.FiefReservation{sale}, unconnected: true, wants: []string{lost}, not: []string{agents, byHand, owners}},
 	} {
 		h := changesHarness(t)
 		fief := h.changes.fiefOf(activeFiefID)

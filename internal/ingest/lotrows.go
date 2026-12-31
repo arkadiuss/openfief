@@ -29,6 +29,14 @@ const (
 	cellAmount
 	// cellNumber is a number without a currency.
 	cellNumber
+	// cellUnclear is a number that can't be told from a larger or smaller one,
+	// such as "1.000", or what else starts with a digit and is none of the
+	// others.
+	cellUnclear
+	// cellOddDate is a date written another way than "YYYY-MM-DD".
+	cellOddDate
+	// cellOther is a number that never counts bonds: a rate or a time.
+	cellOther
 )
 
 // cell is one cell of a pasted row.
@@ -44,27 +52,58 @@ type lotRow struct {
 	// text is the row as pasted, its cells on one line.
 	text  string
 	cells []cell
+	// shifted says that the row comes from a table that may give each number of
+	// bonds before its series, so the number in the row may be the next one's.
+	shifted bool
 }
 
 // cellPatterns are the patterns of the cells. A space that groups a number's
 // digits may be a no-break one, which never separates cells.
 type cellPatterns struct {
-	series, purchase, date, amount, cents, number, grouped *regexp.Regexp
+	series, date, cents, number, grouped, rate, timeOfDay, oddDate, digits *regexp.Regexp
+	// purchase, amount, prefixed, sum and rated find a cell with a space in it,
+	// their group, in a longer text: a purchase that isn't paid, an amount with
+	// its currency after or before it, one without a currency whose digits are
+	// grouped, and a rate.
+	purchase, amount, prefixed, sum, rated *regexp.Regexp
+	// next is a value right after an amount, which may be the number of bonds,
+	// or, before a currency, the next amount.
+	next, nextAmount *regexp.Regexp
 	// gap separates cells.
 	gap *regexp.Regexp
 }
 
 // newCellPatterns returns the patterns, compiled.
 func newCellPatterns() *cellPatterns {
+	const (
+		space    = `[ \x{A0}\x{202F}]`
+		start    = `(?:^|[\s;,"])`
+		end      = `(?:$|[\s;",])`
+		currency = `(?i:PLN|zł|zl)`
+		// apart is a number whose digits spaces group, points one whose digits
+		// points or commas may group.
+		apart  = `[1-9]\d{0,2}(?:` + space + `\d{3})+`
+		points = `\d{1,3}(?:[.,']\d{3})+`
+		value  = `-?(?:` + apart + `|` + points + `|\d+)(?:[.,]\d{1,2})?`
+	)
 	return &cellPatterns{
-		series:   regexp.MustCompile(`^[A-Za-z]{3}\d{4}$`),
-		purchase: regexp.MustCompile(`(?:^|[\s;,"])([A-Za-z]{3}\d{4}\s*/\s*\d+)`),
-		date:     regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`),
-		amount:   regexp.MustCompile(`(?:^|[\s;,"])(-?(?:[1-9]\d{0,2}(?:[ \x{A0}\x{202F}]\d{3})+|\d+)(?:[.,]\d{1,2})?[ \x{A0}\x{202F}]?(?:PLN|zł))`),
-		cents:    regexp.MustCompile(`^-?(?:\d{1,3}(?:[ \x{A0}\x{202F}]\d{3})+|\d+),\d{2}$`),
-		number:   regexp.MustCompile(`^-?\d+(?:\.\d+)?$`),
-		grouped:  regexp.MustCompile(`^[1-9]\d{0,2}(?:[ \x{A0}\x{202F}]\d{3})+$`),
-		gap:      regexp.MustCompile(`\t+| {2,}`),
+		series:     regexp.MustCompile(`^[A-Za-z]{3}\d{4}$`),
+		date:       regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`),
+		cents:      regexp.MustCompile(`^-?(?:\d{1,3}(?:` + space + `\d{3})+|\d{1,3}(?:\.\d{3})+|\d+),\d{2}$|^-?\d{1,3}(?:,\d{3})*\.\d{2}$|^-?\d+\.\d{2}$`),
+		number:     regexp.MustCompile(`^-?\d{1,9}(?:\.\d)?$`),
+		grouped:    regexp.MustCompile(`^` + apart + `$`),
+		rate:       regexp.MustCompile(`^[-+]?\d+(?:[.,]\d+)?%$`),
+		timeOfDay:  regexp.MustCompile(`^\d{1,2}:\d{2}(?::\d{2})?$`),
+		oddDate:    regexp.MustCompile(`^(?:\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]\d{4}|\d{1,2}[-./]\d{1,2}[-./]\d{2}$)`),
+		digits:     regexp.MustCompile(`^[-+]?\d`),
+		purchase:   regexp.MustCompile(start + `([A-Za-z]{3}\d{4}\s*/\s*\d+)`),
+		amount:     regexp.MustCompile(start + `(` + value + space + `?` + currency + `)(?:$|[^\p{L}\d])`),
+		prefixed:   regexp.MustCompile(start + `(` + currency + space + `?` + value + `)` + end),
+		sum:        regexp.MustCompile(start + `(-?(?:(?:` + apart + `|\d{1,3}(?:\.\d{3})+),\d{2}|\d{1,3}(?:,\d{3})+\.\d{2}))` + end),
+		rated:      regexp.MustCompile(start + `(` + value + space + `%)`),
+		next:       regexp.MustCompile(`^` + space + `(` + value + `)` + end),
+		nextAmount: regexp.MustCompile(`^` + space + value + space + `?` + currency),
+		gap:        regexp.MustCompile(`\t+| {2,}`),
 	}
 }
 
@@ -120,7 +159,7 @@ func (s *rowSplitter) take(number int, line string) {
 		return
 	}
 	s.endColumn()
-	if r.has(cellSeries) || r.has(cellPurchase) || r.has(cellDate) && r.has(cellNumber) {
+	if r.has(cellSeries) || r.has(cellPurchase) || r.has(cellDate) && r.counts() {
 		s.rows = append(s.rows, r)
 		return
 	}
@@ -138,7 +177,7 @@ func (s *rowSplitter) leaveOut(r *lotRow) {
 func (s *rowSplitter) endColumn() {
 	column := s.column
 	s.column = nil
-	starts := columnStarts(column)
+	starts, shifted := columnStarts(column)
 	for i := 0; i < len(column); {
 		if !slices.Contains(starts, i) {
 			s.leaveOut(&column[i])
@@ -152,13 +191,33 @@ func (s *rowSplitter) endColumn() {
 		if end < len(column) && column[end].isWord(exchangeWord) {
 			end++
 		}
-		s.rows = append(s.rows, joined(column[i:end]))
+		r := joined(column[i:end])
+		r.shifted = shifted
+		s.rows = append(s.rows, r)
 		i = end
 	}
 }
 
-// columnStarts returns where the rows of column start.
-func columnStarts(column []lotRow) []int {
+// columnStarts returns where the rows of column start, and whether the column
+// may give each number of bonds before its series: a number stands alone right
+// before the first row, or one line further up. A number or a date right before
+// the first row is part of it, so the owner sees what doesn't fit.
+func columnStarts(column []lotRow) ([]int, bool) {
+	out := seriesStarts(column)
+	if len(out) == 0 || out[0] == 0 {
+		return out, false
+	}
+	first := out[0]
+	before := &column[first-1]
+	if before.counts() || before.has(cellDate) {
+		out[0]--
+	}
+	return out, before.counts() || first > 1 && column[first-2].counts()
+}
+
+// seriesStarts returns where the rows of column start by their series, or by
+// the kind of an order and its date before it.
+func seriesStarts(column []lotRow) []int {
 	var out []int
 	for i := range column {
 		if !column[i].has(cellSeries) && !column[i].has(cellPurchase) {
@@ -179,7 +238,7 @@ func columnStarts(column []lotRow) []int {
 // shows under a row the owner opened.
 func ended(row []lotRow) bool {
 	r := joined(row)
-	if r.has(cellSeries) && r.has(cellNumber) && r.has(cellAmount) && row[len(row)-1].has(cellDate) {
+	if r.has(cellSeries) && r.counts() && r.has(cellAmount) && row[len(row)-1].has(cellDate) {
 		return true
 	}
 	return r.has(cellDate) && (r.has(cellSeries) || r.has(cellPurchase)) && len(row) > 1 && row[len(row)-1].has(cellWord)
@@ -199,6 +258,9 @@ func joined(lines []lotRow) lotRow {
 
 // has reports whether r has a cell of kind.
 func (r *lotRow) has(kind cellKind) bool { return len(r.of(kind)) > 0 }
+
+// counts reports whether r has a number that may count its bonds.
+func (r *lotRow) counts() bool { return r.has(cellNumber) || r.has(cellUnclear) }
 
 // of returns the texts of r's cells of kind.
 func (r *lotRow) of(kind cellKind) []string {
@@ -239,22 +301,73 @@ func (p *cellPatterns) partCells(part string) []cell {
 	}
 	var out []cell
 	for rest := part; rest != ""; {
-		kind, at := cellPurchase, p.purchase.FindStringSubmatchIndex(rest)
-		if at == nil {
-			kind, at = cellAmount, p.amount.FindStringSubmatchIndex(rest)
-		}
-		if at == nil {
-			out = append(out, p.wordCells(rest)...)
+		cut, ok := p.cutSpaced(rest)
+		out = append(out, p.wordCells(cut.before)...)
+		if !ok {
 			break
 		}
-		start, end := at[2], at[3] // the pattern's group
-		out = append(append(out, p.wordCells(rest[:start])...), cell{kind, rest[start:end]})
-		rest = rest[end:]
+		out, rest = append(out, cut.found), cut.after
+		if at := p.next.FindStringSubmatchIndex(rest); cut.found.kind == cellAmount && at != nil && !p.nextAmount.MatchString(rest) {
+			// "4000 PLN 40": either number may be the amount.
+			out = append(out, cell{cellUnclear, rest[at[2]:at[3]]})
+			rest = rest[at[3]:]
+		}
 	}
 	if isText(out) {
 		return []cell{{cellWord, part}}
 	}
+	markMeasures(out)
 	return out
+}
+
+// markMeasures makes the numbers of cells, those of one part of a line, unclear
+// that stand beside a word that may say what they measure, such as "4000 EUR",
+// "4 tys." or "wartość 4000", unless the word counts bonds.
+func markMeasures(cells []cell) {
+	for i := range cells {
+		if cells[i].kind != cellNumber {
+			continue
+		}
+		if i > 0 && cells[i-1].kind == cellWord && !countsBonds(lastField(cells[i-1].text)) ||
+			i+1 < len(cells) && cells[i+1].kind == cellWord && !countsBonds(firstField(cells[i+1].text)) {
+			cells[i].kind = cellUnclear
+		}
+	}
+}
+
+// firstField and lastField are the first and the last word of text.
+func firstField(text string) string { return strings.Fields(text)[0] }
+func lastField(text string) string  { f := strings.Fields(text); return f[len(f)-1] }
+
+// countsBonds reports whether word beside a number leaves it a number of bonds:
+// it names them or says how they were bought.
+func countsBonds(word string) bool {
+	word = strings.ToLower(strings.TrimFunc(word, unicode.IsPunct))
+	return word == "szt" || word == "liczba" || slices.ContainsFunc([]string{"sztuk", "obligacj", "bond", exchangeWord, "zamian"},
+		func(start string) bool { return strings.HasPrefix(word, start) })
+}
+
+// spacedCut is a text cut around a cell found in it.
+type spacedCut struct {
+	before string
+	found  cell
+	after  string
+}
+
+// cutSpaced cuts text around the first cell in it that may have a space, or
+// returns false, with all of text before the cell, without one.
+func (p *cellPatterns) cutSpaced(text string) (spacedCut, bool) {
+	kind, start, end := cellWord, len(text), len(text)
+	for _, c := range []struct {
+		kind    cellKind
+		pattern *regexp.Regexp
+	}{{cellPurchase, p.purchase}, {cellAmount, p.amount}, {cellAmount, p.prefixed}, {cellAmount, p.sum}, {cellOther, p.rated}} {
+		const group = 4 // where the match starts and ends, and where its group does
+		if at := c.pattern.FindStringSubmatchIndex(text); len(at) == group && at[2] < start {
+			kind, start, end = c.kind, at[2], at[3]
+		}
+	}
+	return spacedCut{before: text[:start], found: cell{kind, text[start:end]}, after: text[end:]}, start < end
 }
 
 // isText reports whether cells are words with numbers among them at most, such
@@ -265,7 +378,7 @@ func isText(cells []cell) bool {
 		switch c.kind { //nolint:exhaustive // every other kind is no text
 		case cellWord:
 			words = true
-		case cellNumber:
+		case cellNumber, cellUnclear, cellOddDate, cellOther:
 		default:
 			return false
 		}
@@ -296,8 +409,11 @@ func isGap(r rune) bool { return unicode.IsSpace(r) && r != '\u00a0' && r != '\u
 
 // fieldCells returns the cells of a text without spaces.
 func (p *cellPatterns) fieldCells(field string) []cell {
-	if p.cents.MatchString(field) {
+	switch {
+	case p.cents.MatchString(field):
 		return []cell{{cellAmount, field}}
+	case p.rate.MatchString(field):
+		return []cell{{cellOther, field}}
 	}
 	var out []cell
 	for w := range strings.SplitSeq(field, ",") {
@@ -317,6 +433,14 @@ func (p *cellPatterns) wordCell(w string) cell {
 		return cell{cellDate, w}
 	case p.number.MatchString(w), p.grouped.MatchString(w):
 		return cell{cellNumber, digitsOf(w)}
+	case p.cents.MatchString(w):
+		return cell{cellAmount, w}
+	case p.timeOfDay.MatchString(w):
+		return cell{cellOther, w}
+	case p.oddDate.MatchString(w):
+		return cell{cellOddDate, w}
+	case p.digits.MatchString(w):
+		return cell{cellUnclear, w}
 	}
 	return cell{cellWord, w}
 }

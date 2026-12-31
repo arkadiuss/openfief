@@ -1905,8 +1905,13 @@ type Fief struct {
 	// since. Only GetFief says it; unset while nobody can say, and with agent_image
 	// unset.
 	AgentInstalled *bool `protobuf:"varint,34,opt,name=agent_installed,json=agentInstalled,proto3,oneof" json:"agent_installed,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// How many of its agent's orders may still be filled, those on their way to the
+	// broker included, and neither the owner's own sales nor those being cancelled:
+	// what a kill would stop that nothing else does. Only GetFief says it; unset
+	// when that can't be told, and once the fief is over.
+	OpenOrders    *int32 `protobuf:"varint,35,opt,name=open_orders,json=openOrders,proto3,oneof" json:"open_orders,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Fief) Reset() {
@@ -2175,6 +2180,13 @@ func (x *Fief) GetAgentInstalled() bool {
 		return *x.AgentInstalled
 	}
 	return false
+}
+
+func (x *Fief) GetOpenOrders() int32 {
+	if x != nil && x.OpenOrders != nil {
+		return *x.OpenOrders
+	}
+	return 0
 }
 
 // FiefRules bound what a fief's agent may do (D-240, D-242).
@@ -4509,7 +4521,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\n" +
 	"unfinished\x18\x03 \x01(\bR\n" +
 	"unfinished\x12\x1c\n" +
-	"\tuncertain\x18\x04 \x01(\bR\tuncertain\"\xe9\r\n" +
+	"\tuncertain\x18\x04 \x01(\bR\tuncertain\"\x9f\x0e\n" +
 	"\x04Fief\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x122\n" +
 	"\x05state\x18\x02 \x01(\x0e2\x1c.openfief.views.v1.FiefStateR\x05state\x12;\n" +
@@ -4553,8 +4565,11 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\rrules_version\x18\x1f \x01(\x05R\frulesVersion\x12\x1c\n" +
 	"\tconnected\x18  \x01(\bR\tconnected\x12F\n" +
 	"\x12exit_reserve_lacks\x18! \x01(\v2\x18.openfief.views.v1.MoneyR\x10exitReserveLacks\x12,\n" +
-	"\x0fagent_installed\x18\" \x01(\bH\x00R\x0eagentInstalled\x88\x01\x01B\x12\n" +
-	"\x10_agent_installed\"\xa8\x03\n" +
+	"\x0fagent_installed\x18\" \x01(\bH\x00R\x0eagentInstalled\x88\x01\x01\x12$\n" +
+	"\vopen_orders\x18# \x01(\x05H\x01R\n" +
+	"openOrders\x88\x01\x01B\x12\n" +
+	"\x10_agent_installedB\x0e\n" +
+	"\f_open_orders\"\xa8\x03\n" +
 	"\tFiefRules\x12?\n" +
 	"\vinstruments\x18\x01 \x03(\v2\x1d.openfief.views.v1.InstrumentR\vinstruments\x12\x17\n" +
 	"\amay_buy\x18\x02 \x01(\bR\x06mayBuy\x12\x19\n" +

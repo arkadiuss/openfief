@@ -192,7 +192,7 @@ func (f *fakeChanges) useChanges() {
 	f.serves = true
 	f.choices = &viewsv1.GetFiefChoicesResponse{
 		Theses:   []*viewsv1.FiefChoiceThesis{{Id: "thesis-one", Statement: "Synthetic Fund keeps compounding, and its fees\u200b stay low."}},
-		AgentIds: []string{"agent-forest"},
+		AgentIds: []string{"agent-forest"}, SuggestedDrawdownLimitPercent: "20",
 		Sleeves: []*viewsv1.FiefChoiceSleeve{{Id: "sleeve-offensive", Name: "Offensive", Accounts: []*viewsv1.FiefChoiceAccount{
 			{Id: accountID, Name: "Agents EUR", Connected: true, Free: []*viewsv1.Money{eur("2400.00")}},
 		}}},
@@ -200,6 +200,8 @@ func (f *fakeChanges) useChanges() {
 	for _, fief := range f.fiefs.fiefs {
 		if fief.GetId() == activeFiefID || fief.GetId() == suspendedFiefID {
 			fief.Rules, fief.RulesVersion, fief.Connected = madeUpRules(), 3, true
+			open := int32(3)
+			fief.OpenOrders = &open
 		}
 	}
 }

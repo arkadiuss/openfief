@@ -196,9 +196,9 @@ func TestManyLotsAtOnce(t *testing.T) {
 	if many := h.bondLots.booked(); len(many) != 0 {
 		t.Fatalf("a list only shown was booked: %v", many)
 	}
-	rec = h.postLots(t, manyLots, url.Values{"lots": {list}, "confirm": {"1"}, "replace": {"1"}})
+	rec = h.postLots(t, manyLots, url.Values{"lots": {list}, "confirm": {"1"}, "replaces": {enteredLot("EDO0736", "2026-07-01")}})
 	wantGoesTo(t, rec, "/accounts/"+accountID+"?added=EDO0536_2026-05-04.EDO0636_2026-06-02&changed=EDO0736_2026-07-01&had=COI1130_2026-11-02&tab=lots#lots-title")
-	want := []*ingestv1.AddBondLotsRequest{{Origin: "https://ui.example.com", SessionToken: ownerSession, AccountId: accountID, Text: list, Replace: true}}
+	want := []*ingestv1.AddBondLotsRequest{{Origin: "https://ui.example.com", SessionToken: ownerSession, AccountId: accountID, Text: list, Replace: true, Replaces: []string{enteredLot("EDO0736", "2026-07-01")}}}
 	if diff := cmp.Diff(want, h.bondLots.booked(), protocmp.Transform()); diff != "" {
 		t.Errorf("handed to the core (-want +got):\n%s", diff)
 	}
@@ -261,6 +261,7 @@ func TestPastedLots(t *testing.T) {
 	h.bondLots.locked(func() {
 		h.bondLots.leftOut = []*ingestv1.LeftOutLine{{Number: 1, Text: "Konto <b>"}}
 		h.bondLots.terms = []string{"You entered the terms of EDO0536 yourself."}
+		h.bondLots.replaces = []string{"terms EDO0536"}
 	})
 	form := url.Values{"lots": {"a pasted table"}}
 	rec := h.postLots(t, manyLots, form)
@@ -269,14 +270,14 @@ func TestPastedLots(t *testing.T) {
 	const days = "The table may show a series you bought on several days as one row with one date."
 	wantBody(t, rec, "2 lots are new. Nothing is booked yet", `worked out from the maturity date <span class="mono">2033-03-17</span>`, "the day of the order</span>", cash, days, ordered,
 		`Skipped</span><br><span class="muted">Not paid yet &lt;b&gt;</span>`, "1 other line names no bonds and was left out</summary>", "<li>Line 1: Konto &lt;b&gt;</li>",
-		"You entered the terms of EDO0536 yourself.</p><p>To keep yours,", `name="replace" value="1"`, "Add 2 lots, replace my terms</button>")
+		"You entered the terms of EDO0536 yourself.</p><p>To keep yours,", `name="replaces" value="terms EDO0536"`, "Add 2 lots, replace my terms</button>")
 
 	held.Lot.Purchase = ingestv1.BondPurchase_BOND_PURCHASE_EXCHANGE
 	h.bondLots.answers(held)
-	h.bondLots.locked(func() { h.bondLots.leftOut, h.bondLots.terms = nil, nil })
+	h.bondLots.locked(func() { h.bondLots.leftOut, h.bondLots.terms, h.bondLots.replaces = nil, nil, nil })
 	rec = h.postLots(t, manyLots, form)
 	wantBody(t, rec, days)
-	wantNoBody(t, rec, cash, ordered, `name="replace"`, "left out", "Replaces your terms")
+	wantNoBody(t, rec, cash, ordered, `name="replaces"`, "left out", "Replaces your terms")
 	h.bondLots.answers(skipped)
 	rec = h.postLots(t, manyLots, form)
 	wantBody(t, rec, "No line of the list adds a lot, so there is nothing to add.", "Change the lines")
@@ -304,26 +305,80 @@ func TestManyLotsWithAWrongLine(t *testing.T) {
 }
 
 // TestChangedLotsAreConfirmed checks that a lot entered before is changed only
-// once the owner confirms it: the list's button, which the core refuses without
-// the word that it changes a lot, and a tick on the form of one lot.
+// once the owner confirms it: the list's button carries what the table showed,
+// and the core refuses anything else, after which the table is there again.
 func TestChangedLotsAreConfirmed(t *testing.T) {
 	t.Parallel()
 	h := bondHarness(t)
+	was, is := enteredLot("EDO0536", "2026-05-03"), enteredLot("EDO0536", "2026-05-04")
 	h.bondLots.answers(changedBonds(1, "EDO0536", "9", "2026-05-04"))
-	h.bondLots.locked(func() { h.bondLots.entered = true })
-	list := url.Values{"lots": {"EDO0536 9 2026-05-04"}, "confirm": {"1"}}
+	h.bondLots.locked(func() { h.bondLots.entered, h.bondLots.replaces = true, []string{is} })
+	list := url.Values{"lots": {"EDO0536 9 2026-05-04"}, "confirm": {"1"}, "replaces": {was}}
 	rec := h.postLots(t, manyLots, list)
 	wantStatus(t, rec, http.StatusConflict)
-	wantBody(t, rec, errEntered.Error(), "Changes a lot</span>", `name="replace" value="1"`, "Change 1 lot</button>")
-	list.Set("replace", "1")
+	wantBody(t, rec, errEntered.Error(), "Changes a lot</span>", `<input type="hidden" name="replaces" value="`+is+`">`, "Change 1 lot</button>")
+	wantNoBody(t, rec, was)
+	list.Set("replaces", is)
 	wantGoesTo(t, h.postLots(t, manyLots, list), "/accounts/"+accountID+"?changed=EDO0536_2026-05-04&tab=lots#lots-title")
+}
 
+// TestAConfirmationCoversOnlyItsLot checks the tick on the form of one lot: it
+// isn't required, so that the owner may change the date instead, it counts only
+// for the lot it was shown for, and only when ticked, and another lot is asked
+// about anew.
+func TestAConfirmationCoversOnlyItsLot(t *testing.T) {
+	t.Parallel()
+	const at, unticked = "/accounts/" + accountID + "/bond-lots", `name="replace" value="1">Replace what I entered before`
+	h := bondHarness(t)
+	h.bondLots.locked(func() { h.bondLots.entered = true })
+	first, second := enteredLot("EDO0536", "2026-05-04"), enteredLot("EDO0536", "2026-05-05")
 	one := oneLot("EDO0536", "finish")
-	rec = h.postLots(t, "/accounts/"+accountID+"/bond-lots", one)
+	rec := h.postLots(t, at, one)
 	wantStatus(t, rec, http.StatusConflict)
-	wantBody(t, rec, errEntered.Error(), `name="replace" value="1" required>Replace what I entered before`, `name="quantity" value="40"`)
+	wantBody(t, rec, errEntered.Error(), `name="replaces" value="`+first+`"`, unticked, `name="quantity" value="40"`)
+
+	one["replaces"] = []string{first}
+	wantStatus(t, h.postLots(t, at, one), http.StatusConflict) // not ticked
 	one.Set("replace", "1")
-	wantGoesTo(t, h.postLots(t, "/accounts/"+accountID+"/bond-lots", one), "/accounts/"+accountID+"?changed=EDO0536_2026-05-04&tab=lots#lots-title")
+	one.Set("purchase_date", "2026-05-05")
+	rec = h.postLots(t, at, one)
+	wantStatus(t, rec, http.StatusConflict)
+	wantBody(t, rec, `name="replaces" value="`+second+`"`, unticked)
+	wantNoBody(t, rec, first)
+	one.Set("purchase_date", "2026-05-04")
+	one.Set("series", "EDO0636") // refused for another reason, so the tick stays for its lot
+	wantBody(t, h.postLots(t, at, one), `name="replaces" value="`+first+`"`, `name="replace" value="1" checked>`)
+	one.Set("series", "EDO0536")
+	wantGoesTo(t, h.postLots(t, at, one), "/accounts/"+accountID+"?changed=EDO0536_2026-05-04&tab=lots#lots-title")
+}
+
+// TestManyLotsStayOutOfTheAddress checks that the address after a longer list
+// names no lot, only how many there are, and that the page says the same of
+// them then, while an address with fewer is none of ours and says nothing.
+func TestManyLotsStayOutOfTheAddress(t *testing.T) {
+	t.Parallel()
+	h := bondHarness(t)
+	lines := make([]*ingestv1.BondLotLine, 200)
+	for i := range lines {
+		lines[i] = readBonds(int32(i+1), "EDO0536", "40", "2026-05-04")
+	}
+	lines[0] = changedBonds(1, "EDO0736", "15", "2026-07-01")
+	h.bondLots.answers(lines...)
+	wantGoesTo(t, h.postLots(t, manyLots, url.Values{"lots": {"a list"}, "confirm": {"1"}}), "/accounts/"+accountID+"?added=199&changed=1&tab=lots#lots-title")
+	h.bondLots.answers(lines[:6]...)
+	wantGoesTo(t, h.postLots(t, manyLots, url.Values{"lots": {"a list"}, "confirm": {"1"}}), "/accounts/"+accountID+"?added=5&changed=1&tab=lots#lots-title")
+
+	h.read.locked(func() { h.read.lots = []*viewsv1.Lot{syntheticLot("EDO0536", "40", "2026-05-04")} })
+	for query, says := range map[string]string{
+		"added=199&changed=1": "Added 199 lots and changed 1. They are " + valuedNow,
+		"changed=200":         "Changed 200 lots. They are " + valuedNow,
+		"had=6":               "You already have these 6 lots.</p>",
+	} {
+		wantBody(t, h.ownersPage(t, lotsTab+"&"+query), says)
+	}
+	wantNoBody(t, h.ownersPage(t, lotsTab+"&added=5"), "Added 5")
+	h.read.locked(func() { h.read.settled = "2026-06-01" })
+	wantBody(t, h.ownersPage(t, lotsTab+"&added=6"), "Added 6 lots.</p>")
 }
 
 // TestManyLotsRefusals checks that a viewer and a malformed form never reach the

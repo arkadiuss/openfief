@@ -7,6 +7,7 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -44,7 +45,7 @@ func newFiefChoices(d *connectorDeps, t *trading, agents fiefAccess) *fiefChoice
 
 // read returns the choices.
 func (c *fiefChoices) read(ctx context.Context) (views.FiefChoices, error) {
-	var out views.FiefChoices
+	out := views.FiefChoices{SuggestedDrawdownLimit: fiefs.SuggestedDrawdownLimit()}
 	theses, err := c.theses.List(ctx)
 	if err != nil {
 		return views.FiefChoices{}, err //nolint:wrapcheck // the store says what it did

@@ -101,6 +101,9 @@ message GetFiefChoicesResponse {
   // Whether a fief can get manual mode, in which the owner places the orders by
   // hand (D-291). No form offers it otherwise. Set with served_only too.
   bool serves_manual = 5;
+  // The drawdown limit that the form of a new fief starts with, in percent of the
+  // peak (D-246). The core never applies it by itself.
+  string suggested_drawdown_limit_percent = 6;
 }
 
 message FiefChoiceThesis {

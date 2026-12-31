@@ -223,20 +223,14 @@ func (d *sellData) Together() bool {
 }
 
 // Closing reports whether it can be told of any holding when its market closes.
-func (d *sellData) Closing() bool { return len(d.Unclosing()) < d.Count() }
+func (d *sellData) Closing() bool { return len(d.unclosing(true))+len(d.unclosing(false)) < d.Count() }
 
-// Unclosing are the instruments to sell of which nobody can tell when their market closes.
-func (d *sellData) Unclosing() []*viewsv1.Instrument {
-	var out []*viewsv1.Instrument
-	for i := range d.Fiefs {
-		for _, r := range d.Fiefs[i].Rows {
-			if r.GetCloseUnknown() {
-				out = append(out, r.GetInstrument())
-			}
-		}
-	}
-	return out
-}
+// Unclosing are the instruments that are sold and of which nobody can tell when their market closes, and
+// UnclosingUnpriced those that are sold only once the owner gives them a price.
+func (d *sellData) Unclosing() []*viewsv1.Instrument { return d.unclosing(true) }
+
+// UnclosingUnpriced is Unclosing's.
+func (d *sellData) UnclosingUnpriced() []*viewsv1.Instrument { return d.unclosing(false) }
 
 // Any reports whether there is anything to sell.
 func (d *sellData) Any() bool { return d.Count() > 0 }
@@ -251,6 +245,19 @@ func (d *sellData) Unpriced() bool {
 		}
 	}
 	return false
+}
+
+// unclosing returns those with a latest price, or those without one.
+func (d *sellData) unclosing(priced bool) []*viewsv1.Instrument {
+	var out []*viewsv1.Instrument
+	for i := range d.Fiefs {
+		for _, r := range d.Fiefs[i].Rows {
+			if r.GetCloseUnknown() && (r.GetLatestPrice() != nil) == priced {
+				out = append(out, r.GetInstrument())
+			}
+		}
+	}
+	return out
 }
 
 // saleRoutes maps the owner's own sale, every one the owner's alone.
@@ -548,8 +555,9 @@ type ownSales struct {
 	Sell string
 }
 
-// ownSalesOf returns what a fief's page says of the owner's own sales of it.
-func (s *server) ownSalesOf(f *viewsv1.Fief, open []*viewsv1.FiefOrder) ownSales {
+// ownSalesOf returns what a fief's page says of the owner's own sales of it. manual is whether the core
+// serves the orders the owner places by hand, without which an account needs a trading connection.
+func (s *server) ownSalesOf(f *viewsv1.Fief, manual bool, open []*viewsv1.FiefOrder) ownSales {
 	var out ownSales
 	if s.sales == nil {
 		return out
@@ -558,7 +566,7 @@ func (s *server) ownSalesOf(f *viewsv1.Fief, open []*viewsv1.FiefOrder) ownSales
 		out.Open = append(out.Open, ownSaleRow{fiefOrderRow: orderRowOf(o), Fief: f.GetId()})
 	}
 	over := f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED || f.GetState() == viewsv1.FiefState_FIEF_STATE_REVOKED
-	if over && len(f.GetHoldings()) > 0 && f.GetHandedOverAt() == nil {
+	if over && (f.GetConnected() || manual) && len(f.GetHoldings()) > 0 && f.GetHandedOverAt() == nil {
 		out.Sell = sellFiefHref(f.GetId())
 	}
 	return out

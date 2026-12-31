@@ -161,6 +161,7 @@ func newBondLots(d *connectorDeps, owners ingestapp.Owners) *ingestapp.BondLots 
 		Booked:     ledgerImporter{ledger: d.ledger},
 		Terms:      d.terms,
 		Claims:     store,
+		Entries:    store,
 		Now:        d.now,
 		Today:      d.today,
 		NewBatchID: newBatchID,

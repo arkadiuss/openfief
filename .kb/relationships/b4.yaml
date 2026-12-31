@@ -2001,3 +2001,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-178e2f788191
+  - type: implements
+    from: SYM-lotfix-ingest-app-bondlots-entrylock
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:51:30.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86b10449cdc4
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-entrylock
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:51:30.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d76f0c11fc8
+  - type: covered_by
+    from: SYM-lotfix-ingest-app-bondlots-entrylock
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:51:30.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c96e88cad64f

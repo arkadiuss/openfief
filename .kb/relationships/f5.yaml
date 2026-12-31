@@ -1910,6 +1910,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5473cde10952
+  - type: executable_for
+    from: SYM-stays-cmd-core-fiefpages-test-wantopenorders
+    to: TEST-core-fief-sales
+    created_at: 2026-12-31T15:31:04.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e16b4968adee
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-protomessage
     to: TEST-core-bond-lots

@@ -94,3 +94,61 @@ func TestTheScopesExpiryStopsNoRoutedOrder(t *testing.T) {
 	f.want(t, "tried", "routed working 0")
 	f.want(t, "waits", "routed working 0")
 }
+
+// TestATighteningTouchesNoRoutedOrder has the owner tighten every rule that would deny a fief's
+// orders, with one working at the broker, one whose first attempt the broker never got and one
+// never tried: the first stays, and the others are placed later. Only a new intent is judged by
+// the tighter rules (D-302).
+func TestATighteningTouchesNoRoutedOrder(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.ruled = true
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	f.placed(t, "works", execution.SideBuy, 2)
+	f.placingFails(t, f.routed(t, "fief-1", "tried", execution.SideBuy, 2), brokertest.LoseRequest)
+	f.routed(t, "fief-1", "waits", execution.SideBuy, 2)
+	tight := f.rules(t, func(s *fiefs.RuleSpec) {
+		s.Sides, s.MaxNotional, s.MaxIntents = []fiefs.Side{fiefs.SideSell}, zloty(t, "100"), 1
+	})
+	page, err := f.pages().Fief(t.Context(), "fief-1")
+	noErr(t, "reading the page", err)
+	wantOpenOrders(t, &page, 3)
+	noErr(t, "tightening", f.fiefs.TightenRules(t.Context(), "fief-1", seen(1, tight), ownerSessionID))
+	i, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "late", execution.SideBuy, 2))
+	noErr(t, "submitting", err)
+	if i.State != execution.StateRejected || i.Decision.PolicyVersion != execution.PolicyVersion(2) {
+		t.Errorf("a new intent is %s under %s, want the tighter rules to reject it", i.State, i.Decision.PolicyVersion)
+	}
+	f.clock.pass(2 * time.Minute)
+	noErr(t, "placing", f.gateway.PlaceOrders(t.Context()))
+	f.run(t)
+	f.wantBroker(t, 3, 3)
+	for _, id := range []string{"works", "tried", "waits"} {
+		f.want(t, id, "routed working 0")
+	}
+}
+
+// TestAFiefsPageCountsNoOrderBeingCancelled has the agent withdraw one of two orders while the
+// broker doesn't answer the cancel: that one is open still, and a kill would cancel it, but it
+// doesn't stay as it is, so the page leaves it out.
+func TestAFiefsPageCountsNoOrderBeingCancelled(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.placed(t, "stays", execution.SideBuy, 2)
+	f.placed(t, "goes", execution.SideBuy, 2)
+	f.conn.Disconnect()
+	if err := f.gateway.Cancel(t.Context(), "fief-1", "goes", execution.EventCancel); err != nil {
+		t.Logf("the cancel is asked for and not made yet: %v", err)
+	}
+	page, err := f.pages().Fief(t.Context(), "fief-1")
+	noErr(t, "reading the page", err)
+	wantOpenOrders(t, &page, 1)
+	open, err := f.pages().intents.OpenOrders(t.Context(), "fief-1")
+	noErr(t, "listing the open orders", err)
+	if len(open.Cancel) != 2 {
+		t.Errorf("a kill finds %d orders to cancel, want both", len(open.Cancel))
+	}
+}

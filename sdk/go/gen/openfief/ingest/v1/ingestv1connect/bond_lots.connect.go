@@ -28,7 +28,8 @@
 // - A lot, or a list with one, that would replace a lot entered before with
 //   another number of bonds or another cost, or series terms the
 //   owner entered with other published ones, fails with ALREADY_EXISTS while
-//   the request doesn't say the owner confirmed it, and nothing is imported.
+//   the request doesn't say the owner confirmed exactly that, and nothing is
+//   imported. A BondLotReplaces error detail names what it would replace.
 // - Deleting a lot that was never entered fails with INVALID_ARGUMENT, and
 //   nothing is imported.
 // - An account with no connector instance bound to it, or with more than

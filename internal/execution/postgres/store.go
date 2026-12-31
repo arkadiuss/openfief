@@ -634,6 +634,14 @@ func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, 
 	return out, nil
 }
 
+// ToBeCancelled reads which of the fief's orders a cancel was asked for, those that are over
+// by now included.
+func (s *Store) ToBeCancelled(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error) {
+	return listed(ctx, s, "the orders to be cancelled", `
+		SELECT i.intent_id FROM execution.intent i JOIN execution.placement p USING (intent_id) JOIN execution.cancel_request c USING (account_id, client_ref)
+		WHERE i.fief_id = $1`, pgx.RowTo[execution.IntentID], string(fief))
+}
+
 // send runs the statements of b in the transaction ctx carries.
 func (s *Store) send(ctx context.Context, b *pgx.Batch) error {
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {

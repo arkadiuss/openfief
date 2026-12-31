@@ -49,6 +49,10 @@ func TestThePagesLeadToSelling(t *testing.T) {
 	for _, id := range []string{activeFiefID, proposedFiefID, revokedFiefID} {
 		wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+id), "Sell what it holds")
 	}
+	h.changes.fiefOf(suspendedFiefID).Connected = false
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), "Sell what it holds")
+	h.changes.serves, h.changes.choices = true, &viewsv1.GetFiefChoicesResponse{ServesManual: true}
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), "Sell what it holds")
 	h.kills.stands(viewsv1.KillScopeKind_KILL_SCOPE_KIND_AGENT, "agent-river", "", true)
 	wantBody(t, h.ownersPage(t, killsPath+"/1"), `href="/fiefs/sell?id=agent-river&amp;scope=agent"`)
 	for kind, want := range map[string]string{"sale-unsold": "/fiefs/sell?order=sale-1", "fief-suspended": "/fiefs/sell?fief=sale-1", "fill-kept": ""} {
@@ -247,7 +251,7 @@ func TestASaleSaysWhenItEnds(t *testing.T) {
 	} {
 		h := salesHarness(t)
 		for i, held := range h.sales.fiefs[0].GetHoldings() {
-			held.CloseUnknown = tt.unknown[i]
+			held.CloseUnknown, held.LatestPrice = tt.unknown[i], eur("9.50")
 		}
 		rec := h.ownersPage(t, sellSuspended)
 		wantBody(t, rec, tt.before...)
@@ -255,6 +259,19 @@ func TestASaleSaysWhenItEnds(t *testing.T) {
 		h.sales.outcomes = map[string]*viewsv1.SoldFief{suspendedFiefID: {FiefId: suspendedFiefID, Outcome: viewsv1.SaleOutcome_SALE_OUTCOME_SOLD, Orders: tt.orders, OpenEnded: tt.open}}
 		wantBody(t, h.ownersPage(t, h.signSale(t)), tt.after...)
 	}
+}
+
+// TestAnUnpricedHoldingStaysOpenOnlyIfItIsSold names a holding without a latest price, whose market's close
+// nobody can tell, only where the page says that the owner may give it a price.
+func TestAnUnpricedHoldingStaysOpenOnlyIfItIsSold(t *testing.T) {
+	t.Parallel()
+	h := salesHarness(t)
+	const own = "unless you give it a lowest price of your own. If you do, what isn't sold of "
+	wantNoBody(t, h.ownersPage(t, sellSuspended), own)
+	h.sales.fiefs[0].GetHoldings()[1].CloseUnknown = true
+	rec := h.ownersPage(t, sellSuspended)
+	wantBody(t, rec, own, " stays open until you cancel it, since OpenFief can't tell when the market closes.", "What isn't sold when the market closes ends then.")
+	wantNoBody(t, rec, "data-sale-open-ended")
 }
 
 // TestTheOwnerPlacesTheOrdersOfASaleByHand offers a sale without a trading connection just where the core

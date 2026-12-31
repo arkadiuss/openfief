@@ -1847,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c59d1fb4c10d
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-testbondlotsreplacenothingenteredmeanwhile
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:26.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c046f343ba7

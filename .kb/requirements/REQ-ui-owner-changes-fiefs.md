@@ -7,16 +7,18 @@ tags:
   - decision:D-239
   - decision:D-244
   - decision:D-265
+  - decision:D-268
   - decision:D-270
+  - decision:D-302
 origin:
   kind: agent
-  ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27
-  recorded_at: '2026-12-30T17:59:38.528Z'
-semantic_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; manual mode is offered only where the core says that it serves it and the account has no trading connection; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
+  ref: Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27, and the author's approval of the sentence on the orders that stay, relayed by the coordinator session on 2026-12-31
+  recorded_at: '2026-12-31T15:19:23.461Z'
+semantic_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; beside a lower mode and tighter rules a page says how many of the agent's orders are open and stay as they are, and nothing where there is none or it can't tell; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; manual mode is offered only where the core says that it serves it and the account has no trading connection; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
 rationale: The owner decides about money on these pages, so they must know what a click does before they make it, and what became of it after.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: de38960283fad0bc83f6884dcba107e4923e3b70b0d62cce3395ee9f31e07e19
+semantic_source_hash: a5934ac47c79e4be8a39d15446c68666aa5693139d0375c6261748e5e58ee565
 semantic_inventory:
   - claim_key: CLAIM-A8799625DB222904
     claim_text: The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches
@@ -36,13 +38,22 @@ semantic_inventory:
       end: 197
     subjects:
       - ui.propose_alter_end_forms
+  - claim_key: CLAIM-1158F1E67BAD579B
+    claim_text: beside a lower mode and tighter rules a page says how many of the agent's orders are open and stay as they are, and nothing where there is none or it can't tell
+    role: normative
+    status: ontology_gap
+    span:
+      start: 199
+      end: 359
+    subjects:
+      - ui.propose_alter_end_forms
   - claim_key: CLAIM-57ECFE4CA809C420
     claim_text: every wrong field is named at once and what was typed stays
     role: descriptive
     status: missing
     span:
-      start: 199
-      end: 258
+      start: 361
+      end: 420
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-0EF537F58890D91E
@@ -50,8 +61,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 260
-      end: 344
+      start: 422
+      end: 506
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-5C39BF828D60366D
@@ -59,8 +70,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 346
-      end: 423
+      start: 508
+      end: 585
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-B885568EF7025235
@@ -68,8 +79,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 425
-      end: 461
+      start: 587
+      end: 623
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-67A85F960242FE39
@@ -77,8 +88,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 463
-      end: 511
+      start: 625
+      end: 673
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-98E4FB7D41D8318D
@@ -86,8 +97,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 513
-      end: 565
+      start: 675
+      end: 727
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-A6A4C211D0A4A5BA
@@ -95,8 +106,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 567
-      end: 674
+      start: 729
+      end: 836
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-0543C4A773223860
@@ -104,8 +115,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 676
-      end: 726
+      start: 838
+      end: 888
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-21AB2537485056D9
@@ -113,8 +124,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 728
-      end: 768
+      start: 890
+      end: 930
     subjects:
       - ui.propose_alter_end_forms
   - claim_key: CLAIM-CF89DC8F6C9C0695
@@ -122,13 +133,14 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 770
-      end: 801
+      start: 932
+      end: 963
     subjects:
       - ui.propose_alter_end_forms
 logic_claims:
   - CLAIM-A8799625DB222904
   - CLAIM-C343B1CC5989A97C
+  - CLAIM-1158F1E67BAD579B
   - CLAIM-57ECFE4CA809C420
   - CLAIM-0EF537F58890D91E
   - CLAIM-5C39BF828D60366D
@@ -142,7 +154,7 @@ logic_claims:
 id: REQ-ui-owner-changes-fiefs
 type: req
 ---
-The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; manual mode is offered only where the core says that it serves it and the account has no trading connection; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
+The owner proposes, changes, approves again, closes and revokes a fief from pages that only the owner reaches; a page says before the owner sends it what holds at once and what leads to an approval; beside a lower mode and tighter rules a page says how many of the agent's orders are open and stay as they are, and nothing where there is none or it can't tell; every wrong field is named at once and what was typed stays; a page that is out of date changes nothing and shows what holds beside what was sent; what an approval puts back into the exit-fee reserve is shown with its amount; a proposal sent twice makes one fief; a change without an answer is said to be unknown; a drawdown limit is shown beside the fall it has now; manual mode is offered only where the core says that it serves it and the account has no trading connection; revoking takes one passkey prompt and closing none; with trading off nothing offers a change; no amount is written to the log.
 
 ## Context
 
@@ -150,4 +162,4 @@ The owner decides about money on these pages, so they must know what a click doe
 
 ## Source
 
-Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27.
+Author decisions D-236, D-239, D-265 and D-270 in section 4 of docs/DESIGN.md with the screens the author approved and the coordinator session's brief on what the owner changes of a fief, 2026-12-27, and the author's approval of the sentence on the orders that stay, relayed by the coordinator session on 2026-12-31.

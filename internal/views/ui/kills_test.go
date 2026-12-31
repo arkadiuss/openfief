@@ -133,7 +133,7 @@ func TestAKillIsConfirmedOnItsPage(t *testing.T) {
 	for path, wants := range map[string][]string{
 		killForest: {
 			`Kill the agent <bdi class="mono ident">agent-forest</bdi>?`, "It reaches 2 fiefs:", "active, with 2 open orders.", "waits for your approval.",
-			"Nothing is sold.", "You confirm it with your passkey.", `data-scope="agent" data-id="agent-forest"`, ">Kill this agent</button>",
+			"A kill sells nothing.", "You confirm it with your passkey.", `data-scope="agent" data-id="agent-forest"`, ">Kill this agent</button>",
 		},
 		killPath + "?scope=sleeve&id=sleeve-offensive": {"Kill every agent of the sleeve <bdi>Offensive</bdi>?", ">Kill this sleeve&#39;s agents</button>"},
 		killPath + "?scope=everything": {
@@ -194,7 +194,7 @@ func TestASignedKillLeadsToWhatCameOfIt(t *testing.T) {
 	}
 	rec := h.ownersPage(t, to)
 	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, `You killed the agent <bdi class="mono ident">agent-forest</bdi>`, ">Done</span>", "Nothing was sold.")
+	wantBody(t, rec, `You killed the agent <bdi class="mono ident">agent-forest</bdi>`, ">Done</span>", "The kill sold nothing.")
 	wantNoBody(t, rec, "data-kill-unfinished", killButton, "Still open or not stopped")
 	wantBody(t, h.ownersPage(t, fiefsPath), "Kills that stand", `<a href="/fiefs/kills/1">A kill of the agent`)
 	wantBody(t, h.ownersPage(t, killForest), `A kill of this <a href="/fiefs/kills/1">stands already</a>`)

@@ -463,7 +463,7 @@ func saySuspended(f *SuspendedFief) saying {
 		again = " You last approved it again " + atText(f.Reapproved) + "."
 	}
 	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf(
-		"Fief %q is suspended: %s It sends no new orders and keeps what it holds; nothing is sold by itself.%s %s",
+		"Fief %q is suspended: %s It sends no new orders, and the suspension sells nothing.%s %s",
 		cut(f.Fief, maxNameInText), whySuspended(f.Why), again, afterSuspension(f.Why))}
 }
 
@@ -606,7 +606,7 @@ func sayKill(k *StandingKill) saying {
 	case k.Sleeve != "":
 		subject, of = subjectOf("sleeve", k.Sleeve), fmt.Sprintf("sleeve %q", cut(k.Sleeve, maxNameInText))
 	}
-	how := "Its fiefs are suspended and keep what they hold; nothing was sold. No agent in it is woken or can trade." +
+	how := "Its fiefs are suspended, and the kill sold nothing. No agent in it is woken or can trade." +
 		" To go on, clear the kill, then approve each fief again: clearing starts nothing by itself."
 	if !k.Finished {
 		how = "It isn't finished: OpenFief is still stopping fiefs, so an order may still trade. If this stays, cancel the open orders at the broker yourself."

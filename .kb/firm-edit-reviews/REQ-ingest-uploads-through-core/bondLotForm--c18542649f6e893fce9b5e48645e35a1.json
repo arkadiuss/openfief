@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/bondlots.go",
   "symbol": "bondLotForm",
   "verdict": "keeps",
-  "note": "The form still posts to the core, and the core still hands the lot to the one connector instance bound to the account; new is only that it refuses to replace what the owner entered until they confirm.",
+  "note": "Replaces is now the list of names the core gave instead of a bool. The form still holds only what the owner typed or ticked, for the core to check.",
   "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
-  "codeHash": "sha256:43bb63157d3e061845cea4d6022a345ee14e354a306f899cc331a6c9c9359c1d",
-  "startLine": 35,
-  "endLine": 52,
-  "recordedAt": "2026-12-31T14:07:57.578Z"
+  "codeHash": "sha256:5befd9f57c688a9df17beb6299220306106af579e6264dff008b42c73f6300a3",
+  "startLine": 36,
+  "endLine": 55,
+  "recordedAt": "2026-12-31T18:27:31.172Z"
 }

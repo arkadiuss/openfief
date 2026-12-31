@@ -98,6 +98,28 @@ func TestALatePriceHidesNoFall(t *testing.T) {
 	}
 }
 
+// TestACorrectedPriceEndsNoSuspension has a fief suspended for a price that is corrected later:
+// by the right one it never fell, and it stays suspended until the owner approves it again
+// (D-246, D-267).
+func TestACorrectedPriceEndsNoSuspension(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	watch, _ := f.watchedBy(t)
+	f.holding(t)
+	f.closeOf(t, "2026-03-03", "100")
+	f.on(t, "2026-03-04")
+	f.wantWatched(t, watch, "before the fall", false)
+	f.closeOf(t, "2026-03-04", "10")
+	f.on(t, "2026-03-05")
+	f.wantWatched(t, watch, "after the fall", true)
+	f.closeOf(t, "2026-03-04", "100")
+	f.wantPeak(t, "5000", "4999")
+	f.wantWatched(t, watch, "with the price corrected", true)
+	_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeAutotrade})
+	noErr(t, "approving it again", err)
+	f.wantWatched(t, watch, "approved again", false)
+}
+
 // TestTheWatchTellsOfAnOutageOnce has the prices of a fief's holding stop for a week while a
 // watch checks its limit: the owner is told of the days that weren't judged, once for all of
 // them and not again each day. When the fief buys more meanwhile, the old price is no measure

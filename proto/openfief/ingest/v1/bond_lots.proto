@@ -28,7 +28,8 @@
 // - A lot, or a list with one, that would replace a lot entered before with
 //   another number of bonds or another cost, or series terms the
 //   owner entered with other published ones, fails with ALREADY_EXISTS while
-//   the request doesn't say the owner confirmed it, and nothing is imported.
+//   the request doesn't say the owner confirmed exactly that, and nothing is
+//   imported. A BondLotReplaces error detail names what it would replace.
 // - Deleting a lot that was never entered fails with INVALID_ARGUMENT, and
 //   nothing is imported.
 // - An account with no connector instance bound to it, or with more than
@@ -116,6 +117,19 @@ message AddBondLotRequest {
   // published ones differ from those the owner entered before, so the owner
   // can confirm that either is replaced (D-315, D-97).
   bool keep_entered = 5;
+  // With keep_entered, what the owner confirmed is replaced: the names the
+  // BondLotReplaces detail of the refusal gave. Anything else the lot would
+  // replace is refused again.
+  repeated string replaces = 6;
+}
+
+// BondLotReplaces is the error detail of an ALREADY_EXISTS refusal: everything
+// entered before that booking the lot or the list would replace.
+message BondLotReplaces {
+  // One name for each lot, with its series, purchase date, number of bonds and
+  // cost, and for each series' terms, with the entered and the published ones.
+  // They are for the next request to send back as they are.
+  repeated string replaces = 1;
 }
 
 message AddBondLotResponse {
@@ -187,6 +201,9 @@ message ReadBondLotsResponse {
   // with other published ones, a sentence that says which. The owner has to
   // confirm it.
   repeated string replaced_terms = 3;
+  // Everything entered before that booking the list replaces, as
+  // BondLotReplaces names it, for AddBondLots once the owner confirmed it.
+  repeated string replaces = 4;
 }
 
 message AddBondLotsRequest {
@@ -196,10 +213,14 @@ message AddBondLotsRequest {
   string account_id = 3;
   // The list, as ReadBondLots takes it.
   string text = 4;
-  // Whether the owner confirmed that lots or series terms entered before are
-  // changed. Without it a list that would change one fails with
+  // Whether the owner confirmed that the lots and series terms replaces names
+  // are changed. Without it a list that would change one fails with
   // ALREADY_EXISTS.
   bool replace = 5;
+  // What the list changes, as ReadBondLots named it when the owner saw it. A
+  // list that would change anything else, also what was entered since, fails
+  // with ALREADY_EXISTS.
+  repeated string replaces = 6;
 }
 
 message AddBondLotsResponse {

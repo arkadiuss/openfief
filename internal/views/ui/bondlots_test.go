@@ -36,13 +36,31 @@ type fakeBondLots struct {
 	added   []*ingestv1.AddBondLotRequest
 	deleted []*ingestv1.DeleteBondLotRequest
 	// lines answers ReadBondLots, many are the AddBondLots requests, and
-	// entered makes the account have a lot that every one added would replace.
+	// entered makes the account have a lot of the same series and day as every
+	// one added, which that would replace unless it is confirmed (enteredLot).
 	lines   []*ingestv1.BondLotLine
 	many    []*ingestv1.AddBondLotsRequest
 	entered bool
 	// leftOut and terms go with lines.
 	leftOut []*ingestv1.LeftOutLine
 	terms   []string
+	// replaces is what ReadBondLots names as replaced.
+	replaces []string
+}
+
+// enteredLot names a lot of 40 bonds of series bought on day that the account
+// has, as the core does.
+func enteredLot(series, day string) string { return "lot " + series + " " + day + " 40" }
+
+// refuseEntered is the core's refusal of a lot that would replace name.
+func refuseEntered(name string) *connect.Error {
+	out := connect.NewError(connect.CodeAlreadyExists, errEntered)
+	detail, err := connect.NewErrorDetail(&ingestv1.BondLotReplaces{Replaces: []string{name}})
+	if err != nil {
+		return connect.NewError(connect.CodeInternal, err)
+	}
+	out.AddDetail(detail)
+	return out
 }
 
 // ReadBondLots answers the fake's lines, and for an empty text as the core does.
@@ -55,6 +73,7 @@ func (f *fakeBondLots) ReadBondLots(_ context.Context, r *connect.Request[ingest
 	}
 	got := &ingestv1.ReadBondLotsResponse{}
 	f.locked(func() { got.Lines, got.LeftOut, got.ReplacedTerms = f.lines, f.leftOut, f.terms })
+	f.locked(func() { got.Replaces = f.replaces })
 	return connect.NewResponse(got), nil
 }
 
@@ -70,7 +89,7 @@ func (f *fakeBondLots) AddBondLots(_ context.Context, r *connect.Request[ingestv
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if f.entered && !r.Msg.GetReplace() {
+	if f.entered && (!r.Msg.GetReplace() || !slices.Equal(r.Msg.GetReplaces(), f.replaces)) {
 		return nil, codeErr(connect.CodeAlreadyExists, errEntered)
 	}
 	f.many = append(f.many, r.Msg)
@@ -115,8 +134,8 @@ func (f *fakeBondLots) AddBondLot(_ context.Context, r *connect.Request[ingestv1
 	}
 	var entered bool
 	f.locked(func() { entered = f.entered })
-	if entered && r.Msg.GetKeepEntered() {
-		return nil, codeErr(connect.CodeAlreadyExists, errEntered)
+	if name := enteredLot(r.Msg.GetLot().GetSeries(), r.Msg.GetLot().GetPurchaseDate()); entered && !slices.Contains(r.Msg.GetReplaces(), name) {
+		return nil, refuseEntered(name)
 	}
 	f.locked(func() { f.added = append(f.added, r.Msg) })
 	switch {

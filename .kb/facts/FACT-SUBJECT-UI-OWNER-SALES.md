@@ -6,7 +6,7 @@ subject_key: ui.owner_sales
 origin:
   kind: agent
   ref: Author decisions D-245, D-246, D-266, D-271, D-287 and D-306 in section 4 of docs/DESIGN.md, with the author's answers on the sale page and what its signature covers as the coordinator session relayed them, and that session's brief of 2026-12-30
-  recorded_at: '2026-12-31T10:55:25.471Z'
+  recorded_at: '2026-12-31T13:45:35.500Z'
 id: FACT-SUBJECT-UI-OWNER-SALES
 type: fact
 ---

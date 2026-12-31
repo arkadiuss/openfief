@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/bondlots.go",
   "symbol": "server.addBondLot",
   "verdict": "keeps",
-  "note": "The form still posts to the core, and the core still hands the lot to the one connector instance bound to the account; new is only that it refuses to replace what the owner entered until they confirm.",
+  "note": "The lot is still sent to the core's AddBondLot and nowhere else, now always asking to keep what was entered, with the names the owner ticked.",
   "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
-  "codeHash": "sha256:9d0501c4563d3b03d7d65def3ccc3f571cf387ae227b40183d0d2932549d448a",
-  "startLine": 117,
-  "endLine": 143,
-  "recordedAt": "2026-12-31T14:08:04.440Z"
+  "codeHash": "sha256:d2a7b10fdb35a3de5e01ff5b2ac6c037de10d9ee027c0195e614527bef5436e8",
+  "startLine": 120,
+  "endLine": 149,
+  "recordedAt": "2026-12-31T18:27:36.589Z"
 }

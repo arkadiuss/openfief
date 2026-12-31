@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e492a5e9314d
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-firstfield
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:58:01.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedb53a30f2b
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-firstfield
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:58:01.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-213d69f88b66

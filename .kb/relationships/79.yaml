@@ -1987,3 +1987,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0ba16fd4588
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-bondlots-test-testtwolotsofonedayatonce
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T18:03:07.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47ba2209c203

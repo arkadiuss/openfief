@@ -225,6 +225,8 @@ type gatewayFixture struct {
 	// through is the connection a new replica uses in place of brokers, if any.
 	through executionapp.Broker
 	params  executionapp.GatewayParams
+	// ruled has a new replica judge each fief by its own rule set, not by the sources' parameters.
+	ruled bool
 }
 
 func newGatewayFixture(t *testing.T) *gatewayFixture {
@@ -264,7 +266,11 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	accounts, err := executionapp.NewStoredAccounts(fiefStore, f.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
 	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
-	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
+	reconciled := reconciledSources{ledgerSources: f.sources, fresh: fresh}
+	var sources executionapp.Sources = reconciled
+	if f.ruled {
+		sources = &reconciledRules{reconciledSources: reconciled, rules: executionapp.NewFiefRules(fiefStore)}
+	}
 	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
 		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
