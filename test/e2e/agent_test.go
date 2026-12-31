@@ -19,6 +19,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/plugins"
 	agentv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1/agentv1connect"
+	"github.com/arkadiuss/openfief/sdk/go/openfief"
 )
 
 const (
@@ -49,7 +50,11 @@ const (
 // fief on it in the built-in UI and approves it with their passkey. The core then wakes the agent, which reads its fief and
 // sends 50 orders at once, together worth more than the lease; the order gateway places those the lease has room for at the
 // simulated broker and denies the others, and what fills is booked to the fief. The owner then kills the agent with their
-// passkey: the fief is suspended, no order stays open, and the agent, which is still installed, is neither woken nor heard.
+// passkey: the fief is suspended and no order stays open.
+//
+// On a day the made-up market trades every order is filled before the kill, so the kill has none to cancel; on another day
+// none fills, and the kill cancels them. That an order in a wake that still runs is refused for the kill is
+// TestARefusedCallSaysWhy's, in cmd/core: here the wake is over by then.
 func TestAgentTradesUntilItIsKilled(t *testing.T) {
 	t.Parallel()
 	k := mustConnect(t)
@@ -68,7 +73,8 @@ func TestAgentTradesUntilItIsKilled(t *testing.T) {
 	waitFiefSays(t, k, "the approved fief to become active", `SELECT state || ' ' || suspension FROM fiefs.fief`, "active")
 	wake := waitTraded(t, k)
 	killAgent(t, k, o)
-	checkAgentIsStopped(t, k, wake)
+	checkEndedWakeTakesNoOrder(t, k, wake)
+	checkAgentStaysAsleep(t, k)
 }
 
 // leaseFief saves a thesis, proposes the fief on it and approves it.
@@ -210,14 +216,10 @@ func killAgent(t *testing.T, k *kube, o *owner) {
 		count(*) FILTER (WHERE state IN ('reserved', 'awaiting_approval')) FROM execution.intent`, "open 0, waiting 0")
 }
 
-// checkAgentIsStopped checks that the core refuses an order the agent sends with its own token in the wake it had, and
-// that for longer than the core takes between two looks no wake of its starts and no order comes.
-func checkAgentIsStopped(t *testing.T, k *kube, wake string) {
+// checkEndedWakeTakesNoOrder checks that a wake that is over takes no order, though it comes with the agent's own token.
+// It would be refused without the kill too.
+func checkEndedWakeTakesNoOrder(t *testing.T, k *kube, wake string) {
 	t.Helper()
-	seen, err := agentTraces(t.Context(), k)
-	if err != nil {
-		t.Fatal(err)
-	}
 	pod, err := k.runningPod(t.Context(), namespace, coreDeployment)
 	if err != nil {
 		t.Fatal(err)
@@ -230,8 +232,19 @@ func checkAgentIsStopped(t *testing.T, k *kube, wake string) {
 		WakeId: wake, IntentId: "after-the-kill", Instrument: &agentv1.Instrument{Isin: isin, Symbol: symbol}, Side: agentv1.Side_SIDE_BUY,
 		Quantity: "1", LimitPrice: &agentv1.Money{Amount: "1", Currency: "PLN"}, ThesisVersion: 1,
 	}))
-	if got := connectrpc.CodeOf(err); got != connectrpc.CodeFailedPrecondition {
-		t.Errorf("an order the killed agent sends: code %v (%v), want failed_precondition", got, err)
+	if why, _ := openfief.CallRefusal(err); why != agentv1.CallRefusalReason_CALL_REFUSAL_REASON_WAKE_OVER {
+		t.Errorf("an order in a wake that is over: %v (%v), want it refused as one", why, err)
+	}
+}
+
+// checkAgentStaysAsleep is a smoke check: for longer than the core takes between two looks, no wake of the killed agent
+// starts and no order comes. Nothing may have been there to wake it for. That a kill holds what would wake an agent is
+// TestDecide's, in internal/orchestration.
+func checkAgentStaysAsleep(t *testing.T, k *kube) {
+	t.Helper()
+	seen, err := agentTraces(t.Context(), k)
+	if err != nil {
+		t.Fatal(err)
 	}
 	quiet := time.Now().Add(quietFor)
 	err = waitFor(t.Context(), agentTimeout, func(ctx context.Context) (string, bool, error) {

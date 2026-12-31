@@ -414375,17 +414375,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-agent
-  - id: SYM-m1-test-e2e-agent-test-checkagentisstopped
-    title: checkAgentIsStopped
-    status: active
-    sourceFile: test/e2e/agent_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-12, D-233, D-240, D-275 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on an agent's pod in the end-to-end suite, 2026-12-31
-      recorded_at: 2026-12-31T12:40:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-e2e-agent
   - id: SYM-m1-test-e2e-agent-test-agenttraces
     title: agentTraces
     status: active
@@ -415317,3 +415306,25 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-views-fief-service
+  - id: SYM-m1-test-e2e-agent-test-checkendedwaketakesnoorder
+    title: checkEndedWakeTakesNoOrder
+    status: active
+    sourceFile: test/e2e/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-12, D-233, D-240, D-275 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on an agent's pod in the end-to-end suite, 2026-12-31
+      recorded_at: 2026-12-31T14:35:04.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-agent
+  - id: SYM-m1-test-e2e-agent-test-checkagentstaysasleep
+    title: checkAgentStaysAsleep
+    status: active
+    sourceFile: test/e2e/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-12, D-233, D-240, D-275 and D-307 in section 4 of docs/DESIGN.md, with the coordinator session's brief on an agent's pod in the end-to-end suite, 2026-12-31
+      recorded_at: 2026-12-31T14:35:04.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-agent

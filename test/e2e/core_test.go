@@ -43,7 +43,7 @@ const (
 	seedTimeout = 12 * time.Minute
 	// historyTimeout bounds the same wait at the install, with the agent's
 	// history, a year of trading days played over the database.
-	historyTimeout = 25 * time.Minute
+	historyTimeout = 8 * time.Minute
 	// valuedTimeout bounds the wait for every demo account to be valued.
 	valuedTimeout = 3 * time.Minute
 	// callTimeout bounds one HTTP call from a client pod, kubectl exec included.

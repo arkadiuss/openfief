@@ -17,4 +17,8 @@ proof_contract:
       target: default
   success_policy: all_required_first_attempt
 ---
-A Go test with the e2e build tag, run in task e2e's demo run on kind and k3d. The owner's pages are driven in Chrome with a virtual authenticator, the agent is the scripted one from the suite's registry, installed with the CLI, and what the core stored is read from its database. A false pass would be an agent that was never woken, which the wake that ended well for the activation rules out; a gateway that sent or denied everything, which one order of each kind rules out; or a kill that found nothing to stop, which the refused order with the agent's own token rules out.
+A Go test with the e2e build tag, run in task e2e's demo run on kind and k3d. The owner's pages are driven in Chrome with a virtual authenticator, the agent is the scripted one from the suite's registry, installed with the CLI, and what the core stored is read from its database. A false pass would be an agent that was never woken, which the wake that ended well for the activation rules out, or a gateway that sent or denied everything, which one order of each kind rules out.
+
+What it proves depends on the day. On a trading day of the simulated market the orders are filled and booked before the kill, so it doesn't show that a kill cancels; on another day none fills and the kill cancels them, so it doesn't show a fill. TestKillEndsEveryIntentWhereverItIs in cmd/core proves on any day that a kill cancels at the broker.
+
+After the kill it checks only that a wake that is over takes no order, which would be so without a kill, and, as a smoke check, that no wake starts for 75 seconds, when there may be nothing to wake the agent for. TestARefusedCallSaysWhy in cmd/core proves that a kill refuses an order in a wake that still runs, and TestDecide in internal/orchestration that a kill holds what would wake an agent.

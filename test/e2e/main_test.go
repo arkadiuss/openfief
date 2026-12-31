@@ -55,8 +55,9 @@ const (
 	// cnpgManifestEnv names the CloudNativePG release manifest that task e2e
 	// downloaded and checked against its pinned sha256.
 	cnpgManifestEnv = "OPENFIEF_E2E_CNPG_MANIFEST"
-	// installTimeout bounds the whole installation.
-	installTimeout = 35 * time.Minute
+	// installTimeout bounds the whole installation, historyTimeout included. The -timeout that task e2e and task
+	// e2e:ghostfolio give a run is at least ten minutes longer, for the tests after it.
+	installTimeout = 16 * time.Minute
 	// rolloutTimeout bounds the CloudNativePG operator's rollout and the
 	// client pods' start.
 	rolloutTimeout = 5 * time.Minute
