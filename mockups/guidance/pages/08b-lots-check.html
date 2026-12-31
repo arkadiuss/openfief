@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obligacje skarbowe · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Accounts</a></li><li><span aria-current="page">Obligacje skarbowe</span></li></ol></nav>
+<div class="page-head"><div><h1>Obligacje skarbowe</h1><p class="pills head-pills"><span class="pill pill-neutral">Sleeve Bonds</span><span class="pill pill-neutral">valued through <span class="mono">2026-12-28</span></span></p></div><div class="head-actions"><a class="button primary" href="#add-lot">Add bond lot</a><a class="button" href="#">Enter cash balance</a></div></div>
+
+<section class="tabs"><nav class="tab-list" aria-label="Account sections"><a href="#">Holdings</a><a href="#">Transactions</a><a href="#" aria-current=page>Lots</a><a href="#">Cash</a><a href="#">Reconciliation</a><a href="#">Account settings</a></nav>
+<div class="tab-panel">
+<p class="cap">After &ldquo;Check these lots&rdquo;, while a line needs a fix: the box stays with its lines, and nothing is booked</p>
+<section class="card" id="many">
+  <h2>Many lots at once</h2>
+  <div class="state-line state-setup" role="status"><span class="pill pill-warn">1 line needs a fix</span><div><p>3 lines are ready and 1 needs a fix. Nothing is booked yet.</p><p class="state-next">Correct line 4 in the box and check again.</p></div></div>
+  <div class="field"><label for="lm1">Lots</label><textarea id="lm1" rows="5" class="mono">EDO0127 100 2017-01-09
+EDO0328 80 2018-03-02
+COI0425 150 2021-04-19 exchange
+EDO0135 20 2035-01-10</textarea><p class="help">One lot a line: series, number of bonds, purchase date, such as <span class="mono">EDO0127 100 2017-01-09</span>. Add <span class="mono">exchange</span> at the end for bonds you got by exchanging maturing ones.</p></div>
+  <div class="actions"><button type="submit" class="primary">Check again</button></div>
+  <div class="table stack" style="margin-top: var(--space-4)"><table>
+    <thead><tr><th scope="col">Line</th><th scope="col">Series</th><th scope="col" class="num">Bonds</th><th scope="col">Bought on</th><th scope="col">Bought</th><th scope="col" class="num">Cost</th><th scope="col">Check</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>EDO0127</td><td class="num">100</td><td class="mono">2017-01-09</td><td>for cash</td><td class="num">10&nbsp;000,00&nbsp;PLN</td><td><span class="pill pill-ok">Ready</span></td></tr>
+      <tr><td class="mono">2</td><td>EDO0328</td><td class="num">80</td><td class="mono">2018-03-02</td><td>for cash</td><td class="num">8&nbsp;000,00&nbsp;PLN</td><td><span class="pill pill-ok">Ready</span></td></tr>
+      <tr><td class="mono">3</td><td>COI0425</td><td class="num">150</td><td class="mono">2021-04-19</td><td>by&nbsp;exchange</td><td class="num">14&nbsp;985,00&nbsp;PLN</td><td><span class="pill pill-ok">Ready</span></td></tr>
+      <tr class="row-new"><td class="mono">4</td><td>EDO0135</td><td class="num">20</td><td class="mono">2035-01-10</td><td>for cash</td><td class="num"></td><td><span class="pill pill-warn">Needs a fix</span><br><span class="muted">The purchase date is in the future. Enter the day you bought the bonds.</span></td></tr>
+    </tbody></table></div>
+</section>
+<p class="cap">Every line is ready: the table is the last look before booking</p>
+<section class="card">
+  <h2>Check these lots</h2>
+  <p>3 lots are new and 1 changes a lot you have. Nothing is booked yet: compare the table with your purchase history, then add them.</p>
+  <div class="table stack"><table>
+    <thead><tr><th scope="col">Line</th><th scope="col">Series</th><th scope="col" class="num">Bonds</th><th scope="col">Bought on</th><th scope="col">Bought</th><th scope="col" class="num">Cost</th><th scope="col">Check</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>EDO0127</td><td class="num">100</td><td class="mono">2017-01-09</td><td>for cash</td><td class="num">10&nbsp;000,00&nbsp;PLN</td><td><span class="pill pill-ok">Ready</span></td></tr>
+      <tr><td class="mono">2</td><td>EDO0328</td><td class="num">80</td><td class="mono">2018-03-02</td><td>for cash</td><td class="num">8&nbsp;000,00&nbsp;PLN</td><td><span class="pill pill-ok">Ready</span></td></tr>
+      <tr><td class="mono">3</td><td>COI0425</td><td class="num">150</td><td class="mono">2021-04-19</td><td>by&nbsp;exchange</td><td class="num">14&nbsp;985,00&nbsp;PLN</td><td><span class="pill pill-ok">Ready</span></td></tr>
+      <tr><td class="mono">4</td><td>COI0727</td><td class="num">150</td><td class="mono">2023-07-14</td><td>for cash</td><td class="num">15&nbsp;000,00&nbsp;PLN</td><td><span class="pill pill-warn">Changes a lot</span><br><span class="muted">You already have this series bought on this day, with 120 bonds. Adding it changes that lot to 150 bonds. Remove the line to keep 120.</span></td></tr>
+    </tbody></table></div>
+  <div class="actions"><button type="submit" class="primary">Add 3 lots and change 1</button><a href="#many">Change the lines</a></div>
+</section>
+<p class="cap">After booking: the notice above the open lots, each new row marked as on the page before</p>
+<p class="alert alert-info" role="status">Added 3 lots and changed 1. They are valued after the connector&rsquo;s next sync, in a few minutes.</p>
+<p class="cap">What a line&rsquo;s check can say</p>
+<section class="card">
+  <div class="table stack"><table>
+    <thead><tr><th scope="col">Check</th><th scope="col">When</th><th scope="col">Text</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill pill-ok">Ready</span></td><td>The lot can be booked as read.</td><td class="muted">none</td></tr>
+      <tr><td><span class="pill pill-neutral">Already entered</span></td><td>The account has this series, day and number of bonds.</td><td>Nothing changes for this lot.</td></tr>
+      <tr><td><span class="pill pill-warn">Changes a lot</span></td><td>The account has this series and day with another number of bonds.</td><td>You already have this series bought on this day, with 120 bonds. Adding it changes that lot to 150 bonds. Remove the line to keep 120.</td></tr>
+      <tr><td><span class="pill pill-warn">Needs a fix</span></td><td>The line can&rsquo;t be read.</td><td>This line can&rsquo;t be read. Write a series, a number of bonds and a purchase date, such as <span class="mono">EDO0127 100 2017-01-09</span>.</td></tr>
+      <tr><td><span class="pill pill-warn">Needs a fix</span></td><td>Two lines name the same series and day.</td><td>Line 2 has the same series and day. Bonds of one series bought on one day are one lot: write their total on one line.</td></tr>
+      <tr><td><span class="pill pill-warn">Needs a fix</span></td><td>A rule the form checks too is broken.</td><td>The form&rsquo;s own sentence for it, such as: The purchase date is in the future. Enter the day you bought the bonds.</td></tr>
+    </tbody></table></div>
+</section>
+</div></section>
+</main>
+</body>
+</html>

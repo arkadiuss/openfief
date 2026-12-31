@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up OpenFief · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>Set up OpenFief</h1>
+
+<ol class="steps" aria-label="Setup steps"><li><a href="#">Sleeves</a></li><li><a href="#" aria-current="step">Accounts</a></li><li><a href="#">First data</a></li></ol>
+<p class="lede">Create an account for each account you hold at an institution. Start with where its data comes from: that decides what you do next.</p>
+<section class="card">
+  <h2>Add an account</h2>
+  <form>
+  <fieldset class="sources">
+    <legend>Where does its data come from?</legend>
+    <label class="source"><input type="radio" name="source" checked><span class="name">Polish treasury bonds</span><span class="muted mono">treasury-bonds</span><span class="how">You enter each lot by hand: its series, how many bonds and the day you bought them. OpenFief values them.</span></label>
+    <label class="source"><input type="radio" name="source"><span class="name">XTB</span><span class="muted mono">xtb</span><span class="how">You upload statement files you export from xStation.</span></label>
+    <label class="source"><input type="radio" name="source"><span class="name">Interactive Brokers</span><span class="muted mono">ibkr-flex</span><span class="how">It syncs by itself once a day. You can also upload a Flex statement.</span></label>
+    <label class="source"><input type="radio" name="source"><span class="name">Nothing yet</span><span class="muted mono"></span><span class="how">Create the account now and connect it later. It stays empty until then.</span></label>
+  </fieldset>
+  <div class="fields">
+    <div class="field"><label for="n">Name</label><input id="n" value="Obligacje skarbowe" autocomplete="off"><p class="help">Its ID is made from the name and never changes.</p></div>
+    <div class="field"><label for="s">Sleeve</label><select id="s"><option>Bonds (defensive)</option></select></div>
+    <div class="field"><label for="w">Tax wrapper</label><select id="w"><option>None (taxable)</option></select></div>
+  </div>
+  <details class="change"><summary>Fees and other details: optional now, changeable later</summary></details>
+  <div class="actions"><button type="submit" class="primary">Create account and add its lots</button></div>
+  </form>
+</section>
+<section class="card">
+  <h2>Don&rsquo;t see your institution?</h2>
+  <p class="muted">A connector plugin brings each institution&rsquo;s data in, and the list above shows the ones installed here. Installing one is done with the command-line tool; it appears here once it runs.</p>
+  <code class="cmd">openfief plugin install &lt;name&gt;</code>
+  <p class="muted"><a href="#">See the connectors there are</a>, each with its command.</p>
+</section>
+</main>
+</body>
+</html>

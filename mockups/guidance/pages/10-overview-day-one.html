@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Overview</a>
+    <a href="#">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>Overview</h1>
+
+<section class="card ask" id="ask">
+  <h2 class="status">Nothing is valued yet: three accounts wait for their first data.</h2>
+  <div class="ask-box">
+<form class="ask-form" role="search" aria-label="Ask">
+  <label for="ask-q" class="sr-only">Ask about your portfolio</label>
+  <div class="ask-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+    <input id="ask-q" name="q" type="search" autocomplete="off" placeholder="Ask a command: what's next, how do I add bonds, show an account">
+    <kbd class="key">/</kbd>
+    <button type="submit" class="primary ask-send" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+  </div>
+</form>
+<div id="answer" class="thread"></div>
+<div class="chips chips-row" role="group" aria-label="Suggestions"><a class="chip" href="#">What&rsquo;s next?</a><a class="chip" href="#">How do I add bonds?</a><a class="chip" href="#">How do I upload a statement?</a></div>
+<p class="muted ask-mode">Answers commands from your own record. AI answers are off. <a href='#'>Turn them on in Settings</a></p>
+<details class="ask-howto"><summary>How this works</summary></details>
+</div>
+</section>
+<div class="overview-grid">
+<section class="card" style="grid-column: 1 / -1">
+  <div class="card-head"><h2>Get your data in</h2><span class="muted">0 of 3 accounts have data</span></div>
+  <ol class="journey">
+    <li class="next"><div><p class="step-title">Obligacje skarbowe <span class="muted">· treasury-bonds</span></p><p class="muted">Its lots are entered by hand, and none is entered yet.</p></div><a class="button primary" href="#">Add lots</a></li>
+    <li><div><p class="step-title">XTB IKE <span class="muted">· xtb</span></p><p class="muted">Its data comes from statement files you export at XTB. None is uploaded yet.</p></div><a class="button" href="#">Upload a statement</a></li>
+    <li><div><p class="step-title">IBKR <span class="muted">· ibkr-flex</span> <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waiting for the first sync</span></p><p class="muted">It syncs by itself; the first sync is due at <span class="mono">06:00</span>. Nothing to do.</p></div><a href="#">Sync now</a></li>
+  </ol>
+  <p class="muted">The total, the charts and the Inbox fill in as each account gets its data. <a href="#">Add another account</a></p>
+</section>
+<section class="card accounts" id="accounts" style="grid-column: 1 / -1">
+  <div class="card-head"><h2>Accounts</h2><span class="muted">by sleeve</span></div>
+  <div class="sleeve"><p class="eyebrow sleeve-head"><span>Bonds</span></p>
+    <ul class="account-rows"><li><a class="account-row" href="#"><span class="who"><span class="name">Obligacje skarbowe</span> <span class="muted">treasury-bonds</span></span><span class="pill pill-warn">No data yet</span><span class="mono amount muted">add its lots</span></a></li></ul></div>
+  <div class="sleeve"><p class="eyebrow sleeve-head"><span>Core</span></p>
+    <ul class="account-rows"><li><a class="account-row" href="#"><span class="who"><span class="name">XTB IKE</span> <span class="muted">xtb · IKE</span></span><span class="pill pill-warn">No data yet</span><span class="mono amount muted">upload a statement</span></a></li></ul></div>
+  <div class="sleeve"><p class="eyebrow sleeve-head"><span>Satellite</span></p>
+    <ul class="account-rows"><li><a class="account-row" href="#"><span class="who"><span class="name">IBKR</span> <span class="muted">ibkr</span></span><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span><span class="mono amount muted">first sync at 06:00</span></a></li></ul></div>
+</section>
+<section class="card needs">
+  <div class="card-head"><h2>Needs you</h2><a href="#">Open inbox (0)</a></div>
+  <p class="muted">Nothing yet. Checks start once an account has data.</p>
+</section>
+<section class="card activity">
+  <h2>Recent activity</h2>
+  <p class="muted">Nothing yet. Imports, syncs, coupons and corrections appear here as they happen.</p>
+</section>
+</div>
+</main>
+</body>
+</html>

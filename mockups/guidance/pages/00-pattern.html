@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The five reasons a page has nothing · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>The five reasons a page has nothing</h1>
+<p class="lede">Every place that can be empty says three things: what is missing, why, and what the person reading can do next. The reason decides how it looks, so a page that is still loading never reads like one that is broken.</p><section class="card">
+  <h2 class="eyebrow">1 · Loading</h2>
+  <p class="muted">Work is under way and ends by itself. <strong>Nobody acts.</strong></p>
+  <p class="cap">As a block: the whole card, tab or page has nothing</p>
+  <div class="state" role="status"><div><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span><p class="state-title">Prices are still loading.</p><p class="muted">eodhd has delivered prices through 14 March 2024. Until it reaches today, your holdings are valued through that day.</p><p class="state-next">Nothing to do: this clears by itself.</p></div></div>
+  <p class="cap">As a line: beside other content</p>
+  <div class="state-line" role="status"><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span><div><p>Inflation data is still loading, so this account is valued through <span class="mono">31 August 2023</span> for now.</p><p class="state-next">Nothing to do: the figures move to today by themselves.</p></div></div>
+  <p class="cap">As a pill: in a row or a page head</p>
+  <p class="pills"><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span> <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading · through 2023-08-31</span></p>
+</section><section class="card">
+  <h2 class="eyebrow">2 · Off</h2>
+  <p class="muted">A switch is off, by choice or by default. <strong>The owner can turn it on; a viewer is told so.</strong></p>
+  <p class="cap">As a block: the whole card, tab or page has nothing</p>
+  <div class="state"><div><span class="pill pill-neutral">Off</span><p class="state-title">Agents are off.</p><p class="muted">Every install starts with agents and models off. While they are off, no agent is woken and no fief becomes active.</p><div class="actions"><a class="button" href="#">Open Settings: Models</a></div></div></div>
+  <p class="cap">As a line: beside other content</p>
+  <div class="state-line"><span class="pill pill-neutral">Off</span><div><p>AI answers are off, so the box answers commands only.</p><p class="state-next"><a href="#">Turn them on in Settings</a></p></div></div><div class="state-line"><span class="pill pill-neutral">Off</span><div><p>AI answers are off, so the box answers commands only.</p><p class="state-next">Only the owner can turn them on.</p></div></div>
+  <p class="cap">As a pill: in a row or a page head</p>
+  <p class="pills"><span class="pill pill-neutral">Off</span></p>
+</section><section class="card">
+  <h2 class="eyebrow">3 · Not set up</h2>
+  <p class="muted">A step is missing before anything can show. <strong>The owner takes the next step: one button.</strong></p>
+  <p class="cap">As a block: the whole card, tab or page has nothing</p>
+  <div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-asleep.svg" alt="" width="240" height="260"></figure><div><p class="state-title">No bonds entered yet.</p><p class="muted">This account&rsquo;s lots are entered by hand: OpenFief has no connection to the bond registry.</p><div class="actions"><a class="button primary" href="#">Add your first lot</a></div></div></div>
+  <p class="cap">As a line: beside other content</p>
+  <div class="state-line state-setup"><span class="pill pill-warn">Not set up</span><div><p>No account uses this connector yet, so it has nothing to fill.</p><p class="state-next"><a href="#">Create its account</a></p></div></div>
+  <p class="cap">As a pill: in a row or a page head</p>
+  <p class="pills"><span class="pill pill-warn">Not set up</span> <span class="pill pill-warn">No data yet</span></p>
+</section><section class="card">
+  <h2 class="eyebrow">4 · Needs you</h2>
+  <p class="muted">Something stopped and won&rsquo;t recover by itself. <strong>The owner acts; it also waits in the Inbox.</strong></p>
+  <p class="cap">As a block: the whole card, tab or page has nothing</p>
+  <div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-drawbridge.svg" alt="" width="240" height="260"></figure><div><span class="pill pill-danger">Stopped</span><p class="state-title">Prices stopped arriving.</p><p class="muted">Three syncs of eodhd failed in a row since 27 December: its publisher refused the key. Your holdings stay valued through 26 December.</p><div class="actions"><a class="button primary" href="#">Retry now</a><a href="#">Open it in the Inbox</a></div></div></div>
+  <p class="cap">As a line: beside other content</p>
+  <div class="state-line state-stopped" role="alert"><span class="pill pill-danger">Stopped</span><div><p>Prices stopped arriving: three syncs of eodhd failed in a row since 27 December.</p><p class="state-next"><a href="#">Open it in the Inbox</a></p></div></div>
+  <p class="cap">As a pill: in a row or a page head</p>
+  <p class="pills"><span class="pill pill-danger">Stopped</span> <span class="pill pill-danger">Sync failing · eodhd</span></p>
+</section><section class="card">
+  <h2 class="eyebrow">5 · Empty</h2>
+  <p class="muted">There is nothing, and that is fine. <strong>Nobody acts. No pill, no mascot unless it is good news.</strong></p>
+  <p class="cap">As a block: the whole card, tab or page has nothing</p>
+  <div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-asleep.svg" alt="" width="240" height="260"></figure><div><p class="state-title">Nothing needs you.</p><p class="muted">No check has found anything new to look at.</p></div></div>
+  <p class="cap">As a line: beside other content</p>
+  <p class="muted">No cash checkpoints yet. One appears when you enter the balance your institution shows.</p>
+  <p class="cap">As a pill: in a row or a page head</p>
+  <p class="pills"><span class="muted">none</span></p>
+</section>
+</main>
+</body>
+</html>

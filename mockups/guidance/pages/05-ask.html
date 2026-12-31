@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ask box · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Overview</a>
+    <a href="#">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>The Ask box</h1>
+
+<p class="cap">Resting, for the owner, models off (the default)</p>
+<section class="card ask"><h2 class="status">Nothing is valued yet: three accounts wait for their first data.</h2>
+<div class="ask-box">
+<form class="ask-form" role="search" aria-label="Ask">
+  <label for="ask-q" class="sr-only">Ask about your portfolio</label>
+  <div class="ask-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+    <input id="ask-q" name="q" type="search" autocomplete="off" placeholder="Ask a command: what's next, how do I add bonds, show an account">
+    <kbd class="key">/</kbd>
+    <button type="submit" class="primary ask-send" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+  </div>
+</form>
+<div id="answer" class="thread"></div>
+<div class="chips chips-row" role="group" aria-label="Suggestions"><a class="chip" href="#">What&rsquo;s next?</a><a class="chip" href="#">How do I add bonds?</a><a class="chip" href="#">How do I upload a statement?</a></div>
+<p class="muted ask-mode">Answers commands from your own record. AI answers are off. <a href='#'>Turn them on in Settings</a></p>
+<details class="ask-howto"><summary>How this works</summary></details>
+</div></section>
+<p class="cap">A new command: &ldquo;What&rsquo;s next?&rdquo;, answered from the install&rsquo;s own state</p>
+<section class="card ask"><div class="thread" style="border-top: 0; padding-top: 0; margin-top: 0"><div class="conversation" style="border-top: 0; padding-top: 0"><p class="bubble"><span class="sr-only">You asked: </span>What&rsquo;s next?</p><div class="answer"><div class="answer-head"><p class=answer-title>What&rsquo;s next: 2 of 4 steps done</p><span class="muted">Answered from your data · no AI model</span></div><ol class="journey">
+  <li class="done"><div><p class="step-title">Sleeves created</p><p class="muted">Bonds, Core and Satellite</p></div></li>
+  <li class="done"><div><p class="step-title">Accounts created</p><p class="muted">Obligacje skarbowe, XTB IKE and IBKR</p></div></li>
+  <li class="next"><div><p class="step-title">Enter the lots of Obligacje skarbowe</p><p class="muted">Its bonds are entered by hand, and none is entered yet.</p></div><a class="button primary" href="#">Add lots</a></li>
+  <li><div><p class="step-title">Upload a statement for XTB IKE</p><p class="muted">Its data comes from files you export at XTB.</p></div><a class="button" href="#">Upload</a></li>
+  <li><div><p class="step-title">Optional: turn on AI answers</p><p class="muted">Off by default. Everything above works without them.</p></div><a href="#">Settings: Models</a></li>
+</ol></div></div></div></section>
+<p class="cap">A new command: &ldquo;How do I &hellip;?&rdquo;, with the steps this install still lacks</p>
+<section class="card ask"><div class="thread" style="border-top: 0; padding-top: 0; margin-top: 0"><div class="conversation" style="border-top: 0; padding-top: 0"><p class="bubble"><span class="sr-only">You asked: </span>How do I add bonds?</p><div class="answer"><div class="answer-head"><p class=answer-title>Adding treasury bonds</p><span class="muted">Answered from your data · no AI model</span></div><ol class="journey">
+  <li class="done"><div><p class="step-title">The connector is installed</p><p class="muted">treasury-bonds runs and is approved.</p></div></li>
+  <li class="next"><div><p class="step-title">Create an account for it</p><p class="muted">Pick &ldquo;Polish treasury bonds&rdquo; as where its data comes from.</p></div><a class="button primary" href="#">Create its account</a></li>
+  <li><div><p class="step-title">Add each lot</p><p class="muted">Three fields a lot: its series, how many bonds, and the day you bought them.</p></div></li>
+  <li><div><p class="step-title">Wait for the first valuation</p><p class="muted">OpenFief values each lot from the published terms and inflation. The first time takes a few minutes.</p></div></li>
+</ol><a class="open" href="#">Open the guide to treasury bonds</a></div></div></div></section>
+<p class="cap">A free question with models off, for the owner</p>
+<section class="card ask"><div class="thread" style="border-top: 0; padding-top: 0; margin-top: 0"><div class="conversation" style="border-top: 0; padding-top: 0"><p class="bubble"><span class="sr-only">You asked: </span>Should I move more into bonds this year?</p><div class="answer"><div class="answer-head"><p class=answer-title>That question needs an AI model</p><span class="muted">no AI model</span></div><div class="state-line"><span class="pill pill-neutral">Off</span><div><p>Agents and models are off on this install, which is how every install starts. While they are off, the box answers commands from your own record and sends nothing anywhere.</p><p class="state-next"><a href="#">Turn them on in Settings: Models</a></p></div></div><p class="muted">Commands still work:</p><div class="chips" role="group" aria-label="Commands you can ask instead"><a class="chip" href="#">What needs me?</a><a class="chip" href="#">Show Obligacje skarbowe</a><a class="chip" href="#">Allocation by currency</a><a class="chip" href="#">Performance this year</a></div></div></div></div></section>
+<p class="cap">The same for a viewer: no link</p>
+<section class="card ask"><div class="thread" style="border-top: 0; padding-top: 0; margin-top: 0"><div class="conversation" style="border-top: 0; padding-top: 0"><p class="bubble"><span class="sr-only">You asked: </span>Should I move more into bonds this year?</p><div class="answer"><div class="answer-head"><p class=answer-title>That question needs an AI model</p><span class="muted">no AI model</span></div><div class="state-line"><span class="pill pill-neutral">Off</span><div><p>AI answers are off on this install. The box answers commands from the record shared with you.</p><p class="state-next">Only the owner can turn them on.</p></div></div><p class="muted">Commands still work:</p><div class="chips" role="group" aria-label="Commands you can ask instead"><a class="chip" href="#">What needs me?</a><a class="chip" href="#">Show Obligacje skarbowe</a><a class="chip" href="#">Allocation by currency</a><a class="chip" href="#">Performance this year</a></div></div></div></div></section>
+<p class="cap">Models on, but no model chosen for the box</p>
+<section class="card ask"><div class="thread" style="border-top: 0; padding-top: 0; margin-top: 0"><div class="conversation" style="border-top: 0; padding-top: 0"><p class="bubble"><span class="sr-only">You asked: </span>Should I move more into bonds this year?</p><div class="answer"><div class="answer-head"><p class=answer-title>That question needs an AI model</p><span class="muted">no AI model</span></div><div class="state-line state-setup"><span class="pill pill-warn">Not set up</span><div><p>Models are on and model-openai runs, but no model is chosen for the Ask box.</p><p class="state-next"><a href="#">Choose one in Settings: Models</a></p></div></div><p class="muted">Commands still work:</p><div class="chips" role="group" aria-label="Commands you can ask instead"><a class="chip" href="#">What needs me?</a><a class="chip" href="#">Show Obligacje skarbowe</a><a class="chip" href="#">Allocation by currency</a><a class="chip" href="#">Performance this year</a></div></div></div></div></section>
+<p class="cap">The model can&rsquo;t answer</p>
+<section class="card ask"><div class="thread" style="border-top: 0; padding-top: 0; margin-top: 0"><div class="conversation" style="border-top: 0; padding-top: 0"><p class="bubble"><span class="sr-only">You asked: </span>Should I move more into bonds this year?</p><div class="answer"><div class="answer-head"><p class=answer-title>The model can&rsquo;t answer right now</p><span class="muted">no answer from llama-large</span></div><div class="state-line state-stopped"><span class="pill pill-danger">Stopped</span><div><p>llama-large on model-openai has used up today&rsquo;s token budget. It answers again from <span class="mono">00:00</span>.</p><p class="state-next"><a href="#">Change the budget in Settings: Models</a></p></div></div><p class="muted">Commands still work:</p><div class="chips" role="group" aria-label="Commands you can ask instead"><a class="chip" href="#">What needs me?</a><a class="chip" href="#">Show Obligacje skarbowe</a><a class="chip" href="#">Allocation by currency</a><a class="chip" href="#">Performance this year</a></div></div></div></div></section>
+
+</main>
+</body>
+</html>

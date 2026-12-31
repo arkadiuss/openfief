@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Overview</a>
+    <a href="#">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>Overview</h1>
+
+<section class="card ask" id="ask">
+  <h2 class="status">One account is still loading its history. Everything else is valued through 2026-12-28. Nothing needs you.</h2>
+  <div class="ask-box">
+<form class="ask-form" role="search" aria-label="Ask">
+  <label for="ask-q" class="sr-only">Ask about your portfolio</label>
+  <div class="ask-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+    <input id="ask-q" name="q" type="search" autocomplete="off" placeholder="Ask: what needs me, why is bonds loading, performance this year">
+    <kbd class="key">/</kbd>
+    <button type="submit" class="primary ask-send" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+  </div>
+</form>
+<div id="answer" class="thread"></div>
+<div class="chips chips-row" role="group" aria-label="Suggestions"><a class="chip" href="#">Why is Obligacje skarbowe loading?</a><a class="chip" href="#">Allocation by currency</a><a class="chip" href="#">Performance this year</a></div>
+<p class="muted ask-mode">Answers commands from your own record. AI answers are off. <a href='#'>Turn them on in Settings</a></p>
+<details class="ask-howto"><summary>How this works</summary></details>
+</div>
+</section>
+<div class="overview-grid">
+<section class="card hero">
+  <h2 class="eyebrow">Total on 2026-12-29 · gross · without one account</h2>
+  <a class="figure" href="#">110&nbsp;316,65 PLN</a>
+  <p class="hero-change"><span class="mono">+893,65</span> (+0,8%) this month · <a href="#">TWR +6,4% this year</a></p>
+  <dl class="values"><div><dt>Net</dt><dd>101&nbsp;744,20&nbsp;PLN</dd></div><div><dt>Liquidation</dt><dd>100&nbsp;902,75&nbsp;PLN</dd></div></dl>
+  <p class="hero-note" role="status"><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span> Leaves out <a href="#">Obligacje skarbowe</a>: its inflation data is still loading, and it is valued through <span class="mono">2023-08-31</span> so far. Nothing to do: the total takes it in by itself.</p>
+</section>
+<section class="card over-time">
+  <div class="card-head"><h2>Over time</h2><nav class="segmented" aria-label="Chart"><a href="#" aria-current="page">Value</a><a href="#">Performance</a><a href="#">Allocation</a></nav></div>
+  <div class="chart" style="color: var(--accent)"><svg viewBox="0 0 600 220" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="The portfolio's gross value over the last year"><path d="M0 170 L60 160 L120 165 L180 140 L240 150 L300 120 L360 128 L420 100 L480 92 L540 70 L600 64" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+  <p class="muted">The portfolio&rsquo;s gross value, cash included, in PLN. <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span> The line leaves out Obligacje skarbowe after <span class="mono">2023-08-31</span> while its data loads, and is redrawn by itself.</p>
+</section>
+<section class="card needs">
+  <div class="card-head"><h2>Needs you</h2><a href="#">Open inbox (0)</a></div>
+  <div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-asleep.svg" alt="" width="240" height="260"></figure><div><p class="state-title">Nothing needs you.</p><p class="muted">No check has found anything new to look at.</p></div></div>
+  <p class="muted">In progress: <a href="#">inflation data is still loading</a>. It clears by itself.</p>
+</section>
+<section class="card activity">
+  <h2>Recent activity</h2>
+  <ol class="activity-list"><li><span class="mono day">2026-12-29</span><span>treasury-bonds started loading its history · <a href="#">Obligacje skarbowe</a></span></li><li><span class="mono day">2026-12-29</span><span>IBKR synced: 2 new transactions · <a href="#">IBKR</a></span></li><li><span class="mono day">2026-12-20</span><span>Statement imported: 14 transactions · <a href="#">XTB IKE</a></span></li></ol>
+</section>
+<section class="card accounts" id="accounts" style="grid-column: 1 / -1">
+  <div class="card-head"><h2>Accounts</h2><span class="muted">by sleeve · gross with cash</span></div>
+  
+  <div class="sleeve"><p class="eyebrow sleeve-head"><span>Bonds</span><span class="mono muted">still loading</span></p>
+    <ul class="account-rows"><li><a class="account-row" href="#"><span class="who"><span class="name">Obligacje skarbowe</span> <span class="muted">treasury-bonds</span></span><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span><span class="mono amount muted">through 2023-08-31</span><span class="mono change"></span></a></li></ul></div>
+  <div class="sleeve"><p class="eyebrow sleeve-head"><span>Core</span><span class="mono">86&nbsp;412,55&nbsp;PLN</span></p>
+    <ul class="account-rows"><li><a class="account-row" href="#"><span class="who"><span class="name">XTB IKE</span> <span class="muted">xtb · IKE</span></span><span class="pill pill-ok">Statement 2026-12-20</span><span class="mono amount">86&nbsp;412,55&nbsp;PLN</span><span class="mono change">+1&nbsp;204,10</span></a></li></ul></div>
+  <div class="sleeve"><p class="eyebrow sleeve-head"><span>Satellite</span><span class="mono">23&nbsp;904,10&nbsp;PLN</span></p>
+    <ul class="account-rows"><li><a class="account-row" href="#"><span class="who"><span class="name">IBKR</span> <span class="muted">ibkr</span></span><span class="pill pill-ok">Synced 2026-12-29</span><span class="mono amount">23&nbsp;904,10&nbsp;PLN</span><span class="mono change">-310,45</span></a></li></ul></div>
+</section>
+</div>
+</main>
+</body>
+</html>

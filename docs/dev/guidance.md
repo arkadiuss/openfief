@@ -112,7 +112,20 @@ An account gets its data in one of three ways, and the pages on the way say the 
 | No connector | *Nothing brings data into this account.*, pill *Not set up* | *No connector is connected to it, so it stays empty.* | *Connect a connector*; *Enter a cash balance instead* |
 
 - **The entry action sits in the account's head**, beside *Enter cash balance*: *Add bond lot* or *Upload statement*, whichever the account takes.
-- **Lots in a row.** After a lot is added the form stays open as *Add the next lot* and keeps the purchase day; its buttons are *Add and enter another* and *Add and finish*. The notice reads *Added {series}: {n} bonds bought on {day}. It is valued after the connector's next sync, in a few minutes.* The new row carries a pill *Waiting for its first valuation* and *after the next sync* in place of its value. Later, *Many lots at once*: one lot a line (series, number of bonds, purchase day), shown as a table to confirm before anything is booked.
+- **Lots in a row.** After a lot is added the form stays open as *Add the next lot* and keeps the purchase date; its buttons are *Add and enter another* and *Add and finish*. The notice reads *Added {series}: {n} bonds bought on {day}. It is valued after the connector's next sync, in a few minutes.* The new row carries a pill *Waiting for its first valuation* and *after the next sync* in place of its value.
+- **Many lots at once** is a box under the form, with the help *One lot a line: series, number of bonds, purchase date, such as `EDO0127 100 2017-01-09`. Add `exchange` at the end for bonds you got by exchanging maturing ones.* Spaces, tabs, commas and semicolons separate the fields, and empty lines are skipped. A line can't carry a series' own terms: such a lot goes through the form. *Check these lots* books nothing. It shows a table of the lines as read (line, series, bonds, bought on, bought for cash or by exchange, cost) with a check on each:
+
+| Check | When | Text |
+|---|---|---|
+| *Ready* | The lot can be booked as read. | none |
+| *Already entered* | The account has this series, date and number of bonds. | *Nothing changes for this lot.* |
+| *Changes a lot* | The account has this series and date with another number of bonds, which the new line replaces (D-98). | *You already have this series bought on this day, with {n} bonds. Adding it changes that lot to {m} bonds. Remove the line to keep {n}.* |
+| *Needs a fix* | The line can't be read. | *This line can't be read. Write a series, a number of bonds and a purchase date, such as `EDO0127 100 2017-01-09`.* |
+| *Needs a fix* | Two lines name the same series and date. | *Line {k} has the same series and day. Bonds of one series bought on one day are one lot: write their total on one line.* |
+| *Needs a fix* | A rule the form checks too is broken. | The form's own sentence for it, without *so the lot wasn't added*. |
+
+- **While a line needs a fix**, the box stays with its lines above the table and nothing is booked: *{a} lines are ready and {b} need a fix. Nothing is booked yet.*, next step *Correct line {k} in the box and check again.*, button *Check again*.
+- **Once every line is ready**, the table is the last look: *{a} lots are new and {b} change a lot you have. Nothing is booked yet: compare the table with your purchase history, then add them.* The button counts what it does, *Add {a} lots* or *Add {a} lots and change {b}*, beside a link *Change the lines* that brings the box back. All of them are booked, or none: when booking fails, the table stays and says why. Afterwards the notice reads *Added {a} lots and changed {b}. They are valued after the connector's next sync, in a few minutes.* and each new row is marked as after one lot.
 - **The Overview on day one**, with accounts and no data: the status sentence is *Nothing is valued yet: {n} accounts wait for their first data.* and a card *Get your data in* takes the place of the total and the charts: *{m} of {n} accounts have data*, then each account with its next step from the table above, then *The total, the charts and the Inbox fill in as each account gets its data.* *Needs you* reads *Nothing yet. Checks start once an account has data.*
 
 ## Pages that are off
@@ -140,4 +153,5 @@ A page can only say what it knows. The read API ([Read API](../concepts/read-api
 - For each account: how its data arrives (D-316) and whether anything has arrived.
 - For the Fiefs view: whether agents are on.
 - For the Inbox: which items are in progress, so they are listed and not counted.
+- For many lots at once: a check of a list of lots that books nothing and answers for each lot whether it is ready, already entered, changes a lot, or is refused and why; and a booking of the list that takes all of it or none.
 

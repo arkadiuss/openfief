@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plugins · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#" aria-current="page">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>Plugins</h1>
+
+<nav class="segmented" aria-label="Settings"><a href="#">General</a><a href="#">Models</a><a href="#">Theses</a><a href="#">Access</a><a href="#">Audit log</a><a href="#">Sleeves</a><a href="#" aria-current="page">Plugins</a></nav>
+<section class="card">
+  <h2>Installed plugins</h2>
+  <p class="muted">Each plugin instance, what it brings and how it is doing. Plugins are installed, approved and removed with the <code>openfief</code> command-line tool, never here.</p>
+  <div class="table stack"><table>
+    <thead><tr><th scope="col">Instance</th><th scope="col">What it brings</th><th scope="col">Trust</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+    <tr><td>treasury-bonds</td><td>Bond lots you enter by hand, valued from bond terms and inflation readings<br><span class='muted'>Feeds: <a href='#'>Obligacje skarbowe</a></span></td><td><span class="pill pill-ok">Verified</span><br><span class="muted">signed by the OpenFief release</span></td><td><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading history</span><br><span class='muted'>Inflation readings delivered through <span class='mono'>2023-08-31</span>. Loading since <span class='mono'>13:52</span>; it ends by itself.</span></td></tr>
+    <tr><td>xtb</td><td>Statement files you upload<br><span class='muted'>Feeds: <a href='#'>XTB IKE</a></span></td><td><span class="pill pill-ok">Verified</span><br><span class="muted">signed by the OpenFief release</span></td><td><span class='pill pill-ok'>Up to date</span><br><span class='muted'>Last statement <span class='mono'>2026-12-20</span>. It reads files only, so it never syncs by itself.</span></td></tr>
+    <tr><td>ibkr-flex</td><td>Syncs by itself, and statement files you upload<br><span class='muted'>Feeds: nothing yet</span></td><td><span class="pill pill-ok">Verified</span><br><span class="muted">signed by the OpenFief release</span></td><td><span class='pill pill-warn'>Not set up</span><br><span class='muted'>No account uses it yet, so it has nothing to fill.</span><br><a href='#'>Create its account</a></td></tr>
+    <tr><td>eodhd</td><td>Prices and index levels for the instruments you hold</td><td><span class="pill pill-ok">Verified</span><br><span class="muted">signed by the OpenFief release</span></td><td><span class='pill pill-danger'>Stopped</span><br><span class='muted'>Three syncs failed in a row since <span class='mono'>2026-12-27</span>: its publisher refused the key. Next try <span class='mono'>14:05</span>.</span><br><a href='#'>Open it in the Inbox</a></td></tr>
+    <tr><td>nbp-fx</td><td>Exchange rates</td><td><span class="pill pill-ok">Verified</span><br><span class="muted">signed by the OpenFief release</span></td><td><span class='pill pill-ok'>Up to date</span><br><span class='muted'>Synced <span class='mono'>2026-12-29 12:20</span>. Next sync <span class='mono'>2026-12-30 12:20</span>.</span></td></tr>
+    <tr><td>model-openai</td><td>AI models, for the Ask box and the maintainer</td><td><span class="pill pill-ok">Verified</span><br><span class="muted">signed by the OpenFief release</span></td><td><span class='pill pill-neutral'>Off</span><br><span class='muted'>Agents and models are off, so nothing calls it.</span><br><a href='#'>Open Settings: Models</a></td></tr>
+    <tr><td>ghostfolio</td><td>A view: shows your portfolio in Ghostfolio</td><td><span class="pill pill-warn">Unreviewed</span><br><span class="muted">signed by a key you added</span></td><td><span class="pill pill-warn">Waits for your approval</span><br><span class="muted">It runs once what it asks for is approved. See what that is and approve it:</span><code class="cmd">openfief plugin upgrade ghostfolio registry.example.org/ghostfolio@sha256:…</code></td></tr>
+    </tbody></table></div>
+  <p class="muted">Looking for another institution? The <a href="#">plugin catalog</a> lists the connectors there are, each with its install command.</p>
+</section>
+</main>
+</body>
+</html>

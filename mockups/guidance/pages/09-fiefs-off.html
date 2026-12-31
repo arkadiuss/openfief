@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiefs · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>Fiefs</h1>
+
+<nav class="segmented" aria-label="Accounts views"><a href="#">Accounts</a><a href="#" aria-current="page">Fiefs</a></nav>
+<section class="card"><div class="state"><div>
+  <span class="pill pill-neutral">Off</span>
+  <p class="state-title">Agents are off.</p>
+  <p class="muted">A fief is capital you lease to one AI agent for one thesis, under hard limits you set, and you can revoke it. Every install starts with agents off. This release can’t turn them on yet: agent trading is still being built.</p>
+  <div class="actions"><a class="button" href="#">How agents will trade</a><a href="#">Open Settings: Models</a></div>
+</div></div></section>
+<p class="cap">With agents on and no fief yet</p>
+<section class="card"><div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-asleep.svg" alt="" width="240" height="260"></figure><div>
+  <p class="state-title">No fiefs yet.</p>
+  <p class="muted">A fief starts as a proposal for one thesis and gets a lease only when you approve it with your passkey. This release has no page that proposes one yet; the demo shows a fief at work.</p>
+  <div class="actions"><a class="button" href="#">How agents trade</a><a href="#">Open the demo</a></div>
+</div></div></section>
+</main>
+</body>
+</html>

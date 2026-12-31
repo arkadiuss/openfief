@@ -1,0 +1,89 @@
+/* Proposed additions to the built-in UI's style.css: the kinds and sizes of a state
+   ("nothing here, because …"), the steps of a journey, and the choice of a data source.
+   Semantic tokens only. */
+
+/* A state as a line: a pill with the kind's word, the reason, and the next step. */
+.state-line {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4);
+  background: var(--sunken); border-left: 3px solid var(--border-strong); border-radius: var(--radius);
+}
+.state-line > .pill { flex: none; margin-top: 2px; }
+.state-line > div { min-width: 0; }
+.state-line p { margin: 0; max-width: none; }
+.state-line p + p { margin-top: var(--space-1); }
+.state-line.state-setup { background: var(--warn-soft); color: var(--warn-text); border-left-color: var(--highlight); }
+.state-line.state-stopped { background: var(--danger-soft); color: var(--danger-text); border-left-color: var(--danger); }
+.state-line.state-setup a, .state-line.state-stopped a { color: inherit; }
+.state-line .actions { margin-top: var(--space-2); }
+.state-next { color: var(--text); }
+.state-line.state-setup .state-next, .state-line.state-stopped .state-next { color: inherit; }
+.state-next a { font-weight: 600; }
+.state .actions { margin-top: var(--space-3); }
+.state .pill { margin-bottom: var(--space-2); }
+
+/* The dots of work in progress, inside a pill. */
+.pill .dots { margin-right: 2px; }
+.pill .dots i { width: 4px; height: 4px; background: currentColor; }
+
+/* The steps of a journey: done, next, later. */
+.journey { list-style: none; margin: 0 0 var(--space-3); padding: 0; counter-reset: journey; }
+.journey li {
+  counter-increment: journey; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3); align-items: start;
+  padding: var(--space-3) 0; border-top: 1px solid var(--border);
+}
+.journey li:first-child { border-top: 0; padding-top: 0; }
+.journey li::before {
+  content: counter(journey); display: inline-flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--border-strong); border-radius: var(--radius-pill);
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted);
+}
+.journey li.done::before { content: "\2713"; background: var(--ok-soft); color: var(--ok-text); border-color: transparent; }
+.journey li.next::before { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.journey p { margin: 0; }
+.journey .step-title { font-weight: 600; }
+.journey li.done .step-title { font-weight: 400; }
+.journey .button { white-space: nowrap; }
+@media (max-width: 640px) {
+  .journey li { grid-template-columns: 1.75rem minmax(0, 1fr); }
+  .journey li > .button, .journey li > a { grid-column: 2; justify-self: start; }
+}
+
+/* Where an account's data comes from: one choice per installed connector. */
+.sources { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; border: 0; min-width: 0; }
+.sources legend { font-weight: 600; margin-bottom: var(--space-2); padding: 0; }
+.source {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--space-3); align-items: center;
+  padding: var(--space-3) var(--space-4); border: 1.5px solid var(--border-strong); border-radius: var(--radius); cursor: pointer;
+}
+.source:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.source input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; accent-color: var(--accent); }
+.source .name { font-weight: 600; }
+.source .how { grid-column: 2 / -1; color: var(--muted); font-size: 0.92rem; }
+
+/* A command to copy, on a line of its own. */
+.cmd {
+  display: block; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); overflow-x: auto; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 0.88rem; background: var(--sunken); border-radius: var(--radius-input);
+}
+
+/* A plugin's own words, framed so they never pass for OpenFief's. */
+.plugin-words { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); background: var(--sunken); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.plugin-words .label { display: block; margin-bottom: var(--space-1); color: var(--label); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
+.plugin-words p { margin: 0; }
+
+/* The row a form has just added. */
+tr.row-new > td:first-child { box-shadow: inset 3px 0 0 var(--highlight); }
+@media (max-width: 719px) {
+  .js .table.stack tr.row-new > td:first-child { box-shadow: none; }
+  .js .table.stack tr.row-new { border-left: 3px solid var(--highlight); }
+}
+
+/* The quiet line under the Ask field that says what answers. */
+.ask-mode { margin: 0 0 var(--space-2); }
+
+/* Captions of the design board, not part of the product. */
+.cap { margin: var(--space-6) 0 var(--space-2); font-family: var(--font-mono); font-size: 0.78rem; color: var(--label); text-transform: uppercase; letter-spacing: 0.06em; }
+.cap:first-child { margin-top: 0; }
+.board-note { color: var(--muted); font-size: 0.92rem; }

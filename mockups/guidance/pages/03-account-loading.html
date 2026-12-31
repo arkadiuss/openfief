@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obligacje skarbowe · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Accounts</a></li><li><span aria-current="page">Obligacje skarbowe</span></li></ol></nav>
+<div class="page-head"><div><h1>Obligacje skarbowe</h1><p class="pills head-pills"><span class="pill pill-neutral">Sleeve Bonds</span><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading · valued through 2023-08-31</span></p></div><div class="head-actions"><a class="button primary" href="#">Add bond lot</a><a class="button" href="#">Enter cash balance</a></div></div>
+
+<div class="state-line" role="status"><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span><div><p>Inflation data is still loading, so this account is valued through <span class="mono">31 August 2023</span> for now.</p><p class="state-next">Nothing to do: the figures move to today by themselves. <a href="#">What is happening</a></p></div></div>
+<section class="figures" aria-label="Value on 2023-08-31">
+  <div class="card figure-card"><p class="label">Gross, with cash</p><p class="figure-value mono">41&nbsp;870,00&nbsp;PLN</p><p class="muted note">on <span class="mono">2023-08-31</span>, not today</p></div>
+  <div class="card figure-card"><p class="label">Net</p><p class="figure-value mono">40&nbsp;214,70&nbsp;PLN</p><p class="muted note">on <span class="mono">2023-08-31</span>, not today</p></div>
+  <div class="card figure-card"><p class="label">Liquidation</p><p class="figure-value mono">39&nbsp;902,30&nbsp;PLN</p><p class="muted note">on <span class="mono">2023-08-31</span>, not today</p></div>
+  <div class="card figure-card"><p class="label">TWR since 2016-12-01</p><p class="figure-value mono">+38,2%</p><p class="muted note">through <span class="mono">2023-08-31</span> so far</p></div>
+</section>
+<section class="tabs"><nav class="tab-list" aria-label="Account sections"><a href="#" aria-current=page>Holdings</a><a href="#">Transactions</a><a href="#">Lots</a><a href="#">Cash</a><a href="#">Reconciliation</a><a href="#">Account settings</a></nav>
+<div class="tab-panel"><section class="card">
+  <h2>Holdings on 2023-08-31</h2>
+  <p class="muted">The latest day this account is valued for while its data loads.</p>
+  <div class="table stack"><table>
+    <thead><tr><th scope="col">Instrument</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Value</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Net</th><th scope="col" class="num">Liquidation</th><th scope="col">Basis</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">EDO1226</a></td><td class="num">200</td><td class="num">29&nbsp;412,00&nbsp;PLN</td><td class="num">29&nbsp;412,00&nbsp;PLN</td><td class="num">27&nbsp;623,70&nbsp;PLN</td><td class="num">27&nbsp;311,30&nbsp;PLN</td><td>bond rules</td></tr>
+      <tr><td><a href="#">COI0727</a></td><td class="num">120</td><td class="num">12&nbsp;458,00&nbsp;PLN</td><td class="num">12&nbsp;458,00&nbsp;PLN</td><td class="num">12&nbsp;591,00&nbsp;PLN</td><td class="num">12&nbsp;591,00&nbsp;PLN</td><td>bond rules</td></tr>
+    </tbody></table></div>
+</section></div></section>
+</main>
+</body>
+</html>

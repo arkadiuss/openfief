@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obligacje skarbowe · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Accounts</a></li><li><span aria-current="page">Obligacje skarbowe</span></li></ol></nav>
+<div class="page-head"><div><h1>Obligacje skarbowe</h1><p class="pills head-pills"><span class="pill pill-neutral">Sleeve Bonds</span><span class="pill pill-warn">No data yet</span></p></div><div class="head-actions"><a class="button primary" href="#">Add bond lot</a><a class="button" href="#">Enter cash balance</a></div></div>
+
+<section class="tabs"><nav class="tab-list" aria-label="Account sections"><a href="#" aria-current=page>Holdings</a><a href="#">Transactions</a><a href="#">Lots</a><a href="#">Cash</a><a href="#">Reconciliation</a><a href="#">Account settings</a></nav>
+<div class="tab-panel"><section class="card"><div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-asleep.svg" alt="" width="240" height="260"></figure><div>
+  <p class="state-title">No bonds entered yet.</p>
+  <p class="muted">This account&rsquo;s lots are entered by hand: OpenFief has no connection to the bond registry. Each lot takes three fields, and you can enter them in any order.</p>
+  <div class="plugin-words"><span class="label">From the treasury-bonds plugin</span><p>You find your lots in the bond registry&rsquo;s purchase history: the series, the number of bonds and the purchase date of each.</p></div>
+  <div class="actions"><a class="button primary" href="#">Add your first lot</a></div>
+</div></div></section></div></section>
+<p class="cap">The same tab on an account fed by statement files</p>
+<section class="card"><div class="state"><figure class="kasztan"><img src="/static/design/mascot/kasztan-asleep.svg" alt="" width="240" height="260"></figure><div>
+  <p class="state-title">No statement uploaded yet.</p>
+  <p class="muted">This account&rsquo;s data comes from files you export at your broker. The first one seeds the account; later ones add what came after.</p>
+  <div class="plugin-words"><span class="label">From the xtb plugin</span><p>Export the account&rsquo;s history from xStation as a spreadsheet file, with cash operations and closed positions.</p></div>
+  <div class="actions"><a class="button primary" href="#">Upload a statement</a><a href="#">How to import an XTB account</a></div>
+</div></div></section>
+<p class="cap">On an account a connector syncs by itself, before its first sync</p>
+<section class="card"><div class="state" role="status"><div><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waiting for the first sync</span>
+  <p class="state-title">Nothing has arrived yet.</p>
+  <p class="muted">ibkr-flex fills this account by itself. Its first sync is due at <span class="mono">06:00</span>.</p>
+  <p class="state-next">Nothing to do, or start it now.</p>
+  <div class="actions"><button type="submit">Sync now</button></div>
+</div></div></section>
+<p class="cap">On an account with no connector</p>
+<section class="card"><div class="state"><div><span class="pill pill-warn">Not set up</span>
+  <p class="state-title">Nothing brings data into this account.</p>
+  <p class="muted">No connector is connected to it, so it stays empty.</p>
+  <div class="actions"><a class="button primary" href="#">Connect a connector</a><a href="#">Enter a cash balance instead</a></div>
+</div></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inbox · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#">Accounts</a>
+    <a href="#" aria-current="page">Inbox&nbsp;<span class="pill pill-gold">1<span class="sr-only"> open</span></span></a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<h1>Inbox</h1>
+
+<p class="lede">Everything that needs you, in one place, whatever check raised it. Act here, or open the account it is about.</p>
+<nav class="segmented" aria-label="Inbox views"><a href="#" aria-current="page">Open <span class="count">1</span></a><a href="#">Acknowledged <span class="count">0</span></a><a href="#">Done <span class="count">4</span></a></nav>
+<div class="inbox-layout"><div>
+<section class="card inbox-group">
+  <h2 class="eyebrow">Syncs · 1</h2>
+  <ul class="items"><li class="item">
+    <div class="item-head"><div>
+      <p class="item-title">Prices stopped arriving</p>
+      <p class="muted">Three syncs of eodhd failed in a row since 2026-12-27: its publisher refused the key. Your holdings stay valued through 2026-12-26. · <a href="#">XTB IKE</a> · <a href="#">IBKR</a></p>
+    </div><span class="pill pill-danger">Stopped</span></div>
+    <details class="change timeline"><summary><span>What happened: 3 failed attempts in a row since <span class="mono">2026-12-27 06:00</span></span></summary></details>
+    <div class="actions"><button type="submit" class="primary">Retry now</button><a href="#">Open the plugin</a></div>
+  </li></ul>
+</section>
+<section class="card inbox-group">
+  <h2 class="eyebrow">In progress · 1</h2>
+  <p class="muted">Work that is under way and ends by itself. It is not counted beside Inbox, and there is nothing to do.</p>
+  <ul class="items"><li class="item">
+    <div class="item-head"><div>
+      <p class="item-title">Inflation data is still loading</p>
+      <p class="muted">treasury-bonds has delivered inflation readings through 31 August 2023. Until it reaches today, Obligacje skarbowe is valued through that day. · <a href="#">Obligacje skarbowe</a></p>
+      <p class="state-next">Nothing to do: this clears by itself, usually within minutes.</p>
+    </div><span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Loading</span></div>
+    <details class="change timeline"><summary><span>What is happening: loading since <span class="mono">2026-12-29 13:52</span>, last delivery <span class="mono">13:58</span></span></summary></details>
+  </li></ul>
+</section>
+</div>
+<aside class="card ask-about"><h2>Ask about these</h2><div class="chips" role="group" aria-label="Ask suggestions"><a class="chip" href="#">Why is eodhd failing?</a><a class="chip" href="#">Why is Obligacje skarbowe loading?</a><a class="chip" href="#">What needs me?</a></div><p class="muted">The overview&rsquo;s Ask box answers from the same items, with no AI model.</p></aside>
+</div>
+</main>
+</body>
+</html>
