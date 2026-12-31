@@ -1861,3 +1861,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-364592544dfb
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotkey
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:46:11.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e66bb789b27
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotkey
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:46:11.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7636ab3c0292
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotsadded-take
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:47:24.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a542cc1ae383
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotsadded-take
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:47:24.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f418bf3089b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getlot
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:56:38.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56c97d385137
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getlot
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:56:38.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3238ef123368

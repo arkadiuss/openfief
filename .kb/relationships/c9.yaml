@@ -1994,3 +1994,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4523905cd3d6
+  - type: specified_by
+    from: REQ-ui-bond-lot-list
+    to: SCEN-ui-bond-lot-list
+    created_at: 2026-12-31T10:52:33.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11392f553a29
+  - type: constrains
+    from: REQ-ui-bond-lot-list
+    to: FACT-SUBJECT-UI-BOND-LOT-LIST
+    created_at: 2026-12-31T10:52:34.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd157245bddc
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-datedlot
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:38:41.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73c451cf2b13
+  - type: implements
+    from: SYM-m1-ingest-lotlines-datedlot
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:38:41.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa91daf0d391
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotsadded-valuing
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:47:02.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98721fdbb22b
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotsadded-valuing
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:47:02.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c928c5131ed1

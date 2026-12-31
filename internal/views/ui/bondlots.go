@@ -21,6 +21,13 @@ const (
 	purchaseExchange = "exchange"
 )
 
+// What follows a lot added with the form (D-315): the form again, for the next
+// lot, or the open lots.
+const (
+	thenAnother = "another"
+	thenFinish  = "finish"
+)
+
 // bondLotForm is the "Add bond lot" form of a bond account's page: D-9's
 // series, quantity and purchase date, how the bonds were bought (D-100),
 // and any of the series' terms the owner typed; the connector fills in
@@ -33,11 +40,24 @@ type bondLotForm struct {
 	FirstRate    string
 	Margin       string
 	Fee          string
+	// Next says the owner just added a lot and goes on with another.
+	Next bool
+	// Finish says the owner adds this one and is done.
+	Finish bool
+	// Replaces says the account has another lot of the series and day, which the
+	// form asks the owner to confirm, and Replace that they did.
+	Replaces, Replace bool
+	// Error is why the core didn't take the lot.
+	Error string
 }
 
 // Exchange reports whether the form says the bonds were bought by
 // exchange, so the page keeps that choice when it shows the form again.
 func (f *bondLotForm) Exchange() bool { return f.Purchase == purchaseExchange }
+
+// OwnTerms reports whether the owner typed any of the series' terms, which the
+// page then shows.
+func (f *bondLotForm) OwnTerms() bool { return f.FirstRate+f.Margin+f.Fee != "" }
 
 // parseBondLotForm reads the posted form, each field exactly once and
 // trimmed, the series in upper case; the core checks every rule (D-49).
@@ -49,7 +69,12 @@ func parseBondLotForm(r *http.Request) (*bondLotForm, bool) {
 	if !ok || (v[3] != purchaseCash && v[3] != purchaseExchange) {
 		return nil, false
 	}
+	finish, one := postedOnce(r, "then")
+	if one && finish[0] != thenAnother && finish[0] != thenFinish {
+		return nil, false
+	}
 	return &bondLotForm{
+		Finish: one && finish[0] == thenFinish, Replace: r.PostForm.Get("replace") == "1",
 		Series: strings.ToUpper(v[0]), Quantity: v[1], PurchaseDate: v[2], Purchase: v[3], FirstRate: v[4], Margin: v[5], Fee: v[6],
 	}, true
 }
@@ -96,25 +121,37 @@ func (s *server) addBondLot(w http.ResponseWriter, r *http.Request, sess session
 		s.errorPage(w, r, http.StatusBadRequest, "The bond lot form is malformed.")
 		return
 	}
-	_, err := s.bondLots.AddBondLot(r.Context(), connect.NewRequest(&ingestv1.AddBondLotRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Lot: f.message(),
+	got, err := s.bondLots.AddBondLot(r.Context(), connect.NewRequest(&ingestv1.AddBondLotRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, AccountId: id, Lot: f.message(), KeepEntered: !f.Replace,
 	}))
 	if err == nil {
-		http.Redirect(w, r, "/accounts/"+url.PathEscape(id)+"?tab=lots#lots-title", http.StatusSeeOther)
+		http.Redirect(w, r, lotsAddedHref(id, map[string][]string{enteredAs(got.Msg): {lotKey(f.Series, f.PurchaseDate)}}, !f.Finish), http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
 		return
 	}
 	code := connect.CodeOf(err)
 	if code == connect.CodeUnavailable {
-		s.renderAccount(w, r, sess, http.StatusServiceUnavailable, accountForm{
-			Tab: tabLots, Lot: f, Error: "The bond lot was not added: its connector can't be reached now. Try again in a moment.",
-		})
+		f.Error = "The bond lot was not added: its connector can't be reached now. Try again in a moment."
+		s.renderAccount(w, r, sess, http.StatusServiceUnavailable, accountForm{Tab: tabLots, Lot: f})
 		return
 	}
 	if status, refused := refusalStatus(code); refused {
-		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Lot: f, Error: connectMessage(err)})
+		f.Error, f.Replaces = connectMessage(err), f.Replace || code == connect.CodeAlreadyExists
+		s.renderAccount(w, r, sess, status, accountForm{Tab: tabLots, Lot: f})
 		return
 	}
 	s.coreFailed(w, r, "AddBondLot", err)
+}
+
+// enteredAs is the query parameter that says what became of a lot: it is new,
+// it changed one entered before, or the account had it already.
+func enteredAs(b *ingestv1.AddBondLotResponse) string {
+	switch {
+	case b.GetNew() > 0:
+		return addedParam
+	case b.GetNewVersions() > 0:
+		return changedParam
+	}
+	return hadParam
 }
 
 // deleteBondLot hands the lot a delete button names, by its series and

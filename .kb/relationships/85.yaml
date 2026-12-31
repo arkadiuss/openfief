@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-090fc3a0bf41
+  - type: executable_for
+    from: SYM-m1-views-ui-bondlots-test-fakebondlots-booked
+    to: TEST-ui-bond-lots
+    created_at: 2026-12-31T12:02:42.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc3637a5044c

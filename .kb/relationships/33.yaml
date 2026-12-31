@@ -1756,3 +1756,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa0127064fa7
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-readbonds
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:44:44.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cbcf2d2af1b
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-accountdata-sayadded
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:48:18.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fe0d29d645c
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-accountdata-sayadded
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:48:18.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f7a3a46603d

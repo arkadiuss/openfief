@@ -1840,3 +1840,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8910e0c267b
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-lotrow-has
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:42:42.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41e37511b841
+  - type: implements
+    from: SYM-m1-ingest-lotrows-lotrow-has
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:42:42.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-696f3b26f133
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-isgap
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:43:46.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7778642def68
+  - type: implements
+    from: SYM-m1-ingest-lotrows-isgap
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:43:46.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb74e1f7a4fc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-protoreflect
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:54:12.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f948437423a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-protoreflect
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:54:12.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-165638bec968

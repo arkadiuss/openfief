@@ -1581,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61907a120956
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-checklines
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:35:49.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0256a7033e72
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-ready
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:49:00.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf63166fa2c7
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-ready
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:49:00.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b3d90065da1

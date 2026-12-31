@@ -2050,3 +2050,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c95f4057fc5
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-readlist-lots
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:34:56.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99b79de8314
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-readlist-lots
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:34:56.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df204fbd7ceb

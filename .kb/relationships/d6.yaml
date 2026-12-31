@@ -2267,3 +2267,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b59cc96d82e3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-reset
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:53:40.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85cb525557f5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-reset
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:53:40.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e123976167b

@@ -1714,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec43bfe233f1
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-replacedterms
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:39:34.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36137edb3cbc
+  - type: implements
+    from: SYM-m1-ingest-lotlines-replacedterms
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:39:34.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63e81eeecf90
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-cellpatterns-wordcell
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T14:37:04.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f795809391c
+  - type: implements
+    from: SYM-m1-ingest-lotrows-cellpatterns-wordcell
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T14:37:04.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fce44471d388

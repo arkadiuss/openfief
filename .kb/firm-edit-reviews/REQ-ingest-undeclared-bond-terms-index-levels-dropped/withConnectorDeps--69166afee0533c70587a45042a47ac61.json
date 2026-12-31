@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/connectors.go",
   "symbol": "withConnectorDeps",
   "verdict": "keeps",
-  "note": "Keeps: only where the fiefs' instruments come from changed, now with those of open requests; what a connector may deliver is checked as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Only a reader of stored bond terms is added; what drops undeclared terms and raises the item is unchanged.",
   "statementHash": "sha256:32c61b8c8bb260b8bc9e114d716eba55ce589676abf796b164a1d7c714931b17",
-  "codeHash": "sha256:c720d5885032ca334d9887b07cc9dd34da336a191b2826afdb3390c7753020f5",
-  "startLine": 152,
-  "endLine": 188,
-  "recordedAt": "2026-12-26T06:34:20.937Z"
+  "codeHash": "sha256:f5a916befbb0f2f29b89a07b04d79c4b82917a63c5079d689eda4b4223f130ef",
+  "startLine": 155,
+  "endLine": 191,
+  "recordedAt": "2026-12-31T14:07:21.389Z"
 }

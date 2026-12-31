@@ -1784,3 +1784,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a276326a6da3
+  - type: executable_for
+    from: SYM-m1-ingest-connectapi-service-test-entered
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T11:29:39.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feb46db9cfb3
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-onday
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T11:31:13.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98981b507bd0

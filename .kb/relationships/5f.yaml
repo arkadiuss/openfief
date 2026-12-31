@@ -1469,3 +1469,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8a5a48c3c89
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-readlines
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T11:31:39.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6fd59a51a5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-protoreflect
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:55:56.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c0b34f85aa2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-protoreflect
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:55:56.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253299f367b1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-descriptor
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:56:06.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9b40f9ee622
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-descriptor
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:56:07.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc599e24d804

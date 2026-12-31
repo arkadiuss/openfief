@@ -1623,3 +1623,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a398d30a4ee
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-bonds
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:01:45.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-314ae75a3e53
+  - type: implements
+    from: SYM-m1-ingest-lotlines-bonds
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:01:45.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a86cc5ea0a92
+  - type: covered_by
+    from: SYM-m1-views-ui-account-nextsync
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:02:05.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f48d8bb1e2b
+  - type: implements
+    from: SYM-m1-views-ui-account-nextsync
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:02:05.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b96723e4982b
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-cellpatterns-fieldcells
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T14:36:53.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8751570d6101
+  - type: implements
+    from: SYM-m1-ingest-lotrows-cellpatterns-fieldcells
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T14:36:53.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cedc73e68102

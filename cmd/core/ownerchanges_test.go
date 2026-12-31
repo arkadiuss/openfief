@@ -397,6 +397,7 @@ func coveredElsewhere() map[string]struct{ test, why string } {
 	return map[string]struct{ test, why string }{
 		ingestv1connect.StatementServiceUploadStatementProcedure: {"TestStatementService", "a flex connector's fake and an opening upload"},
 		ingestv1connect.BondLotServiceAddBondLotProcedure:        {"TestBondLotService", "a bonds connector's fake"},
+		ingestv1connect.BondLotServiceAddBondLotsProcedure:       {"TestBondLotService", "a bonds connector's fake"},
 		ingestv1connect.BondLotServiceDeleteBondLotProcedure:     {"TestBondLotService", "a bonds connector's fake"},
 		ingestv1connect.TickerServiceConfirmTickerProcedure:      {ingestApp, "tickers waiting for the owner come from a connector's delivery"},
 		ingestv1connect.TickerServiceCorrectTickerProcedure:      {ingestApp, "a confirmed ticker comes from a connector's delivery"},
@@ -470,7 +471,7 @@ func readOnlyProcedures() []string {
 		portfoliov1connect.ModelPortfolioServiceGetModelPortfolioProcedure,
 		portfoliov1connect.MaintainerServiceGetMaintainerProcedure, portfoliov1connect.MaintainerServiceGetProposalProcedure,
 		ingestv1connect.AccountServiceListBrokerAccountsProcedure,
-		ingestv1connect.StatementServiceListStatementAccountsProcedure,
+		ingestv1connect.StatementServiceListStatementAccountsProcedure, ingestv1connect.BondLotServiceReadBondLotsProcedure,
 		ingestv1connect.TickerServiceListPendingTickersProcedure, ingestv1connect.TickerServiceListConfirmedTickersProcedure,
 		modelsv1connect.AskModelServiceGetAskModelProcedure,
 		modelsv1connect.ModelSettingsServiceGetModelSettingsProcedure, modelsv1connect.ModelSettingsServiceListModelProvidersProcedure,

@@ -1497,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3286bfcf21cc
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-syntheticlot
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:03:39.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0ee94fb842e
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-bondsfor
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:38:02.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e033a0342943
+  - type: implements
+    from: SYM-m1-ingest-lotlines-bondsfor
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:38:02.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e77ec47f1222

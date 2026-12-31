@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21e9767284dd
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-list
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T10:52:41.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77b2eec0d4b8
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondlots-test-publishedterms
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:33:26.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da36516f4766

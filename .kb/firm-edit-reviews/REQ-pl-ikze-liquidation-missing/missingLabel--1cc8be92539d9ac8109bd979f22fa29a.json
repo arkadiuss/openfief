@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-pl-ikze-liquidation-missing",
+  "sourceFile": "internal/views/ui/values.go",
+  "symbol": "missingLabel",
+  "verdict": "keeps",
+  "note": "One other key became a constant; the label for the missing marginal rate is unchanged.",
+  "statementHash": "sha256:4a519233b2ab69c5ae66a37bb3c8eb0004ea215813c61dc4d019fd80431467e0",
+  "codeHash": "sha256:334ddbb53a8c21993bdafadcf8964da7a8688f635d90c64f869f095a7af4e4f5",
+  "startLine": 81,
+  "endLine": 93,
+  "recordedAt": "2026-12-31T14:07:29.055Z"
+}

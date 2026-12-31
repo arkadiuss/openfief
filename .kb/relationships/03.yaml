@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c0e93957992
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-protoreflect
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:02:53.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d52424b25ce
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-protoreflect
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:02:53.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-865f35734fa0

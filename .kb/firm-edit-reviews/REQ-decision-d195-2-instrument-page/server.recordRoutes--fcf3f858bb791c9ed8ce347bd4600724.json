@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d195-2-instrument-page",
+  "sourceFile": "internal/views/ui/server.go",
+  "symbol": "server.recordRoutes",
+  "verdict": "keeps",
+  "note": "One route for a list of bond lots is added; the instrument page's routes are unchanged.",
+  "statementHash": "sha256:7a974ed6e9e4472ae435977c51977e8c4e2a833320a609302608e38568d001e8",
+  "codeHash": "sha256:4595072489c440a51d83e4dde9554b4960bf9d0426200b9dceca7c9258dc6e77",
+  "startLine": 409,
+  "endLine": 421,
+  "recordedAt": "2026-12-31T14:07:04.088Z"
+}

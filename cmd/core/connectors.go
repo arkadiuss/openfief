@@ -113,6 +113,9 @@ type connectorDeps struct {
 	// bonds tells treasury bonds apart, and model reads the model
 	// portfolio's targets, for what market-data connectors price (D-93).
 	bonds ingestapp.BondSeries
+	// terms reads every stored series' terms, which a lot entered later may
+	// replace (D-97).
+	terms ingestapp.StoredTerms
 	// closes tells whether a sold holding still waits for its last close.
 	closes ingestapp.StoredCloses
 	// fiefs reads what fiefs may trade, for the connectors approved for it.
@@ -179,7 +182,7 @@ func withConnectorDeps(ctx context.Context, dsn string, log *slog.Logger, fn fun
 		return fn(&connectorDeps{
 			pool: p.pool, outbox: ob, ledger: l, sleeves: portfolioapp.NewRegistry(portfoliopg.New(joined(p.pool)), l),
 			recorder: recorder, crossChecks: checks, now: time.Now, log: log,
-			today: valuationpg.TodayIn(time.UTC, time.Now), bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: newPricedForFiefs(p.pool, time.Now, log), model: models, wrappers: vstore,
+			today: valuationpg.TodayIn(time.UTC, time.Now), bonds: vstore, terms: vstore, closes: pricedCloses{prices: vstore}, fiefs: newPricedForFiefs(p.pool, time.Now, log), model: models, wrappers: vstore,
 			rankings:  newRankings(p.pool, l, vstore, nil),
 			attention: attentionapp.New(attentionpg.New(joined(p.pool)), nil, time.Now),
 			names:     names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(p.pool)), names, l),

@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f0ab0edbe17
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testmanylotsatonce
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:12.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46e8252f8c96

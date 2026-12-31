@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-185310c22c43
+  - type: covered_by
+    from: SYM-m1-ingest-connectapi-service-lotmessage
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:31:01.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7084ed5f4f12
+  - type: implements
+    from: SYM-m1-ingest-connectapi-service-lotmessage
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:31:01.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a76e80aad53f

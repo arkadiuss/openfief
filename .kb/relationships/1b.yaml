@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d70f6bef990
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-matures
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T13:55:17.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b89a2939acb
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-matures
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T13:55:17.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98ccbbc24160

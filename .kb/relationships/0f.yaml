@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ba60a8f0c60
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-fakebondlots-answers
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:03.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cbc02be3dda

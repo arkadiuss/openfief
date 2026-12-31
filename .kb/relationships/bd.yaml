@@ -1679,3 +1679,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-18f48a62a126
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-testreadbondorders
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:36:24.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47266ce3d8db
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-lotrow
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:40:57.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-205c94440d79
+  - type: implements
+    from: SYM-m1-ingest-lotrows-lotrow
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:40:57.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e3074a92ba8
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-changes
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:50:02.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03fe3b20fc4d
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-changes
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:50:02.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e53fde427c56

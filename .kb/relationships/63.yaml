@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1739238255de
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-lotrow-orderkind
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:37:33.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63c9ab6e29db
+  - type: implements
+    from: SYM-m1-ingest-lotlines-lotrow-orderkind
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:37:33.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9435da73f32d

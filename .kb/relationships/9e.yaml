@@ -1903,3 +1903,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-221710e85a93
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-harness-postlots
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:03:18.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eab5650cf114

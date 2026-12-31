@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe0d6cc32efc
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-entered-keeps
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:01:35.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a83c8bd1d68
+  - type: implements
+    from: SYM-m1-ingest-lotlines-entered-keeps
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:01:35.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d04230d06e56

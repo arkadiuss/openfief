@@ -213,7 +213,14 @@
 </section>
 {{end}}
 
+{{define "lots-added"}}
+<p class="alert alert-info" role="status">{{with .One}}{{if $.Had}}You already have{{else if $.Changed}}Changed{{else}}Added{{end}} <span class="mono">{{.Instrument.Symbol}}</span>: {{bonds .Quantity}} bought on {{.Opened}}.{{else}}{{if .Added}}Added {{template "lot-count" .Added}}{{with .Changed}} and changed {{.}}{{end}}{{else if .Changed}}Changed {{template "lot-count" .Changed}}{{else}}You already have these {{.Had}} lots{{end}}.{{end}}{{if .Valuing}} {{if .One}}It is{{else}}They are{{end}} being valued now, which usually takes under a minute.{{end}}</p>
+{{end}}
+
+{{define "lot-count"}}{{.}} {{if eq . 1}}lot{{else}}lots{{end}}{{end}}
+
 {{define "account-lots"}}
+{{if and .Added (not .BondLot.Next)}}{{template "lots-added" .Added}}{{end}}
 <section class="card" aria-labelledby="lots-title">
   <h2 id="lots-title">Open lots {{with .Picked}}on {{.}}{{else}}today{{end}}</h2>
   {{if .BondLot}}<p class="muted">Delete a lot entered by mistake. The ledger keeps it as a superseded version, and entering it again brings it back.</p>{{end}}
@@ -221,7 +228,7 @@
     <thead><tr><th scope="col">Instrument</th><th scope="col">Opened</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Cost</th><th scope="col">Origin</th>{{if $.BondLot}}<th scope="col">Correction</th>{{end}}</tr></thead>
     <tbody>
     {{range .Lots}}
-    <tr><td><a href="{{$.HoldingLink .Instrument}}">{{instrument .Instrument}}</a>{{template "isin-pending" .Instrument}}{{template "no-longer-updated" .}}</td><td class="mono">{{.Opened}}</td><td class="num">{{amount .Quantity}}</td><td class="num">{{money .Cost}}</td>
+    <tr{{if .Marked}} class="row-new"{{end}}><td><a href="{{$.HoldingLink .Instrument}}">{{instrument .Instrument}}</a>{{template "isin-pending" .Instrument}}{{template "no-longer-updated" .}}{{if .Valuing}} <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Being valued</span> <span class="muted">within a minute</span>{{else if .Reading}} <span class="pill pill-neutral"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waits for a reading</span>{{if .Reading.Loading}} <span class="muted">after the next sync</span>{{end}}{{end}}</td><td class="mono">{{.Opened}}</td><td class="num">{{amount .Quantity}}</td><td class="num">{{money .Cost}}</td>
       <td>{{if .Opening}}opening lot{{else}}{{.OriginSource}} <span class="mono">{{.OriginExternalId}}</span>{{end}}</td>
       {{if $.BondLot}}<td><form method="post" action="/accounts/{{$.Account.Id}}/bond-lots/delete?tab=lots" class="inline">
         <input type="hidden" name="series" value="{{.Instrument.Symbol}}"><input type="hidden" name="purchase_date" value="{{.Opened}}">
@@ -231,17 +238,21 @@
     {{end}}
     </tbody>
   </table></div>
+  {{range .Readings}}<p class="muted">{{.Series}} needs {{.What}} to be valued. {{if .Loading}}The connector brings it with its next sync{{with $.NextSync}}, by {{.}}. Nothing to do{{end}}.{{else}}OpenFief values it once the reading is in.{{end}}</p>{{end}}
   <p class="muted">Open lots with the day each was opened and its cost, oldest first, as FIFO consumes them.</p>
 </section>
 {{with .BondLot}}
 <section class="card" aria-labelledby="bond-lot-title">
-  <h2 id="bond-lot-title">Add bond lot</h2>
-  <p class="muted">A lot of treasury bonds you bought for cash at 100 PLN each or by exchanging maturing bonds at 99.90 PLN each. Leave the series' terms empty and the connector fills them in; the terms you enter win over its, and the latest entry for a series wins. It is booked on its purchase date, as a deposit of its cost and a buy, and lots can be entered in any order. The core hands it to this account's connector; the lot then appears under open lots, valued by the bond rules. Entering the same series and day again replaces that lot.</p>
-  <form method="post" action="/accounts/{{$.Account.Id}}/bond-lots?tab=lots">
+  <h2 id="bond-lot-title">{{if .Next}}Add the next lot{{else}}Add bond lot{{end}}</h2>
+  {{if .Next}}{{template "lots-added" $.Added}}{{end}}
+  {{with .Error}}<p class="alert alert-error" role="alert">{{.}}</p>{{end}}
+  {{if .Next}}<p class="muted">The form stays open and keeps the purchase date, so a row of lots goes quickly. Leave the series' terms empty: the connector fills them in.</p>
+  {{else}}<p class="muted">A lot of treasury bonds you bought for cash at 100 PLN each or by exchanging maturing bonds at 99.90 PLN each. Leave the series' terms empty and the connector fills them in; the terms you enter win over its, and the latest entry for a series wins. If the published terms would replace ones you entered, OpenFief asks first. It is booked on its purchase date, as a deposit of its cost and a buy, and lots can be entered in any order. The core hands it to this account's connector; the lot then appears under open lots, valued by the bond rules. Each series and day is one lot: if you enter another for the same day, OpenFief asks before it replaces the first.</p>{{end}}
+  <form method="post" action="/accounts/{{$.Account.Id}}/bond-lots?tab=lots#bond-lot-title">
     <div class="fields">
       <div class="field">
         <label for="lot-series">Series</label>
-        <input id="lot-series" name="series" value="{{.Series}}" required maxlength="7" size="8" pattern="[A-Za-z]{3}[0-9]{4}" autocomplete="off" aria-describedby="lot-series-help">
+        <input id="lot-series" name="series" value="{{.Series}}"{{if .Next}} autofocus{{end}} required maxlength="7" size="8" pattern="[A-Za-z]{3}[0-9]{4}" autocomplete="off" aria-describedby="lot-series-help">
         <p class="help" id="lot-series-help">The series code, such as EDO0536.</p>
       </div>
       <div class="field">
@@ -260,6 +271,9 @@
         </select>
         <p class="help" id="lot-purchase-help">An exchange (zamiana) of maturing bonds; the 0.10 PLN discount is taxed with the interest.</p>
       </div>
+    </div>
+    <details class="change"{{if .OwnTerms}} open{{end}}><summary>The series' own terms: optional</summary>
+    <div class="fields">
       <div class="field">
         <label for="lot-first">First-year rate</label>
         <div class="unit"><input id="lot-first" name="first_rate" value="{{.FirstRate}}" inputmode="decimal" size="6" autocomplete="off" aria-describedby="lot-rates-help"><span>%</span></div>
@@ -275,9 +289,78 @@
         <p class="help" id="lot-fee-help">Optional. Left empty, it comes from OpenFief's reviewed table of the issue letters; for a series sold after the table was last reviewed, the latest fee is assumed and the Inbox asks you to confirm it.</p>
       </div>
     </div>
-    <div class="actions"><button type="submit">Add bond lot</button></div>
+    </details>
+    {{if .Replaces}}<label class="check"><input type="checkbox" name="replace" value="1" required>Replace what I entered before</label>{{end}}
+    <div class="actions"><button type="submit" class="primary" name="then" value="another">Add and enter another</button><button type="submit" name="then" value="finish">Add and finish</button></div>
   </form>
 </section>
+{{end}}
+{{with .ManyLots}}
+<section class="card" id="many-lots" aria-labelledby="many-lots-title">
+  <h2 id="many-lots-title">{{if and .Lines (not .Fixes)}}Check these lots{{else}}Many lots at once{{end}}</h2>
+  {{with .Error}}<p class="alert alert-error" role="alert">{{.}}</p>{{end}}
+  {{if .Fixes}}
+  <div class="state-line state-setup" role="status"><span class="pill pill-warn">{{template "fix-count" len .Fixes}}</span><div><p>{{$fixes := len .Fixes}}{{with .Ready}}{{.}} {{if eq . 1}}line is{{else}}lines are{{end}} ready and {{$fixes}} {{if eq $fixes 1}}needs{{else}}need{{end}} a fix{{else}}{{template "fix-count" $fixes}}{{end}}. Nothing is booked yet.</p><p>Correct {{.FixLines}} in the box and check again.</p></div></div>
+  {{template "many-lots-form" $}}
+  {{template "many-lots-table" .}}
+  {{else if .Lines}}
+  {{if or .New .Changes}}
+  <p role="status">{{$new := .New}}{{with $new}}{{.}} {{if eq . 1}}lot is{{else}}lots are{{end}} new{{end}}{{with .Changes}}{{if $new}} and {{.}} {{if eq . 1}}changes{{else}}change{{end}}{{else}}{{.}} {{if eq . 1}}lot changes{{else}}lots change{{end}}{{end}} a lot you have{{end}}. Nothing is booked yet: compare the table with your purchase history, then {{if $new}}add{{else}}change{{end}} {{if eq .Ready 1}}it{{else}}them{{end}}.</p>
+  {{else if .Had}}<p role="status">You already have every lot in the list, so there is nothing to add.</p>
+  {{else}}<p role="status">No line of the list adds a lot, so there is nothing to add.</p>{{end}}
+  {{if .Held}}<p>The table you copied doesn't say how the bonds were bought, so each lot is read as bought for cash at 100 PLN a bond. For bonds you got by exchanging maturing ones, write <span class="mono">exchange</span> at the end of their line.</p>{{end}}
+  {{if .Matures}}<p>The table may show a series you bought on several days as one row with one date. If so, write one line for each day instead, with the bonds you bought that day.</p>{{end}}
+  {{if .Orders}}<p>The day an order was placed can differ from the day the bonds were bought, and OpenFief doesn't take off what you redeemed since. Compare both before you add them.</p>{{end}}
+  {{if or .New .Changes}}{{range .Terms}}<div class="state-line state-setup"><span class="pill pill-warn">Replaces your terms</span><div><p>{{.}}</p><p>To keep yours, remove this series here and add its lots with the form above, with your terms.</p></div></div>{{end}}{{end}}
+  {{template "many-lots-table" .}}
+  {{if or .New .Changes}}
+  <form method="post" action="/accounts/{{$.Account.Id}}/bond-lots/many?tab=lots#many-lots">
+    <textarea name="lots" hidden aria-hidden="true">
+{{.Text}}</textarea><input type="hidden" name="confirm" value="1">{{if or .Changes .Terms}}<input type="hidden" name="replace" value="1">{{end}}
+    <div class="actions"><button type="submit" class="primary">{{$changes := .Changes}}{{with .New}}Add {{template "lot-count" .}}{{with $changes}} and change {{.}}{{end}}{{else}}Change {{template "lot-count" $changes}}{{end}}{{if .Terms}}, replace my terms{{end}}</button></div>
+  </form>
+  {{end}}
+  <details class="change"><summary>Change the lines</summary>{{template "many-lots-form" $}}</details>
+  {{else}}
+  <p>From the bond service: open <span lang="pl">Moje obligacje</span>, choose <span lang="pl">Emisja</span>, select the whole table and paste it here. OpenFief works out when you bought the bonds. The tables in <span lang="pl">Przedterminowy wykup</span> and <span lang="pl">Lista dyspozycji</span> work too.</p>
+  <p class="muted">You see the lots as a table and confirm before anything is booked.</p>
+  {{template "many-lots-form" $}}
+  {{end}}
+</section>
+{{end}}
+{{end}}
+
+{{define "fix-count"}}{{.}} {{if eq . 1}}line needs{{else}}lines need{{end}} a fix{{end}}
+
+{{define "many-lots-table"}}
+<div class="table"><table>
+  <thead><tr><th scope="col">Line</th><th scope="col">Series</th><th scope="col" class="num">Bonds</th><th scope="col">Bought on</th><th scope="col">Bought</th><th scope="col" class="num">Cost</th><th scope="col">Check</th></tr></thead>
+  <tbody>
+  {{range .Lines}}
+  <tr{{if .Problem}} class="row-new"{{end}}><td class="mono">{{.Number}}</td>{{if .Lot}}<td>{{.Lot.Series}}</td><td class="num">{{amount .Lot.Quantity}}</td><td><span class="mono">{{.Lot.PurchaseDate}}</span>{{if .MaturityDate}}<br><span class="muted">worked out from the maturity date <span class="mono">{{.MaturityDate}}</span></span>{{else if .Ordered}}<br><span class="muted">the day of the order</span>{{end}}</td><td>{{if .Exchange}}by exchange{{else}}for cash{{end}}</td><td class="num">{{money .Cost}}</td>{{else}}<td colspan="5" class="mono">{{.Text}}</td>{{end}}
+    <td>{{if .Problem}}<span class="pill pill-warn">Needs a fix</span><br><span class="muted">{{.Problem}}</span>
+      {{- else if .Skipped}}<span class="pill pill-neutral">Skipped</span><br><span class="muted">{{.Skipped}}</span>
+      {{- else if .Changes}}<span class="pill pill-warn">Changes a lot</span><br><span class="muted">{{if .OtherBonds}}You already have this series bought on this day, with {{bonds .EnteredQuantity}}. Adding it changes that lot to {{bonds .Lot.Quantity}}. Remove the line to keep {{amount .EnteredQuantity}}.{{else}}You already have this series bought on this day, with as many bonds at another cost. Adding it changes that lot's cost to this one. Remove the line to keep it.{{end}}</span>
+      {{- else if .EnteredQuantity}}<span class="pill pill-neutral">Already entered</span><br><span class="muted">Nothing changes for this lot.</span>
+      {{- else}}<span class="pill pill-ok">Ready</span>{{end}}</td></tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{with .LeftOut}}<details class="change"><summary>{{len .}} other {{if eq (len .) 1}}line names{{else}}lines name{{end}} no bonds and {{if eq (len .) 1}}was{{else}}were{{end}} left out</summary>
+<ul class="muted">{{range .}}<li>Line {{.Number}}: {{.Text}}</li>{{end}}</ul></details>{{end}}
+{{end}}
+
+{{define "many-lots-form"}}
+{{$account := .Account.Id}}{{with .ManyLots}}
+<form method="post" action="/accounts/{{$account}}/bond-lots/many?tab=lots#many-lots">
+  <div class="field">
+    <label for="many-lots-list">Lots</label>
+    <textarea id="many-lots-list" name="lots" class="mono" rows="6" required maxlength="40000" autocomplete="off" spellcheck="false" aria-describedby="many-lots-help">
+{{.Text}}</textarea>
+    <p class="help" id="many-lots-help">Or one lot a line: series, number of bonds, purchase date, such as <span class="mono">EDO0127 100 2017-01-09</span>. Add <span class="mono">exchange</span> at the end for bonds you got by exchanging maturing ones.</p>
+  </div>
+  <div class="actions"><button type="submit"{{if .Fixes}} class="primary"{{end}}>{{if .Fixes}}Check again{{else}}Check these lots{{end}}</button></div>
+</form>
 {{end}}
 {{end}}
 

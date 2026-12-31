@@ -1770,3 +1770,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cd6a2f05358
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testchangedlotsareconfirmed
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:51.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd3ac7bfcfdd
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline-cost
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:51:23.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b129f04fcf
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline-cost
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:51:23.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d55e3dd1016
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-server-addmanybondlots
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:52:08.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61057fa40328
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-server-addmanybondlots
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:52:08.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b75e7d005220

@@ -1945,3 +1945,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d6ddda9dcf8
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-pasted-table
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:23:00.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bdb7862833c
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-ownterms
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:39:43.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a300ef70d6
+  - type: implements
+    from: SYM-m1-ingest-lotlines-ownterms
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:39:43.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c76cbf451c9d

@@ -1931,3 +1931,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6af86b333fd8
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-fixlines
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:48:50.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44c05fb5d599
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-fixlines
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:48:50.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a202f9018f89

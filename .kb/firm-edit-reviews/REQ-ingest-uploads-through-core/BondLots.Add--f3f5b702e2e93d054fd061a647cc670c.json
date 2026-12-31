@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-uploads-through-core",
+  "sourceFile": "internal/ingest/app/bondlots.go",
+  "symbol": "BondLots.Add",
+  "verdict": "keeps",
+  "note": "The form still posts to the core, and the core still hands the lot to the one connector instance bound to the account; new is only that it refuses to replace what the owner entered until they confirm.",
+  "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
+  "codeHash": "sha256:88c097c6afeca5fe3348969386f81672e0ad7a5720157990776e6deb7ab1cf39",
+  "startLine": 144,
+  "endLine": 156,
+  "recordedAt": "2026-12-31T14:07:45.731Z"
+}

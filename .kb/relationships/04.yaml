@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6be024ecefc6
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-numberformat-bonds
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:53:04.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d940eadd3d75
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-numberformat-bonds
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:53:04.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efac2c3e6102
