@@ -2050,3 +2050,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0aa56023c22d
+  - type: constrains
+    from: REQ-identity-agent-review-audit
+    to: FACT-SUBJECT-0C034E8357860F52
+    created_at: 2027-01-01T22:24:45.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b4d53064cb
+  - type: requires_property
+    from: REQ-identity-agent-review-audit
+    to: FACT-PROP-identity-agent-review-audit
+    created_at: 2027-01-01T22:24:45.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aba5c28b4532
