@@ -36,7 +36,7 @@ mockups/reviews/serve.sh shots 02   # only the pages whose name starts with 02
 | For | The page needs |
 |---|---|
 | A review | When it was written; why its wake began (D-260's events); the thesis version the fief followed; the five parts, each as lines of the agent's text; the sources of *what changed* |
-| The records beside it | As they were when the review was stored (D-320): the fall from the peak and the limit, the value and the day of its oldest price, the holdings with units and cost. Stored then or worked out later is the builder's choice |
+| The records beside it | As they were when the review was stored (D-320): the fall from the peak and the limit, the value and the day of its oldest price, the holdings with units and cost. The core stores them with the review. A figure it couldn't tell then reads *Not known then* with the reason, and a review from before they were stored reads *Figures not kept* |
 | *What changed* | Between the review before and this one: the fills, the orders that ended, and each intent a rule denied, with the rule |
 | *What it intends next* | The intents sent in the wake and what became of each: allowed, denied and by which rule, or a draft in draft-only mode |
 | *When it looks again* | The next scheduled wake, and the day's cap on event wakes |
