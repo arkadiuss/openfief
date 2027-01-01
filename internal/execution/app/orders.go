@@ -713,7 +713,7 @@ func (s *step) book(i *execution.Intent, o *execution.Order, f *execution.Fill, 
 		s.next, booking, err = s.was.Fief.Commit(i.Decision.Reservation, p, fees)
 		s.lots = fiefsapp.OpenLot(s.was.Lots, p, day)
 	} else {
-		lots, cost, bad := fiefsapp.ConsumeLots(s.was.Lots, i.Instrument, f.Quantity, f.Price.Currency())
+		lots, cost, bad := fiefsapp.ConsumeLots(s.was.Lots, s.was.LotTimes, i.Instrument, f.Quantity, f.Price.Currency())
 		if bad != nil {
 			return fiefs.Booking{}, fmt.Errorf("selling the lots: %w", bad)
 		}

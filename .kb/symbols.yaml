@@ -267332,14 +267332,18 @@ symbols:
     sourceFile: internal/fiefs/app/lots.go
     origin:
       kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:26:35.133Z
+      ref: docs/DESIGN.md, D-247 and D-249, and the review of alpha.4 on the order of a fief's lots
+      recorded_at: 2027-01-01T16:50:43.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
       - type: covered_by
+        target: TEST-core-fief-lots-by-fill-time
+      - type: covered_by
         target: TEST-fiefs-lots
+      - type: implements
+        target: REQ-execution-fief-lots-by-fill-time
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-fiefs-app-lots-test-testconsumelotstakestheoldestoftheinstrument
@@ -423494,3 +423498,27 @@ symbols:
         target: TEST-ingest-lot-lines
       - type: implements
         target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-fiefs-app-lots-test-testconsumelotsofonedaygobytheirfills
+    title: TestConsumeLotsOfOneDayGoByTheirFills
+    status: active
+    sourceFile: internal/fiefs/app/lots_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-249, and the review of alpha.4 on the order of a fief's lots
+      recorded_at: 2027-01-01T16:50:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lots
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testlotsofonedaysellbytheirfills
+    title: TestLotsOfOneDaySellByTheirFills
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-249, and the review of alpha.4 on the order of a fief's lots
+      recorded_at: 2027-01-01T16:50:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lots-by-fill-time

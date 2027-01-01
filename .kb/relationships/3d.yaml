@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02fa73752424
+  - type: verified_by
+    from: SCEN-execution-fief-lots-by-fill-time
+    to: TEST-fiefs-lots
+    created_at: 2027-01-01T16:50:51.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a689b169cef3
+  - type: verified_by
+    from: SCEN-execution-fief-lots-by-fill-time
+    to: TEST-core-fief-lots-by-fill-time
+    created_at: 2027-01-01T16:50:51.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d4dca0b3c91

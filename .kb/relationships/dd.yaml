@@ -1847,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33ca2b3bf944
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testlotsofonedaysellbytheirfills
+    to: TEST-core-fief-lots-by-fill-time
+    created_at: 2027-01-01T16:51:29.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5d28ab8a42f

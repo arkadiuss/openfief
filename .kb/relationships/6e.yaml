@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e89b3cd01a4
+  - type: executable_for
+    from: SYM-m1-fiefs-app-lots-test-testconsumelotsofonedaygobytheirfills
+    to: TEST-fiefs-lots
+    created_at: 2027-01-01T16:51:17.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1133a1ce808
