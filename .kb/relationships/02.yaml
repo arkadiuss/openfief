@@ -2099,3 +2099,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38fc8400fc53
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getreview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:57:59.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81cc50e2d07a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:57:59.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d44ef78141e8
+  - type: implements
+    from: SYM-m1-cmd-core-trading-venuecalendar
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:15:39.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c926e4f664
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-venuecalendar
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:15:39.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37d1ce5443ab

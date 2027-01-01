@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"slices"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -301,4 +302,39 @@ func TestTheSimulatedConnectionWaitsForTheDemo(t *testing.T) {
 		t.Error("the broker answers from the records that are gone")
 	}
 	b.wantOpenOrders(t, 0)
+}
+
+// countedBroker counts the calls of the open orders of the broker it wraps.
+type countedBroker struct {
+	executionapp.Broker
+
+	asked atomic.Int64
+}
+
+// OpenOrders counts the call and passes it on.
+func (c *countedBroker) OpenOrders(ctx context.Context, account ledger.AccountID) ([]execution.ReportedOrder, error) {
+	c.asked.Add(1)
+	return c.Broker.OpenOrders(ctx, account) //nolint:wrapcheck // the broker's own error
+}
+
+// TestTradingGoesByTheBrokerItIsHanded hands newTrading another broker than the demo's own, which
+// the gateway then compares the account with.
+func TestTradingGoesByTheBrokerItIsHanded(t *testing.T) {
+	t.Parallel()
+	b, ctx := buildTradingOn(t), t.Context()
+	b.loads(t)
+	d := &tradingDeps{
+		approvals: b.cfg.Trading.Approvals, pool: b.pool, pools: b.cfg.Trading.Pools, books: b.books, changes: b.changes, access: b.access,
+		params: tradingParams(), loc: time.UTC, now: time.Now, log: quiet(),
+	}
+	over, simulated, err := newDemoMarket(d)
+	noErr(t, "the demo's market", err)
+	handed := &countedBroker{Broker: simulated}
+	over.broker = handed
+	made, err := newTrading(d, over)
+	noErr(t, "the trading", err)
+	noErr(t, "comparing the account", made.gateway.Run(ctx))
+	if handed.asked.Load() == 0 {
+		t.Error("the gateway didn't ask the broker it was handed")
+	}
 }

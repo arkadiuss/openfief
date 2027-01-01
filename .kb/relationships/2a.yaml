@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8fab54b3eaf0
+  - type: implements
+    from: SYM-m1-orchestration-review-invalidreview
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:50:54.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4cda5eb98b4
+  - type: covered_by
+    from: SYM-m1-orchestration-review-invalidreview
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:50:54.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a96b76af2454

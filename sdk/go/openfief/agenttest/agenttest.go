@@ -43,10 +43,12 @@ const maxPriceDays = 400
 
 // The errors of a refused call, as fixed as the core's.
 var (
-	errMayNot    = errors.New("this plugin may not make this call")
-	errMalformed = errors.New("malformed request")
-	errNoIntent  = errors.New("no such intent")
-	errNotNow    = errors.New("the agent may not call now")
+	errMayNot        = errors.New("this plugin may not make this call")
+	errMalformed     = errors.New("malformed request")
+	errNoIntent      = errors.New("no such intent")
+	errNoReview      = errors.New("a review is required")
+	errReviewWritten = errors.New("the wake has a review that says something else")
+	errNotNow        = errors.New("the agent may not call now")
 	// ErrNeverAwake reports a wake that ended before the agent said it was awake.
 	ErrNeverAwake = errors.New("the agent never said that it was awake")
 )
@@ -84,6 +86,13 @@ type Core struct {
 	refuse  agentv1.CallRefusalReason
 	sent    []*agentv1.SubmitIntentRequest
 	intents []*agentv1.Intent
+	reviews []writtenReview
+}
+
+// writtenReview is a review and the wake it was written in.
+type writtenReview struct {
+	wake    string
+	written *agentv1.WrittenReview
 }
 
 // NewCore starts a Core and the agent that does wake. Both stop with the test.
@@ -217,7 +226,45 @@ func (c *Core) GetWake(_ context.Context, req *connect.Request[agentv1.GetWakeRe
 	if refusal := c.refusal(req.Msg.GetWakeId()); refusal != nil {
 		return nil, refusal
 	}
-	return connect.NewResponse(&agentv1.GetWakeResponse{Wake: proto.CloneOf(c.wake)}), nil
+	out := &agentv1.GetWakeResponse{Wake: proto.CloneOf(c.wake)}
+	if n := len(c.reviews); n > 0 {
+		out.LastReview = proto.CloneOf(c.reviews[n-1].written)
+	}
+	return connect.NewResponse(out), nil
+}
+
+// WriteReview keeps the wake's review. As the core does it takes the same one again and no other
+// one; it checks none of the contract's limits.
+func (c *Core) WriteReview(_ context.Context, req *connect.Request[agentv1.WriteReviewRequest]) (*connect.Response[agentv1.WriteReviewResponse], error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if refusal := c.refusal(req.Msg.GetWakeId()); refusal != nil {
+		return nil, refusal
+	}
+	if req.Msg.GetReview() == nil {
+		return nil, refuse(connect.CodeInvalidArgument, errNoReview)
+	}
+	if n := len(c.reviews); n > 0 && c.reviews[n-1].wake == req.Msg.GetWakeId() {
+		if !proto.Equal(c.reviews[n-1].written.GetReview(), req.Msg.GetReview()) {
+			return nil, refuse(connect.CodeAlreadyExists, errReviewWritten)
+		}
+		return connect.NewResponse(&agentv1.WriteReviewResponse{}), nil
+	}
+	c.reviews = append(c.reviews, writtenReview{wake: req.Msg.GetWakeId(), written: &agentv1.WrittenReview{
+		Review: proto.CloneOf(req.Msg.GetReview()), ThesisVersion: c.setup.Thesis.GetVersion(), WrittenAt: timestamppb.Now(),
+	}})
+	return connect.NewResponse(&agentv1.WriteReviewResponse{}), nil
+}
+
+// Reviews returns the reviews the agent wrote, oldest first.
+func (c *Core) Reviews() []*agentv1.Review {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	out := make([]*agentv1.Review, 0, len(c.reviews))
+	for _, r := range c.reviews {
+		out = append(out, proto.CloneOf(r.written.GetReview()))
+	}
+	return out
 }
 
 // GetFief answers with Setup.Fief.

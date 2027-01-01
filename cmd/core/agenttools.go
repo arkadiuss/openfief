@@ -181,6 +181,7 @@ func (a *agentIntents) Submit(ctx context.Context, by agenttools.Sender, i *agen
 		Side: execution.Side(i.Side), Quantity: i.Quantity, Limit: i.Limit, ThesisVersion: i.ThesisVersion,
 	}, kernel.NewMoney(kernel.Decimal{}, i.Limit.Currency()), i.Expires)
 	if err == nil {
+		s.Wake = int64(by.Wake)
 		_, err = a.taker.Submit(ctx, s)
 	}
 	if err != nil {

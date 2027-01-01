@@ -2057,3 +2057,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee19a4fd90ed
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-review-test-endunstarted
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:13:13.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2809299c9ecc
+  - type: verified_by
+    from: SCEN-execution-intent-wake
+    to: TEST-core-intent-keeps-wake
+    created_at: 2027-01-01T20:48:44.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bb186b4a573
+  - type: implements
+    from: SYM-m1-tools-archtest-load-repo-tagged
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:23:51.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3df1b28b521
+  - type: implements
+    from: SYM-m1-tools-archtest-load-repo-tagged
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:23:51.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1db383ef1354
+  - type: covered_by
+    from: SYM-m1-tools-archtest-load-repo-tagged
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:23:51.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-642917560387
+  - type: covered_by
+    from: SYM-m1-tools-archtest-load-repo-tagged
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:23:51.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05565dbadd12
+  - type: implements
+    from: SYM-m1-tools-archtest-root-test-testrootlists
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:24:04.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-381431be1253
+  - type: implements
+    from: SYM-m1-tools-archtest-root-test-testrootlists
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:24:04.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45e47c891246
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-test-testrootlists
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:24:04.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d0ef14ccd6e
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-test-testrootlists
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:24:04.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e71297e297d

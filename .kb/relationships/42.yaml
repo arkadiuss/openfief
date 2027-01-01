@@ -2015,3 +2015,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f32eaa73bba4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:48:00.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-032cf8cbfa1a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:48:00.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e296bc2f3f56
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-protoreflect
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:57:28.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea06b32b23d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-protoreflect
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:57:28.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cccda5facaf

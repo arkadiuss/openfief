@@ -1392,3 +1392,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21a2b5afdbfe
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-string
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:52:16.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dee18ccfc40e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-string
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:52:16.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-881c83e43596
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-string
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:53:51.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b27ddec779d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-string
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:53:51.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e59f6fb4affe
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantkeptofwake
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T20:14:12.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-544eaa472079
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-playedagent-plays
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:25.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-778a6eef3f47
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-playedagent-plays
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:25.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ca0141187d3

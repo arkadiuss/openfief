@@ -1952,3 +1952,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91cc7512665e
+  - type: specified_by
+    from: REQ-orchestration-review-shape
+    to: SCEN-orchestration-review-over-limit
+    created_at: 2027-01-01T16:49:38.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-395b1a0f5bdd
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-review-test-stored
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:16:12.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6be01967f1a3
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-unwritable-details
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:06:56.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24e2fef12689

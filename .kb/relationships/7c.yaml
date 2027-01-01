@@ -2022,3 +2022,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b00d6811a8e
+  - type: implements
+    from: SYM-m1-tools-archtest-root-compared
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:37:13.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c24f73adecb7
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-compared
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:37:13.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f576cf12180e

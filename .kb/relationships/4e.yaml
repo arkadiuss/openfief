@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51989981fb45
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-testanagentwritesitsreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:31:19.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d46f8778e43
+  - type: verified_by
+    from: SCEN-plugins-agent-scripted-review
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:02:38.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e24a6d2cada

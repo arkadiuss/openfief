@@ -2008,3 +2008,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ef52d4c3b70
+  - type: implements
+    from: SYM-m1-orchestration-app-reviews-wakes-latestreview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:28:47.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0573ea3ee787
+  - type: covered_by
+    from: SYM-m1-orchestration-app-reviews-wakes-latestreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:28:47.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcd608db2f07

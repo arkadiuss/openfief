@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da49436b8972
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-store-addreview
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:09:57.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23a02d9e7901
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-store-addreview
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:09:57.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eb1dc39e8ea

@@ -68,6 +68,8 @@ jobs:
         run: task check
         env:
           DOCS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      - name: task core:count
+        run: task core:count >>"$GITHUB_STEP_SUMMARY"
 
   docs-build:
     # Builds the docs site that the docs job publishes, once both end-to-end runs passed, so kibi's requirements

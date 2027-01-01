@@ -57,6 +57,9 @@ func agentRPCs(t *testing.T) map[string]agentRPC {
 		"ListIntents": func(ctx context.Context, a *awakeAgent, wake, _ string, _ *agentv1.SubmitIntentRequest) error {
 			return errOfCall(a.core.ListIntents(ctx, connect.NewRequest(&agentv1.ListIntentsRequest{WakeId: wake})))
 		},
+		"WriteReview": func(ctx context.Context, a *awakeAgent, wake, _ string, _ *agentv1.SubmitIntentRequest) error {
+			return errOfCall(a.core.WriteReview(ctx, connect.NewRequest(&agentv1.WriteReviewRequest{WakeId: wake, Review: aReview("A condition.")})))
+		},
 		"WithdrawIntent": func(ctx context.Context, a *awakeAgent, wake, intent string, _ *agentv1.SubmitIntentRequest) error {
 			return errOfCall(a.core.WithdrawIntent(ctx, connect.NewRequest(&agentv1.WithdrawIntentRequest{WakeId: wake, IntentId: intent})))
 		},

@@ -1679,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61c26af30040
+  - type: executable_for
+    from: SYM-m1-orchestration-review-test-testreviewcheck
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:53:23.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dffadd755c94

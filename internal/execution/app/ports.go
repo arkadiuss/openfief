@@ -86,6 +86,8 @@ type Placed struct {
 	// Install is the UID of the install of the agent that sent it (Submission.Install), empty
 	// for the owner's own sale.
 	Install string
+	// Wake is the wake it was sent in (Submission.Wake), 0 for none.
+	Wake int64
 }
 
 // NewIntent is an intent to store for the first time.
@@ -98,6 +100,8 @@ type NewIntent struct {
 	MaxFee    kernel.Money
 	// Install is the UID of the install of the agent that sent it, empty for the owner's own.
 	Install string
+	// Wake is the wake it was sent in (Submission.Wake), 0 for none.
+	Wake int64
 }
 
 // Waiting is an intent that holds a reservation and is no order yet: reserved, and

@@ -1714,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbecf099a0dd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getlastreview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:49:20.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cadd3ee96575
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getlastreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:49:20.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7c0af8548bd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protomessage
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:59:20.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e741b9df40f8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protomessage
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:59:20.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d2eafdbd8a

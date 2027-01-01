@@ -724,6 +724,12 @@ tasks:
         set -eo pipefail
         if [ '{{.EVENT}}' = pull_request ]; then git diff --name-status --no-renames -z '{{.BASE}}' HEAD; fi | go run ./tools/affected ci -event '{{.EVENT}}'
 
+  core:count:
+    desc: "Print cmd/core's two counts, as Markdown: lines outside tests, and functions with three or more branches or loops (error checks aside)"
+    silent: true
+    cmds:
+      - go run ./tools/corecount
+
   image:carry:
     desc: 'Tag an unchanged image''s signed digest for this commit (sha-<commit> and main) and check that the tag verifies as images.yml on main signed it (CI only; needs a GHCR login), e.g. task image:carry IMAGE=ghcr.io/owner/openfief/core DIGEST=sha256:... COMMIT=<sha> REPO=owner/openfief'
     deps: [tool:crane, tool:gojq]

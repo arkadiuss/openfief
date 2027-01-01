@@ -136,7 +136,7 @@ func (y *playedYear) tradesDirectly(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("what to trade: %w", err)
 	}
-	b, err := y.broker.open(ctx)
+	b, err := y.simulated.open(ctx)
 	if err != nil {
 		return err
 	}
@@ -145,7 +145,7 @@ func (y *playedYear) tradesDirectly(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	load, _, err := y.broker.loaded(ctx)
+	load, _, err := y.simulated.loaded(ctx)
 	if err != nil {
 		return err
 	}

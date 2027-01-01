@@ -308,7 +308,7 @@ func othersMayCall() map[string]string {
 			"models.v1.ModelProviderService": "Describe ListModels Generate",
 		},
 		"an agent calls it": {
-			"agent.v1.AgentToolsService": "GetWake GetFief GetThesis ListPrices SubmitIntent GetIntent ListIntents WithdrawIntent",
+			"agent.v1.AgentToolsService": "GetWake GetFief GetThesis ListPrices SubmitIntent GetIntent ListIntents WithdrawIntent WriteReview",
 		},
 		"every reader reads what it is granted": {
 			"views.v1.FiefService": "HasFiefs ListFiefs GetFief ListFiefOrders ListFiefHistory",

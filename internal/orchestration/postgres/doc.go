@@ -4,4 +4,7 @@
 //
 // A fief's row is the lock every decision on its wakes is made under, and an index
 // lets a fief have one open wake only, so several replicas never wake an agent twice.
+//
+// The agents' reviews are only ever added: the database refuses to change or delete one
+// (D-298).
 package postgres

@@ -2106,3 +2106,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4039a961ba10
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-changebody
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:08:50.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0c41de85111
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-changebody
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:08:51.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98a6334e5938
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protoreflect
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:54:15.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70c5a8406e15
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protoreflect
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:54:15.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31a07c6e01a4

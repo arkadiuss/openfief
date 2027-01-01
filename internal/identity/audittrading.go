@@ -45,6 +45,9 @@ const (
 	// ActionWakeChanged is a wake of a fief's agent being recorded, or coming to another state
 	// (D-260), with why it was recorded or what it failed for.
 	ActionWakeChanged AuditAction = "wake_changed"
+	// ActionReviewWritten is a fief's agent writing its review in a wake (D-298). The entry
+	// names the wake, and never a word of the review.
+	ActionReviewWritten AuditAction = "review_written"
 )
 
 // The actors of the trading entries besides the owner and the core.
@@ -116,6 +119,7 @@ func tradingActionKinds() map[AuditAction][]RefKind {
 		ActionBrokerDifference:  of(RefIntent, RefReconciliation, RefCause),
 		ActionBrokerReportKept:  of(RefIntent, RefAccount, RefCause),
 		ActionWakeChanged:       of(RefWake, RefChange, RefCause),
+		ActionReviewWritten:     of(RefWake),
 	}
 }
 
@@ -134,6 +138,7 @@ func tradingNeeds() map[AuditAction][]RefKind {
 		ActionBrokerDifference:  {RefReconciliation, RefCause},
 		ActionBrokerReportKept:  {RefCause},
 		ActionWakeChanged:       {RefFief, RefWake, RefChange},
+		ActionReviewWritten:     {RefFief, RefWake},
 	}
 }
 

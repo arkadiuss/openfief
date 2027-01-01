@@ -152,10 +152,10 @@ func (s *Store) Insert(ctx context.Context, added *app.NewIntent, at time.Time) 
 	b.Queue(`
 		INSERT INTO execution.intent (
 			intent_id, fief_id, origin, side, isin, symbol, units, limit_price, currency, thesis_version, state, route, submitted_at, changed_at,
-			expires_at, max_fee, install_uid)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13, $14, $15, NULLIF($16, ''))`,
+			expires_at, max_fee, install_uid, wake_id)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13, $14, $15, NULLIF($16, ''), NULLIF($17::bigint, 0))`,
 		string(i.ID), string(i.Fief), string(i.Origin), string(i.Side), i.Instrument.ISIN.String(), i.Instrument.Symbol, n[0], n[1],
-		i.Limit.Currency().String(), i.ThesisVersion, string(i.State), string(i.Route), at, nullTime(added.ExpiresAt), fee, added.Install)
+		i.Limit.Currency().String(), i.ThesisVersion, string(i.State), string(i.Route), at, nullTime(added.ExpiresAt), fee, added.Install, added.Wake)
 	b.Queue(`
 		INSERT INTO execution.policy_decision (
 			intent_id, outcome, rules, policy_version, reservation_id, decided_at, band_price, band_currency, band_basis, band_age_days, band_tick)
@@ -561,7 +561,7 @@ const readIntents = `
 		d.band_price::text, d.band_currency, d.band_basis, d.band_age_days, d.band_tick::text,
 		COALESCE(r.outcome, ''), r.rules, COALESCE(r.policy_version, ''),
 		r.band_price::text, r.band_currency, r.band_basis, r.band_age_days, r.band_tick::text,
-		COALESCE(r.approval_ref, ''), i.expires_at, COALESCE(i.install_uid, ''),
+		COALESCE(r.approval_ref, ''), i.expires_at, COALESCE(i.install_uid, ''), COALESCE(i.wake_id, 0),
 		(SELECT json_build_object('account', o.account_id, 'broker', o.broker_order_id, 'units', o.units::text, 'limit', o.limit_price::text,
 				'state', o.state, 'confirmed', o.confirmed_filled::text, 'settled', o.settled, 'forReconciler', o.for_reconciler)
 			FROM execution.broker_order o WHERE o.intent_id = i.intent_id),
@@ -751,6 +751,7 @@ type intentRow struct {
 	approval                                                     string
 	expires                                                      *time.Time
 	install                                                      string
+	wake                                                         int64
 	order                                                        *orderRow
 	fills                                                        []fillRow
 	confirmations                                                []confirmationRow
@@ -798,7 +799,7 @@ func scanIntent(row pgx.CollectableRow) (intentRow, error) {
 		&r.band.price, &r.band.currency, &r.band.basis, &r.band.age, &r.band.tick,
 		&r.routing.outcome, &r.routing.rules, &r.routing.policyVersion,
 		&r.routing.band.price, &r.routing.band.currency, &r.routing.band.basis, &r.routing.band.age, &r.routing.band.tick,
-		&r.approval, &r.expires, &r.install,
+		&r.approval, &r.expires, &r.install, &r.wake,
 		&r.order, &r.fills, &r.confirmations)
 	if err != nil {
 		return intentRow{}, fmt.Errorf("scanning an intent: %w", err)
@@ -824,7 +825,7 @@ func (r *intentRow) placed() (app.Placed, error) {
 		RoutingDecision: execution.PolicyDecision{
 			Outcome: execution.Outcome(r.routing.outcome), Rules: r.routing.rules, PolicyVersion: r.routing.policyVersion, BandQuote: r.routing.band.quote(d),
 		},
-	}, ExpiresAt: timeOf(r.expires), Approval: fiefs.Approval(r.approval), Install: r.install}
+	}, ExpiresAt: timeOf(r.expires), Approval: fiefs.Approval(r.approval), Install: r.install, Wake: r.wake}
 	if o := r.order; o != nil {
 		p.Order = &execution.Order{
 			Intent: p.Intent.ID, Side: p.Intent.Side, BrokerID: execution.BrokerOrderID(o.Broker), Account: ledger.AccountID(o.Account),

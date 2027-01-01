@@ -32,6 +32,7 @@ func loadFixture(t *testing.T, archive string) *archtest.Repo {
 		Module:   "example.com/fix",
 		Patterns: []string{"./..."},
 		Walk:     []string{dir},
+		Tags:     "demohistory",
 		Env:      append(os.Environ(), "GOWORK=off", "GOFLAGS=-mod=mod", "GOPROXY=off"),
 	})
 	if err != nil {
@@ -593,6 +594,56 @@ func main() { _ = otlpmetrichttp.Use }
 			"plugins/ui/main_test.go -> go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
 			"sdk/go/openfief -> go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
 		}},
+		{"root ports: a type that answers no port", archtest.RootPorts, portsFixture + `
+-- cmd/core/main.go --
+package main
+import "example.com/fix/internal/fiefs"
+type pool struct{}
+func (pool) Read(fiefs.ID) error { return nil }
+func main() {}
+`, nil},
+		{"root ports: a type that answers a context's port, by value, by pointer, promoted or behind a build tag", archtest.RootPorts, portsFixture + `
+-- cmd/core/main.go --
+package main
+import (
+	"example.com/fix/internal/fiefs"
+	"example.com/fix/internal/fiefs/app"
+)
+var _ app.Cash
+type byValue struct{}
+func (byValue) Spare(fiefs.ID) error { return nil }
+type byPointer struct{}
+func (*byPointer) Spare(fiefs.ID) error { return nil }
+type promoted struct{ byValue }
+func main() {}
+-- cmd/core/played.go --
+//go:build demohistory
+package main
+import "example.com/fix/internal/fiefs"
+type played struct{}
+func (played) Spare(fiefs.ID) error { return nil }
+`, []string{"cmd/core byPointer: fiefs/app.Cash", "cmd/core byValue: fiefs/app.Cash", "cmd/core played: fiefs/app.Cash", "cmd/core promoted: fiefs/app.Cash"}},
+		{"root amounts: reading, making and showing one, and the demo's files", archtest.RootAmounts, amountsFixture + `
+-- cmd/core/main.go --
+package main
+import "example.com/fix/internal/kernel"
+func read(m *kernel.Money) (int, string) { if m == nil { return 0, "" }; made := kernel.NewMoney(); return made.Amount(), m.String() }
+func main() {}
+-- cmd/core/demoprices.go --
+package main
+import "example.com/fix/internal/kernel"
+func demoSum(a kernel.Money) kernel.Money { return a.Add(a) }
+`, nil},
+		{"root amounts: computing and comparing", archtest.RootAmounts, amountsFixture + `
+-- cmd/core/main.go --
+package main
+import "example.com/fix/internal/kernel"
+type fees struct{}
+func (fees) sum(a kernel.Money) kernel.Money { return a.Add(a).Add(a) }
+func compared(a, b kernel.Money) bool { return a.Cmp(b) < 0 || a == b }
+func passed() func(kernel.Money, kernel.Money) int { return kernel.Money.Cmp }
+func main() {}
+`, []string{"cmd/core compared Money ==", "cmd/core compared Money.Cmp", "cmd/core fees.sum Money.Add", "cmd/core passed Money.Cmp"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

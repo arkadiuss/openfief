@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d300-1-visitors-read-the-agents-thesis",
+  "sourceFile": "cmd/core/playedyear.go",
+  "symbol": "playedOver",
+  "verdict": "keeps",
+  "note": "Only how the trading is built changed (newDemoTrading returns the simulated broker too). The block that creates the thesis grant for the demo's sessions on the agents' account is untouched and still fails the run if it can't.",
+  "statementHash": "sha256:c0d9f38eb22e46faa497db8ffd4bf611e2e618bc4d679ababaf636744d475245",
+  "codeHash": "sha256:4f43da9d3d6501df815568ff003a13c5dbf42dc88d4c8106a95474239592f398",
+  "startLine": 100,
+  "endLine": 157,
+  "recordedAt": "2027-01-01T21:14:56.226Z"
+}
