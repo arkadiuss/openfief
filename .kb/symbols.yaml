@@ -352433,11 +352433,11 @@ symbols:
   - id: SYM-gateway-fiefs-app-ports-eventkinds
     title: EventKinds
     status: active
-    sourceFile: internal/fiefs/app/ports.go
+    sourceFile: internal/fiefs/app/eventkinds.go
     origin:
       kind: agent
-      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
-      recorded_at: 2026-12-24T20:18:05.579Z
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -356858,21 +356858,6 @@ symbols:
         target: TEST-core-wake-events
       - type: implements
         target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-toldintents
-    title: toldIntents
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
   - id: SYM-m1-cmd-core-wakeevents-wakeevents
     title: wakeEvents
     status: active
@@ -356932,34 +356917,6 @@ symbols:
         target: REQ-core-agents-told
   - id: SYM-m1-cmd-core-wakeevents-wakeevents-killed
     title: wakeEvents.killed
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-decided
-    title: wakeEvents.decided
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-answered
-    title: answered
     status: active
     sourceFile: cmd/core/wakeevents.go
     origin:
@@ -424017,3 +423974,369 @@ symbols:
         target: TEST-core-trading-join
       - type: implements
         target: REQ-core-trading-handed
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind
+    title: EventKind
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventsubject
+    title: EventSubject
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventsubjects
+    title: eventSubjects
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-kinds
+    title: Kinds
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-subject
+    title: EventKind.Subject
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-word
+    title: EventKind.Word
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-offief
+    title: EventKind.OfFief
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-ofintentororder
+    title: EventKind.OfIntentOrOrder
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-kindoffiefevent
+    title: KindOfFiefEvent
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-kindtexts
+    title: kindTexts
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-declaredkinds
+    title: declaredKinds
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-testeventkinds
+    title: TestEventKinds
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-testunknowneventkind
+    title: TestUnknownEventKind
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-testeveryfiefeventhasitskind
+    title: TestEveryFiefEventHasItsKind
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-intentkind
+    title: intentKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-orderkind
+    title: orderKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-unbookedkind
+    title: unbookedKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-breachkind
+    title: breachKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-differencekind
+    title: differenceKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-ownersanswer
+    title: ownersAnswer
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-execution-app-events-internal-test-testkindstellwhattheyareof
+    title: TestKindsTellWhatTheyAreOf
+    status: active
+    sourceFile: internal/execution/app/events_internal_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-internal-test-testeverykindispublished
+    title: TestEveryKindIsPublished
+    status: active
+    sourceFile: internal/execution/app/events_internal_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-internal-test-testownersanswer
+    title: TestOwnersAnswer
+    status: active
+    sourceFile: internal/execution/app/events_internal_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-ownersanswer-test-inferredanswer
+    title: inferredAnswer
+    status: active
+    sourceFile: cmd/core/ownersanswer_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-ownersanswer-test-ledgerfixture-saidanswers
+    title: ledgerFixture.saidAnswers
+    status: active
+    sourceFile: cmd/core/ownersanswer_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-ownersanswer-test-testwhatistheownersanswer
+    title: TestWhatIsTheOwnersAnswer
+    status: active
+    sourceFile: cmd/core/ownersanswer_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer

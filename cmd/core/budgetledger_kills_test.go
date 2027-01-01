@@ -30,7 +30,7 @@ type authority struct {
 	before func(t *testing.T, f *ledgerFixture)
 	do     func(ctx context.Context, t *testing.T, f *ledgerFixture) error
 	// event is the last event of the change.
-	event string
+	event fiefsapp.EventKind
 }
 
 // authorities are the changes a kill refuses, by name. Each is of fief-1.
@@ -163,7 +163,7 @@ func (a *authority) wantRefusedByTheRecord(t *testing.T, scope fiefsapp.Scope) {
 	f := newLedgerFixture(t)
 	a.before(t, f)
 	before := f.get(t, "fief-1").Fief.State
-	f.outbox.before = func(kind string) {
+	f.outbox.before = func(kind fiefsapp.EventKind) {
 		if kind != "kill.stands" {
 			return
 		}
@@ -188,13 +188,13 @@ const untilDone patience = 1
 // which has to wait for first's transaction to end: only when it does, or when it
 // is done without waiting, is first let go on. With untilDone it is only once
 // second is done, which gives up waiting. It returns first's error.
-func (f *ledgerFixture) holding(t *testing.T, event string, first func(context.Context) error, second func(context.Context), how ...patience) error {
+func (f *ledgerFixture) holding(t *testing.T, event fiefsapp.EventKind, first func(context.Context) error, second func(context.Context), how ...patience) error {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
 	defer cancel()
 	reached, release := make(chan struct{}), make(chan struct{})
 	held := false
-	f.outbox.before = func(kind string) {
+	f.outbox.before = func(kind fiefsapp.EventKind) {
 		// Only first has got here while it is false: second starts once it is true.
 		if held || kind != event {
 			return
@@ -408,7 +408,7 @@ func (f *ledgerFixture) wantNoneAfterFailures(t *testing.T, scope fiefsapp.Scope
 	t.Helper()
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	waiting := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	kill := func(fails string) {
+	kill := func(fails fiefsapp.EventKind) {
 		t.Helper()
 		f.outbox.fails = fails
 		if _, err := ownerKills(t.Context(), f.ledger, scope); !errors.Is(err, errOutboxDown) {

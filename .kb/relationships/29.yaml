@@ -1973,3 +1973,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-941162e13e68
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-eventkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:46.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7eed83a9064
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-eventkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:46.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f8aad0bee38
+  - type: implements
+    from: SYM-m1-execution-app-events-ownersanswer
+    to: REQ-execution-owners-answer
+    created_at: 2027-01-01T23:03:28.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6e76abaefe7
+  - type: covered_by
+    from: SYM-m1-execution-app-events-ownersanswer
+    to: TEST-execution-owners-answer
+    created_at: 2027-01-01T23:03:28.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-511f2f00900c

@@ -30,7 +30,7 @@ type handBook struct {
 
 // noteKey is what a note is of.
 type noteKey struct {
-	kind  string
+	kind  fiefsapp.EventKind
 	match execution.HandMatch
 }
 

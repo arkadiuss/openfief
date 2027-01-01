@@ -185,7 +185,7 @@ func (l *BudgetLedger) ClearKill(ctx context.Context, scope fiefsapp.Scope, seen
 		if err != nil || !changed {
 			return err //nolint:wrapcheck // wrapped below
 		}
-		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.cleared", Scope: scope, Kill: seen, Approval: by, At: at}})
+		return l.publish(ctx, []fiefsapp.Event{{Kind: fiefsapp.KindKillCleared, Scope: scope, Kill: seen, Approval: by, At: at}})
 	})
 	if err != nil {
 		return fmt.Errorf("clearing a kill: %w", err)
@@ -219,7 +219,7 @@ func (l *BudgetLedger) recordKill(ctx context.Context, k *fiefsapp.SignedKill) e
 		if err != nil {
 			return err
 		}
-		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.recorded", Scope: k.Scope, Kill: id, Session: k.Signature.Session, At: at}})
+		return l.publish(ctx, []fiefsapp.Event{{Kind: fiefsapp.KindKillRecorded, Scope: k.Scope, Kill: id, Session: k.Signature.Session, At: at}})
 	})
 	if err != nil {
 		return fmt.Errorf("%w: %w", fiefsapp.ErrKillUnrecorded, err)
@@ -295,7 +295,7 @@ func (l *BudgetLedger) tellKill(ctx context.Context, k *fiefsapp.StandingKill) e
 		if first, err := l.fiefs.TellKill(ctx, k.ID); err != nil || !first {
 			return err //nolint:wrapcheck // wrapped below
 		}
-		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.stands", Scope: k.Scope, Kill: k.ID, At: k.At}})
+		return l.publish(ctx, []fiefsapp.Event{{Kind: fiefsapp.KindKillStands, Scope: k.Scope, Kill: k.ID, At: k.At}})
 	})
 	if err != nil {
 		return fmt.Errorf("telling the kill: %w", err)
@@ -442,6 +442,6 @@ func (s *step) kill() error {
 	if err != nil {
 		return fmt.Errorf("the fief: %w", err)
 	}
-	s.next, s.event, s.voiding = next, string(fiefs.EventVoidApproval), fiefs.VoidingKill
+	s.next, s.event, s.voiding = next, fiefsapp.KindFiefVoidApproval, fiefs.VoidingKill
 	return nil
 }

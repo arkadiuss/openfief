@@ -1931,3 +1931,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d555b6a16d33
+  - type: implements
+    from: SYM-m1-execution-app-events-breachkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:04.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8967ca5f51b8
+  - type: covered_by
+    from: SYM-m1-execution-app-events-breachkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:05.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c10bbfdb1b

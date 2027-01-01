@@ -230,9 +230,9 @@ func (l *BudgetLedger) stopUnread(ctx context.Context, fief fiefs.ID, why fiefs.
 		if state, changed, err = l.fiefs.Stop(ctx, fief, why, at); err != nil || !changed {
 			return err //nolint:wrapcheck // the caller says what failed
 		}
-		e := fiefsapp.Event{Kind: "fief." + string(fiefs.EventSuspend), Fief: fief, Cause: string(why), At: at}
+		e := fiefsapp.Event{Kind: fiefsapp.KindFiefSuspend, Fief: fief, Cause: string(why), At: at}
 		if state == fiefs.StateProposed {
-			e.Kind, e.Voiding = "fief."+string(fiefs.EventVoidApproval), fiefs.VoidingKill
+			e.Kind, e.Voiding = fiefsapp.KindFiefVoidApproval, fiefs.VoidingKill
 			e.Cause = ""
 		}
 		return l.publish(ctx, []fiefsapp.Event{e})
@@ -268,7 +268,7 @@ func (s *step) suspend(why fiefs.Suspension) error {
 	if err != nil {
 		return fmt.Errorf("the fief: %w", err)
 	}
-	s.next, s.event = next, string(fiefs.EventSuspend)
+	s.next, s.event = next, fiefsapp.KindFiefSuspend
 	return nil
 }
 
@@ -293,7 +293,7 @@ func (l *BudgetLedger) Revoke(ctx context.Context, signed *fiefsapp.SignedRevoca
 		if err := l.requests.VoidRequests(ctx, signed.Fief); err != nil {
 			return fmt.Errorf("ending what waits about the fief: %w", err)
 		}
-		s.next, s.event, s.session, s.revocation = next, string(fiefs.EventRevoke), signed.Signature.Session, signed
+		s.next, s.event, s.session, s.revocation = next, fiefsapp.KindFiefRevoke, signed.Signature.Session, signed
 		return nil
 	})
 }
@@ -317,7 +317,7 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 		if s.next, held, err = s.was.Fief.HandOver(at, ordersOf(open)); err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
-		s.lots, s.event = nil, "hand_over"
+		s.lots, s.event = nil, fiefsapp.KindFiefHandOver
 		if s.same {
 			return nil
 		}

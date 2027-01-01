@@ -8,7 +8,6 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/execution"
-	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/orchestration"
@@ -16,7 +15,7 @@ import (
 
 // tells has the wakes told of what the fiefs and the ledger publish, as an install's core does.
 func (f *wakesFixture) tells() {
-	f.outbox.audit.next = &wakeEvents{wakes: f.wakes, fiefs: f.store, intents: executionpg.New(joined(f.pool)), log: quiet()}
+	f.outbox.audit.next = &wakeEvents{wakes: f.wakes, fiefs: f.store, log: quiet()}
 }
 
 // wantTold checks what the fief's agent was or will be told of, in order: each event's kind and

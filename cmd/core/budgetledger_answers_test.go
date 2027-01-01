@@ -264,7 +264,7 @@ func TestAnswersThatComeTogether(t *testing.T) {
 		once   sync.Once
 		done   = make(chan struct{})
 	)
-	f.outbox.before = func(string) {
+	f.outbox.before = func(fiefsapp.EventKind) {
 		once.Do(func() {
 			go func() {
 				defer close(done)

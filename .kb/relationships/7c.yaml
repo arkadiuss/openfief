@@ -2036,3 +2036,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f576cf12180e
+  - type: specified_by
+    from: REQ-fiefs-event-kinds
+    to: SCEN-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:28.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df29cbe5fc1e

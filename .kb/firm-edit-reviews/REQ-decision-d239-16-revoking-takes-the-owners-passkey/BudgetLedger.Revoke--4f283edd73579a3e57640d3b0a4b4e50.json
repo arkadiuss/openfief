@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-16-revoking-takes-the-owners-passkey",
+  "sourceFile": "internal/execution/app/control.go",
+  "symbol": "BudgetLedger.Revoke",
+  "verdict": "keeps",
+  "note": "Only the step's event is now the constant KindFiefRevoke with the same text. The signed revocation is still required, checked and stored with the change as before.",
+  "statementHash": "sha256:002da8a940b1203a3b96f61f030019e5d35bfce94a264494c0843a2ba4810414",
+  "codeHash": "sha256:596b15b8c8b5cfccf91851a614a43da2965e06b62a30df61d942dbf80a453815",
+  "startLine": 280,
+  "endLine": 299,
+  "recordedAt": "2027-01-01T23:43:52.923Z"
+}

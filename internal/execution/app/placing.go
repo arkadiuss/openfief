@@ -322,7 +322,7 @@ func (g *Gateway) lose(ctx context.Context, p *Placement) error {
 		if !ended {
 			return errAnswered
 		}
-		return g.publish(ctx, &fiefsapp.Event{Kind: "placement.unknown", Fief: p.Fief, Intent: string(p.Intent), At: at})
+		return g.publish(ctx, &fiefsapp.Event{Kind: fiefsapp.KindPlacementUnknown, Fief: p.Fief, Intent: string(p.Intent), At: at})
 	})
 	if errors.Is(err, errAnswered) {
 		return nil

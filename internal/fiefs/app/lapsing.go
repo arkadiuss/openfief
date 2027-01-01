@@ -60,7 +60,7 @@ func (s *Fiefs) ExpireDue(ctx context.Context) ([]fiefs.ID, error) {
 // expireLapsed is Expire for a fief whose approval lapsed, and fails with errNotLapsed for
 // another one.
 func (s *Fiefs) expireLapsed(ctx context.Context, id fiefs.ID) error {
-	e := &Event{Kind: "fief." + string(fiefs.EventExpire)}
+	e := &Event{Kind: KindFiefExpire}
 	return s.inTx(ctx, fiefs.EventExpire, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, nil, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := r.Fief.Expire()

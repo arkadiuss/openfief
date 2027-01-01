@@ -69,7 +69,7 @@ func (g *Gateway) ask(ctx context.Context, o OrderKey, why asked, at time.Time) 
 			return fmt.Errorf("reading the placement: %w", err)
 		}
 		e := &fiefsapp.Event{
-			Kind: "order.cancel_requested", Fief: p.Fief, Intent: string(p.Intent), Account: o.Account,
+			Kind: fiefsapp.KindOrderCancelRequested, Fief: p.Fief, Intent: string(p.Intent), Account: o.Account,
 			Cause: why.cause(), Session: why.session, By: why.by(), At: at,
 		}
 		if e.Intent == "" {
@@ -90,5 +90,5 @@ func (g *Gateway) sending(ctx context.Context, a *attempt) error {
 	if a.stopped {
 		return nil
 	}
-	return g.publish(ctx, &fiefsapp.Event{Kind: "order.sending", Fief: a.Fief, Intent: string(a.Intent), At: a.Began})
+	return g.publish(ctx, &fiefsapp.Event{Kind: fiefsapp.KindOrderSending, Fief: a.Fief, Intent: string(a.Intent), At: a.Began})
 }

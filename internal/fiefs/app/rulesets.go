@@ -125,7 +125,7 @@ func (s *Fiefs) tellRules(ctx context.Context, r *Record, terms *fiefs.Terms) er
 		return err
 	}
 	return s.publish(ctx, &Event{
-		Kind: "fief." + string(EventChangeRules), Fief: r.Fief.ID, Approval: terms.Approval, At: at,
+		Kind: KindFiefChangeRules, Fief: r.Fief.ID, Approval: terms.Approval, At: at,
 		Thesis: r.Thesis,
 	})
 }
@@ -222,7 +222,7 @@ func (s *Fiefs) TightenRules(ctx context.Context, id fiefs.ID, c *fiefs.RuleChan
 // changeRules stores c.To as the fief's rule set, with the event e, which names the
 // approval or the session behind it.
 func (s *Fiefs) changeRules(ctx context.Context, id fiefs.ID, c *fiefs.RuleChange, e *Event) error {
-	e.Kind = "fief." + string(EventChangeRules)
+	e.Kind = KindFiefChangeRules
 	d := &Decision{Event: EventChangeRules, Approval: e.Approval, Asked: AskedRules(c)}
 	err := s.inTx(ctx, EventChangeRules, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {

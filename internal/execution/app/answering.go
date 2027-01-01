@@ -90,14 +90,14 @@ func (l *BudgetLedger) answer(ctx context.Context, a *KeptAnswer) (Answered, err
 		return Answered{}, fmt.Errorf("keeping the answer: %w", err)
 	}
 	events := []fiefsapp.Event{{
-		Kind: "kept_fill.not_the_fiefs", Fief: a.Fief, Intent: string(a.Fill.Intent), Fill: a.Fill.Fill, Session: a.Session, At: a.At,
+		Kind: fiefsapp.KindKeptFillNotTheFiefs, Fief: a.Fief, Intent: string(a.Fill.Intent), Fill: a.Fill.Fill, Session: a.Session, At: a.At,
 	}}
 	out, err := l.bookAnswered(ctx, a, kept, held)
 	if err != nil {
 		return Answered{}, err
 	}
 	if out.Booked {
-		events = append(events, fiefsapp.Event{Kind: "kept_fill.booked_outside", Account: a.Fill.Account, Fill: a.Fill.Fill, Session: a.Session, At: a.At})
+		events = append(events, fiefsapp.Event{Kind: fiefsapp.KindKeptFillBookedOutside, Account: a.Fill.Account, Fill: a.Fill.Fill, Session: a.Session, At: a.At})
 	}
 	return out, l.publish(ctx, events)
 }

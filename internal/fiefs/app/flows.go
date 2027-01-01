@@ -174,7 +174,7 @@ func (s *Fiefs) ValueFlow(ctx context.Context, fief fiefs.ID, id FlowID, before 
 		if err := s.store.SaveFlowValue(ctx, id, ValueAround(before, &after), at); err != nil {
 			return fmt.Errorf("storing the value: %w", err)
 		}
-		return s.publish(ctx, &Event{Kind: "flow.valued", Fief: fief, Fill: f.Fill, At: at})
+		return s.publish(ctx, &Event{Kind: KindFlowValued, Fief: fief, Fill: f.Fill, At: at})
 	})
 	if err != nil {
 		return fmt.Errorf("valuing a cash flow: %w", err)
