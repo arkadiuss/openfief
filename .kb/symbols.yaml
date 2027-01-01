@@ -423951,3 +423951,29 @@ symbols:
         target: TEST-identity-refused-signature-audit
       - type: implements
         target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-valuation-eodhd-usage-countsfor
+    title: countsFor
+    status: active
+    sourceFile: internal/valuation/eodhd/usage.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on EODHD usage answers refused before a day's first request
+      recorded_at: 2027-01-01T19:52:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-usage
+      - type: implements
+        target: REQ-valuation-eodhd-usage
+  - id: SYM-m1-valuation-eodhd-usage-test-testnothingisusedbeforethedaysfirstrequest
+    title: TestNothingIsUsedBeforeTheDaysFirstRequest
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on EODHD usage answers refused before a day's first request
+      recorded_at: 2027-01-01T19:52:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
