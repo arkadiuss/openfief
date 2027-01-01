@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e031d97dcf03
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-wayrefused
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:07:15.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340dd800f201

@@ -2050,3 +2050,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d26dcbbae96
+  - type: verified_by
+    from: SCEN-identity-refused-signature-audit
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:02:13.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28acd32bb663

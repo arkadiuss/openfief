@@ -2064,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3638072c8c3
+  - type: specified_by
+    from: REQ-identity-refused-signature-audited
+    to: SCEN-identity-refused-signature-audit
+    created_at: 2027-01-01T18:02:17.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0009af0307e1

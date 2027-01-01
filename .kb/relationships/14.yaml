@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9fcd8b917e
+  - type: implements
+    from: SYM-m1-identity-app-refusedsignatures-auth-signaturerefused
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:04:07.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ca0468f77be
+  - type: covered_by
+    from: SYM-m1-identity-app-refusedsignatures-auth-signaturerefused
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:04:08.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d85815b65fd

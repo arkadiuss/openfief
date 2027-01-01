@@ -423604,3 +423604,350 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fill-other-figures
+  - id: SYM-m1-identity-auditsignature-signatureactionkinds
+    title: signatureActionKinds
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-issignatureaction
+    title: isSignatureAction
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-validatesignatureentry
+    title: validateSignatureEntry
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-killscope-signedrefs
+    title: KillScope.SignedRefs
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-saleorder-signedrefs
+    title: SaleOrder.SignedRefs
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-revocationorder-signedrefs
+    title: RevocationOrder.SignedRefs
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-signaturerefused
+    title: Auth.signatureRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-killrefused
+    title: Auth.killRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-signersof
+    title: Auth.signersOf
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-enterrefused
+    title: Auth.enterRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-withunaudited
+    title: WithUnaudited
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-drainaudit
+    title: Auth.DrainAudit
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-afteranswers-run
+    title: afterAnswers.run
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-afteranswers-close
+    title: afterAnswers.close
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-cmd-core-auth-logunaudited
+    title: logUnaudited
+    status: active
+    sourceFile: cmd/core/auth.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-cmd-core-serve-core-drainaudit
+    title: core.drainAudit
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-test-testarefusedsignatureisentered
+    title: TestARefusedSignatureIsEntered
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-testtheauditlogneverholdsuparefusedkill
+    title: TestTheAuditLogNeverHoldsUpARefusedKill
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-testarefusedsignaturestaysrefused
+    title: TestARefusedSignatureStaysRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-refusedsigning
+    title: refusedSigning
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-refusedsignings
+    title: refusedSignings
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-wayrefused
+    title: wayRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-waysrefused
+    title: waysRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-authfixture-entriesof
+    title: authFixture.entriesOf
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-authfixture-wantentered
+    title: authFixture.wantEntered
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-afteranswers
+    title: afterAnswers
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T19:07:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited

@@ -1896,3 +1896,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-788754374d37
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-authfixture-wantentered
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:07:50.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e469a797544

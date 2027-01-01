@@ -43,6 +43,8 @@ type memAuthStore struct {
 	useFail error
 	// auditFail, when set, is what AppendAudit returns instead of writing.
 	auditFail error
+	// auditGate, when set, holds every AppendAudit until it is closed.
+	auditGate chan struct{}
 	// beforeCommit, when set, runs before each transaction commits.
 	beforeCommit func()
 	grants       []identity.Grant
@@ -341,6 +343,9 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 }
 
 func (m *memAuthStore) AppendAudit(_ context.Context, e *identity.AuditEntry) error {
+	if m.auditGate != nil {
+		<-m.auditGate
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if m.auditFail != nil {
