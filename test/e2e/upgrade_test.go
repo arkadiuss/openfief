@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -325,6 +326,33 @@ func waitDatabaseRestarted(ctx context.Context, k *kube, logf func(string, ...an
 	})
 	if err != nil {
 		return fmt.Errorf("waiting for the database to restart: %w", err)
+	}
+	return nil
+}
+
+// waitDatabaseImage waits, as the guide has an owner do, until the database runs the PostgreSQL image that the
+// candidate's database file names, when it names another than the published one: CloudNativePG restarts the database
+// for it some time after the apply, while the cluster still counts as ready.
+func waitDatabaseImage(ctx context.Context, k *kube, logf func(string, ...any), published, candidate []byte) error {
+	name := regexp.MustCompile(`(?m)^ {2}imageName: (\S+)$`)
+	want := name.FindSubmatch(candidate)
+	if was := name.FindSubmatch(published); len(want) == 0 || (len(was) > 0 && bytes.Equal(was[1], want[1])) {
+		return nil
+	}
+	logf("e2e: waiting for the database to run %s", want[1])
+	err := waitFor(ctx, databaseTimeout, func(ctx context.Context) (string, bool, error) {
+		pod, getErr := k.clients.CoreV1().Pods(namespace).Get(ctx, "openfief-db-1", metav1.GetOptions{})
+		if apierrors.IsNotFound(getErr) {
+			return "no pod", false, nil
+		}
+		if getErr != nil {
+			return "", false, fmt.Errorf("%w: %w", errRetry, getErr)
+		}
+		got := pod.Spec.Containers[0].Image
+		return fmt.Sprintf("image %s, ready %t", got, podReady(pod)), got == string(want[1]) && podReady(pod), nil
+	})
+	if err != nil {
+		return fmt.Errorf("waiting for the database to run its new image: %w", err)
 	}
 	return nil
 }
@@ -661,6 +689,7 @@ func upgradeAsGuided(t *testing.T, k *kube, published, candidate *bundle) {
 		},
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds, false) },
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database, false) },
+		func() error { return waitDatabaseImage(ctx, k, t.Logf, published.database, candidate.database) },
 		func() error { return waitDatabase(ctx, k, t.Logf) },
 		func() error {
 			if fromFirstRelease() {

@@ -36,6 +36,12 @@
       "groupName": "SpiceDB"
     },
     {
+      "description": "PostgreSQL's major version is a choice: CloudNativePG upgrades the database in place, stopped, when spec.imageName names a newer one",
+      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Toolchains and local clusters used by CI",
       "matchManagers": ["custom.regex"],
       "matchFileNames": [".github/**"],
@@ -54,7 +60,7 @@
       "description": "Third-party images that deploy/ pins by tag and digest, e.g. quay.io/authzed/spicedb:v1.57.1@sha256:...: Renovate updates tag and digest together",
       "managerFilePatterns": ["/^deploy/.+\\.ya?ml$/"],
       "matchStrings": [
-        "image: (?<depName>[a-z0-9][a-z0-9._/-]*):(?<currentValue>[A-Za-z0-9_][A-Za-z0-9_.-]*)@(?<currentDigest>sha256:[a-f0-9]{64})"
+        "(?:image|imageName): (?<depName>[a-z0-9][a-z0-9._/-]*):(?<currentValue>[A-Za-z0-9_][A-Za-z0-9_.-]*)@(?<currentDigest>sha256:[a-f0-9]{64})"
       ],
       "datasourceTemplate": "docker"
     },

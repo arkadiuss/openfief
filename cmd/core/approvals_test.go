@@ -474,10 +474,11 @@ func TestServeWaitsForItsDatabase(t *testing.T) {
 }
 
 // TestDatabaseManifestsPinTheMajor checks that every database cluster we ship or
-// test pins the same major version, one that approvals run on.
+// test pins the same major version, one that approvals run on, and that the one the
+// release ships pins its image by digest, with the tag kept for a reader and Renovate.
 func TestDatabaseManifestsPinTheMajor(t *testing.T) {
 	t.Parallel()
-	pin := regexp.MustCompile(`(?m)^  imageName: ghcr\.io/cloudnative-pg/postgresql:(\d+)-system-trixie$`)
+	pin := regexp.MustCompile(`(?m)^  imageName: ghcr\.io/cloudnative-pg/postgresql:(\d+)-system-trixie(@sha256:[0-9a-f]{64})?$`)
 	for _, path := range []string{"deploy/database/openfief-db.yaml", "deploy/demo/database/cluster.yaml", "test/e2e/testdata/ghostfolio.yaml"} {
 		manifest, err := fs.ReadFile(os.DirFS("../.."), path)
 		if err != nil {
@@ -485,6 +486,8 @@ func TestDatabaseManifestsPinTheMajor(t *testing.T) {
 		}
 		if m := pin.FindAllStringSubmatch(string(manifest), -1); len(m) != 1 || m[0][1] != "18" {
 			t.Errorf("%s pins %v, want one cluster on 18", path, m)
+		} else if path == "deploy/database/openfief-db.yaml" && m[0][2] == "" {
+			t.Errorf("%s names its image by tag alone, want it pinned by digest", path)
 		}
 	}
 }

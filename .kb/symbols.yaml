@@ -424086,3 +424086,15 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-waitdatabaseimage
+    title: waitDatabaseImage
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: deploy/database/openfief-db.yaml
+      recorded_at: 2027-01-01T23:38:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
