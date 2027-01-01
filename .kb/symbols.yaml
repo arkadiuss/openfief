@@ -423494,3 +423494,291 @@ symbols:
         target: TEST-ingest-lot-lines
       - type: implements
         target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-orchestration-review-thesisholds
+    title: ThesisHolds
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-review
+    title: Review
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewchange
+    title: ReviewChange
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewholding
+    title: ReviewHolding
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewintention
+    title: ReviewIntention
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-invalidreview
+    title: invalidReview
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-review-check
+    title: Review.Check
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts
+    title: reviewTexts
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-add
+    title: reviewTexts.add
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-count
+    title: reviewTexts.count
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-checkchanges
+    title: reviewTexts.checkChanges
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-checkholdings
+    title: reviewTexts.checkHoldings
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-notupperalnum
+    title: notUpperAlnum
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-checkintentions
+    title: reviewTexts.checkIntentions
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-review-same
+    title: Review.Same
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-test-areview
+    title: aReview
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-testreviewcheck
+    title: TestReviewCheck
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-repeated
+    title: repeated
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-testreviewsame
+    title: TestReviewSame
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-checkrefused
+    title: checkRefused
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:59:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-manyholdings
+    title: manyHoldings
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:59:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review

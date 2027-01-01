@@ -2546,5 +2546,23 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-d880c1f072e9
+      },
+    {
+        type: implements,
+        from: SYM-m1-orchestration-review-reviewtexts-checkchanges,
+        to: REQ-orchestration-review-shape,
+        created_at: 2027-01-01T16:51:57.251Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-2ee4587458a1
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-orchestration-review-reviewtexts-checkchanges,
+        to: TEST-orchestration-review,
+        created_at: 2027-01-01T16:51:57.407Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-0e253435a555
       }
   ]

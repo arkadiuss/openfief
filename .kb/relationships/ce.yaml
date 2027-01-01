@@ -2309,3 +2309,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d021a5328cd7
+  - type: implements
+    from: SYM-m1-orchestration-review-reviewchange
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:50:17.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c86991b7b008
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewchange
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:50:17.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d24711abaf5

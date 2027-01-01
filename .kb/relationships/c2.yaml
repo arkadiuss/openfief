@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91cc7512665e
+  - type: specified_by
+    from: REQ-orchestration-review-shape
+    to: SCEN-orchestration-review-over-limit
+    created_at: 2027-01-01T16:49:38.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-395b1a0f5bdd
