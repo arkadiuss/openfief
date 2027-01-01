@@ -1679,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53f754e7c379
+  - type: executable_for
+    from: SYM-cmd-core-wakes-listed-testthereviewbeforeisanyinstalls
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T22:02:32.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3c1984d7dd9

@@ -1742,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc6171e69220
+  - type: executable_for
+    from: SYM-cmd-core-wakes-listed-wakeids
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T22:02:03.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edf10023a7e9

@@ -4,9 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 
@@ -156,7 +154,7 @@ func (s *Store) Wake(ctx context.Context, id app.WakeID) (app.Wake, error) {
 // NamedWake returns the wake of the agent with the name, or app.ErrUnknownWake. PostgreSQL
 // takes no text with a zero byte, which no name has.
 func (s *Store) NamedWake(ctx context.Context, agent fiefsapp.AgentID, name app.WakeName) (app.Wake, error) {
-	if !utf8.ValidString(string(name)) || strings.ContainsRune(string(name), 0) {
+	if !stored(string(name)) {
 		return app.Wake{}, app.ErrUnknownWake
 	}
 	return s.oneWake(ctx, "WHERE name = $1 AND agent_id = $2", string(name), string(agent))

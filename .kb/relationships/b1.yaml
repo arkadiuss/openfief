@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-addf9da559b0
+  - type: implements
+    from: SYM-m1-orchestration-postgres-listed-store-reviewwrittenbefore
+    to: REQ-orchestration-wakes-listed
+    created_at: 2027-01-01T21:43:44.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b67f510f4a0c
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-listed-store-reviewwrittenbefore
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T21:43:44.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db1956b9cfd0

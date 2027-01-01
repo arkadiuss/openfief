@@ -1833,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4bb7f1f79ed
+  - type: executable_for
+    from: SYM-cmd-core-wakes-listed-listedreview
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T22:01:46.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d873a3bdb7a4

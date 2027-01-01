@@ -425827,3 +425827,188 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-orchestration-app-listed-listedwake
+    title: ListedWake
+    status: active
+    sourceFile: internal/orchestration/app/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-store-listedwakes
+    title: Store.ListedWakes
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-store-listedwake
+    title: Store.ListedWake
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-store-wakesnumbered
+    title: Store.WakesNumbered
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-store-reviewwrittenbefore
+    title: Store.ReviewWrittenBefore
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-store-listed
+    title: Store.listed
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-scanlistedwake
+    title: scanListedWake
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-postgres-listed-stored
+    title: stored
+    status: active
+    sourceFile: internal/orchestration/postgres/listed.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:41:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wakes-listed
+      - type: implements
+        target: REQ-orchestration-wakes-listed
+  - id: SYM-cmd-core-wakes-listed-wakeday
+    title: wakeDay
+    status: active
+    sourceFile: cmd/core/wakes_listed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:56:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wakes-listed
+  - id: SYM-cmd-core-wakes-listed-listedwakeof
+    title: listedWakeOf
+    status: active
+    sourceFile: cmd/core/wakes_listed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:56:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wakes-listed
+  - id: SYM-cmd-core-wakes-listed-listedreview
+    title: listedReview
+    status: active
+    sourceFile: cmd/core/wakes_listed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:56:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wakes-listed
+  - id: SYM-cmd-core-wakes-listed-wakeids
+    title: wakeIDs
+    status: active
+    sourceFile: cmd/core/wakes_listed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:56:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wakes-listed
+  - id: SYM-cmd-core-wakes-listed-testafiefswakesarelisted
+    title: TestAFiefsWakesAreListed
+    status: active
+    sourceFile: cmd/core/wakes_listed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:56:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wakes-listed
+  - id: SYM-cmd-core-wakes-listed-testthereviewbeforeisanyinstalls
+    title: TestTheReviewBeforeIsAnyInstalls
+    status: active
+    sourceFile: cmd/core/wakes_listed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:56:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wakes-listed

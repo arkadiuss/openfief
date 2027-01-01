@@ -66,8 +66,9 @@ func (s *Store) AddReview(ctx context.Context, w *app.WrittenReview) error {
 		kinds = append(kinds, string(k))
 	}
 	return s.exec(ctx, "storing a review", `INSERT INTO orchestration.review (wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body,
-			wake_cause, wake_began_at, wake_event_kinds)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`, w.Wake, string(w.Fief), string(w.Agent), w.Install, w.ThesisVersion, w.Written, body,
+			wake_cause, wake_began_at, wake_event_kinds, wake_name)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
+			coalesce((SELECT name FROM orchestration.wake WHERE wake_id = $1), gen_random_uuid()::text))`, w.Wake, string(w.Fief), string(w.Agent), w.Install, w.ThesisVersion, w.Written, body,
 		string(w.WakeCause), w.WakeBegan, kinds)
 }
 

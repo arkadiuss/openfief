@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-959c139ecf65
+  - type: verified_by
+    from: SCEN-orchestration-wakes-listed
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T21:42:04.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-956cf720c74e
