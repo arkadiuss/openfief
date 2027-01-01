@@ -78,6 +78,37 @@ site/                    the docs site: Hugo config, theme, site-only pages (doc
 **New context.** Add it to the table above and its terms to the glossary, and get the author's OK. Contexts are design decisions, not refactors.
 
 
+## The composition root
+
+`cmd/core` is the composition root: the one place that builds each context's adapters and hands them to one another. It holds flags and config, pools, construction, the transaction that joins the contexts' stores, start and stop, and the integration tests over the joined database. It decides nothing.
+
+It holds more than that today. Ports are declared by their consumer, so code that answers one context's port from another's data has a home in neither, lands in `package main`, and brings its rules along. Each kind of it has a home:
+
+| What grew in `cmd/core` | Such as | Where it belongs |
+|---|---|---|
+| A decision: a rule, a derivation, or what follows from an event | Which cash backs a lease (`fiefcash.go`), which close values a fief (`fiefvalue.go`), what an agent is told of (`wakeevents.go`) | The `app` package of the context that owns the decision, or its domain package when it is pure |
+| A loop with state | `drawdownwatch.go`, `intentdriver.go`, `tradingloop.go` | That context's `jobs` adapter, as `orchestration/jobs` and `portfolio/jobs` are |
+| A translator: it reads one context to answer another's port | `fiefturnover.go`, `fiefprices.go` | It stays, named in a list (below) |
+| What a page is composed of | `fiefpages.go`, `fiefwaiting.go`, `fiefchoices.go` | `views/app/fiefview` |
+| The demo's market and simulator | Built inside `newTrading` | Handed to `newTrading` from outside, as a real broker will be |
+
+**Ports ask for facts.** A port asks another context for what that context owns: an account's transactions, a sleeve's role. What the consumer makes of it is the consumer's use case. A port that asks for the consumer's own answer, as `SleeveCash` asks for the cash a lease may be backed by, leaves the derivation with no owner.
+
+**Facts of one moment.** Where an answer needs several facts that must be of one moment, the use case says so. It reads them in the caller's transaction and in a stated order, as the ledger is read before the booked fills, or one port returns them together. The integration tests that pin such a moment stay in `cmd/core` and pass unchanged when the code moves: a table test cannot see it.
+
+**Translators.** A translator reads one context to answer another's port. It converts types and decides nothing: it holds no rule and joins no two contexts' data into an answer. Translators stay in `cmd/core`. The architecture test's exceptions name each one with the port it answers, the context it reads and the reason, so a new coupling between contexts is a line that someone reviews.
+
+Once the decisions have moved, the translators are counted, and the author decides then whether they move out too. **(P)** If they do, each becomes an adapter of the context whose port it answers, in a package that imports the context it reads along a context-map arrow, as `execution/postgres` imports `fiefs/app`. The author allows each arrow. Identity imports no other context, so it is open to every context's translator; attention reads the ledger, ingest and valuation, so it gets arrows only from the contexts it does not read. The new arrows are tracked apart from today's, which go on saying what a context's domain and `app` packages may import.
+
+**Architecture tests.** Two tests guard it. Each starts from a baseline of today's breaks, which only shrinks:
+
+- No type in `cmd/core` implements an interface that a context's `app` package declares, unless the exceptions name it. The test sees neither a port that is a function, such as `Told` in `execution/app`, which a closure answers with no type, nor a rule written as a plain function. It says so; the first it may count later, and the second shows in the count below.
+- Nothing in `cmd/core` computes with or compares money, quantities or decimals, the demo's files aside.
+
+CI also prints two counts for `cmd/core`: its lines outside tests, and its functions that branch or loop three times or more. Its lines have no ceiling, since wiring a new context adds honest ones; the second count is the one that should fall.
+
+**Order.** Three steps come before agents with models are built: the tests, so the count can only fall; `newTrading` taking its market, connections, closes and calendar from outside; and typed kinds for the events, with the wake events moving to `orchestration`. The rest runs alongside that work: cash and values, the pages and the loops, whose rules get table tests in their context. Then the translators are counted. Each step changes no behavior.
+
 ## Architecture tests
 
 Lint checks what one file does; architecture tests check how the code fits together, from the whole repository's packages, types, SQL, contracts and tests. They live in [tools/archtest](../../tools/archtest/doc.go) and run in `task check` with the other Go tests (`go test ./...`), and in the pre-commit hook whenever a change can affect them. Each rule they enforce is stated above or in [testing.md](testing.md), and a failure names the rule and this section:
