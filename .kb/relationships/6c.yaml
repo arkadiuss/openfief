@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f90c2cb9e8c
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentsweep-test-errofcall
+    to: TEST-orchestration-no-agent-reaches-anothers
+    created_at: 2027-01-01T21:05:25.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b2f4bd5f124

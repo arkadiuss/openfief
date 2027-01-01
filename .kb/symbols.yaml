@@ -424173,3 +424173,76 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-agentsweep-test-agentrpc
+    title: agentRPC
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-agentrpcs
+    title: agentRPCs
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-awakeagent-secondagent
+    title: awakeAgent.secondAgent
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-everyagentrpciscalled
+    title: everyAgentRPCIsCalled
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-testnoagentreachesanothers
+    title: TestNoAgentReachesAnothers
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-errofcall
+    title: errOfCall
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
