@@ -84,7 +84,7 @@ Everything in this section is proposed and awaits the author.
 
 `cmd/core` is the composition root: the one place that builds each context's adapters and hands them to one another. It holds flags and config, pools, construction, the transaction that joins the contexts' stores, start and stop, and the integration tests over the joined database. It decides nothing.
 
-Today it holds more: 102 files and 20,161 lines outside tests, against 39 and 7,972 at alpha.3, and 58,553 lines of tests in one package. Ports are declared by their consumer, so code that answers one context's port from another's data has a home in neither, lands in `package main`, and brings its rules along. Each kind of it has a home:
+Today it holds more: 102 files and 20,161 lines outside tests, against 39 and 7,972 at alpha.3, and 58,553 lines of tests in one package. Eighty-four of its types answer 162 ports that the contexts declare, against 37 and 89. Ports are declared by their consumer, so code that answers one context's port from another's data has a home in neither, lands in `package main`, and brings its rules along. Each kind of it has a home:
 
 | What grew in `cmd/core` | Such as | Where it belongs |
 |---|---|---|
@@ -97,6 +97,10 @@ Today it holds more: 102 files and 20,161 lines outside tests, against 39 and 7,
 **Ports ask for facts.** A port asks another context for what that context owns: an account's transactions, a sleeve's role. What the consumer makes of it is the consumer's use case. A port that asks for the consumer's own answer, as `SleeveCash` asks for the cash a lease may be backed by, leaves the derivation with no owner.
 
 **Translators.** A translator is an adapter of the context whose port it answers, in a package named for the context it reads. It may import that context's `app` and domain packages along an arrow the context map names, as `execution/postgres` imports `fiefs/app`. It reads and converts types and decides nothing: it holds no rule and joins no two contexts. When two contexts would read each other, the translator belongs to the one downstream, so no arrow points both ways. A new arrow is the author's to allow, like a new context.
+
+The map then has two kinds of arrow. Today's say what a context's domain and `app` packages may import, and they stay as they are. The new ones say only what a translator package may read, and the architecture test tracks the two apart. Identity and attention need no arrow: every context writes audit entries, asks who the owner is and raises attention, so any context's translator may call their `app` packages.
+
+Where translators live is the choice the author has not made. The other way leaves them in `cmd/core` under the rule that they decide nothing: the map stays as it is, and only the second test below can guard it.
 
 **Architecture tests.** Each starts from a baseline of today's breaks, which only shrinks:
 
