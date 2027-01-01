@@ -423725,3 +423725,88 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-upgrade-test-fromfirstrelease
+    title: fromFirstRelease
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-spicedbcredentials
+    title: spicedbCredentials
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-checkseededbyrelease
+    title: checkSeededByRelease
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-checkgrantskept
+    title: checkGrantsKept
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-grantrows
+    title: grantRows
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-grantauditentries
+    title: grantAuditEntries
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-deletecredentialsjobs
+    title: deleteCredentialsJobs
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data

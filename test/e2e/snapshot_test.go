@@ -35,6 +35,10 @@ import (
 //   - Sessions, ceremonies and enrollment codes are ephemeral, the revaluation queue is a work queue, and the
 //     migrations' own bookkeeping records the new migrations.
 //
+// Those are the exceptions of the upgrade from firstRelease. From a later release, which has the migrations above,
+// revalued_at alone is derived (its valuation rules' version is this checkout's), nothing is renamed, and
+// identity.audit_log, which that release keeps already, may have grown as attention.* may.
+//
 // snapshotSchemas are the schemas the contexts own; River's tables and the migrations' are left out.
 func snapshotSchemas() []string {
 	return []string{"attention", "demo", "identity", "ingest", "ledger", "portfolio", "valuation"}
@@ -47,6 +51,9 @@ func ephemeralTables() []string {
 
 // derivedColumns are left out of a table's rows: what the valuation rules derive, and what a migration moved.
 func derivedColumns() map[string][]string {
+	if !fromFirstRelease() {
+		return map[string][]string{"valuation.account_status": {"revalued_at"}}
+	}
 	return map[string][]string{
 		"valuation.holding_valuations": {"net", "liquidation", "tax_cost", "sale_cost", "net_missing", "liquidation_missing"},
 		"valuation.account_status":     {"revalued_at"},
@@ -56,12 +63,18 @@ func derivedColumns() map[string][]string {
 
 // derivedRows leaves a row out of a table: the recorded rules version.
 func derivedRows() map[string]string {
+	if !fromFirstRelease() {
+		return nil
+	}
 	return map[string]string{"valuation.settings": `key <> 'rules_version'`}
 }
 
 // renamedColumns is the one column whose stored values a migration rewrites: what a published row's column should
 // read after the upgrade.
 func renamedColumns() map[string]map[string]string {
+	if !fromFirstRelease() {
+		return nil
+	}
 	return map[string]map[string]string{
 		"ledger.accounts": {"institution": `CASE "institution" WHEN 'treasury-bonds' THEN 'pl-treasury-bonds' ELSE "institution" END`},
 	}
@@ -80,7 +93,11 @@ func upgraded(tables []tableSpec) []tableSpec {
 
 // growingTables only gain rows: every row of before must be in after, and more may be.
 func growingTables() []string {
-	return []string{"attention.items", "attention.changes", "attention.outbox", "attention.published"}
+	tables := []string{"attention.items", "attention.changes", "attention.outbox", "attention.published"}
+	if !fromFirstRelease() {
+		tables = append(tables, "identity.audit_log")
+	}
+	return tables
 }
 
 // tableSpec is what to hash of one table: the columns, and a row filter, or "" for every row.

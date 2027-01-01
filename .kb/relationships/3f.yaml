@@ -2043,3 +2043,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc10a712fc59
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-checkgrantskept
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T22:47:47.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77dfd563a86f
