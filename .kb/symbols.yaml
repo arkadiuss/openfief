@@ -423977,3 +423977,15 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-valuation-eodhd-usage
+  - id: SYM-m1-identity-webauthn-signature-test-testasignaturetakestheuserthere
+    title: TestASignatureTakesTheUserThere
+    status: active
+    sourceFile: internal/identity/webauthn/signature_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found no test that fails without the check that the user was there
+      recorded_at: 2027-01-01T20:07:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-separation-webauthn
