@@ -990,6 +990,14 @@ tasks:
     cmds:
       - bash scripts/release-version.sh '{{.CHANNEL}}' '{{.VERSION}}' {{if .COMMIT}}'{{.COMMIT}}'{{end}}
 
+  release:ci:check:
+    desc: 'Stop a release unless CI''s run of the commit on main finished green (release.yml runs it before publishing; needs gh with GH_TOKEN), e.g. task release:ci:check REPO=owner/name COMMIT=<40 hex digits>'
+    deps: [tool:gojq]
+    requires:
+      vars: [REPO, COMMIT]
+    cmds:
+      - PATH='{{.BIN}}':"$PATH" bash scripts/release-ci-gate.sh '{{.REPO}}' '{{.COMMIT}}'
+
   release:notes:
     desc: 'Release notes from Conventional Commits since the previous release, e.g. task release:notes VERSION=2026.11.0'
     silent: true

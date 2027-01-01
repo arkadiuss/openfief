@@ -2106,3 +2106,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4039a961ba10
+  - type: executable_for
+    from: SYM-release-ci-gate-test-check
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:46.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b6231e0343b

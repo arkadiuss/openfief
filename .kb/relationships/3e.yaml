@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a44663c54807
+  - type: executable_for
+    from: SYM-release-ci-gate-test-gate
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:20.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee4e0eccd1bf
+  - type: executable_for
+    from: SYM-release-ci-gate-test-yes-if
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:31.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5b32b7183b6

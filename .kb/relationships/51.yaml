@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bcca6fd1ad8b
+  - type: verified_by
+    from: SCEN-tooling-release-ci-gate
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:22.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bba54983e761
