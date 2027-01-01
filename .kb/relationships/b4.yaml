@@ -2043,3 +2043,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78e26c04b30a
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-testareviewthatisnotwrittenfailsnothing
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:06:29.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51ffab2d5dce

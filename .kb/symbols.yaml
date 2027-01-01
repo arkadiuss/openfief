@@ -425348,3 +425348,482 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-intent-keeps-wake
+  - id: SYM-m1-plugins-agent-scripted-script-review-done
+    title: Done
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-review
+    title: Review
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-changes
+    title: changes
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-told
+    title: told
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-closes
+    title: closes
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-holdings
+    title: holdings
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-intentions
+    title: intentions
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-next
+    title: next
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-reviewer
+    title: reviewer
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-review
+    title: agent.review
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-unreviewed
+    title: agent.unreviewed
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-answered
+    title: answered
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-answered-submit
+    title: answered.Submit
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-answered-answers
+    title: answered.answers
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testitendseverywakewithareview
+    title: TestItEndsEveryWakeWithAReview
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testareviewthatisnotwrittenfailsnothing
+    title: TestAReviewThatIsNotWrittenFailsNothing
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable
+    title: unwritable
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-details
+    title: unwritable.Details
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-lastreview
+    title: unwritable.LastReview
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-openintents
+    title: unwritable.OpenIntents
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-writereview
+    title: unwritable.WriteReview
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-changes
+    title: changes
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-within
+    title: within
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testareviewofafullfief
+    title: TestAReviewOfAFullFief
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-cmd-core-playedagent-playedagent-plays
+    title: playedAgent.plays
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-cmd-core-playedagent-playedagent-reviews
+    title: playedAgent.reviews
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-cmd-core-playedyear-test-reviewseverywake
+    title: reviewsEveryWake
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-sdk-go-openfief-agent-wake-lastreview
+    title: Wake.LastReview
+    status: active
+    sourceFile: sdk/go/openfief/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agent-wake-writereview
+    title: Wake.WriteReview
+    status: active
+    sourceFile: sdk/go/openfief/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-writtenreview
+    title: writtenReview
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-writereview
+    title: Core.WriteReview
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-reviews
+    title: Core.Reviews
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-test-testawakehasonereview
+    title: TestAWakeHasOneReview
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-sdk-go-agent-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-reviewsawake
+    title: reviewsAWake
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:10:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-texts
+    title: texts
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:10:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-saysthewake
+    title: saysTheWake
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:12:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review

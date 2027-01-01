@@ -1749,3 +1749,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-856a1804bb2c
+  - type: specified_by
+    from: REQ-plugins-agent-scripted-review
+    to: SCEN-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:02:42.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5e7f9f7c4cf
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-review-closes
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:03:55.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c499f392807a
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-review-closes
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:03:55.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7560a15ba3ae

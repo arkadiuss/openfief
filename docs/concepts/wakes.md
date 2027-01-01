@@ -163,3 +163,4 @@ sequenceDiagram
 - Price triggers and the reader's notes, two kinds of event that nothing sends.
 - A trading calendar of a real exchange.
 - The pages where the owner sees and sets a schedule.
+- The owner's read of a fief's wakes and [reviews](agents.md#the-review) (D-298). The store has no query of a fief's reviews but the latest of an install, none of the intents sent in one wake, and pages no further back in the wakes than a count.

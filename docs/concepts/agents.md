@@ -148,7 +148,7 @@ func work(ctx context.Context, w *openfief.Wake) error {
 
 ### Testing an agent
 
-[agenttest](../../sdk/go/openfief/agenttest/agenttest.go) has a `Core` that stands in for the real one on both sides of the contract. A test gives it a fief, a thesis, prices and a function for the rules' verdict, and lets it wake the agent with `Run`. It then looks at what the agent sent (`Sent`). `Core` refuses an intent whose shape the contract doesn't allow, or whose limit price isn't in the lease's currency, so such a mistake shows in the agent's own tests. It knows none of the fief's rules.
+[agenttest](../../sdk/go/openfief/agenttest/agenttest.go) has a `Core` that stands in for the real one on both sides of the contract. A test gives it a fief, a thesis, prices and a function for the rules' verdict, and lets it wake the agent with `Run`. It then looks at what the agent sent (`Sent`) and the reviews it wrote (`Reviews`); `Core` takes one review a wake and hands the latest to the next (`Wake.LastReview`), and checks none of its limits. `Core` refuses an intent whose shape the contract doesn't allow, or whose limit price isn't in the lease's currency, so such a mistake shows in the agent's own tests. It knows none of the fief's rules.
 
 ### The scripted agent
 
@@ -165,7 +165,9 @@ The scripts ([script](../../plugins/agent-scripted/script/script.go)) are pure f
 
 **`trade` goes by the day.** What it sends follows from the last day with a close, the closes, what the fief holds and has left, and the intents still open. The intents' IDs are made of that day and the instrument. So a second wake on the same day can't trade twice, and an agent goes on from where another one stopped: nothing is kept in the plugin.
 
-**The other three do nothing in a wake that only an event caused.** They would answer their own fills and denials with more intents.
+**The other three send nothing in a wake that only an event caused.** They would answer their own fills and denials with more intents.
+
+**Every wake ends with a [review](#the-review)** ([review.go](../../plugins/agent-scripted/script/review.go)), of that wake's own facts: what the wake was told of, what the core answered to the intents, the latest closes that are as new as the last review, what the fief holds, the open intents with the price each waits for, and what the script's rules have it do next. No model writes it, and it says so: whether the thesis holds is always `unsure`, it names no invalidation condition, it doesn't say why it bought anything it holds, since it keeps nothing between wakes, and it leaves the day it looks again unsaid, since the core owns the schedule. A review that can't be written fails nothing: the log says its error's kind.
 
 **`refusals` needs a fief that fits.** A decision names every rule that denied, so an intent that is to be denied by one rule has to satisfy the others:
 
@@ -201,6 +203,7 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 | Each script sends what it should for its fief, the contract allows all of it, and `trade` sends the same in every wake of a day | [script_test.go](../../plugins/agent-scripted/script/script_test.go), [agent_test.go](../../plugins/agent-scripted/agent_test.go) | REQ-plugins-agent-scripted-scripts |
 | Each intent of `refusals` is denied by its own rule and no other | [scriptedagent_test.go](../../cmd/core/scriptedagent_test.go) | REQ-plugins-agent-scripted-scripts |
 | The scripted agent repeats an intent under its ID when the answer got lost, and ends the wake once nothing more will be taken | [agent_test.go](../../plugins/agent-scripted/agent_test.go) | REQ-plugins-agent-scripted-sends |
+| The scripted agent ends each wake with a review of that wake's facts within the contract's limits, and one that can't be written fails nothing | [agent_test.go](../../plugins/agent-scripted/agent_test.go), [script_test.go](../../plugins/agent-scripted/script/script_test.go): `TestAReviewOfAFullFief` | REQ-plugins-agent-scripted-review |
 | Its manifest asks for the agent capability alone, and its config names one of the scripts | [config_test.go](../../plugins/agent-scripted/config_test.go) | REQ-plugins-agent-scripted-config |
 | The core lets in the token of an installed plugin that may use `agent`, and of no earlier install | [agentcallers_test.go](../../cmd/core/agentcallers_test.go): `TestWhichAgentCalls`, `TestAgentsBehindTheWatch` | REQ-core-agent-caller-install |
 | A call is for the caller's own wake, fief, instruments and intents, and everything else reads alike; the fief's own agent is told why it may not call now | [agenttools_test.go](../../cmd/core/agenttools_test.go), [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go) | REQ-orchestration-agent-tools-own |

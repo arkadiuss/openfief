@@ -4,7 +4,7 @@ status: active
 origin:
   kind: agent
   ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
-  recorded_at: '2027-01-01T17:28:07.000Z'
+  recorded_at: '2027-01-01T21:23:18.000Z'
 id: SCEN-orchestration-review-written
 type: scenario
 ---

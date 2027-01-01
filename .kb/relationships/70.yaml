@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-544eaa472079
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-playedagent-plays
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:25.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-778a6eef3f47
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-playedagent-plays
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:25.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ca0141187d3

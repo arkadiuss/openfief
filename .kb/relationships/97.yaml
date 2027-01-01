@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5490f46e5ca1
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-changes
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:07:47.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0ca0331b060

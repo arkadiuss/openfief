@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d1bf526d91a
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-reviewsawake
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:11:01.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bba39b8ef416
