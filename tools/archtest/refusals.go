@@ -17,7 +17,7 @@ const (
 // call: the core, and the connectors that take the owner's own files and
 // entries, whose reason the core shows.
 func answersOwner() []string {
-	return []string{treeInternal, "cmd", "plugins/ibkr-flex", "plugins/treasury-bonds", "plugins/xtb"}
+	return []string{treeInternal, "cmd", "plugins/ibkr-flex", "plugins/pl-treasury-bonds", "plugins/xtb"}
 }
 
 // PublicTexts checks what an error says to whoever made a call: every Connect

@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:e2e.fixture:serves_bond_sources:eq:tru
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-96B8340BEE8F155C
-claim_text: 'The end-to-end institution fixture must serve the treasury-bonds connector''s sources in their real formats: the Ministry of Finance''s gov.pl page and dane.gov.pl resource list leading to a synthetic .xls with each series'' registry ISIN, rates and margin, withheld until the suite publishes it, GUS''s CPI and NBP''s interest rate archive.'
+claim_key: CLAIM-05E7609C498B326E
+claim_text: 'The end-to-end institution fixture must serve the pl-treasury-bonds connector''s sources in their real formats: the Ministry of Finance''s gov.pl page and dane.gov.pl resource list leading to a synthetic .xls with each series'' registry ISIN, rates and margin, withheld until the suite publishes it, GUS''s CPI and NBP''s interest rate archive.'
 origin:
   kind: agent
   recorded_at: '2026-11-08T00:35:48.863Z'

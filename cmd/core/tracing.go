@@ -129,7 +129,10 @@ func newPoolOf(ctx context.Context, dsn string, set func(*pgxpool.Config)) (*pgx
 }
 
 // poolConfig returns the pool configuration for dsn with queryTracer and the
-// timeouts on every connection.
+// timeouts on every connection. Transactions are READ COMMITTED whatever the
+// database's or the role's default is: one that waited for a lock must then read
+// what the one before it committed, or two approvals could lease the same cash
+// of a sleeve (D-238).
 func poolConfig(dsn string, timeouts dbTimeouts) (*pgxpool.Config, error) {
 	cfg, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
@@ -140,6 +143,7 @@ func poolConfig(dsn string, timeouts dbTimeouts) (*pgxpool.Config, error) {
 		cfg.ConnConfig.RuntimeParams = map[string]string{}
 	}
 	timeouts.apply(cfg.ConnConfig.RuntimeParams)
+	cfg.ConnConfig.RuntimeParams["default_transaction_isolation"] = "read committed"
 	return cfg, nil
 }
 

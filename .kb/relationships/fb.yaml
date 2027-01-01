@@ -2057,3 +2057,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f476170734b0
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondrename-test-migrateearlieraccount
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T11:07:11.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-126e808cebad

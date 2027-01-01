@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-valuation-market-data-default-ranking",
+  "sourceFile": "internal/valuation/ranking.go",
+  "symbol": "DefaultInstitution",
+  "verdict": "keeps",
+  "note": "The treasury bond connector's institution is named pl-treasury-bonds. It still ranks first for index readings, NBP for exchange rates and EODHD for prices, and a connector with the earlier ID is read as the same institution.",
+  "statementHash": "sha256:b069e21ee9491081c509bc3689fe4e87a6f9a33f37e345e9867e1b06d51deead",
+  "codeHash": "sha256:ce8b8a8d0a143a473040ded13a7ef38792259535992fea38d3c9415c20d01b94",
+  "startLine": 82,
+  "endLine": 92,
+  "recordedAt": "2027-01-01T10:31:26.626Z"
+}

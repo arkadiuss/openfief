@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea511f950259
+  - type: executable_for
+    from: SYM-m1-ingest-app-connectors-test-testconnectorsearlierinstitution
+    to: TEST-ingest-app-connectors
+    created_at: 2027-01-01T11:07:58.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81ec9ec3e880

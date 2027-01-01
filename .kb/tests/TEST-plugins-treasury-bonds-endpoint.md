@@ -1,7 +1,7 @@
 ---
-title: The treasury-bonds connector takes an https base URL from its config, asks the grant for its host and calls it
+title: The pl-treasury-bonds connector takes an https base URL from its config, asks the grant for its host and calls it
 status: active
-sourceFile: plugins/treasury-bonds/endpoint_test.go
+sourceFile: plugins/pl-treasury-bonds/endpoint_test.go
 verification_scope: unit
 origin:
   kind: agent

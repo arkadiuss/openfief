@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:plugins.treasury_bonds:serves_every_bo
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-0C67A9ED96FA810F
-claim_text: The core must hand each bond lot to the treasury-bonds connector with the account the owner entered it on, the connector must book it there, and the plugin's config must name no account.
+claim_key: CLAIM-6EB2ACE8316C4976
+claim_text: The core must hand each bond lot to the pl-treasury-bonds connector with the account the owner entered it on, the connector must book it there, and the plugin's config must name no account.
 origin:
   kind: agent
   recorded_at: '2026-10-31T13:25:48.369Z'

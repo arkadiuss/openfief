@@ -597,6 +597,10 @@ func (c *Connectors) deliver(ctx context.Context, instance string, id ingest.Bat
 // prepare admits a delivery to import (see deliver): every check and every
 // read, and any call to a connector, before anything of it is written.
 func (c *Connectors) prepare(ctx context.Context, instance string, id ingest.BatchID, source string, mode ingest.Mode, d *Delivery, scope deliveryScope) (*PreparedDelivery, error) {
+	// A connector not yet upgraded may name its institution by an earlier ID.
+	current := *d
+	current.Institution = ingest.CurrentInstitution(d.Institution)
+	d = &current
 	batch, err := ingest.NewBatch(id, d.Institution, source, mode, c.Today())
 	if err != nil {
 		return nil, fmt.Errorf("deliver from %s: %w", instance, err)

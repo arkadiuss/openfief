@@ -727,13 +727,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed2e2962cc7f
-  - type: implements
-    from: SYM-treasurybonds-due-coupons
-    to: REQ-treasurybonds-coupons-since-purchase-every-sync
-    created_at: 2026-11-02T09:21:34.188Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8e0d01a8f170
   - type: executable_for
     from: SYM-ingest-app-test-helper-mem-store-release-sync
     to: TEST-ingest-app-scheduler
@@ -1672,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-514c957328ac
+  - type: implements
+    from: SYM-treasurybonds-due-coupons
+    to: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    created_at: 2027-01-01T10:10:02.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9189c92e7311

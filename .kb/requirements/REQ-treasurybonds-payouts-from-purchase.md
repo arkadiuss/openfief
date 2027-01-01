@@ -1,5 +1,5 @@
 ---
-title: For an account never seeded, the treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
+title: For an account never seeded, the pl-treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
 status: open
 text_ref: docs/DESIGN.md#D-98
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-98
   - lane:strict
-semantic_text: For an account never seeded, the treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
+semantic_text: For an account never seeded, the pl-treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
 logic_claims:
-  - CLAIM-39D74F0FC78BBFCB
+  - CLAIM-FFA914FF8BA28D52
 semantic_clauses:
-  - For an account never seeded, the treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
+  - For an account never seeded, the pl-treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e859b8f28d8703dfb71c28671ff16e3a1229699c18d47bce1ab14847507f9c01
+semantic_source_hash: 3aee3908cdfa291ead1735958b71388aefc198b25cc67ae2d7e69795e5e8ae86
 semantic_inventory:
-  - claim_key: CLAIM-39D74F0FC78BBFCB
-    claim_text: For an account never seeded, the treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch
+  - claim_key: CLAIM-FFA914FF8BA28D52
+    claim_text: For an account never seeded, the pl-treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch
     role: normative
     status: modeled
     span:
       start: 0
-      end: 231
+      end: 234
 origin:
   kind: agent
   recorded_at: '2026-11-01T07:46:18.385Z'
 id: REQ-treasurybonds-payouts-from-purchase
 type: req
 ---
-For an account never seeded, the treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
+For an account never seeded, the pl-treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
 
 ## Context
 

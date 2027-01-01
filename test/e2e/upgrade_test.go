@@ -629,7 +629,7 @@ func checkStoredData(t *testing.T, k *kube, before *snapshot) {
 	t.Helper()
 	var diffs []string
 	err := waitFor(t.Context(), settleTimeout, func(ctx context.Context) (string, bool, error) {
-		after, err := takeSnapshot(ctx, k, before.tables)
+		after, err := takeSnapshot(ctx, k, upgraded(before.tables))
 		if err != nil {
 			return "", false, fmt.Errorf("%w: %w", errRetry, err)
 		}

@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/accounts.go",
   "symbol": "Accounts.Create",
   "verdict": "keeps",
-  "note": "The owner still creates accounts by name; only a name whose account was removed gets a new ID.",
+  "note": "Create maps the institution's earlier ID to today's before it stores the account. The owner-session check still comes first, and the account still gets its institution, name, sleeve and instance.",
   "statementHash": "sha256:c7585009d473ed1c20c442b245c7572787da84519ab230734d95a777c6a2ca1a",
-  "codeHash": "sha256:8f95479305b1e849e40d856e918fee9e84ff53c7e325e9f439b1a0e5f9bc0d10",
-  "startLine": 226,
-  "endLine": 264,
-  "recordedAt": "2026-12-29T19:50:54.098Z"
+  "codeHash": "sha256:1215b2e917ff2705470c70f554e65afb6f48c4b022e1718a8f1e6ec6cc00c491",
+  "startLine": 239,
+  "endLine": 278,
+  "recordedAt": "2027-01-01T10:31:21.535Z"
 }

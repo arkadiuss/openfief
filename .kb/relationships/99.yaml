@@ -609,13 +609,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-367c16300386
   - type: implements
-    from: SYM-treasurybonds-book-maturity
-    to: REQ-treasurybonds-books-maturities
-    created_at: 2026-11-01T08:43:16.674Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5d364042cdc6
-  - type: implements
     from: SYM-ingest-connectrpc-optional-from
     to: REQ-ingest-ticker-opening-lots
     created_at: 2026-11-01T08:03:07.391Z
@@ -1826,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab861358daab
+  - type: implements
+    from: SYM-treasurybonds-book-maturity
+    to: REQ-pl-treasury-bonds-books-maturities
+    created_at: 2027-01-01T10:08:05.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-428ce62a75de

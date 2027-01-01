@@ -34,7 +34,7 @@ The built-in UI must offer an owner-only Add bond lot form on the page of an acc
 
 ## Context
 
-D-49: manual bond-lot entries in the built-in UI go to the core. Showing the form only for the institution treasury-bonds, on the account's page, is this task's narrow reading. Modeled by Claude Code for the manual bond lot task; the author has not reviewed it yet.
+D-49: manual bond-lot entries in the built-in UI go to the core. Showing the form only for the institution pl-treasury-bonds, on the account's page, is this task's narrow reading. Modeled by Claude Code for the manual bond lot task; the author has not reviewed it yet.
 
 ## Source
 

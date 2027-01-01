@@ -86,7 +86,7 @@ func DefaultInstitution(k MarketDataKind) string {
 	case KindFXRates:
 		return "nbp"
 	case KindIndexReadings:
-		return "treasury-bonds"
+		return "pl-treasury-bonds"
 	}
 	return ""
 }

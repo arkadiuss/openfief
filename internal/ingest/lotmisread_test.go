@@ -88,7 +88,7 @@ func TestReadNumberedOrders(t *testing.T) {
 	t.Parallel()
 	const (
 		done   = "EDO0536 40 2026-05-12 cash ordered"
-		redeem = "An order of the kind “Wykup” adds no lot."
+		redeem = "An order of the kind “Wykup” adds no lot. If you no longer hold the bonds bought in another line, remove that line."
 		write  = "Remove the line, or write the lot as a series, a number of bonds and a purchase date."
 	)
 	tests := []struct{ text, lot, says string }{
@@ -104,7 +104,7 @@ func TestReadNumberedOrders(t *testing.T) {
 		{"7\tWykup\t2026-05-12\tEDO0536\t4 000,00 PLN\tZrealizowana", "", redeem},
 		{"Sprzedaż EDO0536 40 2026-05-04", "", "OpenFief doesn't know orders of the kind “Sprzedaż”. " + write},
 		{"EDO0536 40 2026-05-04 sprzedaż", "", "OpenFief doesn't know orders of the kind “sprzedaż”. " + write},
-		{"EDO0536 40 2026-05-04 wykupione", "", "An order of the kind “wykupione” adds no lot."},
+		{"EDO0536 40 2026-05-04 wykupione", "", "An order of the kind “wykupione” adds no lot. If you no longer hold the bonds bought in another line, remove that line."},
 		{"Zakup: EDO0536 40 2026-05-04", "", "OpenFief doesn't know orders of the kind “Zakup:”. " + write},
 		{"EDO0536 40 2026-05-04 Zrealizowana częściowo", "", saysNumber},
 		{"EDO0536 40 2026-05-04 Odrzucona", "", "Its status is “Odrzucona”. Only orders with the status “Zrealizowana” are added."},
@@ -183,7 +183,7 @@ func TestReadTablesBelowNumbers(t *testing.T) {
 		want   []readLine
 	}{
 		{held, []readLine{{1, "EDO0536 40 2026-05-04 cash matures 2036-05-04", ""}, {2, "COI0827 31 2023-08-17 cash matures 2027-08-17", ""}}},
-		{orders, []readLine{{1, "EDO0536 40 2026-05-12 cash ordered", ""}, {2, "", "An order of the kind “Przedterminowy wykup” adds no lot."}}},
+		{orders, []readLine{{1, "EDO0536 40 2026-05-12 cash ordered", ""}, {2, "", "An order of the kind “Przedterminowy wykup” adds no lot. If you no longer hold the bonds bought in another line, remove that line."}}},
 	}
 	for _, above := range []string{
 		"Moje obligacje\n4", "Pokaż\n10", "Pokaż\n10\nwierszy", "1.000", "Stan na\n2026-10-28", "Stan na\n2026-05-20", "2026-10-28",
@@ -315,7 +315,7 @@ func TestReadOrderAboveSeries(t *testing.T) {
 		cells string
 		want  []readLine
 	}{
-		{"Przedterminowy wykup" + row, []readLine{{1, "", "An order of the kind “Przedterminowy wykup” adds no lot."}}},
+		{"Przedterminowy wykup" + row, []readLine{{1, "", "An order of the kind “Przedterminowy wykup” adds no lot. If you no longer hold the bonds bought in another line, remove that line."}}},
 		{"Zamiana" + row, []readLine{{1, "", saysStatus}}},
 		{"Sprzedaż" + row, []readLine{{1, "", "OpenFief doesn't know orders of the kind “Sprzedaż”. " + write}}},
 		{"Konto/ZAKUP" + row, []readLine{{3, "EDO0536 40 2026-05-04 cash", ""}}},

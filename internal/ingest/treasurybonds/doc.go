@@ -3,7 +3,7 @@
 // built-in UI, which the core hands to the connector, into ledger
 // transactions and the series terms valuation needs. Neither the registry
 // nor the bank that sells the bonds offers an API (R-5), so manual entry is
-// this connector's ingest path; the plugin plugins/treasury-bonds serves it
+// this connector's ingest path; the plugin plugins/pl-treasury-bonds serves it
 // to the core.
 //
 // A lot is what D-9 names (series, quantity, purchase date) plus its

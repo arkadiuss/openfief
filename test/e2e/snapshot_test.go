@@ -29,6 +29,9 @@ import (
 //   - ingest.tickers lost three columns to the migration that moved a ticker's confirmation to its institution
 //     (ingest 0015, D-153): isin, currency and confirmed_at now live in ingest.ticker_confirmations, which
 //     checkTickerConfirmations compares with what the seed confirmed. Every other column of the table is compared.
+//   - The institution of an account at the treasury bond registry is renamed by ledger 0015, from "treasury-bonds" to
+//     "pl-treasury-bonds". The published rows are hashed as the migration should leave them and the upgraded ones as
+//     they are, so a row the migration missed, or any other change to an account, still fails.
 //   - Sessions, ceremonies and enrollment codes are ephemeral, the revaluation queue is a work queue, and the
 //     migrations' own bookkeeping records the new migrations.
 //
@@ -54,6 +57,25 @@ func derivedColumns() map[string][]string {
 // derivedRows leaves a row out of a table: the recorded rules version.
 func derivedRows() map[string]string {
 	return map[string]string{"valuation.settings": `key <> 'rules_version'`}
+}
+
+// renamedColumns is the one column whose stored values a migration rewrites: what a published row's column should
+// read after the upgrade.
+func renamedColumns() map[string]map[string]string {
+	return map[string]map[string]string{
+		"ledger.accounts": {"institution": `CASE "institution" WHEN 'treasury-bonds' THEN 'pl-treasury-bonds' ELSE "institution" END`},
+	}
+}
+
+// upgraded returns tables as they are read after the upgrade: every column as it is stored.
+func upgraded(tables []tableSpec) []tableSpec {
+	out := slices.Clone(tables)
+	for i := range out {
+		for column, published := range renamedColumns()[out[i].name] {
+			out[i].columns = strings.Replace(out[i].columns, published, `"`+column+`"`, 1)
+		}
+	}
+	return out
 }
 
 // growingTables only gain rows: every row of before must be in after, and more may be.
@@ -234,11 +256,15 @@ func tablesFrom(lines []string) ([]tableSpec, error) {
 		if slices.Contains(ephemeralTables(), table) || slices.Contains(derivedColumns()[table], column) {
 			continue
 		}
+		expression := `"` + column + `"`
+		if published, renamed := renamedColumns()[table][column]; renamed {
+			expression = published
+		}
 		if n := len(specs); n > 0 && specs[n-1].name == table {
-			specs[n-1].columns += `, "` + column + `"`
+			specs[n-1].columns += ", " + expression
 			continue
 		}
-		specs = append(specs, tableSpec{name: table, columns: `"` + column + `"`, where: derivedRows()[table]})
+		specs = append(specs, tableSpec{name: table, columns: expression, where: derivedRows()[table]})
 	}
 	return specs, nil
 }

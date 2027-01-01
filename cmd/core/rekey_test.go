@@ -29,7 +29,7 @@ import (
 const registryCOI = "PL9999000018"
 
 // rekeyConnector is the couponConnector that also delivers, as the
-// treasury-bonds connector does, the registry ISIN of each instrument the
+// pl-treasury-bonds connector does, the registry ISIN of each instrument the
 // sync request names as provisional whose series its synthetic published
 // data lists (treasurybonds.RegistryISINs): COI1028's. It records what
 // each sync named as provisional.

@@ -2141,3 +2141,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9ad933c706
+  - type: supersedes
+    from: REQ-pl-treasury-bonds-one-instance-all-accounts
+    to: REQ-treasurybonds-one-instance-all-accounts
+    created_at: 2027-01-01T10:12:10.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dcece4184f5
+  - type: constrains
+    from: REQ-pl-treasury-bonds-one-instance-all-accounts
+    to: FACT-SUBJECT-A97736B72BF54BF8
+    created_at: 2027-01-01T10:32:56.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fcb6166d6c0
+  - type: requires_property
+    from: REQ-pl-treasury-bonds-one-instance-all-accounts
+    to: FACT-PROP-pl-treasury-bonds-one-instance-all-accounts
+    created_at: 2027-01-01T10:32:56.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-326c66fdc45c
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondrename-test-earlierbondsconnector-sync
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T11:06:02.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5477a7fdfefb

@@ -209,7 +209,7 @@ func newAccountsClient(t *testing.T, reg *memRegistry, links *memLinks, caller s
 // fixture returns the fakes: acc-bonds stored, ibkr-main's broker accounts.
 func fixture() (*memRegistry, *memLinks) {
 	return &memRegistry{
-			accounts: []ledger.Account{{ID: bondsAccount, Institution: "treasury-bonds", Name: "Bonds"}},
+			accounts: []ledger.Account{{ID: bondsAccount, Institution: "pl-treasury-bonds", Name: "Bonds"}},
 			in:       map[ledger.AccountID]portfolio.SleeveID{bondsAccount: "bonds"},
 			payouts:  map[ledger.AccountID]ingest.PayoutSetting{},
 		},

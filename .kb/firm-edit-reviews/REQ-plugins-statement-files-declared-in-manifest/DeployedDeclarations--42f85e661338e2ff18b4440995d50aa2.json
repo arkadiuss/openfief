@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/kube/discovery.go",
   "symbol": "DeployedDeclarations",
   "verdict": "keeps",
-  "note": "statementFiles still comes only from a signed manifest the operator verified and ran; while another image starts, the last version's.",
+  "note": "DeployedDeclarations now maps each approved institution's earlier ID to today's (ingest.CurrentInstitution). StatementFiles is still read from the running version's manifest, unchanged.",
   "statementHash": "sha256:8da813ee92ddb99db80b364c5e42d8b08057f0827294cba6ea72eed32ef12f93",
-  "codeHash": "sha256:584c5b0d14112600ad886e0dce92f4c140d132003f9a61bdf86115341bdd40fb",
+  "codeHash": "sha256:3189d9aac763a2660a666b24240f369ace5632eb08bd3cd353196ef42ac8adfc",
   "startLine": 205,
   "endLine": 231,
-  "recordedAt": "2026-12-30T11:21:23.434Z"
+  "recordedAt": "2027-01-01T10:31:11.085Z"
 }

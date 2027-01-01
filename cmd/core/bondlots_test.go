@@ -27,7 +27,7 @@ import (
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
-// bondsConnector maps bond lots as the treasury-bonds plugin does, into the
+// bondsConnector maps bond lots as the pl-treasury-bonds plugin does, into the
 // demo's bond account, as of coreNow's date.
 type bondsConnector struct {
 	connectorv1connect.UnimplementedConnectorServiceHandler

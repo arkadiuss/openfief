@@ -1,6 +1,6 @@
 ---
 title: The treasury-bonds connector's config must name no account.
-status: open
+status: closed
 tags:
   - strict-modeling
   - confidence:0.90

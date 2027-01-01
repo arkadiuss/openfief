@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:treasurybonds.coupons:books_from_purch
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-39D74F0FC78BBFCB
-claim_text: For an account never seeded, the treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
+claim_key: CLAIM-FFA914FF8BA28D52
+claim_text: For an account never seeded, the pl-treasury-bonds connector must book every coupon and maturity since purchase in an opening sync batch, and for an account seeded with opening lots only those after its go-live in a transactions batch.
 origin:
   kind: agent
   recorded_at: '2026-11-01T07:46:15.366Z'

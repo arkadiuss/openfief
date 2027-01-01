@@ -11,7 +11,7 @@ import (
 // The synthetic workbook the fixture serves as the Ministry of Finance's
 // retail bond spreadsheet is written here, record by record, as Excel
 // 97-2003 writes one (MS-XLS, BIFF8, in an MS-CFB compound file), so no real
-// spreadsheet is committed. It follows the writer the treasury-bonds
+// spreadsheet is committed. It follows the writer the pl-treasury-bonds
 // reader's own tests use (internal/ingest/treasurybonds/ministry_xls_test.go),
 // with only the two cell kinds the fixture needs: text in LABEL records and
 // numbers in NUMBER records.

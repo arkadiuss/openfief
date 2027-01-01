@@ -34,7 +34,7 @@ A connector's signed manifest must declare the institutions it books for, and th
 
 ## Context
 
-The core trusted the institution a delivery named: it stamped the batch and the market-data sources with it, and the default ranking of sources puts eodhd, nbp and treasury-bonds first, breaking ties by instance name, so an instance named aaa claiming eodhd took EODHD's place. The declaration is signed with the image (D-42) and the install shows it. Recorded with default firmness by the implementation agent of the alpha security fixes (fix/p1-isolation-net), from the security review the author put before the alpha tag. No firm requirement for this part of D-182 existed in kibi on this branch when it was built.
+The core trusted the institution a delivery named: it stamped the batch and the market-data sources with it, and the default ranking of sources puts eodhd, nbp and pl-treasury-bonds first, breaking ties by instance name, so an instance named aaa claiming eodhd took EODHD's place. The declaration is signed with the image (D-42) and the install shows it. Recorded with default firmness by the implementation agent of the alpha security fixes (fix/p1-isolation-net), from the security review the author put before the alpha tag. No firm requirement for this part of D-182 existed in kibi on this branch when it was built.
 
 ## Source
 

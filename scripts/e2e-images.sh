@@ -6,7 +6,7 @@
 #     fixture server (test/e2e/fixture), openfief.test/fixture:e2e, which serves synthetic IBKR Flex, EODHD and NBP
 #     answers over HTTPS with a certificate from a CA the suite makes for each run;
 #   - the plugin images the operator deploys, nbp-fx, the built-in UI, the model-provider model-openai (the demo's
-#     model layer, included and off), the demo's agent agent-scripted, xtb, ibkr-flex, eodhd, treasury-bonds and the
+#     model layer, included and off), the demo's agent agent-scripted, xtb, ibkr-flex, eodhd, pl-treasury-bonds and the
 #     suite's synthetic connector (test/e2e/connector, two images with different manifests), go to the suite's
 #     registry, because the operator deploys a plugin only after it has read the image's signature from its registry
 #     (D-56, D-57). The suite signs them there with a key it makes at run time (test/e2e/registry_test.go);
@@ -55,7 +55,7 @@ case "$shard" in
     bundle=(core operator egress-proxy)
     dockerfiles=(cmd/core/Dockerfile cmd/operator/Dockerfile cmd/egress-proxy/Dockerfile cmd/demo-seed/Dockerfile
       test/e2e/fixture/Dockerfile plugins/nbp-fx/Dockerfile plugins/ui/Dockerfile plugins/xtb/Dockerfile
-      plugins/ibkr-flex/Dockerfile plugins/eodhd/Dockerfile plugins/treasury-bonds/Dockerfile
+      plugins/ibkr-flex/Dockerfile plugins/eodhd/Dockerfile plugins/pl-treasury-bonds/Dockerfile
       plugins/model-openai/Dockerfile plugins/agent-scripted/Dockerfile)
     connectors=(e2e-connector:manifest.json e2e-connector-egress:manifest-egress.json)
     ;;

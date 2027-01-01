@@ -5,7 +5,7 @@ firmness: exploratory
 tags:
   - connectors
 semantic_text: The core must stop syncing an instance at once when a sync leaves its watermark unchanged or ten syncs ran in a row.
-rationale: 'This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change. A connector''s mistake must not make the core sync without end, and ten syncs of the treasury-bonds connector stay under GUS''s 100 requests in 15 minutes.'
+rationale: 'This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change. A connector''s mistake must not make the core sync without end, and ten syncs of the pl-treasury-bonds connector stay under GUS''s 100 requests in 15 minutes.'
 origin:
   kind: agent
   ref: 'The author''s report of 2026-12-29 on the first real deployment: an EDO0932 lot held the bond account back while CPI arrived four years every six hours; D-104 and D-49 in docs/DESIGN.md'
@@ -32,7 +32,7 @@ The core must stop syncing an instance at once when a sync leaves its watermark 
 
 ## Context
 
-This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change. A connector's mistake must not make the core sync without end, and ten syncs of the treasury-bonds connector stay under GUS's 100 requests in 15 minutes.
+This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change. A connector's mistake must not make the core sync without end, and ten syncs of the pl-treasury-bonds connector stay under GUS's 100 requests in 15 minutes.
 
 ## Source
 

@@ -36,7 +36,7 @@ const (
 	bondsAutumn = "2026-11-02"
 	// ministryControl publishes the fixture's ministry data (POST).
 	ministryControl = "/control/ministry"
-	// warsawZone dates the treasury-bonds connector's today.
+	// warsawZone dates the pl-treasury-bonds connector's today.
 	warsawZone = "Europe/Warsaw"
 )
 
@@ -50,14 +50,14 @@ func bondLotForm(series, quantity, purchased, first, margin, fee string) map[str
 }
 
 // bookBonds has the owner create a treasury bond account bound to the
-// treasury-bonds connector and, while the fixture withholds the ministry's
+// pl-treasury-bonds connector and, while the fixture withholds the ministry's
 // data, enter a lot of TOS0329 and one of EDO0534 with their terms, each
 // booking a deposit and a buy on its purchase date (D-98) under its series'
 // provisional ISIN (D-214); entering the TOS lot again changes nothing.
 func (p *dataPath) bookBonds(t *testing.T) {
 	t.Helper()
 	p.owner.postForm(t, "/accounts", map[string]string{
-		"name": bondsAccountName, "institution": "treasury-bonds", "sleeve": p.sleeve, "instance": dpBonds,
+		"name": bondsAccountName, "institution": "pl-treasury-bonds", "sleeve": p.sleeve, "instance": dpBonds,
 	})
 	tos := bondLotForm(seriesTOS, "10", "2026-03-10", "5.65", "0", "0.7")
 	p.owner.postForm(t, "/accounts/"+p.bonds+"/bond-lots", tos)
@@ -72,7 +72,7 @@ func (p *dataPath) bookBonds(t *testing.T) {
 }
 
 // rekeyBonds publishes the fixture's ministry data and syncs the
-// treasury-bonds instance until the core re-keyed both series to the
+// pl-treasury-bonds instance until the core re-keyed both series to the
 // registry's ISINs the data lists (D-214): each buy gets a second version
 // naming the registry's ISIN, which supersedes the first. Then the owner
 // enters a lot of COI1029 leaving its terms to the connector, which books it

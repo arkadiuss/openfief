@@ -1,7 +1,7 @@
 ---
-title: The treasury-bonds plugin maps lots and syncs index readings for the core, reaching only GUS and NBP
+title: The pl-treasury-bonds plugin maps lots and syncs index readings for the core, reaching only GUS and NBP
 status: active
-sourceFile: plugins/treasury-bonds/connector_test.go
+sourceFile: plugins/pl-treasury-bonds/connector_test.go
 origin:
   kind: agent
   recorded_at: '2026-10-29T01:13:50.547Z'

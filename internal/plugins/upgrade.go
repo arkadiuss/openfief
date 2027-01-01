@@ -15,7 +15,8 @@ var ErrNoUpgradeVersion = errors.New("no catalog entry of that version for this 
 // reference, read as ResolveInstallSource reads one, or a catalog version.
 // A version is looked up among the catalog entries of the instance's plugin:
 // those named like the entry that pins current's digest or, when none does,
-// like the entries of current's repository. No such entry of that version
+// like the entries of current's repository; a renamed plugin under both its
+// names. No such entry of that version
 // fails with ErrNoUpgradeVersion; several fail with ErrAmbiguousCatalogName
 // and list them.
 func ResolveUpgradeSource(c *Catalog, current ImageRef, arg string) (InstallSource, error) {
@@ -40,9 +41,11 @@ func ResolveUpgradeSource(c *Catalog, current ImageRef, arg string) (InstallSour
 }
 
 // catalogNamesOf returns the catalog names of the entries that pin image's
-// digest or, when none does, of the entries of its repository.
+// digest or, when none does, of the entries of its repository, and any other
+// name those plugins are listed under.
 func catalogNamesOf(c *Catalog, image ImageRef) map[string]bool {
 	names := map[string]bool{}
+	defer addOtherNames(names)
 	for i := range c.Entries {
 		if c.Entries[i].Image.Digest() == image.Digest() {
 			names[c.Entries[i].Name] = true

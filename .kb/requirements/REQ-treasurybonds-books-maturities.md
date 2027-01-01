@@ -1,6 +1,6 @@
 ---
 title: The treasury-bonds connector must book maturities as it books coupons.
-status: open
+status: closed
 text_ref: design-decisions:D-135#3
 tags:
   - strict-modeling

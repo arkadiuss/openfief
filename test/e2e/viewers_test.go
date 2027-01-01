@@ -188,7 +188,7 @@ func checkViewerReads(t *testing.T, k *kube, o *ownerAPI, viewer string, want []
 	checkViewerUI(t, k, viewer)
 	// A viewer changes nothing: the core refuses an owner call made with their session.
 	_, err = o.accounts.CreateAccount(t.Context(), connectrpc.NewRequest(&ingestv1.CreateAccountRequest{
-		Origin: viewerOrigin, SessionToken: viewer, Name: suiteAccountPrefix + "viewer-account", Institution: "treasury-bonds", Sleeve: string(demo.DefensiveSleeve),
+		Origin: viewerOrigin, SessionToken: viewer, Name: suiteAccountPrefix + "viewer-account", Institution: "pl-treasury-bonds", Sleeve: string(demo.DefensiveSleeve),
 	}))
 	if connectrpc.CodeOf(err) != connectrpc.CodePermissionDenied {
 		t.Fatalf("CreateAccount with a viewer's session: %v, want PermissionDenied", err)

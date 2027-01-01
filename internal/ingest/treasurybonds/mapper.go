@@ -17,7 +17,11 @@ import (
 const Institution = ingest.TreasuryBonds
 
 // SourcePrefix starts the source of every transaction key this connector
-// writes; the ledger account ID follows it.
+// writes; the ledger account ID follows it. It must never change, not even
+// when the connector or its institution is renamed, as both were to
+// "pl-treasury-bonds": it is in the stored transaction keys, by which a lot
+// is found again (D-18), so another prefix would book every bond and coupon
+// a second time.
 const SourcePrefix = "treasury-bonds:"
 
 // checkDigits is how many check digits ProvisionalInstrument tries.

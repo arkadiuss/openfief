@@ -8,4 +8,4 @@ origin:
 id: TEST-core-rekey
 type: test
 ---
-Seeds a COI lot under the ISIN earlier versions derived from its series code with its terms, the owner's exemption class, a delivered display name and a model target, binds a fake treasury-bonds connector that books coupons and answers registry ISINs, and syncs three times: the first names the instrument as provisional and re-keys everything, the next two name nothing and leave the coupons unchanged; every current transaction posts to the registry's instrument under its old key, and the terms, class, name and model target moved (task test:pg).
+Seeds a COI lot under the ISIN earlier versions derived from its series code with its terms, the owner's exemption class, a delivered display name and a model target, binds a fake pl-treasury-bonds connector that books coupons and answers registry ISINs, and syncs three times: the first names the instrument as provisional and re-keys everything, the next two name nothing and leave the coupons unchanged; every current transaction posts to the registry's instrument under its old key, and the terms, class, name and model target moved (task test:pg).

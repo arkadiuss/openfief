@@ -30,7 +30,7 @@ type lotOwner struct {
 func (o *lotOwner) create(t *testing.T) string {
 	t.Helper()
 	got, err := o.accounts.CreateAccount(t.Context(), connect.NewRequest(&ingestv1.CreateAccountRequest{
-		Origin: localUI, SessionToken: o.session, Name: "Mistyped bonds", Sleeve: "bonds", Institution: "treasury-bonds", ConnectorInstance: "bonds-main",
+		Origin: localUI, SessionToken: o.session, Name: "Mistyped bonds", Sleeve: "bonds", Institution: "pl-treasury-bonds", ConnectorInstance: "bonds-main",
 	}))
 	if err != nil {
 		t.Fatalf("CreateAccount: %v", err)

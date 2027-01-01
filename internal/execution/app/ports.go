@@ -4,9 +4,9 @@
 // and the changes of a fief that touch its open intents: its mode, its
 // settings, a kill, a suspension, a revoke, a hand-over and a reactivation.
 //
-// It sends no order and asks no broker: the gateway, not built yet, does what
-// an Outcome says to cancel and reports back what the broker confirmed. Nor
-// does it check who calls: an approval is the reference of one the core
+// The budget ledger sends no order and asks no broker: the Gateway does what an
+// Outcome says to cancel and reports back what the broker confirmed. Nor does
+// it check who calls: an approval is the reference of one the core
 // verified (fiefs.Approval, D-244).
 package app
 

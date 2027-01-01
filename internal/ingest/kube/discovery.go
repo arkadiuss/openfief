@@ -221,7 +221,7 @@ func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 	institutions, _, err := unstructured.NestedStringSlice(u.Object, "status", "effective", "institutions")
 	if err == nil {
 		for _, in := range institutions {
-			d.Institutions = append(d.Institutions, ingest.InstitutionID(in))
+			d.Institutions = append(d.Institutions, ingest.CurrentInstitution(ingest.InstitutionID(in)))
 		}
 	}
 	if d.MarketData {

@@ -1945,3 +1945,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f5f96d93a928
+  - type: verified_by
+    from: SCEN-plugins-renamed
+    to: TEST-plugins-renamed
+    created_at: 2027-01-01T10:13:11.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d38a9948c4e7

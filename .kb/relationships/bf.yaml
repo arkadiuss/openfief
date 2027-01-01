@@ -1980,3 +1980,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a13193085f86
+  - type: validates
+    from: TEST-core-bond-coupons
+    to: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    created_at: 2027-01-01T10:09:24.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f7472c1b4aa

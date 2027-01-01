@@ -151,6 +151,15 @@ func rows(t *testing.T, m *ingest.Mapping) []mapRow {
 	return got
 }
 
+// TestSourcePrefixIsPinned holds the prefix of the stored transaction keys:
+// changing it would book every bond and coupon again.
+func TestSourcePrefixIsPinned(t *testing.T) {
+	t.Parallel()
+	if got := treasurybonds.SourcePrefix; got != "treasury-bonds:" {
+		t.Errorf("SourcePrefix = %q, want %q", got, "treasury-bonds:")
+	}
+}
+
 func TestMap(t *testing.T) {
 	t.Parallel()
 	today := mustDate(t, "2026-10-29")

@@ -59,7 +59,7 @@ const (
 // 4, 5, 6 and 7 on it, criterion 8's charts and criterion 19. It deploys the fixture as an HTTPS Service with a
 // certificate from a CA made for this run, and installs, with the openfief
 // CLI built from this checkout, nbp-fx, eodhd, ibkr-flex and
-// treasury-bonds, each with its base URL on the fixture, the fixture's
+// pl-treasury-bonds, each with its base URL on the fixture, the fixture's
 // Service as its in-cluster service (D-74) and the run's CA in its
 // <instance>--ca-bundle, and the XTB parser, all signed with the run's key.
 // The owner, signed in with a passkey in Chromium (owner.mjs), creates an

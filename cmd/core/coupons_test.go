@@ -23,7 +23,7 @@ import (
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1/connectorv1connect"
 )
 
-// couponConnector books coupons as the treasury-bonds connector does
+// couponConnector books coupons as the pl-treasury-bonds connector does
 // (D-117), from what the sync request says the bound accounts hold, with
 // a synthetic CPI of 2.9% for August 2025, as of 2026-10-29. It records
 // the accounts it was told about.
@@ -59,13 +59,13 @@ func (c *couponConnector) Sync(_ context.Context, req *connect.Request[connector
 	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: d, Watermark: "w"}), nil
 }
 
-// ImportBondLots maps a deleted lot as the treasury-bonds plugin does.
+// ImportBondLots maps a deleted lot as the pl-treasury-bonds plugin does.
 func (c *couponConnector) ImportBondLots(ctx context.Context, req *connect.Request[connectorv1.ImportBondLotsRequest]) (*connect.Response[connectorv1.ImportBondLotsResponse], error) {
 	return bondsConnector{}.ImportBondLots(ctx, req)
 }
 
 // TestSyncBooksBondCoupons checks, through the real core and Postgres,
-// that a sync of the treasury-bonds instance carries what its bound bond
+// that a sync of the pl-treasury-bonds instance carries what its bound bond
 // account holds, with the series terms (D-117), and that the coupons it
 // delivers are booked as interest once, however often it syncs (D-101).
 func TestSyncBooksBondCoupons(t *testing.T) {
@@ -148,7 +148,7 @@ func checkLotDeletedWithCoupons(t *testing.T, dsn string, port int32) {
 
 // seedBondLot books 10 COI1028 bonds bought on 2024-10-10 as an opening
 // lot of the demo bond account on 2025-01-02, with the series' terms
-// (first year 6.55%, margin 1.50%), as the treasury-bonds mapping does,
+// (first year 6.55%, margin 1.50%), as the pl-treasury-bonds mapping does,
 // keyed under the bonds-main instance as its delivery would be.
 func seedBondLot(t *testing.T, dsn string) {
 	t.Helper()

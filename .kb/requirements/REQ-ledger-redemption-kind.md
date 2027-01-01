@@ -38,6 +38,6 @@ D-135 books a maturity as a redemption. A redemption is a kind of its own rather
 
 ## Source
 
-> Each hand-entered bond account has a payout setting matching the option the bond registry offers: coupons and maturities stay as the account's cash, or are paid out. When they are paid out, each is booked as interest or a redemption and then a withdrawal of the same amount, so the account's cash matches the registry and the payout still counts as return. The treasury-bonds connector books maturities as it books coupons.
+> Each hand-entered bond account has a payout setting matching the option the bond registry offers: coupons and maturities stay as the account's cash, or are paid out. When they are paid out, each is booked as interest or a redemption and then a withdrawal of the same amount, so the account's cash matches the registry and the payout still counts as return. The pl-treasury-bonds connector books maturities as it books coupons.
 
 docs/DESIGN.md#D-135

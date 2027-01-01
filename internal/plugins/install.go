@@ -68,8 +68,8 @@ func ResolveInstallSource(c *Catalog, arg string) (InstallSource, error) {
 	case 1:
 		return InstallSource{Image: found[0].Image, Entry: &found[0]}, nil
 	}
-	return InstallSource{}, fmt.Errorf("%w: %q: install one of %s with --version or by image",
-		ErrAmbiguousCatalogName, arg, listEntries(found))
+	return InstallSource{}, fmt.Errorf("%w: %q: install one of %s with --version or by image%s",
+		ErrAmbiguousCatalogName, arg, listEntries(found), laterName(c, arg))
 }
 
 // ResolveInstallVersion reads `openfief plugin install <name> --version
@@ -91,6 +91,9 @@ func ResolveInstallVersion(c *Catalog, name, version string) (InstallSource, err
 	}
 	switch len(found) {
 	case 0:
+		if renamed, ok := renamedVersion(c, name, version); ok {
+			return InstallSource{}, fmt.Errorf("%w: %q version %q: the plugin is renamed: install %s", ErrNotInCatalog, name, version, renamed)
+		}
 		return InstallSource{}, fmt.Errorf("%w: %q version %q", ErrNotInCatalog, name, version)
 	case 1:
 		return InstallSource{Image: found[0].Image, Entry: &found[0]}, nil

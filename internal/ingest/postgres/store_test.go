@@ -162,7 +162,7 @@ func TestSyncStoreHoldsAndReleasesClaims(t *testing.T) {
 	if err := s.StartBatch(ctx, "bonds-main", app.OpenBatch{ID: "b-1", Mode: ingest.ModeOpening}, t0()); err != nil {
 		t.Fatalf("StartBatch: %v", err)
 	}
-	b := &ingest.Batch{ID: "b-1", Institution: "treasury-bonds", Source: app.SourceSync, Mode: ingest.ModeOpening}
+	b := &ingest.Batch{ID: "b-1", Institution: "pl-treasury-bonds", Source: app.SourceSync, Mode: ingest.ModeOpening}
 	hold := t0().Add(20 * time.Minute)
 	if err := s.CompleteSync(ctx, b, "", succeeded("bonds-main", b, t0().Add(time.Hour), t0().Add(time.Minute)), hold); err != nil {
 		t.Fatalf("CompleteSync holding the claim: %v", err)
@@ -275,7 +275,7 @@ func TestRecordBatch(t *testing.T) {
 		Assertions: 2, Imported: ingest.ImportSummary{New: 2, Unchanged: 1, FailedAssertions: 1},
 		Problems: []ingest.Problem{ingest.Skipped("row 3", "summary row"), ingest.Unsupported("row 4", "option trade")},
 	}
-	entry := &ingest.Batch{ID: "b-8", Institution: "treasury-bonds", Source: app.SourceEntry, Mode: ingest.ModeTransactions, Transactions: 2}
+	entry := &ingest.Batch{ID: "b-8", Institution: "pl-treasury-bonds", Source: app.SourceEntry, Mode: ingest.ModeTransactions, Transactions: 2}
 	for _, b := range []*ingest.Batch{upload, entry} {
 		if err := s.RecordBatch(ctx, "flex-main", b); err != nil {
 			t.Fatalf("RecordBatch %s: %v", b.ID, err)

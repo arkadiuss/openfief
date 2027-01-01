@@ -714,13 +714,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-07f084e51ab6
   - type: implements
-    from: SYM-treasurybonds-coupon-sync-coupons
-    to: REQ-treasurybonds-coupons-since-purchase-every-sync
-    created_at: 2026-11-02T11:23:41.480Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d2ac8ad3f4f5
-  - type: implements
     from: SYM-archtest-banned
     to: REQ-tooling-archtest-imports
     created_at: 2026-11-06T18:07:57.646Z
@@ -1924,3 +1917,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e9d5f016dcc
+  - type: implements
+    from: SYM-treasurybonds-coupon-sync-coupons
+    to: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    created_at: 2027-01-01T10:11:31.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-254d2d5538a9

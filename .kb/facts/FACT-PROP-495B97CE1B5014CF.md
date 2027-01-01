@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:plugins.treasury_bonds:maps_lots_and_s
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-53F6EBD54B1F3EC7
-claim_text: The treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
+claim_key: CLAIM-843D38DD1DE70DE5
+claim_text: The pl-treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
 origin:
   kind: agent
   recorded_at: '2026-10-29T03:56:54.755Z'

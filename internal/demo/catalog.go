@@ -33,7 +33,7 @@ const (
 const (
 	IBKRInstitution  = "ibkr"
 	XTBInstitution   = "xtb"
-	BondsInstitution = "treasury-bonds"
+	BondsInstitution = "pl-treasury-bonds"
 	// AgentsInstitution is the made-up broker of AgentsAccount.
 	AgentsInstitution = "practice-broker"
 )

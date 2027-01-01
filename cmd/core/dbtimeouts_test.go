@@ -111,10 +111,23 @@ func show(t *testing.T, pool *pgxpool.Pool, name string) string {
 
 // TestPoolStartsEveryConnectionWithTheTimeouts checks over a real database
 // (D-211) that a pool from newPool starts every connection with the default
-// timeouts, and with the environment's value for the one it sets.
+// timeouts, and with the environment's value for the one it sets. Its
+// transactions are READ COMMITTED, also on a database with another default,
+// which the lease checks count on (D-238).
 func TestPoolStartsEveryConnectionWithTheTimeouts(t *testing.T) {
 	dsn := emptyDatabase(t)
 	t.Setenv(dbIdleInTransactionTimeoutEnv, "45s")
+	setup, err := pgx.Connect(t.Context(), dsn)
+	if err != nil {
+		t.Fatalf("connecting: %v", err)
+	}
+	database := pgx.Identifier{setup.Config().Database}.Sanitize()
+	if _, err = setup.Exec(t.Context(), `ALTER DATABASE `+database+` SET default_transaction_isolation = 'repeatable read'`); err != nil {
+		t.Fatalf("setting the database's default: %v", err)
+	}
+	if err = setup.Close(t.Context()); err != nil {
+		t.Fatalf("closing: %v", err)
+	}
 	pool, err := newPool(t.Context(), dsn)
 	if err != nil {
 		t.Fatalf("newPool: %v", err)
@@ -125,6 +138,9 @@ func TestPoolStartsEveryConnectionWithTheTimeouts(t *testing.T) {
 	}
 	if got := show(t, pool, "idle_in_transaction_session_timeout"); got != "45s" {
 		t.Errorf("idle_in_transaction_session_timeout = %q, want the environment's 45s", got)
+	}
+	if got := show(t, pool, "transaction_isolation"); got != "read committed" {
+		t.Errorf("transaction_isolation = %q, want read committed whatever the database's default", got)
 	}
 }
 

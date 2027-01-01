@@ -48,9 +48,9 @@ const (
 )
 
 // ErrBadWatermark reports a sync watermark this connector never returned.
-var ErrBadWatermark = errors.New("not a treasury-bonds index watermark")
+var ErrBadWatermark = errors.New("not a pl-treasury-bonds index watermark")
 
-// IndexWatermark is the treasury-bonds connector's sync watermark: the last
+// IndexWatermark is the pl-treasury-bonds connector's sync watermark: the last
 // month whose CPI and whose reference-rate reading it delivered, each as
 // that month's first day, or zero before the first.
 type IndexWatermark struct {

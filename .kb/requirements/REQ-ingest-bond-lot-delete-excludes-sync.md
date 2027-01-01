@@ -34,7 +34,7 @@ A bond lot deletion and a sync of the account's connector instance must never ov
 
 ## Context
 
-D-154 has deleting a bond lot also delete the coupons booked for it and their cash. A sync reads the account's open lots when it starts and imports the coupons when the connector answers, so a deletion in between left a coupon of the deleted lot booked: cash that was never paid, and silent. On 2026-11-02 the design session, for the author, asked for the race to be closed rather than documented, choosing between serializing the deletion with the instance's sync and refusing coupons of a lot no longer open at import. This requirement takes the first: the scheduler's single-flight claim in the ingest schema already serializes syncs, and refusing at import would need the core to read the treasury-bonds connector's keys, while the core holds no bond logic (D-117).
+D-154 has deleting a bond lot also delete the coupons booked for it and their cash. A sync reads the account's open lots when it starts and imports the coupons when the connector answers, so a deletion in between left a coupon of the deleted lot booked: cash that was never paid, and silent. On 2026-11-02 the design session, for the author, asked for the race to be closed rather than documented, choosing between serializing the deletion with the instance's sync and refusing coupons of a lot no longer open at import. This requirement takes the first: the scheduler's single-flight claim in the ingest schema already serializes syncs, and refusing at import would need the core to read the pl-treasury-bonds connector's keys, while the core holds no bond logic (D-117).
 
 ## Source
 

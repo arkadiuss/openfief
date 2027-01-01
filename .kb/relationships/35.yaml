@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1520606aa60d
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondrename-test-earlierbondsconnector-importbondlots
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T11:06:13.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c85e0f43a211

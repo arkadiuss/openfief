@@ -218,7 +218,7 @@ func TestReadBondOrders(t *testing.T) {
 		{1, "COI0530 123 2026-05-12 cash ordered", ""},
 		{2, "EDO0536 7 2026-05-12 exchange ordered", ""},
 		{3, "", "Its status is “Oczekuje na opłacenie”. Only orders with the status “Zrealizowana” are added."},
-		{4, "", "An order of the kind “Przedterminowy wykup” adds no lot."},
+		{4, "", "An order of the kind “Przedterminowy wykup” adds no lot. If you no longer hold the bonds bought in another line, remove that line."},
 		{5, "", "The number of bonds can't be worked out from the order's value. Instead, " + write},
 		{6, "", "The order's date isn't in the month this series was sold, so it isn't the purchase date. Instead, " + write},
 		{7, "", "OpenFief doesn't know orders of the kind “Transfer”. Remove the line, or " + write},
@@ -309,7 +309,10 @@ func TestReadBondLotLinesBounds(t *testing.T) {
 	t.Parallel()
 	const line = "EDO0536 40 2026-05-04\n"
 	today := onDay(t, "2026-10-29")
-	for name, text := range map[string]string{"empty": "", "blank": " \n\t\n", "no series": "Moje obligacje\n2026-10-28", "too long": strings.Repeat(line, ingest.MaxBondLotLines+1)} {
+	for name, text := range map[string]string{
+		"empty": "", "blank": " \n\t\n", "no series": "Moje obligacje\n2026-10-28", "too long": strings.Repeat(line, ingest.MaxBondLotLines+1),
+		"too many bytes": strings.Repeat("Konto\n", 30_000), "a line too long": line + strings.Repeat("1 000,00 PLN ", 200),
+	} {
 		if got, err := ingest.ReadBondLotLines(text, today); !errors.Is(err, ingest.ErrBondLotLines) || got.Lines != nil {
 			t.Errorf("%s: %d lines, %v; want ErrBondLotLines", name, len(got.Lines), err)
 		}

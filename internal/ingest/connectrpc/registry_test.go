@@ -29,7 +29,7 @@ func TestRegistryISINsRoundTrip(t *testing.T) {
 		t.Fatalf("ParseISIN: %v", err)
 	}
 	want := []ingest.RegistryISIN{{Instrument: ledger.Instrument{ISIN: provisional, Symbol: "EDO0536"}, ISIN: registry}}
-	d := &connectorv1.Delivery{BatchId: "b-1", Institution: "treasury-bonds", RegistryIsins: delivery.RegistryISINs(want)}
+	d := &connectorv1.Delivery{BatchId: "b-1", Institution: "pl-treasury-bonds", RegistryIsins: delivery.RegistryISINs(want)}
 	got, err := deliveryFrom(d, "b-1", "")
 	if err != nil {
 		t.Fatalf("deliveryFrom: %v", err)

@@ -1,5 +1,5 @@
 ---
-title: The treasury-bonds connector books each matured lot as a redemption and pays out what the account pays out
+title: The pl-treasury-bonds connector books each matured lot as a redemption and pays out what the account pays out
 status: active
 sourceFile: internal/ingest/treasurybonds/maturities_test.go
 verification_scope: unit

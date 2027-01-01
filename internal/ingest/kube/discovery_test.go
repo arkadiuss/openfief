@@ -163,6 +163,11 @@ func TestDeployedDeclarations(t *testing.T) {
 			name: "institutions declared, one approved", manifest: map[string]any{"institutions": []any{"ibkr", "ibkr-ie"}},
 			granted: map[string]any{"institutions": []any{"ibkr"}}, want: ingest.Declarations{Institutions: []ingest.InstitutionID{"ibkr"}},
 		},
+		{
+			name:     "the treasury bond registry's earlier ID, as a plugin not yet upgraded declares it",
+			manifest: map[string]any{"institutions": []any{"treasury-bonds"}}, granted: map[string]any{"institutions": []any{"treasury-bonds"}},
+			want: ingest.Declarations{Institutions: []ingest.InstitutionID{"pl-treasury-bonds"}},
+		},
 		{name: "institutions declared, none approved", manifest: map[string]any{"institutions": []any{"ibkr"}}},
 		{name: "institutions not strings", manifest: map[string]any{"institutions": []any{"ibkr"}}, granted: map[string]any{"institutions": []any{int64(1)}}},
 		{name: "nothing running"},

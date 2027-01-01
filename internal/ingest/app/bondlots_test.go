@@ -109,7 +109,7 @@ func bondDelivery(t *testing.T, account ledger.AccountID) app.Delivery {
 		t.Fatalf("building the delivery: %v", err)
 	}
 	return app.Delivery{
-		Institution: "treasury-bonds",
+		Institution: "pl-treasury-bonds",
 		Mapping:     ingest.Mapping{Transactions: []ledger.Transaction{deposit, buy}},
 		BondTerms:   []ingest.BondTerms{{Instrument: in, Terms: l.Terms}},
 	}
@@ -146,7 +146,7 @@ func TestBondLotsAdd(t *testing.T) {
 		t.Fatalf("Add: %v", err)
 	}
 	want := ingest.Batch{
-		ID: "b-1", Institution: "treasury-bonds", Source: app.SourceEntry, Mode: ingest.ModeTransactions, Started: march2(t),
+		ID: "b-1", Institution: "pl-treasury-bonds", Source: app.SourceEntry, Mode: ingest.ModeTransactions, Started: march2(t),
 		Transactions: 2, Imported: ingest.ImportSummary{New: 2}, Accounts: []ledger.AccountID{bondsAccount},
 		PerAccount: []ingest.AccountCounts{{Account: bondsAccount, Transactions: 2}},
 	}

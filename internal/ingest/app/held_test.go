@@ -143,7 +143,7 @@ func (f *fixedHeld) HeldAccounts(_ context.Context, accounts []ledger.AccountID)
 // booking (D-154), and that a sync failing to read them releases the claim.
 func TestSchedulerReadsHoldingsUnderItsClaim(t *testing.T) {
 	t.Parallel()
-	caller := &fakeCaller{delivery: app.Delivery{Institution: "treasury-bonds"}}
+	caller := &fakeCaller{delivery: app.Delivery{Institution: "pl-treasury-bonds"}}
 	conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
 	conns.Bindings = &fakeBindings{accounts: []ledger.AccountID{"acc-1"}}
 	source := &fixedHeld{}
@@ -192,7 +192,7 @@ func TestSchedulerSendsWhatBoundAccountsHold(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			caller := &fakeCaller{delivery: app.Delivery{Institution: "treasury-bonds"}}
+			caller := &fakeCaller{delivery: app.Delivery{Institution: "pl-treasury-bonds"}}
 			conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
 			conns.Bindings = &fakeBindings{accounts: tt.bound}
 			source := &fixedHeld{held: held}

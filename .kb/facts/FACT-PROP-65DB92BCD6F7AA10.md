@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:treasurybonds.maturities:books_maturit
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-2825F44C127438A9
-claim_text: The treasury-bonds connector must book each open lot that matured on or before today as a redemption on its maturity date at the redemption value the Polish pack gives it, with Belka tax on its interest and purchase discount by the account's wrapper, keyed per lot so it is booked once.
+claim_key: CLAIM-BFD06C525C565366
+claim_text: The pl-treasury-bonds connector must book each open lot that matured on or before today as a redemption on its maturity date at the redemption value the Polish pack gives it, with Belka tax on its interest and purchase discount by the account's wrapper, keyed per lot so it is booked once.
 origin:
   kind: agent
   recorded_at: '2026-11-01T07:45:21.696Z'

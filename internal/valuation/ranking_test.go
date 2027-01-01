@@ -33,7 +33,7 @@ func TestRankSources(t *testing.T) {
 		{Kind: valuation.KindPrices, Name: "prices-eu", Institution: "eodhd"},
 		{Kind: valuation.KindFXRates, Name: "nbp-fx", Institution: "nbp"},
 		{Kind: valuation.KindFXRates, Name: "ecb-fx", Institution: "ecb"},
-		{Kind: valuation.KindIndexReadings, Name: "bonds", Institution: "treasury-bonds"},
+		{Kind: valuation.KindIndexReadings, Name: "bonds", Institution: "pl-treasury-bonds"},
 		{Kind: valuation.KindIndexReadings, Name: "gus", Institution: "gus"},
 	}
 	tests := []struct {
@@ -53,7 +53,7 @@ func TestRankSources(t *testing.T) {
 		},
 		{
 			name: "index readings by default: the treasury bond connector first", kind: valuation.KindIndexReadings,
-			want: []valuation.RankedSource{{Name: "bonds", Institution: "treasury-bonds"}, {Name: "gus", Institution: "gus"}},
+			want: []valuation.RankedSource{{Name: "bonds", Institution: "pl-treasury-bonds"}, {Name: "gus", Institution: "gus"}},
 		},
 		{
 			name: "the owner's order first, the rest by default after it", kind: valuation.KindPrices,

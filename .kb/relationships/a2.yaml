@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf016ffca9d9
+  - type: implements
+    from: SYM-views-kube-plugins-institutions
+    to: REQ-ingest-renamed-institution-read-as-current
+    created_at: 2027-01-01T10:13:42.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-922db8fb6f8f
+  - type: covered_by
+    from: SYM-views-kube-plugins-institutions
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T10:13:42.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-481f744dcd3c

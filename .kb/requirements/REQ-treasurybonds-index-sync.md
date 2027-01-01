@@ -1,5 +1,5 @@
 ---
-title: A treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
+title: A pl-treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
 status: open
 text_ref: docs/DESIGN.md#D-9
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-9
   - lane:strict
-semantic_text: A treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
+semantic_text: A pl-treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
 logic_claims:
-  - CLAIM-77C5223280767368
+  - CLAIM-AC67F05C8073EC6D
 semantic_clauses:
-  - A treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
+  - A pl-treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 2d6e12a7a9fca2317ac589ba3834c043ce2b61dd24dd8eb2ecca90fb65ea0a17
+semantic_source_hash: b1e44698e70aab7241934fe0f5ec7f6db7fc26c8df0fab13f02da370939890d3
 semantic_inventory:
-  - claim_key: CLAIM-77C5223280767368
-    claim_text: A treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark
+  - claim_key: CLAIM-AC67F05C8073EC6D
+    claim_text: A pl-treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark
     role: normative
     status: modeled
     span:
       start: 0
-      end: 284
+      end: 287
 origin:
   kind: agent
   recorded_at: '2026-10-29T03:56:51.379Z'
 id: REQ-treasurybonds-index-sync
 type: req
 ---
-A treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
+A pl-treasury-bonds connector sync must deliver, after its watermark, each final monthly CPI reading and, for each month whose reference-rate day is over, the NBP reference rate in force on that day, each dated on its month's first day, and return the last month of each as its watermark.
 
 ## Context
 

@@ -32,7 +32,7 @@
 //   sleeve, a tax wrapper the jurisdiction pack doesn't have, a fee rule
 //   whose rates aren't decimal fractions from 0 up to 1 or whose minimum
 //   is negative or has no currency, a paid-out payout setting on an
-//   account that is not at the "treasury-bonds" institution (D-135), or a
+//   account that is not at the "pl-treasury-bonds" institution (D-135), or a
 //   malformed instance name fails with INVALID_ARGUMENT; a name
 //   whose ID is taken with ALREADY_EXISTS; an unknown account with
 //   NOT_FOUND; a broker account the instance never reported, or one mapped
@@ -66,7 +66,7 @@ const (
 
 // BondPayout is the payout setting of a hand-entered bond account
 // (D-135), matching the option the bond registry offers. Only an account
-// at the "treasury-bonds" institution may be paid out; asking for it on
+// at the "pl-treasury-bonds" institution may be paid out; asking for it on
 // another fails with INVALID_ARGUMENT. A change takes effect on the day
 // it is made: a coupon or maturity follows the setting in force on the
 // day it falls due.
@@ -348,7 +348,7 @@ type CreateAccountRequest struct {
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
 	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	Name         string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	// The institution's ID, such as "ibkr" or "treasury-bonds". Empty takes
+	// The institution's ID, such as "ibkr" or "pl-treasury-bonds". Empty takes
 	// the broker account's institution, as its connector reported it.
 	Institution string `protobuf:"bytes,4,opt,name=institution,proto3" json:"institution,omitempty"`
 	// The ID of a stored sleeve.

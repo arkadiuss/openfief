@@ -147,7 +147,7 @@ func (m *memTerms) EarlierPayments(_ context.Context, account ledger.AccountID) 
 // U0000001, unmapped, and U0000002, mapped to acc-bonds, reported by
 // ibkr-main.
 func newAccounts() (*app.Accounts, *memAccounts, *memBindings, *fakeBrokers) {
-	ledgerFake := &memAccounts{accounts: []ledger.Account{{ID: bondsAccount, Institution: "treasury-bonds", Name: "Bonds"}}}
+	ledgerFake := &memAccounts{accounts: []ledger.Account{{ID: bondsAccount, Institution: "pl-treasury-bonds", Name: "Bonds"}}}
 	bindings := &memBindings{}
 	brokers := &fakeBrokers{accounts: []ingest.BrokerAccount{
 		{Instance: "ibkr-main", ID: "U0000001", Institution: "ibkr"},
@@ -182,9 +182,14 @@ func TestAccountsCreate(t *testing.T) {
 		},
 		{
 			name:      "an account of a connector that names its accounts itself",
-			in:        app.NewAccount{Name: "Obligacje skarbowe", Institution: "treasury-bonds", Sleeve: "bonds", Instance: "bonds-main"},
-			want:      entry(ledger.Account{ID: "obligacje-skarbowe", Institution: "treasury-bonds", Name: "Obligacje skarbowe"}, "bonds", "taxable", nil),
+			in:        app.NewAccount{Name: "Obligacje skarbowe", Institution: "pl-treasury-bonds", Sleeve: "bonds", Instance: "bonds-main"},
+			want:      entry(ledger.Account{ID: "obligacje-skarbowe", Institution: "pl-treasury-bonds", Name: "Obligacje skarbowe"}, "bonds", "taxable", nil),
 			wantBound: []ledger.AccountID{"obligacje-skarbowe"},
+		},
+		{
+			name: "an institution named by its earlier ID",
+			in:   app.NewAccount{Name: "Bonds IKE", Institution: "treasury-bonds", Sleeve: "bonds"},
+			want: entry(ledger.Account{ID: "bonds-ike", Institution: "pl-treasury-bonds", Name: "Bonds IKE"}, "bonds", "taxable", nil),
 		},
 		{
 			name: "an account with no connector yet",
@@ -338,7 +343,7 @@ func TestAccountsUpdate(t *testing.T) {
 	a, l, _, _ := newAccounts()
 	ctx := t.Context()
 	got, err := a.Update(ctx, "https://ui.example.com", "owner", bondsAccount, &app.AccountChange{Name: "Treasury bonds", Sleeve: "core"})
-	want := entry(ledger.Account{ID: bondsAccount, Institution: "treasury-bonds", Name: "Treasury bonds"}, "core", "taxable", nil)
+	want := entry(ledger.Account{ID: bondsAccount, Institution: "pl-treasury-bonds", Name: "Treasury bonds"}, "core", "taxable", nil)
 	if diff := cmp.Diff(want, got); err != nil || diff != "" {
 		t.Errorf("Update = %v (-want +got):\n%s", err, diff)
 	}
