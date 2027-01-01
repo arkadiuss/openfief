@@ -2309,3 +2309,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d021a5328cd7
+  - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-rows-count
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:24:31.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2e04e76a27
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-rows-count
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:24:31.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffc28ff4c1eb

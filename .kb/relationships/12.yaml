@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd1baa6d51be
+  - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-rows
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:23:23.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c482c818217
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-rows
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:23:23.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10d7c71c9595

@@ -423896,3 +423896,193 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-tooling-release-ci-gate
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-rows
+    title: Rows
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-days
+    title: Days
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-dated
+    title: Dated
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-newest
+    title: Newest
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-upto
+    title: upTo
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-surplus
+    title: surplus
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-rows-count
+    title: Rows.Count
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-table
+    title: Table
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-table-compare
+    title: Table.Compare
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-test-testcompareallowsonlylaterdays
+    title: TestCompareAllowsOnlyLaterDays
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-snapshotcheck
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-test-testnewest
+    title: TestNewest
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-snapshotcheck
+  - id: SYM-m1-test-e2e-snapshot-test-datedtables
+    title: datedTables
+    status: active
+    sourceFile: test/e2e/snapshot_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-snapshot-test-datedcolumn
+    title: datedColumn
+    status: active
+    sourceFile: test/e2e/snapshot_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-snapshot-test-snapshot-newest
+    title: snapshot.newest
+    status: active
+    sourceFile: test/e2e/snapshot_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
