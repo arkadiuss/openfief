@@ -78,6 +78,33 @@ site/                    the docs site: Hugo config, theme, site-only pages (doc
 **New context.** Add it to the table above and its terms to the glossary, and get the author's OK. Contexts are design decisions, not refactors.
 
 
+## The composition root (P)
+
+Everything in this section is proposed and awaits the author.
+
+`cmd/core` is the composition root: the one place that builds each context's adapters and hands them to one another. It holds flags and config, pools, construction, the transaction that joins the contexts' stores, start and stop, and the integration tests over the joined database. It decides nothing.
+
+Today it holds more: 102 files and 20,161 lines outside tests, against 39 and 7,972 at alpha.3, and 58,553 lines of tests in one package. Ports are declared by their consumer, so code that answers one context's port from another's data has a home in neither, lands in `package main`, and brings its rules along. Each kind of it has a home:
+
+| What grew in `cmd/core` | Such as | Where it belongs |
+|---|---|---|
+| A decision: a rule, a derivation, or what follows from an event | Which cash backs a lease (`fiefcash.go`), which close values a fief (`fiefvalue.go`), what an agent is told of (`wakeevents.go`) | The `app` package of the context that owns the decision, or its domain package when it is pure |
+| A loop with state | `drawdownwatch.go`, `intentdriver.go`, `tradingloop.go` | That context's `jobs` adapter, as `orchestration/jobs` and `portfolio/jobs` are |
+| A translator: it reads one context to answer another's port | `fiefturnover.go`, `fiefprices.go` | An adapter of the context it answers (below) |
+| What a page is composed of | `fiefpages.go`, `fiefwaiting.go`, `fiefchoices.go` | `views/app/fiefview` |
+| The demo's market and simulator | Built inside `newTrading` | Handed to `newTrading` from outside, as a real broker will be |
+
+**Ports ask for facts.** A port asks another context for what that context owns: an account's transactions, a sleeve's role. What the consumer makes of it is the consumer's use case. A port that asks for the consumer's own answer, as `SleeveCash` asks for the cash a lease may be backed by, leaves the derivation with no owner.
+
+**Translators.** A translator is an adapter of the context whose port it answers, in a package named for the context it reads. It may import that context's `app` and domain packages along an arrow the context map names, as `execution/postgres` imports `fiefs/app`. It reads and converts types and decides nothing: it holds no rule and joins no two contexts. When two contexts would read each other, the translator belongs to the one downstream, so no arrow points both ways. A new arrow is the author's to allow, like a new context.
+
+**Architecture tests.** Each starts from a baseline of today's breaks, which only shrinks:
+
+- No type in `cmd/core` implements an interface that a context's `app` package declares.
+- Nothing in `cmd/core` computes with or compares money, quantities or decimals, the demo's files aside.
+
+**Order.** The tests come first, so the count can only fall. Then the decisions, whose tests become table tests in their context; then the loops; then the translators and the pages. Each step changes no behavior.
+
 ## Architecture tests
 
 Lint checks what one file does; architecture tests check how the code fits together, from the whole repository's packages, types, SQL, contracts and tests. They live in [tools/archtest](../../tools/archtest/doc.go) and run in `task check` with the other Go tests (`go test ./...`), and in the pre-commit hook whenever a change can affect them. Each rule they enforce is stated above or in [testing.md](testing.md), and a failure names the rule and this section:
