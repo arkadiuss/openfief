@@ -1700,3 +1700,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70c19a70493e
+  - type: verified_by
+    from: SCEN-attention-plugins-awaited
+    to: TEST-attention-plugins-awaited
+    created_at: 2027-01-01T21:22:54.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38cb975ffbd5

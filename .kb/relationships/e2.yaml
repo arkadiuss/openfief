@@ -2316,3 +2316,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db3dcf14a523
+  - type: executable_for
+    from: SYM-m1-cmd-core-attentionstart-test-testawaitingpluginsleavesotherfailures
+    to: TEST-attention-plugins-awaited
+    created_at: 2027-01-01T21:23:37.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf33f42a5620

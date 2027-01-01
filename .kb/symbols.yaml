@@ -424246,3 +424246,41 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-attention-awaitingplugins
+    title: awaitingPlugins
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found a warning of an unclassified error at every start of the core, from checks that ran before the installed plugins were read
+      recorded_at: 2027-01-01T21:22:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-plugins-awaited
+      - type: implements
+        target: REQ-attention-plugins-awaited
+  - id: SYM-m1-cmd-core-attentionstart-test-testastartingcorewarnsofnounreadplugins
+    title: TestAStartingCoreWarnsOfNoUnreadPlugins
+    status: active
+    sourceFile: cmd/core/attentionstart_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found a warning of an unclassified error at every start of the core, from checks that ran before the installed plugins were read
+      recorded_at: 2027-01-01T21:22:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-plugins-awaited
+  - id: SYM-m1-cmd-core-attentionstart-test-testawaitingpluginsleavesotherfailures
+    title: TestAwaitingPluginsLeavesOtherFailures
+    status: active
+    sourceFile: cmd/core/attentionstart_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found a warning of an unclassified error at every start of the core, from checks that ran before the installed plugins were read
+      recorded_at: 2027-01-01T21:22:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-plugins-awaited

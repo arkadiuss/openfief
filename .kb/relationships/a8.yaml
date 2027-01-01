@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0a67ca465ec
+  - type: specified_by
+    from: REQ-attention-plugins-awaited
+    to: SCEN-attention-plugins-awaited
+    created_at: 2027-01-01T21:22:59.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b661bea3e73
