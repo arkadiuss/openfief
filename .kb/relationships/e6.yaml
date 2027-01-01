@@ -2057,3 +2057,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e77a58735ab0
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-review-test-writtenreview
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:12:01.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f2a7f04e8f1

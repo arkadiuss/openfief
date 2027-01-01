@@ -423782,3 +423782,311 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-app-reviews-writtenreview
+    title: WrittenReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-app-reviews-reviewstore
+    title: ReviewStore
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-reviewbody
+    title: reviewBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-changebody
+    title: changeBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-holdingbody
+    title: holdingBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-intentionsentry
+    title: intentionsEntry
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-holdrunning
+    title: Store.HoldRunning
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-addreview
+    title: Store.AddReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-reviewof
+    title: Store.ReviewOf
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-latestreview
+    title: Store.LatestReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-onereview
+    title: Store.oneReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-bodyof
+    title: bodyOf
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-reviewbody-review
+    title: reviewBody.review
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-cmd-core-wakes-review-test-storedwake
+    title: storedWake
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-writtenreview
+    title: writtenReview
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-testreviewsarekept
+    title: TestReviewsAreKept
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-reviewed
+    title: reviewed
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-endunstarted
+    title: endUnstarted
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-reviewedwake
+    title: reviewedWake
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-stored
+    title: stored
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-holds
+    title: holds
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-latestis
+    title: latestIs
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-refuseschanges
+    title: refusesChanges
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store

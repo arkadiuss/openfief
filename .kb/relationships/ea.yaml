@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54adb2b53a25
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-store-onereview
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:10:48.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4dea4d0a5ee
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-store-onereview
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:10:48.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-795eb20056f2
