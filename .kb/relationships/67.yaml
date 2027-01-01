@@ -951,13 +951,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3d6c91f4df1
-  - type: implements
-    from: SYM-ui-sleeve-names
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:43.106Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9a0cca9030d
   - type: covered_by
     from: SYM-ui-sleeve-names
     to: TEST-ui-home-unit
@@ -2064,3 +2057,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c543e401be9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:53:20.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ce0cf09a1cb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:53:20.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49cd9989f18c
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-madeuprules
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:41:16.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-305d544efba6
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-badlotfield
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:00:56.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b75f497414
+  - type: implements
+    from: SYM-m1-ingest-lotlines-badlotfield
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:00:56.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3fc1e59f9da
+  - type: implements
+    from: SYM-ui-sleeve-names
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:31:44.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0908c31f2a04
+  - type: implements
+    from: SYM-fp-ui-server-fiefprices
+    to: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    created_at: 2026-12-31T18:40:43.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01e359786976
+  - type: validates
+    from: TEST-attention-trading-kinds
+    to: REQ-decision-d196-1-agent-trading-items-follow-the-groups
+    created_at: 2026-12-31T18:41:12.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6078b8a96840
+  - type: implements
+    from: SYM-m1-attention-app-trading-whynovalue
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:45.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb171a1b723
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-fiefview-readers
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:30:42.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a4ab6eb7284
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-fiefview-readers
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:30:43.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0953a9cf125e

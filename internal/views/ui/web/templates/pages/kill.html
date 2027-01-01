@@ -43,14 +43,14 @@
     <li>Each active fief is suspended: its agent can't trade and isn't woken.</li>
     {{if .Trading}}<li>The open orders of these agents are cancelled at the broker.</li>{{end}}
     <li>Orders and approvals that wait for you are ended.</li>
-    <li>Each fief keeps what it holds. Nothing is sold.</li>
+    <li>Each fief keeps what it holds. A kill sells nothing.</li>
     {{if .OwnSales}}<li>A sale you ordered yourself stays open.</li>{{end}}
   </ul>
   {{if and (not .Unread) (not .Trading)}}{{template "kill-trading-off"}}{{end}}
   <p>It stands until you clear it with your passkey. After that you approve each fief again.</p>
   {{if .CantClear}}{{template "kill-cant-clear"}}{{end}}
   {{if .NoPasskey}}
-  <p class="alert alert-warn" data-kill-no-passkey><strong>Killing needs a passkey for this address.</strong> Without one you can turn agents and models off in <a href="/settings/models">Settings</a>: then no agent is woken. Orders already open stay open, and an agent at work now may still send one. Cancel those at your broker.</p>
+  <p class="alert alert-warn" data-kill-no-passkey><strong>Killing needs a passkey for this address.</strong> Without one you can turn agents and models off in <a href="/settings/models">Settings</a>: then no agent is woken. Orders already open stay open. An order the agent already asked for may still go out. Cancel those at your broker.</p>
   <div class="actions"><a class="button" href="/fiefs">Cancel</a></div>
   {{else}}
   <p>You confirm it with your passkey.</p>

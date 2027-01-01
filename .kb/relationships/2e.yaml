@@ -2092,3 +2092,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4548233883f
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testwithoutchangesnothingoffersone
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:58.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d38ff4fdac6c
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-accountmodewords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:10:10.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b9c241b97a3
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-accountmodewords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:10:10.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e7f58a971e
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:48:13.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fc7cd335456
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:48:13.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36a1f7cc32cb
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-books-tell
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:57.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48a43264520c
+  - type: implements
+    from: SYM-m1-identity-app-grants-grants-grantablehere
+    to: REQ-identity-demo-thesis-grant
+    created_at: 2026-12-31T11:35:38.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98547842c02b
+  - type: covered_by
+    from: SYM-m1-identity-app-grants-grants-grantablehere
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-31T11:35:38.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c3e9b7bd585
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-roombesideheld
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:37:54.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d6aab5b9730

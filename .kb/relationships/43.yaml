@@ -1623,3 +1623,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a398d30a4ee
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform-seen
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:29:10.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be8a0a417bd7
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform-seen
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:29:11.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-479dc1280e54
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-pastlease
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T17:39:45.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09ee02719c5c
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-pastlease
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T17:39:45.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e631bda11725
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleservicehandler
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:02:26.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f2d82a5d17
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleservicehandler
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:02:26.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f939806c1aa2
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-bonds
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:01:45.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-314ae75a3e53
+  - type: implements
+    from: SYM-m1-ingest-lotlines-bonds
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:01:45.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a86cc5ea0a92
+  - type: covered_by
+    from: SYM-m1-views-ui-account-nextsync
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:02:05.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f48d8bb1e2b
+  - type: implements
+    from: SYM-m1-views-ui-account-nextsync
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:02:05.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b96723e4982b
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-cellpatterns-fieldcells
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T14:36:53.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8751570d6101
+  - type: implements
+    from: SYM-m1-ingest-lotrows-cellpatterns-fieldcells
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T14:36:53.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cedc73e68102
+  - type: covered_by
+    from: SYM-m1-views-ui-pluginstatus-starts
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T19:20:57.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ebe7346793
+  - type: implements
+    from: SYM-m1-views-ui-pluginstatus-starts
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T19:20:57.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dc4bc4cdd9b
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrades
+    to: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    created_at: 2026-12-31T19:20:28.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e774886e8f2
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrades
+    to: REQ-decision-d307-3-version-that-asks-for-more-waits
+    created_at: 2026-12-31T19:22:26.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8a25f3cd8d4

@@ -1518,3 +1518,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9c1e8a8e137
+  - type: verified_by
+    from: SCEN-fiefs-proposed-with-request
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T10:55:13.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3256b7bce74c
+  - type: verified_by
+    from: SCEN-fiefs-proposed-with-request
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T10:55:14.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0e2a014e22a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-ratelabel
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:19:37.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5768162d035d
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-ratelabel
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:19:37.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42712efd985c
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-take
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:44:25.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f9290d5310a
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:57:24.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29aa5da188ee
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:57:24.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c39618c561be
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:48:29.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcf0735af17f
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:48:29.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1448f779028a
+  - type: validates
+    from: TEST-identity-revocation-signature
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:46.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6257fdf4c845
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-scopeends
+    to: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    created_at: 2026-12-31T19:17:00.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45f4dff9f3a5

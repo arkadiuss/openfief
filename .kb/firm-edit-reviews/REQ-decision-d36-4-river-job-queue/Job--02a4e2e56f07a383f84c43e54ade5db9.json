@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d36-4-river-job-queue",
+  "sourceFile": "internal/valuation/postgres/worker.go",
+  "symbol": "Job",
+  "verdict": "keeps",
+  "note": "Read the diff. A job of another context may name a condition under which its queue waits; the revaluation queue isn't one of these jobs and has no condition, so revaluations run through River as before.",
+  "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
+  "codeHash": "sha256:5807d15a32ee092d8f88da8e2da943299c2c1e20640c9484b84a6cc254364617",
+  "startLine": 73,
+  "endLine": 87,
+  "recordedAt": "2026-12-31T17:13:39.914Z"
+}

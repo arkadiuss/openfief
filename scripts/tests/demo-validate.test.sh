@@ -66,12 +66,41 @@ sed -i 's#"routes": {#"routes": {\n    "maintainer": ["openrouter/openai/gpt-oss
 expect "a route for the maintainer" fail "route something other than the Ask box"
 
 fresh
-sed -i '/^components:/,/^  - ..\/..\/tracing/d' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+sed -i '/^components:/,/^  - ..\/..\/tracing/d; /^replacements:/,$d' "$work/repo/deploy/demo/openfief/kustomization.yaml"
 expect "the model layer left out of the live demo" fail "the core's flags lack --ask-questions-per-hour=10"
 
 fresh
 rm "$work/repo/deploy/demo/model/openrouter.yaml"
 expect "a model layer that does not build" fail "the model layer does not build with the demo"
+
+# The agent's layer (deploy/demo/history) is a Component the live demo includes.
+fresh
+sed -i '/^  - ..\/history$/d; /^replacements:/,$d' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "the agent's layer left out of the live demo" fail "the demo has no Plugin demo-agent with a pinned image"
+
+fresh
+rm "$work/repo/deploy/demo/history/access.yaml"
+expect "an agent's layer that does not build" fail "the live demo does not build"
+
+fresh
+sed -i 's#resourceNames: \[demo-agent\]#resourceNames: [demo-agent, ui]#' "$work/repo/deploy/demo/history/access.yaml"
+expect "a Job that may read another Plugin" fail "may do more than read the Plugin demo-agent"
+
+fresh
+sed -i 's#^  capabilities: \[agent\]#&\n  egress: [api.nbp.pl]#' "$work/repo/deploy/demo/history/agent.yaml"
+expect "a grant that approves more than the agent asks for" fail "does not approve exactly what the agent asks for"
+
+fresh
+sed -i '/^replacements:/,$d' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "a digest that is not passed on" fail "the core lets another image trade than the one the Plugin demo-agent runs"
+
+fresh
+sed -i '/agent-scripted$/,/digest:/d' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "an agent's image that nothing would pin" fail "deploys ghcr.io/arkadiuss/openfief/agent-scripted, which .* does not list under images"
+
+fresh
+sed -i '/^  - ..\/history$/d; s#^  - ../model$#  - ../history\n  - ../model#' "$work/repo/deploy/demo/openfief/kustomization.yaml"
+expect "the agent's layer listed before the model's" fail "the "
 
 # D-208's guards in the model layer: the core's flags, the UI's config and its grant.
 fresh

@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Keeps: viewers, tokens and view plugins still get their grants from the same table, reconciled and ended as before; beside that SpiceDB is now kept in step with the fiefs. The author allowed checked reviews on 2026-12-24.",
+  "note": "The grants, their use cases, who may hold one and what they cover are made as before. Under --authz=policy the same policy also reads the fiefs and the thesis grants, so that it answers for a fief's records too; its answers for accounts take the same path. The fief access is made a few lines earlier and used in both places.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:2d43da0a179557eb0d05755aac02e50f27cacc01130ae9e1e4007a99d144e2cc",
-  "startLine": 324,
-  "endLine": 357,
-  "recordedAt": "2026-12-26T04:54:11.766Z"
+  "codeHash": "sha256:c01420ffc6af8b208136a9d2b8d317ecfb884ac966bb748884e10c3c141796b4",
+  "startLine": 326,
+  "endLine": 360,
+  "recordedAt": "2026-12-31T21:20:48.863Z"
 }

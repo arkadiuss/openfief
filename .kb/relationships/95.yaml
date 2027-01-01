@@ -678,13 +678,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10624ad0952d
-  - type: implements
-    from: SYM-ui-allocation-bar
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:23:40.386Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dab69d6ec516
   - type: covered_by
     from: SYM-ui-allocation-bar
     to: TEST-ui-home-unit
@@ -1287,13 +1280,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60610e543ae6
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefaccess-test-checkfiefcalls
-    to: TEST-core-fief-access
-    created_at: 2026-12-24T20:22:39.995Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e237ea45cef4
   - type: implements
     from: SYM-m1-views-app-fiefview-fiefview-owners
     to: REQ-views-fiefs-owner-only
@@ -1546,6 +1532,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-245cc14f626c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:12:11.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-576b54c9621d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:12:11.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01b291433c71
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-init
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:34:32.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f5977d5dffd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-init
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:34:32.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-597bbf720cee
   - type: verified_by
     from: SCEN-valuation-fee-rule-unset
     to: TEST-ingest-fee-rule-set
@@ -1567,3 +1581,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e563e3612ad
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getcurrency
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:38:45.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-135eb3df9d37
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getcurrency
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:38:45.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa96b88e780d
+  - type: specified_by
+    from: REQ-demo-history-load
+    to: SCEN-demo-history-load
+    created_at: 2026-12-30T14:37:00.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476e18789323
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-keepsterms
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:40:24.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16fd32857a8e
+  - type: implements
+    from: SYM-m1-ingest-lotlines-keepsterms
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:40:24.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3dc15725a78
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-gettext
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:56:28.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad5632b520e7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-gettext
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:56:28.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d29145a879ce
+  - type: verified_by
+    from: SCEN-ui-empty-account-first-step
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:52:19.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bdc9719ba63
+  - type: implements
+    from: SYM-ui-allocation-bar
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:23:45.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0534da40ade

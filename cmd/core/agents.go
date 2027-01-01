@@ -69,10 +69,14 @@ func (g agentGate) MayActivate(ctx context.Context) error {
 		return err
 	}
 	switch g.rights.(type) {
-	case monitored, gatedAuthorizer, *spicedb.Authorizer:
+	case monitored, monitoredLister, gatedAuthorizer, *spicedb.Authorizer:
 		return nil
 	}
-	return g.enforced(ctx) // the others answer without a call
+	err := g.enforced(ctx) // the others answer without a call
+	if errors.Is(err, identityapp.ErrAgentsNeedSpiceDB) {
+		return fmt.Errorf("%w: %w", fiefsapp.ErrAgentsNotEnforced, err)
+	}
+	return err
 }
 
 // agentsToggled reports whether the one switch and the Agents toggle are on. The

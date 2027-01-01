@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/bondlots.go",
   "symbol": "server.addBondLot",
   "verdict": "keeps",
-  "note": "The UI still sends the lot to the core; only the prefix before the core's sentence is gone from the page.",
+  "note": "The lot is still sent to the core's AddBondLot and nowhere else, now always asking to keep what was entered, with the names the owner ticked.",
   "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
-  "codeHash": "sha256:8be4a89114ac6002e5b87ce1076046e24e85d0634343875ea2bc036e3d2b544b",
-  "startLine": 92,
-  "endLine": 118,
-  "recordedAt": "2026-12-30T00:02:23.359Z"
+  "codeHash": "sha256:d2a7b10fdb35a3de5e01ff5b2ac6c037de10d9ee027c0195e614527bef5436e8",
+  "startLine": 120,
+  "endLine": 149,
+  "recordedAt": "2026-12-31T18:27:36.589Z"
 }

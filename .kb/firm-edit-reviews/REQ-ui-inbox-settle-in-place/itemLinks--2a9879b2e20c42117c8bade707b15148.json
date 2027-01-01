@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-inbox-settle-in-place",
+  "sourceFile": "internal/views/ui/inbox.go",
+  "symbol": "itemLinks",
+  "verdict": "keeps",
+  "note": "It adds a link to the sale page on a suspended fief or a sale with units left; what one field or button settles is still settled in place, and the links an item had stay.",
+  "statementHash": "sha256:bf52da5cb3287fccc22634bfb55a67077dbfc47b6d8a8673393a96a21da95b21",
+  "codeHash": "sha256:25535f8e27ca151b68d56af05eda314e33f5c74826422a3ca38067a504da5df0",
+  "startLine": 668,
+  "endLine": 692,
+  "recordedAt": "2026-12-30T15:41:14.105Z"
+}

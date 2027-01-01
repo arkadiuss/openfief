@@ -671,13 +671,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d15a8ea90f9b
-  - type: implements
-    from: SYM-ui-group-by-sleeve
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:06.910Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9c65ef2c2a38
   - type: covered_by
     from: SYM-ui-group-by-sleeve
     to: TEST-ui-home-unit
@@ -1938,3 +1931,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e729ad4b2ba
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:38:51.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-724bcb434855
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:38:51.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cebf6982c45
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:32:46.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a100a6eb78c9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:32:46.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b50a6833bf4f
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleserviceclient
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:01:05.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df26bc8c48b9
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-newsaleserviceclient
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:01:05.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d53832a9429a
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-sum
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:20:27.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16871e75ebaa
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-ingrosze
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:38:14.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f19399d2a50f
+  - type: implements
+    from: SYM-m1-ingest-lotlines-ingrosze
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:38:14.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82936c1a6744
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-string
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:59:33.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8f5c50ff85c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-string
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:59:33.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-909e2bdb07ce
+  - type: implements
+    from: SYM-ui-group-by-sleeve
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:27:31.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3470a48a0972
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T18:52:58.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1ad3bb15475
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T18:52:58.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a78685c99bcf
+  - type: specified_by
+    from: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    to: SCEN-orchestration-agent-tools-intents
+    created_at: 2026-12-31T18:52:58.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb0420c7e9d

@@ -10,6 +10,10 @@ import (
 // agents may not run, or because nobody can tell whether they may (D-212).
 var ErrAgentsOff = errors.New("agents are off, so no fief becomes active and no intent is taken")
 
+// ErrAgentsNotEnforced says why agents may not run, with ErrAgentsOff, on a core that enforces no agent's
+// permissions, whatever the owner's switch says (D-261). An AgentSwitch answers with it.
+var ErrAgentsNotEnforced = errors.New("this core enforces no agent's permissions, so none runs")
+
 // AgentSwitch says whether fiefs may become active and their agents send intents: the owner's switch for agents and
 // models with the toggle for agents under it. It is asked in the transaction of the
 // change, so it makes no network call. An error says why not, and one it can't tell for

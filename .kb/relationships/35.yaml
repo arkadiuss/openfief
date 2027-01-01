@@ -1924,3 +1924,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b9b1e59cbd7
+  - type: covered_by
+    from: SYM-m1-views-fiefchange-fiefchoicesleeve
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:38:31.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-801fcaf91a01
+  - type: implements
+    from: SYM-m1-views-fiefchange-fiefchoicesleeve
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:38:31.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce061b187016
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:52:20.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa9cd9f1ded7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:52:20.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ddbcaca2469
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:32:17.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9913e0402359
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:32:17.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46c2e25240b7
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testrevokingneedsapasskeyfortheaddress
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:15.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e690e862ffd0
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-changeposts
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:37.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06002bb17c23
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchangeslimits-test-testawaitingorderisnofailure
+    to: TEST-fief-changes-limits
+    created_at: 2026-12-30T16:27:09.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-689908f20b55
+  - type: implements
+    from: SYM-lotfix-execution-postgres-store-store-tobecancelled
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-31T18:43:02.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d0bb8f26cd0
+  - type: covered_by
+    from: SYM-lotfix-execution-postgres-store-store-tobecancelled
+    to: TEST-core-fief-sales
+    created_at: 2026-12-31T18:43:02.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c8596511769
+  - type: specified_by
+    from: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    to: SCEN-ui-fief-without-price
+    created_at: 2026-12-31T18:40:01.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebfa99828139
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-view-wake
+    to: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    created_at: 2026-12-31T19:04:55.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1520606aa60d

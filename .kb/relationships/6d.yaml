@@ -902,13 +902,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cf948fc65f2
-  - type: implements
-    from: SYM-ui-account-pill
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:23:27.248Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-701346b5b90a
   - type: covered_by
     from: SYM-ui-account-pill
     to: TEST-ui-home-unit
@@ -2169,6 +2162,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44baf115613b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getrulesversion
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:35:14.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21b3bc007621
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getrulesversion
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:35:14.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac5dc8cf1a5
   - type: verified_by
     from: SCEN-fiefs-fee-rule-needed
     to: TEST-core-fief-fee-rule
@@ -2190,3 +2197,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f43d6146322
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleoutcome
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:24:15.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e14f73c4628
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleoutcome
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:24:15.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08964196cf6
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-present
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:20:07.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71e7c55dc285
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testmanylotswithawrongline
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:41.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e0c915edabe
+  - type: implements
+    from: SYM-ui-account-pill
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:21:03.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3386e7c771e1
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-next
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:03:12.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b7ce2a0ea88
+  - type: implements
+    from: SYM-m1-execution-rules-buysonly
+    to: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    created_at: 2026-12-31T19:15:15.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78bd53cbe9cf
+  - type: implements
+    from: SYM-m1-execution-rules-buysonly
+    to: REQ-decision-d302-2-agent-can-always-sell-what-the-fief-holds
+    created_at: 2026-12-31T19:15:48.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7da42423036
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-fiefs-tightenrules
+    to: REQ-decision-d302-5-tightening-touches-no-routed-order
+    created_at: 2026-12-31T19:17:19.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffcfab753b99

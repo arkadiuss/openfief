@@ -186,6 +186,10 @@ type trading struct {
 	connections tradingConnections
 	fiefs       *fiefsapp.Fiefs
 	ledger      *executionapp.BudgetLedger
+	// asking puts what gives an agent more before the owner, nil while the core serves no
+	// approval of it. cash is what the accounts have for the leases.
+	asking *fiefsapp.Asking
+	cash   *fiefCash
 	// intents is where an agent's intent goes in.
 	intents intentTaker
 	router  *executionapp.Router
@@ -281,8 +285,8 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
 		handOver:   &fiefHandOver{revoked: store, ledger: l, log: newQuietFailures(d.log, d.now)},
-		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: taker,
-		gateway: gateway,
+		broker:     broker, connections: connections, cash: cash, fiefs: f, ledger: l, router: router, intents: taker,
+		gateway: gateway, asking: d.approvals.fiefs.asking,
 		tools: agenttools.New(&agenttools.Deps{
 			Wakes: wakes, Fiefs: &agentFiefs{fiefs: store, theses: theses, leases: f}, Prices: &agentPrices{prices: market.prices, closes: market.closes},
 			Intents: &agentIntents{taker: taker, ends: gateway, sent: intents, log: d.log}, Run: wakes.Limits.Run, Now: d.now,

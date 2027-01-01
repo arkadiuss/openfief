@@ -131,7 +131,8 @@ func NewGateway(d *GatewayDeps, params GatewayParams) *Gateway {
 func (g *Gateway) Conflicts() []Conflict { return slices.Clone(g.conflicts) }
 
 // Tried says whether this process has tried to compare the account with the broker, whatever
-// came of it. Until it has, an old comparison says only that nothing ran meanwhile.
+// came of it, and kept what did. Until it has, an old comparison says only that nothing ran
+// meanwhile. Ask before reading the comparisons, since one may be made in between.
 func (g *Gateway) Tried(account ledger.AccountID) bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()
@@ -174,6 +175,13 @@ func (g *Gateway) Serve(ctx context.Context, every time.Duration, failed func(er
 		})
 	}
 	loops.Wait()
+}
+
+// triedTo notes that this process has tried to compare the account.
+func (g *Gateway) triedTo(account ledger.AccountID) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.tried[account] = true
 }
 
 // work is what Run does besides stopping.

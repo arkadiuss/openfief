@@ -15,6 +15,7 @@
 </section>
 
 <div class="overview-grid">
+{{if .FirstSteps}}{{template "first-steps" .FirstSteps}}{{else if .NoData}}{{template "no-data-yet" .NoData}}{{else}}
 <section class="card hero" aria-labelledby="hero-title">
   <h2 id="hero-title" class="eyebrow">Total on {{.Date}} · gross</h2>
   {{with .Hero}}
@@ -29,6 +30,7 @@
 </section>
 
 {{template "over-time" .Over}}
+{{end}}
 
 <section class="card needs" aria-labelledby="needs-title">
   <div class="card-head"><h2 id="needs-title">Needs you</h2><a href="/inbox">Open inbox ({{.Open}})</a></div>
@@ -42,6 +44,8 @@
   </ul>
   {{else if $.Session.Inbox.Approvals.Waiting}}
   <p class="muted">No check needs you. <a href="/inbox/approvals">Open the approvals</a> to see what waits for your approval.</p>
+  {{else if .FirstSteps}}
+  <p class="muted">Nothing yet. Checks start once an account has data.</p>
   {{else if .Accounts}}
   <div class="state">{{template "kasztan" "asleep"}}<div><p class="state-title">Nothing needs you.</p><p class="muted">No check has found anything new to look at.</p></div></div>
   {{else}}

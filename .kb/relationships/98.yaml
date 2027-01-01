@@ -1728,3 +1728,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-407543d18934
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-getstatement
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:44:57.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d5f95fd3690
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-getstatement
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:44:57.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0235114ca12a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieftermsform
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:20:41.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-590a1c3b4685
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieftermsform
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:20:41.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6502b5e1a04
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:39:41.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-947acdc2a1b5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:39:41.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b66f78864f3
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getsessiontoken
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:50:50.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fde309095657
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-getsessiontoken
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:50:50.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-493d7e5e24a7
+  - type: executable_for
+    from: SYM-regroup-execution-handlost-test-testlostof
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:21:28.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef406161ee47
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-accountsource
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:55.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3a59bca04c1
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-accountsource
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:15:55.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-251c23f8c438
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-server-stepsof
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T18:26:58.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44faa9294dfd
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-server-stepsof
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T18:26:58.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43d24714937e
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhoseconnectorstarts
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T19:20:32.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e492a5e9314d
+  - type: implements
+    from: SYM-fq-ui-fiefpricegap
+    to: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    created_at: 2026-12-31T18:40:29.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-338d7622eea0
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-stopped
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:43:12.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dab1274fbbd
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-stopped
+    to: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    created_at: 2026-12-31T18:55:12.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38b30a0dbd0e
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefaccess-test-checkthesis
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:41:37.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc0a002a9c9e

@@ -1890,6 +1890,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-286f05879da9
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-wantfree
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:19.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eca5429e1462
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:17:40.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ac00f52c401
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:17:40.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5674ea52c38
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-getapprovalid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:24:45.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c445a329eab
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-getapprovalid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:24:45.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d58c2291b4ad
+  - type: executable_for
     from: SYM-feerule-cmd-core-fiefconnections-test-rulebook-feerule
     to: TEST-core-fief-fees-by-rule
     created_at: 2026-12-30T10:59:47.141Z
@@ -1910,3 +1945,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d637da8f9ae
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-servesmanual
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T18:12:56.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c0ae84cabce
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-servesmanual
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T18:12:57.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df7501363e5e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-descriptor
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:54:22.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dad99ffa2c8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-descriptor
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:54:22.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6650a5b7f139
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-lotrow-datedbefore
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:55:43.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-369a40172d00
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-lotrow-datedbefore
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:55:44.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1c5de7fa96
+  - type: specified_by
+    from: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T19:00:01.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b3da166e96c
+  - type: specified_by
+    from: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    to: SCEN-orchestration-agent-tools-capped
+    created_at: 2026-12-31T19:00:01.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d24cb663275
+  - type: specified_by
+    from: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T19:00:01.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-276db7393d76
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    to: REQ-decision-d275-5-kill-ends-unsigned-requests
+    created_at: 2026-12-31T19:12:51.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da49436b8972

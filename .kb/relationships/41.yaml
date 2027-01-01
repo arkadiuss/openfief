@@ -1854,3 +1854,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db53f85f242b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchangesserved-test-testfiefchangesareservedwiththetrading
+    to: TEST-core-fief-changes-served
+    created_at: 2026-12-30T11:10:54.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b26a187ab1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:18:59.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2128ae1a2cb4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:18:59.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bb2bfcaa9fd
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-closefief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:43:50.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-323521cadea4
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:06:39.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d96d10014202
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:06:39.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41886d144af1
+  - type: executable_for
+    from: SYM-m1-ingest-app-bondlots-test-faketerms
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:33:38.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6114cdc6170f
+  - type: implements
+    from: SYM-m1-cmd-core-demohistory-untilcomplete
+    to: REQ-core-demo-past-awaited
+    created_at: 2026-12-31T15:30:26.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a298b3fa6f8
+  - type: covered_by
+    from: SYM-m1-cmd-core-demohistory-untilcomplete
+    to: TEST-core-demo-past
+    created_at: 2026-12-31T15:30:27.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd87ad01c6a6
+  - type: specified_by
+    from: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-31T19:06:29.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1e21d24577
+  - type: specified_by
+    from: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-31T19:06:29.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb1c0fa6f119
+  - type: specified_by
+    from: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    to: SCEN-ui-owner-sells
+    created_at: 2026-12-31T19:06:29.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-558cda39dfff
+  - type: implements
+    from: SYM-fiefread-cmd-core-fiefreaders-fiefreaders-reader
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:29:44.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a40cac7f8ec7
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-fiefreaders-fiefreaders-reader
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:29:45.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-922c05b683fc

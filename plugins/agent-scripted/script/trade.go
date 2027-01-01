@@ -10,14 +10,15 @@ import (
 
 // How Trade trades.
 const (
-	// averageDays is over how many closes it averages.
-	averageDays = 20
+	// averageDays is over how many closes it averages: few, so that it trades every few days.
+	averageDays = 3
+	// knownDays is how many closes it waits for: as many trading days as a fief's
+	// minimum-liquidity rule looks at, which would deny whatever it sent before.
+	knownDays = 20
 	// parts is how many buys the lease is meant for.
 	parts = 4
 	// smallest is the least part of the lease it buys for, as its divisor.
 	smallest = 20
-	// sellAbove is how far above the average it sells, in percent of the average.
-	sellAbove = 102
 	// discount is how far under the last close it buys, in thousandths, so that
 	// some orders are filled the next day and some never.
 	discount = 5
@@ -30,7 +31,7 @@ const (
 )
 
 // trade buys an instrument the fief doesn't hold while its last close is under its
-// average, and sells all of one it holds once the close is well above it. What it
+// average, and sells all of one it holds once the close is at it or above. What it
 // does follows from the last day with a close, the holdings, the open intents and
 // the closes alone. The IDs are of that day too, so another wake on the same day
 // can't trade twice, and a pod goes on from where a seed run ended.
@@ -46,7 +47,7 @@ func (m *market) trade() Plan {
 	left := m.spendable()
 	for i := range m.priced {
 		p := &m.priced[i]
-		if p.day != day || len(p.closes) < averageDays || m.open(p.instrument) {
+		if p.day != day || len(p.closes) < knownDays || m.open(p.instrument) {
 			continue
 		}
 		if in, cost := m.tradeOne(p, left); in != nil {
@@ -68,7 +69,7 @@ func (m *market) tradeOne(p *priced, left *big.Rat) (*openfief.NewIntent, *big.R
 	id := "trade-" + p.day + "-" + slug(p.instrument.GetIsin(), len(p.instrument.GetIsin())) + "-" +
 		slug(p.instrument.GetSymbol(), symbolLetters)
 	if p.held {
-		if p.free.Sign() <= 0 || !m.may(agentv1.Side_SIDE_SELL) || p.last.Cmp(product(mean, ratio(sellAbove, percent))) < 0 {
+		if p.free.Sign() <= 0 || !m.may(agentv1.Side_SIDE_SELL) || p.last.Cmp(mean) < 0 {
 			return nil, nil
 		}
 		return m.intent(id, p, agentv1.Side_SIDE_SELL, p.free, p.last), new(big.Rat)

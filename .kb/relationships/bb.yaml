@@ -1623,13 +1623,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-763081c0da13
-  - type: executable_for
-    from: SYM-rights-internal-modelrouter-app-settings-test-testafeaturenothingrunsstaysoff
-    to: TEST-models-unbuilt-feature
-    created_at: 2026-12-25T15:37:39.227Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ec77285f46c5
   - type: covered_by
     from: SYM-rights-cmd-core-thesisaccess-access-sweeptheses
     to: TEST-core-thesis-grants-end
@@ -1812,3 +1805,157 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d3f26c3a194
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changemode-x
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:28.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb637743527a
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changemode-x
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:13:28.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd57574aeeee
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getmode
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:13:15.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33d1dc1c5fd8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getmode
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:13:15.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f91a64bc8b49
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefchanges
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:29:12.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ae8111b9ac8
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefchanges
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:29:12.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f819db9e3f5
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testthesaleserviceisonthepluginport
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:36:03.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3cde083ae1c
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-signedsale-check
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:03.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1277d5ac4f
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-check
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:03.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98368ff2362e
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-check
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:03.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f6b3426ed97
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:41:06.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2733b80d4fa
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:41:06.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99bc8675ce17
+  - type: specified_by
+    from: REQ-ingest-bond-lot-pasted-table
+    to: SCEN-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:23:04.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b09304bf2937
+  - type: constrains
+    from: REQ-ingest-bond-lot-pasted-table
+    to: FACT-SUBJECT-INGEST-PASTED-BOND-TABLE
+    created_at: 2026-12-31T12:23:04.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5789b160216d
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-zlotyinstruments
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:40:36.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-658e6a164b59
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-accountlessinstitutions
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T18:26:12.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2dcd02e6d35
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-accountlessinstitutions
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T18:26:12.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2feaa5b3bfa8
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-agentson
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:17.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-139bb92e5f9d
+  - type: validates
+    from: TEST-core-approval-lapses-untraded
+    to: REQ-decision-d239-15-approved-lasts-seven-days
+    created_at: 2026-12-31T18:45:33.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86ffe51dd61d
+  - type: specified_by
+    from: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    to: SCEN-execution-routed-once-reserved
+    created_at: 2026-12-31T19:16:13.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16b1dee412b0
+  - type: specified_by
+    from: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    to: SCEN-core-intents-driven
+    created_at: 2026-12-31T19:16:13.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcf9fe7528c6
+  - type: specified_by
+    from: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    to: SCEN-core-trading-audit-expiry-cause
+    created_at: 2026-12-31T19:16:14.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0590fd882d8

@@ -30,7 +30,9 @@ func TestOwnerServicesNeedTheChange(t *testing.T) {
 	ctx := t.Context()
 	lot := edoLot(t)
 	_, errUpdate := a.Update(ctx, origin, owner, bondsAccount, &app.AccountChange{Name: "X", Sleeve: "core"})
-	_, errAdd := b.Add(ctx, origin, owner, bondsAccount, &lot)
+	_, errAdd := b.Add(ctx, origin, owner, bondsAccount, &lot, app.Confirmed{})
+	_, errRead := b.ReadLines(ctx, origin, owner, bondsAccount, "EDO0536 40 2026-05-04")
+	_, _, errAddLines := b.AddLines(ctx, origin, owner, bondsAccount, "EDO0536 40 2026-05-04", nil)
 	_, errDeleteLot := b.Delete(ctx, origin, owner, bondsAccount, ingest.BondLotKey{})
 	_, errUpload := u.Upload(ctx, origin, owner, "acc-1", 0, app.NamedFile{Name: "s.csv", Contents: strings.NewReader("x")})
 	checks := map[string]error{
@@ -40,6 +42,8 @@ func TestOwnerServicesNeedTheChange(t *testing.T) {
 		"Remap onto the account":      a.Remap(ctx, origin, owner, "ibkr-main", "U0000001", bondsAccount),
 		"Remap away from the account": a.Remap(ctx, origin, owner, "ibkr-main", "U0000002", ""),
 		"BondLots.Add":                errAdd,
+		"BondLots.ReadLines":          errRead,
+		"BondLots.AddLines":           errAddLines,
 		"BondLots.Delete":             errDeleteLot,
 		"Uploads.Upload":              errUpload,
 	}

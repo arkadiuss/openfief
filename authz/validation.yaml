@@ -29,7 +29,7 @@ relationships: |-
   fief:over#household@household:home
   fief:one#account@account:brokerage
   fief:two#account@account:bonds
-  household:home#thesis_reader@demo_session:*
+  account:bonds#thesis_viewer@demo_session:*
   household:home#thesis_reader@person:adviser
   account:brokerage#thesis_viewer@person:reviewer
   sleeve:core#thesis_viewer@script_token:notes
@@ -67,7 +67,7 @@ assertions:
     - fief:one#view@demo_session:demo
     - fief:two#view@person:viewer
     # Its thesis, in the versions it follows or followed, its reviews and feedback follow a grant of
-    # their own; a demo's sessions hold it. A fief that is over keeps what it gave.
+    # their own; a demo's sessions hold one account's. A fief that is over keeps what it gave.
     - fief:one#view_thesis@person:owner
     - thesis:one#view@person:owner
     - thesis:over#view@person:owner
@@ -83,7 +83,9 @@ assertions:
     - thesis_version:3/one#view@person:reviewer
     - fief:one#view_thesis@script_token:notes
     - thesis_version:3/one#view@script_token:notes
+    - fief:two#view_thesis@demo_session:demo
     - thesis_version:1/two#view@demo_session:demo
+    - thesis_version:4/one#view@demo_session:another
     # The owner views and changes every account, whatever its sleeve.
     - account:brokerage#view@person:owner
     - account:brokerage#change@person:owner
@@ -163,6 +165,8 @@ assertions:
     - fief:one#change@person:reviewer
     - fief:two#view_thesis@person:reviewer
     - thesis_version:1/two#view@script_token:notes
+    - fief:one#view_thesis@demo_session:demo
+    - thesis_version:3/one#view@demo_session:demo
     # Nor does it give a version written for a fief of the same thesis elsewhere, one no fief follows
     # yet, or the thesis as a whole, whoever holds it.
     - thesis_version:4/one#view@person:reviewer

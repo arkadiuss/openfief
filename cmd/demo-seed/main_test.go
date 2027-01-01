@@ -66,6 +66,18 @@ func TestParseConfig(t *testing.T) {
 	}
 }
 
+// TestTheLoadersVersion checks that a run of the loader has the code's version, and that a history
+// follows it only when it is told so.
+func TestTheLoadersVersion(t *testing.T) {
+	t.Parallel()
+	for _, args := range [][]string{nil, {"--history"}} {
+		got, err := parseConfig(args, "postgres://demo", time.Now())
+		if err != nil || got.Version != demo.Version || got.History != (len(args) == 1) {
+			t.Errorf("parseConfig(%q): version %q, a history follows %t, %v", args, got.Version, got.History, err)
+		}
+	}
+}
+
 func TestCommittedRatesParse(t *testing.T) {
 	t.Parallel()
 	rates, err := parseRates(committedRates, mustDate(t, "2025-10-01"), mustDate(t, "2026-10-28"))

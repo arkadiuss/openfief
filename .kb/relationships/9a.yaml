@@ -1896,3 +1896,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7968b7e7c78
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-changerefusal
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:09:50.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fdf404db896
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-changerefusal
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:09:50.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5fe4d9e3a9e
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-signedsale-approval
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:54:13.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-824f13a267ad
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-approval
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:54:13.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f42538786e06
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-signedsale-approval
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:54:13.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0431bfc3b9f
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-soldfief-href
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:06:07.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b2daaa03ea8
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-soldfief-href
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:06:07.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f6321ee0fa
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-bondlots-add
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:29:27.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff7b26cc915b
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-bondlots-add
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:29:27.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46bbbc8fe79d
+  - type: executable_for
+    from: SYM-m1-ingest-connectapi-service-test-testreadbondlots
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T11:30:04.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ace4590dc46a
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-readbondlotlines
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T11:32:42.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d704109060a
+  - type: implements
+    from: SYM-m1-ingest-lotlines-readbondlotlines
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:32:42.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3ab2ba1ce4
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefs-fiefcrumbs
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-31T20:36:06.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-607400233eb0
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefs-fiefcrumbs
+    to: TEST-ui-fiefs
+    created_at: 2026-12-31T20:36:07.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dcbd4bb7f43

@@ -1952,3 +1952,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fe5932ff4f7
+  - type: covered_by
+    from: SYM-m1-views-fiefchange-fiefchoiceaccount
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:38:41.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d477f5472e9
+  - type: implements
+    from: SYM-m1-views-fiefchange-fiefchoiceaccount
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:38:41.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6b2108d2efb
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-modeof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:20:11.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0abd333443
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-modeof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:20:11.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6878eb682f05
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-shownholding-check
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:50:20.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-901da9713f78
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-shownholding-check
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:50:20.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-892424608b14
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakefiefs-onsale
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T15:12:54.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d474ed5addc3
+  - type: covered_by
+    from: SYM-m1-ingest-app-connectors-prepareddelivery-bondterms
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:35:40.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5c85c63bf97
+  - type: implements
+    from: SYM-m1-ingest-app-connectors-prepareddelivery-bondterms
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:35:40.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec77fb2deff9
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-couponrace-test-changesintx
+    to: TEST-core-bond-lot-sync-race
+    created_at: 2026-12-31T18:04:18.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45081426af67
+  - type: executable_for
+    from: SYM-lotfix-views-ui-lotsadded-test-testmanylotsstayoutoftheaddress
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:05:46.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff9acf8dae5d
+  - type: validates
+    from: TEST-core-fief-waiting
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:01.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0810354b33ea
+  - type: implements
+    from: SYM-fiefread-views-fiefreader-fief-withthesis
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:33:46.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7d6a7e13aab
+  - type: covered_by
+    from: SYM-fiefread-views-fiefreader-fief-withthesis
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:33:46.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcdeaf1e0ec0

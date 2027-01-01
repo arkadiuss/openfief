@@ -22,8 +22,8 @@ import (
 
 // NewFiefs returns the FiefService's path and HTTP handler over fiefs, with
 // callers in front of every call to admit the view plugin that serves browsers
-// only, logging to log. It is apart from the read API, whose callers a fief's
-// records are not for (D-137).
+// only, logging to log. It is apart from the read API, whose script tokens and
+// other callers a fief's records are not for (D-137).
 func NewFiefs(fiefs *fiefview.Views, callers connect.Interceptor, log *slog.Logger) (string, http.Handler) {
 	return viewsv1connect.NewFiefServiceHandler(&fiefService{fiefs: fiefs, log: log},
 		connect.WithInterceptors(callers), connect.WithReadMaxBytes(MaxRequestBytes))
@@ -122,6 +122,9 @@ func (s *fiefService) fail(ctx context.Context, err error) *connect.Error {
 	case errors.Is(err, fiefview.ErrUnknownFief):
 		return connect.NewError(connect.CodeNotFound, kernel.PublicTextOf(err))
 	}
+	if errors.Is(err, kernel.ErrAuthzUnavailable) {
+		return connect.NewError(connect.CodeUnavailable, errAuthzDown)
+	}
 	if msg := invalidMessage(err); msg != "" {
 		return connect.NewError(connect.CodeInvalidArgument, msg)
 	}
@@ -210,7 +213,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	out.AgentId, out.SleeveId, out.SleeveName = f.Agent, f.Sleeve, f.SleeveName
 	out.AccountId, out.AccountName = string(f.Account), f.AccountName
 	out.Mode, out.Gains = pbMode(f.Mode), pbGains(f.Gains)
-	out.Lease, out.Ceiling, out.Usage = pbMoney(f.Lease), pbOptional(f.Ceiling), usage
+	out.Lease, out.Ceiling, out.Usage, out.ExitReserveLacks = pbMoney(f.Lease), pbOptional(f.Ceiling), usage, pbOptional(f.ExitLacks)
 	if f.DrawdownLimit != nil {
 		out.DrawdownLimitPercentOfPeak = f.DrawdownLimit.String()
 	}
@@ -218,8 +221,9 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 		out.Value = &viewsv1.FiefValue{Value: pbMoney(v.Value), Peak: pbMoney(v.Peak), FallPercentOfPeak: v.Fall.String()}
 	}
 	out.LatestValue, out.ValueUnknown, out.DisputedPrices = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued), pbDisputed(f.Disputed)
-	out.AgentImage, out.AgentImageSince = f.AgentImage, pbStamp(f.AgentImageSince)
-	out.Thesis = pbFiefThesis(&f.Thesis)
+	out.AgentImage, out.AgentImageSince, out.AgentInstalled = f.AgentImage, pbStamp(f.AgentImageSince), f.AgentInstalled
+	out.Rules, out.RulesVersion, out.Connected = pbRules(f.Rules), pbCount(f.RulesVersion), f.Connected
+	setOpenAndThesis(out, f)
 	for i := range f.Holdings {
 		h := &f.Holdings[i]
 		out.Holdings = append(out.Holdings, &viewsv1.FiefHolding{
@@ -232,11 +236,23 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	for i := range f.Reservations {
 		r := &f.Reservations[i]
 		out.Reservations = append(out.Reservations, &viewsv1.FiefReservation{
-			Id: r.ID, Side: pbSide(r.Sale), Instrument: pbTraded(r.Instrument), Quantity: r.Quantity.String(), LimitPrice: pbMoney(r.Limit), Held: pbMoney(r.Held),
+			Id: r.ID, Side: pbSide(r.Sale), Instrument: pbTraded(r.Instrument), Quantity: r.Quantity.String(), LimitPrice: pbMoney(r.Limit), Held: pbMoney(r.Held), Owners: r.Owners,
 		})
 	}
 	out.Suspension, out.Voided, out.HandedOverAt = pbSuspension(f.Suspension), pbVoided(f.Voided), pbStamp(f.HandedOverAt)
 	return out
+}
+
+// setOpenAndThesis sets what a reader may not get of f: how many orders are open and the thesis.
+func setOpenAndThesis(out *viewsv1.Fief, f *views.Fief) {
+	if f.OpenOrders != nil {
+		n := pbCount(*f.OpenOrders)
+		out.OpenOrders = &n
+	}
+	out.ThesisWithheld = f.ThesisWithheld
+	if !f.ThesisWithheld {
+		out.Thesis = pbFiefThesis(&f.Thesis)
+	}
 }
 
 func pbUsage(u *views.FiefUsage, lease kernel.Money) (*viewsv1.FiefUsage, error) {
@@ -269,6 +285,14 @@ func pbKill(k *views.FiefKill) *viewsv1.FiefKill {
 		scope = viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE
 	}
 	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At), Unfinished: k.Unfinished, Uncertain: k.Uncertain}
+}
+
+func pbFiefOrders(orders []views.FiefOrder) []*viewsv1.FiefOrder {
+	out := make([]*viewsv1.FiefOrder, 0, len(orders))
+	for i := range orders {
+		out = append(out, pbFiefOrder(&orders[i]))
+	}
+	return out
 }
 
 func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {

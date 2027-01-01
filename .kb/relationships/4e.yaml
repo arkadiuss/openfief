@@ -1519,20 +1519,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0e82642df1eb
   - type: implements
-    from: SYM-m1-cmd-core-agentwakes-agentwakes-waits
-    to: REQ-core-demo-past-awaited
-    created_at: 2026-12-27T05:35:18.503Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f7ba738c2c60
-  - type: covered_by
-    from: SYM-m1-cmd-core-agentwakes-agentwakes-waits
-    to: TEST-core-demo-past
-    created_at: 2026-12-27T05:35:18.576Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-40a2b5edb66b
-  - type: implements
     from: SYM-m1-ask-app-conversation-conversation-logunanswered
     to: REQ-ask-unanswered-question-logged
     created_at: 2026-12-29T18:48:50.645Z
@@ -1574,3 +1560,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0238a41b76f6
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-coreconditions
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:25:54.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-027d52368cb1
+  - type: executable_for
+    from: SYM-m1-ingest-app-bondlots-test-faketerms-allbondterms
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:33:49.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-950641c1956c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-string
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:58:19.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dcdd37ae177
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-string
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:58:19.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b57493b712d3
+  - type: validates
+    from: TEST-fiefs-signed-revocation
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:40.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bae6c22530d9
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-contract-wanteachpage
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:48:19.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe624ad0039e
+  - type: implements
+    from: SYM-m1-views-ui-fiefworth-numberformat-fall
+    to: REQ-ui-fief-fall-cut
+    created_at: 2027-01-01T01:00:25.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa2dc1fd02d9
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefworth-numberformat-fall
+    to: TEST-ui-fiefs
+    created_at: 2027-01-01T01:00:25.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51989981fb45

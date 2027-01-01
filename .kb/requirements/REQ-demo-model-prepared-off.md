@@ -1,23 +1,23 @@
 ---
-title: 'The demo''s model layer is included in the live demo, with the switch still off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box''s route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on; the maintainer has no route; and the live demo makes no model call until the owner turns the model on.'
+title: 'The demo''s model layer is included in the live demo, with the Ask box''s toggle off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box''s route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on; the maintainer has no route; and the live demo makes no model call until the owner turns that toggle on.'
 status: open
 firmness: default
-semantic_text: 'The demo''s model layer is included in the live demo, with the switch still off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box''s route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on; the maintainer has no route; and the live demo makes no model call until the owner turns the model on.'
+semantic_text: 'The demo''s model layer is included in the live demo, with the Ask box''s toggle off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box''s route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on; the maintainer has no route; and the live demo makes no model call until the owner turns that toggle on.'
 origin:
   kind: agent
   ref: 'The author''s decision of 2026-11-17 (the brief for the change that includes the demo''s model layer in the live demo: key Secret there, Turnstile secret there, daily budget 0.25, address check works normally; the switch stays the owner''s), on D-203, D-207, D-208, D-221'
   recorded_at: '2026-11-17T21:46:41.810Z'
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 9fa52587440f74b0e42f843f689260b5af94b7b0ccb284d845edbe8998a15482
+semantic_source_hash: ea1e601ad810487cf2e7767d7241542e061f94ad0550c5d350ed4fad7df0e5db
 semantic_inventory:
-  - claim_key: CLAIM-DFA1DC28D1F5357E
-    claim_text: 'The demo''s model layer is included in the live demo, with the switch still off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box''s route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on'
+  - claim_key: CLAIM-5644C5FDB2D1E40B
+    claim_text: 'The demo''s model layer is included in the live demo, with the Ask box''s toggle off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box''s route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on'
     role: normative
     status: ontology_gap
     span:
       start: 0
-      end: 388
+      end: 392
     subjects:
       - demo.model_layer
   - claim_key: CLAIM-150C71D09CCBB836
@@ -25,27 +25,31 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 390
-      end: 417
-  - claim_key: CLAIM-4E63F57755455EA8
-    claim_text: and the live demo makes no model call until the owner turns the model on
+      start: 394
+      end: 421
+    subjects:
+      - demo.model_layer
+  - claim_key: CLAIM-FC6EB2ECF56334EB
+    claim_text: and the live demo makes no model call until the owner turns that toggle on
     role: descriptive
     status: missing
     span:
-      start: 419
-      end: 491
+      start: 423
+      end: 497
+    subjects:
+      - demo.model_layer
 logic_claims:
-  - CLAIM-DFA1DC28D1F5357E
+  - CLAIM-5644C5FDB2D1E40B
   - CLAIM-150C71D09CCBB836
-  - CLAIM-4E63F57755455EA8
+  - CLAIM-FC6EB2ECF56334EB
 id: REQ-demo-model-prepared-off
 type: req
 ---
-The demo's model layer is included in the live demo, with the switch still off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box's route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on; the maintainer has no route; and the live demo makes no model call until the owner turns the model on.
+The demo's model layer is included in the live demo, with the Ask box's toggle off until the owner turns it on, an audited owner action: an OpenRouter provider instance with its key in a named Secret and egress to openrouter.ai only, the model entry, the Ask box's route and the tier lists, stored by the demo loader only when the database has none and never turning the switch or a toggle on; the maintainer has no route; and the live demo makes no model call until the owner turns that toggle on.
 
 ## Context
 
-D-207 picks the demo's model and D-208 guards its spend. The author has now decided to include the layer in the live demo (OpenRouter key Secret is there, Turnstile secret is there, daily budget 0.25, the address check works normally), so the kustomize Component deploy/demo/model is listed by deploy/demo/openfief and built and checked there by `task demo:validate`; this replaces the earlier arrangement in which the live demo did not list it. The switch and the Ask box's toggle remain the owner's (D-212): turning them on in Settings > Models is an audited owner action that no seed or session performs, so the layer included makes no model call. The demo-seed Job stores the settings file through an environment variable. The route is one member, openai/gpt-oss-120b pinned to deepinfra/bf16, which passed the bench's runs 16-2 and 17 under scorer version 3 (D-207, D-221); its provider instance states retention of 0 days and no training from DeepInfra's Terms section 7(b) (R-33). There is no fallback model, since no second host is a D-221 member yet: if DeepInfra is down the Ask box still answers its fixed commands (D-203) and says the model is unavailable for the rest.
+D-207 picks the demo's model and D-208 guards its spend. The author has now decided to include the layer in the live demo (OpenRouter key Secret is there, Turnstile secret is there, daily budget 0.25, the address check works normally), so the kustomize Component deploy/demo/model is listed by deploy/demo/openfief and built and checked there by `task demo:validate`; this replaces the earlier arrangement in which the live demo did not list it. The Ask box's toggle remains the owner's (D-212): turning it on in Settings > Models is an audited owner action that no seed or session performs, so the layer included makes no model call. The switch over it is on, since the played history turns it on, with the Agents toggle, for the demo's agent (D-300). The demo-seed Job stores the settings file through an environment variable. The route is one member, openai/gpt-oss-120b pinned to deepinfra/bf16, which passed the bench's runs 16-2 and 17 under scorer version 3 (D-207, D-221); its provider instance states retention of 0 days and no training from DeepInfra's Terms section 7(b) (R-33). There is no fallback model, since no second host is a D-221 member yet: if DeepInfra is down the Ask box still answers its fixed commands (D-203) and says the model is unavailable for the rest.
 
 ## Source
 

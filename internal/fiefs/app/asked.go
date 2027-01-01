@@ -130,6 +130,8 @@ type Requests interface {
 	RequestSettingsChange(ctx context.Context, owner OwnerSessionID, c *SettingsChange) (RequestID, error)
 	// RequestKillClear is for no fief, but for one kill, so it replaces none of another.
 	RequestKillClear(ctx context.Context, owner OwnerSessionID, c *ClearedKill) (RequestID, error)
+	// VoidRequests ends every request about the fief itself that waits, for a fief that is over.
+	VoidRequests(ctx context.Context, fief fiefs.ID) error
 }
 
 // ThesisVersions reads the versions of theses, which the thesis context keeps.

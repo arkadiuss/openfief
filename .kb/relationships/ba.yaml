@@ -1798,3 +1798,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b15f7abc2ecf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:15:21.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8fe5d499976
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:15:21.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f299c8ebbb3b
+  - type: implements
+    from: SYM-ownsale-views-app-selling-selling-sales
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:58:32.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccee498c7c2c
+  - type: covered_by
+    from: SYM-ownsale-views-app-selling-selling-sales
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:58:33.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2b382df4261
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-fief
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:03:59.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88375f8b4544
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-fief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:03:59.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aba87a2b7ac
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-saledesk-fief
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:03:59.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d895828a94c
+  - type: validates
+    from: TEST-fiefs-value
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:12.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ad8a7ce5237
+  - type: validates
+    from: TEST-fiefs-value
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:02.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9058d8d04095

@@ -41,6 +41,9 @@ const (
 	// seedTimeout bounds the wait for the demo-seed Job, which loads and
 	// values the whole demo dataset.
 	seedTimeout = 12 * time.Minute
+	// historyTimeout bounds the same wait at the install, with the agent's
+	// history, a year of trading days played over the database.
+	historyTimeout = 8 * time.Minute
 	// valuedTimeout bounds the wait for every demo account to be valued.
 	valuedTimeout = 3 * time.Minute
 	// callTimeout bounds one HTTP call from a client pod, kubectl exec included.
@@ -259,7 +262,14 @@ func waitCoreAvailable(t *testing.T, k *kube) {
 // if it fails or its pod can't start.
 func waitSeedComplete(t *testing.T, k *kube) {
 	t.Helper()
-	err := waitFor(t.Context(), seedTimeout, func(ctx context.Context) (string, bool, error) {
+	if err := seedComplete(t.Context(), k, seedTimeout); err != nil {
+		t.Fatalf("waiting for the demo-seed Job to complete: %v", err)
+	}
+}
+
+// seedComplete waits for the demo-seed Job up to timeout, and fails at once if it fails or its pod can't start.
+func seedComplete(ctx context.Context, k *kube, timeout time.Duration) error {
+	return waitFor(ctx, timeout, func(ctx context.Context) (string, bool, error) {
 		j, err := k.clients.BatchV1().Jobs(namespace).Get(ctx, "demo-seed", metav1.GetOptions{})
 		if err != nil {
 			return "", false, fmt.Errorf("%w: %w", errRetry, err)
@@ -270,9 +280,6 @@ func waitSeedComplete(t *testing.T, k *kube) {
 		state, err := k.podsState(ctx, namespace, "demo-seed")
 		return fmt.Sprintf("%d failed attempts; %s", j.Status.Failed, state), false, err
 	})
-	if err != nil {
-		t.Fatalf("waiting for the demo-seed Job to complete: %v", err)
-	}
 }
 
 // jobFinished reports whether j completed, or an error if it failed.

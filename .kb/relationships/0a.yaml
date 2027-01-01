@@ -699,13 +699,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-337d1974a28a
-  - type: implements
-    from: SYM-ui-activity-entry
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:23:31.615Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c23bb56bf54d
   - type: covered_by
     from: SYM-ui-activity-entry
     to: TEST-ui-home-unit
@@ -2113,3 +2106,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40345856791a
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-testwhatarefusedchangesays
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:27:41.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-030921e03896
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-until
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:18:49.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6132d7fd8e
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-until
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:18:49.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d093ba6a8ccd
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-textoption
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:22:05.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e8a0851cba2
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-textoption
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:22:05.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ded82ccd5ecd
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testtheownerssignaturesells
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:34:16.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2345aa10ef38
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salerow
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:05:35.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0b1e3d27ab6
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salerow
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:05:36.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e6280a17f0
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:27:06.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c120bc8767c5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:27:06.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26efbedc8075
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-bondlots-readlines
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:28:42.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64088eb20f46
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-bondlots-readlines
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:28:42.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8eadc8f7aa53
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline-otherbonds
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:51:38.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3789d520abd8
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline-otherbonds
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:51:38.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52f0d7238bc6
+  - type: executable_for
+    from: SYM-m1-test-e2e-core-test-seedcomplete
+    to: TEST-e2e-plugins
+    created_at: 2026-12-31T12:42:52.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05cc772ab39c
+  - type: implements
+    from: SYM-ui-activity-entry
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:21:54.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51c9fecacb09

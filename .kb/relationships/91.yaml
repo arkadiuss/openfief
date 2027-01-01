@@ -1840,6 +1840,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee33cf54ae9a
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-free
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:12:20.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e85e1fe9dd5
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-free
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:12:21.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-547d24408a56
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-msgof
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:26:21.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dec3ac22670
   - type: implements
     from: SYM-feerule-fiefs-fill-unexplained
     to: REQ-fiefs-fee-past-owners-rule
@@ -1868,3 +1889,178 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dd31cf436f8
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testasaleshowswhatitsellsandatleastforwhat
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:46:34.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21261376fa1f
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-preview
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:02:47.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14034e72e53f
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-preview
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:02:47.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-978d830db33c
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-saledesk-preview
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:02:47.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe9fd99d9bd
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saleoutcome
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:03:21.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53a9dbd35bc2
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saleoutcome
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:03:21.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbc38cc6f8dc
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-saleoutcome
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:03:21.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-273dec99ddfa
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getfiefid
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:54.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-527b5dabc61d
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-getfiefid
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:54.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-440a70ae1971
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:47:27.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4597e9a0f40
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:47:28.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cbe0a3c3519
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-testagenttradesuntilitiskilled
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:40:10.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5b891c1b8a3
+  - type: verified_by
+    from: SCEN-demo-agent-layer-off
+    to: TEST-demo-agent-layer
+    created_at: 2026-12-30T16:25:36.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a45a6a55e356
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-parsebondlot
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:00:46.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40b73ffce93e
+  - type: implements
+    from: SYM-m1-ingest-lotlines-parsebondlot
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:00:46.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf65f738b352
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-bondlotserviceclient-readbondlots
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:03:53.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a3b798d26df
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-bondlotserviceclient-readbondlots
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:03:53.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3436466c6dda
+  - type: executable_for
+    from: SYM-m1-cmd-core-servedpast-test-toldoftheswitch-permissionsenforced
+    to: TEST-core-demo-past-served
+    created_at: 2026-12-31T15:29:05.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14cb6d908b47
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:41:47.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e89948aa3f88
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-aftersuspension
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:57:00.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f884663e642b
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:02:33.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f6b156d2b63
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d260-2-scheduled-wake-runs-the-agent
+    created_at: 2026-12-31T19:03:57.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-424ee1ea8776
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-preview
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:07:02.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0c08953b3ac
+  - type: validates
+    from: TEST-core-wakes
+    to: REQ-decision-d275-2-kill-stands-until-cleared
+    created_at: 2026-12-31T19:07:38.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4cd6f8d34f4
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-mainof
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:57:23.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54dba3b6858e

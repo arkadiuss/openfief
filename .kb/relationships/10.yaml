@@ -832,13 +832,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ea7e0c02117
-  - type: implements
-    from: SYM-ui-over-tabs
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:28.508Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-36a468d77331
   - type: covered_by
     from: SYM-ui-over-tabs
     to: TEST-ui-home
@@ -2015,3 +2008,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dff7592586f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:25:22.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cb5b4dd8618
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:25:22.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61be5b500c0b
+  - type: implements
+    from: SYM-ui-over-tabs
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:35:42.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca7f895d4526
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-later
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:38:09.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2ed0540a08
+  - type: verified_by
+    from: SCEN-fiefs-activation-needs-agents-on
+    to: TEST-core-agent-gate
+    created_at: 2026-12-31T19:38:25.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0195e27f5f7b
+  - type: verified_by
+    from: SCEN-fiefs-activation-needs-agents-on
+    to: TEST-fiefs-refusal
+    created_at: 2026-12-31T19:38:25.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d26dcbbae96

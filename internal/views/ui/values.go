@@ -72,15 +72,19 @@ func totalOf(t *viewsv1.DateTotal, k valueKind) *viewsv1.Money {
 	return t.GetValueReporting()
 }
 
+// reasonIndexReading is the read API's reason for a value that lacks an index
+// reading.
+const reasonIndexReading = "index_reading"
+
 // missingLabel says why a value is missing, from the read API's reason;
 // an unknown reason is shown as sent.
 func missingLabel(reason string) string {
 	labels := map[string]string{
-		"fx_rate":       "no FX rate yet",
-		"lots":          "its lots are not known",
-		"marginal_rate": "needs your marginal PIT rate",
-		"price":         "no price yet",
-		"index_reading": "no index reading yet",
+		"fx_rate":          "no FX rate yet",
+		"lots":             "its lots are not known",
+		"marginal_rate":    "needs your marginal PIT rate",
+		"price":            "no price yet",
+		reasonIndexReading: "no index reading yet",
 	}
 	if l, ok := labels[reason]; ok {
 		return l

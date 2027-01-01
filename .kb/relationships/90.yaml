@@ -1707,6 +1707,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a30e0cf806f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:44:34.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8faeec29de62
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:44:34.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8217a0d6e35
   - type: implements
     from: SYM-m1-execution-order-order-fill
     to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
@@ -1714,3 +1728,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abc35c813f33
+  - type: implements
+    from: SYM-ownsale-views-app-selling-selling-ceremony
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:58:04.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f670255ef38
+  - type: covered_by
+    from: SYM-ownsale-views-app-selling-selling-ceremony
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:58:04.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c108b77dd142
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-unpriced
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:07:01.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9274e3f4f355
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-unpriced
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:07:01.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3a7b4b1007f
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-sellholding-signed
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:08:11.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd3e860c0a0d
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-sellholding-signed
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:08:11.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-936f9b7eca31
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-testtheversionnamestheagentsyear
+    to: TEST-demo-version
+    created_at: 2026-12-30T14:39:42.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd1c13fe1dc
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-load-test-testaloadthatbreaksoffstartsover
+    to: TEST-demo-seed-broken-off
+    created_at: 2026-12-30T17:28:05.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83424c8f40c5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getorigin
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:54:32.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-598caae0c63e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getorigin
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:54:32.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-699d5fdc7da0

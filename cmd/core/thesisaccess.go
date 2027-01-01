@@ -37,13 +37,24 @@ func (p thesisProjector) UnprojectGrants(ctx context.Context, grants []identity.
 
 // newThesisGrants returns the use cases of the thesis grants over store, with holders and
 // targets looked up in dir as the grants' are, passing each change on to SpiceDB, and to
-// nothing with the policy. Nothing calls Create yet: no page gives a thesis grant.
-func newThesisGrants(store *identitypg.Store, dir identityapp.Directory, az authorization, now func() time.Time) *identityapp.ThesisGrants {
+// nothing with the policy. Only the run that plays the demo's history calls Create, for the
+// demo's visitors: no page gives a thesis grant.
+func newThesisGrants(store *identitypg.Store, demo identityapp.DemoMarker, dir identityapp.Directory, az authorization, now func() time.Time) *identityapp.ThesisGrants {
 	var proj identityapp.GrantProjector
 	if az.syncer != nil {
 		proj = thesisProjector{az}
 	}
-	return identityapp.NewThesisGrants(store, identityapp.NewTokens(store, now, nil), dir, store, proj, now).WithRepair(az.fellBehind)
+	return identityapp.NewThesisGrants(store, identityapp.NewTokens(store, now, nil), dir, store, proj, now).WithDemo(demo).WithRepair(az.fellBehind)
+}
+
+// heldTheses reads the thesis grants, for the policy: SpiceDB holds them itself.
+type heldTheses struct{ store *identitypg.Store }
+
+var _ identityapp.GrantReader = heldTheses{}
+
+// Grants implements identityapp.GrantReader.
+func (h heldTheses) Grants(ctx context.Context, m identity.GrantMatch, inForceOnly bool) ([]identity.Grant, error) {
+	return h.store.ThesisGrants(ctx, m, inForceOnly) //nolint:wrapcheck // the store says what it did
 }
 
 // startTheses ends, at start, the thesis grants whose holder or target went while the core
@@ -130,9 +141,6 @@ func (a *access) sweepTheses(log *slog.Logger) func(context.Context) error {
 
 // reconcileTheses makes SpiceDB hold exactly the thesis grants in force; with the policy
 // there is nothing to do.
-//
-// It writes no grant of the demo's sessions: none can be given yet, and a core older than
-// the theses' relations can't start against a SpiceDB that holds one.
 func (a *access) reconcileTheses(ctx context.Context) error {
 	if a.syncer == nil {
 		return nil
@@ -143,5 +151,5 @@ func (a *access) reconcileTheses(ctx context.Context) error {
 	}
 	ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
 	defer cancel()
-	return s.ReconcileThesisGrants(ctx, false, a.theses.InForce) //nolint:wrapcheck // the syncer says what failed
+	return s.ReconcileThesisGrants(ctx, a.theses.InForce) //nolint:wrapcheck // the syncer says what failed
 }

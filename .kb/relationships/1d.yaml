@@ -2239,3 +2239,136 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b78c9242ad60
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:08:28.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db47d165a869
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:08:28.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12206899eb0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-getceremonyid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:52.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa0bc9e0931f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-getceremonyid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:52.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91397aca1091
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:31:15.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9bf7aa0fb52
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:31:15.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17ae977fdd5e
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-proposeof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:44.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-401be1924d02
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-proposeof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:44.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3838044e10e7
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testafiefspagenamestheagentsversion
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T15:06:04.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2be083a0e97a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefupgrades-test-testafiefspagetellsanuninstalledagent
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-30T17:39:23.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef8a41b69cc
+  - type: executable_for
+    from: SYM-ownsale-identity-app-salesignature-test-testsalenotsigned
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:40:43.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-185c08252609
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-server-sellcancel
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:09:21.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e6ff3f171ba
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-server-sellcancel
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:09:21.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f641179943e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getsessiontoken
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:54:43.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8052ae53976c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-getsessiontoken
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:54:43.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8c9fdd5281a
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadnumberedorders
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T18:01:22.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efa01b5140d5
+  - type: executable_for
+    from: SYM-lotfix-ingest-app-bondlots-test-lateentry-locklotentries
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T18:02:12.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-442ec46f830a
+  - type: implements
+    from: SYM-fp-ui-unpriced
+    to: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    created_at: 2026-12-31T18:40:56.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a24ac736f8b6
+  - type: implements
+    from: SYM-approval-cmd-core-fiefactivation-fiefactivation-upgrades
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:37.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d28d3bd62fad

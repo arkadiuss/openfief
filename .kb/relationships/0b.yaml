@@ -1707,3 +1707,157 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f5c451689ce
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-beginrevocation
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:19:54.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0d831f23d5c
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-beginrevocation
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:19:54.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c300529607c
+  - type: covered_by
+    from: SYM-m1-views-fiefchange-fiefchoices
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:38:11.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e61e93ca9bb
+  - type: implements
+    from: SYM-m1-views-fiefchange-fiefchoices
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:38:11.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce0613d906d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-getlease
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:09:21.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0a5a591a9eb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-getlease
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:09:21.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e73a11508a92
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:30:26.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c369033f2277
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:30:26.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a65f56cab2f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-changedata
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:10:38.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c6fc63dc28e
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-changedata
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:10:38.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a7d822ae693
+  - type: validates
+    from: TEST-fief-changes-limits
+    to: SCEN-views-owner-changes-fiefs
+    created_at: 2026-12-30T16:53:33.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-838ea4662a92
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-truth
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:16.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de42bee301b9
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-testthedocumentedwaytoemptyademo
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:41:40.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f03d00f58d6e
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-new
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:49:45.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-408504d9947d
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-new
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:49:45.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de7735b10bf2
+  - type: executable_for
+    from: SYM-m1-views-ui-accountsource-test-choice
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:29.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25f8d87cb25a
+  - type: specified_by
+    from: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    to: SCEN-execution-kill-recorded-first
+    created_at: 2026-12-31T19:12:58.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b261c8ea5f09
+  - type: specified_by
+    from: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    to: SCEN-execution-approval-rechecks-rules
+    created_at: 2026-12-31T19:12:58.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95a00f0984ac
+  - type: specified_by
+    from: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    to: SCEN-execution-corrections-stored
+    created_at: 2026-12-31T19:12:58.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-471ac7a6d206
+  - type: implements
+    from: SYM-fiefread-views-fiefreader-fieforder-forreader
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:34:10.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcef1e8038aa
+  - type: covered_by
+    from: SYM-fiefread-views-fiefreader-fieforder-forreader
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:34:10.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1166182d045f
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-orders
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:47:26.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8833cc9bf0e

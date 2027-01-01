@@ -10,6 +10,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	thesisv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/thesis/v1"
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
 // exampleDraft is a complete draft thesis for the tests: no real company, no
@@ -67,14 +68,27 @@ func TestThesisPageShowsTheDraftItsFormItsHistoryAndNoAgentButton(t *testing.T) 
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec,
 		"Services revenue keeps growing.", "Wrong if", "Growth stalls for two quarters.", "The market price card for EXMP.",
-		"T1 data: a thesis's text", "Start an agent: arrives with the control plane.",
+		"T1 data: a thesis's text", "No agent can work on it: this OpenFief takes no fiefs while trading is off.",
 		`name="base_version" value="1"`, `name="statement"`, `name="horizon"`, `name="instruments"`, `name="invalidation"`, `name="sources"`,
 		"Version history", "Version 1 (current)", "never the text",
 	)
 	// Stop at suggest and save: no agent, fief, lease or spawn button.
-	wantNoBody(t, rec, "Start an agent</button>", "disabled", "Start the agent", "Spawn", "Create a fief", "Lease it")
+	wantNoBody(t, rec, "Propose a fief", "Start an agent</button>", "disabled", "Start the agent", "Spawn", "Create a fief", "Lease it")
 	rec = h.serve(t, withSession(request(http.MethodGet, "/settings/theses/ffffffffffffffff", ""), ownerSession))
 	wantStatus(t, rec, http.StatusNotFound)
+}
+
+// TestADraftThesisLeadsToAFiefOnIt has the core take fiefs: the draft's page leads to the form with that thesis chosen.
+func TestADraftThesisLeadsToAFiefOnIt(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.changes.useChanges()
+	id := h.theses.seed(exampleDraft("Services revenue keeps growing."))
+	h.changes.choices.Theses = append(h.changes.choices.GetTheses(), &viewsv1.FiefChoiceThesis{Id: id, Statement: "Services revenue keeps growing."})
+	rec := h.ownersPage(t, "/settings/theses/"+id)
+	wantBody(t, rec, `<a href="/fiefs/new?thesis=`+id+`">Propose a fief on this thesis</a>`, "An agent starts from one as a fief that you propose, and it always needs your approval.")
+	wantNoBody(t, rec, "No agent can work on it")
+	wantBody(t, h.ownersPage(t, "/fiefs/new?thesis="+id), `<option value="`+id+`" selected>`)
 }
 
 func TestAnEditAddsAVersionAndKeepsTheEarlierOnes(t *testing.T) {

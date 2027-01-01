@@ -50,7 +50,6 @@ type roleInfo struct {
 // featureInfo describes a feature's toggle.
 type featureInfo struct {
 	Feature, Name, Help string
-	NotBuilt            bool
 }
 
 // modelTiers are the data tiers, in the order the owner reads them, with what
@@ -74,15 +73,13 @@ func modelRoles() []roleInfo {
 	}
 }
 
-// modelFeatures describes each feature's toggle. NotBuilt is true for one that
-// nothing runs yet, as the agents': the core refuses to turn it on, so the page has no
-// button for it.
+// modelFeatures describes each feature's toggle.
 func modelFeatures() []featureInfo {
 	return []featureInfo{
-		{roleAsk, "Ask box model", "Sends the Ask box's questions that are not one of its commands to the model on its route (D-203).", false},
-		{roleMaintainer, "Maintainer", "A model writes a note about the model portfolio every Monday and when you ask, and may propose target changes for you to apply or dismiss (D-204).", false},
-		{featureMCP, "MCP server", "Serves the Ask box's read-only tools at /mcp on this address to an external agent that presents a script token you allowed to use MCP on the Access page, limited by that token's grants. It never changes anything, and each call enters the audit log (D-213).", false},
-		{featureAgents, "Agents", "Lets the agents of your fiefs run, each on its own fief and thesis and nothing else. They run only on a core that asks SpiceDB for permissions (--authz=spicedb): on any other, none is started whatever this says (D-261).", true},
+		{roleAsk, "Ask box model", "Sends the Ask box's questions that are not one of its commands to the model on its route (D-203)."},
+		{roleMaintainer, "Maintainer", "A model writes a note about the model portfolio every Monday and when you ask, and may propose target changes for you to apply or dismiss (D-204)."},
+		{featureMCP, "MCP server", "Serves the Ask box's read-only tools at /mcp on this address to an external agent that presents a script token you allowed to use MCP on the Access page, limited by that token's grants. It never changes anything, and each call enters the audit log (D-213)."},
+		{featureAgents, "Agents", "Lets the agents of your fiefs run, each on its own fief and thesis and nothing else. They run only on a core that asks SpiceDB for permissions (--authz=spicedb): on any other, none is started whatever this says (D-261)."},
 	}
 }
 
@@ -122,7 +119,7 @@ const (
 // featureRow is one feature's toggle.
 type featureRow struct {
 	Feature, Name, Help string
-	On, NotBuilt        bool
+	On                  bool
 	Action              string
 }
 
@@ -276,7 +273,7 @@ func buildModels(set *modelsv1.GetModelSettingsResponse, list *modelsv1.ListMode
 	}
 	for _, f := range modelFeatures() {
 		data.Features = append(data.Features, featureRow{
-			Feature: f.Feature, Name: f.Name, Help: f.Help, On: toggles[f.Feature], NotBuilt: f.NotBuilt,
+			Feature: f.Feature, Name: f.Name, Help: f.Help, On: toggles[f.Feature],
 			Action: modelsPath + "/features/" + f.Feature,
 		})
 	}

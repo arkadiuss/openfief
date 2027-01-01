@@ -37,7 +37,7 @@ func tradingTitles() map[string]string {
 		KindDirectTrade:          "Somebody traded directly at your broker",
 		KindOutsideFiefFill:      "An order filled after its fief had ended",
 		KindFeesPastReserved:     "An order's fees came to more than was reserved",
-		KindFeesPastRule:         "A fee is above the account's fee rule",
+		KindFeesPastRule:         "A fee to check against the account's fee rule",
 		KindSaleUnsold:           "Your sale for a fief left units unsold",
 		KindFiefSuspended:        "A fief is suspended",
 		KindOrderUnaccounted:     "Nobody can say what became of an order",

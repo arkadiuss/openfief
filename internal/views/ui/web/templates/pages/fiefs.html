@@ -1,7 +1,10 @@
 {{define "page-head"}}
 <div class="page-head">
   <div><h1>{{.Title}}</h1></div>
-  {{if and .Data.Kills.Served .Data.Fiefs}}<div class="actions"><a class="button" href="/fiefs/kill">Kill agents</a></div>{{end}}
+  {{if or .Data.Propose (and .Data.Kills.Served .Data.Fiefs)}}<div class="actions">
+    {{with .Data.Propose}}<a class="button primary" href="{{.}}">Propose a fief</a>{{end}}
+    {{if and .Data.Kills.Served .Data.Fiefs}}<a class="button" href="/fiefs/kill">Kill agents</a>{{end}}
+  </div>{{end}}
 </div>
 {{end}}
 {{define "content"}}
@@ -25,10 +28,10 @@
       <span class="pills"><span class="pill {{.State.Pill}}">{{.State.Label}}</span>{{with .Mode.Label}}<span class="pill pill-neutral">{{.}}</span>{{end}}</span>
     </div>
     {{if .GetUnreadable}}
-    <p class="alert alert-warn">The core can't read this fief's record. The log says why. The other fiefs are not affected.</p>
+    <p class="alert alert-warn">The core can't read this fief's record.{{if not .Reader}} The log says why.{{end}} The other fiefs are not affected.</p>
     <p class="help">Fief {{template "shown-id" .GetId}}</p>
     {{else}}
-    {{if .Statement}}{{template "shown-text" .Statement}}{{else}}<p class="muted">Its thesis can't be read.</p>{{end}}
+    {{if .Statement}}{{template "shown-text" .Statement}}{{else if .GetThesisWithheld}}<p class="muted">Its thesis isn't shared with you.</p>{{else}}<p class="muted">Its thesis can't be read.</p>{{end}}
     {{if .Uses}}{{template "fief-meter" .}}{{end}}
     <dl class="facts">
       <div><dt>Lease</dt><dd class="mono">{{with .GetLease}}{{money .}}{{else}}Not set yet{{end}}</dd></div>
@@ -45,7 +48,7 @@
 </ul>
 {{if .Next}}<p><a href="{{.Next}}" rel="next">More fiefs</a></p>{{end}}
 {{else}}
-<div class="card state">{{template "kasztan" "asleep"}}<div><p class="state-title">No fiefs yet.</p><p class="muted">A fief appears here as soon as one is proposed. It gets a lease only when you approve it.</p></div></div>
+<div class="card state">{{template "kasztan" "asleep"}}<div><p class="state-title">No fiefs yet.</p><p class="muted">{{if .Reader}}A fief appears here once the owner has approved it on an account you can see.{{else}}A fief appears here as soon as one is proposed. It gets a lease only when you approve it.{{end}}</p></div></div>
 {{end}}
 {{end}}
 {{end}}

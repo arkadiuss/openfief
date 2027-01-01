@@ -1588,6 +1588,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e5d561d2698
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-terms
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:09:30.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cf3e776de12
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-terms
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:09:30.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d432d31c17f1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:47:56.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8df35c3ce4f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:47:56.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df74e9570b2d
   - type: specified_by
     from: REQ-fiefs-fee-past-owners-rule
     to: SCEN-fiefs-fee-past-rule
@@ -1602,3 +1630,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-04ca84a1a8c0
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-getorderid
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:56:32.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca6abcea33f1
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-getorderid
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:56:32.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81c77fc15af4
+  - type: covered_by
+    from: SYM-m1-views-ui-bondlots-bondlotform-ownterms
+    to: TEST-ui-bond-lots
+    created_at: 2026-12-31T12:02:54.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ffc1acfa8c5
+  - type: implements
+    from: SYM-m1-views-ui-bondlots-bondlotform-ownterms
+    to: REQ-ui-bond-lot-entry
+    created_at: 2026-12-31T12:02:54.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea9a65dc0492
+  - type: executable_for
+    from: SYM-m1-jurisdiction-pl-calendar-test-testpurchasedates
+    to: TEST-pl-calendar
+    created_at: 2026-12-31T12:44:25.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b550abb5032c
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline-exchange
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:51:08.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c65d4ae531e8
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline-exchange
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:51:08.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-051e8b579e5a
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-toggled
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:44.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6639c70f49ca
+  - type: validates
+    from: TEST-core-fief-proposing
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:43:56.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d782aefd351
+  - type: implements
+    from: SYM-approval-attention-app-trading-sayunsold
+    to: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    created_at: 2026-12-31T19:07:30.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-213cc91329ae
+  - type: implements
+    from: SYM-approval-attention-app-trading-sayunsold
+    to: REQ-decision-d306-5-owners-sale-ends-with-its-session
+    created_at: 2026-12-31T19:20:11.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ba6a13d5240
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-ids
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:45:59.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c33255504426

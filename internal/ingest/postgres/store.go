@@ -434,3 +434,14 @@ func (s *Store) BoundInstances(ctx context.Context, account ledger.AccountID) ([
 	}
 	return names, nil
 }
+
+// LockLotEntries waits for every other transaction that holds the lock of the
+// bond lot entries, and holds it until the one ctx's statements run in ends. One
+// lock is enough: the owner is one person, and a series' terms are not an
+// account's.
+func (s *Store) LockLotEntries(ctx context.Context) error {
+	if _, err := s.pool.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended('ingest bond lot entries', 0))`); err != nil {
+		return fmt.Errorf("locking the bond lot entries: %w", err)
+	}
+	return nil
+}

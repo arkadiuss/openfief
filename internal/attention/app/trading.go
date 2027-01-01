@@ -431,9 +431,9 @@ func (o *FeesPastReserved) side() string {
 
 func sayPastRule(o *FeesPastReserved) saying {
 	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(
-		"The import shows a fee of a %s of %s by fief %q that the account's fee rule doesn't explain, so the rule may be off. "+
-			"The fee is booked as the import has it and suspends nothing. "+countTowardTheLease+
-			"Check what your broker charges, and correct the account's sale commission, minimum or currency conversion on the Accounts page. Then resolve this.",
+		"The import's fee for a %s of %s by fief %q is above the account's fee rule, or the rule couldn't be read then. "+
+			"It is booked and suspends nothing. "+countTowardTheLease+
+			"Compare it with what your broker charges. If the rule is off, correct the account's sale commission, minimum or currency conversion on the Accounts page. Then resolve this.",
 		o.side(), cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
 }
 
@@ -463,7 +463,7 @@ func saySuspended(f *SuspendedFief) saying {
 		again = " You last approved it again " + atText(f.Reapproved) + "."
 	}
 	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf(
-		"Fief %q is suspended: %s It sends no new orders and keeps what it holds; nothing is sold by itself.%s %s",
+		"Fief %q is suspended: %s It sends no new orders, and the suspension sells nothing.%s %s",
 		cut(f.Fief, maxNameInText), whySuspended(f.Why), again, afterSuspension(f.Why))}
 }
 
@@ -606,7 +606,7 @@ func sayKill(k *StandingKill) saying {
 	case k.Sleeve != "":
 		subject, of = subjectOf("sleeve", k.Sleeve), fmt.Sprintf("sleeve %q", cut(k.Sleeve, maxNameInText))
 	}
-	how := "Its fiefs are suspended and keep what they hold; nothing was sold. No agent in it is woken or can trade." +
+	how := "Its fiefs are suspended, and the kill sold nothing. No agent in it is woken or can trade." +
 		" To go on, clear the kill, then approve each fief again: clearing starts nothing by itself."
 	if !k.Finished {
 		how = "It isn't finished: OpenFief is still stopping fiefs, so an order may still trade. If this stays, cancel the open orders at the broker yourself."

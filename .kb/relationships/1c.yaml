@@ -1896,3 +1896,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-127c296204ee
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:20:32.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-402721d8a3a9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:20:32.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30b6af09ed3c
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-deskfixture-shows
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:33:52.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8454f0c35c9
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-soldfief-soldwords
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:06:29.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af2f46082b03
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-soldfief-soldwords
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:06:29.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdb0011f1a0c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getfiefid
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:37:35.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3da78bc0a23c
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getfiefid
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:37:35.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad872b066d0
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-testresetemptiesthecoresschemas
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:40:24.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-992f614f838f
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-rollsout
+    to: TEST-demo-history-played
+    created_at: 2026-12-30T17:29:23.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a47e83f443fa
+  - type: implements
+    from: SYM-revokesale-views-ui-fiefending-enddata-agentsorder
+    to: REQ-ui-revoke-names-each-order
+    created_at: 2026-12-31T11:48:14.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a803a40f8847
+  - type: covered_by
+    from: SYM-revokesale-views-ui-fiefending-enddata-agentsorder
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T11:48:14.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67017911e7e8
+  - type: validates
+    from: TEST-plugins-cli-render
+    to: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    created_at: 2026-12-31T18:39:42.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53c3e8640315
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-killeach
+    to: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+    created_at: 2026-12-31T19:11:05.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28a890d5e84f
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-fiefview-rights
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:30:52.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cda68e903e49
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-fiefview-rights
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:30:52.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41b2b18e6f26
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadorderswithkindaboveseries
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T21:48:51.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bfaee2b01ac

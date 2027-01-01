@@ -1567,3 +1567,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ab3d6637650
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-served
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:17:36.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d4e23613528
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-served
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:17:36.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fa92a6c8dd4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getinstruments
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:36:32.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f939259d45
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getinstruments
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:36:32.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75cbf558fd07
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-termsof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:28:03.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895762422193
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-termsof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:28:03.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89dc82b2c7f9
+  - type: implements
+    from: SYM-ownsale-views-app-selling-selling-owners
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:58:13.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae1668172ddc
+  - type: covered_by
+    from: SYM-ownsale-views-app-selling-selling-owners
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:58:13.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecd6cfe4088d
+  - type: verified_by
+    from: SCEN-ui-bond-lots-in-a-row
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T10:52:23.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7824bf4f7d7a
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testlotsinarow
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:04:10.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c94fc9372a
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-istableheader
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:41:06.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c5113167598
+  - type: implements
+    from: SYM-m1-ingest-lotrows-istableheader
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:41:06.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c10e30c732b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getlines
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:03:44.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e39bf9ca0a19
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getlines
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:03:44.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d0f6dfe59ed
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadlabelledcountsbeforeseries
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:12:10.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59b52419ec61
+  - type: specified_by
+    from: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T18:51:05.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5196af74ee5f
+  - type: specified_by
+    from: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    to: SCEN-core-trading-audit-expiry-cause
+    created_at: 2026-12-31T18:51:05.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1947bc3415d
+  - type: specified_by
+    from: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    to: SCEN-core-trading-audit-first-rules
+    created_at: 2026-12-31T18:51:05.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd1baa6d51be

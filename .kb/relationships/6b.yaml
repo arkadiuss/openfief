@@ -811,13 +811,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e01c5d48f1e6
-  - type: implements
-    from: SYM-ui-hero-view
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:11.377Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9d0360db8629
   - type: covered_by
     from: SYM-ui-hero-view
     to: TEST-ui-home-unit
@@ -2015,3 +2008,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80fdb0425374
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-together
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T10:58:57.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d94453f4634
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-together
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:58:57.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ace4dd42b35b
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testnextsync
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:05:06.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96a5fba4ebf8
+  - type: implements
+    from: SYM-ui-hero-view
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:28:12.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f98bae5c1a30
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:48:29.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93467f3bedd5
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testwhatwaitsfortheowneristheirsalone
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:53:01.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca8387e5e5d9

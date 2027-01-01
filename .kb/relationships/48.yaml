@@ -839,13 +839,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2ae4e1275c9
-  - type: implements
-    from: SYM-ui-account-links
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:23:18.445Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-17a928886743
   - type: covered_by
     from: SYM-ui-account-links
     to: TEST-ui-home-unit
@@ -1742,27 +1735,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b37afbb8d6d7
-  - type: covered_by
-    from: SYM-approval-execution-handlost-matching-lostones
-    to: TEST-execution-hand-lost
-    created_at: 2026-12-26T17:34:13.075Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1e082d5a3ef2
-  - type: covered_by
-    from: SYM-approval-execution-handlost-matching-lostones
-    to: TEST-core-hand-parts
-    created_at: 2026-12-26T17:34:13.627Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e5dc4b81ff95
-  - type: implements
-    from: SYM-approval-execution-handlost-matching-lostones
-    to: REQ-execution-hand-lost-part
-    created_at: 2026-12-26T17:34:13.902Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6e50c8c576db
   - type: implements
     from: SYM-m1-plugins-agent-scripted-config-rawunlisted
     to: REQ-plugins-agent-scripted-config
@@ -1833,3 +1805,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2adb9aabd410
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:54:32.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d133970ad8b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:54:32.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bc78d327e48
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-deskfixture-signs
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:34:04.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d8cc653efdb
+  - type: implements
+    from: SYM-ui-account-links
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:19:33.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f7f23f9afa1
+  - type: implements
+    from: SYM-fiefread-cmd-core-thesisaccess-heldtheses
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:29:35.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8573e7f03e1f
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-thesisaccess-heldtheses
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:29:35.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2568e05a9a21

@@ -1875,3 +1875,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0980b186ca61
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-do
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:30.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc9b098caf30
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-do
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:20:30.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-074a32b06930
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:15:13.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b110526a5c2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:15:13.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d63175abee84
+  - type: executable_for
+    from: SYM-ownsale-identity-app-salesignature-test-authfixture-begunsale
+    to: TEST-identity-sale-signature
+    created_at: 2026-12-30T13:39:44.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355ce80eba61
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:55:16.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79246c083090
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:55:16.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b31ac13e5d4b
+  - type: implements
+    from: SYM-regroup-execution-handlost-lostof
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:25.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca453ca59854
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-lostof
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:25.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5422d6520ecc
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-lostof
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:25.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292b773200f0
+  - type: implements
+    from: SYM-regroup-execution-handlost-importedtrade-less
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:48.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4466c6eaeb9
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-less
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:48.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce8c0d8783f
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-importedtrade-less
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:48.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64e8ec788f9a
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-getmaxholdings
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T10:59:44.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a728e556d3
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-getmaxholdings
+    to: TEST-views-sale-service
+    created_at: 2026-12-31T10:59:45.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd26f703183d
+  - type: implements
+    from: SYM-revokesale-views-ui-fiefending-enddata-reserved
+    to: REQ-ui-revoke-names-each-order
+    created_at: 2026-12-31T11:48:40.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87bec57376fb
+  - type: covered_by
+    from: SYM-revokesale-views-ui-fiefending-enddata-reserved
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T11:48:40.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faff88bf42ac
+  - type: executable_for
+    from: SYM-m1-valuation-postgres-waiting-test-testjobswait
+    to: TEST-core-demo-past
+    created_at: 2026-12-31T15:29:54.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e89b3cd01a4

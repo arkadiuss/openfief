@@ -1,6 +1,6 @@
 ---
 title: A feature nothing runs can't be turned on
-status: active
+status: closed
 sourceFile: internal/modelrouter/app/settings_test.go
 verification_scope: unit
 origin:

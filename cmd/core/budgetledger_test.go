@@ -14,6 +14,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
@@ -254,6 +255,9 @@ func (s *ledgerSources) Symbols(_ context.Context, isin ledger.ISIN) ([]string, 
 }
 
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	if why := map[string]error{"fief": errSourceDown, "fief gone": fiefsapp.ErrUnknownFief}[s.down]; why != nil {
+		return nil, fmt.Errorf("%w: %w", executionapp.ErrFiefUnread, why)
+	}
 	if _, ok := s.schedule.(fiefs.OwnersRule); ok && s.down == "fees" {
 		return nil, fmt.Errorf("%w: %w", executionapp.ErrOwnersFees, errSourceDown)
 	}
@@ -811,6 +815,44 @@ func TestOnlyTheOwnersSessionEndsAFief(t *testing.T) {
 	}
 }
 
+// TestARevocationsSignatureRevokesOnceAndStaysAsKept revokes a second fief with the nonce of the
+// first one's signature, which the database refuses, and changes the evidence, which it refuses too.
+func TestARevocationsSignatureRevokesOnceAndStaysAsKept(t *testing.T) {
+	t.Parallel()
+	f, ctx := newLedgerFixture(t), t.Context()
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+	first := revoking("fief-1")
+	_, err := f.ledger.Revoke(ctx, first)
+	noErr(t, "revoking", err)
+	kept, err := f.store.SignedRevocation(ctx, "fief-1")
+	noErr(t, "reading the signature", err)
+
+	again := revoking("fief-2")
+	again.Signature.Nonce = first.Signature.Nonce
+	_, err = f.ledger.Revoke(ctx, again)
+	if pgErr, ok := errors.AsType[*pgconn.PgError](err); !ok || pgErr.ConstraintName != "revocation_signature_once" {
+		t.Errorf("revoking another fief with the same nonce: %v, want revocation_signature_once", err)
+	}
+	if got := f.get(t, "fief-2").Fief.State; got != fiefs.StateActive {
+		t.Errorf("refused, the other fief is %s, want active", got)
+	}
+
+	for _, sql := range []string{
+		"UPDATE fiefs.revocation_signature SET origin = 'https://other.example.org'",
+		"DELETE FROM fiefs.revocation_signature", "TRUNCATE fiefs.revocation_signature",
+	} {
+		if _, err := f.pool.Exec(ctx, sql); err == nil {
+			t.Errorf("%s was taken", sql)
+		}
+		after, err := f.store.SignedRevocation(ctx, "fief-1")
+		noErr(t, "reading the signature again", err)
+		if diff := cmp.Diff(kept, after); diff != "" {
+			t.Errorf("the signature after %s (-want +got):\n%s", sql, diff)
+		}
+	}
+}
+
 func TestSaleBooksItsLotsAndReleasesItsExitFeeReserve(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -1183,6 +1225,29 @@ func TestSleeveLeasesStayWithinItsCash(t *testing.T) {
 	}
 	noErr(t, "expiring", f.fiefs.Expire(t.Context(), "fief-2"))
 	noErr(t, "raising into what the closed fief gave back", f.fiefs.ChangeLease(t.Context(), "fief-1", lease("5000"), newApproval()))
+}
+
+// TestAClosedFiefFreesItsLease has a fief that was active keep its lease from another one of its
+// sleeve, also while it is suspended, until the owner closes it (D-239).
+func TestAClosedFiefFreesItsLease(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.sources.cash = zloty(t, "8000")
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.propose(t, "fief-2", "8000")
+	approve := func() error {
+		return f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade))
+	}
+	if err := approve(); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("with the fief active: %v, want ErrSleeveCash", err)
+	}
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending", err)
+	if err := approve(); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("with the fief suspended: %v, want ErrSleeveCash", err)
+	}
+	noErr(t, "closing", f.fiefs.Close(t.Context(), "fief-1", ownerSessionID))
+	noErr(t, "approving on what the closed fief gave back", approve())
 }
 
 // TestTopUpStaysWithinTheSleevesCash checks that a reactivation's top-up is

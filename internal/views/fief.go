@@ -66,18 +66,33 @@ type Fief struct {
 	// Disputed are the prices its value needs that are disputed, the newest first.
 	Disputed []FiefDisputedPrice
 
-	Thesis       FiefThesis
-	Holdings     []FiefHolding
-	Reservations []FiefReservation
+	Thesis FiefThesis
+	// ThesisWithheld says that whoever asks may not read the thesis: Thesis is empty then.
+	ThesisWithheld bool
+	Holdings       []FiefHolding
+	Reservations   []FiefReservation
 	// Tradable are the instruments it may trade; only a fief read alone has them.
 	Tradable []FiefTradable
 	// AgentImage is the image its agent was seen to run last, and AgentImageSince since when;
 	// only a fief read alone has them, while it is leased.
 	AgentImage      string
 	AgentImageSince time.Time
+	// AgentInstalled is whether the install that ran it is still there, nil while nobody can say.
+	AgentInstalled *bool
+	// Rules are the rules that hold and RulesVersion which of the fief's rule sets they are, nil
+	// and 0 while it has none; Connected is whether its account has a trading connection. Only a
+	// fief read alone has them.
+	Rules        *FiefRules
+	RulesVersion int
+	Connected    bool
+	// OpenOrders is how many of its agent's orders are open and stay so: a kill would cancel them, and
+	// nobody asked for it yet. It is nil when nobody can say. Only a fief read alone has it.
+	OpenOrders *int
+	// ExitLacks is what the exit-fee reserves of its holdings lack, nil for nothing.
+	ExitLacks *kernel.Money
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
-	// voided; empty otherwise.
+	// voided; empty otherwise. FiefVoidedWithheld is for a reader.
 	Suspension   string
 	Voided       string
 	Kills        []FiefKill
@@ -185,6 +200,8 @@ type FiefThesis struct {
 	Text     FiefThesisVersion
 	Approved int
 	Latest   int
+	// Versions are all of its versions, the oldest first.
+	Versions []FiefThesisVersion
 }
 
 // FiefThesisVersion is a version of a thesis.
@@ -198,7 +215,7 @@ type FiefThesisVersion struct {
 // the oldest first, for a fief approved with the version approved, 0 when that
 // isn't recorded.
 func NewFiefThesis(id string, versions []FiefThesisVersion, approved int) FiefThesis {
-	out := FiefThesis{ID: id, Approved: approved}
+	out := FiefThesis{ID: id, Approved: approved, Versions: versions}
 	if len(versions) == 0 {
 		return out
 	}
@@ -216,10 +233,12 @@ type FiefHolding struct {
 	ExitReserve kernel.Money
 }
 
-// FiefReservation is what an open order holds of a fief's lease (D-241).
+// FiefReservation is what an open order holds of a fief's lease (D-241). Owners says that the order is a
+// sale the owner ordered themselves (D-271), which only the fief's own page asks.
 type FiefReservation struct {
 	ID         string
 	Sale       bool
+	Owners     bool
 	Instrument ledger.Instrument
 	Quantity   kernel.Quantity
 	Limit      kernel.Money

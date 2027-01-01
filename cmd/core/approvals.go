@@ -164,15 +164,16 @@ func safeEnd(err error) string {
 	return kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrUnknownApprovalKind, identityapp.ErrEnderPanicked, identityapp.ErrEnderTimeout)
 }
 
-// approvalsJob is the job that ends expired approvals of kinds, to run on the
-// core's River client: at the start and every expireEvery.
-func approvalsJob(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, callbacks *identityapp.Callbacks, now func() time.Time, log *slog.Logger) (valuationpg.Job, error) {
-	approvals, err := newApprovals(pool, kinds, callbacks, now)
+// approvalsJob is the job that ends expired approvals of auth's kinds, to run on the
+// core's River client: at the start and every expireEvery, and never while a demo's past is
+// played, whose approvals expired long ago by now.
+func approvalsJob(pool *pgxpool.Pool, auth *authConfig, now func() time.Time, log *slog.Logger) (valuationpg.Job, error) {
+	approvals, err := newApprovals(pool, auth.ApprovalKinds, auth.ApprovalCallbacks, now)
 	if err != nil {
 		return valuationpg.Job{}, fmt.Errorf("the job of expired approvals: %w", err)
 	}
 	return valuationpg.Job{
-		Queue: approvalsQueue, MaxWorkers: 1,
+		Queue: approvalsQueue, MaxWorkers: 1, Waits: untilComplete(demoHistory(pool, auth)),
 		Register: func(w *river.Workers) error {
 			return river.AddWorkerSafely(w, &approvalsWorker{approvals: approvals, now: now, log: log})
 		},

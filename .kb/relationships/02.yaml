@@ -2022,3 +2022,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e422d3cb660
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:46:11.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4373e08ddb03
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:46:11.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-332187600197
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-proposedata-offeraccounts
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:24:06.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4f7c906a0c9
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-proposedata-offeraccounts
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:24:06.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf105255627b
+  - type: executable_for
+    from: SYM-m1-ingest-connectapi-service-test-testaddbondlotkeepsentered
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T11:30:27.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa5b07bd42c5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:55:16.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e93304bbcf42
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:55:16.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2225ed4aa485
+  - type: validates
+    from: TEST-core-owner-kills
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:08:38.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd9608c70526
+  - type: validates
+    from: TEST-core-owner-kills
+    to: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+    created_at: 2026-12-31T19:10:16.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adfca5b77290
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-fiefview-test-records-orderof
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-31T20:43:45.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-079a0ac0ad66

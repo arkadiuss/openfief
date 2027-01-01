@@ -1,0 +1,240 @@
+// OpenFief's contract for the owner's own sale of what suspended or revoked
+// fiefs hold (docs/DESIGN.md D-245, D-246, D-266, D-271): what it would sell
+// and at which lowest prices, selling with the owner's passkey, and cancelling
+// such a sale.
+//
+// Nothing sells by itself. A sale is the owner's alone and needs a signature by
+// one of their passkeys, over the percentage and the holdings they were shown,
+// not over the prices: each limit price is worked out from the latest price once
+// it is signed. A fief that no longer has just those holdings isn't sold, and
+// the others are. The orders are limit orders, and what isn't sold by the close
+// of the trading session ends then (D-306). A sale whose close can't be told stays
+// open until the owner cancels it.
+//
+// The core serves SaleService on its plugin port (D-115) to the view plugin that
+// serves browsers, and to no other. Calling conventions are the KillService's
+// (kill_service.proto).
+syntax = "proto3";
+
+package openfief.views.v1;
+
+import "google/protobuf/timestamp.proto";
+import "openfief/views/v1/fief_service.proto";
+import "openfief/views/v1/kill_service.proto";
+import "openfief/views/v1/read_service.proto";
+
+// SaleService sells what fiefs hold for the owner.
+service SaleService {
+  // PreviewSale says what a sale would sell now, and at which lowest prices. It
+  // changes nothing and reserves nothing.
+  rpc PreviewSale(PreviewSaleRequest) returns (PreviewSaleResponse);
+
+  // BeginSale starts a sale: the options ask one of the owner's passkeys on
+  // origin's host to sign exactly these holdings and this percentage. Nothing is
+  // sold yet. It fails with FAILED_PRECONDITION and SaleRefused without a
+  // passkey there, while trading is off and for more holdings than
+  // PreviewSaleResponse.max_holdings, and with INVALID_ARGUMENT for a sale of
+  // nothing.
+  rpc BeginSale(BeginSaleRequest) returns (BeginSaleResponse);
+
+  // Sell takes the signature and orders the sale of each fief. It goes on when
+  // the caller hangs up. It fails with FAILED_PRECONDITION and SaleRefused when
+  // the signature isn't good, and then nothing is sold. What came of each fief is
+  // in the answer: one may be refused while the others are sold.
+  rpc Sell(SellRequest) returns (SellResponse);
+
+  // CancelSale cancels an order of the owner's own sale. It needs no passkey. It
+  // fails with FAILED_PRECONDITION and SaleRefused for an order that is none,
+  // for one that nothing here can cancel, and while the broker hasn't confirmed
+  // the cancel, which the core goes on asking for.
+  rpc CancelSale(CancelSaleRequest) returns (CancelSaleResponse);
+}
+
+message PreviewSaleRequest {
+  string origin = 1;
+  string session_token = 2;
+  // What to sell everything of: just one of the next three is set. The fiefs
+  // named, 200 at the most.
+  repeated string fief_ids = 3;
+  // Or the fief that this order is of, such as an earlier sale that left units
+  // unsold.
+  string order_id = 4;
+  // Or every suspended or revoked fief that a kill of this scope reaches.
+  KillScope scope = 5;
+  // How far below the latest price each holding may sell, in percent; empty for
+  // the 3 that a sale has unless the owner changes it (D-266).
+  string below_percent = 6;
+}
+
+message PreviewSaleResponse {
+  // The fiefs, by ID. For a scope just those with something to sell.
+  repeated SaleFief fiefs = 1;
+  string below_percent = 2;
+  // Whether this core trades. When it doesn't, nothing can be sold.
+  bool trading = 3;
+  // How many holdings one sale takes at the most.
+  int32 max_holdings = 4;
+}
+
+// SaleFief is a fief with what a sale of it would sell.
+message SaleFief {
+  string fief_id = 1;
+  // The plugin instance of its agent.
+  string agent_id = 2;
+  string sleeve_name = 3;
+  string account_name = 4;
+  FiefState state = 5;
+  // The currency of its lease, which every price here is in.
+  string currency = 6;
+  // Whether its account has a trading connection now. Without one nothing of it is
+  // sold here, unless by_hand is set.
+  bool connected = 7;
+  // Whether it is suspended or revoked, so that the owner sells what it holds.
+  bool sellable = 8;
+  // What it holds, on sale already or not.
+  repeated SaleHolding holdings = 9;
+  // Whether its account has no trading connection and this core serves the orders
+  // that the owner places at the broker by hand (D-269).
+  bool by_hand = 10;
+}
+
+message SaleHolding {
+  Instrument instrument = 1;
+  // The units a sale would sell; 0 when all of them are on sale already.
+  string quantity = 2;
+  // The latest price, and the lowest the holding would sell at. Both are unset
+  // for one without a price: it stays unsold unless the owner gives it one. They
+  // are unset for one with no units left to sell, too.
+  Money latest_price = 3;
+  Money lowest_price = 4;
+  // How many trading sessions opened after the one latest_price is from.
+  int32 price_age_trading_days = 5;
+  // The units that open sales have reserved. No other sale sells them.
+  string on_sale_quantity = 6;
+  // Whether it can't be told now when its trading session closes. A sale of it made
+  // while that is so has no end: it stays open until the owner cancels it.
+  bool close_unknown = 7;
+}
+
+// SalePricing is how a holding of a sale is priced.
+enum SalePricing {
+  SALE_PRICING_UNSPECIFIED = 0;
+  // The percentage below its latest price once it is signed.
+  SALE_PRICING_PERCENT = 1;
+  // The price the owner gave it, for want of a latest one.
+  SALE_PRICING_PRICE = 2;
+  // It has neither and stays unsold.
+  SALE_PRICING_LEFT = 3;
+}
+
+// SaleOrderHolding is a holding as the owner was shown it.
+message SaleOrderHolding {
+  string fief_id = 1;
+  Instrument instrument = 2;
+  string quantity = 3;
+  SalePricing pricing = 4;
+  // The owner's, just for SALE_PRICING_PRICE.
+  Money price = 5;
+}
+
+message BeginSaleRequest {
+  string origin = 1;
+  string session_token = 2;
+  string below_percent = 3;
+  // Every holding with units to sell that PreviewSale said of the fiefs that are
+  // sold, PreviewSaleResponse.max_holdings at the most.
+  repeated SaleOrderHolding holdings = 4;
+}
+
+message BeginSaleResponse {
+  // Names the ceremony in Sell; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialRequestOptionsJSON, for
+  // PublicKeyCredential.parseRequestOptionsFromJSON.
+  string options_json = 2;
+  // When the ceremony expires.
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+// SellRequest has no holdings: what is sold is what BeginSale asked to sign.
+message SellRequest {
+  string origin = 1;
+  string session_token = 2;
+  // BeginSaleResponse.ceremony_id.
+  string ceremony_id = 3;
+  // AuthenticationResponseJSON: the assertion's toJSON().
+  string credential_json = 4;
+}
+
+message SellResponse {
+  // In the order they were signed.
+  repeated SoldFief fiefs = 1;
+  string below_percent = 2;
+}
+
+// SaleOutcome is what came of the sale for one fief.
+enum SaleOutcome {
+  SALE_OUTCOME_UNSPECIFIED = 0;
+  // Its sales are ordered, but for the holdings without a price.
+  SALE_OUTCOME_SOLD = 1;
+  // It no longer has just what the owner was shown, or a holding they priced has a
+  // latest price now, so nothing of it is sold.
+  SALE_OUTCOME_CHANGED = 2;
+  // What a sale needs can't be read now, so nothing of it is sold.
+  SALE_OUTCOME_UNAVAILABLE = 3;
+  // By now it isn't suspended or revoked, so nothing of it is sold.
+  SALE_OUTCOME_REFUSED = 4;
+  // It isn't known whether anything of it is sold.
+  SALE_OUTCOME_FAILED = 5;
+  // Its account has no trading connection now, so nothing of it is sold.
+  SALE_OUTCOME_NO_CONNECTION = 6;
+}
+
+message SoldFief {
+  string fief_id = 1;
+  SaleOutcome outcome = 2;
+  int32 orders = 3;
+  // How many holdings have no price and stay unsold.
+  int32 unpriced = 4;
+  // How many of the orders have no end, since it couldn't be told when their
+  // trading session closes.
+  int32 open_ended = 5;
+}
+
+message CancelSaleRequest {
+  string origin = 1;
+  string session_token = 2;
+  string order_id = 3;
+}
+
+message CancelSaleResponse {}
+
+// SaleRefusalReason is why nothing was done.
+enum SaleRefusalReason {
+  SALE_REFUSAL_REASON_UNSPECIFIED = 0;
+  // The owner has no passkey on origin's host.
+  SALE_REFUSAL_REASON_NO_PASSKEY = 1;
+  // The signature isn't one of the sale by a passkey the owner has now.
+  SALE_REFUSAL_REASON_NOT_SIGNED = 2;
+  // The ceremony is used, expired or another session's.
+  SALE_REFUSAL_REASON_CEREMONY_OVER = 3;
+  // This core trades nowhere.
+  SALE_REFUSAL_REASON_TRADING_OFF = 4;
+  // The order isn't the owner's own sale.
+  SALE_REFUSAL_REASON_NOT_A_SALE = 5;
+  // The cancel is asked for, and the broker hasn't confirmed it yet.
+  SALE_REFUSAL_REASON_CANCEL_UNCONFIRMED = 6;
+  // The sale has more holdings than one takes.
+  SALE_REFUSAL_REASON_TOO_MANY_HOLDINGS = 7;
+  // The owner places the order at the broker by hand, so just they can cancel it.
+  SALE_REFUSAL_REASON_PLACED_BY_HAND = 8;
+  // A transaction may be the order, and the owner hasn't said yet whether it is.
+  SALE_REFUSAL_REASON_TRANSACTION_HELD = 9;
+  // The sale moved on as it was to be cancelled.
+  SALE_REFUSAL_REASON_SALE_MOVED_ON = 10;
+}
+
+// SaleRefused is the detail of a FAILED_PRECONDITION of this service.
+message SaleRefused {
+  SaleRefusalReason reason = 1;
+}

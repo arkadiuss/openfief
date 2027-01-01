@@ -1686,3 +1686,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22924ce3e50d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-proposing-asking-reject
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:14:12.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e65b5a7a8a49
+  - type: implements
+    from: SYM-m1-fiefs-app-proposing-asking-reject
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:14:12.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53dce1314987
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:11:45.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f5d0d373e57
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:11:45.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eb2878299cc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:22:00.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a466d49e11ba
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:22:00.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-939781c3054a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-askfiefterms
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:27:41.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb7d7779a760
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-askfiefterms
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:27:41.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20a84cfe63d6
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-waittraded
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:41:13.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81b4410c8472
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getbyhand
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T11:00:01.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a9ee7f35f0d
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salefief-getbyhand
+    to: TEST-views-sale-service
+    created_at: 2026-12-31T11:00:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6cccde64e86
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-replaceserror-error
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:53:20.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2864aeed1710
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-replaceserror-error
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:53:20.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9c192600fb5
+  - type: implements
+    from: SYM-fiefread-views-fiefreader-fiefhistoryentry-forreader
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:34:27.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-957e1fa0fc05
+  - type: covered_by
+    from: SYM-fiefread-views-fiefreader-fiefhistoryentry-forreader
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:34:27.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb50554d3cd
+  - type: implements
+    from: SYM-models-modelrouter-switch-switch-allows
+    to: REQ-decision-d212-1-agents-toggle-off-by-default
+    created_at: 2026-12-31T22:32:14.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcca6fd1ad8b

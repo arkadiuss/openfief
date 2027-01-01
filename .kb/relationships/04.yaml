@@ -1756,6 +1756,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-748394787f74
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-orask
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:09:21.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-273f39c89539
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-orask
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:09:21.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26d4c974abaf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalrequest-getconditions
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:00:32.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-641f4f16c98b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalrequest-getconditions
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:00:32.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-295f5b5ffb89
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:04:07.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34a1c8383432
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:04:07.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bac769942970
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testaproposedfiefgetsitstermsorisrejected
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:05:47.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b1fb3e1275
   - type: implements
     from: SYM-feerule-attention-app-trading-saypastrule
     to: REQ-fiefs-fee-past-owners-rule
@@ -1791,6 +1840,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-102db6b9100e
+  - type: specified_by
+    from: REQ-identity-demo-thesis-grant
+    to: SCEN-identity-demo-thesis-grant
+    created_at: 2026-12-31T11:34:36.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7eed1eef394
   - type: executable_for
     from: SYM-m1-cmd-core-demoyear-test-sketchedyear-wake
     to: TEST-demo-history-sketched
@@ -1798,3 +1854,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6be024ecefc6
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-soldfief-endwords
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T10:58:05.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-094a263fa26c
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-soldfief-endwords
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:58:05.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afbd10bcfccf
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-numberformat-bonds
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:53:04.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d940eadd3d75
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-numberformat-bonds
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:53:04.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efac2c3e6102
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-accountfeed
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:58:59.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-522f2c60a913
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-accountfeed
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T15:58:59.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddb9c7761708
+  - type: covered_by
+    from: SYM-m1-views-ui-home-statusline-needs
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:43:24.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad14b2f3f78
+  - type: implements
+    from: SYM-m1-views-ui-home-statusline-needs
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:43:24.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44731135fe43
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
+    to: REQ-decision-d93-2-fief-instruments-from-request-to-end
+    created_at: 2026-12-31T18:36:10.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64e9e3b88693
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-fits
+    to: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    created_at: 2026-12-31T18:50:29.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92789fec2e70
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-readers-views-readsthesis
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:32:42.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eb26797d7b9
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-readers-views-readsthesis
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:32:42.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3aa482425b0
+  - type: implements
+    from: SYM-fiefread-views-connectapi-fiefs-setopenandthesis
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:33:19.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba91d4e142a2
+  - type: covered_by
+    from: SYM-fiefread-views-connectapi-fiefs-setopenandthesis
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:33:19.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b94c88e5ace5

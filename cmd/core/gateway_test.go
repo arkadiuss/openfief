@@ -17,7 +17,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
-	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -82,6 +81,13 @@ func (s *flakyStore) End(ctx context.Context, p *executionapp.Placement, state e
 		return false, err
 	}
 	return s.Store.End(ctx, p, state, at) //nolint:wrapcheck // as the store itself
+}
+
+func (s *flakyStore) Compared(ctx context.Context, c *executionapp.Comparison, before int64, at time.Time) (int64, error) {
+	if err := s.enter(ctx, "Compared"); err != nil {
+		return 0, err
+	}
+	return s.Store.Compared(ctx, c, before, at) //nolint:wrapcheck // as the store itself
 }
 
 func (s *flakyStore) Booked(ctx context.Context, r *executionapp.Received, o executionapp.EventOutcome, at time.Time) (bool, error) {
@@ -226,6 +232,8 @@ type gatewayFixture struct {
 	// through is the connection a new replica uses in place of brokers, if any.
 	through executionapp.Broker
 	params  executionapp.GatewayParams
+	// ruled has a new replica judge each fief by its own rule set, not by the sources' parameters.
+	ruled bool
 }
 
 func newGatewayFixture(t *testing.T) *gatewayFixture {
@@ -265,7 +273,11 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	accounts, err := executionapp.NewStoredAccounts(fiefStore, f.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
 	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
-	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
+	reconciled := reconciledSources{ledgerSources: f.sources, fresh: fresh}
+	var sources executionapp.Sources = reconciled
+	if f.ruled {
+		sources = &reconciledRules{reconciledSources: reconciled, rules: executionapp.NewFiefRules(fiefStore)}
+	}
 	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
 		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
@@ -1012,6 +1024,6 @@ func TestReplicasBookEventsOnce(t *testing.T) {
 // sellAll has the owner sell what fief-1 holds.
 func (f *gatewayFixture) sellAll(t *testing.T) error {
 	t.Helper()
-	_, err := f.replica.ledger.SellAll(t.Context(), &executionapp.Sale{Fief: "fief-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0)})
+	_, err := f.replica.ledger.SellAll(t.Context(), "fief-1", f.signedSale(t, "fief-1"))
 	return err //nolint:wrapcheck // the test reads the error as it is
 }

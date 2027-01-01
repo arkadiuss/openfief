@@ -7,13 +7,16 @@
 # PLACEHOLDER: sha256 of 64 zeros. The real digests are never committed here; CI fills them in each time.
 #
 # The demo's model layer (../model, docs/dev/demo.md#the-demo-model) is included: the OpenRouter provider instance, the
-# route and tier lists the demo-seed Job stores when the database has none, and D-208's spend guards. The switch is still
-# the owner's: nothing here turns the model or the Ask box's toggle on, which stays an audited owner action in Settings >
-# Models (docs/dev/demo.md#turning-the-model-on).
+# route and tier lists the demo-seed Job stores when the database has none, and D-208's spend guards. Nothing
+# here turns the Ask box's toggle on, which stays an audited owner action in Settings > Models (docs/dev/demo.md#turning-the-model-on).
+#
+# The demo's agent and its history (../history, docs/dev/demo.md#the-agents-layer) are included too, after ../model, whose
+# patches name the loader as the demo-seed Job's first container.
 #
 # The core and the demo-seed Job start together (docs/dev/demo.md#demo-data). They don't clash because:
-#   - the Job runs without --reset-demo: it loads an empty database, or loads again with the same build, which changes
-#     nothing but adds the prices of the days since; a reseed drops only the ledger, valuation and portfolio schemas, never River's;
+#   - the Job runs without --reset-demo: it loads an empty database, or loads the same version again, which changes
+#     nothing but adds the prices of the days since; a reseed empties the database, the owner's passkey and settings
+#     included, and leaves River's schema alone;
 #   - the core runs with --ensure-defaults=false, so it writes no default sleeves that would make the loader take
 #     the database for a real one; the demo dataset brings its own sleeves;
 #   - both migrate under advisory locks, River's migrations under one of their own (valuation/postgres migrateRiver),
@@ -25,8 +28,8 @@
 # (household:home#reader@demo_session:*, which the core writes with --demo-sessions; D-163), so they view every account
 # and change none. Until SpiceDB has answered once, the core reports not ready and says what it waits for.
 # Each deploy that changes the Job's image re-creates it (Flux's force annotation; a Job's template is immutable).
-# A new image is a new build of the loader, which reseeds the demo for today on its own, so the demo's data matches
-# the code deployed: nothing stored before the first release is migrated (D-161, docs/dev/demo.md#demo-data).
+# An image with another version of the dataset and the agent's history reseeds the demo for today on its own; any
+# other new image leaves its data alone (D-161, docs/dev/demo.md#demo-data).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -39,6 +42,7 @@ resources:
   - core-from-traefik.yaml
 components:
   - ../model
+  - ../history
   - ../../tracing
 configurations:
   - image-fields.yaml
@@ -162,3 +166,25 @@ images:
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
   - name: ghcr.io/arkadiuss/openfief/model-openai
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  - name: ghcr.io/arkadiuss/openfief/agent-scripted
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+# The agent's image is pinned once, in `images:`; its digest goes from there to the two programs that let it trade.
+replacements:
+  - source:
+      kind: Plugin
+      name: demo-agent
+      fieldPath: spec.image
+      options:
+        delimiter: '@'
+        index: 1
+    targets:
+      - select:
+          kind: Job
+          name: demo-seed
+        fieldPaths:
+          - spec.template.spec.containers.[name=demo-history].env.[name=OPENFIEF_SCRIPTED_AGENT_DIGEST].value
+      - select:
+          kind: Deployment
+          name: openfief-core
+        fieldPaths:
+          - spec.template.spec.containers.[name=core].env.[name=OPENFIEF_SCRIPTED_AGENT_DIGEST].value

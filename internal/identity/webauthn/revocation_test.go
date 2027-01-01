@@ -1,6 +1,7 @@
 package webauthn_test
 
 import (
+	"bytes"
 	"errors"
 	"testing"
 	"time"
@@ -48,7 +49,15 @@ func TestVerifyRevocation(t *testing.T) {
 			r.ExpiresAt = r.ExpiresAt.Add(time.Second)
 		},
 		"another origin": func(r *identity.RevocationOrder, _ *identity.ApprovalSignature) { r.Origin = other },
-		"no signature":   func(_ *identity.RevocationOrder, e *identity.ApprovalSignature) { e.Signature = nil },
+		"another nonce": func(_ *identity.RevocationOrder, e *identity.ApprovalSignature) {
+			e.Nonce = bytes.Clone(e.Nonce)
+			e.Nonce[len(e.Nonce)-1] ^= 1
+		},
+		"no signature": func(_ *identity.RevocationOrder, e *identity.ApprovalSignature) { e.Signature = nil },
+		"a changed signature": func(_ *identity.RevocationOrder, e *identity.ApprovalSignature) {
+			e.Signature = bytes.Clone(e.Signature)
+			e.Signature[len(e.Signature)-1] ^= 1
+		},
 	} {
 		r, e := order, sig
 		change(&r, &e)

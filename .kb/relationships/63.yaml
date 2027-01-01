@@ -1413,6 +1413,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9de92156142
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:50:02.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2356c93692dd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefsettings-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:50:02.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e8343af64e
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testthenavigationmarksaccountsonthepagesthatchangeafief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:08:39.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f128f8ffef1e
   - type: implements
     from: SYM-feerule-execution-app-control-budgetledger-serves
     to: REQ-fiefs-manual-mode-served
@@ -1441,3 +1462,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1739238255de
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-lotrow-orderkind
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:37:33.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63c9ab6e29db
+  - type: implements
+    from: SYM-m1-ingest-lotlines-lotrow-orderkind
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:37:33.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9435da73f32d

@@ -1,12 +1,12 @@
 # The demo's model, included and off (D-207, D-205, D-208, D-212): a kustomize Component that ../openfief lists, so the live
-# demo has it; the switch and the Ask box's toggle stay the owner's (docs/dev/demo.md#turning-the-model-on). It brings:
+# demo has it; the Ask box's toggle stays the owner's (docs/dev/demo.md#turning-the-model-on). It brings:
 #   - the OpenRouter provider instance and its grant (openrouter.yaml): the model-openai plugin, egress to openrouter.ai
 #     only, its key in the Secret openrouter--api-key that the operator creates out of band;
 #   - the ConfigMap demo-model-settings (settings.json), the route of the Ask box and the models allowed for each data
 #     tier (D-206), which the demo-seed Job stores when the database has none: through OPENFIEF_DEMO_MODEL_SETTINGS,
 #     an environment variable, since the Job's arguments are replaced by ../openfief's patch, which runs after a
-#     Component's. Seeding never turns anything on: the switch and the Ask box's toggle stay off until the owner turns
-#     them on in Settings, and the maintainer has no route;
+#     Component's. Storing it turns nothing on: the Ask box's toggle stays off until the owner turns it on in Settings
+#     (the switch over it is on for the demo's agent, ../history), and the maintainer has no route;
 #   - D-208's guards on the demo's model spend (docs/dev/demo.md#the-spend-guards), as patches below: the core's flags for
 #     the daily budget, the limits of one question, per session and per address, the calls at once, the proxy whose address header the core
 #     believes and Turnstile's place in its content security policy; and the built-in UI's config (Cloudflare Turnstile

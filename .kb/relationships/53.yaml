@@ -1777,3 +1777,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe0d6cc32efc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:44:22.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-790fb79ad99d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:44:22.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a81ab08f31cf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:05:58.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e3d4b2cfda1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:05:58.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2257815297a7
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:57:39.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ad7fa5ed3f4
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsaleresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:57:39.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64acc28f6df1
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-testaresetthatbreaksoff
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:41:57.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3cfec9df5b6
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-entered-keeps
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:01:35.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a83c8bd1d68
+  - type: implements
+    from: SYM-m1-ingest-lotlines-entered-keeps
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:01:35.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d04230d06e56
+  - type: validates
+    from: TEST-core-owner-revokes
+    to: REQ-decision-d239-16-revoking-takes-the-owners-passkey
+    created_at: 2026-12-31T18:46:38.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f66e0438b0bd
+  - type: validates
+    from: TEST-core-owner-revokes
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:48:34.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b97f239dffa0
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-titled
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:47.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ce6765e5fe6

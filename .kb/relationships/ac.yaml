@@ -1735,3 +1735,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd8771199422
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:05:24.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5bd648bb2cc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:05:24.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cbbe271be69
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getorigin
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:12:43.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c60a8ebe32
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderequest-getorigin
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:12:43.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-008369d53d98
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-fakes-test-readsfiefs
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:56:38.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669771b08941

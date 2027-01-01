@@ -1735,3 +1735,150 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f09b8403222b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-fiefapprovalworld-wantasked
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:03:06.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30d7fb4227c3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:05:13.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ba39620eb7a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:05:13.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a963d839a92d
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-fiefidof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:05:38.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c442dc3aa10
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-pickof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:29.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d976ed837ec8
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-pickof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:29.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3df7303362a8
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-saleports
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:41:24.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d94c7136dfd
+  - type: implements
+    from: SYM-ownsale-views-sale-saleof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:55:43.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76834f6a4b84
+  - type: covered_by
+    from: SYM-ownsale-views-sale-saleof
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:55:43.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef45f23b1955
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice-beginsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:00:36.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a154cc7329
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice-beginsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:00:36.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee8c92394efd
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-replace-confirmed
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T10:52:50.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a8b2e17567f
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-replace-confirmed
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T10:52:51.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4080dc8c9da
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-replace-confirmed
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:50:13.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-591a64febf28
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-replace-confirmed
+    to: TEST-ingest-pg-entry-lock
+    created_at: 2026-12-31T17:50:14.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a503b94740b7
+  - type: verified_by
+    from: SCEN-ingest-bond-lot-replace-confirmed
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:50:14.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87fff28c2fce
+  - type: specified_by
+    from: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    to: SCEN-orchestration-event-wakes
+    created_at: 2026-12-31T18:41:33.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa42e38123c4
+  - type: specified_by
+    from: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    to: SCEN-orchestration-asleep
+    created_at: 2026-12-31T18:41:33.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16bb58c09d04
+  - type: specified_by
+    from: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    to: SCEN-orchestration-owner-settings
+    created_at: 2026-12-31T18:41:33.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b54b4b1655d
+  - type: implements
+    from: SYM-m1-execution-scope-newfiefpolicy
+    to: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    created_at: 2026-12-31T18:51:21.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f17c9837eda
+  - type: validates
+    from: TEST-orchestration-schedule
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:02:35.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6b5c705a848

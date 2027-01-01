@@ -403,7 +403,7 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if err := c.river.Start(context.WithoutCancel(ctx)); err != nil {
 		return nil, fmt.Errorf("starting the revaluation workers: %w", err)
 	}
-	c.startTrading(ctx, pool, log)
+	c.startTrading(ctx, pool, demoHistory(pool, &cfg.Auth), log)
 	go c.audit.run(ctx)
 	go c.attention.run(ctx, attentionEvery, log)
 	// The cutover waits for the installed plugins to be read, so it runs in the background: until it has,

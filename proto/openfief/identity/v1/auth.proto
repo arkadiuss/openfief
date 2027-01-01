@@ -961,6 +961,9 @@ enum AuditRefKind {
   AUDIT_REF_KIND_ORDER = 55;
   // A wake of a fief's agent, by its number.
   AUDIT_REF_KIND_WAKE = 56;
+  // The visitors of a demo, all of them together: the holder of a thesis
+  // grant. Its id is always "*".
+  AUDIT_REF_KIND_DEMO_SESSIONS = 57;
 }
 
 // AuditActor is who made the change.

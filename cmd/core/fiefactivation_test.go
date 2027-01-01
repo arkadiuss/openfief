@@ -194,6 +194,47 @@ func TestALostAgentStaysToldOfWithTradingOff(t *testing.T) {
 	}
 }
 
+// TestNoApprovalLapsesWhileThePastIsPlayed starts a demo's core with trading off over a fief
+// approved long ago by today's clock, as each of the demo's past is: it stays approved while the
+// past is played, and a core that starts once it is complete closes it.
+func TestNoApprovalLapsesWhileThePastIsPlayed(t *testing.T) {
+	t.Parallel()
+	f := newActivationFixture(t)
+	f.approves(t, "fief-1")
+	starts := func(complete bool, until func()) {
+		changes, err := newOutbox(f.pool, time.Now)
+		noErr(t, "the outbox", err)
+		ctx, stop := context.WithCancel(t.Context())
+		defer stop()
+		c := &core{deps: &connectorDeps{outbox: changes, now: time.Now}}
+		c.kills, err = newKillSwitch(f.pool, &serveConfig{}, nil, changes, &c.access, nil, time.Now, quiet())
+		noErr(t, "the kills", err)
+		asked := make(chan struct{}, 1)
+		c.startTrading(ctx, f.pool, func(context.Context) (bool, error) {
+			select {
+			case asked <- struct{}{}:
+			default:
+			}
+			return complete, nil
+		}, quiet())
+		select {
+		case <-asked:
+		case <-time.After(10 * time.Second):
+			t.Error("the core didn't ask whether the past is complete")
+		}
+		until()
+		stop()
+		<-c.tradingDone
+	}
+	starts(false, func() {})
+	var state string
+	noErr(t, "the fief", f.pool.QueryRow(t.Context(), "SELECT state FROM fiefs.fief").Scan(&state))
+	if state != "approved" {
+		t.Errorf("the fief is %s while the past is played, want it approved", state)
+	}
+	starts(true, func() { f.until(t, "SELECT count(*) = 0 FROM fiefs.fief WHERE state = 'approved'") })
+}
+
 // TestALapsedApprovalIsClosedWithTradingOff starts a core with trading off over three fiefs
 // approved long ago, one of which has records that make no sense: the others are closed, each with
 // an audit entry, and the owner is told that the third one's lease is still taken.
@@ -213,7 +254,7 @@ func TestALapsedApprovalIsClosedWithTradingOff(t *testing.T) {
 	c := &core{deps: &connectorDeps{outbox: changes, now: time.Now}}
 	c.kills, err = newKillSwitch(f.pool, &serveConfig{}, nil, changes, &c.access, nil, time.Now, quiet())
 	noErr(t, "the kills", err)
-	c.startTrading(ctx, f.pool, quiet())
+	c.startTrading(ctx, f.pool, nil, quiet())
 	f.until(t, "SELECT count(*) < 2 FROM fiefs.fief WHERE state = 'approved'")
 	stop()
 	<-c.tradingDone

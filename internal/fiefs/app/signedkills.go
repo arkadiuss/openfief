@@ -36,7 +36,8 @@ type SignedKill struct {
 	Signature OwnerSignature
 }
 
-// OwnerSignature is the evidence that the owner signed a kill, or the revoking of a fief.
+// OwnerSignature is the evidence that the owner signed a kill, the revoking of a fief or a sale of what
+// fiefs hold.
 type OwnerSignature struct {
 	// Session is the owner's session it was signed in, and Origin where.
 	Session OwnerSessionID
@@ -63,11 +64,11 @@ func (k *SignedKill) Check() error {
 	if err := k.Scope.Check(); err != nil {
 		return err
 	}
-	return k.Signature.check(ErrKillUnsigned)
+	return k.Signature.Check(ErrKillUnsigned)
 }
 
-// check fails with unsigned when the signature lacks a part.
-func (s *OwnerSignature) check(unsigned error) error {
+// Check fails with unsigned when the signature lacks a part.
+func (s *OwnerSignature) Check(unsigned error) error {
 	if _, err := s.Session.Actor(); err != nil {
 		return fmt.Errorf("%w: %w", unsigned, err)
 	}

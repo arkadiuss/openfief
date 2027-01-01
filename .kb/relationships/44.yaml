@@ -2438,5 +2438,113 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-93f559327395
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changemode,
+        to: TEST-core-fief-changes,
+        created_at: 2026-12-30T11:08:14.606Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-9dcc160155f5
+      },
+    {
+        type: implements,
+        from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changemode,
+        to: REQ-views-owner-changes-fiefs,
+        created_at: 2026-12-30T11:08:14.665Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-08524030ebdc
+      },
+    {
+        type: implements,
+        from: SYM-ownsale-cmd-core-sales-salerefused,
+        to: REQ-execution-owner-sale,
+        created_at: 2026-12-30T14:04:09.863Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-07768898963b
+      },
+    {
+        type: implements,
+        from: SYM-ownsale-cmd-core-sales-salerefused,
+        to: REQ-ui-owner-sales,
+        created_at: 2026-12-30T14:04:09.990Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-7b61426b8b42
+      },
+    {
+        type: covered_by,
+        from: SYM-ownsale-cmd-core-sales-salerefused,
+        to: TEST-core-owner-sales,
+        created_at: 2026-12-30T14:04:10.053Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-fbab7519057f
+      },
+    {
+        type: executable_for,
+        from: SYM-regroup-execution-app-handregroup-test-groupings,
+        to: TEST-execution-hand-regrouped,
+        created_at: 2026-12-30T17:20:46.821Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-c416979af7ec
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-protoreflect,
+        to: TEST-core-bond-lots,
+        created_at: 2026-12-31T12:58:38.370Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-10941b76a392
+      },
+    {
+        type: implements,
+        from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-protoreflect,
+        to: REQ-ingest-bond-lot-list,
+        created_at: 2026-12-31T12:58:38.443Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-811669e79ecc
+      },
+    {
+        type: implements,
+        from: SYM-lotfix-ingest-lotrows-measuresafter,
+        to: REQ-ingest-bond-lot-pasted-table,
+        created_at: 2026-12-31T19:09:51.978Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-8b6813d6494f
+      },
+    {
+        type: covered_by,
+        from: SYM-lotfix-ingest-lotrows-measuresafter,
+        to: TEST-ingest-lot-misread,
+        created_at: 2026-12-31T19:09:52.139Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-af69a882b95a
+      },
+    {
+        type: implements,
+        from: SYM-m1-identity-app-revocationsignature-auth-finishrevocation,
+        to: REQ-decision-d239-16-revoking-takes-the-owners-passkey,
+        created_at: 2026-12-31T18:47:43.038Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d5906f105f6a
+      },
+    {
+        type: implements,
+        from: SYM-models-modelrouter-app-settings-settings-set-feature,
+        to: REQ-decision-d212-1-agents-toggle-off-by-default,
+        created_at: 2026-12-31T22:32:23.442Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d880c1f072e9
       }
   ]

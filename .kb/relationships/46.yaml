@@ -1623,6 +1623,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14db3a40f94e
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-gainsoptions
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:20:31.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51fb1e964f2
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-gainsoptions
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:20:31.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d08d5177669f
   - type: implements
     from: SYM-feerule-fiefs-orderfee-budget-charged
     to: REQ-fiefs-fee-past-owners-rule
@@ -1637,3 +1651,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7af567435a33
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice-fail
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:01:33.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc277fe4ae69
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice-fail
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:01:33.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e380aa98e92
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testasalesayswhenitends
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:57:30.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9edf69e0d56f
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-testreadheldbonds
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:36:16.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c26af30040

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-uploads-through-core",
+  "sourceFile": "internal/ingest/app/bondlots.go",
+  "symbol": "BondLots.Add",
+  "verdict": "keeps",
+  "note": "The lot still goes through the core to the bound connector and is booked from what it delivers. What it replaces is checked against the names the owner confirmed, before the connector is asked where that can be told, and again in the transaction that books it.",
+  "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
+  "codeHash": "sha256:d73da0c575d33cd61518bcb1d16f460dfc766a7339964c9a59569e9182256e08",
+  "startLine": 166,
+  "endLine": 178,
+  "recordedAt": "2026-12-31T18:27:20.561Z"
+}

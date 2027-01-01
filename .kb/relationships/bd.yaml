@@ -699,13 +699,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0245aadf30d9
-  - type: implements
-    from: SYM-ui-ask-link
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:14.236Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bef1ebac9c55
   - type: covered_by
     from: SYM-ui-ask-link
     to: TEST-ui-home
@@ -1658,6 +1651,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cdb5875dbcca
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-testwhatafiefcanbeissaid
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:28:10.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f62c9694e8d4
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testanisinhasitscheckdigit
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:09:09.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ea6bd6fdea
   - type: verified_by
     from: SCEN-fiefs-fee-past-rule
     to: TEST-core-fief-fee-rule
@@ -1679,3 +1686,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-18f48a62a126
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testwhatbecomesofafiefssale
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:35:48.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74bb82b52b5
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:50:01.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-588ff47bd698
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellrequest-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:50:01.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdcbc8fb3276
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-books
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:45.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-040df089a592
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-load-test-testloaderstaketurns
+    to: TEST-demo-seed-broken-off
+    created_at: 2026-12-30T17:28:16.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-151f365f5808
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-31T10:59:27.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f1a23a07994
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-unclosing
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T10:59:27.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03692f52bdb7
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-testreadbondorders
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:36:24.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47266ce3d8db
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-lotrow
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:40:57.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-205c94440d79
+  - type: implements
+    from: SYM-m1-ingest-lotrows-lotrow
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:40:57.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e3074a92ba8
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-changes
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:50:02.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03fe3b20fc4d
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-changes
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:50:02.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e53fde427c56
+  - type: implements
+    from: SYM-ui-ask-link
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:34:31.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32539bbe371d
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadgroupednumbers
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T18:01:10.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6e386675d02
+  - type: specified_by
+    from: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    to: SCEN-fiefs-unproven-version-drafts
+    created_at: 2026-12-31T19:22:32.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fef52b891f
+  - type: specified_by
+    from: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    to: SCEN-operator-names-running-image
+    created_at: 2026-12-31T19:22:32.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e628f4353906

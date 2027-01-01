@@ -545,13 +545,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-706d1d4dca6a
-  - type: implements
-    from: SYM-ui-sleeve-group
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:38.538Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2df011d894cc
   - type: covered_by
     from: SYM-ui-sleeve-group
     to: TEST-ui-home-unit
@@ -1574,3 +1567,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c23ba887fb0a
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-zlotys
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:24:42.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97a9412e5df7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-termsformof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:20:50.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e7f05e3bcda
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-termsformof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:20:51.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf64fe9ee7a9
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-fiefnow
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:29:36.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa1b4e146bb7
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-fiefnow
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:29:36.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4eb0ace2478
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-fief-previewsale
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:50:57.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f1049dc5bea
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-fief-previewsale
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:50:57.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96ed49197e88
+  - type: implements
+    from: SYM-ownsale-identity-webauthn-approval-verifysale
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T14:11:02.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9021b32c81cd
+  - type: covered_by
+    from: SYM-ownsale-identity-webauthn-approval-verifysale
+    to: TEST-identity-sale-evidence
+    created_at: 2026-12-30T14:11:02.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-014d66885c97
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:15.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e15681854f
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:15.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82f7538b3ce0
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-joined
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:42:32.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00803dd22800
+  - type: implements
+    from: SYM-m1-ingest-lotrows-joined
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:42:32.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23d1ab81ee2a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-gettext
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:59:05.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea553bf82274
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-leftoutline-gettext
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:59:05.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2e0e6abfacf
+  - type: executable_for
+    from: SYM-m1-views-ui-accountsource-test-testaddaccountstartsfromitssource
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:15:43.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b3cf2a04551
+  - type: implements
+    from: SYM-ui-sleeve-group
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:31:18.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-999b7732c1c8
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-testareaderistoldwhenthecorecantanswer
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:20.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73ef4d6f6e8b

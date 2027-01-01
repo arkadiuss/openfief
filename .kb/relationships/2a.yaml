@@ -1861,3 +1861,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-364592544dfb
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-dayof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:16:22.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f282c00833bf
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-dayof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:16:22.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-894b20f50776
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-ownsalerow
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:10:07.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b74de1b8960
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-ownsalerow
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:10:07.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6268fada61f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-modeoffer-has
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T18:14:11.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b730253a62dc
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-modeoffer-has
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T18:14:11.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56ee1c6277a5
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotkey
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:46:11.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e66bb789b27
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotkey
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:46:11.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7636ab3c0292
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotsadded-take
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:47:24.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a542cc1ae383
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotsadded-take
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:47:24.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f418bf3089b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getlot
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:56:38.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56c97d385137
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getlot
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:56:38.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3238ef123368
+  - type: executable_for
+    from: SYM-m1-cmd-core-thesisaccess-test-testademosvisitorsreadtheses
+    to: TEST-core-demo-thesis-grant
+    created_at: 2026-12-31T11:36:44.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0049a240d7e1
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-waitfiefsays
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:41:01.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fab54b3eaf0

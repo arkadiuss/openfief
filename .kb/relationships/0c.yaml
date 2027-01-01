@@ -1211,13 +1211,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0f0b77da916e
   - type: executable_for
-    from: SYM-m1-cmd-core-fiefsale-test-testoneapprovalsellsonce
-    to: TEST-core-fief-sale
-    created_at: 2026-12-25T07:08:40.726Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1094e019f218
-  - type: executable_for
     from: SYM-approval-views-ui-fiefruleapproval-test-signedruleset
     to: TEST-ui-fief-rule-approval
     created_at: 2026-12-25T06:31:00.838Z
@@ -1623,3 +1616,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe18f47e93d4
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-timeof
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:36:05.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-675cf723f4c8
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-timeof
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:36:05.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-979bbe28f7bd
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salefiefof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:07:37.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274639d242e3
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salefiefof
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:07:37.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f7f19add424
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:02.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e02ccdef0ec5
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:02.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9770141ce846
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-book
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:18:19.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63397b36d163
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testlotsaddedsaysonlywhatisso
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:04:27.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9136d921965
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-setlines
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:50:41.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fe88a4d85d4
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-setlines
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:50:41.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99b85dac92e7
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-plainamount
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:56:49.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b010ee7fed71
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-plainamount
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:56:49.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73c7de18d230
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-authority-readiness
+    to: REQ-decision-d212-2-agents-off-wakes-activates-accepts-nothing
+    created_at: 2026-12-31T18:42:04.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8197ae16f3f
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:49:06.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6c6c9decfb1

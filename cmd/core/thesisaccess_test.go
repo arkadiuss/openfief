@@ -43,7 +43,7 @@ func newThesesFixture(t *testing.T) *thesesFixture {
 	f.store = identitypg.New(f.pool)
 	az := authorization{syncer: spicedb.NewSyncer(f.model), start: &startState{behind: make(chan struct{}, 1)}}
 	az.markStarted()
-	f.access = access{authorization: az, grants: f.grants, swept: new(grantsSwept), theses: newThesisGrants(f.store, f.dir, az, func() time.Time { return f.now })}
+	f.access = access{authorization: az, grants: f.grants, swept: new(grantsSwept), theses: newThesisGrants(f.store, demoMarker{pool: f.pool}, f.dir, az, func() time.Time { return f.now })}
 	noErr(t, "storing the viewer", f.store.SavePerson(t.Context(), &identity.Person{
 		ID: thesesViewer, Kind: identity.PersonViewer, Name: "A viewer", Handle: make([]byte, 32), CreatedAt: f.now,
 	}))
@@ -206,11 +206,50 @@ func TestThesisGrantsAreRepaired(t *testing.T) {
 	if diff := cmp.Diff(slices.Sorted(slices.Values(append(whole, others))), f.model.held); diff != "" {
 		t.Errorf("repaired (-want +got):\n%s", diff)
 	}
-	policy := access{theses: newThesisGrants(f.store, f.dir, authorization{}, time.Now)}
+	policy := access{theses: newThesisGrants(f.store, demoMarker{pool: f.pool}, f.dir, authorization{}, time.Now)}
 	f.plugins.records = nil
 	noErr(t, "settling with the policy", inTurn(policy.sweepTheses(quiet()), policy.reconcileTheses)(t.Context()))
 	if got, err := policy.theses.List(t.Context(), identity.GrantMatch{}, true); err != nil || len(got) != 2 {
 		t.Errorf("%d thesis grants in force with the policy, %v; want the token's and the viewer's", len(got), err)
+	}
+}
+
+// TestADemosVisitorsReadTheses checks the visitors' grant in the core's own wiring: it is refused
+// without the demo marker, one that is stored there all the same is passed on to nobody, and on a
+// demo it is passed on at once, kept by a sweep and a reconcile, and gone at once when it ends.
+func TestADemosVisitorsReadTheses(t *testing.T) {
+	t.Parallel()
+	f := newThesesFixture(t)
+	noErr(t, "settling", f.settle(t.Context()))
+	others := slices.Clone(f.model.held)
+	visitors, main := identity.DemoSessions(), identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "main"}
+	if _, err := f.access.theses.Create(t.Context(), systemActor(), visitors, main); !errors.Is(err, identityapp.ErrNotFound) {
+		t.Errorf("giving it without the marker = %v, want ErrNotFound", err)
+	}
+	stray, err := identity.NewGrant(visitors, main, f.now)
+	noErr(t, "a stray grant", err)
+	_, err = f.store.SaveThesisGrant(t.Context(), &stray)
+	noErr(t, "storing it", err)
+	noErr(t, "settling", f.settle(t.Context()))
+	f.wantModel(t, "without the marker", others)
+
+	markDemo(t, f.pool, "20261028", "2026-12-30")
+	noErr(t, "taking the stray back", f.access.theses.Revoke(t.Context(), systemActor(), visitors, main))
+	_, err = f.access.theses.Create(t.Context(), systemActor(), visitors, main)
+	noErr(t, "giving it", err)
+	given := append(slices.Clone(others), "account:main#thesis_viewer@demo_session:*")
+	f.wantModel(t, "given", given)
+	noErr(t, "settling", f.settle(t.Context()))
+	f.wantModel(t, "settled", given)
+	noErr(t, "taking it back", f.access.theses.Revoke(t.Context(), systemActor(), visitors, main))
+	f.wantModel(t, "taken back", others)
+}
+
+// wantModel checks what the model holds.
+func (f *thesesFixture) wantModel(t *testing.T, step string, held []string) {
+	t.Helper()
+	if diff := cmp.Diff(slices.Sorted(slices.Values(held)), slices.Sorted(slices.Values(f.model.held))); diff != "" {
+		t.Errorf("%s, the model holds (-want +got):\n%s", step, diff)
 	}
 }
 
@@ -272,7 +311,7 @@ func TestAThesisGrantWaitsForTheKey(t *testing.T) {
 	t.Parallel()
 	f := newThesesFixture(t)
 	az := gatedAuthorization(newKeyGate(&authzConfig{KeyFile: t.TempDir() + "/none"}, time.Hour, slog.New(slog.DiscardHandler)))
-	theses := newThesisGrants(f.store, f.dir, az, func() time.Time { return f.now })
+	theses := newThesisGrants(f.store, demoMarker{pool: f.pool}, f.dir, az, func() time.Time { return f.now })
 	_, err := theses.Create(t.Context(), systemActor(), identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: "ui"}, identity.Household())
 	if !errors.Is(err, identityapp.ErrGrantNotProjected) || !errors.Is(err, errSpiceDBKeyPending) {
 		t.Errorf("Create = %v, want ErrGrantNotProjected for errSpiceDBKeyPending", err)

@@ -110,6 +110,37 @@ func TestAnUpgradeOfAFiefsAgentIsTold(t *testing.T) {
 	}
 }
 
+// TestAFiefsPageTellsAnUninstalledAgent reads the page while the agent is installed, once it isn't, once
+// another has its name, while the plugins aren't known, and outside a cluster.
+func TestAFiefsPageTellsAnUninstalledAgent(t *testing.T) {
+	t.Parallel()
+	const image = "made-up/agent:1"
+	f := newActivationFixture(t)
+	f.runs(image)
+	f.approves(t, "fief-1")
+	f.upgraded(t, "as it was approved", 0, image)
+	pages := f.pages()
+	pages.agents = fiefAccess{agents: f.agents}.installs()
+	there, gone := true, false
+	is := func(when string, want *bool) {
+		t.Helper()
+		got, err := pages.Fief(t.Context(), "fief-1")
+		if d := cmp.Diff(want, got.AgentInstalled); err != nil || got.AgentImage != image || d != "" {
+			t.Errorf("%s: the page names %q, %v, and whether it is installed (-want +got):\n%s", when, got.AgentImage, err, d)
+		}
+	}
+	is("installed", &there)
+	f.agents.unsynced = true
+	is("while the plugins aren't known", nil)
+	f.agents.unsynced = false
+	f.agents.records[0].UID = "uid-two"
+	is("with another install", &gone)
+	f.agents.records = nil
+	is("uninstalled", &gone)
+	pages.agents = fiefAccess{}.installs()
+	is("outside a cluster", nil)
+}
+
 // TestAnUpgradeThatWaitsIsNone has the owner approve a fief while an upgrade of its agent waits
 // for its grant, take the upgrade back, and ask for it again: the fief's agent is said to run the
 // version it runs, and there is an upgrade only once the grant lets the new one run, though that

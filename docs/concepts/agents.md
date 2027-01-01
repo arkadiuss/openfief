@@ -139,11 +139,11 @@ func work(ctx context.Context, w *openfief.Wake) error {
 
 ### The scripted agent
 
-[agent-scripted](../../plugins/agent-scripted/main.go) is OpenFief's own agent without a model. M1's criteria run it (D-233), and so will the public demo (D-263). It asks for nothing but the capability `agent`. What it does is one of four scripts compiled into the image, which the instance's config names (`{"script": "trade"}`). There is no script language and no other way to tell it what to do.
+[agent-scripted](../../plugins/agent-scripted/main.go) is OpenFief's own agent without a model. M1's criteria run it (D-233), and so does the public demo (D-263). It asks for nothing but the capability `agent`. What it does is one of four scripts compiled into the image, which the instance's config names (`{"script": "trade"}`). There is no script language and no other way to tell it what to do.
 
 | Script | What it sends | Shows |
 |---|---|---|
-| `trade` | Each day it buys an instrument whose last close is under the average of its last 20, a little under that close, and sells all of one it holds once the close is 2% above the average. A buy is for at most a quarter of the lease. | Ordinary trading, and orders that are never filled |
+| `trade` | Each day it buys an instrument whose last close is under the average of its last 3, a little under that close, and sells all of one it holds once the close is at that average or above. A buy is for at most a quarter of the lease. It sends nothing for an instrument with fewer than 20 known closes. | Ordinary trading, and orders that are never filled |
 | `burst` | 50 buys at once. Each fits the fief alone, and together they are worth at least two and a half leases. | That accepted intents never pass the lease |
 | `refusals` | One intent for each rule, just past that rule's limit and inside every other | That each rejection names its rule |
 | `resting` | One buy near the lower end of the price band, unless an intent is open | An open order, for a kill or a withdrawal |
@@ -164,7 +164,7 @@ The scripts ([script](../../plugins/agent-scripted/script/script.go)) are pure f
 
 A fief whose limits don't let a script do what it is for fails the wake, and the log says so without quoting a limit.
 
-**Where it may trade.** D-256 lets this agent trade without an agent eval, on the simulated broker only. The core will recognise it by the exact digest of its image, which the deployment has to name ([Not built yet](#not-built-yet)). On an install that doesn't, it can be installed like any plugin, but only in draft-only mode, where the core takes no intent.
+**Where it may trade.** D-256 lets this agent trade without an agent eval, on the simulated broker only. The core recognises it by the exact digest of its image, which the deployment names in `--scripted-agent-digests` ([scriptedagents.go](../../cmd/core/scriptedagents.go)). The flag is empty by default. On an install that doesn't, it can be installed like any plugin, but only in draft-only mode, where the core takes no intent.
 
 ## Decisions
 
@@ -196,7 +196,6 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 ## Not built yet
 
 - Why an intent ended, other than by a rule: nothing stores it.
-- The scripted agent on a cluster and on the demo. Its scripts are tested against the stand-in core and the rules' own code only.
 - An agent's model. An agent that thinks needs the core to pass its calls to a [model provider](models.md) (D-254), which has no part of the contract yet.
 - Reviews, conversations, notes, wake settings and requests for one-off wakes (D-305).
-- What sets the scripted agent apart from any other, which has to pass the agent eval before it trades (D-256): a setting of the core with the exact image digests, empty by default, together with a check that the fief's account is at the simulated broker.
+- The agent eval, which any other agent has to pass before it trades (D-256): nothing records a passed one, so until then only the scripted agent trades.

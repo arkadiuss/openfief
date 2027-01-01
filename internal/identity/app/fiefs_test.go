@@ -97,8 +97,8 @@ func (f fakeFiefs) FiefsHolding(_ context.Context, r identity.FiefRecord) ([]ide
 
 // TestPolicyShowsFiefsByTheirTwoGrants checks what others than the owner see of a
 // fief over the grants table: its numbers by the account's grant, its thesis by the
-// theses' grant and by nothing else, a demo's sessions no thesis, whoever holds a grant
-// of them, and nothing at all while the fiefs or the grants can't be read.
+// theses' grant and by nothing else, a demo's sessions a thesis only by the grant to them,
+// and nothing at all while the fiefs or the grants can't be read.
 func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 	t.Parallel()
 	grantOf := func(holder identity.GrantHolder, target identity.GrantTarget) fakeGrantReader {
@@ -109,6 +109,8 @@ func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 	demo := identity.Caller{Holder: identity.HolderDemoSession, ID: "demo"}
 	none := fakeGrantReader{}
 	held := grantOf(token, identity.Household())
+	visitors := grantOf(identity.DemoSessions(), identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "a1"})
+	another := grantOf(identity.DemoSessions(), identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "a2"})
 	down := fakeGrantReader{err: errFiefsDown}
 	for name, tt := range map[string]struct {
 		accounts, theses fakeGrantReader
@@ -122,6 +124,9 @@ func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 		"the theses'":           {none, held, fakeFiefs{}, reader, false, true, nil},
 		"both":                  {held, held, fakeFiefs{}, reader, true, true, nil},
 		"a demo session":        {none, held, fakeFiefs{}, demo, true, false, nil},
+		"a demo's, given it":    {none, visitors, fakeFiefs{}, demo, true, true, nil},
+		"a demo's, another's":   {none, another, fakeFiefs{}, demo, true, false, nil},
+		"given to a demo's":     {none, visitors, fakeFiefs{}, reader, false, false, nil},
 		"nobody":                {held, held, fakeFiefs{}, identity.Caller{}, false, false, nil},
 		"the fiefs are down":    {held, held, fakeFiefs{errFiefsDown}, reader, false, false, errFiefsDown},
 		"the grants are down":   {down, down, fakeFiefs{}, reader, false, false, errFiefsDown},

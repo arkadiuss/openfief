@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-uploads-through-core",
+  "sourceFile": "internal/views/ui/bondlots.go",
+  "symbol": "parseBondLotForm",
+  "verdict": "keeps",
+  "note": "It also reads the names the form was shown with. It still parses nothing about the lot itself: the core does.",
+  "statementHash": "sha256:86165a0ff2ff2a2da532eeb1aa17a61e9d6220fe122cb051ce786432b2062ab7",
+  "codeHash": "sha256:c49b704eef374cdfaf07a88833382d4c3e66300845bf9ad55bc32693d0484d0a",
+  "startLine": 67,
+  "endLine": 83,
+  "recordedAt": "2026-12-31T18:27:33.806Z"
+}

@@ -59,6 +59,7 @@ func TestFeesByTheOwnersRule(t *testing.T) {
 		"its minimum": {"minimum", "10", "5"},
 		"its rate":    {"minimum", "1000", "11.40"},
 		"nothing":     {"free", "1000", "0"},
+		"not rounded": {"minimum", "1000.1", "11.40114"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -119,7 +120,7 @@ func TestFiefFees(t *testing.T) {
 	for fief, want := range map[fiefs.ID]string{"one": "1", "two": "2", "unpriced": "", "proposed": "", "unknown": ""} {
 		schedule, err := fees.Fees(t.Context(), fief)
 		if want == "" {
-			if err == nil || schedule != nil || errors.Is(err, errNoFees) == (fief == "unknown") {
+			if err == nil || schedule != nil || errors.Is(err, errNoFees) == (fief == "unknown") || errors.Is(err, executionapp.ErrFiefUnread) != (fief == "unknown") {
 				t.Errorf("Fees of %s = %v, %v; want none", fief, schedule, err)
 			}
 			continue

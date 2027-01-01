@@ -26,6 +26,8 @@ type fiefWaits struct {
 	// AccountInbox is what the Inbox has about the fief's whole account.
 	AccountInbox []fiefInboxRow
 	More         bool
+	// OwnSales are the owner's own sales that are open. They wait for nobody.
+	OwnSales []*viewsv1.FiefOrder
 	// Connection is whether the core trades on the fief's account.
 	Connection viewsv1.FiefTradingConnection
 	// none is None.
@@ -42,13 +44,13 @@ type fiefInboxRow struct {
 func (w *fiefWaits) None() bool { return w.none }
 
 // waitsOf puts the core's answer in words. Nothing waits only by an answer that has nothing else
-// than the trading connection, so whatever a later core adds to it counts, known here or not.
+// than the trading connection and the owner's own open sales, so whatever a later core adds to it counts, known here or not.
 func waitsOf(got *viewsv1.GetFiefWaitingResponse) fiefWaits {
 	out := fiefWaits{
-		Missing: got.GetMissingTransactions(), Changed: got.GetChangedTransactions(), More: got.GetMore(), Connection: got.GetTradingConnection(),
+		Missing: got.GetMissingTransactions(), Changed: got.GetChangedTransactions(), More: got.GetMore(), Connection: got.GetTradingConnection(), OwnSales: got.GetOwnSales(),
 		Older: got.GetTradingConnection() == viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_UNSPECIFIED,
 	}
-	out.none = !out.Older && viewsv1.FiefTradingConnection_name[int32(out.Connection)] != "" && proto.Equal(got, &viewsv1.GetFiefWaitingResponse{TradingConnection: out.Connection})
+	out.none = !out.Older && viewsv1.FiefTradingConnection_name[int32(out.Connection)] != "" && proto.Equal(got, &viewsv1.GetFiefWaitingResponse{TradingConnection: out.Connection, OwnSales: out.OwnSales})
 	for _, k := range got.GetKeptFills() {
 		row := fiefKeptRow{FiefKeptFill: k, Why: keptWords(k.GetReason()), At: stamp(k.GetFilledAt())}
 		if k.GetSide() != viewsv1.TradeSide_TRADE_SIDE_UNSPECIFIED {
@@ -123,7 +125,7 @@ func fiefNeeds(f *viewsv1.Fief) string {
 		return "This fief is suspended. It goes on only when you approve it again."
 	case viewsv1.FiefState_FIEF_STATE_REVOKED:
 		if f.GetHandedOverAt() == nil && len(f.GetHoldings()) > 0 {
-			return "You revoked this fief, and it still has holdings. Sell them or hand them over to its account. No page does that yet."
+			return "You revoked this fief. What it holds is yours once each of its orders is done and booked. Revoking sells nothing."
 		}
 		return ""
 	case viewsv1.FiefState_FIEF_STATE_APPROVED, viewsv1.FiefState_FIEF_STATE_ACTIVE, viewsv1.FiefState_FIEF_STATE_CLOSED:
@@ -140,7 +142,7 @@ func unreadableNeeds(s viewsv1.FiefState) string {
 		viewsv1.FiefState_FIEF_STATE_APPROVED:  "You approved it, and it can't open before that.",
 		viewsv1.FiefState_FIEF_STATE_ACTIVE:    "It is active, and nothing checks its drawdown limit before that.",
 		viewsv1.FiefState_FIEF_STATE_SUSPENDED: "It is suspended, and goes on only when you approve it again.",
-		viewsv1.FiefState_FIEF_STATE_REVOKED:   "You revoked it. If it still has holdings, they wait for you to sell them or hand them over.",
+		viewsv1.FiefState_FIEF_STATE_REVOKED:   "You revoked it. If it still holds something, that is yours once each of its orders is done and booked.",
 		viewsv1.FiefState_FIEF_STATE_CLOSED:    "It is closed.",
 	}[s]
 	if state == "" {

@@ -64,21 +64,11 @@ func (r *FeeRule) Validate() error {
 // knows the rates. Nothing is charged on a gross value that is not
 // positive, and the zero rule charges nothing.
 func (r *FeeRule) SaleCost(gross, minimum kernel.Money, foreign bool) (kernel.Money, error) {
-	zero := kernel.NewMoney(kernel.Decimal{}, gross.Currency())
-	if gross.Sign() <= 0 || r.IsZero() {
-		return zero, nil
+	exact, err := r.charge(gross, minimum, foreign)
+	if err != nil {
+		return kernel.Money{}, err
 	}
-	if !minimum.IsZero() && !minimum.Currency().Equal(gross.Currency()) {
-		return kernel.Money{}, fmt.Errorf("%w: %s, not %s", ErrFeeCurrency, minimum, gross.Currency())
-	}
-	commission := gross.Amount().Mul(r.Rate)
-	if commission.Cmp(minimum.Amount()) < 0 {
-		commission = minimum.Amount()
-	}
-	if foreign {
-		commission = commission.Add(gross.Amount().Mul(r.ConversionRate))
-	}
-	cost, err := commission.Round(FeeRulePlaces, kernel.RoundHalfUp)
+	cost, err := exact.Amount().Round(FeeRulePlaces, kernel.RoundHalfUp)
 	if err != nil {
 		return kernel.Money{}, fmt.Errorf("sale cost: %w", err)
 	}
@@ -95,8 +85,28 @@ func (r *FeeRule) In(currency kernel.Currency) error {
 }
 
 // OrderFee returns what executing an order worth notional costs under r, a buy or a sale (D-291):
-// SaleCost with the rule's own minimum, which has to be in notional's currency, since the rate the
-// broker would convert it at isn't known.
+// what SaleCost charges with the rule's own minimum, which has to be in notional's currency, since the
+// rate the broker would convert it at isn't known. It isn't rounded: a broker may round its fee up, so
+// whoever compares it with one rounds it up as well.
 func (r *FeeRule) OrderFee(notional kernel.Money, foreign bool) (kernel.Money, error) {
-	return r.SaleCost(notional, r.Minimum, foreign)
+	return r.charge(notional, r.Minimum, foreign)
+}
+
+// charge returns what SaleCost rounds.
+func (r *FeeRule) charge(gross, minimum kernel.Money, foreign bool) (kernel.Money, error) {
+	zero := kernel.NewMoney(kernel.Decimal{}, gross.Currency())
+	if gross.Sign() <= 0 || r.IsZero() {
+		return zero, nil
+	}
+	if !minimum.IsZero() && !minimum.Currency().Equal(gross.Currency()) {
+		return kernel.Money{}, fmt.Errorf("%w: %s, not %s", ErrFeeCurrency, minimum, gross.Currency())
+	}
+	commission := gross.Amount().Mul(r.Rate)
+	if commission.Cmp(minimum.Amount()) < 0 {
+		commission = minimum.Amount()
+	}
+	if foreign {
+		commission = commission.Add(gross.Amount().Mul(r.ConversionRate))
+	}
+	return kernel.NewMoney(commission, gross.Currency()), nil
 }

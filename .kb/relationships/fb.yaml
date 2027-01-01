@@ -1994,3 +1994,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6e2a9335dd7
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-askreapproval
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:23:11.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f084be2f27
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-getreason
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:33:46.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98048ab5ecf5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-getreason
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:33:46.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc3f20fa7647
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-selldata-any
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:06:50.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-068d3533d999
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-selldata-any
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:06:50.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6fd1e1fc9d0
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefattention-test-testacomparisonunderwayisnotlate
+    to: TEST-core-fief-attention
+    created_at: 2026-12-31T16:47:03.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e7f43d05624
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-firstentry
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:39:46.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13b798e824b9
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-firstentry
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:39:46.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-026e1567bbb4
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-list
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:49:48.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f476170734b0

@@ -141,6 +141,12 @@ type Config struct {
 	// Kills calls the core's KillService (D-245, D-275) like Fiefs. Without it, or with
 	// a core that serves none, no page offers a kill.
 	Kills viewsv1connect.KillServiceClient
+	// FiefChanges calls the core's FiefChangeService (D-239, D-265) like Fiefs. Without it, or
+	// with a core that takes no change, no page offers one.
+	FiefChanges viewsv1connect.FiefChangeServiceClient
+	// Sales calls the core's SaleService (D-271) like Fiefs. Without it, or with a core that
+	// serves none, no page sells what a fief holds.
+	Sales viewsv1connect.SaleServiceClient
 	// ApprovalViews put the requests of each kind of approval in words. A request
 	// that none of them reads can be denied and not approved.
 	ApprovalViews []ApprovalView
@@ -229,6 +235,10 @@ type server struct {
 	fiefs viewsv1connect.FiefServiceClient
 	// kills is the owner's kills (D-275); nil without Config.Kills.
 	kills viewsv1connect.KillServiceClient
+	// fiefChanges is what the owner changes of their fiefs; nil without Config.FiefChanges.
+	fiefChanges viewsv1connect.FiefChangeServiceClient
+	// sales is the owner's own sales (D-271); nil without Config.Sales.
+	sales viewsv1connect.SaleServiceClient
 	// approvals is what waits for the owner's approval (D-244); nil without
 	// Config.Approvals. approvalViews put it in words.
 	approvals     identityv1connect.ApprovalServiceClient
@@ -265,7 +275,7 @@ func New(cfg *Config) (http.Handler, error) {
 		settings: cfg.Settings, transfers: cfg.Transfers, tickers: cfg.Tickers, attention: cfg.Attention, syncs: cfg.Syncs,
 		instruments: cfg.Instruments, checkpoints: cfg.CashCheckpoints,
 		pages: p, pwa: app, today: cfg.Today, now: cfg.Now, log: cfg.Log, maintainer: cfg.Maintainer, modelSettings: cfg.ModelSettings,
-		theses: cfg.Theses, approvals: cfg.Approvals, fiefs: cfg.Fiefs, kills: cfg.Kills, approvalsTime: cmp.Or(cfg.approvalsTime, approvalsReadTime),
+		theses: cfg.Theses, approvals: cfg.Approvals, fiefs: cfg.Fiefs, kills: cfg.Kills, fiefChanges: cfg.FiefChanges, sales: cfg.Sales, approvalsTime: cmp.Or(cfg.approvalsTime, approvalsReadTime),
 	}
 	if s.approvalViews, err = approvalViewsOf(cfg.ApprovalViews); err != nil {
 		return nil, err
@@ -416,6 +426,8 @@ func (s *server) recordRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /instruments/{isin}/name", s.withOwner(s.renameInstrument))
 	mux.HandleFunc("POST /instruments/{isin}/fee", s.withOwner(s.setBondFee))
 	mux.HandleFunc("POST /accounts/{id}/bond-lots", s.withOwner(s.addBondLot))
+	mux.HandleFunc("POST /accounts/{id}/bond-lots/many", s.withOwner(s.addManyBondLots))
+	mux.HandleFunc("POST /accounts/{id}/sync", s.withOwner(s.syncAccount))
 	mux.HandleFunc("POST /accounts/{id}/bond-lots/delete", s.withOwner(s.deleteBondLot))
 }
 

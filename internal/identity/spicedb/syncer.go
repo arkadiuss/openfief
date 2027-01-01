@@ -129,9 +129,12 @@ func grantTuple(g *identity.Grant) (Tuple, error) {
 	if !ok {
 		return Tuple{}, fmt.Errorf("grant holder %q: %w", g.Holder.Kind, errUnknownKind)
 	}
-	holder, err := ObjectID(g.Holder.ID)
-	if err != nil {
-		return Tuple{}, fmt.Errorf("grant holder: %w", err)
+	holder := wildcardID // a demo's visitors are every object of their type
+	if g.Holder != identity.DemoSessions() {
+		var err error
+		if holder, err = ObjectID(g.Holder.ID); err != nil {
+			return Tuple{}, fmt.Errorf("grant holder: %w", err)
+		}
 	}
 	subject := subjectType + ":" + holder
 	switch g.Target.Kind {
@@ -158,6 +161,7 @@ func holderTypes() map[identity.GrantHolderKind]string {
 		identity.GrantHolderPerson:      typePerson,
 		identity.GrantHolderScriptToken: typeScriptToken,
 		identity.GrantHolderViewPlugin:  typeViewPlugin,
+		identity.GrantHolderDemoSession: typeDemoSession,
 	}
 }
 

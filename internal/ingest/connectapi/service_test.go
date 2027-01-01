@@ -10,10 +10,13 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
+	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/testing/protocmp"
 
 	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/ingest/connectapi"
+	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	ingestv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1"
@@ -189,6 +192,7 @@ func newClient(t *testing.T, c *caller, l importer, callerToken string) client {
 		Connectors: &app.Connectors{
 			Caller: c, Bindings: bindings{}, Ledger: l, Declarations: bondsInstance{}, Today: func() kernel.Date { return today },
 		},
+		Booked:     entered{},
 		Today:      func() kernel.Date { return today },
 		NewBatchID: func() ingest.BatchID { return "b-1" },
 	}
@@ -385,4 +389,157 @@ func TestDeleteBondLotRefusals(t *testing.T) {
 			}
 		})
 	}
+}
+
+// entered is an account that has one synthetic lot: 7 EDO0536 bonds bought for
+// cash on 2026-05-12.
+type entered struct{}
+
+func (entered) CurrentTransactions(context.Context, ledger.AccountID) ([]ledger.Transaction, error) {
+	purchased, err1 := kernel.ParseDate("2026-05-12")
+	isin, err2 := ledger.ParseISIN("PLEDO0536000")
+	cost, err3 := kernel.ParseMoney("700", pl.Nominal().Currency())
+	h := ledger.TransactionHeader{Key: ledger.TransactionKey{Source: "bonds", ExternalID: "e"}, Account: bondsAccount, Date: purchased}
+	buy, err4 := ledger.NewBuy(h, ledger.Instrument{ISIN: isin, Symbol: "EDO0536"}, kernel.NewQuantity(kernel.NewDecimal(7, 0)), cost, kernel.Money{})
+	return []ledger.Transaction{buy}, errors.Join(err1, err2, err3, err4)
+}
+
+// TestReadBondLots checks the lines of a list as the owner's page gets them
+// (D-315): the lot read and its cost, the
+// problem, and the entered lot it repeats or changes.
+func TestReadBondLots(t *testing.T) {
+	t.Parallel()
+	c := &caller{}
+	got, err := newClient(t, c, importer{}, viewCaller).ReadBondLots(t.Context(), connect.NewRequest(&ingestv1.ReadBondLotsRequest{
+		Origin: local, SessionToken: ownerSession, AccountId: bondsAccount,
+		Text: "edo0536 40 2026-05-04 exchange\n\nEDO0536 9 2026-05-12\nEDO0636 9 2026-05-12\nEDO0536 40\n" +
+			"EDO0333  2  2033-03-17  2,00 PLN\nZakup  2026-05-13  EDO0536  300,00 PLN  Zrealizowana\nDOR1028 / 41  2026-10-12  5\nRazem",
+	}))
+	if err != nil {
+		t.Fatalf("ReadBondLots: %v", err)
+	}
+	cash, exchange := ingestv1.BondPurchase_BOND_PURCHASE_CASH, ingestv1.BondPurchase_BOND_PURCHASE_EXCHANGE
+	want := &ingestv1.ReadBondLotsResponse{Lines: []*ingestv1.BondLotLine{
+		{
+			Number: 1, Text: "edo0536 40 2026-05-04 exchange", CostPln: "3996",
+			Lot: &ingestv1.BondLot{Series: "EDO0536", Quantity: "40", PurchaseDate: "2026-05-04", Purchase: exchange},
+		},
+		{
+			Number: 3, Text: "EDO0536 9 2026-05-12", CostPln: "900", EnteredQuantity: "7", Changes: true,
+			Lot: &ingestv1.BondLot{Series: "EDO0536", Quantity: "9", PurchaseDate: "2026-05-12", Purchase: cash},
+		},
+		{
+			Number: 4, Text: "EDO0636 9 2026-05-12", Problem: "A bond of this series can't have been bought on this date. Check both: the series names the month and year it matures.",
+			Lot: &ingestv1.BondLot{Series: "EDO0636", Quantity: "9", PurchaseDate: "2026-05-12", Purchase: cash},
+		},
+		{Number: 5, Text: "EDO0536 40", Problem: "The purchase date can't be read. Enter a date such as 2026-01-31."},
+		{
+			Number: 6, Text: "EDO0333 2 2033-03-17 2,00 PLN", CostPln: "200", MaturityDate: "2033-03-17",
+			Lot: &ingestv1.BondLot{Series: "EDO0333", Quantity: "2", PurchaseDate: "2023-03-17", Purchase: cash},
+		},
+		{
+			Number: 7, Text: "Zakup 2026-05-13 EDO0536 300,00 PLN Zrealizowana", CostPln: "300", Ordered: true,
+			Lot: &ingestv1.BondLot{Series: "EDO0536", Quantity: "3", PurchaseDate: "2026-05-13", Purchase: cash},
+		},
+		{Number: 8, Text: "DOR1028 / 41 2026-10-12 5", Skipped: "Not paid yet, so you don't hold these bonds."},
+	}, LeftOut: []*ingestv1.LeftOutLine{{Number: 9, Text: "Razem"}}, Replaces: []string{heldLot}}
+	if diff := cmp.Diff(want, got.Msg, protocmp.Transform()); diff != "" || c.lots != nil {
+		t.Errorf("lines (-want +got), with %v handed over:\n%s", c.lots, diff)
+	}
+}
+
+// TestAddBondLots checks that a list is booked as one batch and answers its
+// lots, and the code of each refusal, with nothing handed over.
+func TestAddBondLots(t *testing.T) {
+	t.Parallel()
+	const replacing = "EDO0536 9 2026-05-12"
+	shown := []string{heldLot}
+	tests := []struct {
+		name, session, account, text string
+		replace                      bool
+		shown                        []string
+		want                         connect.Code
+	}{
+		{name: "two lots", session: ownerSession, account: bondsAccount, text: "EDO0536 40 2026-05-04\nEDO0636 1 2026-06-01"},
+		{name: "a replaced lot, confirmed", session: ownerSession, account: bondsAccount, text: replacing, replace: true, shown: shown},
+		{name: "a replaced lot the owner wasn't shown", session: ownerSession, account: bondsAccount, text: replacing, replace: true, want: connect.CodeAlreadyExists},
+		{name: "a replaced lot only shown", session: ownerSession, account: bondsAccount, text: replacing, shown: shown, want: connect.CodeAlreadyExists},
+		{name: "a replaced lot", session: ownerSession, account: bondsAccount, text: replacing, want: connect.CodeAlreadyExists},
+		{name: "a wrong line", session: ownerSession, account: bondsAccount, text: "EDO0536 40", want: connect.CodeInvalidArgument},
+		{name: "only a skipped line", session: ownerSession, account: bondsAccount, text: "DOR1028 / 41  2026-10-12  5", want: connect.CodeInvalidArgument},
+		{name: "no line", session: ownerSession, account: bondsAccount, want: connect.CodeInvalidArgument},
+		{name: "a read session", session: readSession, account: bondsAccount, text: replacing, want: connect.CodePermissionDenied},
+		{name: "an account the owner may not change", session: ownerSession, account: deniedAccount, text: replacing, want: connect.CodePermissionDenied},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			c := &caller{}
+			got, err := newClient(t, c, importer{}, viewCaller).AddBondLots(t.Context(), connect.NewRequest(&ingestv1.AddBondLotsRequest{
+				Origin: local, SessionToken: tt.session, AccountId: tt.account, Text: tt.text, Replace: tt.replace, Replaces: tt.shown,
+			}))
+			if err != nil {
+				if tt.want == 0 || connect.CodeOf(err) != tt.want || c.lots != nil {
+					t.Errorf("AddBondLots = %v with %v handed over, want code %v and nothing", err, c.lots, tt.want)
+				}
+				return
+			}
+			n := strings.Count(tt.text, "\n") + 1
+			if diff := cmp.Diff([]any{connect.Code(0), "b-1", n, n}, []any{tt.want, got.Msg.GetBatchId(), len(got.Msg.GetLines()), len(c.lots)}); diff != "" {
+				t.Errorf("code, batch, lots answered and handed over (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+// heldLot names the lot the account of heldTransactions has, as a refusal does.
+const heldLot = "lot EDO0536 2026-05-12 7 700 PLN"
+
+// TestAddBondLotKeepsEntered checks that a single lot replaces an entered one
+// only for a caller that doesn't ask to keep it, or that names it as confirmed,
+// and that a refusal names it.
+func TestAddBondLotKeepsEntered(t *testing.T) {
+	t.Parallel()
+	l := &ingestv1.BondLot{Series: "EDO0536", Quantity: "9", PurchaseDate: "2026-05-12"}
+	tests := []struct {
+		name     string
+		keep     bool
+		replaces []string
+		want     []string
+	}{
+		{"keeping it", true, nil, []string{heldLot}},
+		{"with another lot confirmed", true, []string{"lot EDO0536 2026-05-13 7 700 PLN"}, []string{heldLot}},
+		{"confirmed", true, []string{heldLot}, nil},
+		{"not keeping it", false, nil, nil},
+	}
+	for _, tt := range tests {
+		_, err := newClient(t, &caller{}, importer{}, viewCaller).AddBondLot(t.Context(), connect.NewRequest(&ingestv1.AddBondLotRequest{
+			Origin: local, SessionToken: ownerSession, AccountId: bondsAccount, Lot: l, KeepEntered: tt.keep, Replaces: tt.replaces,
+		}))
+		if (err != nil) != (tt.want != nil) || err != nil && connect.CodeOf(err) != connect.CodeAlreadyExists {
+			t.Errorf("%s: %v, want it refused: %t", tt.name, err, tt.want != nil)
+		}
+		if diff := cmp.Diff(tt.want, namedIn(t, err)); diff != "" {
+			t.Errorf("%s: the refusal names (-want +got):\n%s", tt.name, diff)
+		}
+	}
+}
+
+// namedIn returns what the BondLotReplaces detail of err names.
+func namedIn(t *testing.T, err error) []string {
+	t.Helper()
+	ce, ok := errors.AsType[*connect.Error](err)
+	if !ok {
+		return nil
+	}
+	for _, d := range ce.Details() {
+		msg, valueErr := d.Value()
+		if valueErr != nil {
+			t.Fatalf("the refusal's detail: %v", valueErr)
+		}
+		if r, is := msg.(*ingestv1.BondLotReplaces); is {
+			return r.GetReplaces()
+		}
+	}
+	return nil
 }

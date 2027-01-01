@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d278-6-owners-sale-prices-from-the-same-quote",
+  "sourceFile": "internal/fiefs/pricing.go",
+  "symbol": "SellAllRequest.limitFor",
+  "verdict": "keeps",
+  "note": "Read in full. Only the check of the quote moved into Quote.prices, used by the page and by the sale alike, and checkSalePercent is exported; the price is still the latest quote less the owner's percentage, as a limit.",
+  "statementHash": "sha256:31b991a2615f8e990a3f7fd4d7f78a1198e8e4445a9f386ec5fd8c302ffa1993",
+  "codeHash": "sha256:2c57e89ddff7c4e96931efb5bb438a123c6411313dd9e439cfd89988c652d6ab",
+  "startLine": 142,
+  "endLine": 155,
+  "recordedAt": "2026-12-30T15:40:52.969Z"
+}

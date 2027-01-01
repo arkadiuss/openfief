@@ -16,7 +16,7 @@ import (
 
 const (
 	// history is how many days of closes the agent asks for: the 20 trading days
-	// that script.Trade averages, with room for holidays.
+	// that script.Trade waits for, with room for holidays.
 	history = 60
 	// tries is how often it sends an intent whose answer got lost, and retryAfter how
 	// long it waits in between.

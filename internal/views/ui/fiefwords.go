@@ -74,7 +74,8 @@ func voidingWord(v viewsv1.FiefVoiding) fiefWord {
 	return wordFor(map[viewsv1.FiefVoiding]fiefWord{
 		viewsv1.FiefVoiding_FIEF_VOIDING_KILL:            {Label: killLabel, Says: "A kill voided your approval before the fief opened."},
 		viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED: {Label: "Passkey removed", Says: "The passkey that approved it was removed before the fief opened."},
-		viewsv1.FiefVoiding_FIEF_VOIDING_TAKEN_BACK:      {Label: "Approval taken back", Says: "You took your approvals back as you signed out everywhere, before the fief opened."},
+		viewsv1.FiefVoiding_FIEF_VOIDING_TAKEN_BACK:      {Label: "Approval taken back", Says: "You took your approval back, or signed out everywhere, before the fief opened."},
+		viewsv1.FiefVoiding_FIEF_VOIDING_WITHHELD:        {Label: "Its approval no longer holds", Says: "It goes on once the owner approves it again."},
 	}, v)
 }
 
@@ -230,6 +231,8 @@ func transitionWords(t *viewsv1.FiefTransition) (title, detail string) { //nolin
 		return "Suspended: " + w.Label, w.Says
 	case to == viewsv1.FiefState_FIEF_STATE_CLOSED:
 		return "Closed", closedWords(from)
+	case to == viewsv1.FiefState_FIEF_STATE_PROPOSED && t.GetVoided() == viewsv1.FiefVoiding_FIEF_VOIDING_WITHHELD:
+		return "Back to proposed", "Its approval no longer held."
 	case from == viewsv1.FiefState_FIEF_STATE_APPROVED && to == viewsv1.FiefState_FIEF_STATE_PROPOSED:
 		w := voidingWord(t.GetVoided())
 		return "Back to proposed: " + w.Label, w.Says

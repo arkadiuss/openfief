@@ -1721,3 +1721,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe035800cbd3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:29:48.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9c1a4091cf3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:29:48.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efb1594150a5
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testawrongfieldissaid
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:04:59.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9a1701b0b17
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testthelogofachangehasnoamount
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:08:28.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddc90de97c4b
+  - type: implements
+    from: SYM-ownsale-views-sale-salepricing
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:56:32.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-052630b2a8e9
+  - type: covered_by
+    from: SYM-ownsale-views-sale-salepricing
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:56:32.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-773cc65cfb1b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getproblem
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:56:48.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c8a161c331d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getproblem
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:56:48.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b5a02ff0443
+  - type: implements
+    from: SYM-lotfix-ingest-postgres-store-store-locklotentries
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:52:06.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4f6e571f503
+  - type: covered_by
+    from: SYM-lotfix-ingest-postgres-store-store-locklotentries
+    to: TEST-ingest-pg-entry-lock
+    created_at: 2026-12-31T17:52:06.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82b2d81bf84c
+  - type: covered_by
+    from: SYM-lotfix-ingest-postgres-store-store-locklotentries
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T17:52:07.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2a90578c967
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testwhoreadswhichfief
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:52:10.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42c554eb4bc6

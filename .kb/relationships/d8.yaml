@@ -1742,3 +1742,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1962556f662
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:19:13.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04b0bf7329e9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:19:13.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d1327a7fe86
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-rejectfief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:42:08.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc3934987a6
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice-refused
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:02:03.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e873b9586a1e
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice-refused
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:02:04.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50c52aaf0f5e
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:38:20.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-341ff3d508bd
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-coreschemastomigrate
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:38:20.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06d0ba17a201
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-list
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:46:48.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b37a22da092f

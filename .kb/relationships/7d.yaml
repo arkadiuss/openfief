@@ -860,13 +860,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5ef23725c5d
-  - type: implements
-    from: SYM-ui-server-over-time-fragment
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:27:00.888Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b825f26f724d
   - type: covered_by
     from: SYM-ui-server-over-time-fragment
     to: TEST-ui-home
@@ -1987,3 +1980,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7faec3c14c7
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-pbsalefief
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:00:25.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae040dbe4f21
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-pbsalefief
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:00:25.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77459cb6e6c5
+  - type: executable_for
+    from: SYM-ownsale-fiefs-salepreview-test-testpreviewsayswhatisonsale
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T15:11:32.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f05b7a30a1e5
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testasalewhoseclosenobodycantell
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T10:56:11.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fa8148594dd
+  - type: implements
+    from: SYM-ui-server-over-time-fragment
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:38:19.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6845845e892d
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-entered-keepsall
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:53:57.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0359dc65d535
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-entered-keepsall
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:53:57.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ed454b50f31
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-lotrow-seriesat
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:54:33.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aedb177c5944
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-lotrow-seriesat
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:54:33.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7a5cbb77ff6
+  - type: executable_for
+    from: SYM-lotfix-ingest-lotmisread-test-testreadorderaboveseries
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:31:28.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00f85e3876e6
+  - type: implements
+    from: SYM-approval-cmd-core-killapproval-fiefapprovals-requestkillclear
+    to: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    created_at: 2026-12-31T19:13:44.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-380531105216

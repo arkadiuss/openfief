@@ -169,7 +169,7 @@ func TestBondLotEntryMakesNoNetworkCallInsideItsTransaction(t *testing.T) {
 	b.Audit, b.Batches = p.audit, p.batch
 	p.wire(b.Connectors)
 	lot := edoLot(t)
-	if _, err := b.Add(t.Context(), probeOrigin, probeSession, bondsAccount, &lot); err != nil {
+	if _, err := b.Add(t.Context(), probeOrigin, probeSession, bondsAccount, &lot, app.Confirmed{}); err != nil {
 		t.Fatalf("Add: %v", err)
 	}
 	p.check(t)

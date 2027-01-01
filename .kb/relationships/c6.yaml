@@ -769,13 +769,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-15550150bde6
-  - type: implements
-    from: SYM-ui-over-time-view-link
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:41.940Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-18cf3f008471
   - type: covered_by
     from: SYM-ui-over-time-view-link
     to: TEST-ui-home
@@ -1903,3 +1896,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74ddd24bbb16
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-read
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:11:27.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-605e8c039799
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-read
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:11:27.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a7e9b84d5b
+  - type: covered_by
+    from: SYM-m1-fiefs-app-proposing-asking-close
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:14:23.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e30996794c2b
+  - type: implements
+    from: SYM-m1-fiefs-app-proposing-asking-close
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:14:23.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-831798a717d2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getsettings
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:19:36.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75defff1eafa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-getsettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:19:36.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53f850c048c1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:20:42.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c4a6992e186
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsresponse-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:20:42.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36b59214a018
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefused-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:58:20.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d787200e588
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefused-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:58:20.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bac3bad598e8
+  - type: executable_for
+    from: SYM-m1-cmd-core-nopast-test-testpastclocksarefound
+    to: TEST-core-plays-no-past
+    created_at: 2026-12-30T15:38:05.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a04797e7016
+  - type: implements
+    from: SYM-ui-over-time-view-link
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:36:50.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d3d47f6b8f6
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-firststeps
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:41:14.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cd0238b65b5
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-firststeps
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:41:14.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38f5e538bf50
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-lotrow-hasvalue
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:31:18.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86cbb5259587
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-lotrow-hasvalue
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:31:18.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c32dfa0f1c52
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-drawdowncheck
+    to: REQ-decision-d246-10-suspension-from-a-corrected-price-stands
+    created_at: 2026-12-31T18:59:21.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af475ecdda76

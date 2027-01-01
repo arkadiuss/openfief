@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app/fiefview"
@@ -68,6 +69,34 @@ func (r *records) Orders(_ context.Context, _ string, _ bool, after string, limi
 		out = append(out, views.FiefOrder{ID: strconv.Itoa(i)})
 	}
 	return out, nil
+}
+
+func (r *records) IDs(ctx context.Context, after string, limit int) ([]string, error) {
+	got, err := r.List(ctx, after, limit)
+	out := make([]string, 0, len(got))
+	for i := range got {
+		out = append(out, got[i].ID)
+	}
+	return out, err
+}
+
+func (r *records) These(_ context.Context, ids []string) ([]views.Fief, error) {
+	r.reads++
+	out := make([]views.Fief, 0, len(ids))
+	for _, id := range ids {
+		out = append(out, views.Fief{ID: id})
+	}
+	return out, nil
+}
+
+func (r *records) FirstApproval(context.Context, string) (time.Time, error) {
+	r.reads++
+	return time.Time{}, nil
+}
+
+func (r *records) OrderOf(context.Context, string, string) (string, error) {
+	r.reads++
+	return "", views.ErrInvalidCursor
 }
 
 func (r *records) Waiting(context.Context, string) (views.FiefWaiting, error) {

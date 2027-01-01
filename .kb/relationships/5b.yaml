@@ -1609,3 +1609,136 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b363fcccafc3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-propose
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:07:24.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-839367aa1132
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-propose
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:07:24.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9291f0055e3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:29:38.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24db209145f8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:29:38.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c898f480da9
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-waitsnow
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:39.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02f699d75b6
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-waitsnow
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:39.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c046500541d3
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-run
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:20:37.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94ec969591b6
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-bondlotline-check
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:00:07.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-174b134a6af0
+  - type: implements
+    from: SYM-m1-ingest-lotlines-bondlotline-check
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:00:07.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed2b197c619e
+  - type: executable_for
+    from: SYM-lotfix-views-ui-lotsadded-test-testaconfirmationcoversonlyitslot
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:05:22.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c48d38b92f86
+  - type: implements
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-descriptor
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:09:11.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56c19ad77118
+  - type: covered_by
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-descriptor
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:09:11.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-201df73d4e58
+  - type: implements
+    from: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
+    to: REQ-decision-d93-1-sync-request-carries-fief-instruments
+    created_at: 2026-12-31T18:35:22.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-913d9bbddb2e
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopstray
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:50:03.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b48ee6561060
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:56:27.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5da179ba3cc
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:51.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b89480ebd1b
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: REQ-decision-d246-10-suspension-from-a-corrected-price-stands
+    created_at: 2026-12-31T18:59:08.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7f5fd1ef673
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentfiefview
+    to: REQ-decision-d253-3-agent-may-read-every-limit
+    created_at: 2026-12-31T19:02:08.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b69d86e598
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-waiting
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:51:01.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0af3a4008926

@@ -1889,3 +1889,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe4f1ec2df35
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-saleholding-priced
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:50:44.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5998c07844c0
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-saleholding-priced
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:50:44.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ee6b2d1d4ee
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:23:26.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-636e7266228c
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:23:26.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcb0929a9389
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:42:49.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5efafa1e3d0
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:42:49.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aee84304b9f2
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-lot
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:16:41.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86f32793bcb2
+  - type: specified_by
+    from: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    to: SCEN-core-limits-watched
+    created_at: 2026-12-31T18:57:05.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3999f4fbd24
+  - type: specified_by
+    from: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    to: SCEN-execution-drawdown-check
+    created_at: 2026-12-31T18:57:05.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a83d14f12b91
+  - type: specified_by
+    from: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    to: SCEN-execution-stored-closes
+    created_at: 2026-12-31T18:57:05.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6971b75e2121
+  - type: validates
+    from: TEST-execution-simulated-close
+    to: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    created_at: 2026-12-31T19:17:52.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce1daf8c3835
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefreaders-readerrowof
+    to: REQ-ui-fief-reader-pages
+    created_at: 2026-12-31T20:36:49.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b228ff83a33b
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefreaders-readerrowof
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:36:49.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3776c21be0e8
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-fiefports-mayonfief
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:44:11.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5ea574a1fbf
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-these
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:49:58.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c043824b0f6

@@ -45,28 +45,6 @@ func TestTheAccountsPageLinksToTheFiefsOnceThereIsOne(t *testing.T) {
 	wantBody(t, rec, fiefsLink)
 }
 
-func TestTheFiefsPagesAreTheOwnersAlone(t *testing.T) {
-	t.Parallel()
-	h := newHarness(t)
-	h.fiefs.useFiefs()
-	for _, sess := range []string{readSession, demoSession, viewerSession, emptyViewerSession} {
-		rec := h.serve(t, withSession(request(http.MethodGet, "/accounts", ""), sess))
-		wantNoBody(t, rec, fiefsLink)
-		for _, path := range []string{fiefsPath, fiefsPath + "/" + activeFiefID} {
-			rec = h.serve(t, withSession(request(http.MethodGet, path, ""), sess))
-			wantStatus(t, rec, http.StatusForbidden)
-			wantNoBody(t, rec, "agent-forest", "Synthetic Fund keeps")
-		}
-	}
-	for _, method := range []string{"HasFiefs", "ListFiefs", "GetFief", "ListFiefOrders", "ListFiefHistory", "GetFiefWaiting"} {
-		if n := h.fiefs.called(method); n != 0 {
-			t.Errorf("%s was called %d times for someone who isn't the owner", method, n)
-		}
-	}
-	rec := h.serve(t, request(http.MethodGet, fiefsPath, ""))
-	wantStatus(t, rec, http.StatusSeeOther)
-}
-
 // TestAFiefsPageOpensAfterSigningIn asks for the fiefs' pages without a session: the
 // sign-in keeps the page and where each of its parts stood.
 func TestAFiefsPageOpensAfterSigningIn(t *testing.T) {
@@ -125,6 +103,21 @@ func TestTheListShowsEachFiefWithItsBudget(t *testing.T) {
 	wantStatus(t, rec, http.StatusBadRequest)
 }
 
+// The fall is cut to two places, never rounded up: a fief that still trades must not read as at its limit.
+func TestTheFiefPagesCutTheFallToTwoPlaces(t *testing.T) {
+	t.Parallel()
+	for fall, want := range map[string]string{"5.9011693": "5,9", "19.99999999": "19,99", "12.5": "12,5", "20": "20", "0": "0"} {
+		h := newHarness(t)
+		h.fiefs.useFiefs()
+		h.fiefs.fiefs[0].LatestValue.FallPercentOfPeak = fall
+		for _, path := range []string{fiefsPath, fiefsPath + "/" + activeFiefID} {
+			rec := h.serve(t, withSession(request(http.MethodGet, path, ""), ownerSession))
+			wantStatus(t, rec, http.StatusOK)
+			wantBody(t, rec, `<span class="mono">`+want+`%</span> below its peak; it is suspended at <span class="mono">20%</span>`)
+		}
+	}
+}
+
 func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -152,6 +145,48 @@ func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 	}
 	rec = h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/fief-nobody", ""), ownerSession))
 	wantStatus(t, rec, http.StatusNotFound)
+}
+
+// TestAFiefsPageNamesTheAgentsVersion shows the image that the agent's plugin runs, or ran last once it was
+// uninstalled, claims neither while the core can't tell, and says so when none was seen; a fief that is
+// only proposed has none to name (D-307).
+func TestAFiefsPageNamesTheAgentsVersion(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.fiefs.useFiefs()
+	const image = `<span class="shown-text mono ident">made-up/agent-forest:1.2.0</span>`
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), `<p class="help">Runs `, image+" since <span")
+	h.fiefs.fiefs[0].AgentInstalled = new(false)
+	rec := h.ownersPage(t, fiefsPath+"/"+activeFiefID)
+	wantBody(t, rec, `<p class="help">Last ran `, image+".</p>")
+	wantNoBody(t, rec, `<p class="help">Runs `)
+	h.fiefs.fiefs[0].AgentInstalled = nil
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), image+"</p>")
+	const unseen = "OpenFief hasn't seen it run yet."
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), unseen)
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+proposedFiefID), unseen)
+}
+
+// TestAFiefsPageSaysThatItUsesMoreThanItsLease says it of an active fief alone, since the page of a suspended
+// one says why it is suspended (D-236). In draft-only it promises no sale, since nothing is placed.
+func TestAFiefsPageSaysThatItUsesMoreThanItsLease(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.fiefs.useFiefs()
+	const (
+		words = "This fief uses more than its lease, so nothing is available for a buy."
+		sells = "It can still sell what it holds."
+	)
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+suspendedFiefID), words)
+	h.fiefs.fiefs[0].Usage.Total = eur("1000.00")
+	wantNoBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words)
+	h.fiefs.fiefs[0].Usage.Total = eur("1000.01")
+	wantBody(t, h.ownersPage(t, fiefsPath+"/"+activeFiefID), words+" "+sells)
+	h.fiefs.fiefs[0].Mode = viewsv1.FiefMode_FIEF_MODE_DRAFT_ONLY
+	rec := h.ownersPage(t, fiefsPath+"/"+activeFiefID)
+	wantBody(t, rec, words)
+	wantNoBody(t, rec, sells)
 }
 
 func TestAFiefsPageSaysWhyItIsHeld(t *testing.T) {

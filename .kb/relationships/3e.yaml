@@ -1554,20 +1554,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8601f44e6b1b
   - type: implements
-    from: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
-    to: REQ-demo-reset-empties-agent-trading
-    created_at: 2026-12-25T01:03:16.756Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bca26b4ada10
-  - type: covered_by
-    from: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-25T01:03:16.854Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-beb140338df6
-  - type: implements
     from: SYM-m1-cmd-core-trading-unrouted
     to: REQ-core-trading-switch
     created_at: 2026-12-26T01:10:01.083Z
@@ -1784,3 +1770,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60ea169d5a5a
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:20:48.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e22b566e99
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-reject
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:21:52.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-120117302fda
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-changesharness
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:03:22.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5b45b5a369b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-readchoices
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:15.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4ad548b4c41
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-readchoices
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:15.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ce11caa83b7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:28:41.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15b9e077577c
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-takebackfief
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:28:41.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635ebce9d0ff
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-file-openfief-views-v1-sale-service-proto-init
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:00:30.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f7d28e126fa
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-file-openfief-views-v1-sale-service-proto-init
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:00:30.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ead382fecbae
+  - type: implements
+    from: SYM-lotfix-views-ui-bondlots-bondlotform-confirmed
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:00:05.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ed43aa24b9d
+  - type: covered_by
+    from: SYM-lotfix-views-ui-bondlots-bondlotform-confirmed
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:00:06.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35d6e7cbb265
+  - type: implements
+    from: SYM-lotfix-views-ui-lotsadded-lotsadded-takecounts
+    to: REQ-ui-bond-lot-list
+    created_at: 2026-12-31T18:00:41.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a52514c0ea
+  - type: covered_by
+    from: SYM-lotfix-views-ui-lotsadded-lotsadded-takecounts
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:00:41.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7141cc0d29da
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:44:41.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be521d43acf
+  - type: validates
+    from: TEST-models-domain
+    to: REQ-decision-d212-1-agents-toggle-off-by-default
+    created_at: 2026-12-31T22:32:06.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71ee3cd66f89

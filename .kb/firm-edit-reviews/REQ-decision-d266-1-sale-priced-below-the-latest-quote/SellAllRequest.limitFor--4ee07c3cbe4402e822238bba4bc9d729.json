@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d266-1-sale-priced-below-the-latest-quote",
+  "sourceFile": "internal/fiefs/pricing.go",
+  "symbol": "SellAllRequest.limitFor",
+  "verdict": "keeps",
+  "note": "Read in full. Only the check of the quote moved into Quote.prices, used by the page and by the sale alike, and checkSalePercent is exported; the price is still the latest quote less the owner's percentage, as a limit.",
+  "statementHash": "sha256:f88d7e565a7049190143679412d61f6eb4da118aac6d0cfcccf4f49c26f38340",
+  "codeHash": "sha256:2c57e89ddff7c4e96931efb5bb438a123c6411313dd9e439cfd89988c652d6ab",
+  "startLine": 142,
+  "endLine": 155,
+  "recordedAt": "2026-12-30T15:40:45.992Z"
+}

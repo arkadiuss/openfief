@@ -454,6 +454,7 @@ func pbRefKinds() map[identity.RefKind]identityv1.AuditRefKind {
 		identity.RefEnrollmentCode:   identityv1.AuditRefKind_AUDIT_REF_KIND_ENROLLMENT_CODE,
 		identity.RefScriptToken:      identityv1.AuditRefKind_AUDIT_REF_KIND_SCRIPT_TOKEN,
 		identity.RefPerson:           identityv1.AuditRefKind_AUDIT_REF_KIND_PERSON,
+		identity.RefDemoSessions:     identityv1.AuditRefKind_AUDIT_REF_KIND_DEMO_SESSIONS,
 		identity.RefViewPlugin:       identityv1.AuditRefKind_AUDIT_REF_KIND_VIEW_PLUGIN,
 		identity.RefAccount:          identityv1.AuditRefKind_AUDIT_REF_KIND_ACCOUNT,
 		identity.RefSleeve:           identityv1.AuditRefKind_AUDIT_REF_KIND_SLEEVE,

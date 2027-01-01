@@ -1798,6 +1798,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2624839a89e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:12:02.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a6e622bddc
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-leasable
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:12:02.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d601163f60d5
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-proposedata-keepsaccount
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:55.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8588ed9cee42
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-proposedata-keepsaccount
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:55.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5859da03d3d0
   - type: executable_for
     from: SYM-feerule-cmd-core-fieffeerule-test-testimportedfeeabovetheownersrule
     to: TEST-core-fief-fee-rule
@@ -1819,3 +1847,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad46899fbc42
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-waitsforlock
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:28:29.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dfac30bf9b2
+  - type: covered_by
+    from: SYM-m1-jurisdiction-pl-calendar-purchasedates
+    to: TEST-pl-calendar
+    created_at: 2026-12-31T12:44:34.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fad8c1c9bf61
+  - type: implements
+    from: SYM-m1-jurisdiction-pl-calendar-purchasedates
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:44:34.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0924961937a7
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-lotrow-noneleft
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T13:55:05.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43dcd5ecbd83
+  - type: implements
+    from: SYM-m1-ingest-lotlines-lotrow-noneleft
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:55:05.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcf1939c35e1

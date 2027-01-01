@@ -165,7 +165,7 @@ const (
 	historyTurnover = 500_000
 	historyIntents  = 6
 	// historyScopeYears is how long after the dataset's today the agent may go on trading.
-	historyScopeYears = 2
+	historyScopeYears = 10
 )
 
 // FiefTerms are the terms the owner opens the demo's fief on. The rest of an approval, such as its
@@ -213,12 +213,12 @@ func HistoryTerms(today kernel.Date) (FiefTerms, error) {
 // market is made up, since a visitor reads it.
 func HistoryThesis() (thesis.Draft, error) {
 	d, err := thesis.New(&thesis.Draft{
-		Statement: "Prices that fall under their recent average tend to come back to it. " +
-			"The agent buys an instrument whose last close is under its average of 20 trading days, and sells it once the close is well above that average. " +
+		Statement: "This tries a simple rule. The agent buys an instrument whose last close is under its average of 3 trading days, " +
+			"and sells it once a close is at that average or above. The rule may well lose money, since every order costs a fee. " +
 			"This is a demo: the agent follows a fixed script without a model, and the instruments and their prices are made up.",
 		Instruments:  []string{symBank, symEnergy, symEmerging},
 		Horizon:      thesis.HorizonShortTerm,
-		Invalidation: []string{"The fief falls to its drawdown limit.", "An instrument stays under its average for a quarter of a year."},
+		Invalidation: []string{"The fief falls to its drawdown limit.", "An instrument the agent wants to sell finds no buyer for a month."},
 		Sources:      []string{"The demo's own made-up closes."},
 	})
 	if err != nil {

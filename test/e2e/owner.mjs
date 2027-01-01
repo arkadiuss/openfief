@@ -16,7 +16,11 @@
 // {"status": 200, "path": "/?date=...", "charts": [...], "bars": [...], "model": [...]}: per canvas what its Chart.js
 // chart draws, its days and per dataset its values ("" for a gap), per bar of the allocation its key, share, width and
 // value as the page writes them (charts_test.go), and, when the page has a "Model portfolio" heading, the cells of the
-// table under it, row by row, as text; null when it has none (model_test.go). It exits when stdin ends, non-zero on
+// table under it, row by row, as text; null when it has none (model_test.go). A request
+//   {"path": "/fiefs/kill?scope=agent&id=x", "sign": "kill"}                a page whose button of that kind takes the passkey
+// opens the page, clicks the button, has the virtual authenticator sign, and answers {"status": 200, "path": ..., "body":
+// "..."} with where that led and what the page there says, or with status 0 and what the page says when it has no such
+// button or shows an error (agent_test.go). It exits when stdin ends, non-zero on
 // the first failure to sign in or to send. It never prints the session cookie.
 import { existsSync, readdirSync } from 'node:fs';
 import os from 'node:os';
@@ -116,6 +120,33 @@ async function look(page, path) {
   return { status: res ? res.status() : 0, ...drawn };
 }
 
+// sign opens req.path in the signed-in tab and confirms with the passkey what its button of the kind req.sign asks for, as
+// a click of the owner's does: webauthn.js begins the ceremony, the authenticator signs, and the page goes where the answer
+// leads, which may be its own address.
+async function sign(page, req) {
+  const answer = async (status) => ({
+    status,
+    path: await page.evaluate(() => location.pathname + location.search),
+    body: (await page.evaluate(() => document.body.innerText)).slice(0, maxBody),
+  });
+  await page.goto(origin + req.path, { timeout });
+  const button = page.locator(`[data-webauthn="${req.sign}"]`);
+  if ((await button.count()) !== 1) {
+    return answer(0);
+  }
+  await page.evaluate(() => {
+    window.e2eBeforeSigning = true;
+  });
+  await button.click();
+  await page.waitForFunction(
+    () => !window.e2eBeforeSigning || Array.from(document.querySelectorAll('[data-webauthn-error]')).some((e) => !e.hidden),
+    null,
+    { timeout },
+  );
+  await page.waitForLoadState('load', { timeout });
+  return answer((await page.evaluate(() => !window.e2eBeforeSigning)) ? 200 : 0);
+}
+
 const browser = await chromium.launch({ headless: true, ...browserOptions() });
 let failed = false;
 try {
@@ -145,7 +176,7 @@ try {
       continue;
     }
     const req = JSON.parse(line);
-    const result = req.page ? await look(page, req.page) : await send(page, req);
+    const result = req.page ? await look(page, req.page) : req.sign ? await sign(page, req) : await send(page, req);
     console.log('owner-result: ' + JSON.stringify(result));
   }
 } catch (err) {

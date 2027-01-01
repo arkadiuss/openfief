@@ -1547,20 +1547,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2ac68fa0f474
   - type: covered_by
-    from: SYM-m1-fiefs-app-signedkills-killsignature
-    to: TEST-fiefs-signed-kill
-    created_at: 2026-12-26T19:04:53.627Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5bc60a1336c3
-  - type: implements
-    from: SYM-m1-fiefs-app-signedkills-killsignature
-    to: REQ-fiefs-kill-signed
-    created_at: 2026-12-26T19:04:53.697Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eaae9c3049c8
-  - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-standingkill-protoreflect
     to: TEST-views-kill-service
     created_at: 2026-12-26T19:45:20.875Z
@@ -1602,3 +1588,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22feabb2c713
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefproposing-test-testtakingoneapprovalback
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:12:48.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cedb24ee5128
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-getapprovalid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:58:12.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31281692a542
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefresponse-getapprovalid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:58:12.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a70c3c6da5de
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-server-sellbegin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:08:22.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f12deaeee89
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-server-sellbegin
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:08:22.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9c586ccb7d6
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-readline
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T11:31:25.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f464939a4c7b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-bondlotserviceclient-addbondlots
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:04:02.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f8a5130743b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-ingestv1connect-bond-lots-connect-bondlotserviceclient-addbondlots
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:04:02.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d95c971bd7f5
+  - type: validates
+    from: TEST-core-fief-agent-image-waits
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:03.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ef681fb3863
+  - type: implements
+    from: SYM-m1-fiefs-app-agentevals-fiefs-maytrade
+    to: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    created_at: 2026-12-31T19:22:43.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba03434b9c1f

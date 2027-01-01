@@ -1854,6 +1854,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-011bdc55faeb
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownertightening-test-testtighteningnamestheownerssession
+    to: TEST-core-owner-tightens
+    created_at: 2026-12-30T11:13:07.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dcdcd9f578c
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-ruleschange
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:12:28.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33868c20a000
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-ruleschange
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:12:28.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca715ae7fee0
   - type: implements
     from: SYM-feerule-fiefs-fill-unchecked
     to: REQ-fiefs-fee-past-owners-rule
@@ -1868,3 +1889,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-854e99439f7d
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-saleports-preview
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:42:00.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ae75f17415a
+  - type: implements
+    from: SYM-ownsale-identity-webauthn-approval-ceremonies-finishsale
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T14:10:51.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6ba2c2b82ea
+  - type: covered_by
+    from: SYM-ownsale-identity-webauthn-approval-ceremonies-finishsale
+    to: TEST-identity-sale-evidence
+    created_at: 2026-12-30T14:10:51.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f267af1101f5
+  - type: executable_for
+    from: SYM-m1-identity-postgres-thesisgrants-test-testthevisitorsofademoareoneholder
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-31T11:37:47.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a3e38ecf892
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-owner-sign
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:40:48.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22ce733e0a21
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testnolotentrythecorerefuses
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:58:42.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e050cafedd90

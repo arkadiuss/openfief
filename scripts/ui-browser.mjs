@@ -38,9 +38,13 @@
 // The owner's approvals (D-244), over a test-only kind: what waits is listed and counted, a request's page shows what is signed, one passkey
 // prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved; a new fief's page shows its thesis's text above the button.
 // The owner's fiefs (D-239): the Accounts page links to them, and the list and a fief's page can be read without JavaScript in both themes, at
-// 360 px and at desktop width, the meters drawn inside their track; a viewer's pages have no link and the pages are refused them.
+// 360 px and at desktop width, the meters drawn inside their track; a reader's (D-297) have nothing to press and no thesis without its grant, and a viewer of no fief's account finds none.
 // The owner's kills (D-275): a fief's page leads to the page that confirms the kill of its agent, one passkey prompt kills, the page that follows
 // says what came of it, a cancelled prompt kills nothing, and an answer that is lost is said to be.
+// What the owner changes of their fiefs (D-239, D-250): a new one is typed, corrected and asked for, a lower mode holds at once, and one is revoked with
+// one passkey prompt.
+// The owner's own sale (D-271): the page shows the units and the lowest prices of what a suspended fief holds, one passkey prompt sells it, and the
+// page then says what came of each fief.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -92,6 +96,8 @@ const pages = {
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
   settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', 'approval-new-fief': '/inbox/approvals/00112233445566ee', 'approval-reapproval': '/inbox/approvals/00112233445566ff', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
   fiefs: '/fiefs', 'fief-active': '/fiefs/fief-active', 'fief-suspended': '/fiefs/fief-suspended', 'fief-proposed': '/fiefs/fief-proposed', 'fief-unreadable': '/fiefs/fief-unreadable', 'fief-revoked': '/fiefs/fief-revoked', 'fief-manual': '/fiefs/fief-manual',
+  'fief-approved': '/fiefs/fief-approved', 'fief-propose': '/fiefs/new', 'fief-terms': '/fiefs/terms/fief-proposed', 'fief-change': '/fiefs/change/fief-active', 'fief-change-suspended': '/fiefs/change/fief-suspended',
+  'fief-again-killed': '/fiefs/again/fief-suspended', 'fief-again': '/fiefs/again/fief-fallen', 'fief-end': '/fiefs/end/fief-active', 'fief-end-empty': '/fiefs/end/fief-empty',
   'kill-choice': '/fiefs/kill', 'kill-agent': '/fiefs/kill?scope=agent&id=agent-forest', 'kill-everything': '/fiefs/kill?scope=everything',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
@@ -462,7 +468,7 @@ async function opinionsAndTheses(browser) {
     await page.screenshot({ path: path.join(out, `phone${width}-light-theses-list.png`), fullPage: true });
     await page.goto(base + '/settings/theses/0000000000000001', { waitUntil: 'networkidle' });
     body = await page.textContent('body');
-    check(body.includes('Version 2 (current)') && body.includes('Version 1 ·') && body.includes('Start an agent: arrives with the control plane.'), `${label}: the draft's page lacks its versions or the hint`);
+    check(body.includes('Version 2 (current)') && body.includes('Version 1 ·') && body.includes('Propose a fief on this thesis'), `${label}: the draft's page lacks its versions or the link that proposes a fief`);
     check(await page.locator('.versions details').count() === 2 && await page.locator('.versions details[open]').count() === 1, `${label}: the history is not two folds with the current one open`);
     check(await sideways(page) <= 0, `${label}: a draft's page scrolls sideways`);
     await page.screenshot({ path: path.join(out, `phone${width}-light-thesis-page.png`), fullPage: true });
@@ -1262,7 +1268,7 @@ async function approvals(browser) {
 }
 
 // fiefs checks the owner's fiefs (D-239) with JavaScript off, narrow and wide, in both themes: the Accounts page links to them, a fief opens from the
-// list, a meter's parts stay inside it, no page scrolls sideways, and the pages only read. A viewer has neither the link nor the pages.
+// list, a meter's parts stay inside it, no page scrolls sideways, and the pages only read. So it goes for a reader, with the thesis grant and without; a viewer who may see no fief finds none, and no reader gets the pages that change or stop one.
 async function fiefs(browser) {
   for (const [width, scheme] of [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']]) {
     const label = `fiefs ${width} px ${scheme}`;
@@ -1301,8 +1307,34 @@ async function fiefs(browser) {
   await page.goto(base + '/test/sign-in-viewer', { waitUntil: 'networkidle' });
   await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
   check(await page.locator('a[href="/fiefs"]').count() === 0, "fiefs: a viewer's pages link to them");
-  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/kill']) {
-    check((await page.goto(base + target)).status() === 403, `fiefs: a viewer is not refused ${target}`);
+  check((await page.goto(base + '/fiefs')).status() === 200 && (await page.textContent('main')).includes('No fiefs yet.'), 'fiefs: a viewer who may see none is not told that there is none');
+  check((await page.goto(base + '/fiefs/fief-active')).status() === 404, 'fiefs: a viewer finds a fief they may not see');
+  await ctx.close();
+  for (const theses of [true, false]) {
+    for (const [width, scheme] of [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']]) await fiefReader(browser, width, scheme, theses);
+  }
+}
+
+// fiefReader checks the fiefs' pages as a reader has them (D-297), with JavaScript off: with the thesis grant or without, nothing to press, no way to a
+// page of the owner's, no word to the owner, and no sideways scroll.
+async function fiefReader(browser, width, scheme, theses) {
+  const kind = theses ? 'reader-theses' : 'reader';
+  const label = `fiefs ${kind} ${width} px ${scheme}`;
+  const ctx = await context(browser, { viewport: { width, height: 800 }, colorScheme: scheme, javaScriptEnabled: false }, false);
+  const page = await ctx.newPage();
+  await page.goto(base + '/test/sign-in-reader' + (theses ? '?theses' : ''), { waitUntil: 'networkidle' });
+  await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs'), page.click('nav[aria-label="Accounts views"] a[href="/fiefs"]')]);
+  for (const target of ['/fiefs', '/fiefs/fief-active', '/fiefs/fief-suspended', '/fiefs/fief-proposed', '/fiefs/fief-unreadable', '/fiefs/fief-revoked', '/fiefs/fief-manual']) {
+    await page.goto(base + target, { waitUntil: 'networkidle' });
+    const text = await page.textContent('main');
+    check(text.includes('Synthetic Fund keeps compounding') === (theses && ['/fiefs', '/fiefs/fief-active'].includes(target)), `${label}: ${target} has the thesis where it should not, or lacks it`);
+    check(!text.includes('Waits for you') && await page.locator('main form, main button, main a[href^="/inbox"], main a[href^="/fiefs/kill"], main a[href^="/fiefs/change"], main a[href^="/fiefs/end"], main a[href^="/fiefs/sell"]').count() === 0, `${label}: ${target} has something of the owner's`);
+    check(await sideways(page) <= 0, `${label}: ${target} scrolls sideways`);
+    await page.screenshot({ path: path.join(out, `nojs-${width}-${scheme}-${kind}-${target.split('/').pop()}.png`), fullPage: true });
+  }
+  for (const target of ['/fiefs/kill', '/fiefs/new', '/fiefs/change/fief-active', '/fiefs/end/fief-active', '/fiefs/sell']) {
+    check((await page.goto(base + target)).status() === 403, `${label}: a reader is not refused ${target}`);
   }
   await ctx.close();
 }
@@ -1317,7 +1349,7 @@ async function kills(browser) {
   const button = page.locator('[data-webauthn="kill"]');
   await page.goto(base + '/fiefs/fief-active', { waitUntil: 'networkidle' });
   await Promise.all([page.waitForURL('**/fiefs/kill?**'), page.click('text=Kill this agent')]);
-  check((await page.textContent('#kill-title')).includes('agent-forest') && (await page.textContent('main')).includes('Nothing is sold.'), 'kills: the page does not name the agent, or say that nothing is sold');
+  check((await page.textContent('#kill-title')).includes('agent-forest') && (await page.textContent('main')).includes('A kill sells nothing.'), 'kills: the page does not name the agent, or say that nothing is sold');
   check(await page.locator('[data-kill-stands]').count() === 0, 'kills: opening the page killed the agent');
   await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: false });
   await button.click();
@@ -1338,6 +1370,136 @@ async function kills(browser) {
   check((await page.textContent('.banner')).includes('agent-forest'), 'kills: the list of the fiefs does not say that a kill stands');
   check(await sideways(page) <= 0, 'kills: the list of the fiefs with a kill scrolls sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-fiefs-killed.png'), fullPage: true });
+  await ctx.close();
+}
+
+// fiefChanges checks what the owner changes (D-239, D-250) at 360 px: a new fief is typed and corrected without losing a field, and leads to the
+// request to approve; a mode the agent does less in holds at once, and the fief's page says what it ended; revoking takes one passkey prompt, a
+// cancelled one revokes nothing, and an answer that is lost is said to be.
+async function fiefChanges(browser) {
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
+  const page = await ctx.newPage();
+  const { cdp, authenticatorId } = await ownersAuthenticator(ctx, page);
+  const said = async () => (await page.textContent('main')).replace(/\s+/g, ' ');
+  await page.goto(base + '/fiefs', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/new'), page.click('text=Propose a fief')]);
+  await page.fill('#lease', '3 000');
+  await page.fill('#instruments', 'XS0000000009 SYNF\nSYNB');
+  await page.fill('#largest', '500');
+  await page.fill('#turnover', '20 000,00');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('text=Go on to your approval')]);
+  const wrong = page.locator('[data-form-errors] li');
+  check(await wrong.count() === 3, `fief changes: the page names ${await wrong.count()} wrong fields, want the lease, line 2 and the end`);
+  check(await page.inputValue('#largest') === '500' && await page.inputValue('#instruments') === 'XS0000000009 SYNF\nSYNB', 'fief changes: a field was lost with the ones that are wrong');
+  check(await sideways(page) <= 0, 'fief changes: the form with errors scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fief-propose-wrong.png'), fullPage: true });
+  await page.fill('#lease', '1 000');
+  await page.fill('#instruments', 'XS0000000009 SYNF');
+  await page.fill('#until', '2099-09-30');
+  await Promise.all([page.waitForURL('**/inbox/approvals/*'), page.click('text=Go on to your approval')]);
+
+  await page.goto(base + '/fiefs/change/fief-active', { waitUntil: 'networkidle' });
+  await page.check('input[name="mode"][value="draft-only"]');
+  await Promise.all([page.waitForURL('**/fiefs/fief-active?changed=mode*'), page.click('text=Change the mode')]);
+  check((await said()).includes('The mode is draft-only now. 1 order that waited for you has ended.'), 'fief changes: the page does not say what a lower mode did');
+  check((await said()).includes('nothing is placed'), 'fief changes: a draft-only fief is said to trade');
+  check(await sideways(page) <= 0, 'fief changes: the page of a changed fief scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fief-changed.png'), fullPage: true });
+
+  const button = page.locator('[data-webauthn="revoke"]');
+  await Promise.all([page.waitForURL('**/fiefs/end/fief-active'), page.click('text=End it')]);
+  await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: false });
+  await button.click();
+  await page.locator('[data-webauthn-error]').waitFor({ state: 'visible', timeout: 90_000 });
+  check(page.url().endsWith('/fiefs/end/fief-active'), `fief changes: a prompt that failed leads to ${page.url()}`);
+  await cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: true });
+  await page.route('**/sign/finish', (route) => route.abort());
+  await Promise.all([page.waitForURL('**/fiefs/fief-active?unsure'), button.click()]);
+  check(await page.locator('[data-fief-unsure]').isVisible() && !(await said()).includes('You revoked it'), 'fief changes: a signature nobody answered does not say that its outcome is unknown');
+  await page.unroute('**/sign/finish');
+  await page.goto(base + '/fiefs/end/fief-active', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/fief-active?changed=revoked'), button.click()]);
+  check((await said()).includes('You revoked it. Revoking sold nothing.') && await page.locator('[data-fief-unsure]').count() === 0, 'fief changes: the page of a revoked fief does not say that nothing was sold');
+  check(await sideways(page) <= 0, 'fief changes: the page of a revoked fief scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-fief-revoked-now.png'), fullPage: true });
+  await ctx.close();
+}
+
+// sales checks the owner's own sale (D-271), at 1280 px before it and then at 360 px: a suspended fief's page leads to the page that shows the units and
+// the lowest prices; a percentage that was typed since is refused before any prompt; a signature whose answer is lost says that nobody knows; one passkey
+// prompt orders the sale of the holding with a price, and the page shows the units on sale apart from those left; the same page signed again from an old
+// tab sells nothing and says so; a price for the last holding puts everything on sale, and no button is left. The fief's page then lists both sales. The
+// table of the holdings scrolls in itself, never the page.
+async function sales(browser) {
+  const shot = (p, name) => p.screenshot({ path: path.join(out, name), fullPage: true });
+  const wide = await context(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }, true);
+  const desk = await wide.newPage();
+  await desk.goto(base + '/fiefs/sell?fief=fief-suspended', { waitUntil: 'networkidle' });
+  check(await sideways(desk) <= 0, 'sales: the page scrolls sideways at 1280 px');
+  await shot(desk, 'desktop-dark-sell.png');
+  await wide.close();
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true, serviceWorkers: 'block' }, true);
+  // Without the service worker, whose requests no route of a page sees: the page opened second lets it take over.
+  const page = await ctx.newPage();
+  await ownersAuthenticator(ctx, page);
+  const old = await ctx.newPage();
+  await ownersAuthenticator(ctx, old);
+  const button = page.locator('[data-webauthn="sell"]');
+  await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/sell?**'), page.click('text=Sell what it holds')]);
+  check(await page.locator('[data-sale-holding]').count() === 2 && (await page.textContent('main')).includes('not the prices'), 'sales: the page does not show both holdings, or say what is signed');
+  check(await page.getByLabel('Your lowest price, in EUR, for', { exact: false }).count() === 1, 'sales: the field for a price does not name its instrument');
+  check(await sideways(page) <= 0, 'sales: the page scrolls sideways at 360 px');
+  await shot(page, 'phone360-light-sell.png');
+  await old.goto(page.url(), { waitUntil: 'networkidle' });
+  await page.fill('#sale-below', '5');
+  await button.click();
+  await page.locator('[data-webauthn-error]').waitFor({ state: 'visible', timeout: 90_000 });
+  check((await page.textContent('[data-webauthn-error]')).includes('Show the prices for it first'), 'sales: a percentage without its prices is not refused');
+  await Promise.all([page.waitForURL('**/fiefs/sell?**below=5**'), page.click('text=Show the prices for this')]);
+  await page.route('**/sign/finish', (route) => route.abort());
+  await Promise.all([page.waitForURL('**/fiefs/sell?**&unsure'), button.click()]);
+  check(await page.locator('[data-sale-unsure]').isVisible() && await page.locator('[data-sale-result]').count() === 0, 'sales: a signature nobody answered does not say that its outcome is unknown');
+  await page.unroute('**/sign/finish');
+  await Promise.all([page.waitForURL('**/fiefs/sell?**sold=**'), button.click()]);
+  check((await page.textContent('[data-sale-result]')).includes('1 sale is ordered.'), 'sales: the page does not say what came of the sale');
+  check((await page.textContent('[data-sale-on-sale]')).includes('51') && await page.locator('[data-sale-holding]').count() === 1, 'sales: units on sale are still offered, or not said to be on sale');
+  check(await sideways(page) <= 0, 'sales: the page of a sale that was ordered scrolls sideways at 360 px');
+  await shot(page, 'phone360-light-sold-some-left.png');
+  await Promise.all([old.waitForURL('**/fiefs/sell?**sold=**'), old.locator('[data-webauthn="sell"]').click()]);
+  check((await old.textContent('[data-sale-result]')).includes('Nothing was sold. The fief or the price of a holding is no longer as this page showed.'), 'sales: the old page signed again does not say that nothing was sold');
+  await shot(old, 'phone360-light-sell-changed.png');
+  await page.fill('[data-sale-price]', '9,40');
+  const before = page.url();
+  await Promise.all([page.waitForURL((url) => url.href !== before), button.click()]);
+  check(await page.locator('[data-sale-nothing]').isVisible() && await button.count() === 0, 'sales: with everything on sale the page still offers a sale');
+  await shot(page, 'phone360-light-sold-all.png');
+  await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
+  check(await page.getByRole('button', { name: 'Cancel this sale' }).count() === 2, 'sales: the page of the fief does not list both sales');
+  await shot(page, 'phone360-light-fief-own-sales.png');
+  // What can't be sold here offers no sale: on an account that lost its connection, and more than one sale takes.
+  await page.goto(base + '/test/sale?is=lost', { waitUntil: 'networkidle' });
+  check(await page.locator('[data-sale-no-connection]').isVisible() && await button.count() === 0, 'sales: an account without a connection is offered a sale');
+  await shot(page, 'phone360-light-sell-no-connection.png');
+  await page.goto(base + '/test/sale?is=many', { waitUntil: 'networkidle' });
+  check((await page.textContent('[data-sale-too-many]')).includes('There are 202 holdings to sell here, and one sale takes at most 200.') && await button.count() === 0, 'sales: more holdings than one sale takes are offered');
+  await page.locator('[data-sale-too-many]').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(out, 'phone360-light-sell-too-many.png') });
+  // What nobody can tell the close of stays open, which the page says before and after.
+  await page.goto(base + '/test/sale?is=open', { waitUntil: 'networkidle' });
+  check(await page.locator('[data-sale-open-ended]').isVisible(), 'sales: the page does not say that a sale stays open');
+  check(await sideways(page) <= 0, 'sales: the page of a sale that stays open scrolls sideways at 360 px');
+  await shot(page, 'phone360-light-sell-open-ended.png');
+  await page.fill('[data-sale-price]', '9,40');
+  await Promise.all([page.waitForURL('**/fiefs/sell?**sold=**'), button.click()]);
+  check((await page.textContent('[data-sale-result]')).includes('1 of them stays open until you cancel it'), 'sales: the result does not say that a sale stays open');
+  await shot(page, 'phone360-light-sold-open-ended.png');
+  await page.goto(base + '/test/sale?is=by-hand', { waitUntil: 'networkidle' });
+  await page.goto(base + '/fiefs/fief-suspended', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/fiefs/sell/cancel'), page.getByRole('button', { name: 'Cancel this sale' }).first().click()]);
+  check((await page.textContent('main')).includes('so cancel it there'), 'sales: a cancel of an order placed by hand does not say who cancels it');
+  await shot(page, 'phone360-light-sale-not-cancelled.png');
+  await page.goto(base + '/test/sale', { waitUntil: 'networkidle' });
   await ctx.close();
 }
 
@@ -1587,7 +1749,9 @@ try {
   await addPasskey(browser);
   await approvals(browser);
   await fiefs(browser);
+  await sales(browser);
   await kills(browser);
+  await fiefChanges(browser);
   await returnAfterLogin(browser);
   await people(browser);
   await auditLog(browser);

@@ -2134,6 +2134,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-218726665e6e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-withfiefchanges
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:06:53.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46375d65d81c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-withfiefchanges
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:06:53.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ff65e4b19d5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:05:36.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1d6718f206c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:05:36.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16b6e83f2659
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:06:59.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1700ca0fb503
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:06:59.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b84795a058f4
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testasuspendedfiefisapprovedagain
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:06:35.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2625bd4e5266
   - type: implements
     from: SYM-m1-execution-order-fill-cost
     to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone
@@ -2141,3 +2190,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1f060b8f5ee
+  - type: implements
+    from: SYM-ownsale-identity-sale-saleorder-challenge
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:52:50.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c1efaccf229
+  - type: covered_by
+    from: SYM-ownsale-identity-sale-saleorder-challenge
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:52:51.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35503f4790de
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-answers
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:19:46.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dfec1bbbee3
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-cellpatterns
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T14:36:04.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2258296dd0a
+  - type: implements
+    from: SYM-m1-ingest-lotrows-cellpatterns
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T14:36:04.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39bc1c33c090
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-budgetledger-saleserved
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-31T13:46:11.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0369f1fc99e
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-budgetledger-saleserved
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T13:46:11.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66fb1c03e6f9
+  - type: implements
+    from: SYM-approval-fiefs-app-lapsing-fiefs-stilllasts
+    to: REQ-decision-d239-15-approved-lasts-seven-days
+    created_at: 2026-12-31T18:46:09.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04ebe01c0028
+  - type: implements
+    from: SYM-ownsale-identity-sale-saleorder-challenge
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:13.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-472303f7faee
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-readers-views-given
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:32:30.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6de9b0b5c04f
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-readers-views-given
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:32:30.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a92b78e2cc07
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-sketchedyear-takeswithin
+    to: TEST-demo-agent-goes-on
+    created_at: 2026-12-31T23:03:56.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e70cd81ed4f

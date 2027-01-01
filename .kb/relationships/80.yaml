@@ -1665,3 +1665,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-260e86113835
+  - type: specified_by
+    from: REQ-fiefs-proposed-with-request
+    to: SCEN-fiefs-proposed-with-request
+    created_at: 2026-12-30T10:55:16.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ef0e192179c
+  - type: constrains
+    from: REQ-fiefs-proposed-with-request
+    to: FACT-SUBJECT-FIEFS-PROPOSAL
+    created_at: 2026-12-30T10:55:16.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1dab34d0dbb
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testalimitthefiefispastsuspendsit
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:04:08.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16fa2730e08b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:00.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-952fa15c7f5e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:01.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abb2532afe61
+  - type: implements
+    from: SYM-regroup-execution-handlost-sumof
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:58.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8111c6eb8192
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-sumof
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-30T17:22:58.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f05acc497787
+  - type: covered_by
+    from: SYM-regroup-execution-handlost-sumof
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:22:58.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75f39cb72ea2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-string
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:02:35.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3da14854caab
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-string
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:02:36.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b39766e9c7f8

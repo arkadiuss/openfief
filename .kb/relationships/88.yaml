@@ -1763,3 +1763,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a5201839edd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:15:05.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-326bdda97eba
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:15:05.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff5d1315f36f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-server-showchange
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:19.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-812733851011
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-server-showchange
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:19.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7178f51cacd7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:15:24.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c83c681b7a35
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:15:24.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c0e126e14a
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-salerefusals
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:01:53.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-379ad0a47ab5
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-salerefusals
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:01:53.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2ef7d378166
+  - type: implements
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-30T15:05:30.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c2f58109431
+  - type: implements
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T15:05:31.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd10f915b087
+  - type: covered_by
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-30T15:05:31.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c1626e1d360
+  - type: covered_by
+    from: SYM-ownsale-fiefs-pricing-quote-prices
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T15:05:31.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98e5e96ce6d2
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-ended
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:42:21.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7002e092ecd7
+  - type: implements
+    from: SYM-m1-ingest-lotrows-ended
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:42:21.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1244814e2146
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-fixes
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:48:39.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf5735562642
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-fixes
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:48:39.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-770704132938
+  - type: validates
+    from: TEST-core-gateway-finished-kill
+    to: REQ-decision-d239-17-suspension-and-revocation-cancel-working-orders
+    created_at: 2026-12-31T18:48:31.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1acc47f930c0
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    created_at: 2026-12-31T19:07:19.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3524b1cc53b7
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-decision-d306-2-expiry-releases-or-cancels
+    created_at: 2026-12-31T19:18:39.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedc491b2ca3
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-decision-d306-5-owners-sale-ends-with-its-session
+    created_at: 2026-12-31T19:20:00.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-622c61b43aac

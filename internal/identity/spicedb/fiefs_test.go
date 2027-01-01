@@ -142,7 +142,7 @@ func TestFiefsAreProjected(t *testing.T) {
 }
 
 // TestThesisGrantsAreProjected checks the relationships of the thesis grants: of
-// their own relations, with the demo's sessions' one only when it is given, and that
+// their own relations, a demo's sessions' as all of them, and that
 // neither they nor their reconcile touch an account's grant.
 func TestThesisGrantsAreProjected(t *testing.T) {
 	t.Parallel()
@@ -154,6 +154,7 @@ func TestThesisGrantsAreProjected(t *testing.T) {
 		{Holder: ui, Target: identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "a"}},
 		{Holder: ui, Target: identity.GrantTarget{Kind: identity.GrantTargetSleeve, ID: "s"}},
 		{Holder: ui, Target: identity.Household()},
+		{Holder: identity.DemoSessions(), Target: identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "a"}},
 	}
 	load := func(err error) func(context.Context) ([]identity.Grant, error) {
 		return func(context.Context) ([]identity.Grant, error) { return grants, err }
@@ -164,23 +165,23 @@ func TestThesisGrantsAreProjected(t *testing.T) {
 			t.Errorf("%s (-want +got):\n%s", step, diff)
 		}
 	}
-	if err := s.ReconcileThesisGrants(t.Context(), true, load(errSpiceDB)); !errors.Is(err, errSpiceDB) {
+	if err := s.ReconcileThesisGrants(t.Context(), load(errSpiceDB)); !errors.Is(err, errSpiceDB) {
 		t.Errorf("ReconcileThesisGrants = %v, want the load's error", err)
 	}
-	if err := s.ReconcileThesisGrants(t.Context(), true, load(nil)); err != nil {
+	if err := s.ReconcileThesisGrants(t.Context(), load(nil)); err != nil {
 		t.Fatal(err)
 	}
-	held("reconciled", "account:a#thesis_viewer@view_plugin:ui", "account:a#viewer@view_plugin:ui",
-		"household:home#thesis_reader@demo_session:*", "household:home#thesis_reader@view_plugin:ui", "sleeve:s#thesis_viewer@view_plugin:ui")
+	held("reconciled", "account:a#thesis_viewer@demo_session:*", "account:a#thesis_viewer@view_plugin:ui", "account:a#viewer@view_plugin:ui",
+		"household:home#thesis_reader@view_plugin:ui", "sleeve:s#thesis_viewer@view_plugin:ui")
 	if err := s.Theses().UnprojectGrants(t.Context(), grants); err != nil {
 		t.Fatal(err)
 	}
-	held("ended", "account:a#viewer@view_plugin:ui", "household:home#thesis_reader@demo_session:*")
+	held("ended", "account:a#viewer@view_plugin:ui")
 	if err := s.Theses().ProjectGrants(t.Context(), grants[:1]); err != nil {
 		t.Fatal(err)
 	}
 	grants = nil
-	if err := s.ReconcileThesisGrants(t.Context(), false, load(nil)); err != nil {
+	if err := s.ReconcileThesisGrants(t.Context(), load(nil)); err != nil {
 		t.Fatal(err)
 	}
 	held("nothing given", "account:a#viewer@view_plugin:ui")

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-first-run-wizard-outside-demo",
+  "sourceFile": "internal/views/ui/setup.go",
+  "symbol": "server.renderSetup",
+  "verdict": "keeps",
+  "note": "Read the diff. The last step reads the accounts and how their data arrives; the steps that create sleeves and accounts and choose an installed connector are unchanged.",
+  "statementHash": "sha256:f40aa2edec6f0ec3650e035fae76e272edd00f6a07d07372442fe4f53c762da1",
+  "codeHash": "sha256:2438d2a9649f90895eaf82b9fcd94eebb1239a638cb58bd3b70606326f16244f",
+  "startLine": 73,
+  "endLine": 102,
+  "recordedAt": "2026-12-31T17:48:00.707Z"
+}

@@ -1980,3 +1980,136 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d96e68bedaeb
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-owners
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:16:08.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af9d670c52e
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-owners
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:16:08.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-496deceee0c5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:43:32.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d271185e243
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:43:32.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e399287c90b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform-withsettingsof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:16:03.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c73e3ddaceab
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform-withsettingsof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:16:03.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-027dfe01fb42
+  - type: executable_for
+    from: SYM-ownsale-views-connectapi-sales-test-salecalls
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:43:47.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42522c875eac
+  - type: constrains
+    from: REQ-execution-hand-regrouped
+    to: FACT-SUBJECT-EXECUTION-HAND-REGROUPED
+    created_at: 2026-12-30T17:16:30.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-365ee567728e
+  - type: specified_by
+    from: REQ-execution-hand-regrouped
+    to: SCEN-execution-hand-regrouped
+    created_at: 2026-12-30T17:16:30.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb936af64bf
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondlots-test-checkbondlotlist
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T11:27:48.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5469c3c4c845
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-changedbonds
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:44:53.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d78574109cd
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline-isskipped
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:51:53.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-720aace7aa74
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline-isskipped
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:51:53.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-899496119d8a
+  - type: specified_by
+    from: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    to: SCEN-plugins-cli-permission-summary
+    created_at: 2026-12-31T18:39:37.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fca8fb0cf0cd
+  - type: specified_by
+    from: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    to: SCEN-ingest-delivery-declared-institution
+    created_at: 2026-12-31T18:39:37.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b44929bdbe8f
+  - type: specified_by
+    from: REQ-decision-d123-2-install-says-it-learns-what-fiefs-trade
+    to: SCEN-plugins-secrets-never-platform
+    created_at: 2026-12-31T18:39:37.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f34dc9c1422
+  - type: specified_by
+    from: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    to: SCEN-execution-approval-rechecks-rules
+    created_at: 2026-12-31T18:54:09.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6382a63e9d7
+  - type: specified_by
+    from: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    to: SCEN-execution-corrections-stored
+    created_at: 2026-12-31T18:54:09.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7e264683888
+  - type: specified_by
+    from: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    to: SCEN-execution-decision-quote-stored
+    created_at: 2026-12-31T18:54:10.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-752a8fc6d969

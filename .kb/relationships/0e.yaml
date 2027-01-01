@@ -1840,3 +1840,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d9d4c75a40d
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:29:39.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4a86f7d53cf
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:29:39.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-717b11b48d61
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getquantity
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:41:41.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a71d2524ba75
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-getquantity
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:41:41.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0968aefea422
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testwhyasaleisnotcancelled
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T10:55:49.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddf6c711585d
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-rowsplitter
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:41:27.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5487076cd015
+  - type: implements
+    from: SYM-m1-ingest-lotrows-rowsplitter
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:41:27.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56478b7e7ea1
+  - type: validates
+    from: TEST-core-fief-voiding
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:43:59.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-788754374d37

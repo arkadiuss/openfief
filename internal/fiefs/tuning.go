@@ -35,6 +35,12 @@ func (s *Settings) Loosens(next *Settings) bool {
 	return compounds && next.Ceiling.Amount().Cmp(s.Ceiling.Amount()) > 0
 }
 
+// Same reports whether s and o set the same. A ceiling counts only while gains compound.
+func (s *Settings) Same(o *Settings) bool {
+	compounds := s.Gains == GainsCompound
+	return compounds == (o.Gains == GainsCompound) && s.DrawdownLimit.Equal(o.DrawdownLimit) && (!compounds || s.Ceiling.Equal(o.Ceiling))
+}
+
 // check checks the settings against the lease l: a known gains setting, a
 // ceiling only for compounding gains, in the lease's currency and at least the
 // lease, and a drawdown limit above 0 and up to 100%.

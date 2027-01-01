@@ -1686,3 +1686,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d70f6bef990
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getaccountid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:53:09.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6597a664984
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-getaccountid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:53:09.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ecf4f4a2a06
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-matures
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T13:55:17.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b89a2939acb
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-matures
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T13:55:17.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98ccbbc24160
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-spacedcut
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:59:44.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f194351464d
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-spacedcut
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:59:44.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68cd8297ccb
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoyear-test-newsketchedyearon
+    to: TEST-demo-agent-goes-on
+    created_at: 2026-12-31T23:03:38.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9e28f998b86

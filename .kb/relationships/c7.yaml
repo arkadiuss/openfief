@@ -1553,3 +1553,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96353853c4db
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefproposing-test-fiefapprovalworld-wantowners
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:12:58.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59a94eed03fc
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-closefief
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:33:10.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a0eeb23c0c0
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-closefief
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:33:10.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a916d224b6f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:16:27.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f363c7664ee1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:16:27.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2f155ce7ff4
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-columnstarts
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:42:10.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dda736200e37
+  - type: implements
+    from: SYM-m1-ingest-lotrows-columnstarts
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:42:10.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42a1da5a87a5
+  - type: executable_for
+    from: SYM-m1-cmd-core-playedyear-test-narrowedbytheowner
+    to: TEST-demo-history-played
+    created_at: 2026-12-31T12:23:36.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5bc0748816e
+  - type: executable_for
+    from: SYM-m1-views-ui-firststeps-test-testfirststepofasyncedaccount
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:40:58.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2e13d403b4
+  - type: specified_by
+    from: REQ-decision-d253-3-agent-may-read-every-limit
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T19:01:51.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54408e8af0cf
+  - type: specified_by
+    from: REQ-decision-d253-3-agent-may-read-every-limit
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T19:01:52.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6749d6ef10ef
+  - type: specified_by
+    from: REQ-decision-d253-3-agent-may-read-every-limit
+    to: SCEN-orchestration-agent-tools-intents
+    created_at: 2026-12-31T19:01:52.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccedc6354090
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house-firstapproval
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:50:19.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf3e7ceb5217
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testagrantendswiththenextcall
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:12.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b434302c88ea

@@ -84,7 +84,7 @@ func newTokens(pool *pgxpool.Pool, authz *authzConfig, wait time.Duration, now f
 	if closer == nil {
 		closer = nothingToClose{}
 	}
-	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, householdOnly{}, az, now))
+	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, demoMarker{pool: pool}, householdOnly{}, az, now))
 	return tokenAdmin{
 		store: store, tokens: tokens, grants: grants,
 		ping: az.ping, wait: wait, pollEvery: spicedbPollEvery,
@@ -250,7 +250,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	deps := &connectorDeps{
 		pool: pool, outbox: changes, ledger: l, sleeves: acc.sleeves, recorder: recorder, crossChecks: checks, now: now, log: log,
 		today:   valuationpg.TodayIn(cfg.EndOfDay.Location, now),
-		entries: entries, syncs: &syncTrigger{}, bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: newPricedForFiefs(pool, now, log), model: models, wrappers: vstore,
+		entries: entries, syncs: &syncTrigger{}, bonds: vstore, terms: vstore, closes: pricedCloses{prices: vstore}, fiefs: newPricedForFiefs(pool, now, log), model: models, wrappers: vstore,
 		rankings:  newRankings(pool, l, vstore, valuationOwners(auth, cfg.Auth.Origins)),
 		attention: attn.items, names: names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(pool)), names, l),
 		providers: agents.providers,
@@ -263,7 +263,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, &acc, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return withKills(&core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps, agentTrading), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, pool, cfg, auth, askCallers, now, log)
+	return withFiefsOwner(&core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps, agentTrading, acc.fiefs.installs()), auth, cfg.Auth.Origins, authz, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn.waitingWhile(untilComplete(demoHistory(pool, &cfg.Auth))), authz: acc.closer, access: acc, trading: agentTrading}, pool, cfg, auth, askCallers, now, log)
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the
@@ -337,20 +337,21 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if installed != nil {
 		dir.plugins = installed
 	}
-	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, dir, az, now)
+	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, demoMarker{pool: pool}, dir, az, now)
 	grants.WithTheses(theses)
 	placements := portfoliopg.New(joined(pool))
 	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}), portfolioapp.WithPlacementObserver(grantCleanup{theses}))
 	sleeves := portfolioapp.NewRegistry(placements, l, opts...)
 	dir.sleeves = sleeves
+	fiefsAccess := newFiefAccess(pool, installed, log)
 	if az.syncer == nil {
 		// Under the policy a viewer views what their grants cover (D-65, D-209); SpiceDB decides that when it answers.
-		az.authorizer = identityapp.NewGrantPolicy(store, targetCover{accounts: l, sleeves: sleeves})
+		az.authorizer = identityapp.NewGrantPolicy(store, targetCover{accounts: l, sleeves: sleeves}).WithFiefs(fiefsAccess, heldTheses{store})
 	}
 	if defErr := ensureDefaults(ctx, sleeves, cfg); defErr != nil {
 		return access{}, defErr
 	}
-	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses, fiefs: newFiefAccess(pool, installed, log), swept: new(grantsSwept)}
+	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses, fiefs: fiefsAccess, swept: new(grantsSwept)}
 	acc.follow(ctx, desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions), cfg.Auth.DemoSessions, log)
 	if err := errors.Join(endOnUninstall(ctx, installed, log, grants, theses), acc.followFiefs(ctx, installed)); err != nil {
 		return access{}, err

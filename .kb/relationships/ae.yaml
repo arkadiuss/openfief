@@ -1924,6 +1924,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cbc25b1b84e
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-close
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:23:53.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f4d9f3a5ce7
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-rulesof
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:36:48.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45ed1ade2ff9
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-rulesof
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:36:48.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad98521c7dc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:14:13.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4bf640d7f56
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefmoderesponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:14:13.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d4ab3b40dc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:23:46.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a03ae4ade2a0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:23:46.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66cd9478baf4
+  - type: specified_by
+    from: REQ-ui-owner-changes-fiefs
+    to: SCEN-ui-owner-changes-fiefs
+    created_at: 2026-12-30T13:58:56.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee890a062754
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-changefiefrules
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:42:54.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef3ed17940d1
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-againdata-putsback
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:28:15.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d94bde1fd1c
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-againdata-putsback
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:28:15.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-282b186f5770
   - type: implements
     from: SYM-feerule-execution-app-orders-nofees-setbyowner
     to: REQ-fiefs-fee-past-owners-rule
@@ -1952,3 +2029,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff5aff09802b
+  - type: implements
+    from: SYM-ownsale-identity-sale-saleorderholding
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:51:51.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66a9a515b688
+  - type: covered_by
+    from: SYM-ownsale-identity-sale-saleorderholding
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:51:51.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7dbdd9fe52d
+  - type: implements
+    from: SYM-regroup-execution-app-handbook-handbook-about
+    to: REQ-execution-hand-regrouped
+    created_at: 2026-12-30T17:24:06.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-924ceb602de0
+  - type: covered_by
+    from: SYM-regroup-execution-app-handbook-handbook-about
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:24:06.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e2b1fe58c2e
+  - type: covered_by
+    from: SYM-regroup-execution-app-handbook-handbook-about
+    to: TEST-core-hand-parts
+    created_at: 2026-12-30T17:24:06.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e3daa9d2737
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:38:36.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06fdc3da02ea
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-dropall
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:38:37.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47717fc0febd
+  - type: constrains
+    from: REQ-ui-owner-changes-fiefs
+    to: FACT-SUBJECT-UI-PROPOSE-ALTER-END-FORMS
+    created_at: 2026-12-31T11:34:05.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b58d05f7b09
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-server-lots
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:47:35.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c538958a5b3
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-server-lots
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:47:35.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dce6b443f424
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountsaysitsfirststep
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:57:30.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe620298020
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-donewhole
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:10:54.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e34e478e8e1
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-donewhole
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:10:54.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f00591a957b
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-defaultschedule
+    to: REQ-decision-d260-1-default-wake-schedule
+    created_at: 2026-12-31T19:02:46.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68f4a2f5b66a
+  - type: specified_by
+    from: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    to: SCEN-identity-kill-signature
+    created_at: 2026-12-31T19:08:35.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a48838df3786
+  - type: specified_by
+    from: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    to: SCEN-execution-kill-trading-off
+    created_at: 2026-12-31T19:08:35.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d145bf1a06cb
+  - type: specified_by
+    from: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    to: SCEN-fiefs-kill-signed
+    created_at: 2026-12-31T19:08:36.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7a3f749cb23

@@ -1721,3 +1721,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1a93b117e21
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-took
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:24:06.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da70f376d6e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesrequest-getservedonly
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:41:28.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66cc8a438fe1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesrequest-getservedonly
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:41:28.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3be4cf543a4e
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testonlytheownerreachesthepagesthatchangeafief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:07:48.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68985e749884
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-proposalof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:26:50.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7840b19c922
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-proposalof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:26:50.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7ebea8f5bbd
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-salesharness
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:45:34.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-713f630d1837
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-house
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:43.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739505ea9062

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-first-run-wizard-outside-demo",
+  "sourceFile": "internal/views/ui/setup.go",
+  "symbol": "setupData",
+  "verdict": "keeps",
+  "note": "Read the diff. The last step also holds the accounts with what brings each its data; the steps of sleeves and accounts are unchanged.",
+  "statementHash": "sha256:f40aa2edec6f0ec3650e035fae76e272edd00f6a07d07372442fe4f53c762da1",
+  "codeHash": "sha256:4ddce9c89d13972d1015bf05b165083bc44b399380e16d19661eb15cd03f25e4",
+  "startLine": 22,
+  "endLine": 29,
+  "recordedAt": "2026-12-31T17:47:55.978Z"
+}

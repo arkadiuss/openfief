@@ -30,21 +30,19 @@ func (s *fiefService) GetFiefWaiting(ctx context.Context, req *connect.Request[v
 		out.MissingTransactions = append(out.MissingTransactions, &viewsv1.FiefMissingTransaction{OrderId: m.Order, PlacedOn: m.Placed.String(), QuantityLeft: m.Left.String()})
 	}
 	for i := range got.Changed {
-		c := &got.Changed[i]
-		pb := &viewsv1.FiefChangedTransaction{Id: c.ID, OrderId: c.Order, Booked: pbFiefTrade(&c.Booked)}
-		for k := range c.Now {
-			pb.Imported = append(pb.Imported, pbFiefTrade(&c.Now[k]))
-		}
-		out.ChangedTransactions = append(out.ChangedTransactions, pb)
+		out.ChangedTransactions = append(out.ChangedTransactions, pbChangedTransaction(&got.Changed[i]))
 	}
-	for i := range got.Unaccounted {
-		out.UnaccountedOrders = append(out.UnaccountedOrders, pbFiefOrder(&got.Unaccounted[i]))
-	}
-	for i := range got.Unwatched {
-		out.UnwatchedOrders = append(out.UnwatchedOrders, pbFiefOrder(&got.Unwatched[i]))
-	}
+	out.UnaccountedOrders, out.UnwatchedOrders, out.OwnSales = pbFiefOrders(got.Unaccounted), pbFiefOrders(got.Unwatched), pbFiefOrders(got.OwnSales)
 	out.InboxItems = pbInboxItems(got.Inbox)
 	return connect.NewResponse(out), nil
+}
+
+func pbChangedTransaction(c *views.FiefChangedTransaction) *viewsv1.FiefChangedTransaction {
+	out := &viewsv1.FiefChangedTransaction{Id: c.ID, OrderId: c.Order, Booked: pbFiefTrade(&c.Booked)}
+	for i := range c.Now {
+		out.Imported = append(out.Imported, pbFiefTrade(&c.Now[i]))
+	}
+	return out
 }
 
 func pbKeptFill(k *views.FiefKeptFill) *viewsv1.FiefKeptFill {

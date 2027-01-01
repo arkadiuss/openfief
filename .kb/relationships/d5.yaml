@@ -594,13 +594,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e7c70065ecaf
-  - type: implements
-    from: SYM-ui-month-change
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:20.545Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f1967711d8b4
   - type: covered_by
     from: SYM-ui-month-change
     to: TEST-ui-home-unit
@@ -1497,3 +1490,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3286bfcf21cc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-getid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:44:46.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-850a12dd5bef
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicethesis-getid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:44:46.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5ebd07b793c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:33:24.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85fcd76d03b4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:33:24.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-191b8524607c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getmaxorders
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:37:36.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6f48893454a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getmaxorders
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:37:36.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad27cd671d34
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:35:30.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c63f441b1466
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:35:30.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39816577bcae
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-syntheticlot
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:03:39.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0ee94fb842e
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-bondsfor
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:38:02.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e033a0342943
+  - type: implements
+    from: SYM-m1-ingest-lotlines-bondsfor
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:38:02.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e77ec47f1222
+  - type: implements
+    from: SYM-ui-month-change
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:29:25.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1396c2083acc
+  - type: implements
+    from: SYM-m1-cmd-core-fiefapprovals-voidingof
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:45:20.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0d114c723f6
+  - type: specified_by
+    from: REQ-decision-d302-3-the-other-rules-apply-to-a-sale-too
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T19:15:53.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85ee02ad69f7
+  - type: implements
+    from: SYM-fiefread-views-app-fiefview-readers-views-seen
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:31:39.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b89c55f48db0
+  - type: covered_by
+    from: SYM-fiefread-views-app-fiefview-readers-views-seen
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:31:39.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dddc61946d76

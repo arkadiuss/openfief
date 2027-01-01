@@ -1469,3 +1469,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8a5a48c3c89
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-number
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:39:41.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-815662151dde
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefusalreason-number
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:39:41.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e218393229e1
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testthechangepageshowswhatholds
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:06:16.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3c6b6f2e774
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-readlines
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T11:31:39.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6fd59a51a5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-protoreflect
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:55:56.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c0b34f85aa2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-protoreflect
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:55:56.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253299f367b1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-descriptor
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:56:06.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9b40f9ee622
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-descriptor
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:56:07.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc599e24d804
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-couponrace-test-withbondlots
+    to: TEST-core-bond-lot-sync-race
+    created_at: 2026-12-31T18:03:48.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3021f0e9f732
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-couponrace-test-withbondlots
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T18:03:48.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1bc4cf6602e
+  - type: validates
+    from: TEST-identity-kill-evidence
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:08:39.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cb661952c95
+  - type: implements
+    from: SYM-gateway-execution-simulatedvenue-simulatedclose
+    to: REQ-decision-d306-1-intent-without-an-expiry-ends-with-its-session
+    created_at: 2026-12-31T19:18:21.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a894f8005df8

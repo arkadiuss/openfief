@@ -1,6 +1,6 @@
 # OpenFief: agent guide
 
-Self-hosted portfolio tracker and orchestrator for AI investment agents (docs/OVERVIEW.md). Status: pre-1.0 alpha. M0 (tracker plus Polish imports) is built: the core, the plugin operator, the built-in UI and the first-party connectors; alphas are released. M1 (the control plane for agents) is being built: its code is on main, switched off, and nothing trades yet. Later milestones are design only (docs/DESIGN.md).
+Self-hosted portfolio tracker and orchestrator for AI investment agents (docs/OVERVIEW.md). Status: pre-1.0 alpha. M0 (tracker plus Polish imports) is built: the core, the plugin operator, the built-in UI and the first-party connectors; alphas are released. M1 (the control plane for agents) is being built: agents trade inside an approved fief with a simulated broker, on a demo only. They are off by default, there is no real broker yet, and an ordinary install wakes none. Later milestones are design only (docs/DESIGN.md).
 
 ## Authority, highest first
 

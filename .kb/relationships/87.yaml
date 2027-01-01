@@ -769,13 +769,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8bad82ecd012
-  - type: implements
-    from: SYM-ui-status-line-sentence
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:51.697Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1cd9d7004024
   - type: covered_by
     from: SYM-ui-status-line-sentence
     to: TEST-ui-home-unit
@@ -1770,3 +1763,164 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cd6a2f05358
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:09.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f398f225960
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:09.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40af054f50b0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:29:20.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346ede803805
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:29:20.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a07b1f6b43be
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefstale-test-testthefeesofsellingareputbackopenly
+    to: TEST-ui-fief-stale
+    created_at: 2026-12-30T16:31:43.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d70a490a62c5
+  - type: verified_by
+    from: SCEN-ui-owner-sells
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:33:08.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9013993dea14
+  - type: verified_by
+    from: SCEN-ui-owner-sells
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:33:08.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-186f0888f75f
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-getsessiontoken
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:46:27.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48e145ce7149
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-getsessiontoken
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:46:27.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9724e077f8fc
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testchangedlotsareconfirmed
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:51.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd3ac7bfcfdd
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotline-cost
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:51:23.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b129f04fcf
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotline-cost
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:51:23.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d55e3dd1016
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-server-addmanybondlots
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:52:08.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61057fa40328
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-server-addmanybondlots
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:52:08.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b75e7d005220
+  - type: implements
+    from: SYM-ui-status-line-sentence
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:32:30.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83e7ffe9d47a
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-couponrace-test-changesintx-audited
+    to: TEST-core-bond-lot-sync-race
+    created_at: 2026-12-31T18:04:01.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53fbeafee095
+  - type: executable_for
+    from: SYM-lotfix-cmd-core-couponrace-test-changesintx-audited
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T18:04:01.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fdaeb920025
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-measuring
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:10:21.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d46d6b7a81c9
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-measuring
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:10:21.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a90c37c9990
+  - type: specified_by
+    from: REQ-decision-d275-5-kill-ends-unsigned-requests
+    to: SCEN-fiefs-kill-ends-requests
+    created_at: 2026-12-31T19:11:59.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baa761e8ea31
+  - type: specified_by
+    from: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    to: SCEN-fiefs-agent-upgrade-unseen
+    created_at: 2026-12-31T19:20:59.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-820c06878b61
+  - type: specified_by
+    from: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    to: SCEN-fiefs-agent-runs-nothing
+    created_at: 2026-12-31T19:20:59.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04400805158
+  - type: specified_by
+    from: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    to: SCEN-fiefs-agent-upgrade-old-sight
+    created_at: 2026-12-31T19:20:59.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ec613f20de3

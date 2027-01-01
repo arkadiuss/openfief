@@ -1,9 +1,13 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -24,6 +28,7 @@ const yearSeed = 20261028
 
 // yearOrder is an order of the sketched year.
 type yearOrder struct {
+	id    string
 	in    ledger.Instrument
 	buy   bool
 	units kernel.Decimal
@@ -52,7 +57,9 @@ type sketchedYear struct {
 	open  []yearOrder
 	// sent are the IDs of the intents taken so far: the core takes each once.
 	sent map[string]bool
-	auto bool
+	// sentOn are the trading days on which the agent sent an intent.
+	sentOn []int
+	auto   bool
 
 	acts []demo.HistoryAct
 	// on are the trading days of the acts.
@@ -61,15 +68,26 @@ type sketchedYear struct {
 	ends    map[int]fiefs.Valuation
 	fills   int
 	refused *script.Plan
+	// ref is the reference of the order of an intent the agent sends as id, nil for a year that no core has played.
+	// The core books what it hears of at once in the order of the references, which come from the fief's random ID, and
+	// what it sweeps depends on that order.
+	ref func(id string) string
 }
 
 // newSketchedYear returns the year of the dataset made on today.
 func newSketchedYear(t *testing.T, today kernel.Date) *sketchedYear {
 	t.Helper()
+	return newSketchedYearOn(t, today, today)
+}
+
+// newSketchedYearOn returns the year of the dataset made on today and the days after it to last, on
+// which the owner does nothing and the agent goes on.
+func newSketchedYearOn(t *testing.T, today, last kernel.Date) *sketchedYear {
+	t.Helper()
 	terms, err := demo.HistoryTerms(today)
 	noErr(t, "the terms", err)
 	goLive := demo.GoLive(today)
-	prices, err := demo.Prices(yearSeed, goLive.AddDays(-7), today)
+	prices, err := demo.Prices(yearSeed, goLive.AddDays(-7), last)
 	noErr(t, "the prices", err)
 	y := &sketchedYear{t: t, terms: terms, closes: map[ledger.Instrument]map[kernel.Date]kernel.Decimal{}, units: map[ledger.Instrument]kernel.Decimal{}, costs: map[ledger.Instrument]kernel.Decimal{}, ends: map[int]fiefs.Valuation{}, sent: map[string]bool{}}
 	for _, in := range terms.Rules.Spec().Instruments {
@@ -81,7 +99,7 @@ func newSketchedYear(t *testing.T, today kernel.Date) *sketchedYear {
 		}
 		y.closes[in] = of
 	}
-	for d := goLive; !d.After(today); d = d.AddDays(1) {
+	for d := goLive; !d.After(last); d = d.AddDays(1) {
 		if execution.SimulatedTradingDay(d) {
 			y.days = append(y.days, d)
 		}
@@ -93,6 +111,7 @@ func newSketchedYear(t *testing.T, today kernel.Date) *sketchedYear {
 // sends for the next day.
 func (y *sketchedYear) play() error {
 	for n, day := range y.days {
+		approves := !y.auto && len(y.open) > 0 // before the day's step, which may end that
 		step, next, err := y.progress.Next(n, &y.fief)
 		if err != nil {
 			return fmt.Errorf("on %s: %w", day, err)
@@ -105,7 +124,7 @@ func (y *sketchedYear) play() error {
 		if y.fief.State != fiefs.StateActive {
 			continue
 		}
-		woken := step != nil && (step.Act == demo.ActOpen || step.Act == demo.ActReapprove)
+		woken := approves || step != nil && (step.Act == demo.ActOpen || step.Act == demo.ActReapprove)
 		if err := errors.Join(y.morning(n, woken), y.evening(n)); err != nil {
 			return fmt.Errorf("the agent on %s: %w", day, err)
 		}
@@ -113,10 +132,13 @@ func (y *sketchedYear) play() error {
 	return nil
 }
 
-// morning trades what the owner approved, or what needs no approval. A trade wakes the agent, as
-// the fief's activation does, and what it sends then waits for an owner who has already looked.
+// morning trades what the owner approved, or what needs no approval. A trade wakes the agent, as an
+// approval and the fief's activation do, and what it sends then waits for an owner who has already looked.
 func (y *sketchedYear) morning(n int, woken bool) error {
 	for woken = y.trades(n) || woken; woken; woken = y.auto && y.trades(n) {
+		if demo.HistoryPlaysRefusals(n) {
+			return nil // that script wakes on its schedule alone
+		}
 		waits := y.open
 		if err := y.wake(n); err != nil {
 			return err
@@ -141,17 +163,24 @@ func (y *sketchedYear) evening(n int) error {
 
 // trades fills the open orders that the price of the day n reaches, and says whether any did.
 func (y *sketchedYear) trades(n int) bool {
-	before := y.fills
-	y.open = slices.DeleteFunc(y.open, func(o yearOrder) bool {
-		at := y.closes[o.in][y.days[n]]
-		if (o.buy && at.Cmp(o.limit) > 0) || (!o.buy && at.Cmp(o.limit) < 0) {
-			return false
+	price := func(o *yearOrder) kernel.Decimal { return y.closes[o.in][y.days[n]] }
+	var reached, open []yearOrder
+	for _, o := range y.open {
+		if by := price(&o).Cmp(o.limit); (o.buy && by > 0) || (!o.buy && by < 0) {
+			open = append(open, o)
+		} else {
+			reached = append(reached, o)
 		}
-		y.trade(&o, at)
+	}
+	y.open = open
+	if y.ref != nil {
+		slices.SortFunc(reached, func(a, b yearOrder) int { return strings.Compare(y.ref(a.id), y.ref(b.id)) })
+	}
+	for i := range reached {
+		y.trade(&reached[i], price(&reached[i]))
 		y.sweep(n)
-		return true
-	})
-	return y.fills > before
+	}
+	return len(reached) > 0
 }
 
 // tradesLate trades what is still open at the end of the day n and ends the rest. The simulated
@@ -214,7 +243,12 @@ func (y *sketchedYear) ended(n int) bool {
 	next, err := y.worth.At(y.value(n))
 	noErr(y.t, "the day's value", err)
 	y.worth, y.ends[n] = next, next
-	fall, err := next.FallPercent()
+	return y.atLimit()
+}
+
+// atLimit says whether the fief, as last valued, is at its drawdown limit.
+func (y *sketchedYear) atLimit() bool {
+	fall, err := y.worth.FallPercent()
 	noErr(y.t, "the fall", err)
 	return fall.Cmp(y.limit) >= 0
 }
@@ -233,6 +267,11 @@ func (y *sketchedYear) act(n int, s *demo.HistoryStep) {
 		y.limit, y.fief = y.terms.DrawdownLimit, demo.HistoryFief{State: fiefs.StateActive}
 	case demo.ActNarrow:
 		y.limit = kernel.NewDecimal(s.DrawdownLimit, 0)
+		// It is checked at once, by the last day that is over, before the day's orders are placed.
+		if y.atLimit() {
+			y.ended(n)
+			y.suspend(n, fiefs.SuspensionDrawdownLimit)
+		}
 	case demo.ActReapprove:
 		y.limit, y.fief = y.terms.DrawdownLimit, demo.HistoryFief{State: fiefs.StateActive}
 	case demo.ActKill:
@@ -245,6 +284,12 @@ func (y *sketchedYear) act(n int, s *demo.HistoryStep) {
 
 // wake has the agent send its intents of the day.
 func (y *sketchedYear) wake(n int) error {
+	sent := len(y.sent)
+	defer func() {
+		if len(y.sent) > sent {
+			y.sentOn = append(y.sentOn, n)
+		}
+	}()
 	cfg := &script.Config{Script: script.Trade}
 	if demo.HistoryPlaysRefusals(n) {
 		in, limit, err := demo.HistoryUnlisted()
@@ -257,12 +302,33 @@ func (y *sketchedYear) wake(n int) error {
 	}
 	if cfg.Script == script.Refusals {
 		y.refused = &plan
+		y.takesWithin(n, &plan)
 		return nil
 	}
 	for _, in := range plan.Intents {
 		y.takes(in)
 	}
 	return nil
+}
+
+// takesWithin keeps open the buys of the plan that are meant to be too low for the price band and are within it, so
+// that they break no rule. The core takes the day after n's price for the band's quote when it is there already.
+func (y *sketchedYear) takesWithin(n int, plan *script.Plan) {
+	quoted := n
+	if n+1 < len(y.days) && y.days[n+1] == y.days[n].AddDays(1) {
+		quoted++
+	}
+	hundred := kernel.NewDecimal(100, 0)
+	floor := hundred.Sub(y.terms.Rules.Spec().BandPercent)
+	for _, in := range plan.Intents {
+		for listed, closes := range y.closes {
+			limit := decimal(y.t, in.LimitPrice.GetAmount())
+			low := listed.ISIN.String() == in.Instrument.GetIsin() && in.Side == agentv1.Side_SIDE_BUY && limit.Cmp(closes[y.days[n]]) < 0
+			if low && limit.Mul(hundred).Cmp(closes[y.days[quoted]].Mul(floor)) >= 0 {
+				y.takes(in)
+			}
+		}
+	}
 }
 
 // takes keeps the intent's order open, unless it was sent before.
@@ -274,7 +340,7 @@ func (y *sketchedYear) takes(in *openfief.NewIntent) {
 	isin, err := ledger.ParseISIN(in.Instrument.GetIsin())
 	noErr(y.t, "the ISIN", err)
 	y.open = append(y.open, yearOrder{
-		in: ledger.Instrument{ISIN: isin, Symbol: in.Instrument.GetSymbol()}, buy: in.Side == agentv1.Side_SIDE_BUY,
+		id: in.ID, in: ledger.Instrument{ISIN: isin, Symbol: in.Instrument.GetSymbol()}, buy: in.Side == agentv1.Side_SIDE_BUY,
 		units: decimal(y.t, in.Quantity), limit: decimal(y.t, in.LimitPrice.GetAmount()),
 	})
 }
@@ -348,5 +414,76 @@ func TestTheDemosYearHasItsHistory(t *testing.T) {
 	}
 	if least < 10 {
 		t.Errorf("a year has %d fills, want 10", least)
+	}
+}
+
+// TestTheDemosAgentGoesOn has the agent trade on after the history, on a demo that nobody loads again
+// and that has no owner to help. For days it could be loaded on, over two years, it sends an order
+// every few trading days, and its fief is active in the end: neither its fees nor its losses take it
+// to the drawdown limit. Some demos run for two years, the others for a quarter.
+func TestTheDemosAgentGoesOn(t *testing.T) {
+	t.Parallel()
+	const (
+		quiet          = 5 // trading days without an order, at most
+		quarter, years = 90, 730
+	)
+	first, err := kernel.ParseDate("2026-10-28")
+	noErr(t, "the first day", err)
+	for i := range 26 {
+		today, days := first.AddDays(29*i), quarter
+		if i%6 == 0 {
+			days = years
+		}
+		y := newSketchedYearOn(t, today, today.AddDays(days))
+		if err := y.play(); err != nil {
+			t.Errorf("made on %s: %v", today, err)
+			continue
+		}
+		if !y.progress.Done() || y.fief.State != fiefs.StateActive {
+			t.Errorf("made on %s: after %d days the fief is %s for %q, want it active", today, days, y.fief.State, y.fief.Suspension)
+		}
+		if without, from := y.longestWithoutAnOrder(today); without > quiet {
+			t.Errorf("made on %s: the agent sends nothing for %d trading days after %s, want %d at most", today, without, from, quiet)
+		}
+	}
+}
+
+// longestWithoutAnOrder returns the most trading days in a row after today on which the agent sends
+// nothing, and the day before them.
+func (y *sketchedYear) longestWithoutAnOrder(today kernel.Date) (int, kernel.Date) {
+	last, trades := slices.BinarySearchFunc(y.days, today, kernel.Date.Compare)
+	if !trades {
+		last-- // the trading day before
+	}
+	longest, from := 0, y.days[last]
+	for _, n := range append(y.sentOn, len(y.days)) {
+		if n-last-1 > longest {
+			longest, from = n-last-1, y.days[last]
+		}
+		last = max(last, n)
+	}
+	return longest, from
+}
+
+// TestTheVersionNamesTheAgentsYear fails when a year of the agent's trading changes, by its own
+// script, by the owner's steps or by the prices: a demo that runs keeps its history until demo.Version
+// is raised. If the change is meant, raise the version and put the new digest beside it here, and in
+// internal/demo's TestTheVersionNamesTheDataset when that fails too.
+func TestTheVersionNamesTheAgentsYear(t *testing.T) {
+	t.Parallel()
+	const version, want = "2", "384128fd9982a75a904cdab465cf47c661c14ef31156a56260449f443a850116"
+	sum := sha256.New()
+	for _, on := range []string{"2026-12-30", "2028-02-29"} {
+		today, err := kernel.ParseDate(on)
+		noErr(t, "the day", err)
+		y := newSketchedYear(t, today)
+		noErr(t, "the year", y.play())
+		sum.Write(fmt.Appendf(nil, "%q %v %d\n", y.acts, y.on, y.fills))
+		for _, n := range slices.Sorted(maps.Keys(y.ends)) {
+			sum.Write(fmt.Appendf(nil, "%d %+v\n", n, y.ends[n]))
+		}
+	}
+	if got := hex.EncodeToString(sum.Sum(nil)); demo.Version != version || got != want {
+		t.Errorf("version %s has the year %s, want version %s with %s: raise demo.Version and correct both here", demo.Version, got, version, want)
 	}
 }

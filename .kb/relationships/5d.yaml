@@ -1651,3 +1651,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b76e3e970fc7
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-fiefapprovalworld-wantholds
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:02:55.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9f5646a08c6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getagentsunknown
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:43:06.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e467cb83790
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getagentsunknown
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:43:07.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c398ee4736
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:00:47.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68d27373f7c3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:00:47.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc758824ca9b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefresponse-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:31:59.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e834ff46ece
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-closefiefresponse-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:31:59.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e9ab5be8c98
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-getfiefchoices
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:38:38.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f29a078dc7fc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-getfiefchoices
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:38:38.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4311fefd7fcf
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testonlytheownersells
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:48:16.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b8e81830502
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-saleserviceclient-cancelsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:02:03.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80e66c756e86
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-saleserviceclient-cancelsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:02:04.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec5ac4968909
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-take
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:18:33.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5566d21814c
+  - type: executable_for
+    from: SYM-m1-views-ui-lotsadded-test-testpastedlots
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:45:31.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6e5ef14a4e5
+  - type: specified_by
+    from: REQ-ui-first-data-steps
+    to: SCEN-ui-first-data-steps
+    created_at: 2026-12-31T17:35:09.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26c23424081a
+  - type: constrains
+    from: REQ-ui-first-data-steps
+    to: FACT-SUBJECT-UI-FIRST-DATA-STEPS
+    created_at: 2026-12-31T17:35:09.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9942bc3b46c5

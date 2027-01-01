@@ -1735,3 +1735,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faad7743fb97
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-getfiefid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:09:12.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1465fabe3ed0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-getfiefid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:09:12.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e33be0975c93
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salerefusalof
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:09:32.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae2ae10470e1
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salerefusalof
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:09:32.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf7cd3709c46
+  - type: executable_for
+    from: SYM-ownsale-cmd-core-sales-test-testasecondpresssellsnounittwice
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T15:11:49.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-095209197ea7
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-migratecore
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:38:53.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d2774a3581b
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-migratecore
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:38:53.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-069cecd6e772
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-server-manylotsfailed
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:52:51.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-859c39d69e4c
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-server-manylotsfailed
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:52:51.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e26643ef48c6
+  - type: supersedes
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: REQ-decision-d193-1-overview
+    created_at: 2026-12-31T16:17:17.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a50d74e619
+  - type: specified_by
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: SCEN-decision-d193-1-overview
+    created_at: 2026-12-31T16:17:17.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f43741937140
+  - type: constrains
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: FACT-SUBJECT-46E34EF656D14E91
+    created_at: 2026-12-31T16:17:17.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bd1bfe830f7
+  - type: requires_property
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: FACT-PROP-95BBC05849D39D55
+    created_at: 2026-12-31T16:49:31.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4471e1045ec9
+  - type: requires_property
+    from: REQ-decision-d193-2-overview-and-next-steps
+    to: FACT-PROP-D193-NEXT-STEPS-WITHOUT-DATA
+    created_at: 2026-12-31T16:49:31.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-048b5bd90e04
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-closelapsed
+    to: REQ-decision-d239-15-approved-lasts-seven-days
+    created_at: 2026-12-31T18:46:23.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63b52c5409c7
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:24.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f69267f71c5
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:10.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85abb0dafa3b
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-agentprices-closes
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:01:44.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e33338dfd4cb
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-unreadthesis
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:54.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9289537648da
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-testareaderofnofieffindsnone
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:10.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959c139ecf65

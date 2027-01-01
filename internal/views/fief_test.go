@@ -44,13 +44,14 @@ func TestAFiefsUsageInPercentOfItsLease(t *testing.T) {
 func TestWhichVersionOfItsThesisAFiefShows(t *testing.T) {
 	t.Parallel()
 	one, two := views.FiefThesisVersion{Version: 1, Statement: "one"}, views.FiefThesisVersion{Version: 2, Statement: "two"}
+	both := []views.FiefThesisVersion{one, two}
 	for name, tt := range map[string]struct {
 		versions []views.FiefThesisVersion
 		approved int
 		want     views.FiefThesis
 	}{
-		"the latest, though an older is approved": {[]views.FiefThesisVersion{one, two}, 1, views.FiefThesis{ID: "t", Text: two, Approved: 1, Latest: 2}},
-		"the latest when none is recorded":        {[]views.FiefThesisVersion{one, two}, 0, views.FiefThesis{ID: "t", Text: two, Latest: 2}},
+		"the latest, though an older is approved": {both, 1, views.FiefThesis{ID: "t", Text: two, Approved: 1, Latest: 2, Versions: both}},
+		"the latest when none is recorded":        {both, 0, views.FiefThesis{ID: "t", Text: two, Latest: 2, Versions: both}},
 		"no text when it can't be read":           {nil, 1, views.FiefThesis{ID: "t", Approved: 1}},
 	} {
 		if diff := cmp.Diff(tt.want, views.NewFiefThesis("t", tt.versions, tt.approved)); diff != "" {

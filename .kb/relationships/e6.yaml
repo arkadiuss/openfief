@@ -699,13 +699,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f09dbee0b39a
-  - type: covered_by
-    from: SYM-demo-seed-loader-build
-    to: TEST-demo-seed-unit
-    created_at: 2026-11-01T17:20:41.021Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-70ceea9dcd46
   - type: executable_for
     from: SYM-core-test-helper-delivery-items
     to: TEST-core-undeclared-deliveries
@@ -818,13 +811,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51207c82736d
-  - type: implements
-    from: SYM-ui-server-home-data
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:24:34.013Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a865a3864a38
   - type: covered_by
     from: SYM-ui-server-home-data
     to: TEST-ui-home
@@ -860,13 +846,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-04bd915375dd
-  - type: implements
-    from: SYM-demo-seed-loader-build
-    to: REQ-demo-reseeded-before-first-release
-    created_at: 2026-11-02T01:04:58.993Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d552886ba244
   - type: executable_for
     from: SYM-telemetry-test-test-parse-config-never-quotes-headers
     to: TEST-telemetry-config
@@ -1938,6 +1917,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bc79b686e8e
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-new
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:17:20.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a213a7e31a64
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-new
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:17:20.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-673ef24f5159
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-somesettings
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:25:07.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc019603a41f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-askfiefapproval
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:41:56.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d174940ce15
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-askfiefapproval
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:41:56.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ff4a5ca14df
   - type: executable_for
     from: SYM-feerule-cmd-core-fieffeerule-test-handfixture-charged
     to: TEST-core-fief-fee-rule
@@ -1952,3 +1966,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-554abb753e68
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-cancel
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T14:03:33.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2917c07f9034
+  - type: implements
+    from: SYM-ownsale-cmd-core-sales-saledesk-cancel
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:03:33.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b43c6f5565a
+  - type: covered_by
+    from: SYM-ownsale-cmd-core-sales-saledesk-cancel
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T14:03:33.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-006e6864f784
+  - type: executable_for
+    from: SYM-m1-test-e2e-agent-test-leasefief
+    to: TEST-e2e-agent
+    created_at: 2026-12-31T12:40:22.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f1e6a466542
+  - type: implements
+    from: SYM-ui-server-home-data
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:30:53.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce4113dac237
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-lotrow-counts
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:57:23.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72386bb4a591
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-lotrow-counts
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:57:23.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ae2a38a239
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-lotrow-orderdates
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:10:37.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2632f9ba819f
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-lotrow-orderdates
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:10:38.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28d320a738f5
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-calls-wakes-maycall
+    to: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    created_at: 2026-12-31T18:54:42.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c722682443d3
+  - type: implements
+    from: SYM-fiefread-views-ui-fiefreaders-fieforderrow-forreader
+    to: REQ-ui-fief-reader-pages
+    created_at: 2026-12-31T20:37:14.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21890e7dfa87
+  - type: covered_by
+    from: SYM-fiefread-views-ui-fiefreaders-fieforderrow-forreader
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:37:14.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b48ead89276

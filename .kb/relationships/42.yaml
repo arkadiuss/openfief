@@ -1896,3 +1896,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d473053ab5c0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:33:35.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5f80d87533b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:33:35.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92ed3482b47a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-changesof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:12:46.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6cfac9c552c
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-changesof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:12:46.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54a5c72cdac7
+  - type: executable_for
+    from: SYM-feerule-cmd-core-budgetledger-fills-test-testfillofafiefthatisgoneiskept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-30T16:48:57.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84af694034c9
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-cellkind
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:40:35.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69e44deb5f03
+  - type: implements
+    from: SYM-m1-ingest-lotrows-cellkind
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:40:35.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73e6af95ec16
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-getlines
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:00:13.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-952bbfc25e6d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsresponse-getlines
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:00:13.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37bcdf78dd18
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getbatchid
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:03:09.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08ec436d930d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse-getbatchid
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:03:09.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12b44403d08b
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-accountsources
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:16:30.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e4437fafa0c
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-accountsources
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:16:30.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-231909513517
+  - type: validates
+    from: TEST-core-fief-agent-upgrades
+    to: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    created_at: 2026-12-31T19:20:19.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58b135dae407
+  - type: validates
+    from: TEST-core-fief-agent-upgrades
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:04.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daa6e6209a4d
+  - type: validates
+    from: TEST-core-fief-agent-upgrades
+    to: REQ-decision-d307-3-version-that-asks-for-more-waits
+    created_at: 2026-12-31T19:22:06.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f5bea99c688
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-fiefports-these
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:44:40.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32eaa73bba4

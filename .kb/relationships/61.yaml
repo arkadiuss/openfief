@@ -1756,6 +1756,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9494152b80b5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changesettings
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:08:32.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-119c4639def7
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-changesettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:08:32.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed7763c3e80c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:47:29.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-364269340209
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:47:29.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c410e2640b2c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:07:07.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad2d38aedc4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalresponse
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:07:08.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cefd5c73658b
   - type: implements
     from: SYM-feerule-cmd-core-fiefattention-fiefattention-oddfees
     to: REQ-fiefs-fee-past-owners-rule
@@ -1784,3 +1826,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8dcb5376b59
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping-money
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:25.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-957da1a9aff0
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-dropped
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:40:43.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a0b04023fbb
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-fiefs-checkwake
+    to: REQ-decision-d275-2-kill-stands-until-cleared
+    created_at: 2026-12-31T19:07:58.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e81b520f789
+  - type: executable_for
+    from: SYM-m1-cmd-core-agents-test-testactivatingsaysthatpermissionsarentenforced
+    to: TEST-core-agent-gate
+    created_at: 2026-12-31T19:38:32.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5816f3998ef0

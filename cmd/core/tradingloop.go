@@ -47,13 +47,15 @@ func (t *trading) runLoops(ctx context.Context, quiet *quietFailures) {
 
 // startTrading runs the trading's loops in the background. With trading off it says what that
 // leaves open at a broker, and closes the approved fiefs whose time is over and goes on with the
-// owner's kills all the same.
-func (c *core) startTrading(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) {
+// owner's kills all the same. The closing goes by the time, so it waits until history says that a
+// demo's past is complete; nil waits for nothing.
+func (c *core) startTrading(ctx context.Context, pool *pgxpool.Pool, history func(context.Context) (bool, error), log *slog.Logger) {
 	if c.trading == nil {
 		warnOfOpenOrders(ctx, executionpg.New(joined(pool)), log)
 		c.runTrading(func() {
 			var loops sync.WaitGroup
-			loops.Go(func() { newFiefLapsing(pool, c.deps.outbox, &c.access, c.deps.now, log).run(ctx) })
+			lapsing := newFiefLapsing(pool, c.deps.outbox, &c.access, c.deps.now, log)
+			loops.Go(func() { whileComplete(ctx, history, historyEvery, lapsing.log, lapsing.run) })
 			loops.Go(func() { c.kills.resume(ctx) })
 			loops.Wait()
 		})

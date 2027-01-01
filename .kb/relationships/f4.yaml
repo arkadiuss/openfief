@@ -622,13 +622,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-443e79ac1f4f
-  - type: implements
-    from: SYM-ui-year-return
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:25:01.113Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eaae00eef08d
   - type: covered_by
     from: SYM-ui-year-return
     to: TEST-ui-home-unit
@@ -1567,3 +1560,136 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-986779f6fa05
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testrevokingfromapage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:04:48.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c821b39f0085
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-getagentid
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:55:43.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e3f407d9e75
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-getagentid
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:55:43.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e7b573ab5d5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getexpiresat
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:37:15.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-122cb4f3c2c4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefrules-getexpiresat
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:37:15.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-217702c3d2e3
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-fiefaccount
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:22:14.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9f88d34f3d7
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-fiefaccount
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:22:14.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75ab0a107c56
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:51:45.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1941cf94967
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:51:45.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-695580d142d0
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-boughtbefore
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:39:09.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68887ddff3b5
+  - type: implements
+    from: SYM-m1-ingest-lotlines-boughtbefore
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:39:09.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad51f85e297d
+  - type: implements
+    from: SYM-ui-year-return
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:33:16.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cda8e2d3df2b
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-entered-replaces
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T17:52:42.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72f016bd0d2e
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-entered-replaces
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T17:52:42.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db590aba6264
+  - type: specified_by
+    from: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    to: SCEN-plugins-agent-reaches-core-only
+    created_at: 2026-12-31T18:59:28.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd10e8b8d6b2
+  - type: specified_by
+    from: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    to: SCEN-core-agent-caller-install
+    created_at: 2026-12-31T18:59:28.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-039b16288e21
+  - type: specified_by
+    from: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    to: SCEN-orchestration-agent-tools-own
+    created_at: 2026-12-31T18:59:28.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9df7e3e5c06b
+  - type: validates
+    from: TEST-core-fief-fee-rule
+    to: REQ-decision-d291-8-fee-rule-must-be-set
+    created_at: 2026-12-31T19:13:54.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-caef91b6ab26
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-testnowordforareaderspeakstotheowner
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:29.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe16b2d4f9d

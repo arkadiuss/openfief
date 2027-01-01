@@ -1609,3 +1609,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9523214e1641
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-settingsof
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:36:30.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-798600e8a6ac
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-settingsof
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:36:30.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa397feb915
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-migrateidentity
+    to: REQ-demo-reset-keeps-cutover
+    created_at: 2026-12-30T17:27:32.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-777dc28f24f0
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-migrateidentity
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:27:32.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d76f23d1db5a
+  - type: covered_by
+    from: SYM-m1-ingest-connectapi-service-service-readbondlots
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T11:30:39.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc1ec7447e44
+  - type: implements
+    from: SYM-m1-ingest-connectapi-service-service-readbondlots
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T11:30:39.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c789f05f7322
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-manylotsform-keys
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:50:30.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cf92628f87f
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-manylotsform-keys
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:50:30.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-473e2ef19849
+  - type: implements
+    from: SYM-plugins-eodhd-config-targets-for
+    to: REQ-decision-d93-3-holdings-come-first-on-a-short-quota
+    created_at: 2026-12-31T18:37:27.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-514c957328ac

@@ -1553,3 +1553,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-712b67f4efa0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:08:19.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18ddea3b0f7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefleaserequest-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:08:19.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f366f1144bd0
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefsent-oneline
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:30:32.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49518fa01167
+  - type: implements
+    from: SYM-m1-views-ui-fiefsent-oneline
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:30:32.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9741b0fa864
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-enum
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:23:06.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a609df5283
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salepricing-enum
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:23:06.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d88226524d97
+  - type: executable_for
+    from: SYM-regroup-cmd-core-handorders-test-testmanualmodewitheveryanswer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-30T17:22:13.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f85689ed53a
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-cell
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:40:45.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5175e117536d
+  - type: implements
+    from: SYM-m1-ingest-lotrows-cell
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:40:45.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-360ad93b8758
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-reset
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:00:51.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeac38e1131e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest-reset
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:00:51.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0ee96c7b68a
+  - type: implements
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-protomessage
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:08:15.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39ff0a02f5dd
+  - type: covered_by
+    from: SYM-lotfix-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotreplaces-protomessage
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:08:15.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c801c644fa39
+  - type: implements
+    from: SYM-m1-cmd-core-kills-killswitch-kill
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:10:02.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22bbcc7d5f6a
+  - type: implements
+    from: SYM-m1-cmd-core-kills-killswitch-kill
+    to: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+    created_at: 2026-12-31T19:10:28.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f09ae888ea3

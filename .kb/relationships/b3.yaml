@@ -1651,6 +1651,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-accdcb71091d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-settingsof
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:09:57.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79485486db57
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-settingsof
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:09:57.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2b2e53d625e
+  - type: covered_by
+    from: SYM-m1-views-fiefchange-fiefchanged
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:38:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-903564207e20
+  - type: implements
+    from: SYM-m1-views-fiefchange-fiefchanged
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:38:01.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-852bd086600a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:42:21.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c84bb5d41aad
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:42:21.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a94a8435534f
   - type: implements
     from: SYM-feerule-fiefs-postgres-needsowner-store-orderswith
     to: REQ-fiefs-fee-past-owners-rule
@@ -1665,6 +1707,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a6830945871
+  - type: specified_by
+    from: REQ-core-fief-activation
+    to: SCEN-e2e-agent-trades-until-killed
+    created_at: 2026-12-31T12:42:13.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c2ed613a39
   - type: implements
     from: SYM-m1-cmd-core-playedacts-playedyear-agentid
     to: REQ-demo-history-played
@@ -1679,3 +1728,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f042a8f991dd
+  - type: implements
+    from: SYM-lotfix-ingest-lotrows-measuresbefore
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:10:05.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80e18d4a3a57
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotrows-measuresbefore
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:10:06.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3062685b9cd5
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrade
+    to: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    created_at: 2026-12-31T19:20:41.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd30ec23f717
+  - type: implements
+    from: SYM-fiefread-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getthesiswithheld
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:35:20.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8df7cb8754d
+  - type: covered_by
+    from: SYM-fiefread-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getthesiswithheld
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:35:20.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9182ea50281e

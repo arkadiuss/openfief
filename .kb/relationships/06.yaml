@@ -1805,3 +1805,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-feab4fe28d10
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-takeback
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:07:54.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc07079d9ee3
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-takeback
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:07:54.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c973f98490a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:04:41.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2098942d392a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefresponse-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:04:41.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08fa5eccac6
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchangewords-changerulewords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:10:00.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae19fd0d33e
+  - type: implements
+    from: SYM-m1-views-ui-fiefchangewords-changerulewords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:10:00.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0be3f09883
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-askfiefapproval
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:41:57.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b7598f1300b
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-load-loader-dataset
+    to: REQ-demo-broken-load-starts-over
+    created_at: 2026-12-30T17:27:54.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54d2fc65b66b
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-load-loader-dataset
+    to: TEST-demo-seed-broken-off
+    created_at: 2026-12-30T17:27:54.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ec5e155dfc
+  - type: executable_for
+    from: SYM-m1-cmd-core-servedpast-test-servesdemo
+    to: TEST-core-demo-past-served
+    created_at: 2026-12-31T15:28:05.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d659e9d5b3e8
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-waiting
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:47:47.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcb6ed3e60de
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-fiefwordssaid
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:58:56.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6b00f41a193

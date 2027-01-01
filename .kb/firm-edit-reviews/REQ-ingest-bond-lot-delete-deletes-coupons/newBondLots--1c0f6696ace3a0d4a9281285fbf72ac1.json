@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-bond-lot-delete-deletes-coupons",
+  "sourceFile": "cmd/core/bondlots.go",
+  "symbol": "newBondLots",
+  "verdict": "keeps",
+  "note": "Only the port Entries is added, the lock that lets one entry of lots at a time decide what it replaces. What a deletion is wired with is unchanged.",
+  "statementHash": "sha256:c79c2658b2887fe8f34f73eae48f75332149de3346d65189c10717ef2d5c6b68",
+  "codeHash": "sha256:a088811118f9cc38d6e2238e98a1877e23dfc86bcccf4441be273858d107c856",
+  "startLine": 155,
+  "endLine": 173,
+  "recordedAt": "2026-12-31T18:27:08.128Z"
+}

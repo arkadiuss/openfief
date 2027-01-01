@@ -3,6 +3,7 @@ package app_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -92,6 +93,60 @@ func TestThesisGrantsAreGivenOnTheirOwn(t *testing.T) {
 		t.Errorf("RevokeHolder = %d, %v; want 1", n, err)
 	}
 	f.inForce(t, 0)
+}
+
+// TestADemosVisitorsAreNoOtherHolder checks that without the demo marker a demo's visitors are given
+// nothing, and that on a demo neither a sleeve's, the household's nor any accounts' grant can be
+// theirs.
+func TestADemosVisitorsAreNoOtherHolder(t *testing.T) {
+	t.Parallel()
+	f := newThesisFixture(t)
+	visitors, main := identity.DemoSessions(), account(accountMain)
+	refused := func(theses *app.ThesisGrants, want error, target identity.GrantTarget) {
+		t.Helper()
+		if _, err := theses.Create(t.Context(), theSystem(), visitors, target); !errors.Is(err, want) {
+			t.Errorf("Create for %v = %v, want %v", target, err, want)
+		}
+	}
+	refused(f.theses, app.ErrNotFound, main)
+	refused(f.theses.WithDemo(demoMarker(false)), app.ErrNotFound, main)
+	f.inForce(t, 0)
+
+	f.theses.WithDemo(demoMarker(true))
+	refused(f.theses, app.ErrInvalidRequest, sleeve(sleeveCore))
+	refused(f.theses, app.ErrInvalidRequest, identity.Household())
+	if _, err := f.grants.Create(t.Context(), theSystem(), visitors, main); !errors.Is(err, app.ErrNotFound) {
+		t.Errorf("a grant of the account itself = %v, want ErrNotFound", err)
+	}
+	f.inForce(t, 0)
+}
+
+// TestADemosVisitorsAreGivenTheses checks that the visitors of a demo are given the theses of one
+// account, once and with an entry that names them, that the sweep leaves the grant, that a core
+// without the demo marker passes it on to nothing, and that it ends.
+func TestADemosVisitorsAreGivenTheses(t *testing.T) {
+	t.Parallel()
+	f := newThesisFixture(t)
+	visitors, main := identity.DemoSessions(), account(accountMain)
+	f.theses.WithDemo(demoMarker(true))
+	f.give(t, visitors, main, main)
+	f.inForce(t, 1)
+	if got, err := f.theses.InForce(t.Context()); err != nil || len(got) != 1 {
+		t.Errorf("a demo passes on %v, %v; want the one grant", got, err)
+	}
+	if got, err := f.theses.WithDemo(demoMarker(false)).InForce(t.Context()); err != nil || len(got) != 0 {
+		t.Errorf("without the marker the core passes on %v, %v; want nothing", got, err)
+	}
+	f.theses.WithDemo(demoMarker(true))
+	if n, err := f.theses.Sweep(t.Context(), theSystem()); n != 0 || err != nil {
+		t.Errorf("the sweep ended %d, %v; want none", n, err)
+	}
+	must(t, "Revoke", f.theses.Revoke(t.Context(), theSystem(), visitors, main))
+	f.inForce(t, 0)
+	refs := []identity.Ref{{Kind: identity.RefDemoSessions, ID: "*"}, {Kind: identity.RefAccount, ID: accountMain}}
+	if got := f.store.audit; len(got) != 2 || !slices.Equal(got[0].Refs, refs) || !slices.Equal(got[1].Refs, refs) {
+		t.Errorf("recorded %v, want the grant and its end, each naming the visitors and the account", got)
+	}
 }
 
 // TestThesisGrantsAreRecordedAsTheirOwn checks that each change of a thesis grant

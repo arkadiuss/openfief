@@ -125,9 +125,10 @@ func TestTrade(t *testing.T) {
 		"another currency":      {and(one("90"), func(v *script.View) { v.Series[0].Closes[19].Close.Currency = "EUR" }), nil},
 		"an open intent":        {and(one("90"), func(v *script.View) { v.Open = []*agentv1.Intent{{Instrument: instrument(1)}} }), nil},
 		"another's open intent": {and(one("90"), func(v *script.View) { v.Open = []*agentv1.Intent{{Instrument: instrument(2)}} }), []string{id + ": buy 11 SYN1 at 89.55"}},
-		"held, and well above":  {and(one("110"), holds("9")), []string{id + ": sell 9 SYN1 at 110"}},
+		"held, and above":       {and(one("110"), holds("9")), []string{id + ": sell 9 SYN1 at 110"}},
 		"held in fractions":     {and(one("110"), holds("0.125")), []string{id + ": sell 0.125 SYN1 at 110"}},
-		"held, a little above":  {and(one("101"), holds("9")), nil},
+		"held, a little above":  {and(one("101"), holds("9")), []string{id + ": sell 9 SYN1 at 101"}},
+		"held, and at it":       {and(one("100"), holds("9")), []string{id + ": sell 9 SYN1 at 100"}},
 		"held, and under":       {and(one("90"), holds("9")), nil},
 		"held, being sold":      {and(one("110"), holds("0")), nil},
 		"held, no longer listed": {

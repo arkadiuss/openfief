@@ -25,6 +25,11 @@
 //   doesn't match the series or lies in the future, a quantity that is not
 //   a positive whole number, malformed terms) fails with INVALID_ARGUMENT
 //   naming the rule, and nothing is imported.
+// - A lot, or a list with one, that would replace a lot entered before with
+//   another number of bonds or another cost, or series terms the
+//   owner entered with other published ones, fails with ALREADY_EXISTS while
+//   the request doesn't say the owner confirmed exactly that, and nothing is
+//   imported. A BondLotReplaces error detail names what it would replace.
 // - Deleting a lot that was never entered fails with INVALID_ARGUMENT, and
 //   nothing is imported.
 // - An account with no connector instance bound to it, or with more than
@@ -70,6 +75,12 @@ const (
 	// BondLotServiceAddBondLotProcedure is the fully-qualified name of the BondLotService's AddBondLot
 	// RPC.
 	BondLotServiceAddBondLotProcedure = "/openfief.ingest.v1.BondLotService/AddBondLot"
+	// BondLotServiceReadBondLotsProcedure is the fully-qualified name of the BondLotService's
+	// ReadBondLots RPC.
+	BondLotServiceReadBondLotsProcedure = "/openfief.ingest.v1.BondLotService/ReadBondLots"
+	// BondLotServiceAddBondLotsProcedure is the fully-qualified name of the BondLotService's
+	// AddBondLots RPC.
+	BondLotServiceAddBondLotsProcedure = "/openfief.ingest.v1.BondLotService/AddBondLots"
 	// BondLotServiceDeleteBondLotProcedure is the fully-qualified name of the BondLotService's
 	// DeleteBondLot RPC.
 	BondLotServiceDeleteBondLotProcedure = "/openfief.ingest.v1.BondLotService/DeleteBondLot"
@@ -82,6 +93,16 @@ type BondLotServiceClient interface {
 	// the same day again replaces it: its quantity and the series' terms are
 	// the ones last entered (D-18).
 	AddBondLot(context.Context, *connect.Request[v1.AddBondLotRequest]) (*connect.Response[v1.AddBondLotResponse], error)
+	// ReadBondLots reads a list of lots, one a line, for the owner to check, and
+	// books nothing (D-315). A wrong line says why in its own problem and isn't
+	// an error of the call; a list without a lot, or with more than 200, fails
+	// with INVALID_ARGUMENT. It asks the connector only when the owner entered
+	// the terms of a series on the list.
+	ReadBondLots(context.Context, *connect.Request[v1.ReadBondLotsRequest]) (*connect.Response[v1.ReadBondLotsResponse], error)
+	// AddBondLots books every lot of such a list as one import batch in one
+	// transaction, or, with any line wrong, none (INVALID_ARGUMENT). Booking the
+	// same list again changes nothing (D-98).
+	AddBondLots(context.Context, *connect.Request[v1.AddBondLotsRequest]) (*connect.Response[v1.AddBondLotsResponse], error)
 	// DeleteBondLot deletes the lot of a series bought on a day as a
 	// correction (D-100): through the same connector, a new version of each
 	// of its transactions deletes it and supersedes the old, which stays in
@@ -108,6 +129,18 @@ func NewBondLotServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(bondLotServiceMethods.ByName("AddBondLot")),
 			connect.WithClientOptions(opts...),
 		),
+		readBondLots: connect.NewClient[v1.ReadBondLotsRequest, v1.ReadBondLotsResponse](
+			httpClient,
+			baseURL+BondLotServiceReadBondLotsProcedure,
+			connect.WithSchema(bondLotServiceMethods.ByName("ReadBondLots")),
+			connect.WithClientOptions(opts...),
+		),
+		addBondLots: connect.NewClient[v1.AddBondLotsRequest, v1.AddBondLotsResponse](
+			httpClient,
+			baseURL+BondLotServiceAddBondLotsProcedure,
+			connect.WithSchema(bondLotServiceMethods.ByName("AddBondLots")),
+			connect.WithClientOptions(opts...),
+		),
 		deleteBondLot: connect.NewClient[v1.DeleteBondLotRequest, v1.DeleteBondLotResponse](
 			httpClient,
 			baseURL+BondLotServiceDeleteBondLotProcedure,
@@ -120,12 +153,24 @@ func NewBondLotServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 // bondLotServiceClient implements BondLotServiceClient.
 type bondLotServiceClient struct {
 	addBondLot    *connect.Client[v1.AddBondLotRequest, v1.AddBondLotResponse]
+	readBondLots  *connect.Client[v1.ReadBondLotsRequest, v1.ReadBondLotsResponse]
+	addBondLots   *connect.Client[v1.AddBondLotsRequest, v1.AddBondLotsResponse]
 	deleteBondLot *connect.Client[v1.DeleteBondLotRequest, v1.DeleteBondLotResponse]
 }
 
 // AddBondLot calls openfief.ingest.v1.BondLotService.AddBondLot.
 func (c *bondLotServiceClient) AddBondLot(ctx context.Context, req *connect.Request[v1.AddBondLotRequest]) (*connect.Response[v1.AddBondLotResponse], error) {
 	return c.addBondLot.CallUnary(ctx, req)
+}
+
+// ReadBondLots calls openfief.ingest.v1.BondLotService.ReadBondLots.
+func (c *bondLotServiceClient) ReadBondLots(ctx context.Context, req *connect.Request[v1.ReadBondLotsRequest]) (*connect.Response[v1.ReadBondLotsResponse], error) {
+	return c.readBondLots.CallUnary(ctx, req)
+}
+
+// AddBondLots calls openfief.ingest.v1.BondLotService.AddBondLots.
+func (c *bondLotServiceClient) AddBondLots(ctx context.Context, req *connect.Request[v1.AddBondLotsRequest]) (*connect.Response[v1.AddBondLotsResponse], error) {
+	return c.addBondLots.CallUnary(ctx, req)
 }
 
 // DeleteBondLot calls openfief.ingest.v1.BondLotService.DeleteBondLot.
@@ -140,6 +185,16 @@ type BondLotServiceHandler interface {
 	// the same day again replaces it: its quantity and the series' terms are
 	// the ones last entered (D-18).
 	AddBondLot(context.Context, *connect.Request[v1.AddBondLotRequest]) (*connect.Response[v1.AddBondLotResponse], error)
+	// ReadBondLots reads a list of lots, one a line, for the owner to check, and
+	// books nothing (D-315). A wrong line says why in its own problem and isn't
+	// an error of the call; a list without a lot, or with more than 200, fails
+	// with INVALID_ARGUMENT. It asks the connector only when the owner entered
+	// the terms of a series on the list.
+	ReadBondLots(context.Context, *connect.Request[v1.ReadBondLotsRequest]) (*connect.Response[v1.ReadBondLotsResponse], error)
+	// AddBondLots books every lot of such a list as one import batch in one
+	// transaction, or, with any line wrong, none (INVALID_ARGUMENT). Booking the
+	// same list again changes nothing (D-98).
+	AddBondLots(context.Context, *connect.Request[v1.AddBondLotsRequest]) (*connect.Response[v1.AddBondLotsResponse], error)
 	// DeleteBondLot deletes the lot of a series bought on a day as a
 	// correction (D-100): through the same connector, a new version of each
 	// of its transactions deletes it and supersedes the old, which stays in
@@ -162,6 +217,18 @@ func NewBondLotServiceHandler(svc BondLotServiceHandler, opts ...connect.Handler
 		connect.WithSchema(bondLotServiceMethods.ByName("AddBondLot")),
 		connect.WithHandlerOptions(opts...),
 	)
+	bondLotServiceReadBondLotsHandler := connect.NewUnaryHandler(
+		BondLotServiceReadBondLotsProcedure,
+		svc.ReadBondLots,
+		connect.WithSchema(bondLotServiceMethods.ByName("ReadBondLots")),
+		connect.WithHandlerOptions(opts...),
+	)
+	bondLotServiceAddBondLotsHandler := connect.NewUnaryHandler(
+		BondLotServiceAddBondLotsProcedure,
+		svc.AddBondLots,
+		connect.WithSchema(bondLotServiceMethods.ByName("AddBondLots")),
+		connect.WithHandlerOptions(opts...),
+	)
 	bondLotServiceDeleteBondLotHandler := connect.NewUnaryHandler(
 		BondLotServiceDeleteBondLotProcedure,
 		svc.DeleteBondLot,
@@ -172,6 +239,10 @@ func NewBondLotServiceHandler(svc BondLotServiceHandler, opts ...connect.Handler
 		switch r.URL.Path {
 		case BondLotServiceAddBondLotProcedure:
 			bondLotServiceAddBondLotHandler.ServeHTTP(w, r)
+		case BondLotServiceReadBondLotsProcedure:
+			bondLotServiceReadBondLotsHandler.ServeHTTP(w, r)
+		case BondLotServiceAddBondLotsProcedure:
+			bondLotServiceAddBondLotsHandler.ServeHTTP(w, r)
 		case BondLotServiceDeleteBondLotProcedure:
 			bondLotServiceDeleteBondLotHandler.ServeHTTP(w, r)
 		default:
@@ -185,6 +256,14 @@ type UnimplementedBondLotServiceHandler struct{}
 
 func (UnimplementedBondLotServiceHandler) AddBondLot(context.Context, *connect.Request[v1.AddBondLotRequest]) (*connect.Response[v1.AddBondLotResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.ingest.v1.BondLotService.AddBondLot is not implemented"))
+}
+
+func (UnimplementedBondLotServiceHandler) ReadBondLots(context.Context, *connect.Request[v1.ReadBondLotsRequest]) (*connect.Response[v1.ReadBondLotsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.ingest.v1.BondLotService.ReadBondLots is not implemented"))
+}
+
+func (UnimplementedBondLotServiceHandler) AddBondLots(context.Context, *connect.Request[v1.AddBondLotsRequest]) (*connect.Response[v1.AddBondLotsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.ingest.v1.BondLotService.AddBondLots is not implemented"))
 }
 
 func (UnimplementedBondLotServiceHandler) DeleteBondLot(context.Context, *connect.Request[v1.DeleteBondLotRequest]) (*connect.Response[v1.DeleteBondLotResponse], error) {

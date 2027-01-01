@@ -1,4 +1,4 @@
-{{/* The accounts and, once there is one, the owner's fiefs, which live inside them: a view of the Accounts place, not a place of their own (D-192). */}}
+{{/* The accounts and, once there is one, the fiefs, which live inside them: a view of the Accounts place, not a place of their own (D-192). */}}
 {{define "accounts-views"}}<nav class="segmented" aria-label="Accounts views"><a href="/accounts"{{if eq . "accounts"}} aria-current="page"{{end}}>Accounts</a><a href="/fiefs"{{if eq . "fiefs"}} aria-current="page"{{end}}>Fiefs</a></nav>{{end}}
 
 {{/* The canton, the mark of one fief (docs/dev/design-system.md): gold in the shield's corner, grey once the fief is over. */}}
@@ -16,18 +16,18 @@
 {{/* What a fief is worth against its drawdown limit (D-246): by the latest prices, with the day of the oldest one, or why nothing says so. */}}
 {{define "fief-value"}}{{with .Worth}}{{if .Value}}<span class="mono">{{money .Value}}</span>{{with .Oldest}} <span class="muted">by prices from <span class="mono">{{.}}</span> on</span>{{end}}{{else}}{{template "fief-unvalued" .}}{{end}}{{end}}{{end}}
 {{define "fief-unvalued"}}{{if .Unknown.Before}}Not known: {{.Unknown.Before}}{{with .Unknown.Of}} {{template "fief-instrument" .}}{{end}}{{with .Unknown.After}} {{.}}{{end}}.{{else}}Not valued yet{{end}}{{end}}
-{{define "fief-fall"}}{{if .Worth.Fall}}<span class="mono">{{amount .Worth.Fall}}%</span> below its peak{{else}}Not known yet{{end}}{{if .Limit}}; it is suspended at <span class="mono">{{amount .Limit}}%</span>{{end}}{{end}}
+{{define "fief-fall"}}{{if .Worth.Fall}}<span class="mono">{{fall .Worth.Fall}}%</span> below its peak{{else}}Not known yet{{end}}{{if .Limit}}; it is suspended at <span class="mono">{{amount .Limit}}%</span>{{end}}{{end}}
 
 {{/* An order of a fief: what it is, what became of it, the rules' decisions and its fills (D-249). */}}
 {{define "fief-order"}}
 <li>
   {{if .GetUnreadable}}
   <h3><span class="pill pill-warn">Can't be read</span></h3>
-  <p class="muted">Sent {{.At}}. The core can't read the rest of this order's record. The log says why.</p>
-  <p class="help">Order {{template "shown-id" .GetId}}</p>
+  <p class="muted">Sent {{.At}}. The core can't read the rest of this order's record.{{if not .Reader}} The log says why.{{end}}</p>
+  {{if not .Reader}}<p class="help">Order {{template "shown-id" .GetId}}</p>{{end}}
   {{else}}
   <h3>{{.Side}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} at {{money .GetLimitPrice}} <span class="pill {{.Status.Pill}}">{{.Status.Label}}</span></h3>
-  <p class="muted">{{.Status.Says}}{{if .GetOwners}} This is your own sale, not the agent's.{{end}}</p>
+  <p class="muted">{{.Status.Says}}{{if .GetOwners}} This is {{if .Reader}}the owner's{{else}}your{{end}} own sale, not the agent's.{{end}}</p>
   <dl class="facts">
     <div><dt>Sent</dt><dd class="mono">{{.At}}</dd></div>
     {{with .Ends}}<div><dt>Ends</dt><dd class="mono">{{.}}</dd></div>{{end}}

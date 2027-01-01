@@ -21,7 +21,7 @@ func demoHistory(pool *pgxpool.Pool, auth *authConfig) func(ctx context.Context)
 }
 
 // historyComplete says whether the demo marker is there and doesn't say history_complete = false:
-// a marker without that column, as cmd/demo-seed writes it today, has no past to wait for.
+// a marker that doesn't say, as cmd/demo-seed writes it when no history follows, has no past to wait for.
 func historyComplete(ctx context.Context, pool *pgxpool.Pool) (bool, error) {
 	if _, there, err := loadedDemo(pool)(ctx); err != nil || !there {
 		return false, err
@@ -32,6 +32,18 @@ func historyComplete(ctx context.Context, pool *pgxpool.Pool) (bool, error) {
 		return false, fmt.Errorf("reading whether the demo's past is complete: %w", err)
 	}
 	return complete, nil
+}
+
+// untilComplete returns what says that a job waits: while complete says no. A nil complete never
+// has one wait.
+func untilComplete(complete func(ctx context.Context) (bool, error)) func(ctx context.Context) (bool, error) {
+	if complete == nil {
+		return nil
+	}
+	return func(ctx context.Context) (bool, error) {
+		done, err := complete(ctx)
+		return !done && err == nil, err
+	}
 }
 
 // whileComplete calls run while complete says yes, looking every so often, until ctx ends. Once

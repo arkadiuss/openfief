@@ -1497,3 +1497,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a8ed1baf81d
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changeports-changerules
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:22:43.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea35ee7e3a59
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-saleserviceclient
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:00:53.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2c4d52b1d4
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-saleserviceclient
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:00:53.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16a9eff6bdbe
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-coreschemas-coreschema
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-30T14:37:47.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4299ff950cbd
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-coreschemas-coreschema
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:37:47.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db40fb352be
+  - type: covered_by
+    from: SYM-m1-views-ui-lotsadded-lotrow
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T12:46:31.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fa65f7a357e
+  - type: implements
+    from: SYM-m1-views-ui-lotsadded-lotrow
+    to: REQ-ui-bond-lots-in-a-row
+    created_at: 2026-12-31T12:46:31.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d8dab23b61
+  - type: implements
+    from: SYM-lotfix-views-ui-bondlots-replacesof
+    to: REQ-ingest-bond-lot-replace-confirmed
+    created_at: 2026-12-31T18:00:20.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a0d2c0d9b32
+  - type: covered_by
+    from: SYM-lotfix-views-ui-bondlots-replacesof
+    to: TEST-ui-lots-added
+    created_at: 2026-12-31T18:00:20.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-683bcf85fb9d
+  - type: executable_for
+    from: SYM-fiefread-views-connectapi-fiefs-test-fiefports-reader
+    to: TEST-views-fief-service
+    created_at: 2026-12-31T20:43:58.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff158cef9629

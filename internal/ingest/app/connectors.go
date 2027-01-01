@@ -424,6 +424,9 @@ type PreparedDelivery struct {
 	writes   *deliveryWrites
 }
 
+// BondTerms are the bond series' terms the delivery brings.
+func (p *PreparedDelivery) BondTerms() []ingest.BondTerms { return p.writes.d.BondTerms }
+
 // PrepareFile is the first half of ImportFile: it hands file to instance and
 // admits the delivery it answers, with the same checks and the same errors,
 // and writes nothing of it. Commit writes it. It runs in a span

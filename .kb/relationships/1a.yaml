@@ -615,13 +615,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-442fa34896bd
-  - type: implements
-    from: SYM-ui-diff-money
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:23:53.609Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ee5c6556be26
   - type: covered_by
     from: SYM-ui-diff-money
     to: TEST-ui-home-unit
@@ -1693,3 +1686,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-503a388b6e19
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fiefform-withtermsof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:15:53.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f492f4e143bb
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fiefform-withtermsof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:15:53.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71df2e3dbaa3
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-server-withfief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:22:48.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b2d56e0f8cc
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-server-withfief
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:22:48.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d496ed451274
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:00:42.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bacf7f81f60
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsrequest
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:00:42.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c979bd3e5f
+  - type: implements
+    from: SYM-ui-diff-money
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:25:34.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40850a9071be
+  - type: implements
+    from: SYM-m1-fiefs-app-agentevals-fiefs-evaluated
+    to: REQ-decision-d307-4-beyond-draft-only-after-the-eval
+    created_at: 2026-12-31T19:22:53.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a292ea6525d3
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-firstapproval
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:47:01.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff445ef4b98e

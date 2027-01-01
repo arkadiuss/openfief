@@ -1820,13 +1820,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-45989e2b83b4
   - type: executable_for
-    from: SYM-m1-cmd-core-fiefsale-test-saleof
-    to: TEST-core-fief-sale
-    created_at: 2026-12-25T07:07:50.107Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-39ba5f9934d7
-  - type: executable_for
     from: SYM-approval-views-app-answer-approvals-kill-test-killclear
     to: TEST-approval-kill-clear-format
     created_at: 2026-12-25T12:14:19.092Z
@@ -1945,3 +1938,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aeffd4a9ec88
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getservesmanual
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T18:14:44.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc0664186a6f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getservesmanual
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T18:14:44.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-272c1d74a8f0
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountwhileasyncruns
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:02:31.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc95539e6a12
+  - type: implements
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-these
+    to: REQ-views-fief-readers
+    created_at: 2026-12-31T20:28:35.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-428e2ec19dda
+  - type: covered_by
+    from: SYM-fiefread-cmd-core-fiefpages-fiefpages-these
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:28:35.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fd5c5a8ed8c

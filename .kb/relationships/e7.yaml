@@ -1777,27 +1777,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9adc1cb452a
-  - type: implements
-    from: SYM-m1-cmd-demo-seed-trading-migratetrading
-    to: REQ-demo-reset-empties-agent-trading
-    created_at: 2026-12-25T01:03:28.796Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5c2e8a023a04
-  - type: covered_by
-    from: SYM-m1-cmd-demo-seed-trading-migratetrading
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-25T01:03:28.971Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-69bc845334bc
-  - type: executable_for
-    from: SYM-m1-cmd-demo-seed-trading-test-schemascreatedin
-    to: TEST-demo-seed-trading
-    created_at: 2026-12-25T07:42:56.359Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b99ca2cfaa5d
   - type: executable_for
     from: SYM-m1-cmd-core-wakeattention-unwoken-test-testowneristoldofawakeadeploystopped
     to: TEST-core-wake-attention-unwoken
@@ -1924,3 +1903,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b47f08249d9
+  - type: covered_by
+    from: SYM-m1-fiefs-app-proposing-fiefs-takeback
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:14:46.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7937bd288661
+  - type: implements
+    from: SYM-m1-fiefs-app-proposing-fiefs-takeback
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:14:46.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81c8d4c5760f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-getfreeunknown
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:49:15.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc8e40a0afa5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoiceaccount-getfreeunknown
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:49:15.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4730445e370
+  - type: implements
+    from: SYM-ownsale-views-sale-saleorderholding-priced
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:57:14.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22c3db2bdbba
+  - type: covered_by
+    from: SYM-ownsale-views-sale-saleorderholding-priced
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:57:14.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a65e9364e4
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-saleservice-previewsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:00:14.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35d8db1a9bd0
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-saleservice-previewsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:00:14.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-751b114beead
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-fakes-test-fakesales-order
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T15:12:41.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd18b019227c
+  - type: covered_by
+    from: SYM-m1-views-ui-firststeps-waitingwords
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:43:09.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63c3e04e6c8d
+  - type: implements
+    from: SYM-m1-views-ui-firststeps-waitingwords
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:43:09.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79a25ad6718e
+  - type: implements
+    from: SYM-m1-fiefs-app-proposing-fiefs-takeback
+    to: REQ-decision-d239-14-approved-back-to-proposed-when-taken-back
+    created_at: 2026-12-31T18:45:06.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e121476760e8
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-testwithoutananswerthereisnofief
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:54:22.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742f60afb4d3

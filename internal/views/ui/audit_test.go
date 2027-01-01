@@ -396,3 +396,18 @@ func TestAuditAndHistoryAreTheOwners(t *testing.T) {
 		}
 	})
 }
+
+// TestAuditNamesADemosVisitors checks that an entry of the visitors' thesis grant says in words who
+// holds it, never by an identifier.
+func TestAuditNamesADemosVisitors(t *testing.T) {
+	t.Parallel()
+	row := (&auditNames{accounts: map[string]string{"agents": "Agents' account"}}).row(&identityv1.AuditEntry{
+		Action: identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED,
+		Refs: []*identityv1.AuditRef{
+			{Kind: identityv1.AuditRefKind_AUDIT_REF_KIND_DEMO_SESSIONS, Id: "*"}, {Kind: identityv1.AuditRefKind_AUDIT_REF_KIND_ACCOUNT, Id: "agents"},
+		},
+	})
+	if row.What != "Access to theses granted" || !strings.HasPrefix(row.Records, "Visitors of this demo → ") || strings.Contains(row.Records, "*") {
+		t.Errorf("the entry reads %q: %q", row.What, row.Records)
+	}
+}

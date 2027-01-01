@@ -1707,3 +1707,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8ff530a830f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testlessholdsatonceandmoreisaskedfor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:03:47.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdee1d007db6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-protomessage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:01:38.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bba3f0c77cc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefapprovalresponse-protomessage
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:01:38.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e7f57352e6e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:22:23.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8743c39f7b6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:22:23.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7e528a1a1dd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-changefiefrules
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:39:50.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bfd79e9d505
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-changefiefrules
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:39:50.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ae0fa406897
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentis
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T17:40:06.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2b751dc70c7
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentis
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T17:40:06.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84c8ffbf4c69
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-descriptor
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:55:56.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92598458ec32
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-descriptor
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:55:57.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1b6715081c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-getorigin
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:56:09.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a30cc5f20302
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-cancelsalerequest-getorigin
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:56:09.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1100c1414b1
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-previewsale
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:02:49.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb300a3ab8c
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-previewsale
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:02:49.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b8b399bc663
+  - type: implements
+    from: SYM-m1-cmd-core-agenttools-withagenttools
+    to: REQ-decision-d253-1-agent-is-a-sandboxed-plugin
+    created_at: 2026-12-31T18:59:44.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eeabc1c5d71
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-agentis
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:47.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db0da4c6d0dd
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testarevocationssignaturerevokesonceandstaysaskept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-31T21:35:21.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4c10c4f9a2b

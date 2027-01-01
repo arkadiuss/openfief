@@ -61,6 +61,30 @@ func Maturity(s Series, purchased kernel.Date) (kernel.Date, error) {
 	return m, nil
 }
 
+// PurchaseDates returns the days a bond of s that matures on matured can have
+// been bought, in order: the days of the series' sale month from which
+// Maturity gives that date. That is one day, except at the end of a maturity
+// month shorter than the sale month: an OTS that matures on 28 February was
+// bought on 28, 29 or 30 November. It is none for a date outside the maturity
+// month, or one no purchase leads to.
+func PurchaseDates(s Series, matured kernel.Date) ([]kernel.Date, error) {
+	first, err := SaleMonth(s)
+	if err != nil {
+		return nil, err
+	}
+	var out []kernel.Date
+	for d := first; d.Month() == first.Month(); d = d.AddDays(1) {
+		m, err := Maturity(s, d)
+		if err != nil {
+			return nil, err
+		}
+		if m.Equal(matured) {
+			out = append(out, d)
+		}
+	}
+	return out, nil
+}
+
 // PeriodStart returns the first day of interest period n (1-based) of a bond
 // of type b bought on purchased. Period n+1 starts the day period n ends, so
 // the day count of period n is PeriodStart(n).DaysUntil(PeriodStart(n+1)).

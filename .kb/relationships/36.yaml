@@ -741,13 +741,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c01a707762c
-  - type: implements
-    from: SYM-ui-over-tab
-    to: REQ-decision-d193-1-overview
-    created_at: 2026-11-06T08:26:23.865Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4944aee5a5ee
   - type: covered_by
     from: SYM-ui-over-tab
     to: TEST-ui-home
@@ -1784,3 +1777,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a276326a6da3
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-changefiefsettings
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:31:58.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc6af6abb153
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-changefiefsettings
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:31:58.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20dba0c1f246
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:52:58.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c48b06efceac
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefconditions-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:52:58.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4565d9f9e8bb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:06:49.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c838797248e8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-takebackfiefapprovalrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:06:49.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77de9b74993a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-formerrorsof
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:21:47.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6877d069248e
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-formerrorsof
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:21:47.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d1136a5e46
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-changecrumbs
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:23:07.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c8cbdb57886
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-changecrumbs
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:23:07.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-088aa19e268c
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefsent-yesno
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T16:30:43.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbb37d18d05d
+  - type: implements
+    from: SYM-m1-views-ui-fiefsent-yesno
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T16:30:43.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3f419890ee2
+  - type: implements
+    from: SYM-ownsale-fiefs-salepreview-fief-priceas
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:51:24.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37ca9e8d524e
+  - type: covered_by
+    from: SYM-ownsale-fiefs-salepreview-fief-priceas
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:51:24.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd9931129f47
+  - type: executable_for
+    from: SYM-m1-ingest-connectapi-service-test-entered
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T11:29:39.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feb46db9cfb3
+  - type: executable_for
+    from: SYM-m1-ingest-lotlines-test-onday
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T11:31:13.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98981b507bd0
+  - type: implements
+    from: SYM-ui-over-tab
+    to: REQ-decision-d193-2-overview-and-next-steps
+    created_at: 2026-12-31T16:35:18.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b44990cce57a
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saysuspended
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:56:44.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a33cbea9ed8a
+  - type: implements
+    from: SYM-m1-fiefs-pricing-defaultsalepercent
+    to: REQ-decision-d266-3-three-percent-unless-the-owner-changes-it
+    created_at: 2026-12-31T19:06:41.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a6e721e846f
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-enterupgrade
+    to: REQ-decision-d307-2-page-and-audit-log-show-the-upgrade
+    created_at: 2026-12-31T19:21:14.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc52df02327d

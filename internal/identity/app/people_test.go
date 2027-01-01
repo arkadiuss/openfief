@@ -53,7 +53,7 @@ func (f *grantFixture) trail(skip int) []string {
 			switch ref.Kind {
 			case identity.RefPasskey, identity.RefSession, identity.RefEnrollmentCode:
 				words = append(words, string(ref.Kind))
-			case identity.RefPerson, identity.RefScriptToken, identity.RefViewPlugin, identity.RefAccount, identity.RefSleeve, identity.RefHousehold,
+			case identity.RefPerson, identity.RefScriptToken, identity.RefViewPlugin, identity.RefDemoSessions, identity.RefAccount, identity.RefSleeve, identity.RefHousehold,
 				identity.RefModelRole, identity.RefModel, identity.RefModelCall, identity.RefModelError, identity.RefMaintainerRun, identity.RefModelSetting,
 				identity.RefInstrument, identity.RefSleeveKind, identity.RefAttentionItem, identity.RefBondLot, identity.RefPlugin,
 				identity.RefPluginGeneration, identity.RefSetting, identity.RefImportBatch, identity.RefSyncCount, identity.RefMCPTool,

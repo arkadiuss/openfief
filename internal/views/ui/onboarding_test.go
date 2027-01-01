@@ -113,7 +113,11 @@ func (f *fakeAccounts) CreateAccount(_ context.Context, r *connect.Request[inges
 		return nil, err
 	}
 	f.locked(func() { f.created = m })
-	return connect.NewResponse(&ingestv1.CreateAccountResponse{Account: &ingestv1.Account{Id: "x", Name: m.GetName()}}), nil
+	institution := m.GetInstitution()
+	if m.GetBrokerAccount() != "" { // The core takes it from the broker account.
+		institution, _, _ = strings.Cut(m.GetConnectorInstance(), "-")
+	}
+	return connect.NewResponse(&ingestv1.CreateAccountResponse{Account: &ingestv1.Account{Id: "x", Name: m.GetName(), Institution: institution}}), nil
 }
 
 func (f *fakeAccounts) UpdateAccount(_ context.Context, r *connect.Request[ingestv1.UpdateAccountRequest]) (*connect.Response[ingestv1.UpdateAccountResponse], error) {
@@ -198,9 +202,17 @@ func (f *fakeRead) ListConnectorBindings(_ context.Context, r *connect.Request[v
 	if err := f.check(r.Header()); err != nil {
 		return nil, err
 	}
-	return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{Bindings: []*viewsv1.ConnectorBinding{
-		{ConnectorInstance: "ibkr-main", AccountId: accountID},
-	}}), nil
+	var unbound bool
+	var also []string
+	f.locked(func() { unbound, also = f.unbound, f.alsoBound })
+	if unbound {
+		return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{}), nil
+	}
+	bindings := []*viewsv1.ConnectorBinding{{ConnectorInstance: "ibkr-main", AccountId: accountID}}
+	for _, instance := range also {
+		bindings = append(bindings, &viewsv1.ConnectorBinding{ConnectorInstance: instance, AccountId: accountID})
+	}
+	return connect.NewResponse(&viewsv1.ListConnectorBindingsResponse{Bindings: bindings}), nil
 }
 
 func TestSleevesPage(t *testing.T) {
@@ -338,7 +350,7 @@ func TestAccountForms(t *testing.T) {
 	}
 	rec := h.serve(t, withSession(form("/accounts", "name=Other&sleeve=core&broker=ibkr-main/U0000002&next=/setup?step%3Daccounts"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-	wantBody(t, rec, "mapped to another account", "Accounts and connectors")
+	wantBody(t, rec, "mapped to another account", `aria-current="step">Accounts</a>`)
 	rec = h.serve(t, withSession(form("/accounts", "name=X&sleeve=core"), readSession))
 	wantStatus(t, rec, http.StatusForbidden)
 }
@@ -366,8 +378,8 @@ func TestFirstRunWizard(t *testing.T) {
 		want []string
 	}{
 		{stepSleeves, []string{`aria-current="step"`, "three sleeves", "Bonds", "Add a sleeve", `name="next" value="/setup?step=sleeves"`, "Continue to accounts"}},
-		{stepAccounts, []string{"U0000001", "Add an account", `name="next" value="/setup?step=accounts"`, "Finish setup"}},
-		{stepDone, []string{"OpenFief is set up.", "kasztan-seal", "Go to the overview"}},
+		{stepAccounts, []string{"U0000001", "Add an account", `name="next" value="/setup?step=accounts"`, "Continue to first data"}},
+		{stepDone, []string{"First data</a>", "No accounts yet.", "Add an account</a>", "Go to the overview"}},
 		{"bogus", []string{"three sleeves"}},
 	}
 	for _, s := range steps {

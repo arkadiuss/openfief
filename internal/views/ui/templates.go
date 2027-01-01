@@ -47,6 +47,8 @@ func templateFuncs(f numberFormat) template.FuncMap {
 	return template.FuncMap{
 		"money":           f.money,
 		"amount":          f.amount,
+		"bonds":           f.bonds,
+		"fall":            f.fall,
 		"share":           share,
 		"percent":         percent,
 		"book":            bookLabel,
@@ -73,6 +75,9 @@ func templateFuncs(f numberFormat) template.FuncMap {
 		"thesisCardNote":  func() string { return thesisCardNote },
 		"needsAction":     needsAction,
 		"sideWord":        sideWord,
+		"typed":           typedField,
+		"pick":            pickOf,
+		"formErrors":      formErrorsOf,
 		"shownID":         shownID,
 		"shownInstrument": func(i *viewsv1.Instrument) []textPart { return shownID(instrumentLabel(i)) },
 

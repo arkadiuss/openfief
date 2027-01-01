@@ -1532,3 +1532,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6f486e9a286
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-rulesasked
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:10:20.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6ffbb5bcdf5
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-rulesasked
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:10:20.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7d32477458
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-changecalls
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:26:36.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1974cf5201f5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:14:44.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bb44f0a5d6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefrulesrequest
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:14:44.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-251d0b90867e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:24:36.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5709a9933e74
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalresponse-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:24:36.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9918babb3542
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefforms-fieffields-percent
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:17:31.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cb360a92b5b
+  - type: implements
+    from: SYM-m1-views-ui-fiefforms-fieffields-percent
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:17:31.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30bdb3dc272
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-saleid
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-30T13:55:12.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32c2f1f2ac0a
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-saleid
+    to: TEST-core-fief-sale
+    created_at: 2026-12-30T13:55:12.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33cfbccbb3b1
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-saleid
+    to: TEST-core-owner-sales
+    created_at: 2026-12-30T13:55:13.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac516e7d2dcd
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-sellfiefhref
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:05:14.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c80c4fa9b60
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-sellfiefhref
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:05:14.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b74dfd7ed2ca
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-number
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:28:14.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e2ec4e76ab
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-salerefusalreason-number
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:28:14.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cde1073a5684
+  - type: specified_by
+    from: REQ-execution-kill-in-time
+    to: SCEN-e2e-agent-trades-until-killed
+    created_at: 2026-12-31T12:42:19.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eedfeb83664
+  - type: implements
+    from: SYM-m1-cmd-core-agentcallers-agentcallers-installof
+    to: REQ-decision-d240-2-scope-found-from-the-plugin-identity
+    created_at: 2026-12-31T18:53:31.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0031cf865d7c

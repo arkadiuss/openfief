@@ -75,6 +75,9 @@ type attention struct {
 	relay *attentionapp.Relay
 	// loading ends the items about data that no longer loads (D-94).
 	loading *valuationapp.LoadingGaps
+	// waits says that no check runs now, while a demo's past is played: the run that plays it has its
+	// own, by the time it plays. Nil never waits.
+	waits func(ctx context.Context) (bool, error)
 }
 
 // attentionOwners is ownerSessions answering with the attention context's
@@ -121,11 +124,26 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 	return &attention{items: items, loading: loading, relay: &attentionapp.Relay{Outbox: store, Publisher: attentionapp.LogPublisher{Log: log}, Now: now}}
 }
 
+// waitingWhile returns a that runs no check while waits says so.
+func (a *attention) waitingWhile(waits func(ctx context.Context) (bool, error)) *attention {
+	out := *a
+	out.waits = waits
+	return &out
+}
+
 // tick runs every check once, ends the items about data that no longer
 // loads, and publishes what the outbox holds; a
 // failure is logged by its kind only, never its text, which may name an
 // ISIN or an amount (GR-12), and the next tick tries again.
 func (a *attention) tick(ctx context.Context, log *slog.Logger) {
+	if a.waits != nil {
+		if waits, err := a.waits(ctx); err != nil {
+			log.Warn("whether the attention checks wait couldn't be read", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
+			return
+		} else if waits {
+			return
+		}
+	}
 	if err := a.items.Sweep(ctx); err != nil {
 		log.Warn("an attention check failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
 	}

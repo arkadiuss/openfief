@@ -1953,20 +1953,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ed2658a17902
   - type: implements
-    from: SYM-public-text-ingest-connectapi-service-badfield
-    to: REQ-kernel-public-text
-    created_at: 2026-12-29T22:33:55.537Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c33d109966ac
-  - type: covered_by
-    from: SYM-public-text-ingest-connectapi-service-badfield
-    to: TEST-ingest-connectapi
-    created_at: 2026-12-29T22:33:55.675Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-53492952660a
-  - type: implements
     from: SYM-feerule-fiefs-app-manual-fiefs-withmanualorders
     to: REQ-fiefs-manual-mode-served
     created_at: 2026-12-30T13:18:23.608Z
@@ -1994,3 +1980,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4454408c874c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:45:21.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4a4fc240dea
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsalerequest-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:45:21.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cee946f5c66
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-getexpiresat
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:49:11.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dde29e2c0795
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-beginsaleresponse-getexpiresat
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:49:11.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2fd5fe2476e
+  - type: executable_for
+    from: SYM-lotfix-ingest-connectapi-service-test-namedin
+    to: TEST-ingest-connectapi
+    created_at: 2026-12-31T18:02:54.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-909f77666d4c
+  - type: implements
+    from: SYM-m1-identity-app-killsignature-auth-finishkill
+    to: REQ-decision-d275-3-kill-needs-the-owners-passkey
+    created_at: 2026-12-31T19:09:24.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe35f7098a3
+  - type: specified_by
+    from: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    to: SCEN-fiefs-agent-upgrade-unseen
+    created_at: 2026-12-31T19:20:16.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-035feaf5d6b4
+  - type: specified_by
+    from: REQ-decision-d307-1-upgrade-needs-no-new-approval
+    to: SCEN-fiefs-agent-upgraded
+    created_at: 2026-12-31T19:20:16.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2616f10d3a3b
+  - type: executable_for
+    from: SYM-fiefread-identity-spicedb-fiefreaders-contract-test-shelf-checkowner
+    to: TEST-identity-fief-readers
+    created_at: 2026-12-31T20:45:33.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc10a712fc59

@@ -1889,3 +1889,171 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d14a42396af0
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:06:31.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b929b033afe
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:06:31.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d086463bdbed
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-core
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:16:20.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42df51821a0d
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-core
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:16:20.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fffd593e695f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getsleeves
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:43:18.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3669cdf9d1a6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefchoicesresponse-getsleeves
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:43:18.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c694ad49227
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:17:52.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49870160f91c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-changefiefsettingsrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:17:52.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cee2f7787f8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-descriptor
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:28:27.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d31de8d550b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-revokefiefrequest-descriptor
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:28:27.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6007e8990602
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefrow-draftonly
+    to: TEST-ui-fief-version
+    created_at: 2026-12-30T17:39:55.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a59602424710
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefrow-draftonly
+    to: REQ-ui-fief-agent-version
+    created_at: 2026-12-30T17:39:55.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd57be62d8fb
+  - type: implements
+    from: SYM-ownsale-views-connectapi-sales-salepricing
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:01:00.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe3208629faa
+  - type: covered_by
+    from: SYM-ownsale-views-connectapi-sales-salepricing
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:01:00.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd7df7f35fab
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-gettext
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:55:05.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccb1cd81cb90
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-gettext
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:55:06.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1b5c12d1637
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getmaturitydate
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:57:39.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d4b7ccb617f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getmaturitydate
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:57:39.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8158701248a4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T13:02:18.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3303c907db9c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-addbondlotsresponse
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T13:02:19.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-465d5f6eaef8
+  - type: validates
+    from: TEST-plugins-fief-instruments
+    to: REQ-decision-d123-1-fief-instruments-declared-and-granted-on-their-own
+    created_at: 2026-12-31T18:38:40.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e9072e2165a
+  - type: specified_by
+    from: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    to: SCEN-execution-order-expires
+    created_at: 2026-12-31T19:07:07.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-782d473515ee
+  - type: specified_by
+    from: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    to: SCEN-ui-owner-sells
+    created_at: 2026-12-31T19:07:07.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b643f263528
+  - type: specified_by
+    from: REQ-decision-d266-4-unfilled-at-the-close-returns-as-an-item
+    to: SCEN-execution-manual-expires
+    created_at: 2026-12-31T19:07:07.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afc5fc770596

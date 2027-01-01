@@ -1840,3 +1840,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8910e0c267b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-reset
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:54:08.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f51c7359b10
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-reset
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:54:08.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-556e5ed42d62
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefproposing-firstneeds
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:25:59.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68ac2c5d2327
+  - type: implements
+    from: SYM-m1-views-ui-fiefproposing-firstneeds
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:25:59.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4b1bd2870fb
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefstale-test-testawrongfieldkeepswhattheownersaw
+    to: TEST-ui-fief-stale
+    created_at: 2026-12-30T16:31:18.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c3f515cae93
+  - type: implements
+    from: SYM-ownsale-identity-sale-saleorderholding-texts
+    to: REQ-identity-sale-signature
+    created_at: 2026-12-30T13:52:03.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67bef60239e7
+  - type: covered_by
+    from: SYM-ownsale-identity-sale-saleorderholding-texts
+    to: TEST-identity-sale-order
+    created_at: 2026-12-30T13:52:03.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7102e1d42fd7
+  - type: executable_for
+    from: SYM-regroup-cmd-core-handparts-test-testmergedwithafeeinanothercurrency
+    to: TEST-core-hand-parts
+    created_at: 2026-12-30T17:21:53.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d7b880eca1
+  - type: implements
+    from: SYM-ownsale-execution-app-selling-saleholding
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-31T10:56:31.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eecac732192
+  - type: covered_by
+    from: SYM-ownsale-execution-app-selling-saleholding
+    to: TEST-core-owner-sales
+    created_at: 2026-12-31T10:56:31.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c8a8202fe8
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-lotrow-has
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:42:42.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41e37511b841
+  - type: implements
+    from: SYM-m1-ingest-lotrows-lotrow-has
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:42:42.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-696f3b26f133
+  - type: covered_by
+    from: SYM-m1-ingest-lotrows-isgap
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:43:46.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7778642def68
+  - type: implements
+    from: SYM-m1-ingest-lotrows-isgap
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T12:43:46.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb74e1f7a4fc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-protoreflect
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:54:12.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f948437423a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-readbondlotsrequest-protoreflect
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:54:12.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-165638bec968
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-namesorder
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:55:28.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb7434b3a606
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-namesorder
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:55:28.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-017ca2dcb71e
+  - type: implements
+    from: SYM-fp-ui-fiefpricesourceof
+    to: REQ-decision-d123-3-why-a-fiefs-instruments-have-no-price
+    created_at: 2026-12-31T18:40:15.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7762ae779401
+  - type: implements
+    from: SYM-m1-execution-scope-scopeside
+    to: REQ-decision-d240-1-core-holds-each-fiefs-scope
+    created_at: 2026-12-31T18:52:06.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a13193085f86

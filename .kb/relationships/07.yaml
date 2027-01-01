@@ -1511,3 +1511,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ad33deda2fc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-getsessiontoken
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:55:21.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-511c71e4bc4e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-proposefiefrequest-getsessiontoken
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:55:21.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c42c693dd574
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-test-testmanualisnotoffered
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:08:49.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59617c85fa29
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-protomessage
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:30:05.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfadd040a689
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsalerequest-protomessage
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:30:05.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7092f702384
+  - type: validates
+    from: TEST-core-fief-router
+    to: REQ-decision-d302-4-expired-scope-rejects-every-intent
+    created_at: 2026-12-31T19:16:17.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72b056f5dafb
+  - type: validates
+    from: TEST-core-fief-router
+    to: REQ-decision-d306-2-expiry-releases-or-cancels
+    created_at: 2026-12-31T19:18:30.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6639b7f3db
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-readers-test-unreadthesis-fief
+    to: TEST-views-fief-reader-use-cases
+    created_at: 2026-12-31T20:53:43.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-336e6dd32e6b

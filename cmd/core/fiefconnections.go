@@ -122,12 +122,12 @@ type fiefFees struct {
 
 // Fees returns the fee schedule of the fief's broker, and for a fief on an account without a
 // trading connection the owner's rule (D-291), or fails with executionapp.ErrOwnersFees when that
-// one can't be read. A fief without an account, or on a connected one whose fees nothing tells,
+// one can't be read, and with executionapp.ErrFiefUnread when the fief can't. A fief without an account, or on a connected one whose fees nothing tells,
 // has none (errNoFees): they are never guessed.
 func (f *fiefFees) Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
 	account, _, err := f.fiefs.Account(ctx, fief)
 	if err != nil {
-		return nil, fmt.Errorf("reading the fief's account: %w", err)
+		return nil, fmt.Errorf("%w: its account: %w", executionapp.ErrFiefUnread, err)
 	}
 	if c := f.connections.find(account); c != nil && c.fees != nil {
 		return c.fees, nil

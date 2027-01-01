@@ -41,6 +41,11 @@ func TestNewGrant(t *testing.T) {
 		{"a person the household", identity.GrantHolder{Kind: identity.GrantHolderPerson, ID: grantPerson}, identity.Household(), false},
 		{"an account ID a seed gave it", tokenHolder(grantToken), identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "Acc_1.b"}, false},
 
+		{"a demo's visitors an account", identity.DemoSessions(), identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "main-account"}, false},
+
+		{"a demo's visitors the household", identity.DemoSessions(), identity.Household(), true},
+		{"a demo's visitors a sleeve", identity.DemoSessions(), identity.GrantTarget{Kind: identity.GrantTargetSleeve, ID: "core"}, true},
+		{"one session of a demo", identity.GrantHolder{Kind: identity.GrantHolderDemoSession, ID: grantToken}, identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "main-account"}, true},
 		{"no holder", identity.GrantHolder{}, identity.Household(), true},
 		{"a holder of an unknown kind", identity.GrantHolder{Kind: "agent", ID: grantToken}, identity.Household(), true},
 		{"a token named by a secret", tokenHolder(identity.SecretPrefix + "0011223344556677_AAAA"), identity.Household(), true},
@@ -156,6 +161,8 @@ func TestGrantAuditEntries(t *testing.T) {
 		{"a sleeve", owner, identity.ActionGrantCreated, []identity.Ref{tokenHolder(grantToken).Ref(), {Kind: identity.RefSleeve, ID: "core"}}, false},
 		{"a person", owner, identity.ActionGrantCreated, []identity.Ref{{Kind: identity.RefPerson, ID: grantPerson}, identity.Household().Ref()}, false},
 
+		{"a demo's visitors", owner, identity.ActionThesisGrantCreated, []identity.Ref{identity.DemoSessions().Ref(), acct.Ref()}, false},
+		{"one session of a demo", owner, identity.ActionThesisGrantCreated, []identity.Ref{{Kind: identity.RefDemoSessions, ID: grantToken}, acct.Ref()}, true},
 		{"no references", owner, identity.ActionGrantCreated, nil, true},
 		{"the holder alone", owner, identity.ActionGrantCreated, []identity.Ref{tokenHolder(grantToken).Ref()}, true},
 		{"three references", owner, identity.ActionGrantRevoked, []identity.Ref{tokenHolder(grantToken).Ref(), acct.Ref(), identity.Household().Ref()}, true},

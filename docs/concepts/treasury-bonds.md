@@ -62,7 +62,7 @@ D-97 has the treasury bond connector read the first-period rate and margin from 
 
 ### Interest periods and indexation
 
-Interest periods count from the purchase date: a bond bought on 15 March has yearly periods starting each 15 March. Month steps land on the same day of the month, or on the last day of a shorter month, and always count from the purchase date itself. A bond bought on the 31st therefore returns to the 31st after February; this is the schedule the ROR issue letter prints.
+Interest periods count from the purchase date: a bond bought on 15 March has yearly periods starting each 15 March. Month steps land on the same day of the month, or on the last day of a shorter month, and always count from the purchase date itself. A bond bought on the 31st therefore returns to the 31st after February; this is the schedule the ROR issue letter prints. The other way round, `PurchaseDates` returns the days bonds with a given maturity date can have been bought: one, or several at the end of a maturity month shorter than the sale month.
 
 The first period pays the first-period rate, and fixed-rate types (OTS, TOS) keep it for the whole term. Later periods pay the [period index](../glossary.md) reading plus the margin, with a negative reading counted as zero, so the rate never drops below the margin:
 
@@ -124,7 +124,7 @@ Inside OKI no Belka tax is due; instead, the act on OKI, in force from 2027-01-0
 | [terms.go](../../internal/jurisdiction/pl/terms.go) | `Nominal`, `ExchangePrice`, `Terms` with its `Attribution`, `Indices`, `Terms.PeriodRate`, `MissingIndexError`, `CheckBondISIN` (series terms need a Polish ISIN, D-179) |
 | [published.go](../../internal/jurisdiction/pl/published.go) | `Attribution` and `Attribution.Validate`, `PublishedRates`, `Published`, `Published.RatesOf`, `ErrNotPublished` (D-97) |
 | [fees.go](../../internal/jurisdiction/pl/fees.go) | `FeeRow`, `EarlyRedemptionFees`, `FeesReviewedThrough`, `SaleMonth`, `EarlyRedemptionFee` and its `TableFee`, `FeeSource` and `ParseFeeSource`, `AssumedFeeDetail`, `FeesToConfirm`, `Terms.ConfirmFee`, `Terms.OverrideFee`, `ErrNoReviewedFee`, `ErrFeeNotAssumed` (D-97) |
-| [calendar.go](../../internal/jurisdiction/pl/calendar.go) | `Maturity`, `PeriodStart`, `CPIMonth` |
+| [calendar.go](../../internal/jurisdiction/pl/calendar.go) | `Maturity`, `PurchaseDates`, `PeriodStart`, `CPIMonth` |
 | [businessday.go](../../internal/jurisdiction/pl/businessday.go) | `IsBusinessDay`, `ReferenceRateDay`, `RateChange`, `RateInForce`, `FirstCalendarYear`, `ErrOutsideCalendar` |
 | [value.go](../../internal/jurisdiction/pl/value.go) | `Purchase`, `LotValue`, `ValueLot` |
 | [coupon.go](../../internal/jurisdiction/pl/coupon.go) | `CouponDates`, `Terms.Coupon`, `CouponPayment` |
@@ -249,7 +249,7 @@ In IKE the lot nets 1030.20 and liquidates at 1024.46 PLN (no fee, Belka tax on 
 | The exchange price per bond type | `TestExchangePrice` in [terms_test.go](../../internal/jurisdiction/pl/terms_test.go) | REQ-ingest-bond-lot-purchase-kinds, TEST-pl-terms |
 | Series codes parse; each type's structure | `TestParseSeries`, `TestBondTypeStructure` in [series_test.go](../../internal/jurisdiction/pl/series_test.go) | REQ-pl-series-code, SCEN-pl-series-code, TEST-pl-series |
 | A provisional ISIN is "PL", the series code, "00" and a check digit, told apart from a registry ISIN; the published data's registry ISIN of a series, before its rates too (D-214) | `TestProvisionalPrefix`, `TestProvisionalSeries`, `TestPublishedISINOf` in [isin_test.go](../../internal/jurisdiction/pl/isin_test.go) | REQ-treasurybonds-provisional-isin, REQ-treasurybonds-reads-registry-isin, TEST-pl-isin |
-| Maturity; a lot under the wrong series fails | `TestMaturity` in [calendar_test.go](../../internal/jurisdiction/pl/calendar_test.go), `TestValueLotRejectsBadInput` | REQ-pl-series-code, SCEN-pl-series-code, TEST-pl-calendar, TEST-pl-value |
+| Maturity, and the purchase dates that lead to one; a lot under the wrong series fails | `TestMaturity`, `TestPurchaseDates` in [calendar_test.go](../../internal/jurisdiction/pl/calendar_test.go), `TestValueLotRejectsBadInput` | REQ-pl-series-code, SCEN-pl-series-code, TEST-pl-calendar, TEST-pl-value |
 | Period dates from the purchase date, including rows of the ROR1027 issue letter | `TestPeriodStart` | REQ-pl-bond-accrual, SCEN-pl-bond-accrual, TEST-pl-calendar |
 | CPI month two months before the period | `TestCPIMonth` | REQ-pl-cpi-indexation, SCEN-pl-cpi-indexation, TEST-pl-calendar |
 | Business days skip Saturdays, Sundays and each year's statutory holidays; the reference rate is the one in force on the tenth business day before the month | `TestIsBusinessDay`, `TestReferenceRateDay`, `TestRateInForce` in [businessday_test.go](../../internal/jurisdiction/pl/businessday_test.go) | REQ-pl-reference-rate-day, SCEN-pl-reference-rate-day, TEST-pl-businessday |

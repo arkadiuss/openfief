@@ -23,6 +23,14 @@ func NewThesisGrants(store ThesisGrantStore, tokens *Tokens, dir Directory, peop
 	return &ThesisGrants{grants: NewGrants(thesisStore{store}, tokens, dir, proj, now).WithPeople(people)}
 }
 
+// WithDemo returns g giving theses to a demo's visitors too (identity.DemoSessions), where demo
+// says that the database is a demo's (D-300). Without it, and on any other database, no such
+// holder exists.
+func (g *ThesisGrants) WithDemo(demo DemoMarker) *ThesisGrants {
+	g.grants.demo = demo
+	return g
+}
+
 // WithRepair returns g telling behind what Grants.WithRepair does, of the thesis grants.
 func (g *ThesisGrants) WithRepair(behind func()) *ThesisGrants {
 	g.grants.WithRepair(behind)
@@ -64,7 +72,7 @@ func (g *ThesisGrants) Sweep(ctx context.Context, actor identity.Actor) (int, er
 }
 
 // InForce returns every thesis grant in force, which the authorization model's
-// reconcile writes.
+// reconcile writes: without a demo's visitors' on a database that isn't a demo's.
 func (g *ThesisGrants) InForce(ctx context.Context) ([]identity.Grant, error) {
 	return g.grants.InForce(ctx)
 }

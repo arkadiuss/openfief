@@ -1623,3 +1623,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e9e74beed21
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-testasuspendedfiefgetsnomorefromapage
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:03:57.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-122972942206
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:25:32.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e625eeb95e4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationrequest-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:25:32.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d34479bcb3b6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-protoreflect
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:26:58.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fca3a5b859c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-beginfiefrevocationresponse-protoreflect
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:26:58.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b79bc3cd6849
+  - type: executable_for
+    from: SYM-ownsale-fiefs-salepreview-test-soldat
+    to: TEST-fiefs-sale-preview
+    created_at: 2026-12-30T13:38:02.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef4072b6ef41
+  - type: implements
+    from: SYM-ownsale-views-sale-salepreview
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T13:56:02.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd62b445aea5
+  - type: covered_by
+    from: SYM-ownsale-views-sale-salepreview
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T13:56:02.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22537480d27f
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleoutcome-enum
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:24:34.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9be2cc8e2592
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleoutcome-enum
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:24:34.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6ef2858d4d1
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-string
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:34:26.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9466ca9d1dd
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-string
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:34:26.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc86e38be46a
+  - type: specified_by
+    from: REQ-decision-d240-4-no-capability-tokens
+    to: SCEN-plugins-agent-reaches-core-only
+    created_at: 2026-12-31T18:55:19.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ee27d7a6e9f
+  - type: specified_by
+    from: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    to: SCEN-execution-fief-scope-rules
+    created_at: 2026-12-31T19:14:34.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-101789b8ca5a
+  - type: specified_by
+    from: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    to: SCEN-execution-market-asked-last
+    created_at: 2026-12-31T19:14:34.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9de1d945695f
+  - type: specified_by
+    from: REQ-decision-d302-1-list-and-notional-apply-to-a-buy
+    to: SCEN-fiefs-rule-set-approved
+    created_at: 2026-12-31T19:14:34.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c08037f5594
+  - type: executable_for
+    from: SYM-fiefread-views-ui-fiefreaders-test-testareaderseesthefiefitself
+    to: TEST-ui-fief-readers
+    created_at: 2026-12-31T20:57:59.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dda665dfacd
+  - type: specified_by
+    from: REQ-ui-fief-fall-cut
+    to: SCEN-ui-fief-fall-cut
+    created_at: 2027-01-01T01:00:17.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad9a183f239b

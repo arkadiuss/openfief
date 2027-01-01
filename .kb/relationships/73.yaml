@@ -1462,3 +1462,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f9b97b4593a
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-on
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:12:12.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-531963a517db
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchoices-fiefchoices-on
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:12:12.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61db9f24d209
+  - type: executable_for
+    from: SYM-ownsale-views-ui-sales-test-testthepagesleadtoselling
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T13:46:14.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4acaab6aba0
+  - type: executable_for
+    from: SYM-m1-identity-spicedb-fiefs-contract-test-testcontractademosvisitorsseeoneaccountstheses
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-31T11:38:04.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c51964a3c2
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-knownsource
+    to: TEST-ui-account-source
+    created_at: 2026-12-31T17:16:07.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5900150dc476
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-knownsource
+    to: REQ-ui-account-source
+    created_at: 2026-12-31T17:16:07.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49037e63ddce
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-ismoment
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T19:11:10.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ede145dd86
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-ismoment
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T19:11:11.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1535fea0fe89
+  - type: validates
+    from: TEST-core-budget-ledger
+    to: REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve
+    created_at: 2026-12-31T18:50:15.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aec64291bd85
+  - type: validates
+    from: TEST-core-budget-ledger
+    to: REQ-decision-d240-3-kill-or-revocation-holds-from-the-next-call
+    created_at: 2026-12-31T18:54:14.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a2423a2ed0f
+  - type: validates
+    from: TEST-core-budget-ledger
+    to: REQ-decision-d275-2-kill-stands-until-cleared
+    created_at: 2026-12-31T19:07:37.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6d075255eaf
+  - type: validates
+    from: TEST-core-budget-ledger
+    to: REQ-decision-d275-4-kill-runs-as-soon-as-signed
+    created_at: 2026-12-31T19:10:12.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8b8dedace05
+  - type: validates
+    from: TEST-core-budget-ledger
+    to: REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing
+    created_at: 2026-12-31T19:13:01.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bc28c4ce6dd

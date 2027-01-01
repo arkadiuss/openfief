@@ -650,13 +650,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c380cae6599
-  - type: covered_by
-    from: SYM-demo-seed-build-digest
-    to: TEST-demo-seed-unit
-    created_at: 2026-11-01T17:20:47.618Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0fe5aa55d772
   - type: executable_for
     from: SYM-e2e-firstrun-build-cli
     to: TEST-e2e-bundle-first-run
@@ -818,13 +811,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cad39003b1e9
-  - type: implements
-    from: SYM-demo-seed-build-digest
-    to: REQ-demo-reseeded-before-first-release
-    created_at: 2026-11-02T01:04:49.679Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f38805c9ae6a
   - type: implements
     from: SYM-core-with-cash-checkpoint-service
     to: REQ-ledger-cash-checkpoint-service
@@ -1967,6 +1953,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ba02d6577113
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefchanges-test-sleeveids
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:05:29.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e322b39f0f8
+  - type: executable_for
     from: SYM-feerule-attention-app-trading-test-faketrading-feespastrule
     to: TEST-attention-app-trading
     created_at: 2026-12-30T11:04:01.538Z
@@ -1980,3 +1973,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-504f17be985e
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-getfiefs
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:35:43.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5acc255a7b71
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-previewsaleresponse-getfiefs
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:35:43.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7392fe7359c
+  - type: covered_by
+    from: SYM-m1-ingest-app-bondlots-bondlots-readlines-x
+    to: TEST-ingest-app-bondlots
+    created_at: 2026-12-31T12:35:05.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-248992b14b50
+  - type: implements
+    from: SYM-m1-ingest-app-bondlots-bondlots-readlines-x
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:35:05.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c5c3234f8f0

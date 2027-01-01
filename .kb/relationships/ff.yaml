@@ -2036,3 +2036,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2b341d30f41
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getrestorelease
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:23:19.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1b624a0fce7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-askfiefreapprovalrequest-getrestorelease
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:23:19.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-367e78d12dc0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-getrule
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:33:58.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85af3e5ab219
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchangerefused-getrule
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:33:58.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c111a695fd2
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-sell
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T15:03:12.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-123a606972c7
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-viewsv1connect-sale-service-connect-unimplementedsaleservicehandler-sell
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T15:03:12.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dd7647dd4a7
+  - type: implements
+    from: SYM-stays-views-ui-fiefchanging-stayswords
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-31T15:19:49.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce284d3b5864
+  - type: covered_by
+    from: SYM-stays-views-ui-fiefchanging-stayswords
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-31T15:19:50.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-292c0a7d766e
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testsyncnow
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T15:58:02.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7dd5b15781e
+  - type: executable_for
+    from: SYM-fiefread-views-fiefreader-test-testanordersaliashasnothingofitsid
+    to: TEST-views-fief-for-a-reader
+    created_at: 2026-12-31T20:55:49.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eddccb7035aa
+  - type: verified_by
+    from: SCEN-demo-agent-goes-on
+    to: TEST-demo-agent-goes-on
+    created_at: 2026-12-31T23:04:09.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deec3e5eb9fa

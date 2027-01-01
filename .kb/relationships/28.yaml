@@ -1917,6 +1917,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-291620977a40
+  - type: covered_by
+    from: SYM-m1-fiefs-app-proposing-asking-end
+    to: TEST-core-fief-proposing
+    created_at: 2026-12-30T11:14:34.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba7793c3eb01
+  - type: implements
+    from: SYM-m1-fiefs-app-proposing-asking-end
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2026-12-30T11:14:34.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1489d28c558d
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-testacorethattakesnochangesaysso
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:27:02.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56a2db7c60b6
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-refused
+    to: TEST-views-fief-changes
+    created_at: 2026-12-30T11:34:08.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b2f014be23d
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefchanges-fiefchangeservice-refused
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:34:08.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe486fd38ed1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getrules
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:35:04.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0079f8dbc2cd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getrules
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:35:04.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e218e2e35284
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefchanging-changemodes
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:11:29.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-137980f7b800
+  - type: implements
+    from: SYM-m1-views-ui-fiefchanging-changemodes
+    to: REQ-ui-owner-changes-fiefs
+    created_at: 2026-12-30T14:11:29.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68a22230148f
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefchanges-fakes-test-fakechanges-proposefief
+    to: TEST-ui-fief-changes
+    created_at: 2026-12-30T14:41:45.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0198e2e634b
   - type: implements
     from: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
     to: REQ-fiefs-owners-fee-rule
@@ -1938,3 +2008,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4edf85eeea73
+  - type: executable_for
+    from: SYM-revokesale-views-ui-sales-test-testarevokedfiefssaleiscancelledonitspage
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-31T11:49:31.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e31f5a5d1c4
+  - type: covered_by
+    from: SYM-m1-views-ui-emptyaccount-syncruns
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:03:19.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eee4b1ac9b08
+  - type: implements
+    from: SYM-m1-views-ui-emptyaccount-syncruns
+    to: REQ-ui-empty-account-first-step
+    created_at: 2026-12-31T18:03:19.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7860f3d26384
+  - type: implements
+    from: SYM-lotfix-ingest-lotlines-ispart
+    to: REQ-ingest-bond-lot-pasted-table
+    created_at: 2026-12-31T17:56:32.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7606b6ca698
+  - type: covered_by
+    from: SYM-lotfix-ingest-lotlines-ispart
+    to: TEST-ingest-lot-misread
+    created_at: 2026-12-31T17:56:32.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c738af285ff
+  - type: specified_by
+    from: REQ-decision-d239-15-approved-lasts-seven-days
+    to: SCEN-core-approval-lapses-untraded
+    created_at: 2026-12-31T18:45:29.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5a048650a38
+  - type: specified_by
+    from: REQ-decision-d239-15-approved-lasts-seven-days
+    to: SCEN-fiefs-approval-lapses
+    created_at: 2026-12-31T18:45:29.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e049d717582
+  - type: implements
+    from: SYM-feerule-cmd-core-fiefconnections-ownersrules-feesknown
+    to: REQ-decision-d291-8-fee-rule-must-be-set
+    created_at: 2026-12-31T19:14:15.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df23ab152eed

@@ -178,21 +178,13 @@ func (o *playedOwner) kills(ctx context.Context, scope identity.KillScope) (*fie
 
 // switchesAgentsOn turns models and the agents on in Settings, each with its audit entry, as the
 // fief goes on in the demo.
-//
-// The agents' toggle is stored without the settings' use case only while Feature.Built is false for
-// agents, since that case refuses it until they are released. The change that releases them, which
-// also deletes the stored toggle in a migration, has this call SetFeature instead, so that nothing
-// goes past Settings.
 func (o *playedOwner) switchesAgentsOn(ctx context.Context, pool *pgxpool.Pool, changes *outbox, now func() time.Time) error {
-	audit := settingsAudit{out: changes}
 	owners := &ownerSessions{auth: o.auth, origins: o.origins, noSession: modelsapp.ErrNoSession, notOwner: modelsapp.ErrNotOwner}
-	store := modelspg.New(joined(pool))
-	if err := modelsapp.NewSettings(store, owners).WithAudit(audit, now).SetEnabled(ctx, playedOrigin, o.session, true); err != nil {
+	settings := modelsapp.NewSettings(modelspg.New(joined(pool)), owners).WithAudit(settingsAudit{out: changes}, now)
+	if err := settings.SetEnabled(ctx, playedOrigin, o.session, true); err != nil {
 		return fmt.Errorf("turning models on: %w", err)
 	}
-	if err := store.SaveToggle(ctx, modelrouter.FeatureAgents, true, func(ctx context.Context) error {
-		return audit.RecordChange(ctx, &modelsapp.SettingChange{At: now().UTC(), Session: string(o.id), Setting: "feature:" + string(modelrouter.FeatureAgents) + ":on"})
-	}); err != nil {
+	if err := settings.SetFeature(ctx, playedOrigin, o.session, string(modelrouter.FeatureAgents), true); err != nil {
 		return fmt.Errorf("turning agents on: %w", err)
 	}
 	return nil

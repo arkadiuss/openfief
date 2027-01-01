@@ -102,6 +102,20 @@ func wantAnswer(t *testing.T, what string, may func(context.Context) error, why 
 	}
 }
 
+// TestActivatingSaysThatPermissionsArentEnforced checks that a core without agents' permissions gives that as the reason,
+// and not that agents are off, and that one where they are off doesn't.
+func TestActivatingSaysThatPermissionsArentEnforced(t *testing.T) {
+	t.Parallel()
+	policy := identityapp.NewGrantPolicy(nil, nil)
+	on := fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: map[modelrouter.Feature]bool{modelrouter.FeatureAgents: true}}}
+	if err := newAgentGate(on, policy, nil).MayActivate(t.Context()); !errors.Is(err, fiefsapp.ErrAgentsNotEnforced) {
+		t.Errorf("agents on: MayActivate = %v, want ErrAgentsNotEnforced", err)
+	}
+	if err := newAgentGate(fakeSwitch{}, policy, nil).MayActivate(t.Context()); err == nil || errors.Is(err, fiefsapp.ErrAgentsNotEnforced) {
+		t.Errorf("agents off: MayActivate = %v, want that they are off", err)
+	}
+}
+
 // TestActivatingAsksNoSpiceDB checks that a core on SpiceDB says whether a fief may
 // become active without a call to it, which no change's transaction makes, and that the
 // switch still decides.
@@ -113,6 +127,8 @@ func TestActivatingAsksNoSpiceDB(t *testing.T) {
 	for name, a := range map[string]identityapp.Authorizer{
 		"SpiceDB down": m.watch(authorization{authorizer: fiefKnower{err: errDown}}).authorizer,
 		"no key yet":   gatedAuthorization(gateFor(t, &out)).authorizer,
+		// As the core has it: the gate lists accounts, so the monitor wraps it in a type of its own.
+		"no key yet, watched": m.watch(gatedAuthorization(gateFor(t, &out))).authorizer,
 	} {
 		if err := newAgentGate(fakeSwitch{sw: on}, a, nil).MayActivate(t.Context()); err != nil {
 			t.Errorf("%s: MayActivate = %v, want nil", name, err)

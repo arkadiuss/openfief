@@ -94,6 +94,14 @@ func (w *worthNow) Current(context.Context, *fiefsapp.Record) (fiefsapp.WorthNow
 	return fiefsapp.WorthNow{Strict: &w.v, Latest: &w.v}, w.err
 }
 
+// wantOpenOrders fails the test unless the page counts n open orders of the fief's agent.
+func wantOpenOrders(t *testing.T, page *views.Fief, n int) {
+	t.Helper()
+	if diff := cmp.Diff(&n, page.OpenOrders); diff != "" {
+		t.Errorf("the open orders of the agent (-want +got):\n%s", diff)
+	}
+}
+
 // TestAFiefsPageHasItsWholeBudget reads an active fief that holds units, has a buy
 // open and a kill of another agent standing: its terms, the parts of its usage and
 // what is left, and the names of what it is on.
@@ -114,7 +122,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	pages.values = &worthNow{v: fiefs.Valuation{Peak: zloty(t, "5000"), Value: zloty(t, "4999")}}
 	got, err := pages.Fief(t.Context(), "fief-1")
 	noErr(t, "reading the page", err)
-	limit, fall := kernel.NewDecimal(20, 0), kernel.NewDecimal(2, -2)
+	limit, fall, open := kernel.NewDecimal(20, 0), kernel.NewDecimal(2, -2), 1
 	want := views.Fief{
 		ID: "fief-1", State: "active", Since: f.at, Agent: "agent-1", Sleeve: "sleeve-1", SleeveName: "Satellite", Account: "account-1", AccountName: "Agents",
 		Mode: "autotrade", Lease: zloty(t, "5000"), Gains: "sweep", DrawdownLimit: &limit,
@@ -123,16 +131,25 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			// them. The fee paid is a loss, not a cost.
 			Reserved: zloty(t, "502"), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1"), Shortfall: zloty(t, "1"), Total: zloty(t, "1504"), Left: zloty(t, "3496"),
 		},
-		Value:        &views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall},
-		Latest:       &views.FiefLatestValue{FiefValue: views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall}},
-		Thesis:       views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2},
-		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
-		Tradable:     []views.FiefTradable{{Instrument: f.in}},
+		Value:    &views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall},
+		Latest:   &views.FiefLatestValue{FiefValue: views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall}},
+		Thesis:   views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2, Versions: bothVersions()},
+		Holdings: []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
+		Tradable: []views.FiefTradable{{Instrument: f.in}},
+		Rules: &views.FiefRules{
+			Instruments: []ledger.Instrument{f.in}, MayBuy: true, MaySell: true, LargestBuy: zloty(t, "2000"), Expires: f.at.Add(30 * 24 * time.Hour),
+			BandPercent: kernel.NewDecimal(10, 0), MaxOrders: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
+		},
+		RulesVersion: 1, Connected: true, OpenOrders: &open,
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 		AgentImage:   "registry.example/agent-1:1", AgentImageSince: f.at,
 	}
 	if diff := cmp.Diff(want, got, asViews()); diff != "" {
 		t.Errorf("the page (-want +got):\n%s", diff)
+	}
+	f.exec(t, "UPDATE execution.broker_order SET broker_order_id = '' WHERE intent_id = 'buy-2'")
+	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.OpenOrders != nil {
+		t.Errorf("with an order whose row doesn't say which it is the page counts %v (%v), want it to say nothing", got.OpenOrders, err)
 	}
 	pages.theses = fiefNames{noThesis: true}
 	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Mode != "autotrade" || !cmp.Equal(views.FiefThesis{ID: fiefThesis, Approved: 1}, got.Thesis) {
@@ -174,6 +191,11 @@ func wantWorth(t *testing.T, got *views.Fief, value *views.FiefValue, latest *vi
 	}
 }
 
+// bothVersions are the versions of the thesis that fiefNames has.
+func bothVersions() []views.FiefThesisVersion {
+	return []views.FiefThesisVersion{{Version: 1, Statement: "It grows."}, {Version: 2, Statement: "It still grows.", Horizon: "long_term"}}
+}
+
 // TestAFiefShowsItsThesisAsItIsNow reads a proposed fief, which has no approved version
 // and shows the latest text, and an active one whose approved version no longer has the
 // text the owner signed: the page then names that version and shows no text.
@@ -184,7 +206,7 @@ func TestAFiefShowsItsThesisAsItIsNow(t *testing.T) {
 	f.propose(t, "fief-2", "5000")
 	for id, want := range map[string]views.FiefThesis{
 		"fief-1": {ID: fiefThesis, Approved: 1},
-		"fief-2": {ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
+		"fief-2": {ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2, Versions: bothVersions()},
 	} {
 		got, err := f.pages().Fief(t.Context(), id)
 		noErr(t, "reading the page", err)

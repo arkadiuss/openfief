@@ -1392,20 +1392,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c795011523
-  - type: implements
-    from: SYM-m1-execution-app-selling-sale-id
-    to: REQ-execution-owner-sale
-    created_at: 2026-12-25T07:05:59.890Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fd0a59ae95e7
-  - type: covered_by
-    from: SYM-m1-execution-app-selling-sale-id
-    to: TEST-core-fief-sale
-    created_at: 2026-12-25T07:05:59.981Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4c48db38fec1
   - type: covered_by
     from: SYM-approval-views-ui-fiefreapproval-autonomyfacts
     to: TEST-ui-fief-reapproval
@@ -1770,3 +1756,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73e7f2b262d8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-changefiefrules
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T12:43:27.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-523810cc5b41
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-changefiefrules
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T12:43:27.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31e95cf60f2c
+  - type: implements
+    from: SYM-ownsale-views-ui-sales-salerefusalwords
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:09:44.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-323928d08644
+  - type: covered_by
+    from: SYM-ownsale-views-ui-sales-salerefusalwords
+    to: TEST-ui-owner-sales
+    created_at: 2026-12-30T14:09:44.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c459be0bd72b
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-outcome
+    to: TEST-demo-seed-once-written
+    created_at: 2026-12-30T17:29:04.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f03999b0287
+  - type: covered_by
+    from: SYM-m1-views-ui-accountsource-aftercreating
+    to: TEST-ui-first-steps
+    created_at: 2026-12-31T17:39:33.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d94a4d9c4c0
+  - type: implements
+    from: SYM-m1-views-ui-accountsource-aftercreating
+    to: REQ-ui-first-data-steps
+    created_at: 2026-12-31T17:39:33.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78798cb1b2b7
+  - type: executable_for
+    from: SYM-fiefread-cmd-core-fiefaccess-test-readersfixture-checkfieflist
+    to: TEST-core-fief-access
+    created_at: 2026-12-31T20:40:45.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f4ffbbe319c

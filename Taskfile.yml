@@ -601,7 +601,8 @@ tasks:
             go test -tags e2e -count=1 -v -timeout 40m -run '^TestUpgrade' ./test/e2e/... || upgrade=$?
         fi
         # TestGhostfolio runs in its own shard (task e2e:ghostfolio).
-        go test -tags e2e -count=1 -v -timeout 20m -skip '^(TestBundle|TestUpgrade|TestGhostfolio)' ./test/e2e/...
+        # Its install has 16 minutes (installTimeout in test/e2e/main_test.go). CI's job has an hour, about half of it gone here.
+        go test -tags e2e -count=1 -v -timeout 26m -skip '^(TestBundle|TestUpgrade|TestGhostfolio)' ./test/e2e/...
         if [ "$bundle" -ne 0 ]; then
           echo 'e2e: the bundle run failed (see the TestBundle output above)' >&2
           exit "$bundle"
@@ -631,7 +632,7 @@ tasks:
     cmds:
       - bash scripts/assert-local-cluster.sh
       - task: cnpg:manifest
-      # The same TestMain install as task e2e's demo run, signing only the UI and the Ghostfolio view
+      # The same TestMain install as task e2e's demo run, signing only the demo's plugins and the Ghostfolio view
       # (OPENFIEF_E2E_SHARD), which are all task e2e:images SHARD=ghostfolio pushed.
       - |
         set -e
@@ -641,10 +642,11 @@ tasks:
         fi
         . '{{.E2E_REGISTRY_ENV}}'
         export PATH='{{.BIN}}':"$PATH" OPENFIEF_E2E_CNPG_MANIFEST='{{.CNPG_MANIFEST}}' OPENFIEF_E2E_SHARD=ghostfolio
-        go test -tags e2e -count=1 -v -timeout 30m -run '^TestGhostfolio$' ./test/e2e/
+        # The install has 16 minutes of these (installTimeout in test/e2e/main_test.go), and CI's job 40 in all.
+        go test -tags e2e -count=1 -v -timeout 28m -run '^TestGhostfolio$' ./test/e2e/
 
   e2e:images:
-    desc: 'Build the core, operator, egress-proxy, demo-seed, fixture, nbp-fx, ui, model-openai, xtb, ibkr-flex, eodhd and treasury-bonds images from this checkout (Docker), load them into the local e2e cluster, pushing the plugins, nbp-fx, ui, model-openai, xtb, ibkr-flex, eodhd and treasury-bonds, to the suite''s registry instead, and the bundle''s core, operator and egress-proxy there too, e.g. task e2e:images CLUSTER=k3d; SHARD=ghostfolio builds only core, operator, egress-proxy, demo-seed, ui, model-openai and ghostfolio for task e2e:ghostfolio'
+    desc: 'Build the core, operator, egress-proxy, demo-seed, fixture, nbp-fx, ui, model-openai, agent-scripted, xtb, ibkr-flex, eodhd and treasury-bonds images from this checkout (Docker), load them into the local e2e cluster, pushing the plugins, nbp-fx, ui, model-openai, agent-scripted, xtb, ibkr-flex, eodhd and treasury-bonds, to the suite''s registry instead, and the bundle''s core, operator and egress-proxy there too, e.g. task e2e:images CLUSTER=k3d; SHARD=ghostfolio builds only core, operator, egress-proxy, demo-seed, ui, model-openai, agent-scripted and ghostfolio for task e2e:ghostfolio'
     requires:
       vars: [CLUSTER]
     cmds:

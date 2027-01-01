@@ -1728,3 +1728,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-536f1aca4058
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-string
+    to: TEST-core-fief-changes
+    created_at: 2026-12-30T11:45:39.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ca75aa7e403
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefchoicesleeve-string
+    to: REQ-views-owner-changes-fiefs
+    created_at: 2026-12-30T11:45:39.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af3cc7c9734
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:52:07.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-966d2e2a61d1
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-sellresponse-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:52:07.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd0d1d2536c1
+  - type: executable_for
+    from: SYM-regroup-execution-app-handregroup-test-regrouping
+    to: TEST-execution-hand-regrouped
+    created_at: 2026-12-30T17:17:02.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c5654bb57e1
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-coreschemas-test-beginload
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-30T14:39:59.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1885101d95f2
+  - type: covered_by
+    from: SYM-m1-ingest-lotlines-badline
+    to: TEST-ingest-lot-lines
+    created_at: 2026-12-31T12:37:24.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b5aaf17498e
+  - type: implements
+    from: SYM-m1-ingest-lotlines-badline
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:37:24.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16641d58d747
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getskipped
+    to: TEST-core-bond-lots
+    created_at: 2026-12-31T12:57:29.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c29fca9e42d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-ingest-v1-bond-lots-pb-bondlotline-getskipped
+    to: REQ-ingest-bond-lot-list
+    created_at: 2026-12-31T12:57:29.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-845b746f73a4
+  - type: validates
+    from: TEST-core-fief-value
+    to: REQ-decision-d246-7-drawdown-item-offers-the-confirmed-sale
+    created_at: 2026-12-31T18:56:11.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a17e44a046f
+  - type: validates
+    from: TEST-core-fief-value
+    to: REQ-decision-d246-8-value-takes-the-latest-price-of-each-holding
+    created_at: 2026-12-31T18:57:10.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-875e4a6e878f
+  - type: validates
+    from: TEST-core-fief-value
+    to: REQ-decision-d246-9-unknown-value-is-told
+    created_at: 2026-12-31T18:58:00.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fd93266c83

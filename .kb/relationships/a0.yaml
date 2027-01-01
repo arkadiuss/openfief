@@ -1742,3 +1742,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f581a45597a
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-reset
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:39:55.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b22d2a8e39db
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleholding-reset
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:39:56.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f41e714f250c
+  - type: implements
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protoreflect
+    to: REQ-ui-owner-sales
+    created_at: 2026-12-30T14:43:28.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d78edb975d
+  - type: covered_by
+    from: SYM-ownsale-sdk-go-gen-openfief-views-v1-sale-service-pb-saleorderholding-protoreflect
+    to: TEST-views-sale-service
+    created_at: 2026-12-30T14:43:28.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895df9e151d8
+  - type: executable_for
+    from: SYM-m1-views-ui-emptyaccount-test-testemptyaccountconnectedtwice
+    to: TEST-ui-empty-account
+    created_at: 2026-12-31T18:02:45.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c981d21105f2
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-fief
+    to: REQ-decision-d253-2-agent-sees-its-own-fief-alone
+    created_at: 2026-12-31T19:00:23.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4e19c412143
+  - type: implements
+    from: SYM-m1-fiefs-pricing-saleprice
+    to: REQ-decision-d266-2-signature-covers-the-percentage
+    created_at: 2026-12-31T19:05:24.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea40d8d1ed0
+  - type: executable_for
+    from: SYM-fiefread-views-app-fiefview-fiefview-test-records-ids
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-31T20:43:01.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33846291ba16
