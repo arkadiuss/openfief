@@ -90,24 +90,24 @@ Today it holds more: 102 files and 20,161 lines outside tests, against 39 and 7,
 |---|---|---|
 | A decision: a rule, a derivation, or what follows from an event | Which cash backs a lease (`fiefcash.go`), which close values a fief (`fiefvalue.go`), what an agent is told of (`wakeevents.go`) | The `app` package of the context that owns the decision, or its domain package when it is pure |
 | A loop with state | `drawdownwatch.go`, `intentdriver.go`, `tradingloop.go` | That context's `jobs` adapter, as `orchestration/jobs` and `portfolio/jobs` are |
-| A translator: it reads one context to answer another's port | `fiefturnover.go`, `fiefprices.go` | An adapter of the context it answers (below) |
+| A translator: it reads one context to answer another's port | `fiefturnover.go`, `fiefprices.go` | It stays, named in a list (below) |
 | What a page is composed of | `fiefpages.go`, `fiefwaiting.go`, `fiefchoices.go` | `views/app/fiefview` |
 | The demo's market and simulator | Built inside `newTrading` | Handed to `newTrading` from outside, as a real broker will be |
 
 **Ports ask for facts.** A port asks another context for what that context owns: an account's transactions, a sleeve's role. What the consumer makes of it is the consumer's use case. A port that asks for the consumer's own answer, as `SleeveCash` asks for the cash a lease may be backed by, leaves the derivation with no owner.
 
-**Translators.** A translator is an adapter of the context whose port it answers, in a package named for the context it reads. It may import that context's `app` and domain packages along an arrow the context map names, as `execution/postgres` imports `fiefs/app`. It reads and converts types and decides nothing: it holds no rule and joins no two contexts. When two contexts would read each other, the translator belongs to the one downstream, so no arrow points both ways. A new arrow is the author's to allow, like a new context.
+**Translators.** A translator reads one context to answer another's port. It converts types and decides nothing: it holds no rule and joins no two contexts' data into an answer. Translators stay in `cmd/core`. The architecture test's exceptions name each one with the port it answers, the context it reads and the reason, so a new coupling between contexts is a line that someone reviews.
 
-The map then has two kinds of arrow. Today's say what a context's domain and `app` packages may import, and they stay as they are. The new ones say only what a translator package may read, and the architecture test tracks the two apart. Identity and attention need no arrow: every context writes audit entries, asks who the owner is and raises attention, so any context's translator may call their `app` packages.
-
-Where translators live is the choice the author has not made. The other way leaves them in `cmd/core` under the rule that they decide nothing: the map stays as it is, and only the second test below can guard it.
+Whether they leave too is the choice the author has not made. It waits until the decisions have moved and the translators can be counted. The other way makes each an adapter of the context whose port it answers, in a package that imports the context it reads along a context-map arrow, as `execution/postgres` imports `fiefs/app`. The author allows each arrow; identity and attention are open to every context's translator; and the new arrows are tracked apart from today's, which go on saying what a context's domain and `app` packages may import. That way buys a package boundary and costs the arrows and many small packages.
 
 **Architecture tests.** Each starts from a baseline of today's breaks, which only shrinks:
 
-- No type in `cmd/core` implements an interface that a context's `app` package declares.
+- No type in `cmd/core` implements an interface that a context's `app` package declares, unless the exceptions name it.
 - Nothing in `cmd/core` computes with or compares money, quantities or decimals, the demo's files aside.
 
-**Order.** The tests come first, so the count can only fall. Then the decisions, whose tests become table tests in their context; then the loops; then the translators and the pages. Each step changes no behavior.
+CI also prints two counts for `cmd/core`: its lines outside tests, and its functions that branch or loop three times or more, which are 120 today.
+
+**Order.** The tests come first, so the count can only fall. Then `newTrading` takes its market from outside; the events get typed kinds and the wake events move; then cash and values, the pages and the loops, whose rules get table tests in their context. Then the translators are counted. Each step changes no behavior.
 
 ## Architecture tests
 
