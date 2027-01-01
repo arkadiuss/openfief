@@ -118,7 +118,7 @@ Keep the command in a script, since you need the same flags again at every upgra
 # plugins/render.sh: writes every plugin's manifests. Run it, then read `git diff`.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=2026.11.0-alpha.3
+VERSION=2026.11.0-alpha.4
 
 render() { # <instance> <catalog name> [flags of plugin install]
   local yaml

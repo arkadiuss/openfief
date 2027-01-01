@@ -11,7 +11,7 @@ covers:
 
 Every OpenFief release, an alpha included, ships everything an install needs as assets of its GitHub release, its database included, and the first release is an alpha. This guide installs one on a cluster of your own, with synthetic or real data, and checks every file and image it runs against the identity of OpenFief's release pipeline, or against a pinned checksum, before anything reaches the cluster. If Flux or Argo CD should apply it from a repository, read steps 1 to 3 here and go on with [Manage OpenFief with GitOps](gitops.md).
 
-An alpha is a GitHub pre-release, so the releases page lists it, but `latest` never points at it: name its version. The examples use `2026.11.0-alpha.3`; use the version you are installing.
+An alpha is a GitHub pre-release, so the releases page lists it, but `latest` never points at it: name its version. The examples use `2026.11.0-alpha.4`; use the version you are installing.
 
 | Asset | What it is |
 |---|---|
@@ -46,7 +46,7 @@ flowchart LR
 ## 1. Download the assets
 
 ```bash
-VERSION=2026.11.0-alpha.3
+VERSION=2026.11.0-alpha.4
 OS=linux     # or darwin
 ARCH=amd64   # or arm64
 gh release download "$VERSION" --repo arkadiuss/openfief \
@@ -99,7 +99,7 @@ sed -n 's/^ *image: *//p' "openfief-install-$VERSION.yaml" | sort -u | grep '^gh
   done
 ```
 
-It takes every image of OpenFief's the file runs and prints `verified` for three of them, the operator, the egress proxy and the core, each as `ghcr.io/arkadiuss/openfief/<name>@sha256:<digest>`. An image it doesn't print, or one named by a tag rather than a digest, means the file isn't the one the release signed. The file runs one image that isn't OpenFief's, which no OpenFief signature covers, so the command leaves it out: SpiceDB (`quay.io/authzed/spicedb`). It is named by its version and its digest in the file (`sed -n 's/^ *image: *//p' "openfief-install-$VERSION.yaml" | grep -v '^ghcr.io/'`); Authzed publishes no signature for it, so compare the digest with the registry's for that version if you want to check what it is. The Job that generates SpiceDB's credentials runs the core's own image, which the command above verifies with the rest. SpiceDB is the authorization database the core can use to decide which accounts a token or a plugin views ([Identity](../concepts/identity.md#authorization)); the core starts on its own rules by default and leaves it idle until you switch the core to it.
+It takes every image of OpenFief's the file runs and prints `verified` for three of them, the operator, the egress proxy and the core, each as `ghcr.io/arkadiuss/openfief/<name>@sha256:<digest>`. An image it doesn't print, or one named by a tag rather than a digest, means the file isn't the one the release signed. The file runs one image that isn't OpenFief's, which no OpenFief signature covers, so the command leaves it out: SpiceDB (`quay.io/authzed/spicedb`). It is named by its version and its digest in the file (`sed -n 's/^ *image: *//p' "openfief-install-$VERSION.yaml" | grep -v '^ghcr.io/'`); Authzed publishes no signature for it, so compare the digest with the registry's for that version if you want to check what it is. The Job that generates SpiceDB's credentials runs the core's own image, which the command above verifies with the rest. SpiceDB is the authorization database the core can use to decide which accounts a token or a plugin views ([Identity](../concepts/identity.md#authorization)); the core uses it by default ([Run without SpiceDB](#run-without-spicedb)).
 
 ## 4. Install CloudNativePG
 
@@ -212,7 +212,7 @@ An upgrade puts a newer release over the one you run, with the same files, the s
 
    **Keep your own major version.** From the first release after `2026.11.0-alpha.3` on, our file pins PostgreSQL 18 in `spec.imageName`. If the first number above isn't 18, don't copy that line: leave `spec.imageName` in your copy at the image the second command printed. A newer major version there makes CloudNativePG upgrade the database as soon as you apply the file, without asking and with the database stopped, and an older one is refused. OpenFief itself doesn't need 18; approvals need 17 or newer. Upgrade the major version on its own, another day, after a backup.
 
-   `openfief-db-$VERSION.yaml` is the one file you edited, so don't apply the new one over it: compare it with the file you applied, `diff openfief-db-<old version>.yaml openfief-db-$VERSION.yaml`, copy what changed into your edited copy and apply that. The first release after `2026.11.0-alpha.3` also adds `log_min_messages` and `log_min_error_statement` under `spec.postgresql.parameters`: copy both, they keep your holdings out of the database's log. A release can add objects to it: the first release after `2026.11.0-alpha.1` adds SpiceDB's `Database` and its `managed` role (step 5 above). They are required: SpiceDB answers authorization by default, and without its role and database it can't start, so the new core refuses every authorization check and doesn't become ready, and its `/readyz` and log say that the `openfief-db` cluster has no role or no database `spicedb` yet. [Run without SpiceDB](#run-without-spicedb) if you'd rather not run it. Then wait for the cluster:
+   `openfief-db-$VERSION.yaml` is the one file you edited, so don't apply the new one over it: compare it with the file you applied, `diff openfief-db-<old version>.yaml openfief-db-$VERSION.yaml`, copy what changed into your edited copy and apply that. The first release after `2026.11.0-alpha.3` also adds `log_min_messages` and `log_min_error_statement` under `spec.postgresql.parameters`: copy both, they keep your holdings out of the database's log. It also adds `smartShutdownTimeout: 10` under `spec`, so that restarting the database doesn't wait minutes for open connections. A release can add objects to it: the first release after `2026.11.0-alpha.1` adds SpiceDB's `Database` and its `managed` role (step 5 above). They are required: SpiceDB answers authorization by default, and without its role and database it can't start, so the new core refuses every authorization check and doesn't become ready, and its `/readyz` and log say that the `openfief-db` cluster has no role or no database `spicedb` yet. [Run without SpiceDB](#run-without-spicedb) if you'd rather not run it. Then wait for the cluster:
 
    ```bash
    kubectl apply --server-side -f openfief-db.yaml   # your copy, with the new release's changes in it
@@ -251,7 +251,16 @@ OpenFief's end-to-end tests run this upgrade, on k3s and on kind, from the publi
 ## What next
 
 - [Expose OpenFief](expose.md): reach the install from your browser and scripts without a port-forward.
-- [Import an XTB account](xtb.md), and the other connectors in the catalog, with `openfief plugin install <name> --version "$VERSION"` ([Plugins](../concepts/plugins.md)).
+- Install a connector for each thing you hold, with `openfief plugin install <name> --version "$VERSION"` ([Plugins](../concepts/plugins.md)):
+
+  | For | `<name>` |
+  |---|---|
+  | An XTB account | `xtb` ([Import an XTB account](xtb.md)) |
+  | An Interactive Brokers account | `ibkr-flex` |
+  | Polish treasury bonds | `treasury-bonds` |
+  | Exchange rates from the Polish central bank | `nbp-fx` |
+  | Prices of shares and funds | `eodhd` |
+
 - [Manage OpenFief with GitOps](gitops.md): keep the install and its plugins in a repository that Flux or Argo CD applies.
 - [Script the read API](read-api.md).
 
