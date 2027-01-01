@@ -61,12 +61,18 @@ func (s *Store) AddReview(ctx context.Context, w *app.WrittenReview) error {
 	if err != nil {
 		return fmt.Errorf("writing a review: %w", err)
 	}
-	return s.exec(ctx, "storing a review", `INSERT INTO orchestration.review (wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body)
-		VALUES ($1, $2, $3, $4, $5, $6, $7)`, w.Wake, string(w.Fief), string(w.Agent), w.Install, w.ThesisVersion, w.Written, body)
+	kinds := make([]string, 0, len(w.WakeEvents))
+	for _, k := range w.WakeEvents {
+		kinds = append(kinds, string(k))
+	}
+	return s.exec(ctx, "storing a review", `INSERT INTO orchestration.review (wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body,
+			wake_cause, wake_began_at, wake_event_kinds)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`, w.Wake, string(w.Fief), string(w.Agent), w.Install, w.ThesisVersion, w.Written, body,
+		string(w.WakeCause), w.WakeBegan, kinds)
 }
 
 // reviewColumns are what oneReview reads.
-const reviewColumns = "SELECT wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body FROM orchestration.review "
+const reviewColumns = "SELECT wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body, wake_cause, wake_began_at, wake_event_kinds FROM orchestration.review "
 
 // ReviewOf returns the wake's review, nil when it has none.
 func (s *Store) ReviewOf(ctx context.Context, id app.WakeID) (*app.WrittenReview, error) {
@@ -83,8 +89,9 @@ func (s *Store) oneReview(ctx context.Context, query string, args ...any) (*app.
 		out         app.WrittenReview
 		fief, agent string
 		stored      []byte
+		kinds       []string
 	)
-	err := s.db.QueryRow(ctx, query, args...).Scan(&out.Wake, &fief, &agent, &out.Install, &out.ThesisVersion, &out.Written, &stored)
+	err := s.db.QueryRow(ctx, query, args...).Scan(&out.Wake, &fief, &agent, &out.Install, &out.ThesisVersion, &out.Written, &stored, &out.WakeCause, &out.WakeBegan, &kinds)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil //nolint:nilnil // no review is an ordinary answer
 	}
@@ -98,7 +105,10 @@ func (s *Store) oneReview(ctx context.Context, query string, args ...any) (*app.
 	if out.Review, err = body.review(); err != nil {
 		return nil, fmt.Errorf("reading a stored review: %w", err)
 	}
-	out.Fief, out.Agent, out.Written = fiefs.ID(fief), fiefsapp.AgentID(agent), out.Written.UTC()
+	out.Fief, out.Agent, out.Written, out.WakeBegan = fiefs.ID(fief), fiefsapp.AgentID(agent), out.Written.UTC(), out.WakeBegan.UTC()
+	for _, k := range kinds {
+		out.WakeEvents = append(out.WakeEvents, orchestration.EventKind(k))
+	}
 	return &out, nil
 }
 

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -32,6 +33,7 @@ func writtenReview(t *testing.T, f *wakesFixture, wake orchestrationapp.WakeID, 
 	noErr(t, "the day", err)
 	return &orchestrationapp.WrittenReview{
 		Wake: wake, Fief: "fief-1", Agent: "agent-1", Install: install, ThesisVersion: 2, Written: f.at,
+		WakeCause: orchestration.CauseEvent, WakeBegan: f.at.Add(-time.Minute), WakeEvents: []orchestration.EventKind{orchestration.EventFill, orchestration.EventPolicyDenied},
 		Review: orchestration.Review{
 			Holds: orchestration.ThesisHoldsYes, Nearest: nearest,
 			Changes:    []orchestration.ReviewChange{{Change: "a change", Sources: []string{"one", "two"}}},
@@ -64,6 +66,13 @@ func TestReviewsAreKept(t *testing.T) {
 		t.Fatalf("forgetting the wakes: %d, %v", n, err)
 	}
 	latestIs(t, s, "install-1", id)
+	// With the wake gone the review still says why and when it began.
+	kept, err := s.ReviewOf(t.Context(), id)
+	noErr(t, "reading the review of a forgotten wake", err)
+	want := writtenReview(t, f, id, "install-1", "nearest")
+	if kept.WakeCause != want.WakeCause || !kept.WakeBegan.Equal(want.WakeBegan) || !slices.Equal(kept.WakeEvents, want.WakeEvents) {
+		t.Errorf("the forgotten wake is %s of %v, told of %v", kept.WakeCause, kept.WakeBegan, kept.WakeEvents)
+	}
 }
 
 // reviewedWake runs a wake of fief-1 to its end, with a review that is stored while it runs, and

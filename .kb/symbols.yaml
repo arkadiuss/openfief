@@ -425324,3 +425324,15 @@ symbols:
         target: TEST-orchestration-review
       - type: implements
         target: REQ-orchestration-review-shape
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantkeptofwake
+    title: awakeAgent.wantKeptOfWake
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T20:13:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written

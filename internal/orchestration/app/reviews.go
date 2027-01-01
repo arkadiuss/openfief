@@ -22,6 +22,12 @@ type WrittenReview struct {
 	ThesisVersion int
 	Written       time.Time
 	Review        orchestration.Review
+	// WakeCause, WakeBegan and WakeEvents are why and when the wake began, and the kinds of the
+	// events it told the agent of, oldest first. The core takes them from the wake, never from the
+	// agent, and the review keeps them: a wake and its events are forgotten (Wakes.Forget).
+	WakeCause  orchestration.Cause
+	WakeBegan  time.Time
+	WakeEvents []orchestration.EventKind
 }
 
 // ReviewStore keeps the agents' reviews, which are never changed or deleted (D-298).
@@ -77,7 +83,13 @@ func (s *Wakes) addReview(ctx context.Context, id WakeID, install string, thesis
 	if err != nil {
 		return fmt.Errorf("the time of a review: %w", err)
 	}
-	written := &WrittenReview{Wake: id, Fief: w.Fief, Agent: w.Agent, Install: install, ThesisVersion: thesisVersion, Written: at, Review: *r}
+	written := &WrittenReview{
+		Wake: id, Fief: w.Fief, Agent: w.Agent, Install: install, ThesisVersion: thesisVersion, Written: at, Review: *r,
+		WakeCause: w.Cause, WakeBegan: w.Started,
+	}
+	for _, e := range w.Events {
+		written.WakeEvents = append(written.WakeEvents, e.Kind)
+	}
 	if err := s.Store.AddReview(ctx, written); err != nil {
 		return fmt.Errorf("storing it: %w", err)
 	}

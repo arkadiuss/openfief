@@ -1,5 +1,6 @@
 -- The review each agent writes of its fief in a wake (docs/DESIGN.md D-298). Reviews are kept and never written over,
--- so a wake that is forgotten leaves its review, which is why wake_id names no row. It is the one place of this schema
+-- so a wake that is forgotten leaves its review, which is why wake_id names no row and why the review keeps why and
+-- when its wake began. It is the one place of this schema
 -- with text of an agent's, which is T1 data (D-206): no log line has it (GR-12), and the audit log names the wake alone.
 -- The limits of its parts are the domain's (orchestration.Review.Check); the constraints here are the second line of
 -- defence.
@@ -13,7 +14,12 @@ CREATE TABLE orchestration.review (
     -- The version of the thesis the fief followed when it was written (D-301).
     thesis_version integer NOT NULL CHECK (thesis_version >= 1),
     written_at     timestamptz NOT NULL,
-    body           jsonb NOT NULL CHECK (jsonb_typeof(body) = 'object' AND octet_length(body::text) <= 131072)
+    body           jsonb NOT NULL CHECK (jsonb_typeof(body) = 'object' AND octet_length(body::text) <= 131072),
+    -- The wake's cause, when it began and the kinds of the events it told the agent of, oldest first, as the core had
+    -- them. The wake is forgotten after a year and its events before that.
+    wake_cause       text NOT NULL CHECK (wake_cause IN ('schedule', 'event', 'activation')),
+    wake_began_at    timestamptz NOT NULL,
+    wake_event_kinds text[] NOT NULL
 );
 CREATE INDEX review_latest ON orchestration.review (fief_id, install_uid, wake_id DESC);
 

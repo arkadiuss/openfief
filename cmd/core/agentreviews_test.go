@@ -93,6 +93,7 @@ func TestAnAgentWritesItsReview(t *testing.T) {
 		t.Errorf("the next wake is told of %v", got)
 	}
 	noErr(t, "a review of the next wake", a.writes(t, aReview("A later one.")))
+	a.wantKeptOfWake(t, orchestration.CauseEvent, orchestration.EventNewsTrigger)
 	if got := a.lastReview(t); got.GetReview().GetNearestInvalidation() != "A later one." {
 		t.Errorf("the latest review is %v", got)
 	}
@@ -103,6 +104,19 @@ func TestAnAgentWritesItsReview(t *testing.T) {
 	}
 	if strings.Contains(a.log.String(), "secret") {
 		t.Errorf("the log has a review's text:\n%s", a.log.String())
+	}
+}
+
+// wantKeptOfWake checks what the latest review keeps of its wake, which the core took from the wake
+// itself: its cause, when it began and the kinds of its events.
+func (a *awakeAgent) wantKeptOfWake(t *testing.T, cause orchestration.Cause, kinds ...orchestration.EventKind) {
+	t.Helper()
+	got, err := a.wakes.Store.LatestReview(t.Context(), "fief-1", "uid-one")
+	noErr(t, "the stored review", err)
+	w, err := a.wakes.Store.Wake(t.Context(), got.Wake)
+	noErr(t, "its wake", err)
+	if got.WakeCause != cause || w.Started.IsZero() || !got.WakeBegan.Equal(w.Started) || !slices.Equal(got.WakeEvents, kinds) {
+		t.Errorf("the review keeps a wake for %s of %v, told of %v; the wake began %v", got.WakeCause, got.WakeBegan, got.WakeEvents, w.Started)
 	}
 }
 
