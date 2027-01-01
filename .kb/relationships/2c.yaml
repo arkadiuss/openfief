@@ -2113,3 +2113,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-752a8fc6d969
+  - type: implements
+    from: SYM-m1-tools-corecount-count-counts
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:23:23.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b4a23fcf02e
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-counts
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:23:23.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5824c73479da

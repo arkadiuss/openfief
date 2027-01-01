@@ -2050,3 +2050,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d26dcbbae96
+  - type: specified_by
+    from: REQ-tooling-core-count
+    to: SCEN-tooling-core-count
+    created_at: 2027-01-01T19:23:00.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d96014854ef9

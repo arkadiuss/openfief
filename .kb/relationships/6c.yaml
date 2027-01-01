@@ -1854,3 +1854,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f90c2cb9e8c
+  - type: implements
+    from: SYM-m1-tools-corecount-count-compareserror
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:24:34.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c47a34dc78fe
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-compareserror
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:24:34.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32b4872365ba
+  - type: implements
+    from: SYM-m1-tools-corecount-count-countfile
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:44:40.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9da576516b8
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-countfile
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:44:40.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-258d6155eace

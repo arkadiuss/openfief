@@ -423730,3 +423730,157 @@ symbols:
         target: TEST-tooling-archtest-root-amounts
       - type: implements
         target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-corecount-count-counts
+    title: counts
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-count
+    title: count
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-branches
+    title: branches
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-errorcheck
+    title: errorCheck
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-compareserror
+    title: comparesError
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-isnil
+    title: isNil
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-nameserror
+    title: namesError
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-main-main
+    title: main
+    status: active
+    sourceFile: tools/corecount/main.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-main-run
+    title: run
+    status: active
+    sourceFile: tools/corecount/main.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-test-testcount
+    title: TestCount
+    status: active
+    sourceFile: tools/corecount/count_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-countfile
+    title: countFile
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:43:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count

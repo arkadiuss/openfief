@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f7472c1b4aa
+  - type: implements
+    from: SYM-m1-tools-corecount-count-nameserror
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:25:02.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a44a4ac3c6ee
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-nameserror
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:25:02.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b870d7bb2ff

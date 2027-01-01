@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0a67ca465ec
+  - type: implements
+    from: SYM-m1-tools-corecount-count-errorcheck
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:24:21.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-008b62034d59
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-errorcheck
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:24:21.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6f19dd1c2ab
