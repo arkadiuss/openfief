@@ -116,14 +116,14 @@ type reviewTexts struct {
 }
 
 // add checks the text that what names: not blank, at most limit characters, valid
-// UTF-8 and without control characters, which a line break is.
+// UTF-8 and without a character that isn't seen or that changes how others are.
 func (t *reviewTexts) add(what, text string, limit int) {
 	if t.err != nil {
 		return
 	}
 	switch n := utf8.RuneCountInString(text); {
-	case !utf8.ValidString(text) || strings.IndexFunc(text, unicode.IsControl) >= 0:
-		t.err = invalidReview("%s has a control character, such as a line break, or isn't UTF-8", what)
+	case !utf8.ValidString(text) || strings.IndexFunc(text, unshown) >= 0:
+		t.err = invalidReview("%s has a control or invisible character, such as a line break, or isn't UTF-8", what)
 	case strings.TrimSpace(text) == "":
 		t.err = invalidReview("%s is empty", what)
 	case n > limit:
@@ -132,6 +132,11 @@ func (t *reviewTexts) add(what, text string, limit int) {
 		t.runes += n
 	}
 }
+
+// unshown says whether r is a control or format character, or separates lines or paragraphs.
+// The format ones turn the direction of a text (U+202E) or can't be seen (U+200B, U+200D), so
+// that a text would read as another than it is.
+func unshown(r rune) bool { return unicode.In(r, unicode.Cc, unicode.Cf, unicode.Zl, unicode.Zp) }
 
 // count checks that a list has at most limit items.
 func (t *reviewTexts) count(what string, items, limit int) {

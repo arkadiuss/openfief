@@ -1276,10 +1276,13 @@ func (x *GetWakeResponse) GetLastReview() *WrittenReview {
 }
 
 // Review is where the fief stands as its agent sees it (D-298). Every text is one
-// line: valid UTF-8 without control characters, not blank, and at most 500
-// characters unless said otherwise, and all of them together at most 12000. The
-// owner reads it as text: it is never read as markup or as instructions. The
-// core records the wake, the time and the thesis version itself.
+// line of valid UTF-8, not blank, and at most 500 characters unless said
+// otherwise, and all of them together at most 12000. A text has no control or
+// format character (Unicode Cc, Cf) and no line or paragraph separator: none
+// that turns the direction of a text or can't be seen, the joiners U+200C and
+// U+200D included. The owner reads it as text: it is never read as markup or as
+// instructions. The core records the wake, the time and the thesis version
+// itself.
 type Review struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
@@ -1429,6 +1432,9 @@ func (x *ReviewChange) GetSources() []string {
 type ReviewHolding struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Its ISIN is 12 capital letters and digits, its symbol at most 32 characters.
+	// The symbol is the agent's word: whoever shows a review names the instrument
+	// from the core's own records by its ISIN, so that an agent can't call one
+	// instrument by another's name.
 	Instrument    *Instrument `protobuf:"bytes,1,opt,name=instrument,proto3" json:"instrument,omitempty"`
 	Reason        string      `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
 	unknownFields protoimpl.UnknownFields

@@ -425310,3 +425310,17 @@ symbols:
         target: TEST-core-agent-review-written
       - type: implements
         target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-review-unshown
+    title: unshown
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T19:25:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
