@@ -104,7 +104,7 @@ Whether they leave too is the choice the author has not made. It waits until the
 
 **Architecture tests.** Each starts from a baseline of today's breaks, which only shrinks:
 
-- No type in `cmd/core` implements an interface that a context's `app` package declares, unless the exceptions name it. The test does not see a port that is a function, such as `Told` in `execution/app`, which a closure answers with no type; it says so, and may count those later.
+- No type in `cmd/core` implements an interface that a context's `app` package declares, unless the exceptions name it. The test sees neither a port that is a function, such as `Told` in `execution/app`, which a closure answers with no type, nor a rule written as a plain function. It says so; the first it may count later, and the second shows in the count below.
 - Nothing in `cmd/core` computes with or compares money, quantities or decimals, the demo's files aside.
 
 CI also prints two counts for `cmd/core`: its lines outside tests, and its functions that branch or loop three times or more, which are 120 today.
