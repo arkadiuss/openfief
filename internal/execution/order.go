@@ -95,10 +95,14 @@ type Order struct {
 // FillBooking is what booking one fill against an order did: the breaches it
 // raises, for the fief to book with it (fiefs.Purchase.Breaches), or, for a
 // fill already booked under its ID, Repeated, in which case nothing changed
-// and nothing is to book, or Unexplained.
+// and nothing is to book, or OtherFigures, or Unexplained.
 type FillBooking struct {
 	Breaches []fiefs.Breach
 	Repeated bool
+	// OtherFigures says the fill's ID is booked to the order with other figures
+	// (Order.Contradicts): nothing changed, and the caller keeps the report
+	// apart, since it can't be booked (D-294).
+	OtherFigures bool
 	// Unexplained says the fill names an intent that was never routed, so no
 	// order of it can be at the broker: nothing is booked, and the caller hands
 	// the fill to the reconciler, which has to explain it (Intent.Fill).
@@ -152,14 +156,16 @@ func (o *Order) Remaining() kernel.Quantity {
 // its cancel confirmed filled, raises
 // fiefs.BreachPastOrder and marks the order for the reconciler. A late fill
 // within the confirmed quantity is normal and raises nothing. A fill whose ID
-// is already booked changes nothing and comes back Repeated. It fails only for
+// is already booked changes nothing and comes back Repeated, or OtherFigures
+// when it isn't the booked one (Contradicts). It fails only for
 // a fill it cannot book: no ID, no units, no price, a negative fee or another
 // currency.
 func (o *Order) Fill(f *Fill) (Order, FillBooking, error) {
 	if f.ID != "" && o.has(f.ID) {
 		next := *o
 		next.Fills = slices.Clone(o.Fills)
-		return next, FillBooking{Repeated: true}, nil
+		differs := o.Contradicts(f)
+		return next, FillBooking{Repeated: !differs, OtherFigures: differs}, nil
 	}
 	next, err := o.move(o.fillEvent(f))
 	if err != nil {
@@ -276,6 +282,15 @@ func (o *Order) Commit() (Order, error) {
 
 // Reconcile records that a committed order's fills match the broker's.
 func (o *Order) Reconcile() (Order, error) { return o.move(EventReconcile) }
+
+// Contradicts says whether the order has a fill booked under f's ID with other
+// figures: its units, what they cost or brought, or its fee. When the broker
+// made it is no figure, as one report may say it more exactly than another.
+func (o *Order) Contradicts(f *Fill) bool {
+	return slices.ContainsFunc(o.Fills, func(b Fill) bool {
+		return b.ID == f.ID && (!b.Quantity.Equal(f.Quantity) || !b.Cost().Equal(f.Cost()) || !b.Fee.Equal(f.Fee))
+	})
+}
 
 // unreported returns the units the order's cancel confirmed filled, up to its
 // quantity, that the broker has not reported, whether or not they are awaited.

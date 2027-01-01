@@ -168,7 +168,7 @@ func CauseWords() []string {
 		"past_limit", "past_order", "past_reservation", "fee_past_reservation", "past_lease", "past_holdings", "past_fee_schedule", "fee_not_checked", "past_fee_rule",
 		// Of a kept fill, and of a report of the broker's.
 		"outside_fief", "unexplained", "unreadable", "other_account", "unknown_intent", "invalid_order", "fee_not_bookable", "no_time",
-		"execution_id_taken", "not_the_fiefs", "refused",
+		"execution_id_taken", "other_figures", "not_the_fiefs", "refused",
 		// Of a difference.
 		"unreported_fill", "missing_fill", "unreported_end", "overbooked", "unknown_order", "still_open", "other_terms", "duplicate_order",
 		"missing_units", "missing_cash", "other_units", "other_cash", "direct_order",

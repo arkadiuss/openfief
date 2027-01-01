@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a29c22ff82d1
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-testafillreportedwithotherfiguresiskeptapart
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:11:20.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32736f84579a

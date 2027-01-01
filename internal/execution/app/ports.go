@@ -148,12 +148,16 @@ const (
 	WhyNoTime Why = "no_time"
 	// WhyTaken: another order of its account has a fill with its execution ID.
 	WhyTaken Why = "execution_id_taken"
+	// WhyOtherFigures: its order has a fill with its execution ID and other
+	// units, cost or fee. It may be the broker's correction (D-290), which
+	// nothing books yet.
+	WhyOtherFigures Why = "other_figures"
 )
 
 // Whys returns every one.
 func Whys() []Why {
 	return []Why{
-		WhyOutsideFief, WhyUnexplained, WhyUnreadable, WhyOtherAccount, WhyUnknownIntent, WhyInvalidOrder, WhyFee, WhyNoTime, WhyTaken,
+		WhyOutsideFief, WhyUnexplained, WhyUnreadable, WhyOtherAccount, WhyUnknownIntent, WhyInvalidOrder, WhyFee, WhyNoTime, WhyTaken, WhyOtherFigures,
 	}
 }
 

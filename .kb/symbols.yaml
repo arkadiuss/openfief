@@ -423522,3 +423522,85 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-lots-by-fill-time
+  - id: SYM-m1-execution-order-order-contradicts
+    title: Order.Contradicts
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fill-other-figures
+      - type: covered_by
+        target: TEST-execution-fill-other-figures
+      - type: implements
+        target: REQ-execution-fill-other-figures-kept
+  - id: SYM-m1-execution-app-orders-step-keepapart
+    title: step.keepApart
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fill-other-figures
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction
+      - type: implements
+        target: REQ-execution-fill-other-figures-kept
+  - id: SYM-m1-execution-intent-test-testafillwithotherfiguresisnorepeat
+    title: TestAFillWithOtherFiguresIsNoRepeat
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-fill-other-figures
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testafillreportedwithotherfiguresiskeptapart
+    title: TestAFillReportedWithOtherFiguresIsKeptApart
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fill-other-figures
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantkeptforotherfigures
+    title: ledgerFixture.wantKeptForOtherFigures
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fill-other-figures
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantansweredotherfigures
+    title: ledgerFixture.wantAnsweredOtherFigures
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fill-other-figures

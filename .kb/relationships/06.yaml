@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c68e4376782d
+  - type: verified_by
+    from: SCEN-execution-fill-other-figures
+    to: TEST-execution-fill-other-figures
+    created_at: 2027-01-01T17:10:09.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e184e95ab41
+  - type: verified_by
+    from: SCEN-execution-fill-other-figures
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:10:09.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-654e7005e6fa

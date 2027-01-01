@@ -2064,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74c11fb42d56
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantkeptforotherfigures
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:21:39.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c710d2ead9
