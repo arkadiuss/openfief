@@ -1,0 +1,36 @@
+/* What the agent's review adds to a fief's page (D-298). Semantic tokens only (docs/dev/design-system.md). */
+
+/* One part of a review: what the agent says, and OpenFief's own records beside it. They stand side by side on a wide
+   screen and one under the other on a narrow one, each under its own label, so the pairing never rests on position. */
+.review-part { padding: var(--space-4) 0; border-top: 1px solid var(--border); }
+.review-part > h3 { margin: 0 0 var(--space-2); }
+.review-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3) var(--space-5); }
+.review-label { margin: 0 0 var(--space-1); color: var(--label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.review-says .shown-text { width: auto; }
+.review-sources { margin: var(--space-3) 0 0; max-width: none; }
+.review-sources .review-label { display: block; }
+.review-records { padding-left: var(--space-4); border-left: 2px solid var(--border-strong); }
+.review-records p { margin: 0 0 var(--space-2); max-width: none; }
+.review-records > :last-child, .review-records .table { margin-bottom: 0; }
+.review-sent > li + li { margin-top: var(--space-2); }
+@media (max-width: 719px) {
+  .review-pair { grid-template-columns: minmax(0, 1fr); }
+  .review-records { padding-left: var(--space-3); }
+}
+
+/* What happened in the fief after the review was written. */
+.review-since { margin: var(--space-4) 0; }
+
+/* An order's reason: the review of the wake that sent it, one step away. */
+.order-why { margin: 0 0 var(--space-2); }
+
+/* The earlier reviews: one row a wake, from the core's records alone. */
+.review-list { list-style: none; margin: 0; padding: 0; }
+.review-list > li { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.review-list > li:last-child { border-bottom: 0; }
+.review-list p { margin: 0; max-width: none; }
+
+/* Only for this mock: the label and note above each state on 02-states. */
+.mock-state { margin: 0 0 var(--space-5); }
+.mock-label { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--label); }
+.mock-note { margin: 0 0 var(--space-2); color: var(--muted); font-size: 0.9rem; max-width: none; }

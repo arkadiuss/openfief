@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fief in Demo practice account for agents · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/review.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Accounts</a></li><li><a href="#">Fiefs</a></li><li><span aria-current="page">Fief in Demo practice account for agents</span></li></ol></nav>
+<div class="page-head">
+  <div>
+    <h1 class="fief-name"><svg class="canton" viewBox="0 0 100 120" width="25" height="30" aria-hidden="true" focusable="false"><path class="canton-shield" d="M10 10H90V60C90 88 70 104 50 114C30 104 10 88 10 60Z"/><rect class="canton-square" x="10" y="10" width="38" height="38"/></svg>Fief in Demo practice account for agents</h1>
+    <p class="pills head-pills"><span class="pill pill-ok">Active</span><span class="pill pill-neutral">Autotrade</span></p>
+    <p class="muted">Its agent trades within the lease and the rules. Since <span class="mono">2026-01-12</span>.</p>
+  </div>
+  <div class="actions"><a class="button" href="#">Change it</a><a class="button" href="#">End it</a><a class="button" href="#">Kill this agent</a></div>
+</div>
+<section class="card" id="budget" aria-labelledby="budget-title">
+  <h2 id="budget-title" class="eyebrow">Budget</h2>
+  <dl class="facts">
+    <div><dt>Lease</dt><dd class="mono">5&nbsp;000,00&nbsp;PLN</dd></div>
+    <div><dt>Used</dt><dd class="mono">2&nbsp;741,00&nbsp;PLN</dd></div>
+    <div><dt>Left</dt><dd class="mono">2&nbsp;259,00&nbsp;PLN</dd></div>
+    <div><dt>Value</dt><dd><span class="mono">5&nbsp;118,40&nbsp;PLN</span> <span class="muted">by prices from <span class="mono">2026-12-29</span> on</span></dd></div>
+    <div><dt>Peak</dt><dd class="mono">5&nbsp;468,20&nbsp;PLN</dd></div>
+    <div><dt>Fall from the peak</dt><dd><span class="mono">6,4%</span> below its peak; it is suspended at <span class="mono">20%</span></dd></div>
+  </dl>
+  <p class="help">Holdings and reservations are left out of this mock: the card is as it is today.</p>
+</section><section class="card" id="thesis" aria-labelledby="thesis-title">
+  <h2 id="thesis-title" class="eyebrow">Thesis</h2>
+  <p>You read version 1 when you approved this fief.</p>
+  <p class="muted">Text in a frame is the agent's own. OpenFief doesn't check it.</p>
+  <span class="shown-text"><span class="shown-line" dir="auto">This tries a simple rule. The agent buys an instrument whose last close is under its average of 3 trading days, and sells it once a close is at that average or above. The rule may well lose money, since every order costs a fee. This is a demo: the agent follows a fixed script without a model, and the instruments and their prices are made up.</span></span>
+  <dl class="fief-thesis">
+    <dt>Horizon</dt><dd>Short-term</dd>
+    <dt>Instruments</dt><dd><ul class="plain agent-list"><li><span class="shown-text"><span class="shown-line" dir="auto">DPLB</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">DPLE</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">DEMG</span></span></li></ul></dd>
+    <dt>Wrong if</dt><dd><ul class="plain agent-list"><li><span class="shown-text"><span class="shown-line" dir="auto">The fief falls to its drawdown limit.</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">An instrument the agent wants to sell finds no buyer for a month.</span></span></li></ul></dd>
+    <dt>Sources</dt><dd><ul class="plain agent-list"><li><span class="shown-text"><span class="shown-line" dir="auto">The demo's own made-up closes.</span></span></li></ul></dd>
+  </dl>
+</section><section class="card" id="review" aria-labelledby="review-title">
+  <h2 id="review-title" class="eyebrow">Review</h2>
+  <p>Where the fief stands, as its agent sees it. It wrote this at the end of its scheduled wake on <span class="mono">2026-12-29 17:31</span>.</p>
+  <p class="muted">Its agent follows a fixed script and uses no model. It keeps nothing between wakes, so its next wake starts from this text.</p>
+  <p class="muted">Text in a frame is the agent's own. OpenFief doesn't check it. Beside each part stand OpenFief's own records as they were when the review was written.</p>
+  <section class="review-part">
+  <h3>Does the thesis hold?</h3>
+  <div class="review-pair">
+    <div class="review-says"><p class="review-label">Its agent says</p><span class="shown-text"><span class="shown-line" dir="auto">Yes. The rule applies to all three instruments.</span></span><span class="shown-text"><span class="shown-line" dir="auto">Nearest of what would make it wrong: the fief falls to its drawdown limit. It is 6,4% below its peak and the limit is 20%.</span></span></div>
+    <div class="review-records"><p class="review-label">OpenFief's records then</p><p><span class="mono">6,4%</span> below its peak. It is suspended at <span class="mono">20%</span>.</p><p>Value <span class="mono">5&nbsp;118,40&nbsp;PLN</span>, by prices from <span class="mono">2026-12-29</span> on.</p><p class="muted">The fief followed version 1 of the thesis.</p></div>
+  </div>
+</section><section class="review-part">
+  <h3>What changed since its last review</h3>
+  <div class="review-pair">
+    <div class="review-says"><p class="review-label">Its agent says</p><span class="shown-text"><span class="shown-line" dir="auto">DPLB closed at 59,80 PLN, under its 3-day average of 60,45 PLN.</span></span><span class="shown-text"><span class="shown-line" dir="auto">DPLE closed at 25,90 PLN, above its 3-day average of 25,70 PLN.</span></span><span class="shown-text"><span class="shown-line" dir="auto">My buy of 40 DEMG at 31,50 PLN was not filled and has ended.</span></span><p class="review-sources"><span class="review-label">Its sources</span><span class="shown-text"><span class="shown-line" dir="auto">The demo's own made-up closes.</span></span></p></div>
+    <div class="review-records"><p class="review-label">OpenFief's records then</p><p>Since the review of <span class="mono">2026-12-28 17:31</span>:</p><ul class="bullets"><li>No fill.</li><li>1 order ended unfilled: Buy 40 <bdi>DEMG</bdi> at <span class="mono">31,50&nbsp;PLN</span>.</li><li>No rule denied anything.</li></ul></div>
+  </div>
+</section><section class="review-part">
+  <h3>What it holds, and why</h3>
+  <div class="review-pair">
+    <div class="review-says"><p class="review-label">Its agent says</p><span class="shown-text"><span class="shown-line" dir="auto">60 DPLE, bought on 22 December when its close was under its 3-day average.</span></span><span class="shown-text"><span class="shown-line" dir="auto">No DPLB and no DEMG.</span></span></div>
+    <div class="review-records"><p class="review-label">OpenFief's records then</p><div class="table"><table><thead><tr><th scope="col">Instrument</th><th scope="col" class="num">Units</th><th scope="col" class="num">Cost</th></tr></thead><tbody><tr><th scope="row"><bdi>DPLE</bdi></th><td class="num">60</td><td class="num">1&nbsp;512,00&nbsp;PLN</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="review-part">
+  <h3>What it intends next</h3>
+  <div class="review-pair">
+    <div class="review-says"><p class="review-label">Its agent says</p><span class="shown-text"><span class="shown-line" dir="auto">Sell 60 DPLE at a limit of 25,90 PLN, because its close is at its 3-day average or above.</span></span><span class="shown-text"><span class="shown-line" dir="auto">Buy 20 DPLB at a limit of 59,80 PLN, because its close is under its average.</span></span></div>
+    <div class="review-records"><p class="review-label">OpenFief's records then</p><p>Sent in this wake:</p><ul class="plain review-sent"><li>Sell 60 <bdi>DPLE</bdi> at <span class="mono">25,90&nbsp;PLN</span> <span class="pill pill-ok">Allowed</span> <a href="#orders">See the order</a></li><li>Buy 20 <bdi>DPLB</bdi> at <span class="mono">59,80&nbsp;PLN</span> <span class="pill pill-ok">Allowed</span> <a href="#orders">See the order</a></li></ul></div>
+  </div>
+</section><section class="review-part">
+  <h3>When it looks again</h3>
+  <div class="review-pair">
+    <div class="review-says"><p class="review-label">Its agent says</p><span class="shown-text"><span class="shown-line" dir="auto">After the next close.</span></span></div>
+    <div class="review-records"><p class="review-label">OpenFief's records then</p><p>Next scheduled wake: <span class="mono">2026-12-30 17:30</span>, once per trading day after the close.</p><p class="muted">Events may wake it sooner, at most 3 times a day.</p></div>
+  </div>
+</section>
+  <div class="state-line review-since"><span class="pill pill-neutral">Since then</span><div>
+  <p>Its sale of 60 <bdi>DPLE</bdi> filled on <span class="mono">2026-12-30 09:04</span> at <span class="mono">25,95&nbsp;PLN</span>. The review doesn't know of it: the next one will.</p>
+  <p><a href="#orders">See orders and fills</a></p>
+</div></div>
+  <h3 id="earlier-title">Earlier reviews</h3><p class="muted">One for every wake, newest first. None is ever changed or removed.</p><ol class="plain review-list"><li><p><a href="#">Review of <span class="mono">2026-12-28 17:31</span></a></p><p class="muted">Scheduled wake. It sent 1 order, which ended unfilled.</p></li><li><p><a href="#">Review of <span class="mono">2026-12-28 09:06</span></a></p><p class="muted">Woke for a fill. It sent no order.</p></li><li><p><a href="#">The wake of <span class="mono">2026-12-23 17:30</span></a> <span class="pill pill-warn">No review</span></p><p class="muted">Scheduled wake. It ended without a review. It sent 1 order, which has no reason on record.</p></li><li><p><a href="#">Review of <span class="mono">2026-12-22 17:31</span></a></p><p class="muted">Scheduled wake. It sent 2 orders. A rule denied 1 of them.</p></li></ol><p class="part-next"><a href="#">Show earlier reviews</a></p>
+</section><section class="card" id="orders" aria-labelledby="orders-title">
+  <h2 id="orders-title" class="eyebrow">Orders and fills</h2>
+  <ul class="plain fief-orders">
+  <li>
+  <h3>Sell 60 <bdi>DPLE</bdi> at <span class="mono">25,90&nbsp;PLN</span> <span class="pill pill-ok">Filled</span></h3>
+  <p class="muted">The broker filled all of it.</p>
+  <dl class="facts"><div><dt>Sent</dt><dd><span class="mono">2026-12-29 17:31</span></dd></div><div><dt>Filled</dt><dd><span class="mono">60 of 60</span></dd></div><div><dt>Thesis</dt><dd>Version 1</dd></div></dl>
+  <p class="order-why">Why: <a href="#review">its agent's review of <span class="mono">2026-12-29 17:31</span></a></p><p><span class="pill pill-ok">Allowed</span> <span class="mono">2026-12-29 17:31</span>, checked by <span>Order size</span>, <span>Price band</span>, <span>Turnover</span>.</p><div class="table"><table><thead><tr><th scope="col">Filled</th><th scope="col" class="num">Units</th><th scope="col" class="num">Price</th><th scope="col" class="num">Fee</th></tr></thead><tbody><tr><td class="mono">2026-12-30 09:04</td><td class="num">60</td><td class="num">25,95&nbsp;PLN</td><td class="num">5,00&nbsp;PLN</td></tr></tbody></table></div>
+</li>
+  <li>
+  <h3>Buy 20 <bdi>DPLB</bdi> at <span class="mono">59,80&nbsp;PLN</span> <span class="pill pill-neutral">At the broker</span></h3>
+  <p class="muted">It waits for a price at or under its limit.</p>
+  <dl class="facts"><div><dt>Sent</dt><dd><span class="mono">2026-12-29 17:31</span></dd></div><div><dt>Ends</dt><dd><span class="mono">2026-12-30 17:00</span></dd></div><div><dt>Filled</dt><dd><span class="mono">0 of 20</span></dd></div><div><dt>Thesis</dt><dd>Version 1</dd></div></dl>
+  <p class="order-why">Why: <a href="#review">its agent's review of <span class="mono">2026-12-29 17:31</span></a></p><p><span class="pill pill-ok">Allowed</span> <span class="mono">2026-12-29 17:31</span>, checked by <span>Order size</span>, <span>Price band</span>, <span>Turnover</span>.</p>
+</li>
+  <li>
+  <h3>Buy 15 <bdi>DPLB</bdi> at <span class="mono">60,10&nbsp;PLN</span> <span class="pill pill-neutral">Ended unfilled</span></h3>
+  <p class="muted">No price reached its limit before it ended.</p>
+  <dl class="facts"><div><dt>Sent</dt><dd><span class="mono">2026-12-23 17:30</span></dd></div><div><dt>Filled</dt><dd><span class="mono">0 of 15</span></dd></div><div><dt>Thesis</dt><dd>Version 1</dd></div></dl>
+  <p class="order-why">Why: its agent gave no reason. <a href="#">The wake of <span class="mono">2026-12-23 17:30</span></a> ended without a review.</p><p><span class="pill pill-ok">Allowed</span> <span class="mono">2026-12-23 17:30</span>, checked by <span>Order size</span>, <span>Price band</span>, <span>Turnover</span>.</p>
+</li>
+  <li>
+  <h3>Sell 10 <bdi>DEMG</bdi> at <span class="mono">32,40&nbsp;PLN</span> <span class="pill pill-ok">Filled</span></h3>
+  <p class="muted">The broker filled all of it. This is your own sale, not the agent's.</p>
+  <dl class="facts"><div><dt>Sent</dt><dd><span class="mono">2026-12-18 11:20</span></dd></div><div><dt>Filled</dt><dd><span class="mono">10 of 10</span></dd></div></dl>
+  
+</li>
+  </ul>
+  <p class="part-next"><a href="#">Show earlier orders</a></p>
+</section>
+</main>
+</body>
+</html>
