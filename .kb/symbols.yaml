@@ -355412,12 +355412,16 @@ symbols:
     sourceFile: cmd/core/trading.go
     origin:
       kind: agent
-      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T01:07:28.000Z
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-trading-handed
+      - type: covered_by
         target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-handed
       - type: implements
         target: REQ-core-trading-switch
   - id: SYM-m1-cmd-core-simulatedconnection-simulatedterms
@@ -423884,3 +423888,132 @@ symbols:
         target: TEST-tooling-core-count
       - type: implements
         target: REQ-tooling-core-count
+  - id: SYM-m1-cmd-core-trading-venuecalendar
+    title: venueCalendar
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-tradingover
+    title: tradingOver
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-trades
+    title: simulatedVenue.Trades
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-markets
+      - type: implements
+        target: REQ-core-fief-market-days
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-between
+    title: simulatedVenue.Between
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-markets
+      - type: implements
+        target: REQ-core-fief-market-days
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-location
+    title: simulatedVenue.Location
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-markets
+      - type: implements
+        target: REQ-core-fief-market-days
+  - id: SYM-m1-cmd-core-trading-test-countedbroker
+    title: countedBroker
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:18:22.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-test-countedbroker-openorders
+    title: countedBroker.OpenOrders
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:18:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-test-testtradinggoesbythebrokeritishanded
+    title: TestTradingGoesByTheBrokerItIsHanded
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-newdemotrading
+    title: newDemoTrading
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-handed

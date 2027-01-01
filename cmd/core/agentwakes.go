@@ -28,16 +28,16 @@ type agentWakes struct {
 	log      *slog.Logger
 }
 
-// newAgentWakes returns the wakes over d's database: f are the fiefs there, trades their market
-// and gate says whether agents may run.
-func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, trades *demoMarket, gate agentGate) (*agentWakes, error) {
+// newAgentWakes returns the wakes over d's database: f are the fiefs there, venue and prices
+// their market's days and stored prices, and gate says whether agents may run.
+func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, venue venueCalendar, prices pricesBetween, gate agentGate) (*agentWakes, error) {
 	runner := d.runner
 	if runner == nil {
 		runner = startsNobody{}
 	}
 	db := joined(d.pool)
 	store, theses := fiefspg.New(db), thesispg.New(db)
-	market := &fiefMarkets{fiefs: store, prices: trades.prices, venue: trades.venue}
+	market := &fiefMarkets{fiefs: store, prices: prices, venue: venue}
 	wakes, err := orchestrationapp.New(&orchestrationapp.Setup{
 		Store: orchestrationpg.New(db, orchestrationpg.WithClock(d.played)), Kills: f, Switches: gate, Calendar: market, Prices: market, Runner: runner,
 		Fiefs: &followedFiefs{fiefs: store, theses: theses, agents: f, rights: identityapp.FiefRights(d.access.authorizer)},

@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b34a3ddd8f7
+  - type: verified_by
+    from: SCEN-core-trading-handed
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:15:20.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461fcd6a40c8

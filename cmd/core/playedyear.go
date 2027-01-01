@@ -45,6 +45,9 @@ var (
 type playedYear struct {
 	*trading
 
+	// simulated is the broker the trading is over, as itself.
+	simulated *simulatedConnection
+
 	pool    *pgxpool.Pool
 	changes *outbox
 	clock   *playedClock
@@ -115,10 +118,11 @@ func playedOver(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, clock
 	if openErr := cfg.Trading.Approvals.opened(pool, &cfg.Auth, clock.now); openErr != nil {
 		return nil, openErr
 	}
-	t, err := newTrading(&tradingDeps{
+	deps := &tradingDeps{
 		approvals: cfg.Trading.Approvals, scripted: cfg.Trading.Scripted, pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc,
 		params: tradingParams(), loc: loc, now: clock.now, played: clock.now, log: log,
-	})
+	}
+	t, simulated, err := newDemoTrading(deps)
 	if err != nil {
 		return nil, err
 	}
@@ -144,11 +148,11 @@ func playedOver(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, clock
 		return nil, fmt.Errorf("giving the demo's visitors the theses: %w", err)
 	}
 	return &playedYear{
-		trading: t, pool: pool, changes: changes, clock: clock, loc: loc, owner: owner, asking: cfg.Trading.Approvals.fiefs.asking,
+		trading: t, simulated: simulated, pool: pool, changes: changes, clock: clock, loc: loc, owner: owner, asking: cfg.Trading.Approvals.fiefs.asking,
 		theses: newTheses(pool, changes, acc, auth, origins, clock.now), store: fiefspg.New(joined(pool), fiefspg.WithClock(clock.now)),
 		items: attentionapp.New(attentionpg.New(joined(pool)), owners, clock.now, checks...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth}),
 		audit: newAuditWriter(identitypg.New(pool), vstore, log), agent: agent,
-		imports: newSimulatedImport(t.broker, demo.AgentsAccount, books, loc, clock.now), log: log, terms: terms,
+		imports: newSimulatedImport(simulated, demo.AgentsAccount, books, loc, clock.now), log: log, terms: terms,
 	}, nil
 }
 

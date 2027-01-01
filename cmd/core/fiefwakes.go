@@ -7,7 +7,6 @@ import (
 	"slices"
 	"time"
 
-	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -35,7 +34,7 @@ type fiefScope interface {
 type fiefMarkets struct {
 	fiefs  fiefScope
 	prices pricesBetween
-	venue  *simulatedVenue
+	venue  venueCalendar
 }
 
 var (
@@ -51,13 +50,13 @@ func (m *fiefMarkets) Sessions(ctx context.Context, fief fiefs.ID, from, until t
 		return orchestration.Calendar{}, err
 	}
 	const longestBreak = 5 // days: more than a weekend
-	day, err := dayIn(from, m.venue.loc)
+	day, err := dayIn(from, m.venue.Location())
 	if err != nil {
 		return orchestration.Calendar{}, err
 	}
-	sessions, err := execution.SimulatedSessions(day.AddDays(-longestBreak), until, m.venue.loc)
+	sessions, err := m.venue.Between(day.AddDays(-longestBreak), until)
 	if err != nil {
-		return orchestration.Calendar{}, fmt.Errorf("the simulated venue's sessions: %w", err)
+		return orchestration.Calendar{}, err //nolint:wrapcheck // the venue says what failed
 	}
 	out := orchestration.Calendar{Through: until}
 	for i, s := range sessions {
@@ -78,7 +77,7 @@ func (m *fiefMarkets) Arrived(ctx context.Context, fief fiefs.ID, closed time.Ti
 		return false, err
 	}
 	// A session ends with its day, so the moment of its close is the next day's already.
-	day, err := dayIn(closed.Add(-time.Nanosecond), m.venue.loc)
+	day, err := dayIn(closed.Add(-time.Nanosecond), m.venue.Location())
 	if err != nil {
 		return false, err
 	}
@@ -119,7 +118,7 @@ func (m *fiefMarkets) instruments(ctx context.Context, fief fiefs.ID) ([]ledger.
 		return nil, errNoInstruments
 	}
 	for _, in := range out {
-		if !slices.Contains(m.venue.trades, in) {
+		if !m.venue.Trades(in) {
 			return nil, fmt.Errorf("%w: %s", errNoCalendar, in)
 		}
 	}
