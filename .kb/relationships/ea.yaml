@@ -1833,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-612d9b912815
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondrename-test-testearlierbondconnectorbooksonce
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T10:14:44.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54adb2b53a25

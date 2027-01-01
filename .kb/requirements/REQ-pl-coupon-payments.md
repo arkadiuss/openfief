@@ -34,10 +34,10 @@ The Polish pack must date each coupon of a coupon series (ROR, DOR, COI) on the 
 
 ## Context
 
-D-117 has the treasury-bonds connector compute each coupon with the Polish pack's bond rules, so the rules live in internal/jurisdiction/pl, next to ValueLot, which counts a whole period the same way. The last period's interest is paid with the redemption at maturity, which OpenFief does not book yet (implementation questions). Recorded by the implementation agent of impl/decisions-117; default firmness, not reviewed by the author yet.
+D-117 has the pl-treasury-bonds connector compute each coupon with the Polish pack's bond rules, so the rules live in internal/jurisdiction/pl, next to ValueLot, which counts a whole period the same way. The last period's interest is paid with the redemption at maturity, which OpenFief does not book yet (implementation questions). Recorded by the implementation agent of impl/decisions-117; default firmness, not reviewed by the author yet.
 
 ## Source
 
-> Each sync request to a connector carries the holdings and open lots of the accounts bound to that instance, as D-93's request carries the instruments to price. The treasury-bonds connector uses them to deliver each coupon that fell due since its last sync as interest (D-101), computed with the Polish pack's bond rules, so the core holds no bond logic.
+> Each sync request to a connector carries the holdings and open lots of the accounts bound to that instance, as D-93's request carries the instruments to price. The pl-treasury-bonds connector uses them to deliver each coupon that fell due since its last sync as interest (D-101), computed with the Polish pack's bond rules, so the core holds no bond logic.
 
 docs/DESIGN.md#D-117

@@ -26,7 +26,7 @@ const (
 	// ReferenceRate is the NBP reference rate, keyed by the month whose
 	// interest periods it sets: the rate in force on the tenth business day
 	// before that month's first day (pl.Indices), which pl.ReferenceRateDay
-	// names. The treasury-bonds connector picks that rate when it records
+	// names. The pl-treasury-bonds connector picks that rate when it records
 	// the reading.
 	ReferenceRate
 )

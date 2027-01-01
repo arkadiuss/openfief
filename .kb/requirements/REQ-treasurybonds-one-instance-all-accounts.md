@@ -1,6 +1,6 @@
 ---
 title: A single treasury-bonds connector instance must be able to serve every bond account.
-status: open
+status: closed
 tags:
   - strict-modeling
   - confidence:0.90

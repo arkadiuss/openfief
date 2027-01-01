@@ -34,7 +34,7 @@ func TestAccountSources(t *testing.T) {
 	}
 	want := []choice{
 		{"flex-main/ibkr", "Interactive Brokers", "Create account"},
-		{"bonds-main/treasury-bonds", "Polish treasury bonds", "Create account and add its lots"},
+		{"bonds-main/pl-treasury-bonds", "Polish treasury bonds", "Create account and add its lots"},
 		{"bank-main/synthetic-bank", "synthetic-bank", "Create account"},
 		{"both-main/synthetic-broker", "synthetic-broker", "Create account"},
 		{"xtb-main/xtb", "XTB", "Create account and upload a statement"},
@@ -55,11 +55,11 @@ func TestAddAccountStartsFromItsSource(t *testing.T) {
 			"Nothing yet</span>", "Fees and other details: optional now, changeable later", "Don't see your institution?", "openfief plugin install &lt;name&gt; --version &lt;version&gt;")
 	}
 	tests := []struct{ name, body, call, to string }{
-		{"bonds", "source=bonds-main/treasury-bonds", "|treasury-bonds|core|bonds-main|", "/accounts/x?tab=lots#bond-lot-title"},
+		{"bonds", "source=bonds-main/pl-treasury-bonds", "|pl-treasury-bonds|core|bonds-main|", "/accounts/x?tab=lots#bond-lot-title"},
 		{"files", "source=xtb-main/xtb", "|xtb|core|xtb-main|", "/accounts/x#upload"},
 		{"a sync", "source=ibkr-main/ibkr", "|ibkr|core|ibkr-main|", accountsPath},
 		{"nothing yet", "source=none&institution=synthetic-bank", "|synthetic-bank|core||", accountsPath},
-		{"nothing yet for bonds", "source=none&institution=treasury-bonds", "|treasury-bonds|core||", accountsPath},
+		{"nothing yet for bonds", "source=none&institution=pl-treasury-bonds", "|pl-treasury-bonds|core||", accountsPath},
 		{"nothing yet for files", "source=none&institution=xtb", "|xtb|core||", accountsPath},
 		{"a broker account wins", "source=xtb-main/xtb&broker=ibkr-main/U0000001", "||core|ibkr-main|U0000001", accountsPath},
 		{"a broker account whose data comes from files", "source=ibkr-main/ibkr&broker=xtb-main/U0000001", "||core|xtb-main|U0000001", "/accounts/x#upload"},

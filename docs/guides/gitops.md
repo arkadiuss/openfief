@@ -202,6 +202,8 @@ Read the release notes, back up the database and verify the new files as in the 
 2. Install the new release's `openfief` CLI, set `VERSION` in `render.sh`, run it and read `git diff`. A changed digest alone means the plugin asks for nothing new. A change in a `PluginGrant` is a permission you're about to approve or take back.
 3. Commit the plugins.
 
+**The treasury bond connector is renamed** from the first release after `2026.11.0-alpha.3` on ([Upgrade](install.md#upgrade)). Change the catalog name in its line of `render.sh` and keep the instance name, for an instance called `treasury-bonds`: `render treasury-bonds pl-treasury-bonds`. The diff then shows the new image, and the institution `pl-treasury-bonds` in place of `treasury-bonds` in both resources.
+
 Don't edit only the image's digest: a version whose manifest differs is refused as `ManifestMismatch`, and the version that ran keeps running. If you commit the new `Plugin` without its new grant, the old version keeps running as well, and the `Plugin`'s `status.pendingApproval` names what is missing.
 
 Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` has no `--print` and changes the cluster directly. Don't use it on a plugin that Git manages, nor `plugin install` or `ca-bundle set` without `--print`: what the CLI wrote into a grant can stay there after Git drops it, as the next section explains.

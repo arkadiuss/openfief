@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/kube/discovery.go",
   "symbol": "DeployedDeclarations",
   "verdict": "keeps",
-  "note": "Still read from status.effective, which the operator sets only when the manifest declares it and the grant approves it; those lines are unchanged.",
+  "note": "DeployedDeclarations now maps each approved institution's earlier ID to today's (ingest.CurrentInstitution). MarketData, which decides who receives the list, is still read from status.effective alone.",
   "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
-  "codeHash": "sha256:584c5b0d14112600ad886e0dce92f4c140d132003f9a61bdf86115341bdd40fb",
+  "codeHash": "sha256:3189d9aac763a2660a666b24240f369ace5632eb08bd3cd353196ef42ac8adfc",
   "startLine": 205,
   "endLine": 231,
-  "recordedAt": "2026-12-30T11:21:32.163Z"
+  "recordedAt": "2027-01-01T10:31:08.509Z"
 }

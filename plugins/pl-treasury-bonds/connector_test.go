@@ -296,7 +296,7 @@ func TestImportBondLots(t *testing.T) {
 		return &connectorv1.TransactionKey{Source: "treasury-bonds:acc-bonds", ExternalId: "lot:EDO0536:2026-05-04:" + id}
 	}
 	want := &connectorv1.Delivery{
-		BatchId: "b-1", Institution: "treasury-bonds",
+		BatchId: "b-1", Institution: "pl-treasury-bonds",
 		Transactions: []*connectorv1.Transaction{
 			{
 				Key: key("deposit"), AccountId: "acc-bonds", Kind: connectorv1.TransactionKind_TRANSACTION_KIND_DEPOSIT, Date: "2026-05-04",
@@ -639,7 +639,7 @@ func TestSyncDeliversIndexReadings(t *testing.T) {
 	// September 2026 is 18 August, for October 17 September and for
 	// November 19 October, all over; December's, 17 November, is not.
 	want := &connectorv1.SyncResponse{
-		Delivery: &connectorv1.Delivery{BatchId: "b-1", Institution: "treasury-bonds", IndexReadings: []*connectorv1.IndexReading{
+		Delivery: &connectorv1.Delivery{BatchId: "b-1", Institution: "pl-treasury-bonds", IndexReadings: []*connectorv1.IndexReading{
 			{Index: cpi, Date: "2026-09-01", Value: "0.041"},
 			{Index: ref, Date: "2026-09-01", Value: "0.0375"},
 			{Index: ref, Date: "2026-10-01", Value: "0.0375"},
@@ -655,7 +655,7 @@ func TestSyncDeliversIndexReadings(t *testing.T) {
 		t.Fatalf("second Sync: %v", err)
 	}
 	again := &connectorv1.SyncResponse{
-		Delivery:  &connectorv1.Delivery{BatchId: "b-2", Institution: "treasury-bonds"},
+		Delivery:  &connectorv1.Delivery{BatchId: "b-2", Institution: "pl-treasury-bonds"},
 		Watermark: "cpi=2026-09;reference-rate=2026-11",
 	}
 	if diff := cmp.Diff(again, resp.Msg, protocmp.Transform()); diff != "" {

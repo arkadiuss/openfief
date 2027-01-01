@@ -2344,3 +2344,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab9641f90b01
+  - type: implements
+    from: SYM-m1-plugins-renamed-addothernames
+    to: REQ-plugins-upgrade-across-a-rename
+    created_at: 2027-01-01T10:14:07.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f01377b63879
+  - type: covered_by
+    from: SYM-m1-plugins-renamed-addothernames
+    to: TEST-plugins-renamed
+    created_at: 2027-01-01T10:14:07.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32c40e62a019
+  - type: executable_for
+    from: SYM-m1-plugins-renamed-test-testresolveinstallsourceofarenamedplugin
+    to: TEST-plugins-renamed
+    created_at: 2027-01-01T10:15:34.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb7858abeb8

@@ -8,4 +8,4 @@ origin:
 id: SCEN-ui-data-still-loading
 type: scenario
 ---
-Given a fresh install whose treasury-bonds instance is still loading CPI, when the owner opens the account and the Inbox, then the account says that inflation data is still loading and through which day it is valued for now, and the Inbox item is titled that market data is still loading.
+Given a fresh install whose pl-treasury-bonds instance is still loading CPI, when the owner opens the account and the Inbox, then the account says that inflation data is still loading and through which day it is valued for now, and the Inbox item is titled that market data is still loading.

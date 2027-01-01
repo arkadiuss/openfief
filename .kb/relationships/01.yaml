@@ -672,13 +672,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3cc06dfdd001
   - type: implements
-    from: SYM-treasury-bonds-connector-import-bond-lots
-    to: REQ-treasurybonds-one-instance-all-accounts
-    created_at: 2026-10-31T18:09:45.843Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-aed4d926934d
-  - type: implements
     from: SYM-plugins-ghostfolio-loop
     to: REQ-views-ghostfolio-own-sync-timer
     created_at: 2026-10-31T18:22:41.572Z
@@ -832,13 +825,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c7cc36246b1
-  - type: implements
-    from: SYM-treasurybonds-terms-of
-    to: REQ-treasurybonds-coupons-since-purchase-every-sync
-    created_at: 2026-11-02T11:24:13.020Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ee5148d3c9f9
   - type: constrains
     from: REQ-ingest-undeclared-cross-check-prices-item-per-instance
     to: FACT-SUBJECT-4022BDCF8FBBCB20
@@ -2057,3 +2043,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5021b3b523f6
+  - type: implements
+    from: SYM-treasurybonds-terms-of
+    to: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    created_at: 2027-01-01T10:10:46.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbf204a90732
+  - type: implements
+    from: SYM-treasury-bonds-connector-import-bond-lots
+    to: REQ-pl-treasury-bonds-one-instance-all-accounts
+    created_at: 2027-01-01T10:12:49.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee19a4fd90ed

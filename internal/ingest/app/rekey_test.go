@@ -86,7 +86,7 @@ func TestConnectorsRekey(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			d := delivery(t)
-			d.Institution, d.Prices, d.FXRates, d.IndexLevels, d.IndexReadings = "treasury-bonds", nil, nil, nil, nil
+			d.Institution, d.Prices, d.FXRates, d.IndexLevels, d.IndexReadings = "pl-treasury-bonds", nil, nil, nil, nil
 			d.RegistryISINs = tt.isins
 			l, log := &fakeLedger{}, &rekeyLog{}
 			c := connectors(t, &fakeCaller{delivery: d}, l, &fakeStores{})
@@ -101,7 +101,7 @@ func TestConnectorsRekey(t *testing.T) {
 			}
 		})
 	}
-	c := connectors(t, &fakeCaller{delivery: app.Delivery{Institution: "treasury-bonds", RegistryISINs: []ingest.RegistryISIN{edo}}}, &fakeLedger{}, &fakeStores{})
+	c := connectors(t, &fakeCaller{delivery: app.Delivery{Institution: "pl-treasury-bonds", RegistryISINs: []ingest.RegistryISIN{edo}}}, &fakeLedger{}, &fakeStores{})
 	if _, err := c.Sync(t.Context(), "bonds-1", &app.SyncCall{ID: "b-1", Mode: ingest.ModeTransactions}); !errors.Is(err, app.ErrNoRekeyer) {
 		t.Errorf("Sync without rekeyers = %v, want ErrNoRekeyer", err)
 	}
@@ -143,7 +143,7 @@ func TestHoldingsScopeProvisional(t *testing.T) {
 		t.Errorf("ProvisionalInstruments without Postings = %v, %v, want none", got, err)
 	}
 
-	caller := &fakeCaller{delivery: app.Delivery{Institution: "treasury-bonds"}}
+	caller := &fakeCaller{delivery: app.Delivery{Institution: "pl-treasury-bonds"}}
 	conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
 	s := &app.Scheduler{
 		Connectors: conns, Instances: listed{names: []string{"bonds"}}, Store: newMemStore(), Provisional: h,

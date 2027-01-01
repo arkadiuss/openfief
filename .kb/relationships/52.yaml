@@ -644,13 +644,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1c0b0a7c9354
   - type: implements
-    from: SYM-treasurybonds-mapper-map
-    to: REQ-treasurybonds-one-instance-all-accounts
-    created_at: 2026-10-31T18:10:00.580Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-057e2774c2f7
-  - type: implements
     from: SYM-views-ghostfolio-client-balances
     to: REQ-views-ghostfolio-cash-balances-per-currency
     created_at: 2026-10-31T20:03:43.427Z
@@ -1931,3 +1924,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c17d84c826f
+  - type: implements
+    from: SYM-treasurybonds-mapper-map
+    to: REQ-pl-treasury-bonds-one-instance-all-accounts
+    created_at: 2027-01-01T10:12:25.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4db96894739

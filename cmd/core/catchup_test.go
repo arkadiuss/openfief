@@ -35,7 +35,7 @@ import (
 var errOutage = errors.New("synthetic outage")
 
 // indexConnector is bondsConnector whose sync delivers index readings as the
-// treasury-bonds plugin's does, a few years of CPI each time (D-104), from
+// pl-treasury-bonds plugin's does, a few years of CPI each time (D-104), from
 // synthetic sources that have them all, as of coreNow's date.
 type indexConnector struct {
 	bondsConnector
@@ -99,7 +99,7 @@ func (flatRate) ReferenceRates(context.Context) ([]pl.RateChange, error) {
 
 // TestFreshInstallCatchesUp checks what the owner of a fresh install sees
 // who holds an EDO0932 lot bought on 2022-09-01, whose second year needs the
-// CPI of July 2023, and a newer lot: one due sync of the treasury-bonds
+// CPI of July 2023, and a newer lot: one due sync of the pl-treasury-bonds
 // instance brings the CPI of all its years in several batches, after which
 // the account is valued through today. While it catches up, the account's
 // status names the reading the older lot waits for, and the Inbox says

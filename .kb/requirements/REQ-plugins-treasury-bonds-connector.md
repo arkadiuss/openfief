@@ -1,5 +1,5 @@
 ---
-title: The treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
+title: The pl-treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
 status: open
 text_ref: docs/DESIGN.md#D-9
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-9
   - lane:strict
-semantic_text: The treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
+semantic_text: The pl-treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
 logic_claims:
-  - CLAIM-53F6EBD54B1F3EC7
+  - CLAIM-843D38DD1DE70DE5
 semantic_clauses:
-  - The treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
+  - The pl-treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: ba4d8b65f228da82bcc24a62f0a77a7f36c4a5630fbe812e6ba5a3292ca36e8c
+semantic_source_hash: 2d98725a54d633b51d3a4a2dfe33408d653e7b0a535e420ad1c1e850dbef02be
 semantic_inventory:
-  - claim_key: CLAIM-53F6EBD54B1F3EC7
-    claim_text: The treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark
+  - claim_key: CLAIM-843D38DD1DE70DE5
+    claim_text: The pl-treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark
     role: normative
     status: modeled
     span:
       start: 0
-      end: 247
+      end: 250
 origin:
   kind: agent
   recorded_at: '2026-10-29T01:14:49.088Z'
 id: REQ-plugins-treasury-bonds-connector
 type: req
 ---
-The treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
+The pl-treasury-bonds connector plugin must map bond lots the core hands it into the account its config names, serve only the core, reach only GUS's public API and NBP's published archive, and answer a sync with the index readings after its watermark.
 
 ## Context
 

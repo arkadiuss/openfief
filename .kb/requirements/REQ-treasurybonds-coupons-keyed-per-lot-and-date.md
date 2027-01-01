@@ -1,6 +1,6 @@
 ---
 title: The treasury-bonds connector must key each coupon it books per lot and coupon date, so a sync stays idempotent.
-status: open
+status: closed
 text_ref: design-decisions:D-143#4
 tags:
   - strict-modeling

@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:plugins.treasury_bonds_manifest:minist
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-BA4A5E8E6AD9D8F4
-claim_text: The treasury-bonds manifest must ask for egress to www.gov.pl and api.dane.gov.pl, with https-only base URL fields for them, and never for obligacjeskarbowe.pl.
+claim_key: CLAIM-ABBD20B72A35AA64
+claim_text: The pl-treasury-bonds manifest must ask for egress to www.gov.pl and api.dane.gov.pl, with https-only base URL fields for them, and never for obligacjeskarbowe.pl.
 origin:
   kind: agent
   recorded_at: '2026-11-07T08:07:11.267Z'

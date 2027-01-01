@@ -2372,3 +2372,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d28d3bd62fad
+  - type: executable_for
+    from: SYM-m1-plugins-renamed-test-testresolveupgradesourceofarenamedplugin
+    to: TEST-plugins-renamed
+    created_at: 2027-01-01T10:15:09.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88b4cd35cda2

@@ -1,6 +1,6 @@
 {
   "capabilities": ["connector"],
-  "institutions": ["treasury-bonds"],
+  "institutions": ["pl-treasury-bonds"],
   "bondTerms": true,
   "indexReadings": true,
   "egress": ["api-sdp.stat.gov.pl", "static.nbp.pl", "www.gov.pl", "api.dane.gov.pl"],

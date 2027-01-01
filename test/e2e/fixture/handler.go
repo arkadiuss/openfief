@@ -82,7 +82,7 @@ type credentials struct {
 	eodhdToken string
 }
 
-// newHandler serves the services below their paths, the treasury-bonds
+// newHandler serves the services below their paths, the pl-treasury-bonds
 // connector's too (bonds.go), and logs each request's method and path,
 // never its query, which holds the tokens.
 func newHandler(creds credentials, log *slog.Logger) http.Handler {

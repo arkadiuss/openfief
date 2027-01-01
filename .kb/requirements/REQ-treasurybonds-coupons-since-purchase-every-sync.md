@@ -1,6 +1,6 @@
 ---
 title: On every sync, the treasury-bonds connector must book every coupon due since each lot's purchase.
-status: open
+status: closed
 text_ref: design-decisions:D-143#3
 tags:
   - strict-modeling

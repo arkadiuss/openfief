@@ -239,6 +239,14 @@ An upgrade puts a newer release over the one you run, with the same files, the s
 
    An upgrade keeps the instance's config. If it stops with `config rejected` and names keys that are `not allowed`, the new version no longer has those settings, and nothing was changed: save the config without them to a file and run the same command with `--config <file>`. For the built-in UI's Ask box limits, [Models](../concepts/models.md) (Upgrading across A1) says where they went.
 
+   **The treasury bond connector is renamed** from the first release after `2026.11.0-alpha.3` on: the plugin `treasury-bonds` is `pl-treasury-bonds`, and so is its [institution](../glossary.md). Upgrade the instance you have; don't install the new plugin beside it. The stored accounts are migrated when the core starts, and the plugin you run keeps working until you upgrade it. Upgrade OpenFief and the `openfief` CLI first, then your instance, by its own name, which stays (`openfief plugin list` shows it):
+
+   ```bash
+   openfief plugin upgrade treasury-bonds "$VERSION"
+   ```
+
+   The upgrade shows the new image and that the institution `treasury-bonds` is replaced by `pl-treasury-bonds`, and applies it when you confirm. Your accounts, their lots and what was booked stay, and nothing is booked again. A new install names the new plugin: `openfief plugin install pl-treasury-bonds --version "$VERSION"`; the versions before stay under the old name.
+
    **The EODHD connector asks for one more permission** from the first release after `2026.11.0-alpha.3` on: to be told the instruments your fiefs may trade (D-123). Upgrade OpenFief and the `openfief` CLI first, since older ones refuse the connector's new image as one without a valid manifest label. The connector's upgrade then shows the permission and approves it when you confirm. Applied another way, it waits until you add `fiefInstruments: true` to its PluginGrant. If you decline it, the version you have keeps running, and the connector can't be upgraded without that permission.
 
 8. **Check.** `kubectl -n openfief get pods` lists everything running and `openfief check balances` agrees with your institutions as before. Two things happen on their own, and neither needs you:
@@ -257,7 +265,7 @@ OpenFief's end-to-end tests run this upgrade, on k3s and on kind, from the publi
   |---|---|
   | An XTB account | `xtb` ([Import an XTB account](xtb.md)) |
   | An Interactive Brokers account | `ibkr-flex` |
-  | Polish treasury bonds | `treasury-bonds` |
+  | Polish treasury bonds | `pl-treasury-bonds` (`treasury-bonds` up to `2026.11.0-alpha.3`) |
   | Exchange rates from the Polish central bank | `nbp-fx` |
   | Prices of shares and funds | `eodhd` |
 

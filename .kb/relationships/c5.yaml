@@ -1931,3 +1931,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d107c38a1bd
+  - type: supersedes
+    from: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    to: REQ-treasurybonds-coupons-since-purchase-every-sync
+    created_at: 2027-01-01T10:09:22.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c1b4dad0ef5
+  - type: verified_by
+    from: SCEN-core-bond-connector-renamed
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T10:13:09.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4396c8696624
+  - type: constrains
+    from: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    to: FACT-SUBJECT-A97736B72BF54BF8
+    created_at: 2027-01-01T10:32:44.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c29c86275a73
+  - type: requires_property
+    from: REQ-pl-treasury-bonds-coupons-since-purchase-every-sync
+    to: FACT-PROP-pl-treasury-bonds-coupons-since-purchase-every-sync
+    created_at: 2027-01-01T10:32:44.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc88340937cc
+  - type: verified_by
+    from: SCEN-core-bond-connector-renamed
+    to: TEST-ingest-current-institution
+    created_at: 2027-01-01T11:05:42.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c764a5ee3ec3
+  - type: verified_by
+    from: SCEN-core-bond-connector-renamed
+    to: TEST-ingest-postgres-bond-institution
+    created_at: 2027-01-01T11:05:42.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec8e003d0bee
+  - type: verified_by
+    from: SCEN-core-bond-connector-renamed
+    to: TEST-ledger-postgres-bond-institution
+    created_at: 2027-01-01T11:05:43.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da01a8701a6d
+  - type: verified_by
+    from: SCEN-core-bond-connector-renamed
+    to: TEST-valuation-postgres-bond-institution
+    created_at: 2027-01-01T11:05:43.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7c939d19157

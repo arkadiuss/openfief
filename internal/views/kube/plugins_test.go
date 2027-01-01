@@ -395,3 +395,21 @@ func approvedPrices(t *testing.T) *unstructured.Unstructured {
 	}
 	return u
 }
+
+// TestRecordOfEarlierInstitution checks that a plugin not yet upgraded,
+// whose manifest and grant name the treasury bond registry by its earlier
+// ID, is read as booking for the registry, so the pages keep offering it.
+func TestRecordOfEarlierInstitution(t *testing.T) {
+	t.Parallel()
+	u := operatorPlugin(t, "bonds-main")
+	for _, path := range [][]string{{"spec", "manifest", "institutions"}, {"status", "effective", "institutions"}} {
+		if err := unstructured.SetNestedStringSlice(u.Object, []string{"treasury-bonds"}, path...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := kube.RecordOf(u)
+	want := []string{"pl-treasury-bonds"}
+	if diff := cmp.Diff([][]string{want, want}, [][]string{got.Institutions, got.ApprovedInstitutions}); diff != "" {
+		t.Errorf("institutions, declared and approved (-want +got):\n%s", diff)
+	}
+}

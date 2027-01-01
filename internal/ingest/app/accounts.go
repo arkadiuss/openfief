@@ -71,7 +71,7 @@ type AccountSleeves interface {
 
 // PayoutSettings keeps each account's payout setting (D-135) with the
 // settings in force before it (D-162), in the ingest schema: an account
-// setting the treasury-bonds connector reads. ingest/postgres.Store
+// setting the pl-treasury-bonds connector reads. ingest/postgres.Store
 // implements it.
 type PayoutSettings interface {
 	PayoutSettingReader
@@ -260,6 +260,7 @@ func (a *Accounts) Create(ctx context.Context, origin, sessionToken string, n *N
 	if institution == "" {
 		institution = broker.Institution
 	}
+	institution = ingest.CurrentInstitution(institution)
 	entry.Account = ledger.Account{
 		ID: id, Institution: string(institution), Name: n.Name, OpenedOnSeedingDay: n.OpenedOnSeedingDay,
 	}

@@ -75,7 +75,7 @@ const (
 	// The images task e2e:images builds from plugins/<name>.
 	ibkrImage  = "ibkr-flex"
 	eodhdImage = "eodhd"
-	bondsImage = "treasury-bonds"
+	bondsImage = "pl-treasury-bonds"
 )
 
 // The connectors' Secrets (D-89): <instance>--<role>, with these files.

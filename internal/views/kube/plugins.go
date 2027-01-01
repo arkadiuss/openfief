@@ -25,6 +25,7 @@ import (
 	"k8s.io/client-go/informers"
 	"k8s.io/client-go/tools/cache"
 
+	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app"
 )
@@ -197,9 +198,9 @@ func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 		RequestsFiefInstruments: nestedBool(u, "spec", "manifest", "fiefInstruments"),
 		FiefInstruments:         nestedBool(u, "status", "effective", "fiefInstruments"),
 
-		Institutions: nestedStrings(u, "spec", "manifest", "institutions"),
+		Institutions: institutions(u, "spec", "manifest", "institutions"),
 
-		ApprovedInstitutions: nestedStrings(u, "status", "effective", "institutions"),
+		ApprovedInstitutions: institutions(u, "status", "effective", "institutions"),
 
 		RequestsBondTerms:   nestedBool(u, "spec", "manifest", "bondTerms"),
 		BondTerms:           nestedBool(u, "status", "effective", "bondTerms"),
@@ -271,4 +272,14 @@ func stringField(m map[string]any, key string) string {
 		return ""
 	}
 	return s
+}
+
+// institutions reads the institutions at fields, each by the ID it has today
+// (ingest.CurrentInstitution), which a plugin not yet upgraded doesn't use.
+func institutions(u *unstructured.Unstructured, fields ...string) []string {
+	out := nestedStrings(u, fields...)
+	for i := range out {
+		out[i] = string(ingest.CurrentInstitution(ingest.InstitutionID(out[i])))
+	}
+	return out
 }

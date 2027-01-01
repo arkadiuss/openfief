@@ -118,10 +118,10 @@ func fakeCluster(t *testing.T, port int32, names ...string) *cluster {
 				// deliveries name, which its grant approves (D-182, D-185).
 				"effective": map[string]any{
 					"capabilities": []any{"connector"}, "bondTerms": true, "indexLevels": true, "indexReadings": true,
-					"institutions": []any{"ibkr", "xtb", "treasury-bonds", "eodhd", "nbp"},
+					"institutions": []any{"ibkr", "xtb", "pl-treasury-bonds", "eodhd", "nbp"},
 				},
 				"deployed": map[string]any{"manifest": map[string]any{
-					"institutions": []any{"ibkr", "xtb", "treasury-bonds", "eodhd", "nbp"},
+					"institutions": []any{"ibkr", "xtb", "pl-treasury-bonds", "eodhd", "nbp"},
 				}},
 			},
 		}})

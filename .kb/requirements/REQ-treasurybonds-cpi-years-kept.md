@@ -1,5 +1,5 @@
 ---
-title: The treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
+title: The pl-treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
 status: open
 text_ref: docs/DESIGN.md#D-143
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-143
   - lane:strict
-semantic_text: The treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
+semantic_text: The pl-treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
 logic_claims:
-  - CLAIM-AB9F564322F20A87
+  - CLAIM-049CD72A76F567B5
 semantic_clauses:
-  - The treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
+  - The pl-treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 480f3450aac2582fdca78f7a601573a9529fd85305a23d0be623a19a13abca1f
+semantic_source_hash: cb3aea2509772ce6e97e489155096f07627607d5439d988bfe25887164acb635
 semantic_inventory:
-  - claim_key: CLAIM-AB9F564322F20A87
-    claim_text: The treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span
+  - claim_key: CLAIM-049CD72A76F567B5
+    claim_text: The pl-treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span
     role: normative
     status: modeled
     span:
       start: 0
-      end: 263
+      end: 266
 origin:
   kind: agent
   recorded_at: '2026-11-02T09:18:37.906Z'
 id: REQ-treasurybonds-cpi-years-kept
 type: req
 ---
-The treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
+The pl-treasury-bonds connector must keep each year of CPI that GUS served in full across syncs and ask GUS for at most four years it lacks per sync, so every coupon and maturity since each lot's purchase is booked within a few syncs however many years its lots span.
 
 ## Context
 
@@ -38,6 +38,6 @@ D-143 books every coupon since each lot's purchase on every sync. A sync asks GU
 
 ## Source
 
-> **[D-143]** Besides the holdings and open lots, a sync request carries each bound account's tax wrapper and the stored terms of the bond series among its lots. The treasury-bonds connector books every coupon due since each lot's purchase on every sync, keyed per lot and coupon date, so a sync stays idempotent and a lot entered late gets its earlier coupons.
+> **[D-143]** Besides the holdings and open lots, a sync request carries each bound account's tax wrapper and the stored terms of the bond series among its lots. The pl-treasury-bonds connector books every coupon due since each lot's purchase on every sync, keyed per lot and coupon date, so a sync stays idempotent and a lot entered late gets its earlier coupons.
 
 docs/DESIGN.md#D-143

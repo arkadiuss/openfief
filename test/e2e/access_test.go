@@ -179,7 +179,7 @@ const identityAuditPage = 200
 func (o *ownerAPI) createAccount(t *testing.T, name, sleeve string) string {
 	t.Helper()
 	resp, err := o.accounts.CreateAccount(t.Context(), connectrpc.NewRequest(&ingestv1.CreateAccountRequest{
-		Origin: "http://" + enrollHost, SessionToken: o.session, Name: name, Institution: "treasury-bonds", Sleeve: sleeve,
+		Origin: "http://" + enrollHost, SessionToken: o.session, Name: name, Institution: "pl-treasury-bonds", Sleeve: sleeve,
 	}))
 	if err != nil {
 		t.Fatalf("CreateAccount(%s): %v", name, err)

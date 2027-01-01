@@ -115,8 +115,11 @@ func (l *BondLotLine) Books() bool { return l.Problem == "" && l.Skipped == "" }
 // be read with certainty, breaks a rule of BondLot.Validate as of today, or
 // names the series and day of a line above, which would replace that lot (D-98),
 // says so in its Problem. The error, wrapping ErrBondLotLines, reports a text
-// without a lot or with too many.
+// without a lot, with too many, or too long.
 func ReadBondLotLines(text string, today kernel.Date) (BondLotList, error) {
+	if err := checkLotText(text); err != nil {
+		return BondLotList{}, err
+	}
 	rows, leftOut := splitLotRows(text)
 	switch {
 	case len(rows) == 0 && len(leftOut) == 0:
@@ -142,6 +145,29 @@ func ReadBondLotLines(text string, today kernel.Date) (BondLotList, error) {
 		}
 	}
 	return out, nil
+}
+
+// The most bytes of a text with lots and of one of its lines: many times what the
+// bond service's tables need, since reading a line takes the square of its length.
+const (
+	maxLotText = 128 << 10
+	maxLotLine = 2 << 10
+)
+
+// checkLotText refuses a text that is too long to read.
+func checkLotText(text string) error {
+	if len(text) > maxLotText {
+		return fmt.Errorf("%w: %d bytes", kernel.Refuse(ErrBondLotLines, "The text is too long, so no lot was added. Paste only the table, or enter it in parts."), len(text))
+	}
+	number := 0
+	for line := range strings.Lines(text) {
+		number++
+		if len(line) > maxLotLine {
+			return fmt.Errorf("%w: a line of %d bytes", kernel.Refuse(ErrBondLotLines, kernel.PublicText(fmt.Sprintf(
+				"Line %d is too long to be one lot, so no lot was added. Write one lot a line, or copy the whole table.", number))), len(line))
+		}
+	}
+	return nil
 }
 
 // check reports whether l's lot can be booked beside those of the lines above,
@@ -316,7 +342,7 @@ func orderPurpose(kind string, after []string) (BondPurchase, kernel.PublicText,
 	purchase := PurchaseCash
 	switch lower := strings.ToLower(kind); {
 	case strings.Contains(lower, orderRedeem):
-		return 0, kernel.PublicText("An order of the kind “" + kind + "” adds no lot."), nil
+		return 0, kernel.PublicText("An order of the kind “" + kind + "” adds no lot. If you no longer hold the bonds bought in another line, remove that line."), nil
 	case lower == orderExchange:
 		purchase = PurchaseExchange
 	case lower != orderPurchase:

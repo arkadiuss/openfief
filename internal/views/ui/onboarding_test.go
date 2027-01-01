@@ -328,8 +328,8 @@ func TestAccountForms(t *testing.T) {
 			"create IBKR main||satellite|ibkr-main|U0000001",
 		},
 		{
-			"/accounts", "name=Bonds&sleeve=bonds&instance=bonds-main&institution=treasury-bonds&next=/accounts",
-			"create Bonds|treasury-bonds|bonds|bonds-main|",
+			"/accounts", "name=Bonds&sleeve=bonds&instance=bonds-main&institution=pl-treasury-bonds&next=/accounts",
+			"create Bonds|pl-treasury-bonds|bonds|bonds-main|",
 		},
 		{"/accounts/" + accountID + "/edit", "name=Renamed&sleeve=core&next=/accounts", "update " + accountID + "|Renamed|core"},
 		{"/accounts/bind", "account=" + accountID + "&broker=ibkr-main/U0000001&next=/accounts", "bind " + accountID + "|ibkr-main|U0000001"},

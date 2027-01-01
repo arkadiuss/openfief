@@ -72,7 +72,7 @@ func TestEveryToolOfTheBenchReadsTheSeed(t *testing.T) {
 		{name: "value, latest", tool: "value", args: `{}`, want: []string{"Value on 2026-10-28:"}},
 		{name: "allocation by currency", tool: "allocation", args: `{"by":"currency"}`, want: []string{"PLN", "USD", "EUR"}},
 		{name: "allocation by asset class", tool: "allocation", args: `{"by":"asset_class"}`, want: []string{"bond", "cash", "equity", "etf"}},
-		{name: "allocation by institution", tool: "allocation", args: `{"by":"institution"}`, want: []string{"ibkr", "xtb", "treasury-bonds"}},
+		{name: "allocation by institution", tool: "allocation", args: `{"by":"institution"}`, want: []string{"ibkr", "xtb", "pl-treasury-bonds"}},
 		{name: "allocation by sleeve", tool: "allocation", args: `{"by":"sleeve"}`, want: []string{"demo-defensive", "demo-offensive"}},
 		{name: "value over a month", tool: "value", args: `{"period":{"from":"2025-11-01","to":"2025-11-30"}}`, want: []string{"Value rose by ", " from 2025-11-01 to 2025-11-30, gross", "Gross", "Net", "Liquidation", "Net deposits"}},
 		{name: "value over days past the last", tool: "value", args: `{"period":{"from":"2026-10-01","to":"2026-11-30"}}`, want: []string{"That period can't be answered", "valued only through 2026-10-28"}},

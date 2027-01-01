@@ -371,7 +371,7 @@ func (f fakeDeclarations) Declarations(_ context.Context, instance string) (inge
 
 // testInstitutions are the institutions the tests' deliveries name.
 func testInstitutions() []ingest.InstitutionID {
-	return []ingest.InstitutionID{"xtb", "ibkr", "treasury-bonds", "eodhd", "nbp"}
+	return []ingest.InstitutionID{"xtb", "ibkr", "pl-treasury-bonds", "eodhd", "nbp"}
 }
 
 // crossCheckDelivery is a delivery of one cross-check price, a spoofed
@@ -692,5 +692,46 @@ func TestConnectorsUndeclaredCrossCheckPricesRaiseAttention(t *testing.T) {
 	attn.err = errStore
 	if _, err := c.Sync(t.Context(), "ibkr-main", &app.SyncCall{ID: "b-4", Mode: ingest.ModeTransactions}); !errors.Is(err, errStore) {
 		t.Errorf("Sync with the attention store failing = %v, want %v", err, errStore)
+	}
+}
+
+// TestConnectorsEarlierInstitution checks that a delivery naming the
+// treasury bond registry by its earlier ID, as a plugin not yet upgraded
+// sends, is imported as the registry's (D-161), and that a connector
+// approved only for another institution is still refused (D-182, D-185).
+func TestConnectorsEarlierInstitution(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name     string
+		declared ingest.InstitutionID
+		wantErr  error
+	}{
+		{name: "approved for the registry", declared: ingest.TreasuryBonds},
+		{name: "approved only for another institution", declared: "xtb", wantErr: ingest.ErrUndeclaredInstitution},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			d := delivery(t)
+			d.Institution = "treasury-bonds"
+			stores := &fakeStores{}
+			c := connectors(t, &fakeCaller{delivery: d}, &fakeLedger{}, stores)
+			c.Declarations = fakeDeclarations{deliveries: true, byInstance: map[string]ingest.Declarations{
+				"bonds-main": {Institutions: []ingest.InstitutionID{tt.declared}},
+			}}
+			got, err := c.Sync(t.Context(), "bonds-main", &app.SyncCall{ID: "b-1", Mode: ingest.ModeTransactions})
+			if diff := cmp.Diff(tt.wantErr, err, cmpopts.EquateErrors()); diff != "" {
+				t.Fatalf("Sync error (-want +got):\n%s", diff)
+			}
+			if err != nil {
+				if stores.calls != 0 {
+					t.Errorf("stores got %d calls of a refused delivery", stores.calls)
+				}
+				return
+			}
+			if got.Batch.Institution != ingest.TreasuryBonds {
+				t.Errorf("batch institution = %q, want %q", got.Batch.Institution, ingest.TreasuryBonds)
+			}
+		})
 	}
 }

@@ -110,14 +110,14 @@ func (c *caller) ImportBondLots(_ context.Context, _ string, _ ingest.BatchID, e
 		if err != nil {
 			return app.Delivery{}, fmt.Errorf("deletion: %w", err)
 		}
-		return app.Delivery{Institution: "treasury-bonds", Mapping: ingest.Mapping{Transactions: []ledger.Transaction{t}}}, nil
+		return app.Delivery{Institution: "pl-treasury-bonds", Mapping: ingest.Mapping{Transactions: []ledger.Transaction{t}}}, nil
 	}
 	h.Date = e.Lots[0].Purchased
 	t, err := ledger.NewDeposit(h, e.Lots[0].Cost())
 	if err != nil {
 		return app.Delivery{}, fmt.Errorf("fake caller: %w", err)
 	}
-	return app.Delivery{Institution: "treasury-bonds", Mapping: ingest.Mapping{Transactions: []ledger.Transaction{t}}}, nil
+	return app.Delivery{Institution: "pl-treasury-bonds", Mapping: ingest.Mapping{Transactions: []ledger.Transaction{t}}}, nil
 }
 
 // importer imports anything as new, or fails with err.
@@ -176,7 +176,7 @@ type client struct {
 type bondsInstance struct{}
 
 func (bondsInstance) Declarations(context.Context, string) (ingest.Declarations, error) {
-	return ingest.Declarations{Institutions: []ingest.InstitutionID{"treasury-bonds"}}, nil
+	return ingest.Declarations{Institutions: []ingest.InstitutionID{"pl-treasury-bonds"}}, nil
 }
 
 // newClient serves the service over c and l, today 2026-10-29, and

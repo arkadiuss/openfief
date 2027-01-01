@@ -16,7 +16,7 @@ var (
 	// ErrUnknownBond reports a bond whose series terms are not stored.
 	ErrUnknownBond error = &kernel.RefusalError{
 		Text:   "no stored terms of the treasury bond",
-		Public: "OpenFief has no terms of this bond, so nothing was saved. They arrive with the treasury-bonds connector's next sync.",
+		Public: "OpenFief has no terms of this bond, so nothing was saved. They arrive with the pl-treasury-bonds connector's next sync.",
 	}
 	// errNoBondFees reports settings built without WithBondFees.
 	errNoBondFees = errors.New("no store of bond fees")

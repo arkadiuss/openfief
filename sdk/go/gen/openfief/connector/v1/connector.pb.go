@@ -2887,7 +2887,7 @@ type SyncRequest struct {
 	// What each account bound to the instance holds today (D-117), in
 	// account ID order, as D-93's instruments tell a market-data connector
 	// what to price: a connector that books what the institution pays on a
-	// holding, such as the treasury-bonds connector booking each coupon that
+	// holding, such as the pl-treasury-bonds connector booking each coupon that
 	// fell due as interest (D-101), takes the holdings from here. Empty for
 	// an instance bound to no account.
 	Accounts []*AccountHoldings `protobuf:"bytes,6,rep,name=accounts,proto3" json:"accounts,omitempty"`

@@ -9,9 +9,9 @@ import (
 )
 
 // TreasuryBonds is the institution of hand-entered treasury bond accounts,
-// which the treasury-bonds connector feeds from the lots the owner enters
+// which the pl-treasury-bonds connector feeds from the lots the owner enters
 // (D-98, D-118).
-const TreasuryBonds InstitutionID = "treasury-bonds"
+const TreasuryBonds InstitutionID = "pl-treasury-bonds"
 
 // ErrPayoutNotBondAccount reports a paid-out payout setting on an account
 // that is not a hand-entered bond account.

@@ -188,7 +188,7 @@ The ubiquitous language: one term, one meaning, one code name. Use these names i
 
 ### M1
 
-These follow the author's decisions on the control plane cited in each row; their code is not used yet.
+These follow the author's decisions on the control plane cited in each row. Agents trade on a demo only, with the simulated broker.
 
 | Term | Context | Go name (P) | Meaning | Don't say |
 |---|---|---|---|---|

@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/kube/plugins.go",
   "symbol": "RecordOf",
   "verdict": "keeps",
-  "note": "Keeps: what a market-data connector declares and was granted is read as before; it also reads the image that runs. The author allowed checked reviews on 2026-12-24.",
+  "note": "RecordOf now lists the manifest's and the grant's institutions by today's ID. The market-data fields that the page shows are read as before.",
   "statementHash": "sha256:4254f58525cab9947eefd46de8f80aeb96713ebfb4f40b6e970f564c85ce0d20",
-  "codeHash": "sha256:2d0122fc92752ca7f48f15d98ad0009abac61dda7fe8e4bc4b966508e6325ead",
-  "startLine": 175,
-  "endLine": 230,
-  "recordedAt": "2026-12-26T19:06:32.085Z"
+  "codeHash": "sha256:5ce076cbb9da4903b84d3767a935cff4adba3e444868acfa7cc14f67614c6cdc",
+  "startLine": 176,
+  "endLine": 231,
+  "recordedAt": "2027-01-01T10:31:13.675Z"
 }

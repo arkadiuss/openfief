@@ -10,7 +10,7 @@
 //	https://<fixture>/ibkr/AccountManagement/FlexWebService   ibkr-flex
 //	https://<fixture>/eodhd                                   eodhd
 //	https://<fixture>/nbp                                     nbp-fx
-//	https://<fixture>/gus, /nbp-static, /gov, /dane           treasury-bonds
+//	https://<fixture>/gus, /nbp-static, /gov, /dane           pl-treasury-bonds
 //
 // The ministry's data stays withheld, answering 404, until a POST to
 // /control/ministry publishes it (bonds.go), so the suite books bond lots

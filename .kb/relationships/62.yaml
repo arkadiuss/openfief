@@ -2148,3 +2148,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e04891b45234
+  - type: executable_for
+    from: SYM-m1-cmd-core-bondrename-test-earlierplugin
+    to: TEST-core-bond-connector-renamed
+    created_at: 2027-01-01T11:06:25.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-480f067f2eaf

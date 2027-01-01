@@ -816,6 +816,8 @@ The owner's pages kill ([Killing agents](ui.md#killing-agents)), but clearing on
 
 **Manual mode works in the tests alone.** Nothing in the core makes `HandOrders`, so nobody could mark an order as placed, and no import would bring a fief's fill. So the core refuses the mode with `ErrManualNotServed`, as a request's rule `manual_mode`, wherever a fief would get it: when its approval is asked for and taken, when its mode changes and when it becomes active again in it. `Fiefs.ServesMode` says so to whoever offers the owner modes: `GetFiefChoices` passes it on as `serves_manual`, and no form offers the mode otherwise. `Fiefs.WithManualOrders`, which the tests alone call, has the mode served. A fief that is in manual mode already keeps it and can leave it, but once suspended it becomes active again only in another mode.
 
+**A corrected or cancelled execution (D-290) has no code.** Only a real broker sends one. `Order.Fill` takes a known execution ID for a repeat and changes nothing, whatever its figures, so this has to be built before a real broker is connected.
+
 The core installs no metrics provider, so nothing is counted (D-172).
 
 That a fief is activated after its approval is a step of its own.

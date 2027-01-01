@@ -9,8 +9,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
-// What the treasury-bonds connector reads, each below its own path, which
-// its config's base URLs name (plugins/treasury-bonds): the Ministry of
+// What the pl-treasury-bonds connector reads, each below its own path, which
+// its config's base URLs name (plugins/pl-treasury-bonds): the Ministry of
 // Finance's retail bond page on gov.pl and the file it links, the same
 // dataset's resource list on dane.gov.pl's API, GUS's CPI from its SDP API
 // and NBP's interest rate archive.

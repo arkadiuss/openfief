@@ -45,7 +45,7 @@ func (b *bondConnector) ImportBondLots(_ context.Context, req *connect.Request[c
 		return nil, refuse(connect.CodeInvalidArgument, errRefusedLot)
 	}
 	return connect.NewResponse(&connectorv1.ImportBondLotsResponse{Delivery: &connectorv1.Delivery{
-		BatchId: req.Msg.GetBatchId(), Institution: "treasury-bonds",
+		BatchId: req.Msg.GetBatchId(), Institution: "pl-treasury-bonds",
 		BondTerms: []*connectorv1.BondTerms{{
 			Instrument:      &connectorv1.Instrument{Isin: "PLEDO0536000", Symbol: "EDO0536"},
 			FirstPeriodRate: "0.06", Margin: "0.02", EarlyRedemptionFee: &connectorv1.Money{Amount: "2", Currency: "PLN"},
@@ -115,8 +115,8 @@ func TestClientImportBondLots(t *testing.T) {
 	if conn.auth != "Bearer synthetic-core-bonds-main" {
 		t.Errorf("Authorization = %q, want the instance's core token", conn.auth)
 	}
-	if d.Institution != "treasury-bonds" || len(d.BondTerms) != 1 || d.BondTerms[0].Instrument.Symbol != "EDO0536" {
-		t.Errorf("delivery = %+v, want treasury-bonds with EDO0536's terms", d)
+	if d.Institution != "pl-treasury-bonds" || len(d.BondTerms) != 1 || d.BondTerms[0].Instrument.Symbol != "EDO0536" {
+		t.Errorf("delivery = %+v, want pl-treasury-bonds with EDO0536's terms", d)
 	}
 }
 

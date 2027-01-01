@@ -496,13 +496,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00a936d3abc8
-  - type: implements
-    from: SYM-treasurybonds-book-maturities
-    to: REQ-treasurybonds-books-maturities
-    created_at: 2026-11-01T08:43:09.768Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2dfc0f06b1ec
   - type: covered_by
     from: SYM-ingest-xtb-bought-volume
     to: TEST-ingest-xtb-opening
@@ -2127,3 +2120,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e57894fde1f5
+  - type: implements
+    from: SYM-treasurybonds-book-maturities
+    to: REQ-pl-treasury-bonds-books-maturities
+    created_at: 2027-01-01T10:07:41.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7bddc2a8f20

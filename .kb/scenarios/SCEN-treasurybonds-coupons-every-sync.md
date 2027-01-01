@@ -7,4 +7,4 @@ origin:
 id: SCEN-treasurybonds-coupons-every-sync
 type: scenario
 ---
-Given an account never seeded holding a COI lot entered after two of its yearly coupons fell due, when the treasury-bonds connector syncs, then both coupons are booked as interest on their due dates, keyed lot:<series>:<purchase date>:coupon:<due date>, with Belka tax by the account's wrapper, and a second sync delivers the same keys with the same content, so nothing new is booked (D-143).
+Given an account never seeded holding a COI lot entered after two of its yearly coupons fell due, when the pl-treasury-bonds connector syncs, then both coupons are booked as interest on their due dates, keyed lot:<series>:<purchase date>:coupon:<due date>, with Belka tax by the account's wrapper, and a second sync delivers the same keys with the same content, so nothing new is booked (D-143).

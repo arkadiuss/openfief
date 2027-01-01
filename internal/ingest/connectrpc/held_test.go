@@ -33,7 +33,7 @@ func (h *heldConnector) Sync(_ context.Context, req *connect.Request[connectorv1
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.held, h.terms, h.err = delivery.Held(req.Msg)
-	d := &connectorv1.Delivery{BatchId: req.Msg.GetBatchId(), Institution: "treasury-bonds"}
+	d := &connectorv1.Delivery{BatchId: req.Msg.GetBatchId(), Institution: "pl-treasury-bonds"}
 	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: d, Watermark: "w"}), nil
 }
 

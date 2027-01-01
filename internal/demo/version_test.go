@@ -19,7 +19,7 @@ var address = regexp.MustCompile("0x[0-9a-f]{6}")
 // new digest beside it here, and in cmd/core's TestTheVersionNamesTheAgentsYear when that fails too.
 func TestTheVersionNamesTheDataset(t *testing.T) {
 	t.Parallel()
-	const version, want = "2", "0dd4ee4023c76077d87ea1f576583d2875699232970a3be4255ad537ab6686c7"
+	const version, want = "3", "4477745769c3e306fe99019f610ae4af2984719fbc33dac49b5acbb92558d731"
 	sum := sha256.New()
 	for _, on := range []string{"2026-12-30", "2028-02-29"} {
 		sum.Write([]byte(datasetOf(t, on)))

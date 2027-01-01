@@ -2050,3 +2050,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca8387e5e5d9
+  - type: validates
+    from: TEST-treasurybonds-maturities
+    to: REQ-pl-treasury-bonds-books-maturities
+    created_at: 2027-01-01T10:06:45.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-277fe5b45ad1

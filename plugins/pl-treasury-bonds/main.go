@@ -1,4 +1,4 @@
-// Command treasury-bonds is OpenFief's first-party Polish retail treasury
+// Command pl-treasury-bonds is OpenFief's first-party Polish retail treasury
 // bond connector plugin (D-9, D-49). The core calls its ImportBondLots with
 // the lots the owner enters by hand in the built-in UI, and it maps each to
 // ledger transactions and the series' terms: neither the registry nor the
@@ -88,7 +88,7 @@ func serve() int {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	if err := run(ctx, log); err != nil {
-		log.Error("treasury-bonds stopped", "error", openfief.LogSafe(err))
+		log.Error("pl-treasury-bonds stopped", "error", openfief.LogSafe(err))
 		return 1
 	}
 	return 0
@@ -129,9 +129,9 @@ func run(ctx context.Context, log *slog.Logger) error {
 		GovPL: govHC, GovPLBaseURL: govURL, Dane: daneHC, DaneBaseURL: daneURL, Now: time.Now,
 	})
 	c := newConnector(gus.New(gusHC, gusURL), nbp.NewArchive(nbpHC, nbpURL), published, start, today)
-	log.Info("treasury-bonds serving", "first_sync_from", start.String())
+	log.Info("pl-treasury-bonds serving", "first_sync_from", start.String())
 	if err := openfief.ServeConnector(ctx, c); err != nil {
-		return fmt.Errorf("treasury-bonds: %w", err)
+		return fmt.Errorf("pl-treasury-bonds: %w", err)
 	}
 	return nil
 }

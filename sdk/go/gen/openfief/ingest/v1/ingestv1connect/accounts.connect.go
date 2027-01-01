@@ -32,7 +32,7 @@
 //   sleeve, a tax wrapper the jurisdiction pack doesn't have, a fee rule
 //   whose rates aren't decimal fractions from 0 up to 1 or whose minimum
 //   is negative or has no currency, a paid-out payout setting on an
-//   account that is not at the "treasury-bonds" institution (D-135), or a
+//   account that is not at the "pl-treasury-bonds" institution (D-135), or a
 //   malformed instance name fails with INVALID_ARGUMENT; a name
 //   whose ID is taken with ALREADY_EXISTS; an unknown account with
 //   NOT_FOUND; a broker account the instance never reported, or one mapped

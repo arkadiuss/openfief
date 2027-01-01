@@ -43,7 +43,7 @@ func TestManifest(t *testing.T) {
 			"at the gusBaseUrl, nbpBaseUrl, govPlBaseUrl and daneGovPlBaseUrl paths, its certificate issued for their hosts"},
 		Secrets: []plugins.SecretMount{{Role: openfief.CABundleRole, MountPath: openfief.CABundleDir, Optional: true}},
 		// It books for the institution every delivery names (D-182).
-		Institutions: []string{"treasury-bonds"},
+		Institutions: []string{"pl-treasury-bonds"},
 		BondTerms:    true,
 		// It delivers CPI and NBP reference rate readings (D-186).
 		IndexReadings: true,

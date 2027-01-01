@@ -60,7 +60,7 @@ func TestRekeyInstrument(t *testing.T) {
 func saveBondAccounts(t *testing.T, l *app.Ledger) {
 	t.Helper()
 	for _, id := range []ledger.AccountID{acc1, acc2} {
-		if err := l.SaveAccount(t.Context(), ledger.Account{ID: id, Institution: "treasury-bonds", Name: string(id)}); err != nil {
+		if err := l.SaveAccount(t.Context(), ledger.Account{ID: id, Institution: "pl-treasury-bonds", Name: string(id)}); err != nil {
 			t.Fatalf("SaveAccount: %v", err)
 		}
 	}

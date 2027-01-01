@@ -14,7 +14,7 @@ import (
 // bondInstitution is the institution of accounts at the treasury bond
 // registry, whose lots the owner enters by hand (D-9). Only their pages
 // offer the "Add bond lot" form.
-const bondInstitution = "treasury-bonds"
+const bondInstitution = "pl-treasury-bonds"
 
 // Purchases on the "Add bond lot" form (D-100).
 const (

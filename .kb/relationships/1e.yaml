@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ffdf8dd0365
+  - type: specified_by
+    from: REQ-plugins-upgrade-across-a-rename
+    to: SCEN-plugins-renamed
+    created_at: 2027-01-01T10:13:19.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91c2daa3d20e
+  - type: executable_for
+    from: SYM-m1-plugins-renamed-test-testupgradetoarenamedplugin
+    to: TEST-plugins-renamed
+    created_at: 2027-01-01T10:14:57.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ecd87b67f90
