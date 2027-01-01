@@ -1945,3 +1945,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f0b6190c992
+  - type: verified_by
+    from: SCEN-tooling-archtest-root-ports
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:20:52.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd844110d41b

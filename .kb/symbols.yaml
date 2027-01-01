@@ -423494,3 +423494,239 @@ symbols:
         target: TEST-ingest-lot-lines
       - type: implements
         target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-tools-archtest-root-corepackages
+    title: corePackages
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-rootports
+    title: RootPorts
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-appinterfaces
+    title: appInterfaces
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-imported
+    title: imported
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-implemented
+    title: implemented
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-demofiles
+    title: demoFiles
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-kernelamounts
+    title: kernelAmounts
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-amountreads
+    title: amountReads
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-rootamounts
+    title: RootAmounts
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-amountsworked
+    title: amountsWorked
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-amounttype
+    title: amountType
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-load-repo-tagged
+    title: Repo.tagged
+    status: active
+    sourceFile: tools/archtest/load.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-test-testrootlists
+    title: TestRootLists
+    status: active
+    sourceFile: tools/archtest/root_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-isport
+    title: isPort
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:36:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-computed
+    title: computed
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:36:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-compared
+    title: compared
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:36:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts

@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9140dd15b94
+  - type: implements
+    from: SYM-m1-tools-archtest-root-amountreads
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:22:57.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6e2674798c2
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-amountreads
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:22:57.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e916d277cba

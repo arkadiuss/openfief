@@ -2057,3 +2057,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-277fe5b45ad1
+  - type: implements
+    from: SYM-m1-tools-archtest-root-isport
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:36:45.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-834a621c2ef1
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-isport
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:36:45.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d1c797d1ac
