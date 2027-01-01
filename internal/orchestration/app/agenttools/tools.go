@@ -86,6 +86,8 @@ type Prices interface {
 type Sender struct {
 	Fief    fiefs.ID
 	Install string
+	// Wake is the wake an intent is sent in, set for Submit alone.
+	Wake app.WakeID
 }
 
 // Page asks for intents: at most Limit, the latest first, after the one the agent calls After if
@@ -211,7 +213,7 @@ func (t *Tools) Submit(ctx context.Context, c Caller, wake string, i *NewIntent)
 			return nil
 		}
 		var bad error
-		out, bad = t.Intents.Submit(ctx, Sender{Fief: w.Fief, Install: c.Install}, i)
+		out, bad = t.Intents.Submit(ctx, Sender{Fief: w.Fief, Install: c.Install, Wake: w.ID}, i)
 		return bad //nolint:wrapcheck // in says what failed
 	})
 	return out, err

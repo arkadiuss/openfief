@@ -425336,3 +425336,15 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testanordersreasonisonestepaway
+    title: TestAnOrdersReasonIsOneStepAway
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T20:48:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-keeps-wake

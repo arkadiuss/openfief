@@ -10,6 +10,8 @@ import (
 	"connectrpc.com/connect"
 	"google.golang.org/protobuf/proto"
 
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
@@ -170,5 +172,33 @@ func TestAReviewIsRefused(t *testing.T) {
 	}
 	if n := one[int](t, &ledgerFixture{pool: a.pool}, "SELECT count(*) FROM orchestration.review"); n != 0 {
 		t.Errorf("%d reviews are stored", n)
+	}
+}
+
+// TestAnOrdersReasonIsOneStepAway has an intent keep the wake it was sent in, whose review says why,
+// and the same intent sent again in a later wake keep the first one.
+func TestAnOrdersReasonIsOneStepAway(t *testing.T) {
+	t.Parallel()
+	a := wakesAnAgent(t)
+	buy := a.buys(t, "buy-1", demoBank(t))
+	a.submits(t, buy)
+	noErr(t, "writing the review", a.writes(t, aReview("A condition.")))
+	first, err := a.wakes.Store.LatestReview(t.Context(), "fief-1", "uid-one")
+	noErr(t, "the review", err)
+	id, err := execution.NewIntentID("fief-1", "uid-one", "buy-1")
+	noErr(t, "the intent's ID", err)
+	sentIn := func() int64 {
+		placed, err := executionpg.New(joined(a.pool)).Intent(t.Context(), id)
+		noErr(t, "the intent", err)
+		return placed.Wake
+	}
+	if got := sentIn(); got != int64(first.Wake) {
+		t.Errorf("the intent was sent in wake %d, want %d", got, first.Wake)
+	}
+	a.wakesAgain(t)
+	buy.WakeId = a.wake
+	a.submits(t, buy)
+	if got := sentIn(); got != int64(first.Wake) {
+		t.Errorf("sent again, the intent is of wake %d, want %d", got, first.Wake)
 	}
 }

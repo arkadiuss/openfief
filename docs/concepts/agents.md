@@ -67,7 +67,7 @@ An agent ends a wake by writing a [review](../glossary.md) of its fief (`WriteRe
 - **The next wake starts from it.** `GetWake` hands the agent the latest review its install wrote of the fief (`last_review`). It is there and not in `GetFief`, which holds the fief's records: a review is of another [data tier](../glossary.md) (D-206). A reinstalled agent is another agent (D-307) and is handed none of the earlier install's.
 - **A wake without one ends as any other**, and its intents stand.
 
-The [audit log](identity.md#audit-log) says that a review was written, with the fief, the wake and the thesis version, and never its text (D-211). An intent keeps the wake it was sent in, so the reason of an order is the review of that wake.
+The [audit log](identity.md#audit-log) says that a review was written, with the fief, the wake and the thesis version, and never its text (D-211). An intent keeps the wake it was sent in ([Fiefs](fiefs.md)), so the reason of an order is the review of that wake.
 
 ### What a refused call says
 
@@ -207,6 +207,7 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 | A review has its parts within their limits, and one over a limit is refused with a text that names the part | [review_test.go](../../internal/orchestration/review_test.go) | REQ-orchestration-review-shape |
 | A review is kept, one per wake, and never changed or deleted | [wakes_review_test.go](../../cmd/core/wakes_review_test.go) | REQ-orchestration-review-kept |
 | The fief's agent writes a review in its open wake alone, the next wake is handed it, and the audit log names it without a word of it | [agentreviews_test.go](../../cmd/core/agentreviews_test.go), [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go): `TestWriteReview` | REQ-orchestration-review-written |
+| An intent keeps the wake it was first sent in, so an order's reason is that wake's review | [agentreviews_test.go](../../cmd/core/agentreviews_test.go): `TestAnOrdersReasonIsOneStepAway` | REQ-execution-intent-wake |
 | An agent's calls are capped | [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go): `TestCallsAreCapped` | REQ-orchestration-agent-tools-capped |
 | What an agent is told of its intents, what it withdraws, and that no log line has what it wrote | [agenttools_test.go](../../cmd/core/agenttools_test.go), [convert_internal_test.go](../../internal/orchestration/connectapi/convert_internal_test.go) | REQ-orchestration-agent-tools-intents |
 

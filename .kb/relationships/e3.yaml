@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e159fd0b248
+  - type: specified_by
+    from: REQ-execution-intent-wake
+    to: SCEN-execution-intent-wake
+    created_at: 2027-01-01T20:48:48.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f645261eb618
