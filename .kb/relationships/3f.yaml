@@ -2043,3 +2043,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc10a712fc59
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-othersmaycall
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:32:40.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fd8aad2672

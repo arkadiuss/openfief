@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ad0f2de063d
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-wellformed
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:32:53.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b2b518b2694

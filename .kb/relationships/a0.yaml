@@ -1805,3 +1805,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32736f84579a
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-streamcode
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:02.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0e2fcdf83d

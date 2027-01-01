@@ -423989,3 +423989,187 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-signature-separation-webauthn
+  - id: SYM-m1-cmd-core-ownersweep-test-contractmethods
+    title: contractMethods
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptcaller
+    title: sweptCaller
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweep
+    title: sweep
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptport
+    title: sweptPort
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-swepterror
+    title: sweptError
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptrequest
+    title: sweptRequest
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-streamcode
+    title: streamCode
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-testonlytheownermaycall
+    title: TestOnlyTheOwnerMayCall
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-everyrpcislisted
+    title: everyRPCIsListed
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptcore
+    title: sweptCore
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-startsasweep
+    title: startsASweep
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-proceduresof
+    title: proceduresOf
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-owneronlyprocedures
+    title: ownerOnlyProcedures
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-othersmaycall
+    title: othersMayCall
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-wellformed
+    title: wellFormed
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep

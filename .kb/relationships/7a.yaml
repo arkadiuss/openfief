@@ -1938,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4932f7f88d3
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-everyrpcislisted
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:30.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7577e1d51004
