@@ -45,6 +45,7 @@ sequenceDiagram
   A->>C: GetFief, GetThesis, ListPrices
   A->>C: SubmitIntent
   C-->>A: the intent with the rules' verdict, or a refusal
+  A->>C: WriteReview
   A-->>C: the stream ends: done, or failed
 ```
 
@@ -55,6 +56,18 @@ sequenceDiagram
 An agent that couldn't read its wake answers `ABORTED`, and one that already works on a wake `FAILED_PRECONDITION`.
 
 `Stop` answers once nothing of the wake runs any more, and succeeds for a wake that doesn't run. So the core can repeat it until it gets an answer.
+
+### The review
+
+An agent ends a wake by writing a [review](../glossary.md) of its fief (`WriteReview`, D-298): whether the thesis still holds (yes, no or unsure) and which invalidation condition is nearest; what changed since the last review, each change with its sources; what the fief holds and why, by instrument; what the agent intends next, each with the price or condition it waits for; and the day it expects to look again, which may be unknown. It is the agent's own reading: it needs no approval and changes nothing of the fief, and the fief's scope, lease and rules hold whatever it says (D-240).
+
+- **Every text is the agent's and untrusted.** It is one line of valid UTF-8 without control characters, and nothing in OpenFief reads it as markup or as an instruction. Texts, lists and the review as a whole have limits ([agent.proto](../../proto/openfief/agent/v1/agent.proto)). A review over one is refused as `INVALID_ARGUMENT` with a text that names the part and quotes none of it.
+- **A wake has one review, which is never written over.** The same one again succeeds and changes nothing, so a lost answer is just sent again. A different one is `ALREADY_EXISTS`.
+- **The core records what the agent doesn't.** The wake, the time and the version of the thesis the fief followed then (D-301), not the one the agent read.
+- **The next wake starts from it.** `GetWake` hands the agent the latest review its install wrote of the fief (`last_review`). It is there and not in `GetFief`, which holds the fief's records: a review is of another [data tier](../glossary.md) (D-206). A reinstalled agent is another agent (D-307) and is handed none of the earlier install's.
+- **A wake without one ends as any other**, and its intents stand.
+
+The [audit log](identity.md#audit-log) says that a review was written, with the fief, the wake and the thesis version, and never its text (D-211). An intent keeps the wake it was sent in, so the reason of an order is the review of that wake.
 
 ### What a refused call says
 
@@ -90,7 +103,7 @@ flowchart TD
 
 **What it may do** ([agenttools](../../internal/orchestration/app/agenttools/tools.go)). The wake's name says which fief it is. The core reads whom that fief is leased to each time, and passes the call through `Wakes.Call` ([Wakes](wakes.md#concepts)). An instrument that the fief neither may buy nor holds gets the same refusal whether or not it exists, and so does another agent's wake. An intent that the caller's own install never sent is `NOT_FOUND`, whoever else sent one of that ID.
 
-**What it costs.** An install may make 10 calls a second on average, 300 in a burst, and four at once. A request is at most 16 KiB. One for prices spans 400 days at most.
+**What it costs.** An install may make 10 calls a second on average, 300 in a burst, and four at once. A request is at most 64 KiB, which holds the longest review. One for prices spans 400 days at most.
 
 **What is told of an intent** ([agenttools.go](../../cmd/core/agenttools.go)). An intent whose order ended with nothing filled is `ENDED`, with something filled `CANCELLED`. Why it ended is told only when a rule denied it. The core doesn't keep whether the agent, the owner, the broker or the time ended it, so for these the reason is left unspecified: an agent is never told that it withdrew what the broker cancelled. Withdrawing an order that the owner placed by hand changes nothing, and the answer is the intent as it stands. A fill or an answer for an intent of an earlier install still reaches the agent, since the fief changed, but its event names no intent (`WakeEvent.intent_id` is empty): the agent may have one of its own by that ID.
 
@@ -174,6 +187,7 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 - **D-253** (part) An agent is a plugin of one capability with a contract of its own.
 - **D-283** (part) An agent can withdraw an intent.
 - **D-307** (part) The core knows its caller as one install of the plugin.
+- **D-298** (part) An agent writes a review in its wake, which its next wake starts from.
 - **D-300** (part) The contract doesn't say which broker is behind it.
 
 ## Verification
@@ -190,6 +204,9 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 | Its manifest asks for the agent capability alone, and its config names one of the scripts | [config_test.go](../../plugins/agent-scripted/config_test.go) | REQ-plugins-agent-scripted-config |
 | The core lets in the token of an installed plugin that may use `agent`, and of no earlier install | [agentcallers_test.go](../../cmd/core/agentcallers_test.go): `TestWhichAgentCalls`, `TestAgentsBehindTheWatch` | REQ-core-agent-caller-install |
 | A call is for the caller's own wake, fief, instruments and intents, and everything else reads alike; the fief's own agent is told why it may not call now | [agenttools_test.go](../../cmd/core/agenttools_test.go), [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go) | REQ-orchestration-agent-tools-own |
+| A review has its parts within their limits, and one over a limit is refused with a text that names the part | [review_test.go](../../internal/orchestration/review_test.go) | REQ-orchestration-review-shape |
+| A review is kept, one per wake, and never changed or deleted | [wakes_review_test.go](../../cmd/core/wakes_review_test.go) | REQ-orchestration-review-kept |
+| The fief's agent writes a review in its open wake alone, the next wake is handed it, and the audit log names it without a word of it | [agentreviews_test.go](../../cmd/core/agentreviews_test.go), [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go): `TestWriteReview` | REQ-orchestration-review-written |
 | An agent's calls are capped | [tools_test.go](../../internal/orchestration/app/agenttools/tools_test.go): `TestCallsAreCapped` | REQ-orchestration-agent-tools-capped |
 | What an agent is told of its intents, what it withdraws, and that no log line has what it wrote | [agenttools_test.go](../../cmd/core/agenttools_test.go), [convert_internal_test.go](../../internal/orchestration/connectapi/convert_internal_test.go) | REQ-orchestration-agent-tools-intents |
 
@@ -197,5 +214,7 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 
 - Why an intent ended, other than by a rule: nothing stores it.
 - An agent's model. An agent that thinks needs the core to pass its calls to a [model provider](models.md) (D-254), which has no part of the contract yet.
-- Reviews, conversations, notes, wake settings and requests for one-off wakes (D-305).
+- The owner's pages and read API of the reviews (D-297, D-298): the core keeps them and no one but their agent reads them yet.
+- A thesis text an agent proposes in a review (D-301).
+- Conversations, notes, wake settings and requests for one-off wakes (D-305).
 - The agent eval, which any other agent has to pass before it trades (D-256): nothing records a passed one, so until then only the scripted agent trades.

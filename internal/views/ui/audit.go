@@ -164,6 +164,7 @@ func tradingActionWords() map[identityv1.AuditAction]string {
 		identityv1.AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE:   "Difference with the broker",
 		identityv1.AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT:  "Broker report kept aside",
 		identityv1.AuditAction_AUDIT_ACTION_WAKE_CHANGED:        "Agent's wake changed",
+		identityv1.AuditAction_AUDIT_ACTION_REVIEW_WRITTEN:      "Agent wrote a review",
 	}
 }
 

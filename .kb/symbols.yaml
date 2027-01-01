@@ -424090,3 +424090,1223 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-agent-review-store
+  - id: SYM-m1-orchestration-app-reviews-wakes-writereview
+    title: Wakes.WriteReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-reviews-wakes-latestreview
+    title: Wakes.LatestReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-writereview
+    title: Tools.WriteReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review-tools
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-writereview
+    title: toolsService.WriteReview
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-review-holdsvalues
+    title: holdsValues
+    status: active
+    sourceFile: internal/orchestration/connectapi/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-review-reviewof
+    title: reviewOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-review-writtenreviewproto
+    title: writtenReviewProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-writereview
+    title: world.WriteReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-latestreview
+    title: world.LatestReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-testwritereview
+    title: TestWriteReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-cmd-core-agentreviews-test-areview
+    title: aReview
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-writes
+    title: awakeAgent.writes
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-lastreview
+    title: awakeAgent.lastReview
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-wakesagain
+    title: awakeAgent.wakesAgain
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testanagentwritesitsreview
+    title: TestAnAgentWritesItsReview
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantreviewentry
+    title: awakeAgent.wantReviewEntry
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testareviewisrefused
+    title: TestAReviewIsRefused
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-orchestration-app-reviews-wakes-addreview
+    title: Wakes.addReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:36:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-identity-agent-review-audit
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-refusesreviews
+    title: refusesReviews
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:36:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds
+    title: ThesisHolds
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-enum
+    title: ThesisHolds.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-string
+    title: ThesisHolds.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-descriptor
+    title: ThesisHolds.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-type
+    title: ThesisHolds.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-number
+    title: ThesisHolds.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-enumdescriptor
+    title: ThesisHolds.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getlastreview
+    title: GetWakeResponse.GetLastReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review
+    title: Review
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-reset
+    title: Review.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-string
+    title: Review.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-protomessage
+    title: Review.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-protoreflect
+    title: Review.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-descriptor
+    title: Review.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getthesisholds
+    title: Review.GetThesisHolds
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getnearestinvalidation
+    title: Review.GetNearestInvalidation
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getchanges
+    title: Review.GetChanges
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getholdings
+    title: Review.GetHoldings
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getintentions
+    title: Review.GetIntentions
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getlooksagain
+    title: Review.GetLooksAgain
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange
+    title: ReviewChange
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-reset
+    title: ReviewChange.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-string
+    title: ReviewChange.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-protomessage
+    title: ReviewChange.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-protoreflect
+    title: ReviewChange.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-descriptor
+    title: ReviewChange.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-getchange
+    title: ReviewChange.GetChange
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-getsources
+    title: ReviewChange.GetSources
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding
+    title: ReviewHolding
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-reset
+    title: ReviewHolding.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-string
+    title: ReviewHolding.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protomessage
+    title: ReviewHolding.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protoreflect
+    title: ReviewHolding.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-descriptor
+    title: ReviewHolding.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-getinstrument
+    title: ReviewHolding.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-getreason
+    title: ReviewHolding.GetReason
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention
+    title: ReviewIntention
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-reset
+    title: ReviewIntention.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-string
+    title: ReviewIntention.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-protomessage
+    title: ReviewIntention.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-protoreflect
+    title: ReviewIntention.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-descriptor
+    title: ReviewIntention.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-getintention
+    title: ReviewIntention.GetIntention
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-getwaitsfor
+    title: ReviewIntention.GetWaitsFor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview
+    title: WrittenReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-reset
+    title: WrittenReview.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-string
+    title: WrittenReview.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-protomessage
+    title: WrittenReview.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-protoreflect
+    title: WrittenReview.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-descriptor
+    title: WrittenReview.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getreview
+    title: WrittenReview.GetReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getthesisversion
+    title: WrittenReview.GetThesisVersion
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getwrittenat
+    title: WrittenReview.GetWrittenAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest
+    title: WriteReviewRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-reset
+    title: WriteReviewRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-string
+    title: WriteReviewRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protomessage
+    title: WriteReviewRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protoreflect
+    title: WriteReviewRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-descriptor
+    title: WriteReviewRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getwakeid
+    title: WriteReviewRequest.GetWakeId
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getreview
+    title: WriteReviewRequest.GetReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse
+    title: WriteReviewResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-reset
+    title: WriteReviewResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-string
+    title: WriteReviewResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-protomessage
+    title: WriteReviewResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-protoreflect
+    title: WriteReviewResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-descriptor
+    title: WriteReviewResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-writereview
+    title: agentToolsServiceClient.WriteReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agentv1connect/agent.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-writereview
+    title: UnimplementedAgentToolsServiceHandler.WriteReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agentv1connect/agent.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written

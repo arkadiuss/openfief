@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dac46ba4a602
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-reset
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:52:04.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775736deb909
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-reset
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:52:04.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e88269901314

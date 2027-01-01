@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0031cf865d7c
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-lastreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:30:56.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-addf9da559b0

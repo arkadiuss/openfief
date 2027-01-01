@@ -564,6 +564,9 @@ const (
 	// A wake of a fief's agent was recorded or came to another state, which the
 	// entry names, with why it was recorded or what it failed for.
 	AuditAction_AUDIT_ACTION_WAKE_CHANGED AuditAction = 90
+	// A fief's agent wrote its review in a wake (D-298). The entry names the
+	// fief, the wake and the thesis version, and never a word of the review.
+	AuditAction_AUDIT_ACTION_REVIEW_WRITTEN AuditAction = 91
 )
 
 // Enum value maps for AuditAction.
@@ -647,6 +650,7 @@ var (
 		88: "AUDIT_ACTION_BROKER_DIFFERENCE",
 		89: "AUDIT_ACTION_BROKER_REPORT_KEPT",
 		90: "AUDIT_ACTION_WAKE_CHANGED",
+		91: "AUDIT_ACTION_REVIEW_WRITTEN",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -727,6 +731,7 @@ var (
 		"AUDIT_ACTION_BROKER_DIFFERENCE":             88,
 		"AUDIT_ACTION_BROKER_REPORT_KEPT":            89,
 		"AUDIT_ACTION_WAKE_CHANGED":                  90,
+		"AUDIT_ACTION_REVIEW_WRITTEN":                91,
 	}
 )
 
@@ -7028,7 +7033,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_AGENT\x10\t\x12\x1b\n" +
 	"\x17AUDIT_ACTOR_KIND_BROKER\x10\n" +
-	"*\xd4\x15\n" +
+	"*\xf5\x15\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -7108,7 +7113,8 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x19AUDIT_ACTION_KILL_CLEARED\x10W\x12\"\n" +
 	"\x1eAUDIT_ACTION_BROKER_DIFFERENCE\x10X\x12#\n" +
 	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10Y\x12\x1d\n" +
-	"\x19AUDIT_ACTION_WAKE_CHANGED\x10Z*\x90\x01\n" +
+	"\x19AUDIT_ACTION_WAKE_CHANGED\x10Z\x12\x1f\n" +
+	"\x1bAUDIT_ACTION_REVIEW_WRITTEN\x10[*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +

@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0a67ca465ec
+  - type: executable_for
+    from: SYM-m1-orchestration-app-agenttools-tools-test-world-latestreview
+    to: TEST-orchestration-review-tools
+    created_at: 2027-01-01T17:30:10.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a197da6073a6

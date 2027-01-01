@@ -1833,3 +1833,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4c10c4f9a2b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:49:31.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f4e1f414f4b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:49:31.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e66994b71cc4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-reset
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:58:53.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-504e173a3263
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-reset
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:58:53.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f254fa34dc9

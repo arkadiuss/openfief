@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e0f88d0cd6b
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-wakesagain
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:31:07.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3398f2b7cc6e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getthesisholds
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:50:42.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3e4d05724fa
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getthesisholds
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:50:42.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4680012771d3

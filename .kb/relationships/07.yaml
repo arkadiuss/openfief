@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-336e6dd32e6b
+  - type: implements
+    from: SYM-m1-orchestration-connectapi-review-holdsvalues
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:29:21.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a5dab32110f
+  - type: covered_by
+    from: SYM-m1-orchestration-connectapi-review-holdsvalues
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:29:21.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77fd973d61d4

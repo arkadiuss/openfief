@@ -26,6 +26,8 @@
 //     doesn't exist. The text is the same for all of them.
 //   - FAILED_PRECONDITION, with a CallRefusal in the error's details, when it is
 //     the fief's agent and may not call now.
+//   - ALREADY_EXISTS from WriteReview, when the wake has a review that says
+//     something else.
 //   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
 //     the calling install never sent, whether or not anyone else did, and
 //     UNAVAILABLE while something can't be checked or the core doesn't know how
@@ -35,7 +37,8 @@
 //     intents it may send is a rule of its fief, and has an answer of its own
 //     (INTENT_REFUSAL_RATE_LIMITED).
 //   - UNIMPLEMENTED when the core runs without trading: it serves none of this.
-// No error text says more, and none quotes the request.
+// No error text says more, and none quotes the request, but for a review over a
+// limit (WriteReview), whose text says which part it is.
 //
 // An agent that is installed again is another agent (D-307). The intents that
 // the install before sent aren't its own: it can't read, list or withdraw them,
@@ -116,6 +119,9 @@ const (
 	// AgentToolsServiceWithdrawIntentProcedure is the fully-qualified name of the AgentToolsService's
 	// WithdrawIntent RPC.
 	AgentToolsServiceWithdrawIntentProcedure = "/openfief.agent.v1.AgentToolsService/WithdrawIntent"
+	// AgentToolsServiceWriteReviewProcedure is the fully-qualified name of the AgentToolsService's
+	// WriteReview RPC.
+	AgentToolsServiceWriteReviewProcedure = "/openfief.agent.v1.AgentToolsService/WriteReview"
 )
 
 // AgentServiceClient is a client for the openfief.agent.v1.AgentService service.
@@ -280,6 +286,14 @@ type AgentToolsServiceClient interface {
 	// hand, or for which a transaction waits for the owner's answer (D-291): only
 	// the owner can cancel that order.
 	WithdrawIntent(context.Context, *connect.Request[v1.WithdrawIntentRequest]) (*connect.Response[v1.WithdrawIntentResponse], error)
+	// WriteReview writes the agent's review of its fief, which it ends a wake with
+	// (D-298). A wake has one review, which is never written over: the same one
+	// again succeeds and changes nothing, so a call whose answer was lost is made
+	// again, and a different one fails with ALREADY_EXISTS. A review that is over
+	// a limit fails with INVALID_ARGUMENT, with a text that says which part. It
+	// needs no approval and changes nothing of the fief: a wake without one ends as
+	// any other, and its intents stand.
+	WriteReview(context.Context, *connect.Request[v1.WriteReviewRequest]) (*connect.Response[v1.WriteReviewResponse], error)
 }
 
 // NewAgentToolsServiceClient constructs a client for the openfief.agent.v1.AgentToolsService
@@ -347,6 +361,13 @@ func NewAgentToolsServiceClient(httpClient connect.HTTPClient, baseURL string, o
 			connect.WithSchema(agentToolsServiceMethods.ByName("WithdrawIntent")),
 			connect.WithClientOptions(opts...),
 		),
+		writeReview: connect.NewClient[v1.WriteReviewRequest, v1.WriteReviewResponse](
+			httpClient,
+			baseURL+AgentToolsServiceWriteReviewProcedure,
+			connect.WithSchema(agentToolsServiceMethods.ByName("WriteReview")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -360,6 +381,7 @@ type agentToolsServiceClient struct {
 	getIntent      *connect.Client[v1.GetIntentRequest, v1.GetIntentResponse]
 	listIntents    *connect.Client[v1.ListIntentsRequest, v1.ListIntentsResponse]
 	withdrawIntent *connect.Client[v1.WithdrawIntentRequest, v1.WithdrawIntentResponse]
+	writeReview    *connect.Client[v1.WriteReviewRequest, v1.WriteReviewResponse]
 }
 
 // GetWake calls openfief.agent.v1.AgentToolsService.GetWake.
@@ -402,6 +424,11 @@ func (c *agentToolsServiceClient) WithdrawIntent(ctx context.Context, req *conne
 	return c.withdrawIntent.CallUnary(ctx, req)
 }
 
+// WriteReview calls openfief.agent.v1.AgentToolsService.WriteReview.
+func (c *agentToolsServiceClient) WriteReview(ctx context.Context, req *connect.Request[v1.WriteReviewRequest]) (*connect.Response[v1.WriteReviewResponse], error) {
+	return c.writeReview.CallUnary(ctx, req)
+}
+
 // AgentToolsServiceHandler is an implementation of the openfief.agent.v1.AgentToolsService service.
 type AgentToolsServiceHandler interface {
 	// GetWake returns why the agent was woken and what happened since.
@@ -436,6 +463,14 @@ type AgentToolsServiceHandler interface {
 	// hand, or for which a transaction waits for the owner's answer (D-291): only
 	// the owner can cancel that order.
 	WithdrawIntent(context.Context, *connect.Request[v1.WithdrawIntentRequest]) (*connect.Response[v1.WithdrawIntentResponse], error)
+	// WriteReview writes the agent's review of its fief, which it ends a wake with
+	// (D-298). A wake has one review, which is never written over: the same one
+	// again succeeds and changes nothing, so a call whose answer was lost is made
+	// again, and a different one fails with ALREADY_EXISTS. A review that is over
+	// a limit fails with INVALID_ARGUMENT, with a text that says which part. It
+	// needs no approval and changes nothing of the fief: a wake without one ends as
+	// any other, and its intents stand.
+	WriteReview(context.Context, *connect.Request[v1.WriteReviewRequest]) (*connect.Response[v1.WriteReviewResponse], error)
 }
 
 // NewAgentToolsServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -499,6 +534,13 @@ func NewAgentToolsServiceHandler(svc AgentToolsServiceHandler, opts ...connect.H
 		connect.WithSchema(agentToolsServiceMethods.ByName("WithdrawIntent")),
 		connect.WithHandlerOptions(opts...),
 	)
+	agentToolsServiceWriteReviewHandler := connect.NewUnaryHandler(
+		AgentToolsServiceWriteReviewProcedure,
+		svc.WriteReview,
+		connect.WithSchema(agentToolsServiceMethods.ByName("WriteReview")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/openfief.agent.v1.AgentToolsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AgentToolsServiceGetWakeProcedure:
@@ -517,6 +559,8 @@ func NewAgentToolsServiceHandler(svc AgentToolsServiceHandler, opts ...connect.H
 			agentToolsServiceListIntentsHandler.ServeHTTP(w, r)
 		case AgentToolsServiceWithdrawIntentProcedure:
 			agentToolsServiceWithdrawIntentHandler.ServeHTTP(w, r)
+		case AgentToolsServiceWriteReviewProcedure:
+			agentToolsServiceWriteReviewHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -556,4 +600,8 @@ func (UnimplementedAgentToolsServiceHandler) ListIntents(context.Context, *conne
 
 func (UnimplementedAgentToolsServiceHandler) WithdrawIntent(context.Context, *connect.Request[v1.WithdrawIntentRequest]) (*connect.Response[v1.WithdrawIntentResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.agent.v1.AgentToolsService.WithdrawIntent is not implemented"))
+}
+
+func (UnimplementedAgentToolsServiceHandler) WriteReview(context.Context, *connect.Request[v1.WriteReviewRequest]) (*connect.Response[v1.WriteReviewResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.agent.v1.AgentToolsService.WriteReview is not implemented"))
 }

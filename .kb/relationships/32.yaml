@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84cdf169166b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-protoreflect
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:52:40.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72a8808f3c4f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-protoreflect
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:52:40.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7d5d3018367

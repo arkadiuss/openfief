@@ -2323,3 +2323,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d24711abaf5
+  - type: executable_for
+    from: SYM-m1-orchestration-app-agenttools-tools-test-refusesreviews
+    to: TEST-orchestration-review-tools
+    created_at: 2027-01-01T17:36:36.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbbe88b90e55
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-enumdescriptor
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:49:08.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccfc15db9f67
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-enumdescriptor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:49:08.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f3781316e52

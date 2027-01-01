@@ -1427,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0116a2956ce4
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-testareviewisrefused
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:31:43.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4b8274544f0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getthesisversion
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:58:13.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b1eb2d3d285
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getthesisversion
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:58:13.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fa5c65a4287

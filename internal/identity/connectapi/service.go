@@ -433,6 +433,7 @@ func pbTradingActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionBrokerDifference:  identityv1.AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE,
 		identity.ActionBrokerReportKept:  identityv1.AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT,
 		identity.ActionWakeChanged:       identityv1.AuditAction_AUDIT_ACTION_WAKE_CHANGED,
+		identity.ActionReviewWritten:     identityv1.AuditAction_AUDIT_ACTION_REVIEW_WRITTEN,
 	}
 }
 

@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd8e4b641d16
+  - type: executable_for
+    from: SYM-m1-orchestration-app-agenttools-tools-test-testwritereview
+    to: TEST-orchestration-review-tools
+    created_at: 2027-01-01T17:30:21.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6709f02fac0e

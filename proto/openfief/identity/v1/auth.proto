@@ -860,6 +860,9 @@ enum AuditAction {
   // A wake of a fief's agent was recorded or came to another state, which the
   // entry names, with why it was recorded or what it failed for.
   AUDIT_ACTION_WAKE_CHANGED = 90;
+  // A fief's agent wrote its review in a wake (D-298). The entry names the
+  // fief, the wake and the thesis version, and never a word of the review.
+  AUDIT_ACTION_REVIEW_WRITTEN = 91;
 }
 
 // AuditOutcome is how the recorded change ended.

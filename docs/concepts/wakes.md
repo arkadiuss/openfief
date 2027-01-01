@@ -99,7 +99,7 @@ stateDiagram-v2
 
 **What is forgotten.** `Wakes.Forget` deletes an event 90 days after the last wake that took it ended, and a wake after a year. The audit log keeps the states of each. An event the agent hasn't been told of stays, and so does one that was set aside, until the owner has seen it. An event delivered again after it was forgotten counts as new.
 
-**Reviews are kept.** An agent's [review](../glossary.md) of its fief is stored with the wake it was written in (D-298), one per wake at most. The database refuses to change or delete one, and forgetting a wake leaves its review. A wake that ended without one is told from the others by that (`app.Wake.Reviewed`). It holds the agent's text, which no log has (GR-12).
+**Reviews are kept.** An agent's [review](../glossary.md) of its fief is stored with the wake it was written in (D-298), one per wake at most. The database refuses to change or delete one, and forgetting a wake leaves its review. A wake that ended without one is told from the others by that (`app.Wake.Reviewed`). It holds the agent's text, which no log has (GR-12). Its entry in the [audit log](identity.md#audit-log) names the fief, the wake and the thesis version, in the transaction that stores it ([wakeaudit.go](../../cmd/core/wakeaudit.go)). The agent writes it with [`WriteReview`](agents.md#the-review).
 
 ## Settings
 

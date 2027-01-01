@@ -26,6 +26,8 @@
 //     doesn't exist. The text is the same for all of them.
 //   - FAILED_PRECONDITION, with a CallRefusal in the error's details, when it is
 //     the fief's agent and may not call now.
+//   - ALREADY_EXISTS from WriteReview, when the wake has a review that says
+//     something else.
 //   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
 //     the calling install never sent, whether or not anyone else did, and
 //     UNAVAILABLE while something can't be checked or the core doesn't know how
@@ -35,7 +37,8 @@
 //     intents it may send is a rule of its fief, and has an answer of its own
 //     (INTENT_REFUSAL_RATE_LIMITED).
 //   - UNIMPLEMENTED when the core runs without trading: it serves none of this.
-// No error text says more, and none quotes the request.
+// No error text says more, and none quotes the request, but for a review over a
+// limit (WriteReview), whose text says which part it is.
 //
 // An agent that is installed again is another agent (D-307). The intents that
 // the install before sent aren't its own: it can't read, list or withdraw them,
@@ -149,6 +152,17 @@ service AgentToolsService {
   // hand, or for which a transaction waits for the owner's answer (D-291): only
   // the owner can cancel that order.
   rpc WithdrawIntent(WithdrawIntentRequest) returns (WithdrawIntentResponse);
+
+  // WriteReview writes the agent's review of its fief, which it ends a wake with
+  // (D-298). A wake has one review, which is never written over: the same one
+  // again succeeds and changes nothing, so a call whose answer was lost is made
+  // again, and a different one fails with ALREADY_EXISTS. A review that is over
+  // a limit fails with INVALID_ARGUMENT, with a text that says which part. It
+  // needs no approval and changes nothing of the fief: a wake without one ends as
+  // any other, and its intents stand.
+  rpc WriteReview(WriteReviewRequest) returns (WriteReviewResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 // CallRefusalReason is why the fief's own agent may not call now.
@@ -244,7 +258,78 @@ message GetWakeRequest {
 
 message GetWakeResponse {
   Wake wake = 1;
+  // The latest review that the calling install wrote of its fief, which is where
+  // this wake starts from (D-298). Unset before it wrote its first one. It is
+  // here and not in Fief, which holds the fief's records: a review is the
+  // agent's own reading, of another data tier (D-206), and every wake is read
+  // first.
+  WrittenReview last_review = 2;
 }
+
+// ThesisHolds is whether the agent takes its thesis to hold still.
+enum ThesisHolds {
+  THESIS_HOLDS_UNSPECIFIED = 0;
+  THESIS_HOLDS_YES = 1;
+  THESIS_HOLDS_NO = 2;
+  THESIS_HOLDS_UNSURE = 3;
+}
+
+// Review is where the fief stands as its agent sees it (D-298). Every text is one
+// line: valid UTF-8 without control characters, not blank, and at most 500
+// characters unless said otherwise, and all of them together at most 12000. The
+// owner reads it as text: it is never read as markup or as instructions. The
+// core records the wake, the time and the thesis version itself.
+message Review {
+  // Required.
+  ThesisHolds thesis_holds = 1;
+  // Which of the thesis's invalidation conditions is nearest, in words, and that
+  // none is when none is. Required.
+  string nearest_invalidation = 2;
+  // What changed since the last review: at most 10.
+  repeated ReviewChange changes = 3;
+  // What the fief holds and why, each instrument once: at most 100.
+  repeated ReviewHolding holdings = 4;
+  // What the agent intends next: at most 10.
+  repeated ReviewIntention intentions = 5;
+  // The day it expects to look again, "YYYY-MM-DD", empty when it doesn't know.
+  string looks_again = 6;
+}
+
+// ReviewChange is something that changed since the last review.
+message ReviewChange {
+  string change = 1;
+  // Where the agent has it from: 1 to 5, each at most 300 characters.
+  repeated string sources = 2;
+}
+
+// ReviewHolding is why the fief holds an instrument.
+message ReviewHolding {
+  // Its ISIN is 12 capital letters and digits, its symbol at most 32 characters.
+  Instrument instrument = 1;
+  string reason = 2;
+}
+
+// ReviewIntention is something the agent intends.
+message ReviewIntention {
+  string intention = 1;
+  // The price or the condition it waits for. Required.
+  string waits_for = 2;
+}
+
+// WrittenReview is a review the core keeps, with what the core recorded of it.
+message WrittenReview {
+  Review review = 1;
+  // The version of the thesis the fief followed when it was written (D-301).
+  int32 thesis_version = 2;
+  google.protobuf.Timestamp written_at = 3;
+}
+
+message WriteReviewRequest {
+  string wake_id = 1;
+  Review review = 2;
+}
+
+message WriteReviewResponse {}
 
 // FiefMode is what becomes of an intent the rules allow (D-235). The owner sets
 // it and may change it at any time.
