@@ -275,6 +275,114 @@
         "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
       },
       "version": "2026.11.0-alpha.3"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/agent-scripted@sha256:afff07b588fc10482b86226f895ca22706d1d9a570587fd2de7a8c2bc014da46",
+      "name": "agent-scripted",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/eodhd@sha256:40684732c65e5e6c58ab8421c547c55ddbf5baec21dd66069419450ee38bf6fe",
+      "name": "eodhd",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/ghostfolio@sha256:ff59a4ccc20c61913b5ae5eb3efd57401818f80acd3d97b92b4eef097328729b",
+      "name": "ghostfolio",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/ibkr-flex@sha256:a930cd1b7595c086afbdeaab4097d3c02d669a6aeed9ca1bec9298e59805b4de",
+      "name": "ibkr-flex",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/model-openai@sha256:fff4826fc925d2e5d02784f24dc92ccb41c561fe53c767eece667b28ca4b6199",
+      "name": "model-openai",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/nbp-fx@sha256:97ddc0027f677021a69b260decbe059f24ff3ffa59a95b753a26a9153106ccac",
+      "name": "nbp-fx",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/pl-treasury-bonds@sha256:37cfbac42af45965e7fa42bf6c442c3f1e953e675d9137322bcfb646eda9bd96",
+      "name": "pl-treasury-bonds",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/ui@sha256:fda59c28ce4a27c01e38bf8c525fed0753173091e78ad333b5600be5574d3deb",
+      "name": "ui",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
+    },
+    {
+      "image": "ghcr.io/arkadiuss/openfief/xtb@sha256:e0b24314b2840b67ed9dfb6fc69203414ea069cbf4df2c04d9ba016ba46bf0d2",
+      "name": "xtb",
+      "publisher": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "name": "openfief",
+        "sourceRef": "refs/heads/main",
+        "sourceRepository": "https://github.com/arkadiuss/openfief",
+        "subject": "https://github.com/arkadiuss/openfief/.github/workflows/images.yml@refs/heads/main"
+      },
+      "version": "2026.11.0-alpha.4"
     }
   ]
 }
