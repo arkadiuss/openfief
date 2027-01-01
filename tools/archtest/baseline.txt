@@ -76,6 +76,7 @@ root-ports | cmd/core agentIntents: orchestration/app/agenttools.Intents | decid
 root-ports | cmd/core agentPrices: orchestration/app/agenttools.Prices | leaves the disputed closes out of the stored ones: valuation
 root-ports | cmd/core askSessions: modelrouter/app.Askers | decides who may ask the Ask box and as whom: identity or modelrouter
 root-ports | cmd/core auditBacklog: attention/app.AuditBacklog | says when an audit entry is stuck: its thresholds need an owner
+root-ports | cmd/core connectorPrices: execution/app.LatestPrices | says which quoted listing is the instrument's, and prices only that one: execution
 root-ports | cmd/core demoMarker: identity/app.DemoMarker | reads the demo marker's table itself: an adapter
 root-ports | cmd/core fiefAccess: fiefs/app.AgentInstalls identity/app.FiefReader | derives whose each fief is and repairs SpiceDB: fiefs and identity
 root-ports | cmd/core fiefApprovals: execution/app.Requests fiefs/app.Requests fiefs/app.Signers | the kinds of approval of a fief and their rules: fiefs/app
