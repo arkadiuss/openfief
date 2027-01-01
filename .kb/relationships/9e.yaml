@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edd334cb7cd1
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-flagpattern
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:42.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36ed63db219a

@@ -423494,3 +423494,234 @@ symbols:
         target: TEST-ingest-lot-lines
       - type: implements
         target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-gorun
+    title: goRun
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-gorun-selects
+    title: goRun.selects
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-runs
+    title: runs
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-read
+    title: read
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-decode
+    title: decode
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-shards
+    title: shards
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-flagpattern
+    title: flagPattern
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-suitetests
+    title: suiteTests
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeverytestrunsinashard
+    title: TestEveryTestRunsInAShard
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-workflowjob
+    title: workflowJob
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-workflowjob-ran
+    title: workflowJob.ran
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testcirunseveryshardonbothclusters
+    title: TestCIRunsEveryShardOnBothClusters
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-shardof
+    title: shardOf
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeveryshardhasitsproofintegration
+    title: TestEveryShardHasItsProofIntegration
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-record
+    title: record
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-records
+    title: records
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeveryreceiptcomesfromashardthatranthetest
+    title: TestEveryReceiptComesFromAShardThatRanTheTest
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-cijobs
+    title: ciJobs
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:24:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testdocsbuildwaitsforeveryshard
+    title: TestDocsBuildWaitsForEveryShard
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:24:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards

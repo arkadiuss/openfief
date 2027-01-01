@@ -2022,3 +2022,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b00d6811a8e
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-runs
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:09:53.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bc5133f63d4

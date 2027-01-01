@@ -1812,3 +1812,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3f89b69591e
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-workflowjob
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:11:19.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9aa67c249eb
