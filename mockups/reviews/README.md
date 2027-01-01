@@ -25,7 +25,7 @@ mockups/reviews/serve.sh shots 02   # only the pages whose name starts with 02
 ## The design
 
 - **The latest review stands under the thesis**, in the five parts D-298 names. Each part pairs what the agent says, in the frame the UI gives an agent's text, with OpenFief's own records beside it. The two stand side by side on a wide screen and one under the other on a narrow one, each under its own label.
-- **The records are those of the moment the review was written**, so a review that says one thing where the records say another shows without arithmetic. What happened in the fief afterwards is one line under the review, *Since then*.
+- **The records are those of the moment the review was written** (D-320), so a review that says one thing where the records say another shows without arithmetic. What happened in the fief afterwards is one line under the review, *Since then*.
 - **The earlier reviews are a list from the core's records alone**: when, why the agent woke, what it sent and what became of it. The agent's text is one step away, on the review's page. A wake that ended without a review is a row of that list, marked.
 - **An order says why**: a line under its facts leads to the review of the wake that sent it, or says that the wake ended without one. The owner's own sale has no such line. The screen that approves an order quotes the part *What it intends next* and links the whole review.
 - **One line under the date says what kind of text this is**: the agent keeps nothing between wakes and starts its next one from this text (with or without a model), or it is an external agent's report and may not be all it works from.
@@ -36,7 +36,7 @@ mockups/reviews/serve.sh shots 02   # only the pages whose name starts with 02
 | For | The page needs |
 |---|---|
 | A review | When it was written; why its wake began (D-260's events); the thesis version the fief followed; the five parts, each as lines of the agent's text; the sources of *what changed* |
-| The records beside it | As they were when the review was stored: the fall from the peak and the limit, the value and the day of its oldest price, the holdings with units and cost. Stored then or worked out later is the builder's choice |
+| The records beside it | As they were when the review was stored (D-320): the fall from the peak and the limit, the value and the day of its oldest price, the holdings with units and cost. Stored then or worked out later is the builder's choice |
 | *What changed* | Between the review before and this one: the fills, the orders that ended, and each intent a rule denied, with the rule |
 | *What it intends next* | The intents sent in the wake and what became of each: allowed, denied and by which rule, or a draft in draft-only mode |
 | *When it looks again* | The next scheduled wake, and the day's cap on event wakes |
