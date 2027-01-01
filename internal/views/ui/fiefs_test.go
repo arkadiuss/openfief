@@ -103,6 +103,21 @@ func TestTheListShowsEachFiefWithItsBudget(t *testing.T) {
 	wantStatus(t, rec, http.StatusBadRequest)
 }
 
+// The fall is cut to two places, never rounded up: a fief that still trades must not read as at its limit.
+func TestTheFiefPagesCutTheFallToTwoPlaces(t *testing.T) {
+	t.Parallel()
+	for fall, want := range map[string]string{"5.9011693": "5,9", "19.99999999": "19,99", "12.5": "12,5", "20": "20", "0": "0"} {
+		h := newHarness(t)
+		h.fiefs.useFiefs()
+		h.fiefs.fiefs[0].LatestValue.FallPercentOfPeak = fall
+		for _, path := range []string{fiefsPath, fiefsPath + "/" + activeFiefID} {
+			rec := h.serve(t, withSession(request(http.MethodGet, path, ""), ownerSession))
+			wantStatus(t, rec, http.StatusOK)
+			wantBody(t, rec, `<span class="mono">`+want+`%</span> below its peak; it is suspended at <span class="mono">20%</span>`)
+		}
+	}
+}
+
 func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

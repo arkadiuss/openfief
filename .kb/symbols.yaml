@@ -423069,3 +423069,28 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-demo-history-played
+  - id: SYM-m1-views-ui-fiefworth-numberformat-fall
+    title: numberFormat.fall
+    status: active
+    sourceFile: internal/views/ui/fiefworth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's check of the demo's fief pages, which showed a fall with seven decimal places, under author decision D-246 in docs/DESIGN.md, 2027-01-01
+      recorded_at: 2027-01-01T01:00:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fiefs
+      - type: implements
+        target: REQ-ui-fief-fall-cut
+  - id: SYM-m1-views-ui-fiefs-test-testthefiefpagescutthefalltotwoplaces
+    title: TestTheFiefPagesCutTheFallToTwoPlaces
+    status: active
+    sourceFile: internal/views/ui/fiefs_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's check of the demo's fief pages, which showed a fall with seven decimal places, under author decision D-246 in docs/DESIGN.md, 2027-01-01
+      recorded_at: 2027-01-01T01:00:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fiefs

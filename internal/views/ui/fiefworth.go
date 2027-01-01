@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/arkadiuss/openfief/internal/kernel"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -13,6 +14,22 @@ type fiefWorth struct {
 	Unknown     unknownWords
 	// Oldest is the day of the oldest price it is by, and Says what the figure is and isn't.
 	Oldest, Says string
+}
+
+// fallPlaces is how many decimal places of a fall the fief pages show.
+const fallPlaces = 2
+
+// fall writes a fall from the peak for reading, cut to two places. It is never rounded up, so that
+// a fief just above its drawdown limit doesn't read as at it. What the owner signs has every digit.
+func (f numberFormat) fall(percent string) string {
+	d, err := kernel.ParseDecimal(percent)
+	if err != nil {
+		return percent
+	}
+	if d, err = d.Round(fallPlaces, kernel.RoundDown); err != nil {
+		return percent
+	}
+	return f.amount(d.String())
 }
 
 // unknownWords says why a value isn't known, with the name of the instrument Of, if it is for

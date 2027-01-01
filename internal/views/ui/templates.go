@@ -48,6 +48,7 @@ func templateFuncs(f numberFormat) template.FuncMap {
 		"money":           f.money,
 		"amount":          f.amount,
 		"bonds":           f.bonds,
+		"fall":            f.fall,
 		"share":           share,
 		"percent":         percent,
 		"book":            bookLabel,
