@@ -25,6 +25,7 @@ import (
 	"sigs.k8s.io/yaml"
 
 	"github.com/arkadiuss/openfief/internal/plugins"
+	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -65,21 +66,28 @@ const (
 	ownerDB = "openfief"
 	// householdID is the one household target (identity.GrantTarget).
 	householdID = "home"
+	// publishedVersion is the published release's catalog version (the Taskfile's UPGRADE_FROM). Its CLI's catalog
+	// lists each plugin once per release so far, so it refuses a name without a version.
+	publishedVersion = "2026.11.0-alpha.3"
+	// grantFlag gives a script token the household grant as it is issued (D-209).
+	grantFlag = "--grant-household"
 	// syntheticTickers is a confirmed and an unconfirmed ticker with one entry, in the shape the published release
-	// stores them: the demo loader writes no ingest row, and the migration that moves a ticker's confirmation to
-	// its institution (ingest 0015, D-153) is the one that drops columns, so the seed gives it rows to move. The
-	// ISINs and the instance are made up (GR-12).
+	// stores them: the demo loader writes no ingest row. 2026.11.0-alpha.3 has ingest 0015 (D-153) already, so a
+	// ticker names its institution and the confirmation is a row of ingest.ticker_confirmations. The ISINs and the
+	// instance are made up (GR-12).
 	syntheticTickers = `
-INSERT INTO ingest.tickers (instance, symbol, code, country, name, proposed_isin, proposed_name, isin, confirmed_at, proposed_currency, currency)
-VALUES ('e2e-synthetic', 'SYNTH.PL', 'SYNTH', 'PL', 'Synthetic Plc', 'PLSYNTH00014', 'Synthetic Plc', 'PLSYNTH00014', '2026-01-02T10:00:00Z', 'PLN', 'PLN');
-INSERT INTO ingest.tickers (instance, symbol, code, country, name, proposed_isin, proposed_name, proposed_currency)
-VALUES ('e2e-synthetic', 'WAIT.PL', 'WAIT', 'PL', 'Waiting Plc', 'PLWAIT000019', 'Waiting Plc', 'PLN');
+INSERT INTO ingest.tickers (instance, symbol, code, country, name, proposed_isin, proposed_name, proposed_currency, institution)
+VALUES ('e2e-synthetic', 'SYNTH.PL', 'SYNTH', 'PL', 'Synthetic Plc', 'PLSYNTH00014', 'Synthetic Plc', 'PLN', 'instance:e2e-synthetic');
+INSERT INTO ingest.ticker_confirmations (institution, symbol, version, isin, country, proposal_currency, picked, confirmed_at)
+VALUES ('instance:e2e-synthetic', 'SYNTH.PL', 1, 'PLSYNTH00014', 'PL', 'PLN', 'PLN', '2026-01-02T10:00:00Z');
+INSERT INTO ingest.tickers (instance, symbol, code, country, name, proposed_isin, proposed_name, proposed_currency, institution)
+VALUES ('e2e-synthetic', 'WAIT.PL', 'WAIT', 'PL', 'Waiting Plc', 'PLWAIT000019', 'Waiting Plc', 'PLN', 'instance:e2e-synthetic');
 INSERT INTO ingest.ticker_entries (instance, key_source, external_id, symbol, account_id, kind, date, quantity, amount, currency, charge, charge_currency, description, ref)
 VALUES ('e2e-synthetic', 'xtb', 'synthetic-1', 'SYNTH.PL', 'demo-xtb', 'buy', '2026-01-02', '10', '-1000.00', 'PLN', '0', '', 'synthetic buy', 'synthetic-ref-1');
 `
-	// confirmedTicker is what ingest 0015 makes of the confirmed ticker: one confirmation of the institution, which
-	// is the instance's own, since it reported no broker account, in version 1 with the market's country, the
-	// proposal's currency, as the confirmed ISIN is the proposed one, and the owner's pick.
+	// confirmedTicker is the confirmed ticker's one confirmation, as the seed made it: of the institution, which is
+	// the instance's own, since it reported no broker account, in version 1 with the market's country, the proposal's
+	// currency and the owner's pick.
 	confirmedTicker = "instance:e2e-synthetic|SYNTH.PL|1|PLSYNTH00014|PL|PLN|PLN"
 )
 
@@ -406,12 +414,13 @@ func cliRun(t *testing.T, cmd *exec.Cmd) {
 }
 
 // TestUpgradeFromPublished upgrades a published release in place to this checkout's bundle and checks that nothing
-// the owner stored is lost or changed, that the household-grant cutover ran exactly once, that the SpiceDB
-// credentials Job made its Secrets, that the upgraded core answers from SpiceDB, the default, with the cutover's
-// household grants written into it for the script token and the view plugin that existed, that the agentic switch
+// the owner stored is lost or changed, that the household-grant cutover the published release ran stays as it was, that the SpiceDB
+// credentials Job kept its Secrets, that the upgraded core answers from SpiceDB, the default, with the household
+// grants of the script token and the view plugin that existed, that the agentic switch
 // stays off, that the core is ready and the UI serves (SCEN-e2e-upgrade-keeps-stored-data), and that the audit log's
 // chain verifies on the upgraded install, alone and against a head kept from before a later change
-// (SCEN-e2e-upgrade-audit-chain-verifies).
+// (SCEN-e2e-upgrade-audit-chain-verifies). Last, it upgrades the installed treasury bond connector to the renamed
+// plugin, by the same instance name (upgradebonds_test.go).
 func TestUpgradeFromPublished(t *testing.T) {
 	t.Parallel()
 	k := mustConnect(t)
@@ -432,33 +441,42 @@ func TestUpgradeFromPublished(t *testing.T) {
 	before := settledSnapshot(t, k)
 	checkSeeded(t, k, before)
 	audited := storedAuditEntries(t, k)
+	grantEntries := grantAuditEntries(t, k)
 
 	upgradeAsGuided(t, k, &rel.bundle, &candidate)
 
 	checkStoredData(t, k, before)
 	checkTickerConfirmations(t, k)
-	checkGrantCutover(t, k, seeded)
-	checkSpiceDBCredentials(t, k)
+	checkGrantCutover(t, k, seeded, grantEntries)
+	checkSpiceDBCredentials(t, k, seeded)
 	checkCutoverInSpiceDB(t, k, seeded)
 	checkAgenticSwitchOff(t, k, seeded.kept)
 	checkServing(t, k, seeded)
 	checkCutoverRanOnce(t, k)
 	checkAuditChain(t, k, audited)
+	upgradeBondConnector(t, k, before.count("ledger.transaction_versions"))
 }
 
 // seededInstall is what the test did to the published release's install: kept is a script token that stays valid,
-// revoked one that was revoked before the upgrade.
+// revoked one that was revoked before the upgrade; credentials are those the published release's Job generated.
 type seededInstall struct {
 	kept, revoked issuedToken
+	credentials   *spicedbCredentials
+}
+
+// spicedbCredentials are the two generated values of D-216; they are compared, never logged.
+type spicedbCredentials struct {
+	key, password []byte
 }
 
 // seedPublished seeds the published release's install: the built-in UI, installed with the release's own CLI as
-// the guide does; the synthetic demo dataset, which the release's own demo-seed image loads; and two script
-// tokens, one then revoked, from the release's own core.
+// the guide does and given the household grant by the owner, since a view plugin installed after the cutover holds
+// none; the synthetic demo dataset, which the release's own demo-seed image loads; two script tokens with the
+// household grant, one then revoked, from the release's own core; and the treasury bond connector.
 func seedPublished(t *testing.T, k *kube, rel *publishedRelease) seededInstall {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), cliTimeout)
-	install := exec.CommandContext(ctx, publishedCLI, "plugin", "install", uiPlugin, "--yes")
+	install := exec.CommandContext(ctx, publishedCLI, "plugin", "install", uiPlugin, "--version", publishedVersion, "--yes")
 	cliRun(t, install)
 	cancel()
 	waitPluginReady(t, k, uiPlugin)
@@ -468,8 +486,10 @@ func seedPublished(t *testing.T, k *kube, rel *publishedRelease) seededInstall {
 		t.Fatalf("seeding the synthetic tickers: %v", err)
 	}
 
-	kept := issueTokenWith(t, k)
-	revoked := issueTokenWith(t, k)
+	newOwnerAPI(t, k).grant(t, identityv1.GrantHolderKind_GRANT_HOLDER_KIND_VIEW_PLUGIN, uiPlugin,
+		identityv1.GrantTargetKind_GRANT_TARGET_KIND_HOUSEHOLD, "")
+	kept := issueTokenWith(t, k, grantFlag)
+	revoked := issueTokenWith(t, k, grantFlag)
 	pod, err := k.runningPod(t.Context(), namespace, "openfief-core")
 	if err != nil {
 		t.Fatal(err)
@@ -477,7 +497,14 @@ func seedPublished(t *testing.T, k *kube, rel *publishedRelease) seededInstall {
 	if _, execErr := k.exec(t.Context(), namespace, pod, "core", nil, "/core", "token", "revoke", revoked.id); execErr != nil {
 		t.Fatalf("revoking a script token: %v", execErr)
 	}
-	return seededInstall{kept: kept, revoked: revoked}
+	installPublishedBonds(t, k)
+	return seededInstall{
+		kept: kept, revoked: revoked,
+		credentials: &spicedbCredentials{
+			key:      secretValue(t, k, spicedbPresharedName, "key"),
+			password: secretValue(t, k, spicedbRoleName, "password"),
+		},
+	}
 }
 
 // loadDataset runs the published release's own demo-seed image, named by ref, in the loader's Job and waits until it
@@ -545,12 +572,13 @@ func logGuardTables(t *testing.T, k *kube) {
 
 // checkSeeded checks that the seed put something in every kind of record the test promises to keep, so a loader
 // that stored nothing can't make the upgrade's checks pass: accounts, transactions, lots, valuations and attention
-// items, the script tokens, and that the published release keeps no audit log yet (it begins with the new one).
+// items, the script tokens, the grants and the audit log, and that the published release has run the cutover.
 func checkSeeded(t *testing.T, k *kube, s *snapshot) {
 	t.Helper()
 	for _, table := range []string{
 		"ledger.accounts", "ledger.transaction_versions", "ledger.postings", "valuation.holding_valuations",
 		"attention.items", "attention.changes", "identity.script_tokens", "portfolio.sleeves", "ingest.tickers", "ingest.ticker_entries",
+		"ingest.ticker_confirmations", "identity.grants", "identity.grant_cutover", "identity.audit_log",
 	} {
 		if s.count(table) == 0 {
 			t.Errorf("the seeded install holds no rows in %s", table)
@@ -560,9 +588,6 @@ func checkSeeded(t *testing.T, k *kube, s *snapshot) {
 		+ (SELECT count(*) FROM ledger.transaction_versions WHERE kind = 'opening-lot')`)
 	if lots == "0" {
 		t.Error("the seeded install holds no lots (holding postings or opening lots)")
-	}
-	if got := queryOne(t, k, `SELECT to_regclass('identity.audit_log') IS NULL`); got != "t" {
-		t.Errorf("the published release already has an audit log (identity.audit_log); the test expects none until the upgrade, got %q", got)
 	}
 	t.Logf("seeded: %d accounts, %d transaction versions, %d postings (%s lots), %d valuations, %d attention items (%d changes), %d script tokens",
 		s.count("ledger.accounts"), s.count("ledger.transaction_versions"), s.count("ledger.postings"), lots,
@@ -592,6 +617,9 @@ func upgradeAsGuided(t *testing.T, k *kube, published, candidate *bundle) {
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds, false) },
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database, false) },
 		func() error { return waitDatabase(ctx, k, t.Logf) },
+		// The published release has a credentials Job of its own, which the guide's command clears before the next
+		// release is applied, so one Job, the candidate's, is left.
+		func() error { return deleteCredentialsJobs(ctx, t.Logf) },
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's install", candidate.install, false) },
 		func() error { return waitDeployments(ctx, k, candidate) },
 	} {
@@ -603,6 +631,8 @@ func upgradeAsGuided(t *testing.T, k *kube, published, candidate *bundle) {
 	// The UI still runs the published release's image until the owner upgrades it; the core and the operator of the
 	// new release serve it meanwhile.
 	waitPluginReady(t, k, uiPlugin)
+	// So does the treasury bond connector, which the new release knows by another name: it must keep running.
+	waitPluginReady(t, k, publishedBonds)
 	reg, err := registryFromEnv()
 	if err != nil {
 		t.Fatal(err)
@@ -637,13 +667,13 @@ func checkStoredData(t *testing.T, k *kube, before *snapshot) {
 		return fmt.Sprintf("%d differences", len(diffs)), len(diffs) == 0, nil
 	})
 	if err != nil {
-		t.Fatalf("the upgrade changed or lost stored data: %v\n%s", err, strings.Join(diffs, "\n"))
+		// Not Fatal: the run goes on to the connector's upgrade, so one run reports on both.
+		t.Errorf("the upgrade changed or lost stored data: %v\n%s", err, strings.Join(diffs, "\n"))
 	}
 }
 
-// checkTickerConfirmations checks the one stored change that moves data between tables: the confirmation of the
-// seeded ticker, which ingest 0015 moves from ingest.tickers to ingest.ticker_confirmations (D-153), is there once
-// and as the seed made it, and the unconfirmed ticker has none.
+// checkTickerConfirmations checks that the seeded ticker's confirmation is there once and as the seed made it, and
+// that the unconfirmed ticker has none.
 func checkTickerConfirmations(t *testing.T, k *kube) {
 	t.Helper()
 	got := queryLines(t, k, `SELECT institution || '|' || symbol || '|' || version || '|' || isin || '|' || country || '|' || proposal_currency || '|' || picked
@@ -653,13 +683,15 @@ func checkTickerConfirmations(t *testing.T, k *kube) {
 	}
 }
 
-// checkGrantCutover checks D-209: the cutover ran once, at the new core's first start, and left the household
-// grant to the script token still in use and to the installed view plugin, each once, and none to the token that
-// was revoked; each grant has its audit entry, made by the core.
-func checkGrantCutover(t *testing.T, k *kube, s seededInstall) {
+// checkGrantCutover checks D-209 for an install that already ran the cutover, as 2026.11.0-alpha.3 did at its first
+// start: its record stays the one row, the upgrade neither makes nor revokes a grant, so the grants are those the
+// seed made (the kept script token's and the view plugin's in force, the revoked token's ended), and their audit
+// entries are those from before.
+func checkGrantCutover(t *testing.T, k *kube, s seededInstall, entries []string) {
 	t.Helper()
 	want := []string{
 		"script_token|" + s.kept.id + "|household|" + householdID + "|t",
+		"script_token|" + s.revoked.id + "|household|" + householdID + "|f",
 		"view_plugin|" + uiPlugin + "|household|" + householdID + "|t",
 	}
 	slices.Sort(want)
@@ -669,19 +701,26 @@ func checkGrantCutover(t *testing.T, k *kube, s seededInstall) {
 	got := queryLines(t, k, `SELECT holder_kind || '|' || holder_id || '|' || target_kind || '|' || target_id || '|'
 		|| CASE WHEN revoked_at IS NULL THEN 't' ELSE 'f' END
 		FROM identity.grants ORDER BY 1`)
+	slices.Sort(got) // as want is, whatever the database's collation
 	if !slices.Equal(got, want) {
 		t.Errorf("the grants after the upgrade are\n%s\nwant exactly\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
-	audit := queryLines(t, k, `SELECT action || '|' || actor_kind || '|' || actor_id || '|' || outcome || '|' || count(*)
-		FROM identity.audit_log WHERE action IN ('grant_created', 'grant_revoked') GROUP BY action, actor_kind, actor_id, outcome ORDER BY 1`)
-	if wantAudit := []string{"grant_created|system|core|ok|2"}; !slices.Equal(audit, wantAudit) {
-		t.Errorf("the audit log's grant entries are %v, want %v", audit, wantAudit)
+	if after := grantAuditEntries(t, k); !slices.Equal(after, entries) {
+		t.Errorf("the audit log's grant entries are %v after the upgrade, want those from before, %v", after, entries)
 	}
 }
 
-// checkSpiceDBCredentials checks D-216: the Job of the new release completed, and the two Secrets it makes exist,
-// with generated values of a safe length, one apart from the other. No value is logged.
-func checkSpiceDBCredentials(t *testing.T, k *kube) {
+// grantAuditEntries is the audit log's entries of grants, counted by action, actor and outcome.
+func grantAuditEntries(t *testing.T, k *kube) []string {
+	t.Helper()
+	return queryLines(t, k, `SELECT action || '|' || actor_kind || '|' || actor_id || '|' || outcome || '|' || count(*)
+		FROM identity.audit_log WHERE action IN ('grant_created', 'grant_revoked') GROUP BY action, actor_kind, actor_id, outcome ORDER BY 1`)
+}
+
+// checkSpiceDBCredentials checks D-216: the Job of the new release completed, and the two Secrets exist, with
+// generated values of a safe length, one apart from the other, and with the values the published release's Job
+// generated, since an upgrade rotates nothing. No value is logged.
+func checkSpiceDBCredentials(t *testing.T, k *kube, s seededInstall) {
 	t.Helper()
 	waitSpiceDBAvailable(t, k)
 	waitJobComplete(t, k, credentialsJobName(t, k))
@@ -695,11 +734,14 @@ func checkSpiceDBCredentials(t *testing.T, k *kube) {
 	if bytes.Equal(key, password) {
 		t.Errorf("Secrets %s and %s hold the same value", spicedbPresharedName, spicedbRoleName)
 	}
+	if !bytes.Equal(key, s.credentials.key) || !bytes.Equal(password, s.credentials.password) {
+		t.Errorf("the upgrade changed the value of Secret %s or %s", spicedbPresharedName, spicedbRoleName)
+	}
 }
 
-// checkCutoverInSpiceDB checks that after the upgrade SpiceDB answers, by default (D-164), and holds what the cutover
-// gave (D-209): the core runs SpiceDB and has reconciled with it, and the script token issued before the upgrade and
-// the UI plugin installed before it, each given the household grant by the cutover, list every account the published
+// checkCutoverInSpiceDB checks that after the upgrade SpiceDB answers, by default (D-164), and holds the grants from
+// before (D-209): the core runs SpiceDB and has reconciled with it, and the script token issued before the upgrade
+// and the UI plugin installed before it, each given the household grant then, list every account the published
 // release stored, which only SpiceDB's household relationships for them can answer: under SpiceDB a holder with no
 // grant there views nothing.
 func checkCutoverInSpiceDB(t *testing.T, k *kube, s seededInstall) {

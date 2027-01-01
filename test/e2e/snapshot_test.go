@@ -21,14 +21,13 @@ import (
 // unchanged, nothing added or lost. The exceptions are named here, each with why:
 //   - attention.* is append-only and the new core's first checks may raise more items and add changes to the old
 //     ones, so the published rows must all still be there (grows), and more may be.
-//   - What the valuation rules derive is rewritten when the rules' version changes, which the new core does on its
-//     first start by revaluing every account (valuation.SourceRulesVersion, the jurisdiction pack's version, D-161
-//     counts derived values as recomputed, not migrated): holding_valuations' net, liquidation and tax columns,
-//     account_status' revalued_at, and the settings row rules_version. Everything else in those tables is compared,
-//     the rows' keys and market values included, so a lost or moved valuation still fails.
-//   - ingest.tickers lost three columns to the migration that moved a ticker's confirmation to its institution
-//     (ingest 0015, D-153): isin, currency and confirmed_at now live in ingest.ticker_confirmations, which
-//     checkTickerConfirmations compares with what the seed confirmed. Every other column of the table is compared.
+//   - account_status' revalued_at is when an account was last valued. The valuation rules' version is the same in
+//     2026.11.0-alpha.3 as here (pl/3 sources/2), so nothing asks for a revaluation: what the rules derive, and the
+//     settings row rules_version, are compared like everything else.
+//   - identity.audit_log is append-only: the published release's entries must all still be there, and more may be.
+//   - The rows of the treasury bond connector's instance in the sync's tables are the record of its attempts, which
+//     go on failing and being retried through the run, since its sources don't exist: its state, its attempts and
+//     its batches. Every other instance's rows are compared.
 //   - The institution of an account at the treasury bond registry is renamed by ledger 0015, from "treasury-bonds" to
 //     "pl-treasury-bonds". The published rows are hashed as the migration should leave them and the upgraded ones as
 //     they are, so a row the migration missed, or any other change to an account, still fails.
@@ -45,18 +44,16 @@ func ephemeralTables() []string {
 	return []string{"identity.sessions", "identity.ceremonies", "identity.enrollment_codes", "valuation.dirty"}
 }
 
-// derivedColumns are left out of a table's rows: what the valuation rules derive, and what a migration moved.
+// derivedColumns are left out of a table's rows: when something was derived.
 func derivedColumns() map[string][]string {
-	return map[string][]string{
-		"valuation.holding_valuations": {"net", "liquidation", "tax_cost", "sale_cost", "net_missing", "liquidation_missing"},
-		"valuation.account_status":     {"revalued_at"},
-		"ingest.tickers":               {"isin", "currency", "confirmed_at"},
-	}
+	return map[string][]string{"valuation.account_status": {"revalued_at"}}
 }
 
-// derivedRows leaves a row out of a table: the recorded rules version.
+// derivedRows leaves rows out of a table: the treasury bond connector's sync records, which grow and change while
+// its syncs fail.
 func derivedRows() map[string]string {
-	return map[string]string{"valuation.settings": `key <> 'rules_version'`}
+	others := `instance <> '` + publishedBonds + `'`
+	return map[string]string{"ingest.connector_instances": others, "ingest.sync_attempts": others, "ingest.import_batches": others}
 }
 
 // renamedColumns is the one column whose stored values a migration rewrites: what a published row's column should
@@ -80,7 +77,7 @@ func upgraded(tables []tableSpec) []tableSpec {
 
 // growingTables only gain rows: every row of before must be in after, and more may be.
 func growingTables() []string {
-	return []string{"attention.items", "attention.changes", "attention.outbox", "attention.published"}
+	return []string{"attention.items", "attention.changes", "attention.outbox", "attention.published", "identity.audit_log"}
 }
 
 // tableSpec is what to hash of one table: the columns, and a row filter, or "" for every row.

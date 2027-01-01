@@ -81,13 +81,14 @@ vars:
   # The published release the end-to-end suite's upgrade run installs first and upgrades in place to this checkout's
   # bundle (test/e2e/upgrade_test.go, docs/dev/pipeline.md): scripts/release-fetch.sh downloads it from its GitHub
   # release and verifies it with cosign as the install guide says, into the gitignored directory the suite reads. Its
-  # CloudNativePG manifest is the release's own, which is not the manifest the Taskfile pins now: 2026.11.0-alpha.1
-  # ships cnpg-1.30.1.yaml with this sha256. 2026.11.0-alpha.1 is the oldest release a stored record must survive
-  # (D-161); move it to a later release only when the author says an older one no longer needs to upgrade.
-  UPGRADE_FROM: 2026.11.0-alpha.1
+  # CloudNativePG manifest is the release's own, which is not always the manifest the Taskfile pins now:
+  # 2026.11.0-alpha.3 ships cnpg-1.30.2.yaml with this sha256. This branch only: the run starts from alpha.3, the
+  # release owners are on; main starts it from 2026.11.0-alpha.1, the oldest release a stored record must survive
+  # (D-161).
+  UPGRADE_FROM: 2026.11.0-alpha.3
   UPGRADE_FROM_REPO: arkadiuss/openfief
-  UPGRADE_FROM_CNPG_VERSION: 1.30.1
-  UPGRADE_FROM_CNPG_SHA256: 37237f145d8138256ea25ae830f87759255665ff08f8d552fdd8224a5ec032fb
+  UPGRADE_FROM_CNPG_VERSION: 1.30.2
+  UPGRADE_FROM_CNPG_SHA256: ea4cc355b394e10661d30c6b409cefb19029dd973bccb76b1ed8c789985bc68c
   E2E_PUBLISHED_DIR: '{{.ROOT_DIR}}/.bin/e2e/published'
   # The Gateway API implementations the end-to-end suite's exposure test reaches the core through (task e2e:gateway):
   # Envoy Gateway on kind, from its release manifest (which brings the Gateway API CRDs), and on k3d, should k3s's
@@ -547,7 +548,7 @@ tasks:
       - '{{.GO_GUARD}} SPICEDB="{{.BIN}}/spicedb" bash scripts/test-authz.sh {{.CLI_ARGS}}'
 
   e2e:
-    desc: 'End-to-end tests (test/e2e) on a local kind or k3d cluster, after task e2e:images: first an install from the release bundle of this checkout''s images, then an upgrade in place from the published 2026.11.0-alpha.1 (needs gh with GH_TOKEN, cosign and kubectl), then the demo''s stack; refuses non-local clusters'
+    desc: 'End-to-end tests (test/e2e) on a local kind or k3d cluster, after task e2e:images: first an install from the release bundle of this checkout''s images, then an upgrade in place from the published 2026.11.0-alpha.3 (needs gh with GH_TOKEN, cosign and kubectl), then the demo''s stack; refuses non-local clusters'
     # kibi:install brings playwright-core, with which the passkey test drives Chromium (test/e2e/passkey.mjs).
     deps: [tool:kustomize, tool:gojq, kibi:install]
     cmds:
@@ -611,6 +612,24 @@ tasks:
           echo 'e2e: the upgrade run failed (see the TestUpgrade output above)' >&2
           exit "$upgrade"
         fi
+
+  e2e:upgrade:
+    desc: 'Only the upgrade run of the end-to-end suite (TestUpgrade), after task e2e:images, on a local kind or k3d cluster (needs gh with GH_TOKEN, cosign and kubectl); this branch only'
+    deps: [tool:kustomize, tool:gojq]
+    cmds:
+      - bash scripts/assert-local-cluster.sh
+      - task: cnpg:manifest
+      - |
+        set -e
+        . '{{.E2E_REGISTRY_ENV}}'
+        rm -rf '{{.E2E_BUNDLE_DIR}}' '{{.E2E_PUBLISHED_DIR}}'
+        PATH='{{.BIN}}':"$PATH" CNPG='{{.CNPG_MANIFEST}}' CNPG_SHA256='{{.CNPG_MANIFEST_SHA256}}' \
+          bash scripts/release-bundle.sh e2e '{{.E2E_BUNDLE_DIR}}' $OPENFIEF_E2E_BUNDLE_IMAGES
+        export PATH='{{.BIN}}':"$PATH" OPENFIEF_E2E_CNPG_MANIFEST='{{.CNPG_MANIFEST}}'
+        CNPG_VERSION='{{.UPGRADE_FROM_CNPG_VERSION}}' CNPG_SHA256='{{.UPGRADE_FROM_CNPG_SHA256}}' \
+          bash scripts/release-fetch.sh '{{.UPGRADE_FROM}}' '{{.UPGRADE_FROM_REPO}}' '{{.E2E_PUBLISHED_DIR}}'
+        OPENFIEF_E2E_UPGRADE=1 OPENFIEF_E2E_BUNDLE='{{.E2E_BUNDLE_DIR}}' \
+          go test -tags e2e -count=1 -v -timeout 40m -run '^TestUpgrade' ./test/e2e/...
 
   e2e:prove:
     desc: 'Run the end-to-end suite through kibi prove, which runs task e2e and records a receipt on each end-to-end test (what CI''s e2e job runs; docs/dev/kibi.md)'

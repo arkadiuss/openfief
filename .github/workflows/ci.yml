@@ -5,7 +5,8 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    # claude/wip-upgrade-alpha3 is this throwaway branch: its e2e jobs run the upgrade run alone (task e2e:upgrade).
+    branches: [main, claude/wip-upgrade-alpha3]
   # By hand, on main: the same run as a push. all_images rebuilds and signs every image instead of carrying the
   # unchanged ones forward, the way out if the selector ever keeps an image it should have rebuilt.
   workflow_dispatch:
@@ -325,20 +326,12 @@ jobs:
           CLUSTER: ${{ matrix.cluster }}
       # The upgrade run verifies the published release's signatures with cosign, as the install guide tells an owner to.
       - uses: ./.github/actions/install-cosign
-      # kibi prove runs task e2e and records a receipt on each end-to-end test (docs/dev/kibi.md); the run's
-      # kibi.proof-run.v1 artifact goes to the docs-build job, which ingests it for the published report. The
-      # run's token only reads the public release's assets (gh release download).
-      - name: task e2e:prove
-        run: task e2e:prove
+      # This branch only: the upgrade run alone, from 2026.11.0-alpha.3, with no proof run. The run's token only
+      # reads the public release's assets (gh release download).
+      - name: task e2e:upgrade
+        run: task e2e:upgrade
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Upload the proof run
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: e2e-proof-${{ matrix.cluster }}
-          path: .kb/proof/runs/e2e.json
-          if-no-files-found: error
-          retention-days: 7
 
   e2e-ghostfolio:
     # D-200 criterion 9 against a real Ghostfolio, in a shard of its own so the e2e jobs don't grow (pipeline.md,

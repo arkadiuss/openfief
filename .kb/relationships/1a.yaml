@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff445ef4b98e
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgradebonds-test-upgradebondconnector
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T11:42:24.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80e1b6d70848

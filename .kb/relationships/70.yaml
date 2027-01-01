@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21a2b5afdbfe
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-spicedbcredentials
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T11:41:49.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd055272f65d

@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e89b3cd01a4
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgradebonds-test-waitdeployed
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T11:42:36.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7b897c79a35

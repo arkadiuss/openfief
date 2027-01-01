@@ -1973,3 +1973,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fd5c5a8ed8c
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgradebonds-test-bondaccounts
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T11:43:11.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff3e7ec6ce00
