@@ -454,7 +454,7 @@ func TestFiefThatCannotBeReadFailsTheReconciliation(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	f.trading(t, "fief-2")
-	_, err := f.pool.Exec(t.Context(), "ALTER TABLE fiefs.fief DISABLE TRIGGER ALL; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
+	_, err := f.pool.Exec(t.Context(), "ALTER TABLE fiefs.fief DISABLE TRIGGER USER; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
 	noErr(t, "damaging the fief", err)
 	c, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
 	if err == nil || c.Failed != executionapp.FailedLedger {

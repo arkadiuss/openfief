@@ -2204,3 +2204,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6cdaf90b7dd
+  - type: executable_for
+    from: SYM-m1-identity-postgres-audit-test-takerightsback
+    to: TEST-identity-audit-postgres
+    created_at: 2027-01-02T07:56:24.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2578b52a5ede

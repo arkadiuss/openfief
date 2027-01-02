@@ -16,7 +16,9 @@ CREATE TABLE orchestration.review_record (
 );
 
 CREATE TABLE orchestration.review_unknown (
-    wake_id bigint NOT NULL REFERENCES orchestration.review_record (wake_id),
+    -- Its record's. No foreign key here or below: checking one takes the right to update the record's table, which its
+    -- owner gives up at the end, and only a superuser would pass.
+    wake_id bigint NOT NULL CHECK (wake_id > 0),
     figure  text NOT NULL CHECK (figure IN ('value', 'fall', 'drawdown_limit', 'holdings')),
     why     text NOT NULL CHECK (why <> ''),
     -- For a price that lacks: of which instrument, and on which day.
@@ -27,7 +29,7 @@ CREATE TABLE orchestration.review_unknown (
 );
 
 CREATE TABLE orchestration.review_holding (
-    wake_id  bigint NOT NULL REFERENCES orchestration.review_record (wake_id),
+    wake_id  bigint NOT NULL CHECK (wake_id > 0),
     isin     text NOT NULL,
     symbol   text NOT NULL,
     units    numeric NOT NULL,

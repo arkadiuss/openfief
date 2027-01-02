@@ -156,13 +156,13 @@ jobs:
       postgres:
         image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
         env:
-          POSTGRES_USER: openfief
+          POSTGRES_USER: postgres
           POSTGRES_DB: postgres
           POSTGRES_HOST_AUTH_METHOD: trust
-          POSTGRES_INITDB_ARGS: --locale=C --encoding=UTF8 -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+          POSTGRES_INITDB_ARGS: --locale=C --encoding=UTF8 -c autovacuum=off -c fsync=off -c synchronous_commit=off -c full_page_writes=off
         ports:
           - 127.0.0.1:5432:5432
-        options: --health-cmd "pg_isready -U openfief" --health-interval 2s --health-timeout 5s --health-retries 30
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -170,6 +170,8 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           tools: 'false'
+      - name: Create the role the tests connect as, no superuser, as scripts/test-pg.sh does
+        run: psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -f scripts/test-pg-role.sql
       - name: task test:pg
         run: task test:pg
         env:

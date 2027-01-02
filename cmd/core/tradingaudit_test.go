@@ -9,6 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
@@ -392,7 +394,14 @@ func TestStoppedAuditLogStopsNewOrdersAlone(t *testing.T) {
 			t.Helper()
 			tx, err := f.pool.Begin(t.Context())
 			noErr(t, "opening a transaction", err)
-			_, err = tx.Exec(t.Context(), "LOCK TABLE identity.audit_log IN SHARE MODE")
+			// A transaction left open would keep the pool from closing.
+			t.Cleanup(func() {
+				if endErr := tx.Rollback(context.WithoutCancel(t.Context())); endErr != nil && !errors.Is(endErr, pgx.ErrTxClosed) {
+					t.Errorf("ending the transaction: %v", endErr)
+				}
+			})
+			// The log's owner takes back a right it gave up, as this lock needs one.
+			_, err = tx.Exec(t.Context(), "GRANT DELETE ON identity.audit_log TO CURRENT_USER; LOCK TABLE identity.audit_log IN SHARE MODE")
 			noErr(t, "locking the log", err)
 			return func() { noErr(t, "unlocking the log", tx.Rollback(t.Context())) }
 		},

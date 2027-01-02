@@ -435592,3 +435592,15 @@ symbols:
         target: TEST-orchestration-review-records-settled
       - type: implements
         target: REQ-orchestration-review-records
+  - id: SYM-m1-identity-postgres-audit-test-takerightsback
+    title: takeRightsBack
+    status: active
+    sourceFile: internal/identity/postgres/audit_test.go
+    origin:
+      kind: agent
+      ref: 'The failed trial of 2027-01-02: foreign keys on append-only tables passed the tests, which ran as a superuser'
+      recorded_at: 2027-01-02T07:55:46.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-postgres
