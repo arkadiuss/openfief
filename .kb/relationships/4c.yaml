@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92cad78607e8
+  - type: implements
+    from: SYM-m1-identity-auditsignature-signatureactionkinds
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:02:26.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5136ad2e472
+  - type: covered_by
+    from: SYM-m1-identity-auditsignature-signatureactionkinds
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:02:26.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfaa56eb752a

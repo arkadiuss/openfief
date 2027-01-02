@@ -81,21 +81,24 @@ func (a *Auth) FinishSale(ctx context.Context, origin, token, ceremonyID string,
 	out := SignedSale{Order: identity.SaleOrder{
 		Session: s.ID, Origin: o, BelowPercent: state.BelowPercent, Holdings: state.Holdings, ExpiresAt: c.ExpiresAt,
 	}}
-	person, keys, err := a.signers(ctx, o)
+	refused := func(err error) error {
+		return a.signatureRefused(ctx, &s, identity.ActionSaleSigned, out.Order.SignedRefs(), err)
+	}
+	person, keys, err := a.signersOf(ctx, o, refused)
 	if err != nil {
 		return SignedSale{}, err
 	}
 	got, sig, err := a.ceremonies.FinishSale(o, &person, keys, &out.Order, state.Nonce, credential)
 	if err != nil {
-		return SignedSale{}, fmt.Errorf("%w: %w", ErrSaleNotSigned, err)
+		return SignedSale{}, refused(fmt.Errorf("%w: %w", ErrSaleNotSigned, err))
 	}
 	by, err := a.signedBy(o, keys, &got)
 	if err != nil {
-		return SignedSale{}, fmt.Errorf("%w: %w", ErrSaleNotSigned, err)
+		return SignedSale{}, refused(fmt.Errorf("%w: %w", ErrSaleNotSigned, err))
 	}
 	err = a.briefly(ctx, func(ctx context.Context) error { return a.useSigner(ctx, &s, by) })
 	if errors.Is(err, ErrSignatureRefused) {
-		return SignedSale{}, fmt.Errorf("%w: %w", ErrSaleNotSigned, err)
+		return SignedSale{}, refused(fmt.Errorf("%w: %w", ErrSaleNotSigned, err))
 	}
 	if err != nil {
 		return SignedSale{}, err

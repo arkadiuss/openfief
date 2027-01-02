@@ -45,6 +45,9 @@ const (
 	// ActionWakeChanged is a wake of a fief's agent being recorded, or coming to another state
 	// (D-260), with why it was recorded or what it failed for.
 	ActionWakeChanged AuditAction = "wake_changed"
+	// ActionReviewWritten is a fief's agent writing its review in a wake (D-298). The entry
+	// names the wake, and never a word of the review.
+	ActionReviewWritten AuditAction = "review_written"
 )
 
 // The actors of the trading entries besides the owner and the core.
@@ -116,6 +119,7 @@ func tradingActionKinds() map[AuditAction][]RefKind {
 		ActionBrokerDifference:  of(RefIntent, RefReconciliation, RefCause),
 		ActionBrokerReportKept:  of(RefIntent, RefAccount, RefCause),
 		ActionWakeChanged:       of(RefWake, RefChange, RefCause),
+		ActionReviewWritten:     of(RefWake),
 	}
 }
 
@@ -134,6 +138,7 @@ func tradingNeeds() map[AuditAction][]RefKind {
 		ActionBrokerDifference:  {RefReconciliation, RefCause},
 		ActionBrokerReportKept:  {RefCause},
 		ActionWakeChanged:       {RefFief, RefWake, RefChange},
+		ActionReviewWritten:     {RefFief, RefWake},
 	}
 }
 
@@ -168,7 +173,7 @@ func CauseWords() []string {
 		"past_limit", "past_order", "past_reservation", "fee_past_reservation", "past_lease", "past_holdings", "past_fee_schedule", "fee_not_checked", "past_fee_rule",
 		// Of a kept fill, and of a report of the broker's.
 		"outside_fief", "unexplained", "unreadable", "other_account", "unknown_intent", "invalid_order", "fee_not_bookable", "no_time",
-		"execution_id_taken", "not_the_fiefs", "refused",
+		"execution_id_taken", "other_figures", "not_the_fiefs", "refused",
 		// Of a difference.
 		"unreported_fill", "missing_fill", "unreported_end", "overbooked", "unknown_order", "still_open", "other_terms", "duplicate_order",
 		"missing_units", "missing_cash", "other_units", "other_cash", "direct_order",

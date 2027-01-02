@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-16-revoking-takes-the-owners-passkey",
+  "sourceFile": "internal/identity/app/revocationsignature.go",
+  "symbol": "Auth.FinishRevocation",
+  "verdict": "keeps",
+  "note": "The same signature is checked, bound to the fief and used once; a refusal is now also entered in the audit log.",
+  "statementHash": "sha256:002da8a940b1203a3b96f61f030019e5d35bfce94a264494c0843a2ba4810414",
+  "codeHash": "sha256:5861869e0962667d16b8910ab6cdc6541bd85268e1a3d7d82ad0fa2b8bc41e5f",
+  "startLine": 69,
+  "endLine": 107,
+  "recordedAt": "2027-01-01T18:56:26.122Z"
+}

@@ -2365,3 +2365,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdb7858abeb8
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-reviews
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T21:09:55.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cafccfdef70b
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-reviews
+    to: TEST-sdk-go-agent-review
+    created_at: 2027-01-01T21:09:56.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de11188ca0a8

@@ -59,6 +59,8 @@ type Caller struct {
 type Wakes interface {
 	Named(ctx context.Context, agent fiefsapp.AgentID, name app.WakeName) (app.Wake, error)
 	Call(ctx context.Context, id app.WakeID, call func(ctx context.Context) error) error
+	WriteReview(ctx context.Context, id app.WakeID, install string, thesisVersion int, r *orchestration.Review) error
+	LatestReview(ctx context.Context, fief fiefs.ID, install string) (*app.WrittenReview, error)
 }
 
 // Fiefs reads the agents' fiefs.
@@ -84,6 +86,8 @@ type Prices interface {
 type Sender struct {
 	Fief    fiefs.ID
 	Install string
+	// Wake is the wake an intent is sent in, set for Submit alone.
+	Wake app.WakeID
 }
 
 // Page asks for intents: at most Limit, the latest first, after the one the agent calls After if
@@ -134,7 +138,7 @@ func New(d *Deps) *Tools { return &Tools{Deps: *d, calls: newCallLimits(d.Now)} 
 // Wake returns the wake the agent calls name.
 func (t *Tools) Wake(ctx context.Context, c Caller, name string) (Wake, error) {
 	var out Wake
-	err := t.in(ctx, c, name, func(_ context.Context, w *app.Wake) error {
+	err := t.in(ctx, c, name, func(ctx context.Context, w *app.Wake) error {
 		out = Wake{Name: string(w.Name), Cause: w.Cause, Due: w.Due, NoPrices: w.NoPrices, Ends: w.Started.Add(t.Run)}
 		for _, e := range w.Events {
 			told := Event{Kind: e.Kind}
@@ -143,7 +147,9 @@ func (t *Tools) Wake(ctx context.Context, c Caller, name string) (Wake, error) {
 			}
 			out.Events = append(out.Events, told)
 		}
-		return nil
+		var bad error
+		out.LastReview, bad = t.Wakes.LatestReview(ctx, w.Fief, c.Install)
+		return bad //nolint:wrapcheck // in says what failed
 	})
 	return out, err
 }
@@ -207,7 +213,7 @@ func (t *Tools) Submit(ctx context.Context, c Caller, wake string, i *NewIntent)
 			return nil
 		}
 		var bad error
-		out, bad = t.Intents.Submit(ctx, Sender{Fief: w.Fief, Install: c.Install}, i)
+		out, bad = t.Intents.Submit(ctx, Sender{Fief: w.Fief, Install: c.Install, Wake: w.ID}, i)
 		return bad //nolint:wrapcheck // in says what failed
 	})
 	return out, err
@@ -270,6 +276,26 @@ func (t *Tools) Withdraw(ctx context.Context, c Caller, wake, id string) (Intent
 		return bad //nolint:wrapcheck // in says what failed
 	})
 	return out, err
+}
+
+// WriteReview writes the agent's review in the wake, with the thesis version the fief follows
+// now (D-298). r is nil for one the contract doesn't allow. It fails with
+// orchestration.ErrInvalidReview for one over a limit, and with
+// orchestration.ErrReviewWritten when the wake has another one.
+func (t *Tools) WriteReview(ctx context.Context, c Caller, wake string, r *orchestration.Review) error {
+	return t.in(ctx, c, wake, func(ctx context.Context, w *app.Wake) error {
+		if r == nil {
+			return ErrMalformed
+		}
+		if err := r.Check(); err != nil {
+			return err //nolint:wrapcheck // in says what failed
+		}
+		th, err := t.Fiefs.Thesis(ctx, w.Fief)
+		if err != nil {
+			return err //nolint:wrapcheck // as above
+		}
+		return t.Wakes.WriteReview(ctx, w.ID, c.Install, th.Version, r)
+	})
 }
 
 // in makes a call for the agent in the wake it calls name, which gives it the wake. In this order

@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a29c22ff82d1
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-testafillreportedwithotherfiguresiskeptapart
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:11:20.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32736f84579a
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-streamcode
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:02.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0e2fcdf83d
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-saysthewake
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:12:27.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb73a27e03a

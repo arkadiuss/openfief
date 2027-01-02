@@ -481,7 +481,8 @@ type Booked struct {
 // take no fill is booked once they are repaired (BookKept). A fee that is a rebate
 // or in another currency is such a reason (WhyFee), as is a missing time.
 //
-// One whose execution ID is booked to this order already changes nothing, and one
+// One whose execution ID is booked to this order already changes nothing, unless
+// it says other figures than the booked one, which is kept (WhyOtherFigures), and one
 // another order of the account has is kept (WhyTaken): it may be another fill. Only a
 // report that is no fill fails, one with no execution ID, units or price, with
 // execution.ErrInvalidFill, and one the database can't store. A fief that another
@@ -517,6 +518,15 @@ func (l *BudgetLedger) bookOrRefuse(ctx context.Context, fief fiefs.ID, id execu
 		return l.keep(ctx, WhyInvalidOrder, fief, id, o, f)
 	}
 	if why := unbookable(f); why != "" {
+		// A booked fill's repeat with such a fee or no time would be taken for the
+		// booked one and dropped.
+		p, err := l.store.Intent(ctx, id)
+		if err != nil {
+			return Booked{}, fmt.Errorf("reading the intent: %w", err)
+		}
+		if p.Order != nil && p.Order.Contradicts(f) {
+			why = WhyOtherFigures
+		}
 		return l.keep(ctx, why, fief, id, o, f)
 	}
 	booked, err := l.bookFill(ctx, fief, id, o, f)
@@ -630,12 +640,10 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 	case found.Repeated:
 		s.same, booked.Repeated = true, true
 		return nil
+	case found.OtherFigures:
+		return s.keepApart(p, o, f, WhyOtherFigures)
 	case found.Unexplained:
-		s.unbooked = &UnbookedFill{Why: WhyUnexplained, Intent: p.Intent, Order: *o, Fill: *f}
-		if s.was.Fief.State == fiefs.StateActive {
-			return s.suspend(fiefs.SuspensionReconciliation)
-		}
-		return nil
+		return s.keepApart(p, o, f, WhyUnexplained)
 	}
 	if booked.Booking, err = s.book(&p.Intent, &order, f, found.Breaches, fees); err != nil {
 		return err
@@ -647,6 +655,16 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 		s.unbooked = &UnbookedFill{Why: WhyOutsideFief, Intent: p.Intent, Order: *o, Fill: *f}
 	}
 	s.changed = append(s.changed, p.with(&order))
+	return nil
+}
+
+// keepApart leaves the fill f of p's order unbooked for why, and suspends an
+// active fief, whose books miss what the broker reported.
+func (s *step) keepApart(p *Placed, o *execution.Order, f *execution.Fill, why Why) error {
+	s.unbooked = &UnbookedFill{Why: why, Intent: p.Intent, Order: *o, Fill: *f}
+	if s.was.Fief.State == fiefs.StateActive {
+		return s.suspend(fiefs.SuspensionReconciliation)
+	}
 	return nil
 }
 
@@ -713,7 +731,7 @@ func (s *step) book(i *execution.Intent, o *execution.Order, f *execution.Fill, 
 		s.next, booking, err = s.was.Fief.Commit(i.Decision.Reservation, p, fees)
 		s.lots = fiefsapp.OpenLot(s.was.Lots, p, day)
 	} else {
-		lots, cost, bad := fiefsapp.ConsumeLots(s.was.Lots, i.Instrument, f.Quantity, f.Price.Currency())
+		lots, cost, bad := fiefsapp.ConsumeLots(s.was.Lots, s.was.LotTimes, i.Instrument, f.Quantity, f.Price.Currency())
 		if bad != nil {
 			return fiefs.Booking{}, fmt.Errorf("selling the lots: %w", bad)
 		}

@@ -6,4 +6,4 @@ package demo
 // only the loader stores it differently; a new build that changes none of it keeps the version, and
 // so the demo's data. Tests fail when the dataset, the owner's steps or the agent's year change
 // and this doesn't.
-const Version = "3"
+const Version = "4"

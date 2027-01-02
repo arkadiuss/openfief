@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1189ce692854
+  - type: executable_for
+    from: SYM-m1-cmd-core-attentionstart-test-testastartingcorewarnsofnounreadplugins
+    to: TEST-attention-plugins-awaited
+    created_at: 2027-01-01T21:23:24.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3442412af92

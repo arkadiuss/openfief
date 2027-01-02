@@ -2008,3 +2008,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-255f56033ffa
+  - type: executable_for
+    from: SYM-m1-fiefs-app-lots-test-testconsumelotsofonedaygobytheirfills
+    to: TEST-fiefs-lots
+    created_at: 2027-01-01T16:51:17.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1133a1ce808
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantreviewentry
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:31:30.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-930bf6b99fa7

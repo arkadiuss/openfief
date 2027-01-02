@@ -2064,3 +2064,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-096a25c835b8
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-swepterror
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:30:33.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7942fe92c2f0
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-store-reviewof
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:10:13.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88a44a8f4889
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-store-reviewof
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:10:13.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fcd0b51595f

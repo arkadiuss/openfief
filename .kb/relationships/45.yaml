@@ -1952,3 +1952,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0fe62d9ea134
+  - type: implements
+    from: SYM-m1-orchestration-review-notupperalnum
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:52:26.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5563fddd5f27
+  - type: covered_by
+    from: SYM-m1-orchestration-review-notupperalnum
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:52:27.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19f8ec14b91d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protomessage
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:54:03.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e974171e519a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protomessage
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:54:03.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3010ae618b48

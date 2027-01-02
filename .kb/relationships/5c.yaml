@@ -1938,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a604696a817
+  - type: specified_by
+    from: REQ-execution-fief-lots-by-fill-time
+    to: SCEN-execution-fief-lots-by-fill-time
+    created_at: 2027-01-01T16:50:54.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6400304bdc92

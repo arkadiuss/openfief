@@ -90,8 +90,21 @@ func TestThePlayedYear(t *testing.T) {
 			leavesNothing(t, pool)
 			valuesWhatWasTraded(t, pool)
 			playsUntil(t, pool, now, last)
+			reviewsEveryWake(t, pool, now)
 			noErr(t, "playing again", playPast(t.Context(), cfg, nil, quiet()))
 		})
+	}
+}
+
+// reviewsEveryWake checks that the agent ended each wake of the played past with a review, as its
+// image does, and none with a time after now.
+func reviewsEveryWake(t *testing.T, pool *pgxpool.Pool, now time.Time) {
+	t.Helper()
+	var wakes, without, later int
+	noErr(t, "the reviews", pool.QueryRow(t.Context(), `SELECT count(*), count(*) FILTER (WHERE r.wake_id IS NULL), count(*) FILTER (WHERE r.written_at > $1)
+		FROM orchestration.wake w LEFT JOIN orchestration.review r USING (wake_id)`, now).Scan(&wakes, &without, &later))
+	if wakes == 0 || without != 0 || later != 0 {
+		t.Errorf("of %d wakes %d have no review and %d one after %s", wakes, without, later, now)
 	}
 }
 

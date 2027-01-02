@@ -85,6 +85,8 @@ type Wake struct {
 	StopFor   End
 	// Events are what the agent is told of in it, oldest first, MaxEventsPerWake at most.
 	Events []orchestration.Event
+	// Reviewed says that its agent wrote a review in it (D-298).
+	Reviewed bool
 }
 
 // StoredEvent is an event no wake has taken yet.
@@ -131,6 +133,7 @@ type Store interface {
 	RepeatStore
 	FailureStore
 	OldStore
+	ReviewStore
 	// Now returns the store's clock, which is one for all replicas. The cap's days go by
 	// it.
 	Now(ctx context.Context) (time.Time, error)
@@ -350,6 +353,7 @@ const (
 	ChangeWake       ChangeKind = "wake"
 	ChangeSchedule   ChangeKind = "schedule"
 	ChangeEventWakes ChangeKind = "event_wakes"
+	ChangeReview     ChangeKind = "review"
 )
 
 // Change is a change for the audit log (D-211): IDs and kinds, never a text or an
@@ -363,6 +367,8 @@ type Change struct {
 	State   orchestration.WakeState
 	Failure orchestration.Failure
 	Block   orchestration.Block
+	// ThesisVersion is that of a review that was written, whose text a Change never has.
+	ThesisVersion int
 	// Session is the owner's behind a schedule or a cap.
 	Session string
 	At      time.Time

@@ -1882,3 +1882,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcf1939c35e1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-reset
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:55:13.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff15650ec2a0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-reset
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:55:13.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9853c0f3981
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-testanordersreasonisonestepaway
+    to: TEST-core-intent-keeps-wake
+    created_at: 2027-01-01T20:48:59.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-066c0d1ef355

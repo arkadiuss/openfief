@@ -18,6 +18,7 @@ func TestArchitecture(t *testing.T) {
 		Root:     "../..",
 		Module:   "github.com/arkadiuss/openfief",
 		Patterns: []string{"./...", "./sdk/go/..."},
+		Tags:     "demohistory",
 		Walk:     []string{"../../internal", "../../cmd", "../../plugins", "../../sdk", "../../tools", "../../test", "../../proto"},
 	})
 	if err != nil {

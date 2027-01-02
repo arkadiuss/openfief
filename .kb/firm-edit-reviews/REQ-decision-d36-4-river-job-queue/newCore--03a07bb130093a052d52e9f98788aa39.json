@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "The core still runs its jobs on River in its own PostgreSQL. The one change passes the authorizer to the FiefService, which touches no queue, client or job.",
+  "note": "Revaluations still run through River; the core only keeps auth too, so that its shutdown waits for audit entries.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:9a3eee139dbcc67e42cc98d83672347af4510fa3a3e46fbdbcbdf9d44bb1d068",
-  "startLine": 205,
-  "endLine": 267,
-  "recordedAt": "2026-12-31T21:20:52.344Z"
+  "codeHash": "sha256:9eb1b8510e5d095dc0549a43512a6877293a290808ea622f243f9ec4ecf51d25",
+  "startLine": 207,
+  "endLine": 269,
+  "recordedAt": "2027-01-01T18:56:31.084Z"
 }

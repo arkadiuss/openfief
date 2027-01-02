@@ -28,6 +28,7 @@ type marketFixture struct {
 
 	ins     []ledger.Instrument
 	markets *fiefMarkets
+	venue   *simulatedVenue
 	prices  *valuationpg.Store
 }
 
@@ -43,14 +44,15 @@ func newMarketFixture(t *testing.T) *marketFixture {
 	noErr(t, "the time zone", err)
 	f.prices, err = valuationpg.NewStore(f.pool)
 	noErr(t, "the prices", err)
-	f.markets = &fiefMarkets{fiefs: f.store, prices: f.prices, venue: &simulatedVenue{trades: f.ins, loc: warsaw}}
+	f.venue = &simulatedVenue{trades: f.ins, loc: warsaw}
+	f.markets = &fiefMarkets{fiefs: f.store, prices: f.prices, venue: f.venue}
 	return f
 }
 
 // clock is a time in Warsaw.
 func (f *marketFixture) clock(t *testing.T, at string) time.Time {
 	t.Helper()
-	out, err := time.ParseInLocation("2006-01-02 15:04", at, f.markets.venue.loc)
+	out, err := time.ParseInLocation("2006-01-02 15:04", at, f.venue.loc)
 	noErr(t, "the time", err)
 	return out
 }
@@ -87,7 +89,7 @@ func TestSessionsOfAFiefsMarket(t *testing.T) {
 		noErr(t, name, err)
 		got := make([]string, 0, len(cal.Sessions))
 		for _, s := range cal.Sessions {
-			got = append(got, s.Date.String()+" closed "+s.Close.In(f.markets.venue.loc).Format("2006-01-02 15:04"))
+			got = append(got, s.Date.String()+" closed "+s.Close.In(f.venue.loc).Format("2006-01-02 15:04"))
 		}
 		if diff := cmp.Diff(tt.want, got); diff != "" || !cal.Through.Equal(until) {
 			t.Errorf("%s: known through %s, sessions (-want +got):\n%s", name, cal.Through, diff)
@@ -141,10 +143,10 @@ func TestFiefOutsideTheSimulatedVenue(t *testing.T) {
 			t.Errorf("%s: the prices: %v, want %v", when, err, want)
 		}
 	}
-	f.markets.venue.trades = f.ins[:1]
+	f.venue.trades = f.ins[:1]
 	f.mayTrade(t, f.ins...)
 	refused("one it may trade", "fief-1", errNoCalendar)
-	f.markets.venue.trades = f.ins[1:]
+	f.venue.trades = f.ins[1:]
 	f.mayTrade(t, f.ins[1])
 	refused("one it holds", "fief-1", errNoCalendar)
 	f.propose(t, "fief-2", "1000")

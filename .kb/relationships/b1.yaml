@@ -1658,3 +1658,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0031cf865d7c
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-lastreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:30:56.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-addf9da559b0
+  - type: implements
+    from: SYM-m1-cmd-core-trading-newdemomarket
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:17:50.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0eecd41971e6
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-newdemomarket
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:17:51.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b88f55fde2d0

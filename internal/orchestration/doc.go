@@ -14,6 +14,8 @@
 //     any of these isn't known.
 //   - What happens now (Decide): a wake starts, or events wait or are held for
 //     the next wake.
+//   - The Review an agent writes of its fief in a wake (D-298), and its limits
+//     (Review.Check).
 //
-// Nothing here starts an agent, and nothing in the product calls this package yet.
+// Nothing here starts an agent.
 package orchestration

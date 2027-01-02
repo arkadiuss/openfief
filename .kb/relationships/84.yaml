@@ -2057,3 +2057,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e993b13bfc1
+  - type: executable_for
+    from: SYM-m1-valuation-eodhd-usage-test-testnothingisusedbeforethedaysfirstrequest
+    to: TEST-valuation-eodhd-usage
+    created_at: 2027-01-01T19:52:38.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0739e742bf8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getreview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:00:12.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1fc450b9b5e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:00:13.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45ead6ec4103
+  - type: implements
+    from: SYM-m1-cmd-core-trading-newdemotrading
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:18:07.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddb317ccde60
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-newdemotrading
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:18:07.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0c3cbbfb4a9
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-newdemotrading
+    to: TEST-core-trading-join
+    created_at: 2027-01-01T20:18:07.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-300dcd858c1a

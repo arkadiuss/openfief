@@ -99,7 +99,11 @@ func TestTheTradingOfAPast(t *testing.T) {
 	t.Parallel()
 	b := startsAFief(t)
 	at := time.Date(2026, time.March, 2, 11, 0, 0, 0, time.UTC)
-	c := &simulatedConnection{pool: b.broker.pool, loaded: b.broker.loaded, terms: b.broker.terms, loc: time.UTC, played: func() time.Time { return at }}
+	served, ok := b.broker.(*simulatedConnection)
+	if !ok {
+		t.Fatalf("the core trades at %T", b.broker)
+	}
+	c := &simulatedConnection{pool: served.pool, loaded: served.loaded, terms: served.terms, loc: time.UTC, played: func() time.Time { return at }}
 	c.terms.account = "played"
 	_, err := c.OpenOrders(t.Context(), "played")
 	noErr(t, "opening the account", err)
@@ -168,9 +172,9 @@ func TestTheMarketOfAPast(t *testing.T) {
 		clock func() time.Time
 		known bool
 	}{"a past": {played, true}, "the database's": {nil, false}} {
-		market, err := newDemoMarket(&tradingDeps{pool: pool, loc: time.UTC, now: played, played: tt.clock})
+		over, _, err := newDemoMarket(&tradingDeps{pool: pool, pools: &tradingPools{}, loc: time.UTC, now: played, played: tt.clock})
 		noErr(t, name, err)
-		got, err := market.data.Market(t.Context(), demoBank(t))
+		got, err := over.market.Market(t.Context(), demoBank(t))
 		noErr(t, name, err)
 		if (got.Quote != nil) != tt.known {
 			t.Errorf("%s: the quote is %+v, want one: %v", name, got.Quote, tt.known)

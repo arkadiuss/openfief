@@ -32,6 +32,9 @@ type Config struct {
 	Walk []string
 	// Env is the go command's environment; nil means the process's own.
 	Env []string
+	// Tags are build tags under which the composition root is read a second time, since files
+	// behind them are part of it; "" reads it once.
+	Tags string
 }
 
 // Package is one Go package of the repository as the rules see it: its
@@ -48,6 +51,7 @@ type Package struct {
 	Files   []*ast.File
 	Fset    *token.FileSet
 	Info    *types.Info
+	Types   *types.Package
 }
 
 // SourceFile is a test, SQL or contract file found by the walk.
@@ -64,9 +68,11 @@ type SourceFile struct {
 type Repo struct {
 	Module   string
 	Packages []*Package
-	Tests    []SourceFile
-	SQL      []SourceFile
-	Protos   []SourceFile
+	// Tagged are the composition root's packages as built with Config.Tags.
+	Tagged []*Package
+	Tests  []SourceFile
+	SQL    []SourceFile
+	Protos []SourceFile
 }
 
 // Load reads the repository cfg names.
@@ -92,6 +98,9 @@ func Load(cfg *Config) (*Repo, error) {
 		}
 		repo.Packages = append(repo.Packages, repo.convert(p))
 	}
+	if err := repo.tagged(root, cfg.Tags, pc); err != nil {
+		return nil, err
+	}
 	for _, dir := range cfg.Walk {
 		if err := repo.walk(root, dir); err != nil {
 			return nil, err
@@ -100,9 +109,29 @@ func Load(cfg *Config) (*Repo, error) {
 	return repo, nil
 }
 
+// tagged reads the composition root as built with tags, when there is one of each.
+func (r *Repo) tagged(root, tags string, pc *packages.Config) error {
+	if _, err := os.Stat(filepath.Join(root, coreDir)); tags == "" || errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	with := *pc
+	with.BuildFlags = []string{"-tags=" + tags}
+	pkgs, err := packages.Load(&with, "./"+coreDir+"/...")
+	if err != nil {
+		return fmt.Errorf("%w: %w", ErrLoad, err)
+	}
+	for _, p := range pkgs {
+		if len(p.Errors) > 0 {
+			return fmt.Errorf("%w: %s: %w", ErrLoad, p.PkgPath, p.Errors[0])
+		}
+		r.Tagged = append(r.Tagged, r.convert(p))
+	}
+	return nil
+}
+
 // convert keeps what the rules read of a loaded package.
 func (r *Repo) convert(p *packages.Package) *Package {
-	out := &Package{Path: r.rel(p.PkgPath), Name: p.Name, Files: p.Syntax, Fset: p.Fset, Info: p.TypesInfo}
+	out := &Package{Path: r.rel(p.PkgPath), Name: p.Name, Files: p.Syntax, Fset: p.Fset, Info: p.TypesInfo, Types: p.Types}
 	for ip := range p.Imports {
 		out.Imports = append(out.Imports, r.rel(ip))
 	}

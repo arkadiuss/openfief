@@ -2057,3 +2057,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2ee828517a5
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-sweptcore
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:44.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6e3b537c8f0
+  - type: implements
+    from: SYM-m1-orchestration-review-review-check
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:51:08.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61753728cf68
+  - type: covered_by
+    from: SYM-m1-orchestration-review-review-check
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:51:08.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-767c7514bd18

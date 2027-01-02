@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab3cb4e1c286
+  - type: executable_for
+    from: SYM-m1-orchestration-review-test-areview
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:53:08.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2baad02242cb
+  - type: executable_for
+    from: SYM-m1-orchestration-review-test-manyholdings
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T17:00:06.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a48eb50fd711

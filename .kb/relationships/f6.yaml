@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f340ad06acc
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-answered-answers
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:06:03.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-208750435528
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-answered-answers
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:06:03.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a703ee1fb2e

@@ -34,7 +34,10 @@ type Submission struct {
 	// Install is the UID of the install of the agent that sends it: another one is another
 	// agent, whose orders don't go out (D-307).
 	Install string
-	MaxFee  kernel.Money
+	// Wake is the number of the wake the agent sends it in, 0 for none, so that the reason of an
+	// order is the review of that wake (D-298). The same intent sent again keeps the first one.
+	Wake   int64
+	MaxFee kernel.Money
 	// ExpiresAt is when the intent is too late to be routed, or to be sent once it is. Zero
 	// is the close of the trading session it is meant for. The expiry of the fief's scope is a rule's (execution.RuleScopeExpiry), which
 	// is checked when the intent is sent and when it is routed, and not after that.
@@ -579,7 +582,7 @@ func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
 	if err != nil {
 		return err
 	}
-	n := &NewIntent{Intent: r.intent, ExpiresAt: ends, MaxFee: j.submission.MaxFee, Install: j.submission.Install}
+	n := &NewIntent{Intent: r.intent, ExpiresAt: ends, MaxFee: j.submission.MaxFee, Install: j.submission.Install, Wake: j.submission.Wake}
 	if err = l.store.Insert(ctx, n, r.at); err != nil {
 		return fmt.Errorf("storing the intent: %w", err)
 	}

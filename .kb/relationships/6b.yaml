@@ -2071,3 +2071,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2013626333a3
+  - type: implements
+    from: SYM-m1-orchestration-review-reviewtexts-count
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:51:44.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ddbc6e9ca30
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewtexts-count
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:51:44.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd4de7232543
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:00:26.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50d2d050f682
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:00:26.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa9273400942
+  - type: implements
+    from: SYM-m1-tools-archtest-root-isport
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:36:45.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-834a621c2ef1
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-isport
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:36:45.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d1c797d1ac

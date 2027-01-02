@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
-	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -27,7 +26,7 @@ type simulatedVenue struct {
 	loc *time.Location
 }
 
-var _ executionapp.Calendars = (*simulatedVenue)(nil)
+var _ venueCalendar = (*simulatedVenue)(nil)
 
 // Sessions returns the venue's sessions from the price's own to the one of the day it is
 // at the time at. The calendar has no end, since every Monday to Friday is a trading day,
@@ -72,3 +71,18 @@ func (v *simulatedVenue) TurnoverDays(in ledger.Instrument, today kernel.Date) (
 	}
 	return execution.SimulatedTurnoverDays(today), nil
 }
+
+// Trades says whether the venue trades the instrument.
+func (v *simulatedVenue) Trades(in ledger.Instrument) bool { return slices.Contains(v.trades, in) }
+
+// Between returns the venue's sessions from the day first to the day it is at the time until.
+func (v *simulatedVenue) Between(first kernel.Date, until time.Time) ([]execution.TradingSession, error) {
+	sessions, err := execution.SimulatedSessions(first, until, v.loc)
+	if err != nil {
+		return nil, fmt.Errorf("the simulated venue's sessions: %w", err)
+	}
+	return sessions, nil
+}
+
+// Location is the time zone whose midnight ends the venue's trading day.
+func (v *simulatedVenue) Location() *time.Location { return v.loc }

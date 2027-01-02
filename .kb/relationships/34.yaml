@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99fd93266c83
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getwakeid
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:59:58.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3e64d2ce7e4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getwakeid
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:59:58.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4bb7f1f79ed

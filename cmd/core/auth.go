@@ -24,6 +24,7 @@ import (
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/identity/webauthn"
 	ingestkube "github.com/arkadiuss/openfief/internal/ingest/kube"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/plugins"
 	pluginsapp "github.com/arkadiuss/openfief/internal/plugins/app"
 	pluginskube "github.com/arkadiuss/openfief/internal/plugins/kube"
@@ -50,6 +51,9 @@ type authConfig struct {
 	// owner's side and the job of expired approvals: newAuthWithOutbox makes it
 	// for its pool.
 	ApprovalCallbacks *identityapp.Callbacks
+	// Unaudited hears why a refused kill has no audit entry: newAuthWithOutbox
+	// makes it.
+	Unaudited func(error)
 	// Pool holds the connections of the owner's side alone (newOwnerPool), which
 	// serve sets; nil shares the core's.
 	Pool *pgxpool.Pool
@@ -63,6 +67,7 @@ func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time
 	if err != nil {
 		return nil, nil, err
 	}
+	cfg.Unaudited = logUnaudited(log)
 	if cfg.ApprovalCallbacks, err = identityapp.CallbacksOf(int(pool.Config().MaxConns), len(cfg.ApprovalKinds), logFull(log)); err != nil {
 		return nil, nil, fmt.Errorf("serving approvals: %w", err)
 	}
@@ -71,6 +76,14 @@ func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time
 		return nil, nil, err
 	}
 	return auth, changes, nil
+}
+
+// logUnaudited returns what logs that a refused kill has no audit entry.
+func logUnaudited(log *slog.Logger) func(error) {
+	return func(err error) {
+		log.Error("a refused kill signature could not be written to the audit log",
+			"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
+	}
 }
 
 // logFull returns what logs that a kind of approval has no room left, which takes a
@@ -89,7 +102,7 @@ func newAuth(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *
 	store := identitypg.New(cmp.Or(cfg.Pool, pool))
 	auth, err := identityapp.NewAuth(store, webauthn.New(rpName), identityapp.NewTokens(store, now, nil), demoMarker{pool: pool},
 		identityapp.AuthConfig{Origins: cfg.Origins, Sessions: cfg.Sessions, DemoSessions: cfg.DemoSessions}, now, nil,
-		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox),
+		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox), identityapp.WithUnaudited(cfg.Unaudited),
 		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds), cfg.ApprovalCallbacks),
 		identityapp.WithContextStore(identitypg.New(pool)))
 	if err != nil {

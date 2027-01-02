@@ -267321,14 +267321,18 @@ symbols:
     sourceFile: internal/fiefs/app/lots.go
     origin:
       kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:26:35.133Z
+      ref: docs/DESIGN.md, D-247 and D-249, and the review of alpha.4 on the order of a fief's lots
+      recorded_at: 2027-01-01T16:50:43.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
       - type: covered_by
+        target: TEST-core-fief-lots-by-fill-time
+      - type: covered_by
         target: TEST-fiefs-lots
+      - type: implements
+        target: REQ-execution-fief-lots-by-fill-time
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-fiefs-app-lots-test-testconsumelotstakestheoldestoftheinstrument
@@ -355401,12 +355405,16 @@ symbols:
     sourceFile: cmd/core/trading.go
     origin:
       kind: agent
-      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T01:07:28.000Z
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-trading-handed
+      - type: covered_by
         target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-handed
       - type: implements
         target: REQ-core-trading-switch
   - id: SYM-m1-cmd-core-simulatedconnection-simulatedterms
@@ -424100,3 +424108,3641 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-fiefs-app-lots-test-testconsumelotsofonedaygobytheirfills
+    title: TestConsumeLotsOfOneDayGoByTheirFills
+    status: active
+    sourceFile: internal/fiefs/app/lots_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-249, and the review of alpha.4 on the order of a fief's lots
+      recorded_at: 2027-01-01T16:50:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lots
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testlotsofonedaysellbytheirfills
+    title: TestLotsOfOneDaySellByTheirFills
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-249, and the review of alpha.4 on the order of a fief's lots
+      recorded_at: 2027-01-01T16:50:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lots-by-fill-time
+  - id: SYM-m1-execution-order-order-contradicts
+    title: Order.Contradicts
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fill-other-figures
+      - type: covered_by
+        target: TEST-execution-fill-other-figures
+      - type: implements
+        target: REQ-execution-fill-other-figures-kept
+  - id: SYM-m1-execution-app-orders-step-keepapart
+    title: step.keepApart
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fill-other-figures
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction
+      - type: implements
+        target: REQ-execution-fill-other-figures-kept
+  - id: SYM-m1-execution-intent-test-testafillwithotherfiguresisnorepeat
+    title: TestAFillWithOtherFiguresIsNoRepeat
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-fill-other-figures
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testafillreportedwithotherfiguresiskeptapart
+    title: TestAFillReportedWithOtherFiguresIsKeptApart
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fill-other-figures
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantkeptforotherfigures
+    title: ledgerFixture.wantKeptForOtherFigures
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fill-other-figures
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantansweredotherfigures
+    title: ledgerFixture.wantAnsweredOtherFigures
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-247 and D-294, and the review of alpha.4 on a fill reported again with other figures
+      recorded_at: 2027-01-01T17:20:35.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fill-other-figures
+  - id: SYM-m1-identity-auditsignature-signatureactionkinds
+    title: signatureActionKinds
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-issignatureaction
+    title: isSignatureAction
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-validatesignatureentry
+    title: validateSignatureEntry
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-killscope-signedrefs
+    title: KillScope.SignedRefs
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-saleorder-signedrefs
+    title: SaleOrder.SignedRefs
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-auditsignature-revocationorder-signedrefs
+    title: RevocationOrder.SignedRefs
+    status: active
+    sourceFile: internal/identity/auditsignature.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-signaturerefused
+    title: Auth.signatureRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-killrefused
+    title: Auth.killRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-signersof
+    title: Auth.signersOf
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-enterrefused
+    title: Auth.enterRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-withunaudited
+    title: WithUnaudited
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-auth-drainaudit
+    title: Auth.DrainAudit
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-afteranswers-run
+    title: afterAnswers.run
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-afteranswers-close
+    title: afterAnswers.close
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-cmd-core-auth-logunaudited
+    title: logUnaudited
+    status: active
+    sourceFile: cmd/core/auth.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-cmd-core-serve-core-drainaudit
+    title: core.drainAudit
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-identity-app-refusedsignatures-test-testarefusedsignatureisentered
+    title: TestARefusedSignatureIsEntered
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-testtheauditlogneverholdsuparefusedkill
+    title: TestTheAuditLogNeverHoldsUpARefusedKill
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-testarefusedsignaturestaysrefused
+    title: TestARefusedSignatureStaysRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-refusedsigning
+    title: refusedSigning
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-refusedsignings
+    title: refusedSignings
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-wayrefused
+    title: wayRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-waysrefused
+    title: waysRefused
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-authfixture-entriesof
+    title: authFixture.entriesOf
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-test-authfixture-wantentered
+    title: authFixture.wantEntered
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T18:01:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-refused-signature-audit
+  - id: SYM-m1-identity-app-refusedsignatures-afteranswers
+    title: afterAnswers
+    status: active
+    sourceFile: internal/identity/app/refusedsignatures.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on refused kill, sale and revocation signatures that left no audit entry
+      recorded_at: 2027-01-01T19:07:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-refused-signature-audit
+      - type: implements
+        target: REQ-identity-refused-signature-audited
+  - id: SYM-m1-valuation-eodhd-usage-countsfor
+    title: countsFor
+    status: active
+    sourceFile: internal/valuation/eodhd/usage.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on EODHD usage answers refused before a day's first request
+      recorded_at: 2027-01-01T19:52:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-usage
+      - type: implements
+        target: REQ-valuation-eodhd-usage
+  - id: SYM-m1-valuation-eodhd-usage-test-testnothingisusedbeforethedaysfirstrequest
+    title: TestNothingIsUsedBeforeTheDaysFirstRequest
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 on EODHD usage answers refused before a day's first request
+      recorded_at: 2027-01-01T19:52:01.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-m1-identity-webauthn-signature-test-testasignaturetakestheuserthere
+    title: TestASignatureTakesTheUserThere
+    status: active
+    sourceFile: internal/identity/webauthn/signature_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found no test that fails without the check that the user was there
+      recorded_at: 2027-01-01T20:07:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-separation-webauthn
+  - id: SYM-m1-cmd-core-ownersweep-test-contractmethods
+    title: contractMethods
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptcaller
+    title: sweptCaller
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweep
+    title: sweep
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptport
+    title: sweptPort
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-swepterror
+    title: sweptError
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptrequest
+    title: sweptRequest
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-streamcode
+    title: streamCode
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-testonlytheownermaycall
+    title: TestOnlyTheOwnerMayCall
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-everyrpcislisted
+    title: everyRPCIsListed
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptcore
+    title: sweptCore
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-startsasweep
+    title: startsASweep
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-proceduresof
+    title: proceduresOf
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-owneronlyprocedures
+    title: ownerOnlyProcedures
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-othersmaycall
+    title: othersMayCall
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-ownersweep-test-wellformed
+    title: wellFormed
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: 'The review of alpha.4 asked for a sweep: every RPC of the owner alone refuses every other caller'
+      recorded_at: 2027-01-01T20:29:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-cmd-core-agentsweep-test-agentrpc
+    title: agentRPC
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-agentrpcs
+    title: agentRPCs
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-awakeagent-secondagent
+    title: awakeAgent.secondAgent
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-everyagentrpciscalled
+    title: everyAgentRPCIsCalled
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-testnoagentreachesanothers
+    title: TestNoAgentReachesAnothers
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-agentsweep-test-errofcall
+    title: errOfCall
+    status: active
+    sourceFile: cmd/core/agentsweep_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 asked that no agent reaches another's fief, intents or wakes, for every agent RPC
+      recorded_at: 2027-01-01T21:03:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-no-agent-reaches-anothers
+  - id: SYM-m1-cmd-core-attention-awaitingplugins
+    title: awaitingPlugins
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found a warning of an unclassified error at every start of the core, from checks that ran before the installed plugins were read
+      recorded_at: 2027-01-01T21:22:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-plugins-awaited
+      - type: implements
+        target: REQ-attention-plugins-awaited
+  - id: SYM-m1-cmd-core-attentionstart-test-testastartingcorewarnsofnounreadplugins
+    title: TestAStartingCoreWarnsOfNoUnreadPlugins
+    status: active
+    sourceFile: cmd/core/attentionstart_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found a warning of an unclassified error at every start of the core, from checks that ran before the installed plugins were read
+      recorded_at: 2027-01-01T21:22:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-plugins-awaited
+  - id: SYM-m1-cmd-core-attentionstart-test-testawaitingpluginsleavesotherfailures
+    title: TestAwaitingPluginsLeavesOtherFailures
+    status: active
+    sourceFile: cmd/core/attentionstart_test.go
+    origin:
+      kind: agent
+      ref: The review of alpha.4 found a warning of an unclassified error at every start of the core, from checks that ran before the installed plugins were read
+      recorded_at: 2027-01-01T21:22:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-plugins-awaited
+  - id: SYM-m1-orchestration-review-thesisholds
+    title: ThesisHolds
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-review
+    title: Review
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewchange
+    title: ReviewChange
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewholding
+    title: ReviewHolding
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewintention
+    title: ReviewIntention
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-invalidreview
+    title: invalidReview
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-review-check
+    title: Review.Check
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts
+    title: reviewTexts
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-add
+    title: reviewTexts.add
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-count
+    title: reviewTexts.count
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-checkchanges
+    title: reviewTexts.checkChanges
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-checkholdings
+    title: reviewTexts.checkHoldings
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-notupperalnum
+    title: notUpperAlnum
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-reviewtexts-checkintentions
+    title: reviewTexts.checkIntentions
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-review-same
+    title: Review.Same
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-orchestration-review-test-areview
+    title: aReview
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-testreviewcheck
+    title: TestReviewCheck
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-repeated
+    title: repeated
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-testreviewsame
+    title: TestReviewSame
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:49:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-checkrefused
+    title: checkRefused
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:59:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-manyholdings
+    title: manyHoldings
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T16:59:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-app-reviews-writtenreview
+    title: WrittenReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-app-reviews-reviewstore
+    title: ReviewStore
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-reviewbody
+    title: reviewBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-changebody
+    title: changeBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-holdingbody
+    title: holdingBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-intentionsentry
+    title: intentionsEntry
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-holdrunning
+    title: Store.HoldRunning
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-addreview
+    title: Store.AddReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-reviewof
+    title: Store.ReviewOf
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-latestreview
+    title: Store.LatestReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-store-onereview
+    title: Store.oneReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-bodyof
+    title: bodyOf
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-orchestration-postgres-reviews-reviewbody-review
+    title: reviewBody.review
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-m1-cmd-core-wakes-review-test-storedwake
+    title: storedWake
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-writtenreview
+    title: writtenReview
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-testreviewsarekept
+    title: TestReviewsAreKept
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-reviewed
+    title: reviewed
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-endunstarted
+    title: endUnstarted
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:07:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-reviewedwake
+    title: reviewedWake
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-stored
+    title: stored
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-holds
+    title: holds
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-latestis
+    title: latestIs
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-cmd-core-wakes-review-test-refuseschanges
+    title: refusesChanges
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-orchestration-app-reviews-wakes-writereview
+    title: Wakes.WriteReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-reviews-wakes-latestreview
+    title: Wakes.LatestReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-agenttools-tools-tools-writereview
+    title: Tools.WriteReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review-tools
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-tools-toolsservice-writereview
+    title: toolsService.WriteReview
+    status: active
+    sourceFile: internal/orchestration/connectapi/tools.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-review-holdsvalues
+    title: holdsValues
+    status: active
+    sourceFile: internal/orchestration/connectapi/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-review-reviewof
+    title: reviewOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-connectapi-review-writtenreviewproto
+    title: writtenReviewProto
+    status: active
+    sourceFile: internal/orchestration/connectapi/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-writereview
+    title: world.WriteReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-world-latestreview
+    title: world.LatestReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-testwritereview
+    title: TestWriteReview
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-cmd-core-agentreviews-test-areview
+    title: aReview
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-writes
+    title: awakeAgent.writes
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-lastreview
+    title: awakeAgent.lastReview
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-wakesagain
+    title: awakeAgent.wakesAgain
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testanagentwritesitsreview
+    title: TestAnAgentWritesItsReview
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantreviewentry
+    title: awakeAgent.wantReviewEntry
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testareviewisrefused
+    title: TestAReviewIsRefused
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:28:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-orchestration-app-reviews-wakes-addreview
+    title: Wakes.addReview
+    status: active
+    sourceFile: internal/orchestration/app/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:36:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-identity-agent-review-audit
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-app-agenttools-tools-test-refusesreviews
+    title: refusesReviews
+    status: active
+    sourceFile: internal/orchestration/app/agenttools/tools_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:36:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-tools
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds
+    title: ThesisHolds
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-enum
+    title: ThesisHolds.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-string
+    title: ThesisHolds.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-descriptor
+    title: ThesisHolds.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-type
+    title: ThesisHolds.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-number
+    title: ThesisHolds.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-enumdescriptor
+    title: ThesisHolds.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getlastreview
+    title: GetWakeResponse.GetLastReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review
+    title: Review
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-reset
+    title: Review.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-string
+    title: Review.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-protomessage
+    title: Review.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-protoreflect
+    title: Review.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-descriptor
+    title: Review.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getthesisholds
+    title: Review.GetThesisHolds
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getnearestinvalidation
+    title: Review.GetNearestInvalidation
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getchanges
+    title: Review.GetChanges
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getholdings
+    title: Review.GetHoldings
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getintentions
+    title: Review.GetIntentions
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getlooksagain
+    title: Review.GetLooksAgain
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange
+    title: ReviewChange
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-reset
+    title: ReviewChange.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-string
+    title: ReviewChange.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-protomessage
+    title: ReviewChange.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-protoreflect
+    title: ReviewChange.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-descriptor
+    title: ReviewChange.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-getchange
+    title: ReviewChange.GetChange
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-getsources
+    title: ReviewChange.GetSources
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding
+    title: ReviewHolding
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-reset
+    title: ReviewHolding.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-string
+    title: ReviewHolding.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protomessage
+    title: ReviewHolding.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protoreflect
+    title: ReviewHolding.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-descriptor
+    title: ReviewHolding.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-getinstrument
+    title: ReviewHolding.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-getreason
+    title: ReviewHolding.GetReason
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention
+    title: ReviewIntention
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-reset
+    title: ReviewIntention.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-string
+    title: ReviewIntention.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-protomessage
+    title: ReviewIntention.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-protoreflect
+    title: ReviewIntention.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-descriptor
+    title: ReviewIntention.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-getintention
+    title: ReviewIntention.GetIntention
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-getwaitsfor
+    title: ReviewIntention.GetWaitsFor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview
+    title: WrittenReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-reset
+    title: WrittenReview.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-string
+    title: WrittenReview.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-protomessage
+    title: WrittenReview.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-protoreflect
+    title: WrittenReview.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-descriptor
+    title: WrittenReview.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getreview
+    title: WrittenReview.GetReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getthesisversion
+    title: WrittenReview.GetThesisVersion
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-getwrittenat
+    title: WrittenReview.GetWrittenAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest
+    title: WriteReviewRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-reset
+    title: WriteReviewRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-string
+    title: WriteReviewRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protomessage
+    title: WriteReviewRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protoreflect
+    title: WriteReviewRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-descriptor
+    title: WriteReviewRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getwakeid
+    title: WriteReviewRequest.GetWakeId
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getreview
+    title: WriteReviewRequest.GetReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse
+    title: WriteReviewResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-reset
+    title: WriteReviewResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-string
+    title: WriteReviewResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-protomessage
+    title: WriteReviewResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-protoreflect
+    title: WriteReviewResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-descriptor
+    title: WriteReviewResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-writereview
+    title: agentToolsServiceClient.WriteReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agentv1connect/agent.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-writereview
+    title: UnimplementedAgentToolsServiceHandler.WriteReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agentv1connect/agent.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T17:47:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-orchestration-review-unshown
+    title: unshown
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T19:25:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-review-shape
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantkeptofwake
+    title: awakeAgent.wantKeptOfWake
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T20:13:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testanordersreasonisonestepaway
+    title: TestAnOrdersReasonIsOneStepAway
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T20:48:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-keeps-wake
+  - id: SYM-m1-plugins-agent-scripted-script-review-done
+    title: Done
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-review
+    title: Review
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-changes
+    title: changes
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-told
+    title: told
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-closes
+    title: closes
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-holdings
+    title: holdings
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-intentions
+    title: intentions
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-review-next
+    title: next
+    status: active
+    sourceFile: plugins/agent-scripted/script/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-reviewer
+    title: reviewer
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-review
+    title: agent.review
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-unreviewed
+    title: agent.unreviewed
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-answered
+    title: answered
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-answered-submit
+    title: answered.Submit
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-answered-answers
+    title: answered.answers
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testitendseverywakewithareview
+    title: TestItEndsEveryWakeWithAReview
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testareviewthatisnotwrittenfailsnothing
+    title: TestAReviewThatIsNotWrittenFailsNothing
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable
+    title: unwritable
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-details
+    title: unwritable.Details
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-lastreview
+    title: unwritable.LastReview
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-openintents
+    title: unwritable.OpenIntents
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-unwritable-writereview
+    title: unwritable.WriteReview
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-changes
+    title: changes
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-within
+    title: within
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testareviewofafullfief
+    title: TestAReviewOfAFullFief
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-cmd-core-playedagent-playedagent-plays
+    title: playedAgent.plays
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-cmd-core-playedagent-playedagent-reviews
+    title: playedAgent.reviews
+    status: active
+    sourceFile: cmd/core/playedagent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-review
+      - type: implements
+        target: REQ-plugins-agent-scripted-review
+  - id: SYM-m1-cmd-core-playedyear-test-reviewseverywake
+    title: reviewsEveryWake
+    status: active
+    sourceFile: cmd/core/playedyear_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-sdk-go-openfief-agent-wake-lastreview
+    title: Wake.LastReview
+    status: active
+    sourceFile: sdk/go/openfief/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agent-wake-writereview
+    title: Wake.WriteReview
+    status: active
+    sourceFile: sdk/go/openfief/agent.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-writtenreview
+    title: writtenReview
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-writereview
+    title: Core.WriteReview
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-reviews
+    title: Core.Reviews
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-agent-review
+      - type: implements
+        target: REQ-orchestration-review-written
+  - id: SYM-m1-sdk-go-openfief-agenttest-agenttest-test-testawakehasonereview
+    title: TestAWakeHasOneReview
+    status: active
+    sourceFile: sdk/go/openfief/agenttest/agenttest_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:02:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-sdk-go-agent-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-reviewsawake
+    title: reviewsAWake
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:10:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-texts
+    title: texts
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:10:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-plugins-agent-scripted-agent-test-saysthewake
+    title: saysTheWake
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298 and D-301, with the coordinator session's brief on agent reviews, 2027-01-01
+      recorded_at: 2027-01-01T21:12:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-review
+  - id: SYM-m1-tools-archtest-root-corepackages
+    title: corePackages
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-rootports
+    title: RootPorts
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-appinterfaces
+    title: appInterfaces
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-imported
+    title: imported
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-implemented
+    title: implemented
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-demofiles
+    title: demoFiles
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-kernelamounts
+    title: kernelAmounts
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-amountreads
+    title: amountReads
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-rootamounts
+    title: RootAmounts
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-amountsworked
+    title: amountsWorked
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-amounttype
+    title: amountType
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-load-repo-tagged
+    title: Repo.tagged
+    status: active
+    sourceFile: tools/archtest/load.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-test-testrootlists
+    title: TestRootLists
+    status: active
+    sourceFile: tools/archtest/root_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:20:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-isport
+    title: isPort
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:36:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-ports
+      - type: implements
+        target: REQ-tooling-archtest-root-ports
+  - id: SYM-m1-tools-archtest-root-computed
+    title: computed
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:36:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-archtest-root-compared
+    title: compared
+    status: active
+    sourceFile: tools/archtest/root.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T18:36:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-root-amounts
+      - type: implements
+        target: REQ-tooling-archtest-root-amounts
+  - id: SYM-m1-tools-corecount-count-counts
+    title: counts
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-count
+    title: count
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-branches
+    title: branches
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-errorcheck
+    title: errorCheck
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-compareserror
+    title: comparesError
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-isnil
+    title: isNil
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-nameserror
+    title: namesError
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-main-main
+    title: main
+    status: active
+    sourceFile: tools/corecount/main.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-main-run
+    title: run
+    status: active
+    sourceFile: tools/corecount/main.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-test-testcount
+    title: TestCount
+    status: active
+    sourceFile: tools/corecount/count_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:22:14.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-tools-corecount-count-countfile
+    title: countFile
+    status: active
+    sourceFile: tools/corecount/count.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T19:43:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-core-count
+      - type: implements
+        target: REQ-tooling-core-count
+  - id: SYM-m1-cmd-core-trading-venuecalendar
+    title: venueCalendar
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-tradingover
+    title: tradingOver
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-trades
+    title: simulatedVenue.Trades
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-markets
+      - type: implements
+        target: REQ-core-fief-market-days
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-between
+    title: simulatedVenue.Between
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-markets
+      - type: implements
+        target: REQ-core-fief-market-days
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-location
+    title: simulatedVenue.Location
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-markets
+      - type: implements
+        target: REQ-core-fief-market-days
+  - id: SYM-m1-cmd-core-trading-test-countedbroker
+    title: countedBroker
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:18:22.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-test-countedbroker-openorders
+    title: countedBroker.OpenOrders
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:18:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: implements
+        target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-test-testtradinggoesbythebrokeritishanded
+    title: TestTradingGoesByTheBrokerItIsHanded
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-handed
+  - id: SYM-m1-cmd-core-trading-newdemotrading
+    title: newDemoTrading
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the author''s decision on what cmd/core holds'
+      recorded_at: 2027-01-01T20:15:13.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-handed
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-handed

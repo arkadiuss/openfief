@@ -74,3 +74,21 @@ func (s *signer) challenges(t *testing.T) map[string][]byte {
 	}
 	return out
 }
+
+// TestASignatureTakesTheUserThere signs with an authenticator that verified the user
+// and doesn't say they were there: nothing the owner signs takes that.
+func TestASignatureTakesTheUserThere(t *testing.T) {
+	t.Parallel()
+	s := newSigner(t)
+	s.dev.Absent = true
+	options, err := s.c.BeginSignature(s.origin, s.keys, approvalNonce())
+	if err != nil {
+		t.Fatalf("BeginSignature: %v", err)
+	}
+	cred, err := s.dev.Get(options, approvalOrigin)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	_, err = s.c.FinishSignature(s.origin, &s.person, s.keys, approvalNonce(), cred)
+	wantOwnOnly(t, "a signature without the user there", err, false)
+}
