@@ -81,7 +81,6 @@ root-ports | cmd/core demoMarker: identity/app.DemoMarker | reads the demo marke
 root-ports | cmd/core fiefAccess: fiefs/app.AgentInstalls identity/app.FiefReader | derives whose each fief is and repairs SpiceDB: fiefs and identity
 root-ports | cmd/core fiefApprovals: execution/app.Requests fiefs/app.Requests fiefs/app.Signers | the kinds of approval of a fief and their rules: fiefs/app
 root-ports | cmd/core fiefAttention: attention/app.Trading attention/app.TradingAgents attention/app.TradingGaps attention/app.TradingReports | derives the attention items of trading: attention or the contexts it reads
-root-ports | cmd/core fiefCash: execution/app.AccountLedger fiefs/app.Accounts fiefs/app.SleeveCash | derives the cash that may back a lease: fiefs
 root-ports | cmd/core fiefChanges: views/app/fiefchange.Changing views/app/fiefchange.Core views/app/fiefchange.Ending views/app/fiefchange.Proposing | what the owner's pages change: views/app/fiefchange
 root-ports | cmd/core fiefLedger: fiefs/app.KillClearer fiefs/app.Ledger fiefs/app.ModeChanger fiefs/app.Reactivator fiefs/app.SettingsChanger | joins execution's ledger with fiefs' use cases: fiefs
 root-ports | cmd/core fiefMarkets: orchestration/app.Prices orchestration/app.TradingCalendar | says when a fief's market closed and its prices arrived: orchestration
@@ -125,7 +124,6 @@ root-amounts | cmd/core costOf Decimal.Add | sums a fief's lots' cost for its pa
 root-amounts | cmd/core decisionView Money.IsZero | tests a fee for zero in a view: views/app/fiefview
 root-amounts | cmd/core exitLacks Decimal.Add | sums what an exit lacks: views/app/fiefview
 root-amounts | cmd/core exitLacks Decimal.IsZero | sums what an exit lacks: views/app/fiefview
-root-amounts | cmd/core fiefCash.SleeveCash Decimal.Add | sums the cash that may back a lease: fiefs
 root-amounts | cmd/core fiefChanges.AskReapproval Money.Sign | tests a shortfall: fiefs
 root-amounts | cmd/core fiefChoices.free Decimal.Cmp | works out what is free to lease: fiefs
 root-amounts | cmd/core fiefChoices.free Decimal.Sign | works out what is free to lease: fiefs

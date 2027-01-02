@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1a177a003b6
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:10:08.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e10c6228872

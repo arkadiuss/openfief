@@ -1658,3 +1658,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f09ae888ea3
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:04:52.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82820e165eff
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:04:52.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-869782ce9758
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:04:52.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46370fef4595

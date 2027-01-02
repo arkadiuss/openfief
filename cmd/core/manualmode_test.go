@@ -12,7 +12,7 @@ import (
 
 // withoutManualOrders returns the fixture's fiefs of a core that doesn't serve the orders placed by hand.
 func (f *ledgerFixture) withoutManualOrders() *fiefsapp.Fiefs {
-	return fiefsapp.New(f.store, f.sources, f.sources, f.sources, executionpg.New(joined(f.pool)), f.sources, f.outbox).
+	return fiefsapp.New(f.store, fixtureSleeveCash(f.sources), f.sources, f.sources, executionpg.New(joined(f.pool)), f.sources, f.outbox).
 		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources)
 }
 

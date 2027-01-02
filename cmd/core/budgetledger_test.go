@@ -102,6 +102,27 @@ func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 	return nil
 }
 
+// oneAccount has the fixture's sleeve cash in one account with nothing spent from it, so
+// that the sleeve's cash is what the fixture says, whatever its accounts' cash is.
+type oneAccount struct{ sources *ledgerSources }
+
+func (o oneAccount) SleeveAccounts(context.Context, fiefsapp.SleeveID) ([]fiefs.SleeveAccount, error) {
+	return []fiefs.SleeveAccount{{ID: "sleeve"}}, nil
+}
+
+func (o oneAccount) AccountCash(ctx context.Context, _ ledger.AccountID, c kernel.Currency) (kernel.Money, error) {
+	return o.sources.SleeveCash(ctx, "sleeve-1", c)
+}
+
+func (o oneAccount) Cost(_ context.Context, _ fiefsapp.SleeveID, _ []ledger.AccountID, c kernel.Currency) (kernel.Money, error) {
+	return kernel.NewMoney(kernel.Decimal{}, c), nil
+}
+
+// fixtureSleeveCash is the sleeves' cash of the fixture, worked out by the fiefs' own use case.
+func fixtureSleeveCash(s *ledgerSources) *fiefsapp.SleeveCash {
+	return fiefsapp.NewSleeveCash(oneAccount{s}, oneAccount{s})
+}
+
 // ledgerSources are the rules, market data, fees, accounts and cash of the tests.
 type ledgerSources struct {
 	// log answers for the audit log, as the core's does, if set.
@@ -116,7 +137,7 @@ type ledgerSources struct {
 	accounts    []fiefs.SleeveAccount
 	accountCash map[ledger.AccountID]kernel.Money
 	// real answers for the accounts and the cash from the portfolio's records, if it is set.
-	real *fiefCash
+	real *testCash
 	// besides is what every account's ledger has besides the fills.
 	besides execution.Amounts
 	// onBesides is called once, after it is read, if set. Two replicas may read at once.
@@ -506,7 +527,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.outbox.audit = &tradingAudit{queue: entries, fiefs: store, theses: f.sources}
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).
+	f.fiefs = fiefsapp.New(store, fixtureSleeveCash(f.sources), f.sources, f.sources, intents, f.sources, f.outbox).
 		WithAgentSwitch(f.sources).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	return f

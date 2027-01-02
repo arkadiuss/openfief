@@ -1714,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbecf099a0dd
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:05:39.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d9a3aa128b1
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2027-01-02T04:05:39.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84945e58df1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:05:39.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e684c394fb99
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:05:39.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ace6a54c3b3

@@ -341,16 +341,6 @@ type FlowStore interface {
 	SaveFlowValue(ctx context.Context, id FlowID, v *FlowValue, at time.Time) error
 }
 
-// SleeveCash tells what the leases of a sleeve may add up to (D-238).
-type SleeveCash interface {
-	// SleeveCash returns the sleeve's cash in c. It counts what the sleeve's
-	// fiefs have already spent on holdings as cash, since a lease stays whole
-	// while it is spent, and what they lost as gone. It is asked inside the
-	// approval's transaction, so it makes no network call; an error refuses the
-	// approval.
-	SleeveCash(ctx context.Context, sleeve SleeveID, c kernel.Currency) (kernel.Money, error)
-}
-
 // Accounts tells which accounts a sleeve has and what is in them (D-285). Both are asked
 // inside the transaction of a proposal or an approval, so they make no network call, and
 // an error refuses it.
@@ -361,6 +351,29 @@ type Accounts interface {
 	// AccountCash returns the account's cash in c, by the same fills as the fiefs' books:
 	// what they paid is gone from it and what they brought is in it.
 	AccountCash(ctx context.Context, account ledger.AccountID, c kernel.Currency) (kernel.Money, error)
+}
+
+// Sleeves tells what decides whether a sleeve's accounts may back leases. The portfolio keeps
+// the sleeves and which account is in which, and the core the trading connections. Both
+// join the transaction that asks, and make no network call.
+type Sleeves interface {
+	// SleeveRole returns the sleeve's role, empty for a sleeve there is none of.
+	SleeveRole(ctx context.Context, sleeve SleeveID) (fiefs.SleeveRole, error)
+	// InSleeve returns every account in the sleeve, whatever its role, in any order, each
+	// with whether it has a trading connection now.
+	InSleeve(ctx context.Context, sleeve SleeveID) ([]fiefs.SleeveAccount, error)
+}
+
+// AccountMoney tells the cash in an account, as Accounts.AccountCash does.
+type AccountMoney interface {
+	AccountCash(ctx context.Context, account ledger.AccountID, c kernel.Currency) (kernel.Money, error)
+}
+
+// HoldingCost tells what the holdings of fiefs cost. The fiefs' store does.
+type HoldingCost interface {
+	// Cost adds up what the holdings cost in c of the sleeve's fiefs on the accounts whose
+	// lease is out.
+	Cost(ctx context.Context, sleeve SleeveID, accounts []ledger.AccountID, c kernel.Currency) (kernel.Money, error)
 }
 
 // KeptFills tells which fills a fief's books lack. The execution context keeps them.

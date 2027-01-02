@@ -1392,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21a2b5afdbfe
+  - type: executable_for
+    from: SYM-m1-fiefs-app-sleevecash-test-sleeveoftwo-accountcash
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:08:58.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-951656368823
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcash-besidesfills
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:10:55.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edb2a681ea85

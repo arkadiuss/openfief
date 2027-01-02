@@ -1847,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb97890fa72c
+  - type: executable_for
+    from: SYM-m1-execution-app-accountfigures-test-figurescase-run
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T05:26:28.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aadc694300e1

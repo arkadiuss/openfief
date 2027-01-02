@@ -1889,3 +1889,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0af10cb5e1ec
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-accountfigures-posted
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2027-01-02T04:03:19.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-900446b0c2fd
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-posted
+    to: TEST-core-simulated-import
+    created_at: 2027-01-02T04:03:19.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cefa438b0a0
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-posted
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:03:19.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dea8954f7eba

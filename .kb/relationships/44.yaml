@@ -2564,5 +2564,41 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-f9515d57467b
+      },
+    {
+        type: implements,
+        from: SYM-m1-fiefs-account-sleevecash,
+        to: REQ-core-fief-account-money,
+        created_at: 2027-01-02T04:04:06.447Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-16196de14ae0
+      },
+    {
+        type: implements,
+        from: SYM-m1-fiefs-account-sleevecash,
+        to: REQ-fiefs-sleeve-cash,
+        created_at: 2027-01-02T04:04:06.538Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-bea2e5c38991
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-fiefs-account-sleevecash,
+        to: TEST-core-fief-cash,
+        created_at: 2027-01-02T04:04:06.604Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-05c6e83afa21
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-fiefs-account-sleevecash,
+        to: TEST-fiefs-sleeve-sum,
+        created_at: 2027-01-02T04:04:06.651Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-da2a6e2776c1
       }
   ]

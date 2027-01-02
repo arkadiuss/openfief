@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d38a9948c4e7
+  - type: executable_for
+    from: SYM-m1-fiefs-app-sleevecash-test-sleeveoftwo-cost
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:09:10.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b91f4f581102

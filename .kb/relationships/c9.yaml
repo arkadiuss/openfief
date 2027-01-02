@@ -2176,3 +2176,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d70b8095de0e
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-accountfigures-held
+    to: REQ-fiefs-proposed-with-request
+    created_at: 2027-01-02T04:03:31.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40b7a124053e
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-held
+    to: TEST-core-fief-changes
+    created_at: 2027-01-02T04:03:31.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9452dca62491
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-held
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:03:31.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7df392547632

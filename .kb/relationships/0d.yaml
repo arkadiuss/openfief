@@ -1595,3 +1595,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45f4dff9f3a5
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-newaccountfigures
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:02:21.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24003d5de257
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-newaccountfigures
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:02:21.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de01bc30352a
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-newaccountfigures
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:02:21.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a334fc92bf
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-cashfixture-cashover
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:11:06.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75c8a97d47f0

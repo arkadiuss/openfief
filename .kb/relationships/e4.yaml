@@ -1729,20 +1729,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-adc013a01f8a
   - type: covered_by
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-held
-    to: TEST-core-fief-changes
-    created_at: 2026-12-30T11:00:50.044Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f45c1a0004a0
-  - type: implements
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-held
-    to: REQ-fiefs-proposed-with-request
-    created_at: 2026-12-30T11:00:50.208Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f37f8ee5fee8
-  - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-string
     to: TEST-core-fief-changes
     created_at: 2026-12-30T12:03:01.521Z

@@ -19,7 +19,7 @@ import (
 // nothing (D-248).
 type Fiefs struct {
 	store    Store
-	cash     SleeveCash
+	cash     *SleeveCash
 	accounts Accounts
 	valuer   Valuer
 	kept     KeptFills
@@ -38,10 +38,10 @@ type Fiefs struct {
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
-// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept,
+// cash worked out by cash, their accounts told by accounts, what a fief is worth by valuer, the fills its books lack by kept,
 // whether the passkey behind an approval still works by signers, and the events put in
 // outbox.
-func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
+func New(store Store, cash *SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
 	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, signers: signers, outbox: outbox}
 }
 

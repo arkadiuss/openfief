@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02fa73752424
+  - type: executable_for
+    from: SYM-m1-execution-app-accountfigures-test-wantbesides
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T05:26:40.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d39828e357c3

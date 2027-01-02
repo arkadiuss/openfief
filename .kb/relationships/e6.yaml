@@ -2057,3 +2057,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e77a58735ab0
+  - type: executable_for
+    from: SYM-m1-fiefs-sleeve-test-testsleevecash
+    to: TEST-fiefs-sleeve-sum
+    created_at: 2027-01-02T04:09:56.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6341cdd95aa3
