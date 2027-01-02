@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-930bf6b99fa7
+  - type: executable_for
+    from: SYM-m1-plugins-operator-uptodate-test-testuptodateupgrade
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:57:50.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8499b2ca4f4

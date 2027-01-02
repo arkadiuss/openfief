@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3010ae618b48
+  - type: implements
+    from: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:41.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476af2c1a9ac
+  - type: covered_by
+    from: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:41.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ac758d9c64a

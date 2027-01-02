@@ -14,9 +14,14 @@ import (
 
 // Reasons of the Ready and ApprovalRequired conditions.
 const (
-	ReasonRunning              = "Running"
-	ReasonRunningPrevious      = "RunningPreviousVersion"
-	ReasonProgressing          = "Progressing"
+	ReasonRunning         = "Running"
+	ReasonRunningPrevious = "RunningPreviousVersion"
+	ReasonProgressing     = "Progressing"
+	// ReasonRollingOut and ReasonProgressDeadline are reasons of the
+	// UpToDate condition: the asked version's pod isn't available yet, or
+	// has not become so within the Deployment's deadline.
+	ReasonRollingOut           = "RollingOut"
+	ReasonProgressDeadline     = "ProgressDeadlineExceeded"
 	ReasonNoGrant              = "NoGrant"
 	ReasonInvalidGrant         = "InvalidGrant"
 	ReasonInvalidSpec          = "InvalidSpec"
@@ -75,6 +80,8 @@ type observation struct {
 	runSpec         *v1alpha1.PluginSpec
 	started         bool
 	deploymentReady bool
+	// stalled says the running version's Deployment gave up waiting.
+	stalled bool
 }
 
 // running reports whether a plugin version runs after this reconcile.
@@ -115,6 +122,8 @@ func pluginStatus(o *observation, old []metav1.Condition) v1alpha1.PluginStatus 
 	}
 	ready, approval := readyCondition(o), approvalCondition(o)
 	set(v1alpha1.ConditionReady, ready.status, ready.reason, ready.message)
+	upToDate := upToDateCondition(o)
+	set(v1alpha1.ConditionUpToDate, upToDate.status, upToDate.reason, upToDate.message)
 	set(v1alpha1.ConditionApprovalRequired, approval.status, approval.reason, approval.message)
 	set(v1alpha1.ConditionSignatureVerified, o.signature.Status, o.signature.Reason, o.signature.Message)
 	if c, ok := caBundleCondition(o); ok {
@@ -211,6 +220,50 @@ func readyCondition(o *observation) condition {
 		return condition{metav1.ConditionFalse, ReasonSignatureNotVerified, "previous version: " + o.previousSignature.Message}
 	}
 	return condition{metav1.ConditionFalse, outcomeReason(o), outcomeMessage(o)}
+}
+
+// upToDateCondition says whether the version the Plugin asks for is the one
+// that runs, and if not, why (D-308).
+func upToDateCondition(o *observation) condition {
+	asked := o.running() && o.rollout.Outcome == plugins.RolloutCurrent
+	switch {
+	case asked && o.deploymentReady:
+		return condition{metav1.ConditionTrue, ReasonRunning, "running " + o.runSpec.Image}
+	case asked && o.stalled:
+		return condition{
+			metav1.ConditionFalse, ReasonProgressDeadline,
+			"the pod of the version asked for is still not available; it may be unable to pull its image: see `kubectl describe pod`",
+		}
+	case asked:
+		return condition{metav1.ConditionFalse, ReasonRollingOut, "the pod of the version asked for is not available yet"}
+	}
+	why := whyNotAsked(o)
+	why.status = metav1.ConditionFalse
+	return why
+}
+
+// whyNotAsked is the reason and message of what keeps the asked version from
+// running, while an earlier one runs or nothing does.
+func whyNotAsked(o *observation) condition {
+	signature := condition{reason: o.signature.Reason, message: o.signature.Message}
+	if !o.running() {
+		ready := readyCondition(o)
+		if ready.reason == ReasonSignatureNotVerified && !o.signature.Verified() {
+			return signature
+		}
+		return ready
+	}
+	switch {
+	case o.specErr != nil:
+		return condition{reason: ReasonInvalidSpec, message: o.specErr.Error()}
+	case !o.signature.Verified():
+		return signature
+	case o.configErr != nil:
+		return condition{reason: ReasonInvalidConfig, message: o.configErr.Error()}
+	case !o.rollout.Pending.IsEmpty():
+		return condition{reason: ReasonAwaitingApproval, message: "the version asked for waits for approval; see status.pendingApproval"}
+	}
+	return condition{reason: ReasonRunningPrevious, message: "the previously deployed version keeps running"}
 }
 
 // outcomeReason names why the rollout runs nothing.

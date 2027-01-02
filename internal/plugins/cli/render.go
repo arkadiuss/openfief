@@ -246,11 +246,11 @@ func RenderUninstallPlan(plan *app.UninstallPlan) string {
 // WriteInstances writes the installed instances as a table.
 func WriteInstances(w io.Writer, instances []app.Instance) error {
 	var b strings.Builder
-	b.WriteString("NAME\tIMAGE\tSIGNATURE\tREADY\tGRANT\tPENDING APPROVAL\n")
+	b.WriteString("NAME\tIMAGE\tSIGNATURE\tREADY\tUP TO DATE\tGRANT\tPENDING APPROVAL\n")
 	for i := range instances {
 		in := &instances[i]
 		b.WriteString(strings.Join(shownAll([]string{
-			in.Name, orDash(in.Image), orDash(in.Signature), orDash(in.Ready), yesNo(in.HasGrant), yesNo(in.Pending),
+			in.Name, orDash(in.Image), orDash(in.Signature), orDash(in.Ready), orDash(in.UpToDate), yesNo(in.HasGrant), yesNo(in.Pending),
 		}), "\t") + "\n")
 	}
 	tw := tabwriter.NewWriter(w, 0, 0, tablePadding, ' ', 0)

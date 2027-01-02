@@ -95,6 +95,20 @@ func describePlugin(in *app.Instance, p *v1alpha1.Plugin) {
 		}
 	}
 	describeStatus(in, &p.Status)
+	in.UpToDate = upToDate(p)
+}
+
+// upToDate is the Plugin's UpToDate condition as Instance.Ready is written:
+// Unknown until the operator answered about this generation (D-308).
+func upToDate(p *v1alpha1.Plugin) string {
+	c := meta.FindStatusCondition(p.Status.Conditions, v1alpha1.ConditionUpToDate)
+	switch {
+	case c == nil || c.ObservedGeneration != p.Generation:
+		return string(metav1.ConditionUnknown)
+	case c.Status == metav1.ConditionTrue:
+		return string(c.Status)
+	}
+	return string(c.Status) + " (" + c.Reason + ")"
 }
 
 // describeStatus copies what the operator reported about a Plugin: an

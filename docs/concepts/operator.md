@@ -61,7 +61,7 @@ classDiagram
     spec.clusterService : namespace, service, port
     spec.extraCa : bool
     spec.caBundleSha256 : string
-    status.conditions : Ready, ApprovalRequired, SignatureVerified, CABundleMissing
+    status.conditions : Ready, UpToDate, ApprovalRequired, SignatureVerified, CABundleMissing
     status.deployed : the PluginSpec that runs now, none while another image starts
     status.lastDeployed : the PluginSpec that ran last, while another image starts or an outage stops it
     status.effective : Permissions
@@ -173,6 +173,8 @@ These cases are worth tracing:
 - **A tag-referenced image.** `repo:1.0` alone fails the CRD pattern, so the API server refuses the write and the operator never sees it. `repo:1.0@sha256:…` passes the pattern, but `plugins.ParseImageRef` refuses a tag next to a digest. The current version is then invalid: `SignatureVerified=False/InvalidImage` and `ApprovalRequired=Unknown/InvalidSpec`. As with an upgrade, an earlier verified version keeps running if there is one; otherwise nothing runs and `Ready=False/InvalidSpec`.
 
 `Ready`'s reason gives the first cause: `Running`, `RunningPreviousVersion`, `Progressing` (Deployment not yet available), `NoGrant`, `InvalidGrant`, `InvalidPreviousVersion`, `BrowserPathHeld`, `SecretHeld`, `NameTaken`, `ClusterUnavailable`, `AwaitingApproval`, `NothingGranted`, `InvalidSpec`, `InvalidConfig` or `SignatureNotVerified` ([status.go](../../internal/plugins/operator/status.go)). Messages are capped at 1024 bytes.
+
+**`UpToDate`** (D-308) says whether what the `Plugin` asks for is what runs, which `Ready` doesn't: the old version stays ready while a new one is refused or waits. It is `True/Running` only when the rollout runs the current spec and its Deployment is available. While it does but the pod isn't available, it is `False/RollingOut`, or `False/ProgressDeadlineExceeded` once the Deployment gives up, which is how an image the kubelet can't pull shows: the operator reads no pods. Otherwise it is `False` with what keeps the current spec from running: `Ready`'s reason, the signature's own reason in place of `SignatureNotVerified`, or `AwaitingApproval` while an earlier version runs. A refused change of the config alone is `False` too, although the image is the same. A reader takes the condition as `Unknown` when it is absent or its `observedGeneration` isn't the `Plugin`'s generation, as `openfief plugin list` does. `kubectl get plugins` shows it as `Up to date`.
 
 **An extra CA bundle.** The operator never reads an instance's CA bundle Secret, `<instance>--ca-bundle`: its Role reads no Secret (D-15, D-29), and the bundle is no exception. Instead the owner's CLI, `openfief plugin ca-bundle set <instance> <pem-file>`, checks the file, writes the Secret and stamps the SHA-256 of what it holds on the `Plugin` as `spec.caBundleSha256` ([Plugins](plugins.md#installing-with-the-cli)). The operator copies that stamp to the pod template (above), so a rotation rolls the pod, and reads the `CABundleMissing` condition from the spec alone (`plugins.CABundleStateOf`):
 

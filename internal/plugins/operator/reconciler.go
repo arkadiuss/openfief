@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	appsv1 "k8s.io/api/apps/v1"
@@ -371,6 +372,7 @@ func (r *PluginReconciler) deploy(ctx context.Context, p *v1alpha1.Plugin, o *ob
 		return false, err
 	}
 	o.started = p.Status.Deployed != nil || deploymentStarted(d)
+	o.stalled = deploymentStalled(d)
 	return deploymentAvailable(d), nil
 }
 
@@ -413,6 +415,17 @@ func deploymentStarted(d *appsv1.Deployment) bool {
 // available, updated replica.
 func deploymentAvailable(d *appsv1.Deployment) bool {
 	return deploymentStarted(d) && d.Status.AvailableReplicas >= 1
+}
+
+// deploymentStalled reports whether d's current generation made no progress
+// within its deadline, as a pod that can't pull its image doesn't.
+func deploymentStalled(d *appsv1.Deployment) bool {
+	if d.Status.ObservedGeneration < d.Generation {
+		return false
+	}
+	return slices.ContainsFunc(d.Status.Conditions, func(c appsv1.DeploymentCondition) bool {
+		return c.Type == appsv1.DeploymentProgressing && c.Status == corev1.ConditionFalse && c.Reason == "ProgressDeadlineExceeded"
+	})
 }
 
 // teardown removes a plugin that must not run: its NetworkPolicy becomes

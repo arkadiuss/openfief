@@ -202,16 +202,16 @@ func TestWriteInstances(t *testing.T) {
 	var out bytes.Buffer
 	err := cli.WriteInstances(&out, []app.Instance{
 		{Name: "orphan", HasGrant: true},
-		{Name: "sample", Image: "registry.example.com/s@sha256:00", HasPlugin: true, HasGrant: true, Signature: "Verified", Ready: "True"},
-		{Name: "waiting", Image: "registry.example.com/w@sha256:00", HasPlugin: true, Signature: "SignedByTrustedSigner", Ready: "False (NoGrant)", Pending: true},
+		{Name: "sample", Image: "registry.example.com/s@sha256:00", HasPlugin: true, HasGrant: true, Signature: "Verified", Ready: "True", UpToDate: "False (RollingOut)"},
+		{Name: "waiting", Image: "registry.example.com/w@sha256:00", HasPlugin: true, Signature: "SignedByTrustedSigner", Ready: "False (NoGrant)", UpToDate: "False (NoGrant)", Pending: true},
 	})
 	if err != nil {
 		t.Fatalf("write: %v", err)
 	}
-	want := `NAME     IMAGE                             SIGNATURE              READY            GRANT  PENDING APPROVAL
-orphan   -                                 -                      -                yes    no
-sample   registry.example.com/s@sha256:00  Verified               True             yes    no
-waiting  registry.example.com/w@sha256:00  SignedByTrustedSigner  False (NoGrant)  no     yes
+	want := `NAME     IMAGE                             SIGNATURE              READY            UP TO DATE          GRANT  PENDING APPROVAL
+orphan   -                                 -                      -                -                   yes    no
+sample   registry.example.com/s@sha256:00  Verified               True             False (RollingOut)  yes    no
+waiting  registry.example.com/w@sha256:00  SignedByTrustedSigner  False (NoGrant)  False (NoGrant)     no     yes
 `
 	if diff := cmp.Diff(want, out.String()); diff != "" {
 		t.Errorf("table (-want +got):\n%s", diff)

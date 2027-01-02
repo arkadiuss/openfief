@@ -250,7 +250,60 @@ kubectl -n openfief get plugins
 openfief plugin list
 ```
 
-`READY` alone isn't enough after an upgrade: it stays true while the old version keeps running. In `openfief plugin list`, `SIGNATURE` must be `Verified` (`SignedByTrustedSigner` for a plugin that isn't in the catalog) and `PENDING APPROVAL` must be `no`. Otherwise `kubectl -n openfief describe plugin.openfief.io/<instance>` gives the reason, such as `ManifestMismatch` for a manifest that isn't the image's own or `NoGrant` for a missing `PluginGrant`.
+`READY` alone isn't enough after an upgrade: it stays true while the old version keeps running. `UP TO DATE` says whether the version your `Plugin` asks for is the one that runs. It is the `Plugin`'s `UpToDate` condition, from the first release after `2026.11.0-alpha.4` on:
+
+| `UpToDate` | Meaning |
+|---|---|
+| `True` | What the `Plugin` asks for runs. |
+| `False`, `RollingOut` | Its pod isn't available yet. |
+| `False`, `ProgressDeadlineExceeded` | The pod didn't become available in time. It may be unable to pull the image: `kubectl -n openfief describe pod`. |
+| `False`, `AwaitingApproval` | It asks for more than its `PluginGrant` approves; `status.pendingApproval` names it. |
+| `False`, another reason | It was refused, such as `ManifestMismatch`, `Unsigned`, `InvalidConfig` or `NoGrant`; `RegistryUnavailable` means the operator couldn't read the image. |
+| `Unknown` | The operator hasn't answered about this version of the `Plugin` yet. |
+
+`kubectl -n openfief describe plugin.openfief.io/<instance>` gives each reason's message. In `openfief plugin list`, `SIGNATURE` must also be `Verified` (`SignedByTrustedSigner` for a plugin that isn't in the catalog).
+
+### Have Flux wait for it
+
+Flux reads a custom resource as ready by its `Ready` condition, which stays true for the old version. Tell it to wait for `UpToDate` instead, in the `Kustomization` of your plugins:
+
+```yaml
+spec:
+  wait: true
+  healthCheckExprs:
+    - apiVersion: openfief.io/v1alpha1
+      kind: Plugin
+      current: >-
+        has(status.observedGeneration) && status.observedGeneration == metadata.generation &&
+        has(status.conditions) && status.conditions.exists(c, c.type == 'UpToDate' && c.status == 'True')
+```
+
+A `Plugin` that isn't current by the `Kustomization`'s `timeout` fails it.
+
+### Have Argo CD wait for it
+
+Argo CD takes the health check of a custom resource from its `argocd-cm` ConfigMap:
+
+```yaml
+data:
+  resource.customizations.health.openfief.io_Plugin: |
+    hs = {status = "Progressing", message = "Waiting for the operator"}
+    if obj.status ~= nil and obj.status.observedGeneration == obj.metadata.generation then
+      for _, c in ipairs(obj.status.conditions or {}) do
+        if c.type == "UpToDate" then
+          hs.message = c.reason .. ": " .. (c.message or "")
+          if c.status == "True" then
+            hs.status = "Healthy"
+          elseif c.reason ~= "RollingOut" then
+            hs.status = "Degraded"
+          end
+        end
+      end
+    end
+    return hs
+```
+
+Both snippets follow the health check syntax of [Flux](https://fluxcd.io/flux/components/kustomize/kustomizations/#health-check-expressions) and [Argo CD](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/); OpenFief's tests don't run either.
 
 On a new install, create the first passkey once `ui` is ready, with [`openfief enroll`](install.md#7-create-the-first-passkey).
 

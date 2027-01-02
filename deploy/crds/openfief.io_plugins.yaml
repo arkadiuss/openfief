@@ -20,6 +20,9 @@ spec:
     - jsonPath: .status.conditions[?(@.type=="Ready")].status
       name: Ready
       type: string
+    - jsonPath: .status.conditions[?(@.type=="UpToDate")].status
+      name: Up to date
+      type: string
     - jsonPath: .status.conditions[?(@.type=="ApprovalRequired")].status
       name: Approval required
       type: string

@@ -73,6 +73,9 @@ type Instance struct {
 	// Ready is the status of its Ready condition, with the reason when it is
 	// not True, such as "False (NoGrant)"; empty before the operator saw it.
 	Ready string
+	// UpToDate is the status of its UpToDate condition, written as Ready is:
+	// Unknown before the operator answered about the Plugin as it is now.
+	UpToDate string
 	// Pending reports permissions waiting for the owner's approval.
 	Pending bool
 	// ClusterService is the in-cluster service the Plugin names (D-74);

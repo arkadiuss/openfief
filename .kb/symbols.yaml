@@ -427363,7 +427363,7 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:38:56.000Z
+      recorded_at: 2027-01-02T02:07:56.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -428142,7 +428142,7 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:38:56.000Z
+      recorded_at: 2027-01-02T02:07:56.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -428532,20 +428532,127 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-plugins-cli-handover
-  - id: SYM-m1-plugins-settings-secrecy-redact-found
-    title: Secrecy.redact
+  - id: SYM-m1-plugins-operator-status-uptodatecondition
+    title: upToDateCondition
     status: active
-    sourceFile: internal/plugins/settings.go
+    sourceFile: internal/plugins/operator/status.go
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:38:56.000Z
+      recorded_at: 2027-01-02T01:55:45.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
-        target: TEST-plugins-settings
+        target: TEST-plugins-up-to-date
       - type: implements
-        target: REQ-plugins-cli-secret-settings
+        target: REQ-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-status-whynotasked
+    title: whyNotAsked
+    status: active
+    sourceFile: internal/plugins/operator/status.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-up-to-date
+      - type: implements
+        target: REQ-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    title: deploymentStalled
+    status: active
+    sourceFile: internal/plugins/operator/reconciler.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-up-to-date
+      - type: implements
+        target: REQ-plugins-up-to-date
+  - id: SYM-m1-plugins-kube-instances-uptodate
+    title: upToDate
+    status: active
+    sourceFile: internal/plugins/kube/instances.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-up-to-date
+      - type: implements
+        target: REQ-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-uptodate-test-testuptodate
+    title: TestUpToDate
+    status: active
+    sourceFile: internal/plugins/operator/uptodate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-uptodate-test-testcluster-wantuptodate
+    title: testCluster.wantUpToDate
+    status: active
+    sourceFile: internal/plugins/operator/uptodate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-uptodate-test-testcluster-deploymentreports
+    title: testCluster.deploymentReports
+    status: active
+    sourceFile: internal/plugins/operator/uptodate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-uptodate-test-testcluster-ask
+    title: testCluster.ask
+    status: active
+    sourceFile: internal/plugins/operator/uptodate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-up-to-date
+  - id: SYM-m1-plugins-operator-uptodate-test-testuptodateupgrade
+    title: testUpToDateUpgrade
+    status: active
+    sourceFile: internal/plugins/operator/uptodate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:55:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-up-to-date
   - id: SYM-m1-plugins-kube-handover-instances-release-one
     title: Instances.release
     status: active
@@ -428553,10 +428660,24 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:38:56.000Z
+      recorded_at: 2027-01-02T02:07:56.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-plugins-handover-cluster
       - type: implements
         target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-settings-secrecy-redact-found
+    title: Secrecy.redact
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T02:07:56.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings

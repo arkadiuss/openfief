@@ -233,6 +233,9 @@ func (tc *testCluster) state(ctx context.Context, t *testing.T, name string) sta
 	}
 	s.Conditions = map[string]string{}
 	for _, c := range p.Status.Conditions {
+		if c.Type == v1alpha1.ConditionUpToDate {
+			continue // TestUpToDate reads it
+		}
 		s.Conditions[c.Type] = string(c.Status) + "/" + c.Reason
 	}
 	if p.Status.Deployed != nil {
