@@ -83,6 +83,7 @@ func FuzzReadWorkbookParts(f *testing.F) {
 	f.Add(`<row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1"><v>1.5</v></c></row>`, `<si><t>a</t></si>`)
 	f.Add(`<row><c t="inlineStr"><is><t>x</t></is></c><c/><c r="XFD1"><v>2</v></c></row>`, ``)
 	f.Add(`<row r="2"><c t="str"><v>y</v></c><c t="b"><v>1</v></c><c t="d"><v>2026-01-02</v></c><c t="e"><v>#N/A</v></c></row>`, ``)
+	f.Add(`<row><c r="XFD1"><v>1</v></c><c><v>2</v></c></row>`, ``)
 	f.Fuzz(func(t *testing.T, rows, shared string) {
 		checkRead(t, workbookOf(t, `<sheet name="S" r:id="rId1"/>`, rows, shared), fuzzLimits())
 	})
