@@ -180,27 +180,8 @@ func TestReadAPIWithScriptToken(t *testing.T) {
 	today := warsawToday(t)
 	token := issueToken(t, k)
 
-	r := mustCall(t, k, clientPod, "/v1/accounts", token)
-	if r.status != http.StatusOK {
-		t.Fatalf("GET /v1/accounts: status %d, body %q; want 200", r.status, r.body)
-	}
-	var accounts viewsv1.ListAccountsResponse
-	if err := protojson.Unmarshal(r.body, &accounts); err != nil {
-		t.Fatalf("decoding the accounts: %v", err)
-	}
-	// TestDataPath runs alongside and may already have created its own accounts
-	// (named "E2E …", so their IDs begin e2e-): those are left out, every other account
-	// must be the demo's, and every demo account must be listed.
-	got := make([]string, 0, len(accounts.GetAccounts()))
-	for _, a := range accounts.GetAccounts() {
-		if !strings.HasPrefix(a.GetId(), suiteAccountPrefix) {
-			got = append(got, a.GetId())
-		}
-	}
 	want := demoAccountIDs()
-	if diff := cmp.Diff(want, got); diff != "" {
-		t.Fatalf("GET /v1/accounts: account IDs besides the suite's own (-want +got):\n%s", diff)
-	}
+	waitDemoAccounts(t, k, token, want)
 
 	err := waitFor(t.Context(), valuedTimeout, func(ctx context.Context) (string, bool, error) {
 		r, err := call(ctx, k, clientPod, "/v1/valuation-status", token)
@@ -218,6 +199,39 @@ func TestReadAPIWithScriptToken(t *testing.T) {
 	})
 	if err != nil {
 		t.Fatalf("waiting for every demo account to be valued through today: %v", err)
+	}
+}
+
+// waitDemoAccounts waits until the read API lists want and no other account but the suite's own: TestDataPath runs
+// alongside and may already have created its accounts (named "E2E …", so their IDs begin e2e-). The loader writes the
+// demo's accounts into the database alone, and the core places them in SpiceDB on a later pass (every 15 seconds,
+// cmd/core's followDemo), until which a token's household grant doesn't reach them. So a completed demo-seed Job
+// doesn't mean the accounts are listed yet.
+func waitDemoAccounts(t *testing.T, k *kube, token string, want []string) {
+	t.Helper()
+	var got []string
+	err := waitFor(t.Context(), spicedbTimeout, func(ctx context.Context) (string, bool, error) {
+		r, err := call(ctx, k, clientPod, "/v1/accounts", token)
+		if err != nil {
+			return "", false, err
+		}
+		if r.status != http.StatusOK {
+			return fmt.Sprintf("status %d, body %q", r.status, r.body), false, nil
+		}
+		var accounts viewsv1.ListAccountsResponse
+		if err := protojson.Unmarshal(r.body, &accounts); err != nil {
+			return "", false, fmt.Errorf("decoding the accounts: %w", err)
+		}
+		got = make([]string, 0, len(accounts.GetAccounts()))
+		for _, a := range accounts.GetAccounts() {
+			if !strings.HasPrefix(a.GetId(), suiteAccountPrefix) {
+				got = append(got, a.GetId())
+			}
+		}
+		return fmt.Sprintf("%d accounts besides the suite's own", len(got)), slices.Equal(got, want), nil
+	})
+	if err != nil {
+		t.Fatalf("GET /v1/accounts: %v\naccount IDs besides the suite's own (-want +got):\n%s", err, cmp.Diff(want, got))
 	}
 }
 

@@ -68,9 +68,11 @@ type fiefOutbox struct {
 	// audit makes the events' audit entries, as the core's outbox does.
 	audit *tradingAudit
 	// before is called with each event's kind before it is enqueued, if set.
-	before func(kind string)
+	before func(kind fiefsapp.EventKind)
 	// fails is the kind of event it refuses, if any.
-	fails string
+	fails fiefsapp.EventKind
+	// saw is given the events once their entries are made, in their transaction, if set.
+	saw func(context.Context, []fiefsapp.Event)
 }
 
 func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error {
@@ -88,6 +90,9 @@ func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 	}
 	if err := o.audit.Enqueue(ctx, events); err != nil {
 		return err
+	}
+	if o.saw != nil {
+		o.saw(ctx, events)
 	}
 	for i := range events {
 		if _, err := o.insert.InsertTx(ctx, tx.Tx, fiefEventArgs{Event: events[i]}, nil); err != nil {
@@ -951,9 +956,10 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 		return err //nolint:wrapcheck // the test reads the ledger's own error
 	}
 	for name, tt := range map[string]struct {
-		source, event string
-		do            func() error
-		want          error
+		source string
+		event  fiefsapp.EventKind
+		do     func() error
+		want   error
 	}{
 		"the rules can't be read":       {source: "policy", do: submit, want: executionapp.ErrUnavailable},
 		"the symbols can't be read":     {source: "symbols", do: submit, want: executionapp.ErrUnavailable},

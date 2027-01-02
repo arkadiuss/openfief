@@ -2002,6 +2002,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3e89b3cd01a4
   - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-deletecredentialsjobs
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T22:48:24.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-255f56033ffa
+  - type: executable_for
     from: SYM-m1-fiefs-app-lots-test-testconsumelotsofonedaygobytheirfills
     to: TEST-fiefs-lots
     created_at: 2027-01-01T16:51:17.834Z

@@ -285,7 +285,7 @@ func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
 	theses := thesispg.New(db)
-	told := &wakeEvents{fiefs: store, intents: intents, log: d.log}
+	told := &orchestrationapp.Telling{Fiefs: store, Log: d.log}
 	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: theses, next: told}, d.changes.insert)
 	worth := fiefsapp.NewWorth(store, over.closes, d.loc)
 	signed := d.approvals.fiefs
@@ -297,7 +297,7 @@ func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
 	if err != nil {
 		return nil, err
 	}
-	told.wakes = wakes
+	told.Wakes = wakes
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: over.market, fiefFees: &fiefFees{fiefs: store, connections: connections, rules: rules},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),

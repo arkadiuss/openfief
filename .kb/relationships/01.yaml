@@ -2058,6 +2058,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ee19a4fd90ed
   - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-cijobs
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:25:05.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fd48ce96536
+  - type: executable_for
     from: SYM-m1-cmd-core-wakes-review-test-endunstarted
     to: TEST-core-agent-review-store
     created_at: 2027-01-01T17:13:13.993Z

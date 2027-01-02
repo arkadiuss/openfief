@@ -25,9 +25,9 @@ func namesOfFief() *fiefsapp.Names {
 }
 
 // eventOf returns an event of kind with what the use cases put in one of its subject.
-func eventOf(kind string) *fiefsapp.Event {
+func eventOf(kind fiefsapp.EventKind) *fiefsapp.Event {
 	e := &fiefsapp.Event{Kind: kind, At: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC), Fief: "fief-1"}
-	switch subject, _, _ := strings.Cut(kind, "."); subject {
+	switch subject, _, _ := strings.Cut(string(kind), "."); subject {
 	case "intent":
 		e.Intent, e.Policy, e.Approval = "buy-1", "rules-1", "00000000000000a2"
 	case "order", "placement":
@@ -71,7 +71,7 @@ func TestEveryTradingEventHasItsEntry(t *testing.T) {
 			t.Errorf("the entry of an approval voided for %s: %v", why, err)
 		}
 	}
-	for _, kind := range []string{"", "fief", "fief.unheard_of", "order.unheard_of", "intent.", "kill.unheard_of", "fill.unheard_of", "breach.unheard_of"} {
+	for _, kind := range []fiefsapp.EventKind{"", "fief", "fief.unheard_of", "order.unheard_of", "intent.", "kill.unheard_of", "fill.unheard_of", "breach.unheard_of"} {
 		if e, err := tradingEntry(eventOf(kind), namesOfFief()); err == nil {
 			t.Errorf("the entry of the unknown kind %q: %v, want an error", kind, e)
 		}

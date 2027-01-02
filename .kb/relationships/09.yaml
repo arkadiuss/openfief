@@ -1945,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dc9dc86dcf8
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-test-toldto-receive
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:15:14.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8af0da6398a
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-test-toldto-receive
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:15:14.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-867f342e0c67

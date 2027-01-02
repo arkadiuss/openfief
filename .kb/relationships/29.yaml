@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-121ca099d707
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-eventkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:46.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7eed83a9064
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-eventkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:46.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f8aad0bee38

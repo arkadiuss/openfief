@@ -1,6 +1,6 @@
-# Seeds the database of an installed 2026.11.0-alpha.1 with the synthetic demo dataset for the upgrade run
-# (upgrade_test.go): alpha.1's own demo-seed image, which the run swaps in at the digest scripts/release-fetch.sh
-# verified as images.yml signed it, loads the dataset the way alpha.1's code stores it. It is alpha.1's own
+# Seeds the database of an installed published release with the synthetic demo dataset for the upgrade run
+# (upgrade_test.go): that release's own demo-seed image, which the run swaps in at the digest scripts/release-fetch.sh
+# verified as images.yml signed it, loads the dataset the way its code stores it. It is 2026.11.0-alpha.1's own
 # deploy/demo-data (job and NetworkPolicy) less the demo marker's reset flag, with --offline so the loader uses its
 # committed NBP rates and needs no egress. Nothing here is a real portfolio (GR-12).
 apiVersion: networking.k8s.io/v1
@@ -50,7 +50,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: demo-seed
-          # The run replaces this with alpha.1's demo-seed image by digest.
+          # The run replaces this with the published release's demo-seed image by digest.
           image: ghcr.io/arkadiuss/openfief/demo-seed
           args: ["--offline"]
           env:

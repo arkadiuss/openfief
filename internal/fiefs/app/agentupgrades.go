@@ -9,10 +9,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// EventAgentUpgraded is the kind of the event that a fief's agent runs another image than it
-// did, under the same install.
-const EventAgentUpgraded = "fief.agent_upgraded"
-
 // AgentImage is an image that a fief's agent was seen to run.
 type AgentImage struct {
 	Image string
@@ -122,5 +118,5 @@ func (s *Fiefs) enterUpgrade(ctx context.Context, a *Access, now *AgentInstall) 
 	if !upgraded {
 		return false, nil
 	}
-	return true, s.publish(ctx, &Event{Kind: EventAgentUpgraded, Fief: a.ID, Thesis: r.Thesis, At: at})
+	return true, s.publish(ctx, &Event{Kind: KindFiefAgentUpgraded, Fief: a.ID, Thesis: r.Thesis, At: at})
 }

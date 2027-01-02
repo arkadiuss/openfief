@@ -56,6 +56,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      actions: read # read CI's runs of the commit
     outputs:
       publish: ${{ !inputs.dry_run }}
     steps:
@@ -75,6 +76,15 @@ jobs:
           persist-credentials: false
       # Full tooling: release:assets builds the docs site, which needs kibi, Node packages and Hugo.
       - uses: ./.github/actions/setup
+      # A release starts only from a commit whose CI run on main finished green. The gate fails closed and has no
+      # input that skips it; a dry run publishes nothing, so it may run from any commit.
+      - name: task release:ci:check
+        if: ${{ !inputs.dry_run }}
+        run: task release:ci:check REPO="$REPO" COMMIT="$COMMIT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
       - name: task release:check
         run: task release:check CHANNEL="$CHANNEL" VERSION="$VERSION"
         env:

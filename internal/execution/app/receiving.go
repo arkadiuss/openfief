@@ -150,7 +150,7 @@ func (g *Gateway) bookDirect(ctx context.Context, account ledger.AccountID, e *B
 	if !booked {
 		return false, nil
 	}
-	return true, g.publish(ctx, &fiefsapp.Event{Kind: "direct_trade.booked", Account: account, Fill: e.Fill.ID, By: fiefsapp.PartyBroker, At: at})
+	return true, g.publish(ctx, &fiefsapp.Event{Kind: fiefsapp.KindDirectTradeBooked, Account: account, Fill: e.Fill.ID, By: fiefsapp.PartyBroker, At: at})
 }
 
 // keepUnreadable stores an event that can't be booked, and announces it once.
@@ -163,7 +163,7 @@ func (g *Gateway) keepUnreadable(ctx context.Context, account ledger.AccountID, 
 	if !first {
 		return nil
 	}
-	out := &fiefsapp.Event{Kind: "broker_event.unreadable", Account: account, By: fiefsapp.PartyBroker, At: at}
+	out := &fiefsapp.Event{Kind: fiefsapp.KindBrokerEventUnreadable, Account: account, By: fiefsapp.PartyBroker, At: at}
 	p, err := g.store.PlacementOf(ctx, execution.ClientRef(u.Ref))
 	if err != nil && !errors.Is(err, ErrNoPlacement) {
 		return fmt.Errorf("reading the placement: %w", err)
@@ -382,7 +382,7 @@ func (g *Gateway) finish(ctx context.Context, r *Received, outcome EventOutcome)
 		if err != nil || !first || outcome != OutcomeRefused {
 			return err //nolint:wrapcheck // wrapped below
 		}
-		e := &fiefsapp.Event{Kind: "broker_event.refused", Intent: string(r.Intent), Account: r.Account, By: fiefsapp.PartyBroker, At: at}
+		e := &fiefsapp.Event{Kind: fiefsapp.KindBrokerEventRefused, Intent: string(r.Intent), Account: r.Account, By: fiefsapp.PartyBroker, At: at}
 		if r.Intent != "" {
 			if e.Fief, err = g.intents.Fief(ctx, r.Intent); err != nil {
 				return fmt.Errorf("finding the intent: %w", err)

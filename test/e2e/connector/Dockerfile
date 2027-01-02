@@ -9,7 +9,9 @@ COPY go.mod go.sum go.work go.work.sum ./
 RUN GOWORK=off go mod download
 COPY sdk/go/ sdk/go/
 COPY test/e2e/connector/ test/e2e/connector/
-RUN CGO_ENABLED=0 go build -tags e2e -trimpath -ldflags='-s -w' -o /out/plugin ./test/e2e/connector
+# Go's build cache is a BuildKit cache mount: one Dockerfile reuses what another already compiled.
+RUN --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 go build -tags e2e -trimpath -ldflags='-s -w' -o /out/plugin ./test/e2e/connector
 
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 ARG MANIFEST

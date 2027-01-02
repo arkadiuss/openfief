@@ -75,6 +75,7 @@ func (l *BudgetLedger) approveWith(ctx context.Context, id execution.IntentID, b
 			s.same = true
 			return nil
 		}
+		s.answers = true
 		if ended, bad := l.endUnfit(ctx, s, p); bad != nil || ended {
 			return s.unfitOn(by, &out.Result, bad)
 		}
@@ -279,7 +280,7 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSes
 		return Outcome{}, fmt.Errorf("denying an intent: %w", err)
 	}
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
-		s.session = ownerSession
+		s.session, s.answers = ownerSession, true
 		return s.release(p, (*execution.Intent).Deny)
 	})
 }

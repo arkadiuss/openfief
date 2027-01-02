@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d275-6-clearing-is-an-approval-and-reactivates-nothing",
+  "sourceFile": "internal/execution/app/kills.go",
+  "symbol": "BudgetLedger.ClearKill",
+  "verdict": "keeps",
+  "note": "Only the event's kind is now the constant KindKillCleared with the same text. Clearing still takes the approval and reactivates no fief.",
+  "statementHash": "sha256:eaaa3b2955d7ed890ee9b690451f9a80f4927064478b18e3c0fb5ad286f010b3",
+  "codeHash": "sha256:608c2e3021d8fb70d593be2f44ff5bea0afdf749b0806e3c4a847032839c1c72",
+  "startLine": 172,
+  "endLine": 194,
+  "recordedAt": "2027-01-01T23:43:57.807Z"
+}

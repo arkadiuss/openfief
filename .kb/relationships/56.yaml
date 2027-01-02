@@ -1819,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-621a64ed294f
+  - type: verified_by
+    from: SCEN-fiefs-event-kinds
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:25.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a511652e727d

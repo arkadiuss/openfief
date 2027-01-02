@@ -3,50 +3,121 @@ package app
 import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
 // EventKinds returns every kind of event the use cases of the budget ledger and the gateway
 // publish, for whoever has to handle each.
-func EventKinds() []string {
-	var out []string
-	add := func(prefix string, words ...string) {
-		for _, w := range words {
-			out = append(out, prefix+"."+w)
-		}
-	}
+func EventKinds() []fiefsapp.EventKind {
+	var out []fiefsapp.EventKind
 	for _, s := range execution.States() {
 		// One that no rule has decided on yet is never stored.
 		if s != execution.StateSubmitted {
-			add("intent", string(s))
+			out = append(out, intentKind(s))
 		}
 	}
 	for _, s := range execution.OrderStates() {
-		add("order", string(s))
+		out = append(out, orderKind(s))
 	}
-	add("order", "sending", "cancel_requested", "corrected", "settled_at_booked", "settled_by_owner", "ended_by_list")
-	add("placement", "unknown")
 	for _, w := range Whys() {
-		add("fill", string(w))
+		out = append(out, unbookedKind(w))
 	}
-	add("fill", "booked")
 	for _, b := range fiefs.Breaches() {
-		add("breach", string(b))
+		out = append(out, breachKind(b))
 	}
 	for _, k := range execution.DifferenceKinds() {
-		add("reconciliation", string(k))
+		out = append(out, differenceKind(k))
 	}
-	add("broker_event", "unreadable", "refused")
-	add("kept_fill", "not_the_fiefs", "booked_outside")
-	add("direct_trade", "booked")
-	out = append(out, eventHeld, eventMissing, eventImportChanged, eventNotTheOrder, eventTheOrder, eventLate, eventDayCorrected)
-	add("kill", "recorded", "stands", "cleared")
-	add("fief", "hand_over")
-	return out
+	return append(out,
+		fiefsapp.KindOrderSending, fiefsapp.KindOrderCancelRequested, fiefsapp.KindOrderCorrected,
+		fiefsapp.KindOrderSettledAtBooked, fiefsapp.KindOrderSettledByOwner, fiefsapp.KindOrderEndedByList,
+		fiefsapp.KindPlacementUnknown, fiefsapp.KindFillBooked,
+		fiefsapp.KindBrokerEventUnreadable, fiefsapp.KindBrokerEventRefused,
+		fiefsapp.KindKeptFillNotTheFiefs, fiefsapp.KindKeptFillBookedOutside, fiefsapp.KindDirectTradeBooked,
+		eventHeld, eventMissing, eventImportChanged, eventNotTheOrder, eventTheOrder, eventLate, eventDayCorrected,
+		fiefsapp.KindKillRecorded, fiefsapp.KindKillStands, fiefsapp.KindKillCleared,
+		fiefsapp.KindFiefHandOver,
+	)
+}
+
+// intentKind returns the kind of the event that tells of an intent in the state s, empty for a
+// state no intent is stored in. An event of an empty kind has no audit entry, so the change
+// that published it fails.
+func intentKind(s execution.State) fiefsapp.EventKind {
+	return map[execution.State]fiefsapp.EventKind{
+		execution.StateRejected:         fiefsapp.KindIntentRejected,
+		execution.StateReserved:         fiefsapp.KindIntentReserved,
+		execution.StateAwaitingApproval: fiefsapp.KindIntentAwaitingApproval,
+		execution.StateReleased:         fiefsapp.KindIntentReleased,
+		execution.StateRouted:           fiefsapp.KindIntentRouted,
+	}[s]
+}
+
+// orderKind is intentKind for an order.
+func orderKind(s execution.OrderState) fiefsapp.EventKind {
+	return map[execution.OrderState]fiefsapp.EventKind{
+		execution.OrderWorking:         fiefsapp.KindOrderWorking,
+		execution.OrderPartiallyFilled: fiefsapp.KindOrderPartiallyFilled,
+		execution.OrderFilled:          fiefsapp.KindOrderFilled,
+		execution.OrderCancelled:       fiefsapp.KindOrderCancelled,
+		execution.OrderCommitted:       fiefsapp.KindOrderCommitted,
+		execution.OrderReconciled:      fiefsapp.KindOrderReconciled,
+	}[s]
+}
+
+// unbookedKind is intentKind for a fill no fief took.
+func unbookedKind(w Why) fiefsapp.EventKind {
+	return map[Why]fiefsapp.EventKind{
+		WhyOutsideFief:   fiefsapp.KindFillOutsideFief,
+		WhyUnexplained:   fiefsapp.KindFillUnexplained,
+		WhyUnreadable:    fiefsapp.KindFillUnreadable,
+		WhyOtherAccount:  fiefsapp.KindFillOtherAccount,
+		WhyUnknownIntent: fiefsapp.KindFillUnknownIntent,
+		WhyInvalidOrder:  fiefsapp.KindFillInvalidOrder,
+		WhyFee:           fiefsapp.KindFillFeeNotBookable,
+		WhyNoTime:        fiefsapp.KindFillNoTime,
+		WhyTaken:         fiefsapp.KindFillExecutionIDTaken,
+		WhyOtherFigures:  fiefsapp.KindFillOtherFigures,
+	}[w]
+}
+
+// breachKind is intentKind for a breach.
+func breachKind(b fiefs.Breach) fiefsapp.EventKind {
+	return map[fiefs.Breach]fiefsapp.EventKind{
+		fiefs.BreachPastLimit:          fiefsapp.KindBreachPastLimit,
+		fiefs.BreachPastOrder:          fiefsapp.KindBreachPastOrder,
+		fiefs.BreachPastReservation:    fiefsapp.KindBreachPastReservation,
+		fiefs.BreachFeePastReservation: fiefsapp.KindBreachFeePastReservation,
+		fiefs.BreachPastLease:          fiefsapp.KindBreachPastLease,
+		fiefs.BreachPastHoldings:       fiefsapp.KindBreachPastHoldings,
+		fiefs.BreachPastFeeSchedule:    fiefsapp.KindBreachPastFeeSchedule,
+		fiefs.BreachFeeNotChecked:      fiefsapp.KindBreachFeeNotChecked,
+		fiefs.BreachPastFeeRule:        fiefsapp.KindBreachPastFeeRule,
+	}[b]
+}
+
+// differenceKind is intentKind for a difference from what the broker says.
+func differenceKind(k execution.DifferenceKind) fiefsapp.EventKind {
+	return map[execution.DifferenceKind]fiefsapp.EventKind{
+		execution.DiffUnreportedFill: fiefsapp.KindReconciliationUnreportedFill,
+		execution.DiffMissingFill:    fiefsapp.KindReconciliationMissingFill,
+		execution.DiffUnreportedEnd:  fiefsapp.KindReconciliationUnreportedEnd,
+		execution.DiffOverbooked:     fiefsapp.KindReconciliationOverbooked,
+		execution.DiffUnknownOrder:   fiefsapp.KindReconciliationUnknownOrder,
+		execution.DiffStillOpen:      fiefsapp.KindReconciliationStillOpen,
+		execution.DiffOtherTerms:     fiefsapp.KindReconciliationOtherTerms,
+		execution.DiffDuplicateOrder: fiefsapp.KindReconciliationDuplicateOrder,
+		execution.DiffMissingUnits:   fiefsapp.KindReconciliationMissingUnits,
+		execution.DiffMissingCash:    fiefsapp.KindReconciliationMissingCash,
+		execution.DiffOtherUnits:     fiefsapp.KindReconciliationOtherUnits,
+		execution.DiffOtherCash:      fiefsapp.KindReconciliationOtherCash,
+		execution.DiffDirectOrder:    fiefsapp.KindReconciliationDirectOrder,
+	}[k]
 }
 
 // OnlyTells says whether an event of the kind changes nothing and only tells somebody: that a
 // kill stands, which "kill.recorded" stored, or what the owner has to look at of an order they
 // place by hand.
-func OnlyTells(kind string) bool {
-	return kind == "kill.stands" || kind == eventHeld || kind == eventMissing || kind == eventImportChanged
+func OnlyTells(kind fiefsapp.EventKind) bool {
+	return kind == fiefsapp.KindKillStands || kind == eventHeld || kind == eventMissing || kind == eventImportChanged
 }

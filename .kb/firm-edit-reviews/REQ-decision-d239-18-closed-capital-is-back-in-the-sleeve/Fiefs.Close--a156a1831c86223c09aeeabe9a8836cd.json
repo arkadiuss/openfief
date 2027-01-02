@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-18-closed-capital-is-back-in-the-sleeve",
+  "sourceFile": "internal/fiefs/app/fiefs.go",
+  "symbol": "Fiefs.Close",
+  "verdict": "keeps",
+  "note": "Only the event's kind is now the constant KindFiefClose with the same text. What closing a fief does and what it asks first is untouched.",
+  "statementHash": "sha256:1234aef1e60e5b0a7d5cf83a6129711f164b6c929297167a24c4c439fffc4121",
+  "codeHash": "sha256:50bd7361490011d9a40e41f637aa60d547cd4e16fec680dce2b06632952342e3",
+  "startLine": 324,
+  "endLine": 339,
+  "recordedAt": "2027-01-01T23:43:55.389Z"
+}

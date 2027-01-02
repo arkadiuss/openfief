@@ -125,7 +125,7 @@ func TestKillSweepsOnceMore(t *testing.T) {
 	}()
 	<-arrived
 	f.gatewayStore.fail("Working")
-	f.outbox.before = func(kind string) {
+	f.outbox.before = func(kind fiefsapp.EventKind) {
 		if kind != "kill.stands" {
 			return
 		}

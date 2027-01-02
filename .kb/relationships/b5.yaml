@@ -2050,6 +2050,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e544b122e305
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-decode
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:17.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02707660264d
   - type: implements
     from: SYM-m1-tools-archtest-root-corepackages
     to: REQ-tooling-archtest-root-ports

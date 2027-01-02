@@ -1574,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2afd72f4250
+  - type: specified_by
+    from: REQ-tooling-release-ci-gate
+    to: SCEN-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:25.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c320a54b40a4
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest
     to: REQ-orchestration-review-written

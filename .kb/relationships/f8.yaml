@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a7f07c0331e
+  - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-surplus
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:24:20.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6ec20efd634
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-surplus
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:24:20.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15a699cd5550
+  - type: executable_for
+    from: SYM-m1-test-e2e-snapshot-test-datedcolumn
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T23:25:39.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb9c4c33fb9b

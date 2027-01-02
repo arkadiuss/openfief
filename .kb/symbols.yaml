@@ -241925,17 +241925,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data
-  - id: SYM-e2e-upgrade-snapshot-surplus
-    title: surplus
-    status: active
-    sourceFile: test/e2e/snapshot_test.go
-    origin:
-      kind: agent
-      ref: the design session's exit criterion (a) of 2026.11.0-alpha.2, relayed by the coordinator, 2026-11-21
-      recorded_at: 2026-11-21T12:00:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-e2e-upgrade-keeps-stored-data
   - id: SYM-e2e-upgrade-snapshot-snapshot-compare
     title: snapshot.compare
     status: active
@@ -352437,11 +352426,11 @@ symbols:
   - id: SYM-gateway-fiefs-app-ports-eventkinds
     title: EventKinds
     status: active
-    sourceFile: internal/fiefs/app/ports.go
+    sourceFile: internal/fiefs/app/eventkinds.go
     origin:
       kind: agent
-      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
-      recorded_at: 2026-12-24T20:18:05.579Z
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -356832,150 +356821,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-activation
-  - id: SYM-m1-cmd-core-wakeevents-eventtaker
-    title: eventTaker
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-toldfiefs
-    title: toldFiefs
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-toldintents
-    title: toldIntents
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents
-    title: wakeEvents
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-enqueue
-    title: wakeEvents.Enqueue
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-of
-    title: wakeEvents.of
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-tell
-    title: tell
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-killed
-    title: wakeEvents.killed
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-decided
-    title: wakeEvents.decided
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-answered
-    title: answered
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
   - id: SYM-m1-cmd-core-wakeevents-test-wakesfixture-tells
     title: wakesFixture.tells
     status: active
@@ -423502,6 +423347,623 @@ symbols:
         target: TEST-ingest-lot-lines
       - type: implements
         target: REQ-ingest-bond-lot-list
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-gorun
+    title: goRun
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-gorun-selects
+    title: goRun.selects
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-runs
+    title: runs
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-read
+    title: read
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-decode
+    title: decode
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-shards
+    title: shards
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-flagpattern
+    title: flagPattern
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-suitetests
+    title: suiteTests
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeverytestrunsinashard
+    title: TestEveryTestRunsInAShard
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-workflowjob
+    title: workflowJob
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-workflowjob-ran
+    title: workflowJob.ran
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testcirunseveryshardonbothclusters
+    title: TestCIRunsEveryShardOnBothClusters
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-shardof
+    title: shardOf
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeveryshardhasitsproofintegration
+    title: TestEveryShardHasItsProofIntegration
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-record
+    title: record
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-records
+    title: records
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeveryreceiptcomesfromashardthatranthetest
+    title: TestEveryReceiptComesFromAShardThatRanTheTest
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:09:11.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-cijobs
+    title: ciJobs
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:24:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-shardcheck-shardcheck-test-testdocsbuildwaitsforeveryshard
+    title: TestDocsBuildWaitsForEveryShard
+    status: active
+    sourceFile: test/e2e/shardcheck/shardcheck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, the e2e job
+      recorded_at: 2027-01-01T22:24:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-e2e-shards
+  - id: SYM-m1-test-e2e-upgrade-test-fromfirstrelease
+    title: fromFirstRelease
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-spicedbcredentials
+    title: spicedbCredentials
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-checkseededbyrelease
+    title: checkSeededByRelease
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-checkgrantskept
+    title: checkGrantsKept
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-grantrows
+    title: grantRows
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-grantauditentries
+    title: grantAuditEntries
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-deletecredentialsjobs
+    title: deleteCredentialsJobs
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/upgrade_test.go, the upgrade from the newest release
+      recorded_at: 2027-01-01T22:46:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-core-test-waitdemoaccounts
+    title: waitDemoAccounts
+    status: active
+    sourceFile: test/e2e/core_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/core_test.go, CI run 51695528701
+      recorded_at: 2027-01-01T23:05:51.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-demo-stack
+  - id: SYM-release-ci-gate-stop
+    title: stop
+    status: active
+    sourceFile: scripts/release-ci-gate.sh
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, Releases
+      recorded_at: 2027-01-01T23:11:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-release-ci-gate
+      - type: implements
+        target: REQ-tooling-release-ci-gate
+  - id: SYM-release-ci-gate-test-check
+    title: check
+    status: active
+    sourceFile: scripts/tests/release-ci-gate.test.sh
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, Releases
+      recorded_at: 2027-01-01T23:11:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-release-ci-gate
+  - id: SYM-release-ci-gate-test-run
+    title: run
+    status: active
+    sourceFile: scripts/tests/release-ci-gate.test.sh
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, Releases
+      recorded_at: 2027-01-01T23:11:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-release-ci-gate
+  - id: SYM-release-ci-gate-test-answer
+    title: answer
+    status: active
+    sourceFile: scripts/tests/release-ci-gate.test.sh
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, Releases
+      recorded_at: 2027-01-01T23:11:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-release-ci-gate
+  - id: SYM-release-ci-gate-test-gate
+    title: gate
+    status: active
+    sourceFile: scripts/tests/release-ci-gate.test.sh
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, Releases
+      recorded_at: 2027-01-01T23:11:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-release-ci-gate
+  - id: SYM-release-ci-gate-test-yes-if
+    title: yes_if
+    status: active
+    sourceFile: scripts/tests/release-ci-gate.test.sh
+    origin:
+      kind: agent
+      ref: docs/dev/pipeline.md, Releases
+      recorded_at: 2027-01-01T23:11:18.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-release-ci-gate
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-rows
+    title: Rows
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-days
+    title: Days
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-dated
+    title: Dated
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-newest
+    title: Newest
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-upto
+    title: upTo
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-surplus
+    title: surplus
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-rows-count
+    title: Rows.Count
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-table
+    title: Table
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-table-compare
+    title: Table.Compare
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-snapshotcheck
+      - type: implements
+        target: REQ-tooling-upgrade-new-day
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-test-testcompareallowsonlylaterdays
+    title: TestCompareAllowsOnlyLaterDays
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-snapshotcheck
+  - id: SYM-m1-test-e2e-snapshotcheck-compare-test-testnewest
+    title: TestNewest
+    status: active
+    sourceFile: test/e2e/snapshotcheck/compare_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-snapshotcheck
+  - id: SYM-m1-test-e2e-snapshot-test-datedtables
+    title: datedTables
+    status: active
+    sourceFile: test/e2e/snapshot_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-snapshot-test-datedcolumn
+    title: datedColumn
+    status: active
+    sourceFile: test/e2e/snapshot_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-snapshot-test-snapshot-newest
+    title: snapshot.newest
+    status: active
+    sourceFile: test/e2e/snapshot_test.go
+    origin:
+      kind: agent
+      ref: test/e2e/snapshot_test.go, CI run 53210320954
+      recorded_at: 2027-01-01T23:23:06.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-waitdatabaseimage
+    title: waitDatabaseImage
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: deploy/database/openfief-db.yaml
+      recorded_at: 2027-01-01T23:38:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-accountstable
+    title: accountsTable
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the CI run 53219727559 of the split end-to-end suite, 2027-01-02
+      recorded_at: 2027-01-02T00:29:01.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
   - id: SYM-m1-fiefs-app-lots-test-testconsumelotsofonedaygobytheirfills
     title: TestConsumeLotsOfOneDayGoByTheirFills
     status: active
@@ -428681,3 +429143,584 @@ symbols:
         target: TEST-plugins-settings
       - type: implements
         target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind
+    title: EventKind
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventsubject
+    title: EventSubject
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventsubjects
+    title: eventSubjects
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-kinds
+    title: Kinds
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-subject
+    title: EventKind.Subject
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-word
+    title: EventKind.Word
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-offief
+    title: EventKind.OfFief
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-eventkind-ofintentororder
+    title: EventKind.OfIntentOrOrder
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-kindoffiefevent
+    title: KindOfFiefEvent
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-kindtexts
+    title: kindTexts
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-declaredkinds
+    title: declaredKinds
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-testeventkinds
+    title: TestEventKinds
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-testunknowneventkind
+    title: TestUnknownEventKind
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-fiefs-app-eventkinds-test-testeveryfiefeventhasitskind
+    title: TestEveryFiefEventHasItsKind
+    status: active
+    sourceFile: internal/fiefs/app/eventkinds_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-intentkind
+    title: intentKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-orderkind
+    title: orderKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-unbookedkind
+    title: unbookedKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-breachkind
+    title: breachKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-differencekind
+    title: differenceKind
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-internal-test-testkindstellwhattheyareof
+    title: TestKindsTellWhatTheyAreOf
+    status: active
+    sourceFile: internal/execution/app/events_internal_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-internal-test-testeverykindispublished
+    title: TestEveryKindIsPublished
+    status: active
+    sourceFile: internal/execution/app/events_internal_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-event-kinds
+      - type: implements
+        target: REQ-fiefs-event-kinds
+  - id: SYM-m1-execution-app-events-internal-test-testownersanswer
+    title: TestOwnersAnswer
+    status: active
+    sourceFile: internal/execution/app/events_internal_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-ownersanswer-test-ledgerfixture-saidanswers
+    title: ledgerFixture.saidAnswers
+    status: active
+    sourceFile: cmd/core/ownersanswer_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-ownersanswer-test-testwhatistheownersanswer
+    title: TestWhatIsTheOwnersAnswer
+    status: active
+    sourceFile: cmd/core/ownersanswer_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
+      recorded_at: 2027-01-01T22:58:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-orchestration-app-telling-eventtaker
+    title: EventTaker
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-toldfiefs
+    title: ToldFiefs
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling
+    title: Telling
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling-enqueue
+    title: Telling.Enqueue
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling-of
+    title: Telling.of
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-tell
+    title: tell
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling-killed
+    title: Telling.killed
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-toldto
+    title: toldTo
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-toldto-receive
+    title: toldTo.Receive
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-somefiefs
+    title: someFiefs
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-somefiefs-ruleset
+    title: someFiefs.RuleSet
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-somefiefs-inscope
+    title: someFiefs.InScope
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-testwhatanagentistoldof
+    title: TestWhatAnAgentIsToldOf
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-testwhatfailsthechange
+    title: TestWhatFailsTheChange
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-ownerdenial-test-testadeniedorderwakesitsagent
+    title: TestADeniedOrderWakesItsAgent
+    status: active
+    sourceFile: cmd/core/ownerdenial_test.go
+    origin:
+      kind: agent
+      ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+      recorded_at: 2027-01-02T02:12:39.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-wakes-test-wakeson
+    title: wakesOn
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+      recorded_at: 2027-01-02T02:12:39.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told

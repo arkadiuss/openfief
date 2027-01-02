@@ -2064,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54dba3b6858e
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-waitdatabaseimage
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T23:38:56.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-628dc3a70244

@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f50a2ff6f655
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-eventsubject
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:58.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-874c311f6782
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-eventsubject
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T22:59:58.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c7b8deb78bf

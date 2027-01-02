@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-294c46eb2450
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-test-somefiefs-ruleset
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:15:41.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9646032c1783
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-test-somefiefs-ruleset
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:15:41.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9118c887988

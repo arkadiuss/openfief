@@ -1889,6 +1889,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea94b430492d
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeverytestrunsinashard
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:11:06.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a44663c54807
+  - type: executable_for
+    from: SYM-release-ci-gate-test-gate
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:20.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee4e0eccd1bf
+  - type: executable_for
+    from: SYM-release-ci-gate-test-yes-if
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:31.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5b32b7183b6
   - type: implements
     from: SYM-m1-identity-app-refusedsignatures-withunaudited
     to: REQ-identity-refused-signature-audited
@@ -1917,3 +1938,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8be63a762065
+  - type: specified_by
+    from: REQ-execution-owners-answer
+    to: SCEN-execution-owners-answer
+    created_at: 2027-01-01T22:59:37.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c842bd94a86f
+  - type: implements
+    from: SYM-m1-cmd-core-ownerdenial-test-testadeniedorderwakesitsagent
+    to: REQ-execution-owners-answer
+    created_at: 2027-01-02T02:13:40.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86a552adb0c2
+  - type: covered_by
+    from: SYM-m1-cmd-core-ownerdenial-test-testadeniedorderwakesitsagent
+    to: TEST-execution-owners-answer
+    created_at: 2027-01-02T02:13:40.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff0a75e6d3cd

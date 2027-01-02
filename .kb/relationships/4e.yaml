@@ -1616,6 +1616,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51989981fb45
+  - type: verified_by
+    from: SCEN-tooling-e2e-shards
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:09:15.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e30facc213e
+  - type: specified_by
+    from: REQ-tooling-e2e-shards
+    to: SCEN-tooling-e2e-shards
+    created_at: 2027-01-01T22:09:18.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed05d7fcb68a
   - type: executable_for
     from: SYM-m1-cmd-core-agentreviews-test-testanagentwritesitsreview
     to: TEST-core-agent-review-written

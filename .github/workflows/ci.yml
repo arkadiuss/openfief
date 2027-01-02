@@ -72,7 +72,7 @@ jobs:
         run: task core:count >>"$GITHUB_STEP_SUMMARY"
 
   docs-build:
-    # Builds the docs site that the docs job publishes, once both end-to-end runs passed, so kibi's requirements
+    # Builds the docs site that the docs job publishes, once every end-to-end shard passed, so kibi's requirements
     # report on the site shows their receipts (docs/dev/kibi.md). Each e2e and e2e-ghostfolio job uploads the kibi.proof-run.v1
     # artifact `task e2e:prove` wrote; task kibi:ingest has kibi ingest them into this checkout of the same
     # commit, which kibi accepts only when the workspace snapshot matches the one the runs were made from.
@@ -256,34 +256,33 @@ jobs:
     # is the demo machine's k3s: the same K3S_VERSION (task e2e:k3s-image), flannel with k3s's built-in
     # kube-router NetworkPolicy controller, the bundled Traefik and servicelb, and secrets encryption, as
     # deploy/demo/cloud-init.yaml configures it. kind's default CNI, kindnet, enforces NetworkPolicy too.
-    # The suite (test/e2e) runs three times: first it installs the release bundle (task release:bundle) of this checkout's
-    # images, pinned by digest, with the CloudNativePG manifest and openfief-db cluster it ships, checks it, runs the
-    # owner's first run with the openfief CLI built from this checkout (plugin install ui, enroll and a passkey), and
-    # removes it; then the upgrade run downloads the published release 2026.11.0-alpha.1 and verifies it with cosign
-    # (scripts/release-fetch.sh), installs it as the install guide says, seeds it with the synthetic demo dataset,
-    # upgrades it in place to that same bundle as the guide's "Upgrade" section says and checks that nothing stored is
-    # lost, the grant cutover ran once, SpiceDB's credentials exist, the agentic switch is off and the UI serves; then
-    # it installs the demo's stack. Each logs pods, events,
+    # The suite (test/e2e) is split into three shards, each a job of its own per cluster with its own cluster,
+    # images and TestMain install (pipeline.md, "End-to-end tests"): bundle installs the release bundle (task
+    # release:bundle) of this checkout's images, pinned by digest, with the CloudNativePG manifest and openfief-db
+    # cluster it ships, checks it and runs the owner's first run with the openfief CLI built from this checkout;
+    # upgrade downloads the published release 2026.11.0-alpha.1, verifies it with cosign (scripts/release-fetch.sh),
+    # installs it as the install guide says, seeds it, upgrades it in place to that same bundle and checks that
+    # nothing stored is lost; demo installs the demo's stack and runs every other test. Each logs pods, events,
     # specs, policies, endpoints, plugins and logs on any failure: read the "diagnostics:" lines of the failing test.
+    # test/e2e/shardcheck fails when a test is in no shard or a shard isn't in this matrix.
     # task e2e:images also starts a registry container on the cluster's Docker network for the plugin images, which
     # the suite signs with a key made for the run, so the operator deploys them as it would an owner's (D-57), and
     # for the bundle's core, operator and egress-proxy images.
     # task e2e:gateway gives the cluster a Gateway API implementation for the exposure test: a pinned Envoy Gateway on
     # kind, and on k3d the bundled Traefik's Gateway API provider, which traefik-gateway.yaml turns on at creation.
-    name: e2e (${{ matrix.cluster }})
+    name: e2e ${{ matrix.shard }} (${{ matrix.cluster }})
     needs: plan
     if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    # The bundle run, with its database and first run, adds about ten minutes to the demo run's, and the upgrade run,
-    # which installs the published release, seeds it, upgrades it and restarts the core, about twelve more (an
-    # estimate: read the first runs' "--- PASS: TestUpgradeFromPublished" time and settle this number).
-    timeout-minutes: 60
+    # Setup takes 1 minute, the images about 5, kibi's install and sync 3, and a shard's own runs up to 8.
+    timeout-minutes: 45
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
         cluster: [k3d, kind]
+        shard: [bundle, demo, upgrade]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -327,23 +326,25 @@ jobs:
           CLUSTER: ${{ matrix.cluster }}
       # The upgrade run verifies the published release's signatures with cosign, as the install guide tells an owner to.
       - uses: ./.github/actions/install-cosign
-      # kibi prove runs task e2e and records a receipt on each end-to-end test (docs/dev/kibi.md); the run's
-      # kibi.proof-run.v1 artifact goes to the docs-build job, which ingests it for the published report. The
-      # run's token only reads the public release's assets (gh release download).
+      # kibi prove runs the shard's task and records a receipt on each of its end-to-end tests (docs/dev/kibi.md);
+      # the run's kibi.proof-run.v1 artifact goes to the docs-build job, which ingests it for the published report.
+      # The run's token only reads the public release's assets (gh release download).
       - name: task e2e:prove
-        run: task e2e:prove
+        run: task e2e:prove SHARD="$SHARD"
         env:
+          SHARD: ${{ matrix.shard }}
           GH_TOKEN: ${{ github.token }}
       - name: Upload the proof run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-proof-${{ matrix.cluster }}
-          path: .kb/proof/runs/e2e.json
+          name: e2e-proof-${{ matrix.shard }}-${{ matrix.cluster }}
+          # The demo shard's integration is e2e, each other shard's e2e-<shard> (.kb/proof/integrations.json).
+          path: .kb/proof/runs/${{ matrix.shard == 'demo' && 'e2e' || format('e2e-{0}', matrix.shard) }}.json
           if-no-files-found: error
           retention-days: 7
 
   e2e-ghostfolio:
-    # D-200 criterion 9 against a real Ghostfolio, in a shard of its own so the e2e jobs don't grow (pipeline.md,
+    # D-200 criterion 9 against a real Ghostfolio, in a shard of its own (pipeline.md,
     # "End-to-end tests"): the same demo stack and TestMain, then test/e2e/ghostfolio_test.go runs Ghostfolio 3.93.0,
     # pinned by digest, with its own CloudNativePG database and Redis in the namespace openfief-e2e-ghostfolio, signs a
     # user up and installs the Ghostfolio view against it. Only the images that run are built (task e2e:images

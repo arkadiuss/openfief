@@ -210,8 +210,8 @@ func TestKillIsRecordedFirstAndEachFiefAlone(t *testing.T) {
 	f.approved(t, "b-approved", "agent-1", "sleeve-1")
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
-	seen := map[string]string{}
-	f.outbox.before = func(kind string) {
+	seen := map[fiefsapp.EventKind]string{}
+	f.outbox.before = func(kind fiefsapp.EventKind) {
 		left, bad := f.authorityLeft(t.Context())
 		noErr(t, "looking from outside", bad)
 		seen[kind] = left
@@ -226,7 +226,7 @@ func TestKillIsRecordedFirstAndEachFiefAlone(t *testing.T) {
 		}
 	})
 	noErr(t, "killing", err)
-	want := map[string]string{"kill.recorded": "0 1 1 1 0", "kill.stands": "1 1 1 1 0", "intent.released": "1 1 1 1 1", "fief.suspend": "1 1 1 1 1", "fief.void_approval": "1 1 0 0 2"}
+	want := map[fiefsapp.EventKind]string{"kill.recorded": "0 1 1 1 0", "kill.stands": "1 1 1 1 0", "intent.released": "1 1 1 1 1", "fief.suspend": "1 1 1 1 1", "fief.void_approval": "1 1 0 0 2"}
 	if diff := cmp.Diff(want, seen); diff != "" {
 		t.Errorf("what the kill showed before each event (-want +got):\n%s", diff)
 	}
@@ -456,7 +456,7 @@ func TestVoidingThatIsUndoneSaysOnlyWhy(t *testing.T) {
 	f.exec(t, "UPDATE fiefs.fief SET shortfall = repeat('9', 500)::numeric WHERE fief_id = 'a-corrupt'")
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
-	f.outbox.before = func(string) { cancel() }
+	f.outbox.before = func(fiefsapp.EventKind) { cancel() }
 	voided, err := f.fiefs.VoidApprovals(ctx, []fiefs.ID{"a-corrupt", "b"})
 	if len(voided) > 0 || !errors.Is(err, context.Canceled) || errors.Is(err, fiefsapp.ErrCorrupt) {
 		t.Errorf("voiding left %v and %v, want nothing voided and context.Canceled alone", voided, err)

@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b870d7bb2ff
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-test-testwhatfailsthechange
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:16:21.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66b6edda9d59
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-test-testwhatfailsthechange
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:16:21.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fe1064461c5

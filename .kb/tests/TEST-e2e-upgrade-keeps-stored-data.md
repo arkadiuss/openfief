@@ -11,7 +11,7 @@ id: TEST-e2e-upgrade-keeps-stored-data
 type: test
 proof_contract:
   version: kibi.proof-contract.v1
-  integration: e2e
+  integration: e2e-upgrade
   required_proofs:
     - symbol_id: SYM-e2e-upgrade-test-test-upgrade-from-published
       target: default

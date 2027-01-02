@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-422b0cafccf1
+  - type: implements
+    from: SYM-m1-execution-app-events-intentkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:02:30.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48fcb8530df4
+  - type: covered_by
+    from: SYM-m1-execution-app-events-intentkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:02:30.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57d5f343fa87

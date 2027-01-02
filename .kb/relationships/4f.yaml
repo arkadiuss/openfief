@@ -1805,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-461fcd6a40c8
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-kindoffiefevent
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:19.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-348ed3d3ea76
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-kindoffiefevent
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:19.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7810ab83ee0
