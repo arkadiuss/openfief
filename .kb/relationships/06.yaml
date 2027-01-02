@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c68e4376782d
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionstrangers-strangers
+    to: REQ-core-fief-activation
+    created_at: 2027-01-02T10:08:07.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d76baf5f3d5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionstrangers-strangers
+    to: TEST-core-fief-activation
+    created_at: 2027-01-02T10:08:08.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c43d57cc7de

@@ -18,6 +18,9 @@ import (
 	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
 )
 
+// idleAfter and pluginsWithin are attention's times for a fief that doesn't start.
+const idleAfter, pluginsWithin = attentionapp.IdleAfter, attentionapp.PluginsWithin
+
 // activationFixture is the activation over a fixture's fiefs, with the installed plugins a
 // test sets.
 type activationFixture struct {
@@ -133,7 +136,7 @@ func TestTheOwnerLearnsThatAFiefDidNotStart(t *testing.T) {
 	now := func() time.Time { return f.at }
 	off := noticesOf(t, f.ledgerFixture, nil, noTroubles{}, now, attentiondomain.KindFiefNotStarted, attentiondomain.KindFiefAgentLost)
 	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, slices.DeleteFunc(
-		attentionapp.TradingChecks(&fiefAttention{fiefs: f.store, activation: f.a, now: now}), func(c attentionapp.Check) bool {
+		attentionapp.TradingChecks(fiefAttention{fiefs: f.store, activation: f.a, now: now}.records()), func(c attentionapp.Check) bool {
 			return c.Kind != attentiondomain.KindFiefNotStarted && c.Kind != attentiondomain.KindFiefAgentLost
 		})...)}
 	f.stops = errAgentsToggleOff
@@ -165,7 +168,7 @@ func TestARestartChangesNoItemOfAnApprovedFief(t *testing.T) {
 	f.approves(t, "fief-1")
 	f.at = f.at.Add(idleAfter)
 	f.agents.unsynced = true
-	core := &fiefAttention{fiefs: f.store, activation: f.a, now: func() time.Time { return f.at }, started: f.at}
+	core := fiefAttention{fiefs: f.store, activation: f.a, now: func() time.Time { return f.at }, started: f.at}.records()
 	lost, lostErr := core.LostAgents(t.Context())
 	idle, idleErr := core.IdleFiefs(t.Context())
 	if !errors.Is(lostErr, attentionapp.ErrUndecided) || !errors.Is(idleErr, attentionapp.ErrUndecided) {
@@ -184,7 +187,7 @@ func TestARestartChangesNoItemOfAnApprovedFief(t *testing.T) {
 func TestALostAgentStaysToldOfWithTradingOff(t *testing.T) {
 	t.Parallel()
 	f := newActivationFixture(t)
-	off := &fiefAttention{fiefs: f.store}
+	off := fiefAttention{fiefs: f.store}.records()
 	if got, err := off.LostAgents(t.Context()); err != nil || len(got) > 0 {
 		t.Errorf("without a fief: %v, %v; want none", got, err)
 	}

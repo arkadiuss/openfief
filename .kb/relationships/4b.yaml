@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f0b36298dce
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-suspendedfiefs
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:05:51.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b1f447f9db5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-suspendedfiefs
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:05:51.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb0ef1a1eaa3

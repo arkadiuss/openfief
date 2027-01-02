@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f11247da3db
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-fiefaccount
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:06:28.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f641cb284de
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-fiefaccount
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:06:29.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b9db9452643

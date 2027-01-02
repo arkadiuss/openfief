@@ -68,7 +68,7 @@ func TestARestartSaysNothingOfUnwokenAgents(t *testing.T) {
 	t.Parallel()
 	started := time.Date(2026, time.March, 2, 11, 0, 0, 0, time.UTC)
 	now := started
-	core := &fiefAttention{wakes: unknownAgents{}, now: func() time.Time { return now }, started: started}
+	core := fiefAttention{wakes: unknownAgents{}, now: func() time.Time { return now }, started: started}.records()
 	if _, err := core.UnwokenAgents(t.Context()); !errors.Is(err, attentionapp.ErrUndecided) {
 		t.Errorf("as it starts: %v, want ErrUndecided", err)
 	}

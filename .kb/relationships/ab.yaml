@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c9b52931243
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-directtrades
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:04:28.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65db40346702
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-directtrades
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:04:28.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea99a3d50168

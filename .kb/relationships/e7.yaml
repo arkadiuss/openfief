@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9cb5203df33
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-notstarted
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:10:55.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9347079bf869

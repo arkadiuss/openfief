@@ -2169,3 +2169,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5477a7fdfefb
+  - type: implements
+    from: SYM-m1-fiefs-app-needsowner-killperscope
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:03:29.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5590c4cf115
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-killperscope
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:03:29.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2478c900359
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-killperscope
+    to: TEST-fiefs-app-needs-owner
+    created_at: 2027-01-02T10:03:29.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e993fbce403a

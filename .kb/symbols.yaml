@@ -323158,48 +323158,6 @@ symbols:
         target: TEST-core-wake-attention
       - type: implements
         target: REQ-attention-agent-wakes
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unstoppedagents
-    title: fiefAttention.UnstoppedAgents
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decision D-260 in section 4 of docs/DESIGN.md, the design session's readings of it, and the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T22:32:14.144Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-attention
-      - type: implements
-        target: REQ-attention-agent-wakes
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-failingagents
-    title: fiefAttention.FailingAgents
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decision D-260 in section 4 of docs/DESIGN.md, the design session's readings of it, and the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T22:32:24.908Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-attention
-      - type: implements
-        target: REQ-attention-agent-wakes
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-eventssetaside
-    title: fiefAttention.EventsSetAside
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decision D-260 in section 4 of docs/DESIGN.md, the design session's readings of it, and the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T22:32:35.231Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-attention
-      - type: implements
-        target: REQ-attention-agent-wakes
   - id: SYM-tradeatt-internal-orchestration-app-needsowner-unstopped
     title: Unstopped
     status: active
@@ -324046,34 +324004,6 @@ symbols:
       kind: agent
       ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
       recorded_at: 2026-12-25T03:18:11.292Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention-stays
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unwokenagents
-    title: fiefAttention.UnwokenAgents
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
-      recorded_at: 2026-12-25T03:18:24.161Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-attention-unwoken
-      - type: implements
-        target: REQ-attention-agent-wakes
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unvaluedfiefs
-    title: fiefAttention.UnvaluedFiefs
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
-      recorded_at: 2026-12-25T03:18:36.415Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -327834,34 +327764,6 @@ symbols:
         target: TEST-core-fief-attention
       - type: implements
         target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-directtrades
-    title: fiefAttention.DirectTrades
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:31:36.525Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-outsidefieffills
-    title: fiefAttention.OutsideFiefFills
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:31:44.349Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
   - id: SYM-tradeatt-cmd-core-fiefattention-outsidetrades
     title: outsideTrades
     status: active
@@ -327870,132 +327772,6 @@ symbols:
       kind: agent
       ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
       recorded_at: 2026-12-24T19:31:53.061Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unbookedreports
-    title: fiefAttention.UnbookedReports
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:00.882Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-suspendedfiefs
-    title: fiefAttention.SuspendedFiefs
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:09.472Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unaccountedorders
-    title: fiefAttention.UnaccountedOrders
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:17.860Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-keptfills
-    title: fiefAttention.KeptFills
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:24.214Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-latecomparisons
-    title: fiefAttention.LateComparisons
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:30.366Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-brokerdifferences
-    title: fiefAttention.BrokerDifferences
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:36.267Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-standingkills
-    title: fiefAttention.StandingKills
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:42.382Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-accounts
-    title: fiefAttention.accounts
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:48.336Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-tradeatt-cmd-core-fiefattention-distinct
-    title: distinct
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
-      recorded_at: 2026-12-24T19:32:53.993Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -349484,34 +349260,6 @@ symbols:
         target: REQ-attention-agent-trading
       - type: implements
         target: REQ-attention-sweep
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-leftdifferences
-    title: fiefAttention.LeftDifferences
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-260, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief and the findings of the reviews of agent trading's attention items, 2026-12-25
-      recorded_at: 2026-12-25T09:18:07.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-differences
-    title: fiefAttention.differences
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-130, D-196, D-239, D-247, D-260, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief and the findings of the reviews of agent trading's attention items, 2026-12-25
-      recorded_at: 2026-12-25T09:18:07.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-agent-trading
   - id: SYM-m1-cmd-core-wakeattention-unwoken-test-testowneristoldofawakeadeploystopped
     title: TestOwnerIsToldOfAWakeADeployStopped
     status: active
@@ -355583,20 +355331,6 @@ symbols:
         target: TEST-core-fief-attention-stays
       - type: implements
         target: REQ-attention-orders-unwatched
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unwatchedorders
-    title: fiefAttention.UnwatchedOrders
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
-      recorded_at: 2026-12-26T02:35:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention-stays
-      - type: implements
-        target: REQ-attention-orders-unwatched
   - id: SYM-m1-attention-app-trading-test-faketrading-unwatchedorders
     title: fakeTrading.UnwatchedOrders
     status: active
@@ -355955,34 +355689,6 @@ symbols:
         target: TEST-attention-app-trading
       - type: implements
         target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unwatchedfiefs
-    title: fiefAttention.UnwatchedFiefs
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unjudgeddays
-    title: fiefAttention.UnjudgedDays
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
   - id: SYM-m1-cmd-core-drawdownwatch-test-testthewatchtellsofanoutageonce
     title: TestTheWatchTellsOfAnOutageOnce
     status: active
@@ -356133,20 +355839,6 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-attention-app-trading
-      - type: implements
-        target: REQ-attention-intents-stuck
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-stuckintents
-    title: fiefAttention.StuckIntents
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
       - type: implements
         target: REQ-attention-intents-stuck
   - id: SYM-m1-cmd-core-tradingloop-quietfailures-say
@@ -363992,20 +363684,6 @@ symbols:
         target: TEST-views-fief-waiting
       - type: implements
         target: REQ-ui-fief-waiting-said
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-late
-    title: fiefAttention.late
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
-      recorded_at: 2026-12-26T05:45:28.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-undecided-check
   - id: SYM-m1-execution-app-gateway-gateway-tried
     title: Gateway.Tried
     status: active
@@ -364994,20 +364672,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-projection
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unless
-    title: fiefAttention.unless
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decision D-246 in section 4 of docs/DESIGN.md, with the coordinator session's review of the attention items, 2026-12-26
-      recorded_at: 2026-12-26T07:29:45.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-attention
-      - type: implements
-        target: REQ-attention-undecided-check
   - id: SYM-m1-fiefs-postgres-needsowner-store-anyin
     title: Store.AnyIn
     status: active
@@ -365413,34 +365077,6 @@ symbols:
     title: Store.NotStarted
     status: active
     sourceFile: internal/fiefs/postgres/needsowner.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T07:35:26.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-activation
-      - type: implements
-        target: REQ-core-fief-activation
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-lostagents
-    title: fiefAttention.LostAgents
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T07:35:26.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-activation
-      - type: implements
-        target: REQ-core-fief-activation
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
-    title: fiefAttention.IdleFiefs
-    status: active
-    sourceFile: cmd/core/fiefattention.go
     origin:
       kind: agent
       ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
@@ -365950,20 +365586,6 @@ symbols:
       kind: agent
       ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
       recorded_at: 2026-12-26T08:59:11.828Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-order-fees
-      - type: implements
-        target: REQ-attention-agent-trading
-  - id: SYM-approval-cmd-core-fiefattention-fiefattention-feespastreserved
-    title: fiefAttention.FeesPastReserved
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
-      recorded_at: 2026-12-26T08:59:18.801Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -367228,20 +366850,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wake-attention-unwoken
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-strangers
-    title: fiefAttention.strangers
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review findings on the items of an approved fief, 2026-12-26
-      recorded_at: 2026-12-26T14:54:49.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-activation
-      - type: implements
-        target: REQ-core-fief-activation
   - id: SYM-m1-cmd-core-fiefactivation-test-testarestartchangesnoitemofanapprovedfief
     title: TestARestartChangesNoItemOfAnApprovedFief
     status: active
@@ -369570,20 +369178,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-served
-  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unreadyet
-    title: fiefAttention.unreadYet
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
-      recorded_at: 2026-12-26T19:28:30.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-activation
-      - type: implements
-        target: REQ-core-fief-activation
   - id: SYM-m1-cmd-core-wakeattention-unwoken-test-unknownagents
     title: unknownAgents
     status: active
@@ -369965,20 +369559,6 @@ symbols:
         target: TEST-core-fief-order-expiry
       - type: implements
         target: REQ-execution-manual-expires
-  - id: SYM-approval-cmd-core-fiefattention-fiefattention-unsoldsales
-    title: fiefAttention.UnsoldSales
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    origin:
-      kind: agent
-      ref: D-306 of docs/DESIGN.md as of 2026-12-26 and the coordinator session's brief of that day
-      recorded_at: 2026-12-26T22:04:04.783Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-order-expiry
-      - type: implements
-        target: REQ-execution-owner-sale-ends
   - id: SYM-approval-attention-app-trading-unsoldsale
     title: UnsoldSale
     status: active
@@ -405201,34 +404781,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-fee-rule
-  - id: SYM-feerule-cmd-core-fiefattention-fiefattention-feespastrule
-    title: fiefAttention.FeesPastRule
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:53:56.954Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-fee-rule
-      - type: implements
-        target: REQ-fiefs-fee-past-owners-rule
-  - id: SYM-feerule-cmd-core-fiefattention-fiefattention-oddfees
-    title: fiefAttention.oddFees
-    status: active
-    sourceFile: cmd/core/fiefattention.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: D-291, D-247 and D-236 of docs/DESIGN.md with the author's answers of 2026-12-26 and 2026-12-27 on fees past the owner's fee rule, as the coordinator session relayed them
-      recorded_at: 2026-12-30T11:54:11.864Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-fee-rule
-      - type: implements
-        target: REQ-fiefs-fee-past-owners-rule
   - id: SYM-feerule-cmd-core-fiefconnections-test-rulebook
     title: ruleBook
     status: active
@@ -426079,3 +425631,1492 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-stuck-intents
+  - id: SYM-m1-attention-app-tradingfacts-orderfacts
+    title: OrderFacts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-comparedaccount
+    title: ComparedAccount
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-fieffacts
+    title: FiefFacts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-accountinuse
+    title: AccountInUse
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-comparisons
+    title: Comparisons
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts
+    title: TradingFacts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-directtrades
+    title: TradingFacts.DirectTrades
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-outsidefieffills
+    title: TradingFacts.OutsideFiefFills
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unbookedreports
+    title: TradingFacts.UnbookedReports
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-suspendedfiefs
+    title: TradingFacts.SuspendedFiefs
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unaccountedorders
+    title: TradingFacts.UnaccountedOrders
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-keptfills
+    title: TradingFacts.KeptFills
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-latecomparisons
+    title: TradingFacts.LateComparisons
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-brokerdifferences
+    title: TradingFacts.BrokerDifferences
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-leftdifferences
+    title: TradingFacts.LeftDifferences
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-standingkills
+    title: TradingFacts.StandingKills
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-differences
+    title: TradingFacts.differences
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-accounts
+    title: TradingFacts.accounts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-read
+    title: read
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unvaluedfiefs
+    title: TradingFacts.UnvaluedFiefs
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-feespastreserved
+    title: TradingFacts.FeesPastReserved
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-feespastrule
+    title: TradingFacts.FeesPastRule
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unsoldsales
+    title: TradingFacts.UnsoldSales
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-late
+    title: TradingFacts.late
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unless
+    title: TradingFacts.unless
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unwatchedorders
+    title: TradingFacts.UnwatchedOrders
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-attention-app-tradingfacts-wakefacts
+    title: WakeFacts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unstoppedagents
+    title: TradingFacts.UnstoppedAgents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-failingagents
+    title: TradingFacts.FailingAgents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-eventssetaside
+    title: TradingFacts.EventsSetAside
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unwokenagents
+    title: TradingFacts.UnwokenAgents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-attention-app-tradingfacts-installedagents
+    title: InstalledAgents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-unstartedfief
+    title: UnstartedFief
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-fiefstate
+    title: FiefState
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-lostagents
+    title: TradingFacts.LostAgents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-idlefiefs
+    title: TradingFacts.IdleFiefs
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-strangers
+    title: TradingFacts.strangers
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unreadyet
+    title: TradingFacts.unreadYet
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-tradingfacts-watchedlimits
+    title: WatchedLimits
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unwatchedfiefs
+    title: TradingFacts.UnwatchedFiefs
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-unjudgeddays
+    title: TradingFacts.UnjudgedDays
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-tradingfacts-drivenintents
+    title: DrivenIntents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-attention-app-tradingfacts-tradingfacts-stuckintents
+    title: TradingFacts.StuckIntents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-facts
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-fiefs-app-needsowner-suspensions
+    title: Suspensions
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-fiefs-app-needs-owner
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-fiefs-app-needsowner-suspendedforowner
+    title: SuspendedForOwner
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-fiefs-app-needs-owner
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-fiefs-app-needsowner-killperscope
+    title: KillPerScope
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: covered_by
+        target: TEST-fiefs-app-needs-owner
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-orchestration-app-needsowner-unstopped-why
+    title: Unstopped.Why
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: covered_by
+        target: TEST-orchestration-unstopped-why
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-records
+    title: fiefAttention.records
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders
+    title: attentionOrders
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs
+    title: attentionFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-directtrades
+    title: attentionOrders.DirectTrades
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-outsidefieffills
+    title: attentionOrders.OutsideFiefFills
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-unbookedreports
+    title: attentionOrders.UnbookedReports
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-unaccountedin
+    title: attentionOrders.UnaccountedIn
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-keptfills
+    title: attentionOrders.KeptFills
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-compared
+    title: attentionOrders.Compared
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-differencesin
+    title: attentionOrders.DifferencesIn
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-suspendedfiefs
+    title: attentionFiefs.SuspendedFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-standingkills
+    title: attentionFiefs.StandingKills
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-accountsinuse
+    title: attentionFiefs.AccountsInUse
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-fiefaccount
+    title: attentionFiefs.FiefAccount
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-openorders
+    title: attentionOrders.OpenOrders
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-unvaluedbefore
+    title: attentionFiefs.UnvaluedBefore
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionorders-saleswithunitsunsold
+    title: attentionOrders.SalesWithUnitsUnsold
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-order-expiry
+      - type: implements
+        target: REQ-execution-owner-sale-ends
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-feespastreserved
+    title: attentionFiefs.FeesPastReserved
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-feespastrule
+    title: attentionFiefs.FeesPastRule
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-m1-cmd-core-fiefattention-oddfees
+    title: oddFees
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-fee-rule
+      - type: implements
+        target: REQ-fiefs-fee-past-owners-rule
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-notstarted
+    title: attentionFiefs.NotStarted
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefattention-attentionstrangers-strangers
+    title: attentionStrangers.Strangers
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefattention-attentionstrangers
+    title: attentionStrangers
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefattention-attentionfiefs-anyfiefin
+    title: attentionFiefs.AnyFiefIn
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-cmd-core-fiefattention-attentionwakes
+    title: attentionWakes
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-cmd-core-fiefattention-attentionwakes-unstoppedagents
+    title: attentionWakes.UnstoppedAgents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-cmd-core-fiefattention-attentionwakes-failingagents
+    title: attentionWakes.FailingAgents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-cmd-core-fiefattention-attentionwakes-alleventssetaside
+    title: attentionWakes.AllEventsSetAside
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-cmd-core-fiefattention-attentionwakes-unwokenagents
+    title: attentionWakes.UnwokenAgents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts
+    title: tradingFacts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-accountsinuse
+    title: tradingFacts.AccountsInUse
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-compared
+    title: tradingFacts.Compared
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-accounts
+    title: tradingFacts.Accounts
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-tried
+    title: tradingFacts.Tried
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-notstarted
+    title: tradingFacts.NotStarted
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-strangers
+    title: tradingFacts.Strangers
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-anyfiefin
+    title: tradingFacts.AnyFiefIn
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-unvaluedbefore
+    title: tradingFacts.UnvaluedBefore
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-openorders
+    title: tradingFacts.OpenOrders
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-alleventssetaside
+    title: tradingFacts.AllEventsSetAside
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-failingagents
+    title: tradingFacts.FailingAgents
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-saleswithunitsunsold
+    title: tradingFacts.SalesWithUnitsUnsold
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-tradingfacts-fiefaccount
+    title: tradingFacts.FiefAccount
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-factsnow
+    title: factsNow
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-of
+    title: of
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-testwhichcomparisonsarelate
+    title: TestWhichComparisonsAreLate
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-testwhichapprovedfiefsareidle
+    title: TestWhichApprovedFiefsAreIdle
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-testwhatacorewithouttradingcannotsay
+    title: TestWhatACoreWithoutTradingCannotSay
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-attention-app-tradingfacts-test-testwhattheownerisnottoldtwiceoryet
+    title: TestWhatTheOwnerIsNotToldTwiceOrYet
+    status: active
+    sourceFile: internal/attention/app/tradingfacts_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-facts
+  - id: SYM-m1-fiefs-app-needsowner-test-suspensions
+    title: suspensions
+    status: active
+    sourceFile: internal/fiefs/app/needsowner_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-needs-owner
+  - id: SYM-m1-fiefs-app-needsowner-test-suspensions-suspendedfiefs
+    title: suspensions.SuspendedFiefs
+    status: active
+    sourceFile: internal/fiefs/app/needsowner_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-needs-owner
+  - id: SYM-m1-fiefs-app-needsowner-test-suspensions-standingkills
+    title: suspensions.StandingKills
+    status: active
+    sourceFile: internal/fiefs/app/needsowner_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-needs-owner
+  - id: SYM-m1-fiefs-app-needsowner-test-testakilledfiefwaitsforitskill
+    title: TestAKilledFiefWaitsForItsKill
+    status: active
+    sourceFile: internal/fiefs/app/needsowner_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-needs-owner
+  - id: SYM-m1-fiefs-app-needsowner-test-testkillsofascopeareone
+    title: TestKillsOfAScopeAreOne
+    status: active
+    sourceFile: internal/fiefs/app/needsowner_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-needs-owner
+  - id: SYM-m1-orchestration-app-needsowner-test-testwhyanagentwastoldtostop
+    title: TestWhyAnAgentWasToldToStop
+    status: active
+    sourceFile: internal/orchestration/app/needsowner_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T09:52:03.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-unstopped-why

@@ -1651,3 +1651,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d33edb8d72c6
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-openorders
+    to: REQ-attention-orders-unwatched
+    created_at: 2027-01-02T10:06:41.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3366b00cd267
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-openorders
+    to: TEST-core-fief-attention-stays
+    created_at: 2027-01-02T10:06:41.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4d5bd084826
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-saleswithunitsunsold
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:12:24.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a47aa469e4e8

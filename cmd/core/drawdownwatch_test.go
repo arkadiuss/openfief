@@ -28,6 +28,9 @@ import (
 // uncheckedAfter is how long a look at a fief may fail before the owner is told of it.
 const uncheckedAfter = executionapp.UncheckedAfter
 
+// errNotWatched is what the checks of the limits can't say before the watch has.
+var errNotWatched = attentionapp.ErrLimitsNotSeen
+
 // watchOf returns the watch of the drawdown limits, as the attention checks read it.
 func watchOf(of executionjobs.WatchedFiefs, limits executionjobs.LimitCheck, now func() time.Time, log *slog.Logger) *drawdownWatch {
 	return &drawdownWatch{executionjobs.NewDrawdownWatch(of, limits, now, log)}
@@ -46,7 +49,7 @@ func (f *valuedFixture) watchedBy(t *testing.T) (*drawdownWatch, notices) {
 	watch := watchOf(f.store, f.checks, now, quiet())
 	noErr(t, "migrating", attentionpg.Migrate(t.Context(), f.pool))
 	db := joined(f.pool)
-	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{fiefs: f.store, orders: executionpg.New(db), wakes: noTroubles{}, limits: watch, now: now}),
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(fiefAttention{fiefs: f.store, orders: executionpg.New(db), wakes: noTroubles{}, limits: watch, now: now}.records()),
 		func(c attentionapp.Check) bool { return c.Kind == attentiondomain.KindComparisonLate })
 	return watch, notices{items: attentionapp.New(attentionpg.New(db), anOwner{}, now, checks...)}
 }

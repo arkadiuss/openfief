@@ -2211,3 +2211,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59741f23e02d
+  - type: implements
+    from: SYM-m1-fiefs-app-needsowner-suspendedforowner
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:03:16.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-735403cac40f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-suspendedforowner
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:03:16.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28070d995620
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-suspendedforowner
+    to: TEST-fiefs-app-needs-owner
+    created_at: 2027-01-02T10:03:16.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae60ea43efe
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-accountsinuse
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:10:02.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7713fcac92d0

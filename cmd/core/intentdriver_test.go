@@ -15,6 +15,9 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
+// errNotDriven is what the check of the stuck intents can't say before the driver has.
+var errNotDriven = attentionapp.ErrIntentsNotSeen
+
 // driverOf returns the driver of the waiting intents, as the attention checks read it.
 func driverOf(rounds executionjobs.WaitingRounds, asking executionjobs.AskingRounds, waiting executionjobs.WaitingIntents, of executionjobs.FiefAccounts, now func() time.Time, quiet *quietFailures) *intentDriver {
 	return newIntentDriver(&executionjobs.Driving{Rounds: rounds, Asking: asking, Waiting: waiting, Fiefs: of, Now: now}, quiet)

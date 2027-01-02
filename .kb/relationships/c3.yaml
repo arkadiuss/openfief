@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4f1ce5acda6
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-outsidefieffills
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:04:39.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80c588bc374e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-outsidefieffills
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:04:39.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6280975810e

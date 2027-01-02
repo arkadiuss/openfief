@@ -102,10 +102,10 @@ func tradingChecks(pool *pgxpool.Pool, books accountLister, t *trading, params e
 	if t.wakes != nil {
 		wakes = t.wakes
 	}
-	return attentionapp.TradingChecks(&fiefAttention{
+	return attentionapp.TradingChecks(fiefAttention{
 		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, limits: t.limits, driver: t.driver, activation: t.activation, gateway: t.gateway, books: books, trading: t.connections,
 		stale: fitting.Stale, now: now, started: now(),
-	})
+	}.records())
 }
 
 // noWakes are the wakes of a core that wakes no agent.

@@ -2015,3 +2015,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6125c2559fb
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unreadyet
+    to: REQ-core-fief-activation
+    created_at: 2027-01-02T10:01:41.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb8df3a0d68
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unreadyet
+    to: TEST-core-fief-activation
+    created_at: 2027-01-02T10:01:41.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37099d810fff
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unreadyet
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:01:41.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e21bb3bde40
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-compared
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:05:27.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8010c3b7cfb
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-compared
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:05:27.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4310aacd2d

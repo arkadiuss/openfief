@@ -1645,20 +1645,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5942fb9f8487
   - type: implements
-    from: SYM-m1-cmd-core-fiefattention-fiefattention-leftdifferences
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-25T09:27:05.105Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ff4527904e63
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefattention-fiefattention-leftdifferences
-    to: TEST-core-fief-attention
-    created_at: 2026-12-25T09:27:05.474Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-917d6a5d184d
-  - type: implements
     from: SYM-m1-cmd-core-tradingloop-nowakes-failing
     to: REQ-core-trading-loops
     created_at: 2026-12-26T02:50:52.938Z

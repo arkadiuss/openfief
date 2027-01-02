@@ -1665,3 +1665,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28746eb1551e
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-read
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:57:34.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edfcd42df165
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-read
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:57:34.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de93e9846a0e
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-read
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:57:34.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8399366c7289

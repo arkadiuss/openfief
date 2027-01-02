@@ -2155,3 +2155,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-480f067f2eaf
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-lostagents
+    to: REQ-core-fief-activation
+    created_at: 2027-01-02T10:00:59.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c04d2a928f65
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-lostagents
+    to: TEST-core-fief-activation
+    created_at: 2027-01-02T10:00:59.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ef9624e8cfe
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-lostagents
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:00:59.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cf6b26c4d0c
+  - type: executable_for
+    from: SYM-m1-orchestration-app-needsowner-test-testwhyanagentwastoldtostop
+    to: TEST-orchestration-unstopped-why
+    created_at: 2027-01-02T10:15:11.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3cb7ce4a572

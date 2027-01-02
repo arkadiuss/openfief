@@ -1560,20 +1560,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6788d8cd9232
-  - type: implements
-    from: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
-    to: REQ-core-fief-activation
-    created_at: 2026-12-26T07:40:07.814Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-948eaf7f799d
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
-    to: TEST-core-fief-activation
-    created_at: 2026-12-26T07:40:07.884Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8a12fe1a239b
   - type: covered_by
     from: SYM-approval-execution-app-handorders-missingsays
     to: TEST-core-fief-waiting

@@ -2085,3 +2085,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca9dc76a79cc
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-late
+    to: REQ-attention-undecided-check
+    created_at: 2027-01-02T09:58:39.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0212bc6c15
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-late
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:58:39.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-469d4e5f4f03
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-late
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:58:39.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3032bb234cb

@@ -80,7 +80,6 @@ root-ports | cmd/core connectorPrices: execution/app.LatestPrices | says which q
 root-ports | cmd/core demoMarker: identity/app.DemoMarker | reads the demo marker's table itself: an adapter
 root-ports | cmd/core fiefAccess: fiefs/app.AgentInstalls identity/app.FiefReader | derives whose each fief is and repairs SpiceDB: fiefs and identity
 root-ports | cmd/core fiefApprovals: execution/app.Requests fiefs/app.Requests fiefs/app.Signers | the kinds of approval of a fief and their rules: fiefs/app
-root-ports | cmd/core fiefAttention: attention/app.Trading attention/app.TradingAgents attention/app.TradingGaps attention/app.TradingReports | derives the attention items of trading: attention or the contexts it reads
 root-ports | cmd/core fiefChanges: views/app/fiefchange.Changing views/app/fiefchange.Core views/app/fiefchange.Ending views/app/fiefchange.Proposing | what the owner's pages change: views/app/fiefchange
 root-ports | cmd/core fiefLedger: fiefs/app.KillClearer fiefs/app.Ledger fiefs/app.ModeChanger fiefs/app.Reactivator fiefs/app.SettingsChanger | joins execution's ledger with fiefs' use cases: fiefs
 root-ports | cmd/core fiefMarkets: orchestration/app.Prices orchestration/app.TradingCalendar | says when a fief's market closed and its prices arrived: orchestration

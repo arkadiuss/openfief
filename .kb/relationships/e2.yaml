@@ -2330,3 +2330,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d60b2941f382
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-unaccountedin
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:05:03.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1c602281993
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-unaccountedin
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:05:03.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3e4ae786e41
+  - type: executable_for
+    from: SYM-m1-fiefs-app-needsowner-test-suspensions
+    to: TEST-fiefs-app-needs-owner
+    created_at: 2027-01-02T10:14:08.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf9458da9567

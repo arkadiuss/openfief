@@ -2113,3 +2113,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f26a76bc73d4
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:04:04.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc70512fecb3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:04:04.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a278e36f9dc

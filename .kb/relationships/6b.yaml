@@ -2057,3 +2057,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19d1c797d1ac
+  - type: implements
+    from: SYM-m1-fiefs-app-needsowner-suspensions
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T10:03:04.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70583fd2f119
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-suspensions
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:03:04.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a1ca3f73952
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-suspensions
+    to: TEST-fiefs-app-needs-owner
+    created_at: 2027-01-02T10:03:04.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-094d6a0f6762

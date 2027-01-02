@@ -1833,3 +1833,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab1fc5f7b747
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-idlefiefs
+    to: REQ-core-fief-activation
+    created_at: 2027-01-02T10:01:12.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6593072721f8
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-idlefiefs
+    to: TEST-core-fief-activation
+    created_at: 2027-01-02T10:01:12.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-769b839f5b4a
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-idlefiefs
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:01:12.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b504922f4e5
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-strangers
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:11:08.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffbee506b0b2

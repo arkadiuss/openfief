@@ -1959,3 +1959,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e0a0d3c048c
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unwatchedorders
+    to: REQ-attention-orders-unwatched
+    created_at: 2027-01-02T09:59:05.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f811123d711c
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unwatchedorders
+    to: TEST-core-fief-attention-stays
+    created_at: 2027-01-02T09:59:05.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-248f9f2f1d14
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unwatchedorders
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:59:05.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-189d0139c202

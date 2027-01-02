@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc068cd722ed
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionwakes-unwokenagents
+    to: REQ-attention-agent-wakes
+    created_at: 2027-01-02T10:09:37.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e030a06dba60
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionwakes-unwokenagents
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2027-01-02T10:09:37.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92162e192bd2

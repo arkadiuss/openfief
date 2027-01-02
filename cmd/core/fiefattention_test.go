@@ -26,6 +26,9 @@ import (
 
 // The attention items of agent trading, from what the ledger and the gateway really store.
 
+// unvaluedAfter is attention's time for a flow without a value.
+const unvaluedAfter = attentionapp.UnvaluedAfter
+
 // anOwner takes every session for the owner's.
 type anOwner struct{}
 
@@ -66,7 +69,7 @@ func noticesOf(t *testing.T, f *ledgerFixture, accounts []ledger.AccountID, wake
 	for _, a := range accounts {
 		connections = append(connections, tradingConnection{account: a})
 	}
-	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: connections, books: heldAccounts{gatewayAccount, manualAccount}, stale: freshFor, now: now})
+	checks := attentionapp.TradingChecks(fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: connections, books: heldAccounts{gatewayAccount, manualAccount}, stale: freshFor, now: now}.records())
 	if len(only) > 0 {
 		checks = slices.DeleteFunc(checks, func(c attentionapp.Check) bool { return !slices.Contains(only, c.Kind) })
 	}
@@ -237,9 +240,9 @@ func TestOwnerIsToldThatNothingIsCompared(t *testing.T) {
 func (f *told) comparedBy(t *testing.T, g *executionapp.Gateway, account ledger.AccountID, books heldAccounts) notices {
 	t.Helper()
 	db := joined(f.pool)
-	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(fiefAttention{
 		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noTroubles{}, gateway: g, books: books, trading: tradingConnections{{account: account}}, stale: freshFor, now: f.clock.now,
-	}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindComparisonLate })
+	}.records()), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindComparisonLate })
 	return notices{items: attentionapp.New(attentionpg.New(db), anOwner{}, f.clock.now, checks...)}
 }
 
@@ -287,11 +290,11 @@ func TestAComparisonUnderWayIsNotLate(t *testing.T) {
 	f := newTold(t)
 	f.holds(t)
 	f.clock.pass(2 * f.params.Stale)
-	core := func(g *executionapp.Gateway, then func()) *fiefAttention {
-		return &fiefAttention{
+	core := func(g *executionapp.Gateway, then func()) *attentionapp.TradingFacts {
+		return fiefAttention{
 			fiefs: f.store, orders: comparedMeanwhile{NeedsOwner: executionpg.New(joined(f.pool)), then: then}, gateway: g, books: heldAccounts{gatewayAccount},
 			trading: tradingConnections{{account: gatewayAccount}}, stale: freshFor, now: f.clock.now,
-		}
+		}.records()
 	}
 	notLate := func(when string, late []attentionapp.LateComparison, err error) {
 		if len(late) > 0 || err != nil && !errors.Is(err, attentionapp.ErrUndecided) {
@@ -337,7 +340,7 @@ func TestTradingSwitchedOffClearsNothingThatStands(t *testing.T) {
 	now := func() time.Time { return f.at }
 	s := &scriptedWaiting{waiting: []executionapp.Waiting{{Intent: "a", Fief: "fief-1", Origin: execution.OriginAgent}}}
 	d := driverOf(s, s, s, &scriptedLimits{}, now, newQuietFailures(quiet(), now))
-	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{driver: d}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindIntentsStuck })
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(fiefAttention{driver: d}.records()), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindIntentsStuck })
 	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, checks...)}
 	d.round(t.Context())
 	f.at = f.at.Add(uncheckedAfter)
@@ -360,7 +363,7 @@ func TestAnUncheckedLimitStaysWithTradingOff(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	limits := &scriptedLimits{found: map[fiefs.ID]executionapp.Drawdown{"fief-1": {}}, down: map[fiefs.ID]bool{"fief-1": true}}
 	w := watchOf(limits, limits, now, quiet())
-	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{limits: w}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindFiefUnwatched })
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(fiefAttention{limits: w}.records()), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindFiefUnwatched })
 	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, checks...)}
 	w.round(t.Context())
 	f.at = f.at.Add(uncheckedAfter)
@@ -404,9 +407,9 @@ func TestKillsOfOneScopeAreOne(t *testing.T) {
 	t.Parallel()
 	at := time.Date(2026, 3, 2, 10, 0, 0, 0, time.UTC)
 	agent := fiefsapp.Scope{Agent: "agent-1"}
-	f := &fiefAttention{fiefs: manyKills{kills: []fiefsapp.StandingKill{
+	f := fiefAttention{fiefs: manyKills{kills: []fiefsapp.StandingKill{
 		{ID: 1, Scope: agent, At: at, Finished: true}, {ID: 2, At: at, Finished: true}, {ID: 3, Scope: agent, At: at.Add(time.Hour)},
-	}}}
+	}}}.records()
 	got, err := f.StandingKills(t.Context())
 	noErr(t, "reading the kills", err)
 	if diff := cmp.Diff([]attentionapp.StandingKill{{Agent: "agent-1", Since: at}, {Since: at, Finished: true}}, got); diff != "" {

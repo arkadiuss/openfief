@@ -1805,3 +1805,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab3a8a40171a
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-testwhichcomparisonsarelate
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:13:13.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fcd23f8217f

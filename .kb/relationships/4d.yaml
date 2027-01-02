@@ -2078,3 +2078,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3318c570b8fe
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-eventssetaside
+    to: REQ-attention-agent-wakes
+    created_at: 2027-01-02T09:59:55.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9502ee77123
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-eventssetaside
+    to: TEST-core-wake-attention
+    created_at: 2027-01-02T09:59:55.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c03a55bc54
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-eventssetaside
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:59:55.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b96fcb2140

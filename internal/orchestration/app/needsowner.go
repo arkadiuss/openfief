@@ -197,3 +197,11 @@ func (s *Wakes) waits(ctx context.Context, id fiefs.ID, now time.Time) (Unwoken,
 	}
 	return u, !since.After(now.Add(-s.Limits.Late())), nil
 }
+
+// Why returns why the agent was told to stop, empty when its time was up.
+func (u *Unstopped) Why() string {
+	if u.For.Block != "" {
+		return string(u.For.Block)
+	}
+	return string(u.For.Failure)
+}

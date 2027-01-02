@@ -2057,3 +2057,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-380531105216
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unjudgeddays
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T10:02:24.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d8e947f90e
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unjudgeddays
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T10:02:24.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51bcc6305406
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unjudgeddays
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:02:24.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b1477f8e7d0

@@ -2204,3 +2204,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ca0f5dd03a8
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unvaluedfiefs
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:57:47.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cb0bcbc1b61
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unvaluedfiefs
+    to: TEST-core-fief-attention-stays
+    created_at: 2027-01-02T09:57:47.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5c77575ac53
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unvaluedfiefs
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:57:48.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-207af42291b5

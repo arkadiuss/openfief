@@ -1826,3 +1826,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-082617d3b619
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-standingkills
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:56:52.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ecf7f1f8d2e
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-standingkills
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:56:52.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daa8e7b82751
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-standingkills
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:56:52.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-060a358c0bf5
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-fiefaccount
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:12:36.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23ebb530cdb0

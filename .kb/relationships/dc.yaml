@@ -1686,3 +1686,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30ed3ef04a1d
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-watchedlimits
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T10:01:55.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3994b04e7f37
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-watchedlimits
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T10:01:55.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02fa918af53a
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-watchedlimits
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:01:55.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06bba578cd9

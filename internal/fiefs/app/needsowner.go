@@ -2,6 +2,8 @@ package app
 
 import (
 	"context"
+	"fmt"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -84,4 +86,47 @@ func (n *NotStarted) Until() time.Time { return n.Approved.Add(approvedLasts) }
 // Reaches says whether a kill of the scope is one over the fief.
 func (s Scope) Reaches(o *Owned) bool {
 	return (s.Agent == "" || s.Agent == o.Agent) && (s.Sleeve == "" || s.Sleeve == o.Sleeve)
+}
+
+// Suspensions are the records of what is suspended and of the kills.
+type Suspensions interface {
+	SuspendedFiefs(ctx context.Context) ([]SuspendedFief, error)
+	StandingKills(ctx context.Context) ([]StandingKill, error)
+}
+
+// SuspendedForOwner returns the suspended fiefs the owner has something to do for. One that a
+// kill suspended is left out while a kill over it stands: until the owner clears that, there is
+// nothing to do for the fief.
+func SuspendedForOwner(ctx context.Context, records Suspensions) ([]SuspendedFief, error) {
+	// The fiefs first, so that the kill that suspended one is among those read after it.
+	found, err := records.SuspendedFiefs(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the suspended fiefs: %w", err)
+	}
+	kills, err := records.StandingKills(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	return slices.DeleteFunc(found, func(s SuspendedFief) bool {
+		return s.Why == fiefs.SuspensionKill && slices.ContainsFunc(kills, func(k StandingKill) bool { return k.Scope.Reaches(&s.Owned) })
+	}), nil
+}
+
+// KillPerScope returns one kill for each scope of the standing ones, however often the owner
+// asked for it: the first, finished once all of the scope's are.
+func KillPerScope(kills []StandingKill) []StandingKill {
+	var (
+		out []StandingKill
+		at  = map[Scope]int{}
+	)
+	for i := range kills {
+		k := &kills[i]
+		if n, again := at[k.Scope]; again {
+			out[n].Finished = out[n].Finished && k.Finished
+			continue
+		}
+		at[k.Scope] = len(out)
+		out = append(out, *k)
+	}
+	return out
 }

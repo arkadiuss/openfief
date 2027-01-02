@@ -1687,20 +1687,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-260654efaaf9
   - type: implements
-    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-suspendedfiefs
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-24T19:32:14.086Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2e747475ff54
-  - type: covered_by
-    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-suspendedfiefs
-    to: TEST-core-fief-attention
-    created_at: 2026-12-24T19:32:14.181Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f3ddd294a13c
-  - type: implements
     from: SYM-tradeatt-internal-attention-app-trading-eventssetaside
     to: REQ-attention-agent-wakes
     created_at: 2026-12-24T22:30:49.756Z
@@ -1987,3 +1973,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edd334cb7cd1
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-orderfacts
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:53:14.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-254fa76ff4ef
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-orderfacts
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:53:14.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e3e82dacb4d
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-orderfacts
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:53:14.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef7eb8e24e38

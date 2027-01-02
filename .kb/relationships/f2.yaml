@@ -1301,20 +1301,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73621cd18a33
-  - type: implements
-    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unbookedreports
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-24T19:32:05.446Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d568024fc453
-  - type: covered_by
-    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unbookedreports
-    to: TEST-core-fief-attention
-    created_at: 2026-12-24T19:32:05.515Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f83324ceca29
   - type: executable_for
     from: SYM-orch-cmd-core-wakes-kill-test-testkilledagentsintentisrefused
     to: TEST-core-wakes-kill
@@ -1644,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e10c6228872
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-anyfiefin
+    to: REQ-attention-undecided-check
+    created_at: 2027-01-02T10:08:32.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a311b757ed66
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-anyfiefin
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T10:08:32.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74bd17aec546

@@ -1994,3 +1994,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa40e4225da
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-fieffacts
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:53:40.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e560d4d7e22
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-fieffacts
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:53:40.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dec1ddefb4d8
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-fieffacts
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:53:40.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-006b3dba7e5f
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-anyfiefin
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:11:21.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43d75c4acb16

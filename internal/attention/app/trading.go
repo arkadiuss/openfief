@@ -14,7 +14,7 @@ import (
 )
 
 // Trading reads what agent trading stopped, or did, that the owner has to know of.
-// cmd/core implements it over the fiefs' and the orders' own records, so whatever
+// TradingFacts makes it from the fiefs' and the orders' own records, so whatever
 // process stored something there, the next sweep finds it.
 type Trading interface {
 	TradingReports

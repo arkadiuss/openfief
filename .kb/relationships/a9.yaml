@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0291a218c10a
+  - type: executable_for
+    from: SYM-m1-fiefs-app-needsowner-test-suspensions-suspendedfiefs
+    to: TEST-fiefs-app-needs-owner
+    created_at: 2027-01-02T10:14:21.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e3cf7fde79f

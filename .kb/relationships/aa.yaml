@@ -1917,3 +1917,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3e14e6accd2
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-comparisons
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:54:07.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65fb13a7c66d
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-comparisons
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:54:07.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c0841458897
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-comparisons
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:54:07.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8d33e6b96e1

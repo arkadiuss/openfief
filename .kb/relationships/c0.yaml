@@ -1728,3 +1728,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b42b9fad250
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-suspendedfiefs
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:55:30.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d328679402e6
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-suspendedfiefs
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:55:30.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ceed5ea6cea
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-suspendedfiefs
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:55:30.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-237cefa327b4
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unwokenagents
+    to: REQ-attention-agent-wakes
+    created_at: 2027-01-02T10:00:08.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-023d6ced50db
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unwokenagents
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2027-01-02T10:00:08.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5bf875d33e7
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-unwokenagents
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:00:08.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6a5a8fd60bb

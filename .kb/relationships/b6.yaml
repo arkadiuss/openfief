@@ -1645,20 +1645,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2faa19b38809
   - type: implements
-    from: SYM-feerule-cmd-core-fiefattention-fiefattention-feespastrule
-    to: REQ-fiefs-fee-past-owners-rule
-    created_at: 2026-12-30T10:58:51.905Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8b7be91ee47b
-  - type: covered_by
-    from: SYM-feerule-cmd-core-fiefattention-fiefattention-feespastrule
-    to: TEST-core-fief-fee-rule
-    created_at: 2026-12-30T10:58:52.120Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bcf785d1080a
-  - type: implements
     from: SYM-feerule-fiefs-app-feerule-fiefs-feesknown
     to: REQ-fiefs-owners-fee-rule
     created_at: 2026-12-30T11:05:12.425Z
@@ -1735,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-534e91fdda7a
+  - type: implements
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-latecomparisons
+    to: REQ-attention-agent-trading
+    created_at: 2027-01-02T09:56:10.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-884bc355089e
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-latecomparisons
+    to: TEST-core-fief-attention
+    created_at: 2027-01-02T09:56:11.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-199c0d9fe47b
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingfacts-tradingfacts-latecomparisons
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T09:56:11.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9043bcf16e9
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-factsnow
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:12:48.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e92f44d25dcc

@@ -1588,3 +1588,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11f583e53bb4
+  - type: implements
+    from: SYM-m1-orchestration-app-needsowner-unstopped-why
+    to: REQ-attention-agent-wakes
+    created_at: 2027-01-02T10:03:40.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-726d73e13f31
+  - type: covered_by
+    from: SYM-m1-orchestration-app-needsowner-unstopped-why
+    to: TEST-core-wake-attention
+    created_at: 2027-01-02T10:03:40.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66883e2a9300
+  - type: covered_by
+    from: SYM-m1-orchestration-app-needsowner-unstopped-why
+    to: TEST-orchestration-unstopped-why
+    created_at: 2027-01-02T10:03:40.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15b8f203f8bb
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-saleswithunitsunsold
+    to: REQ-execution-owner-sale-ends
+    created_at: 2027-01-02T10:07:06.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff481602c493
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionorders-saleswithunitsunsold
+    to: TEST-core-fief-order-expiry
+    created_at: 2027-01-02T10:07:06.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37af22a71cf0

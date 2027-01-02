@@ -1406,20 +1406,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-910fb6eaf692
-  - type: covered_by
-    from: SYM-approval-cmd-core-fiefattention-fiefattention-unsoldsales
-    to: TEST-core-fief-order-expiry
-    created_at: 2026-12-26T22:04:11.064Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-49b83d251c8d
-  - type: implements
-    from: SYM-approval-cmd-core-fiefattention-fiefattention-unsoldsales
-    to: REQ-execution-owner-sale-ends
-    created_at: 2026-12-26T22:04:11.133Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-56dd8bd8004d
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getthesis
     to: REQ-agent-contract-messages
@@ -1679,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7cb47971f91
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-feespastrule
+    to: REQ-fiefs-fee-past-owners-rule
+    created_at: 2027-01-02T10:07:30.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba571005b850
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-attentionfiefs-feespastrule
+    to: TEST-core-fief-fee-rule
+    created_at: 2027-01-02T10:07:31.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c083a563088c

@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee137a06f606
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingfacts-test-tradingfacts-failingagents
+    to: TEST-attention-trading-facts
+    created_at: 2027-01-02T10:12:12.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3408d61adb96
