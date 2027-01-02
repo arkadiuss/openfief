@@ -5,7 +5,7 @@
 # violation, so the list stays exact. A line needs a reason the rule's own
 # wording allows: a test that waits on something outside the process or needs
 # a tool a contributor may lack; a money exception only for a package that
-# only draws.
+# only draws; in cmd/core, wiring and translators.
 
 # Stable tests: PostgreSQL integration tests run under task test:pg, which sets
 # OPENFIEF_PG_DSN; plain go test skips them.
@@ -30,3 +30,52 @@ stable-tests | internal/valuation/postgres/worker_test.go TestDailyAt Skip | nee
 stable-tests | internal/valuation/postgres/worker_test.go TestTodayIn Skip | needs the system's time zone database
 stable-tests | internal/views/ui/browser_test.go TestServeForBrowser Skip | serves the UI only for task ui:browser's Chromium checks; plain go test never listens on a port
 stable-tests | test/e2e/ui_test.go skipUnlessK3s Skip | needs k3s's bundled Traefik; the k3d run checks the demo's routes
+
+# The composition root: wiring that stays, and translators, which convert types, hold no rule and
+# join no two contexts' data. Each names the port it answers and the context it reads. A type's
+# line names every port it implements, those it meets by embedding or by chance included.
+root-ports | cmd/core accountTerms: attention/app.BondTerms attention/app.Holdings attention/app.Values ingest/app.AccountTerms ingest/app.BondSeries ingest/app.InstrumentRekeyer ingest/app.StoredTerms ingest/app.TaxWrappers ingest/app.TermsForgetter portfolio/app.MarketData valuation/app.AccountTermsReader valuation/app.BondFees valuation/app.ChartStartStore valuation/app.ClientEventsStore valuation/app.CrossCheckStore valuation/app.Inputs valuation/app.LoadingStore valuation/app.RankingStore valuation/app.Recorder valuation/app.SettingsReader valuation/app.Store valuation/app.TermsRecorder valuation/app.ValuationStore views/app.BondTerms views/app.ChartStarts views/app.FXRates views/app.InstrumentPrices views/app.Terms views/app.ValuationStatuses views/app.Valuations | wiring: embeds valuation's own recorder and store as one value; reads valuation alone, no code of its own
+root-ports | cmd/core agentWakes: orchestration/app.EventTaker orchestration/app/agenttools.Wakes | wiring: embeds orchestration's own wakes, which take in events too, and ends one when the core stops; reads nothing of another context
+root-ports | cmd/core catchUps: valuation/app.CatchUps views/app.CatchUps | translator: valuation's CatchUps from ingest's sync state
+root-ports | cmd/core closeDays: fiefs/app.MarketDays | translator: fiefs' MarketDays from execution's venue calendar, trading days and age of a quote
+root-ports | cmd/core closePrices: fiefs/app.ClosePrices | translator: fiefs' ClosePrices from valuation's stored prices and price checks
+root-ports | cmd/core crossCheckInputs: ingest/app.CrossCheckPriceStore | translator: ingest's cross-check store onto valuation's cross-check use cases
+root-ports | cmd/core demoCloses: execution/app/simbroker.Closes | translator: the simulated broker's closes (execution) from the demo dataset, which is no context
+root-ports | cmd/core entryCaller: ingest/app.ConnectorCaller ingest/app.ConnectorDeclarations ingest/app.InstanceLister ingest/app.InstrumentLookup ingest/app.QuoteLookup | wiring: ingest's connector ports answered by the connector client once the core has found the instances; reads no context
+root-ports | cmd/core fiefTrades: views/app/fiefview.Trades | translator: the fief pages' Trades from execution's intents by wake; its orders are converted by the pages' own code
+root-ports | cmd/core fiefWakes: views/app/fiefview.Reviews | translator: the fief pages' Reviews from orchestration's wakes, reviews and schedule
+root-ports | cmd/core gatedAuthorizer: identity/app.AccountLister identity/app.Authorizer identity/app.FiefAuthorizer identity/app.GrantEnforcer views/app/fiefview.Rights | wiring: identity's authorizer, refusing until SpiceDB's key is there; reads identity alone
+root-ports | cmd/core gatedSyncer: identity/app.FiefProjector identity/app.GrantProjector | wiring: identity's projector, refusing until SpiceDB's key is there; reads identity alone
+root-ports | cmd/core heldSources: ingest/app.HeldSources | translator: ingest's HeldSources from valuation's price series
+root-ports | cmd/core heldTheses: identity/app.GrantReader | translator: identity's GrantReader from identity's own store, its thesis grants
+root-ports | cmd/core ledgerAttention: ingest/app.AttentionRaiser ledger/app.AttentionRaiser modelrouter/app.AttentionRaiser portfolio/app.Decisions | translator: ledger's and other contexts' AttentionRaiser onto attention's items
+root-ports | cmd/core ledgerImporter: execution/app.AccountTransactions ingest/app.AccountTransactions ingest/app.AssertionWithdrawer ingest/app.LedgerImporter ingest/app.PayoutLedger | translator: ingest's ledger ports onto the ledger's use cases
+root-ports | cmd/core maintainerAudit: portfolio/app.Auditor | translator: portfolio's Auditor onto identity's audit log
+root-ports | cmd/core maintainerGate: portfolio/app.Gate | translator: portfolio's Gate from modelrouter's switch
+root-ports | cmd/core modelAudit: modelrouter/app.Auditor | translator: modelrouter's Auditor onto identity's audit log
+root-ports | cmd/core modelProviderInstances: modelrouter/app.ProviderDirectory modelrouter/app.ProviderInstances | wiring: modelrouter's provider ports answered by the plugin client once the core has found the instances
+root-ports | cmd/core monitored: identity/app.Authorizer identity/app.FiefAuthorizer identity/app.GrantEnforcer views/app/fiefview.Rights | wiring: identity's authorizer with its failures counted; reads identity alone
+root-ports | cmd/core monitoredLister: identity/app.AccountLister identity/app.Authorizer identity/app.FiefAuthorizer identity/app.GrantEnforcer views/app/fiefview.Rights | wiring: identity's account lister with its failures counted; reads identity alone
+root-ports | cmd/core newPasskeys: attention/app.NewPasskeyNotices attention/app.NewPasskeySource | translator: attention's new-passkey ports from identity's records of added passkeys
+root-ports | cmd/core outbox: identity/app.ChangeOutbox identity/app.EntryQueue ingest/app.SyncAuditor | wiring: the transaction that joins the contexts' stores, with its audit entry
+root-ports | cmd/core priceRanking: ingest/app.PriceRanking | translator: ingest's PriceRanking from valuation's ranking of sources
+root-ports | cmd/core pricedCloses: ingest/app.StoredCloses | translator: ingest's StoredCloses from valuation's stored prices
+root-ports | cmd/core reviewFigures: orchestration/app.Figures | translator: orchestration's Figures from what the fief's page shows of it, by the same code (D-320)
+root-ports | cmd/core settingsAudit: modelrouter/app.SettingsAuditor | translator: modelrouter's SettingsAuditor onto identity's audit log
+root-ports | cmd/core simulatedConnection: execution/app.Broker | wiring: opens execution's own simulated broker at the first call and passes every call on
+root-ports | cmd/core simulatedStatement: ingest/app.StatementFetcher | translator: ingest's StatementFetcher from the simulated broker's events (execution)
+root-ports | cmd/core sourceInputs: ingest/app.SourceStore | translator: ingest's SourceStore onto valuation's rankings
+root-ports | cmd/core sleeveFacts: fiefs/app.Sleeves | translator: fiefs' Sleeves from the portfolio's sleeves and account placements, with the core's trading connections
+root-ports | cmd/core startsNobody: orchestration/app.Runner | wiring: the runner of a core that has none; reads no context
+root-ports | cmd/core storedCloses: fiefs/app.ClosePrices fiefs/app.Closes fiefs/app.MarketDays | wiring: fiefs' own use case over the two translators, which it embeds
+root-ports | cmd/core storedLatest: execution/app.LatestPrices | translator: execution's LatestPrices from valuation's stored prices
+root-ports | cmd/core storedTurnovers: execution/app.Turnovers | translator: execution's Turnovers from valuation's stored prices
+root-ports | cmd/core syncTrigger: ingest/app.SyncTrigger | wiring: ingest's SyncTrigger answered by the scheduler once it runs
+root-ports | cmd/core takerFunc: identity/app.ApprovalTaker | wiring: a function as identity's ApprovalTaker; reads no context
+root-ports | cmd/core thesisAudit: thesis/app.Auditor | translator: thesis's Auditor onto identity's audit log
+root-ports | cmd/core thesisProjector: identity/app.GrantProjector | translator: identity's GrantProjector onto its own SpiceDB syncer, for thesis grants
+root-ports | cmd/core thesisVersions: fiefs/app.ThesisVersions | translator: fiefs' ThesisVersions from the thesis context's drafts
+root-ports | cmd/core tradingSources: execution/app.Sources | wiring: embeds the parts execution's budget ledger asks, no code of its own
+root-ports | cmd/core valuationAttention: ingest/app.AttentionRaiser ledger/app.AttentionRaiser modelrouter/app.AttentionRaiser portfolio/app.Decisions valuation/app.AttentionRaiser | translator: valuation's AttentionRaiser onto attention's items
+root-ports | cmd/core valuationInputs: ingest/app.BondTermsStore ingest/app.FXRateStore ingest/app.IndexLevelStore ingest/app.IndexReadingStore ingest/app.PriceStore | translator: ingest's market-data stores onto valuation's input recorder
+root-ports | cmd/core voiderFunc: identity/app.ApprovalEnder | wiring: a function as identity's ApprovalEnder; reads no context

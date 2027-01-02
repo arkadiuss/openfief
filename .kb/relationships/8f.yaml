@@ -1805,3 +1805,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42c554eb4bc6
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-between
+    to: REQ-core-fief-market-days
+    created_at: 2027-01-01T20:16:26.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e20b88ca5e74
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-between
+    to: TEST-core-fief-markets
+    created_at: 2027-01-01T20:16:26.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cdb57231b1a
+  - type: implements
+    from: SYM-m1-execution-app-events-differencekind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:16.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b19e94780f50
+  - type: covered_by
+    from: SYM-m1-execution-app-events-differencekind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:17.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab1fc5f7b747

@@ -37,6 +37,9 @@ const (
 	imageB = "registry.example.com/openfief/sample-connector@sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
 )
 
+// sampleSchema is the config schema of the sample images' signed manifest.
+const sampleSchema = `{"type":"object","properties":{"interval":{"type":"string"}}}`
+
 // signedImages is a test ImageVerifier: the listed images are verified,
 // every other one is rejected.
 type signedImages []string
@@ -44,7 +47,9 @@ type signedImages []string
 func (s signedImages) VerifyImage(_ context.Context, image plugins.ImageRef, _ *plugins.Manifest) operator.Verification {
 	for _, i := range s {
 		if i == image.String() {
-			return operator.Verification{Status: metav1.ConditionTrue, Reason: "Verified", Message: "test signature"}
+			return operator.Verification{
+				Status: metav1.ConditionTrue, Reason: "Verified", Message: "test signature", ConfigSchema: []byte(sampleSchema),
+			}
 		}
 	}
 	return operator.Verification{Status: metav1.ConditionFalse, Reason: "Unsigned", Message: "no test signature"}
@@ -181,7 +186,7 @@ func samplePlugin(name, image string, egress ...string) *v1alpha1.Plugin {
 				Capabilities: []string{"connector"},
 				Egress:       egress,
 				Secrets:      []v1alpha1.SecretMount{{Role: "token", MountPath: "/etc/openfief/token"}},
-				ConfigSchema: &runtime.RawExtension{Raw: []byte(`{"type":"object","properties":{"interval":{"type":"string"}}}`)},
+				ConfigSchema: &runtime.RawExtension{Raw: []byte(sampleSchema)},
 			},
 			Config: &runtime.RawExtension{Raw: []byte(`{"interval":"24h"}`)},
 		},
@@ -228,6 +233,9 @@ func (tc *testCluster) state(ctx context.Context, t *testing.T, name string) sta
 	}
 	s.Conditions = map[string]string{}
 	for _, c := range p.Status.Conditions {
+		if c.Type == v1alpha1.ConditionUpToDate {
+			continue // TestUpToDate reads it
+		}
 		s.Conditions[c.Type] = string(c.Status) + "/" + c.Reason
 	}
 	if p.Status.Deployed != nil {
@@ -428,6 +436,10 @@ func TestReconcile(t *testing.T) {
 		if diff := cmp.Diff(want, tc.state(ctx, t, "badconfig"), cmpopts.EquateEmpty()); diff != "" {
 			t.Errorf("state mismatch (-want +got):\n%s", diff)
 		}
+	})
+	t.Run("the config is checked against the signed schema, with or without a copy", func(t *testing.T) {
+		t.Parallel()
+		testSignedSchema(t, tc)
 	})
 	t.Run("invalid grant is marked and enforced as no grant", func(t *testing.T) {
 		t.Parallel()

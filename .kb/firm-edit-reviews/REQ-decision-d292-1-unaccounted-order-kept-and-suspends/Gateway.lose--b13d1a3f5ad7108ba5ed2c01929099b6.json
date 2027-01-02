@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d292-1-unaccounted-order-kept-and-suspends",
+  "sourceFile": "internal/execution/app/placing.go",
+  "symbol": "Gateway.lose",
+  "verdict": "keeps",
+  "note": "Only the event's kind is now the constant KindPlacementUnknown with the same text. Keeping the order and suspending the fief are untouched.",
+  "statementHash": "sha256:6df0db8bde5634a9eabd11545f330156dae7c50d069057af19c1fb75b0902905",
+  "codeHash": "sha256:0a025144b7431cd36ccf5f3b4c9e61b55b9230095eb61cc9aa487001de70d743",
+  "startLine": 311,
+  "endLine": 334,
+  "recordedAt": "2027-01-01T23:44:05.520Z"
+}

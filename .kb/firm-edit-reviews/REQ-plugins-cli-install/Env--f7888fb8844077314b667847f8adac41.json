@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-install",
+  "sourceFile": "internal/plugins/cli/cli.go",
+  "symbol": "Env",
+  "verdict": "keeps",
+  "note": "Only comments name --export instead of --print; verification, the permissions shown and the kubeconfig are as before.",
+  "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
+  "codeHash": "sha256:d14f833f0848f4d4d9c42a2c1bfa621489e6d23da1eecc4fcdeda948e9df1b56",
+  "startLine": 62,
+  "endLine": 86,
+  "recordedAt": "2027-01-02T03:14:59.835Z"
+}

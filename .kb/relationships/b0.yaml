@@ -2001,3 +2001,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e3002223369
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-getunknown
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:19:36.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-406787ef2f3b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-getunknown
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:19:37.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa6755bd1e7e
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-test-countedbroker
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:16:59.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd1e4007b0fe
+  - type: implements
+    from: SYM-m1-cmd-core-trading-test-countedbroker
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:18:33.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebf37ca23e8d

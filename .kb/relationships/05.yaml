@@ -1798,3 +1798,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-484fcc0db4b7
+  - type: implements
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-writereview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:28:58.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-675fc33a5f5b
+  - type: covered_by
+    from: SYM-m1-orchestration-app-agenttools-tools-tools-writereview
+    to: TEST-orchestration-review-tools
+    created_at: 2027-01-01T17:28:58.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5944741f152d
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-reading-quantity
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:38:46.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3cf9c3303a0
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-quantity
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:38:46.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d821c6723ac
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-quantity
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:38:46.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-621201640fe6
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getfallpercentofpeak
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:32:55.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f9fab6429eb
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getfallpercentofpeak
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:32:55.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3556fca47f6
+  - type: implements
+    from: SYM-m1-tools-archtest-root-appinterfaces
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:21:50.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edfd3c2abb14
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-appinterfaces
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:21:50.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422b0cafccf1
+  - type: implements
+    from: SYM-m1-execution-app-events-intentkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:02:30.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48fcb8530df4
+  - type: covered_by
+    from: SYM-m1-execution-app-events-intentkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:02:30.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57d5f343fa87
+  - type: executable_for
+    from: SYM-m1-execution-app-accountfigures-test-testaccountfigures
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:08:00.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9af4ebcdc9ae
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-oneaccount
+    to: TEST-core-budget-ledger
+    created_at: 2027-01-02T04:11:18.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af4c5bc1ff9c

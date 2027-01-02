@@ -1609,3 +1609,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1189ce692854
+  - type: implements
+    from: SYM-m1-views-app-fiefview-wakes-wakedetail
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:38:08.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d98cf15d89ed
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-wakedetail
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:38:08.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65de8110657a
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-wakedetail
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:38:08.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfd6516f95f3
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-wakedetail
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:38:08.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a746de54125
+  - type: executable_for
+    from: SYM-m1-cmd-core-attentionstart-test-testastartingcorewarnsofnounreadplugins
+    to: TEST-attention-plugins-awaited
+    created_at: 2027-01-01T21:23:24.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3442412af92
+  - type: executable_for
+    from: SYM-m1-cmd-core-failurelog-test-testcommandfailures
+    to: TEST-core-command-failure-log
+    created_at: 2027-01-02T03:17:29.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6a9b4e04800

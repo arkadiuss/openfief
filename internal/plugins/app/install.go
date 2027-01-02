@@ -27,6 +27,9 @@ var (
 	ErrNotTrusted = errors.New("image refused by the trust policy")
 	// ErrConfig reports a config the manifest's config schema rejects.
 	ErrConfig = errors.New("config rejected")
+	// ErrSettingMissing reports a setting the new version's config schema
+	// requires that the config gives no value for.
+	ErrSettingMissing = errors.New("a required setting has no value; give it in --config")
 	// ErrSecretInUse reports an install or upgrade whose instance would
 	// mount a Secret another installed instance already names: two
 	// instances never share a Secret (D-89). Names join the instance and
@@ -70,6 +73,9 @@ type Instance struct {
 	// Ready is the status of its Ready condition, with the reason when it is
 	// not True, such as "False (NoGrant)"; empty before the operator saw it.
 	Ready string
+	// UpToDate is the status of its UpToDate condition, written as Ready is:
+	// Unknown before the operator answered about the Plugin as it is now.
+	UpToDate string
 	// Pending reports permissions waiting for the owner's approval.
 	Pending bool
 	// ClusterService is the in-cluster service the Plugin names (D-74);
@@ -299,12 +305,31 @@ func (in *Installer) verify(ctx context.Context, image plugins.ImageRef, config 
 	if err != nil {
 		return plugins.SignedImage{}, plugins.TrustDecision{}, fmt.Errorf("%w: %w", ErrNotTrusted, err)
 	}
-	if in.ValidateConfig != nil {
-		if cfgErr := in.ValidateConfig(signed.Manifest.ConfigSchema, config); cfgErr != nil {
-			return plugins.SignedImage{}, plugins.TrustDecision{}, fmt.Errorf("%w: %w", ErrConfig, cfgErr)
-		}
+	if err := in.checkConfig(signed.Manifest.ConfigSchema, config); err != nil {
+		return plugins.SignedImage{}, plugins.TrustDecision{}, err
 	}
 	return signed, decision, nil
+}
+
+// checkConfig checks config against schema, naming any required setting it
+// lacks. What the schema rejects isn't quoted when the config holds a value
+// the schema marks as secret.
+func (in *Installer) checkConfig(schema, config []byte) error {
+	if missing := plugins.MissingSettings(schema, config); len(missing) > 0 {
+		return fmt.Errorf("%w: %w: %s", ErrConfig, ErrSettingMissing, strings.Join(missing, ", "))
+	}
+	if in.ValidateConfig == nil {
+		return nil
+	}
+	err := in.ValidateConfig(schema, config)
+	if err == nil {
+		return nil
+	}
+	secrecy := plugins.SecretSettings(schema)
+	if len(secrecy.Found(config)) > 0 {
+		return fmt.Errorf("%w: the details are withheld, since the config holds a setting its schema marks as secret", ErrConfig)
+	}
+	return fmt.Errorf("%w: %w", ErrConfig, err)
 }
 
 // configHosts lists the hosts p's config gives (D-75); none for a config

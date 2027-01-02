@@ -129,7 +129,7 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 			return execution.Corrected{}, fmt.Errorf("releasing the unfilled part: %w", err)
 		}
 	}
-	s.note, s.unmoved = "order.corrected", true
+	s.note, s.unmoved = fiefsapp.KindOrderCorrected, true
 	s.changed = append(s.changed, p.with(&order))
 	return did, nil
 }
@@ -236,7 +236,7 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 			return refused
 		}
 		out.Settlement = found
-		s.note, s.session = "order.settled_at_booked", ownerSession
+		s.note, s.session = fiefsapp.KindOrderSettledAtBooked, ownerSession
 		next := p.with(&order)
 		if p.Intent.State == execution.StateReleased && order.Filled().IsZero() {
 			// Released already, before the broker confirmed more: nothing is left to end.
@@ -286,7 +286,7 @@ func (s *step) awaitOwner() error {
 	if err != nil {
 		return fmt.Errorf("the fief: %w", err)
 	}
-	s.next, s.event = next, string(fiefs.EventSuspend)
+	s.next, s.event = next, fiefsapp.KindFiefSuspend
 	return nil
 }
 

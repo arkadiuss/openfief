@@ -1889,3 +1889,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b8774e9dfd1
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getdrawdownlimitpercentofpeak
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:33:18.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3249e467be9
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getdrawdownlimitpercentofpeak
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:33:18.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f29dd39d7fa
+  - type: verified_by
+    from: SCEN-tooling-upgrade-new-day
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:23:10.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a550f20f827

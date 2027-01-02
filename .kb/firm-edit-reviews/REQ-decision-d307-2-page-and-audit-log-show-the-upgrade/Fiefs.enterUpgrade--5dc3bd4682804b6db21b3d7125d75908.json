@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d307-2-page-and-audit-log-show-the-upgrade",
+  "sourceFile": "internal/fiefs/app/agentupgrades.go",
+  "symbol": "Fiefs.enterUpgrade",
+  "verdict": "keeps",
+  "note": "The event's kind is the constant KindFiefAgentUpgraded with the text fief.agent_upgraded it had, which the audit log still writes as the change agent_upgraded.",
+  "statementHash": "sha256:fa5d244bc9934f6c9d79edb18755dc0fed7f860f4623af84f4c1531adc971315",
+  "codeHash": "sha256:12ca5c965f2dda91ad4b7c6aa52408a1e5ecc882e679f95a33e002a58ef29e32",
+  "startLine": 98,
+  "endLine": 122,
+  "recordedAt": "2027-01-01T23:44:08.179Z"
+}

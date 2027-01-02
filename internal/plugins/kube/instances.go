@@ -95,6 +95,20 @@ func describePlugin(in *app.Instance, p *v1alpha1.Plugin) {
 		}
 	}
 	describeStatus(in, &p.Status)
+	in.UpToDate = upToDate(p)
+}
+
+// upToDate is the Plugin's UpToDate condition as Instance.Ready is written:
+// Unknown until the operator answered about this generation (D-308).
+func upToDate(p *v1alpha1.Plugin) string {
+	c := meta.FindStatusCondition(p.Status.Conditions, v1alpha1.ConditionUpToDate)
+	switch {
+	case c == nil || c.ObservedGeneration != p.Generation:
+		return string(metav1.ConditionUnknown)
+	case c.Status == metav1.ConditionTrue:
+		return string(c.Status)
+	}
+	return string(c.Status) + " (" + c.Reason + ")"
 }
 
 // describeStatus copies what the operator reported about a Plugin: an
@@ -135,10 +149,10 @@ func (s *Instances) Create(ctx context.Context, p *plugins.Plugin, g *plugins.Gr
 			return err
 		}
 	}
-	if err := s.Client.Create(ctx, plugin); err != nil {
+	if err := s.Client.Create(ctx, plugin, client.FieldOwner(cliManager)); err != nil {
 		return fmt.Errorf("create plugin %q: %w", p.Name, err)
 	}
-	if err := s.Client.Create(ctx, grant); err != nil {
+	if err := s.Client.Create(ctx, grant, client.FieldOwner(cliManager)); err != nil {
 		return fmt.Errorf("create plugin grant %q: %w", p.Name, err)
 	}
 	return nil
@@ -259,7 +273,8 @@ func OwnerSigners(ctx context.Context, c client.Reader) ([]plugins.Signer, error
 }
 
 // Resources returns an install's Plugin and PluginGrant resources in the
-// openfief namespace.
+// openfief namespace. The Plugin repeats the signed manifest without its
+// config schema, which the operator reads from the image (D-308).
 func Resources(p *plugins.Plugin, g *plugins.Grant) (*v1alpha1.Plugin, *v1alpha1.PluginGrant) {
 	m := &p.Manifest
 	plugin := &v1alpha1.Plugin{
@@ -271,7 +286,6 @@ func Resources(p *plugins.Plugin, g *plugins.Grant) (*v1alpha1.Plugin, *v1alpha1
 				Capabilities:     strs(m.Capabilities),
 				Egress:           hosts(m.Egress),
 				DataTiers:        strs(m.DataTiers),
-				ConfigSchema:     raw(m.ConfigSchema),
 				BrowserPath:      m.BrowserPath,
 				EgressFromConfig: slices.Clone(m.EgressFromConfig),
 				CrossCheckPrices: m.CrossCheckPrices,

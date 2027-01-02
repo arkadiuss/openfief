@@ -1805,3 +1805,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c15e2a841e79
+  - type: implements
+    from: SYM-m1-execution-postgres-wakes-store-countsofwakes
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:41:24.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdf02daaddf6
+  - type: covered_by
+    from: SYM-m1-execution-postgres-wakes-store-countsofwakes
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:24.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cbd38d4057c
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeplan
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:11:39.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-890ed1fabbfc
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeplan
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:11:39.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d669298997be
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:20:25.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b15075bfa83
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:20:25.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a37268494df
+  - type: implements
+    from: SYM-m1-plugins-cli-handover-pluginwords
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:31:48.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6012ebbc25ef
+  - type: covered_by
+    from: SYM-m1-plugins-cli-handover-pluginwords
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:31:48.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93ed389f5318
+  - type: specified_by
+    from: REQ-tooling-upgrade-new-day
+    to: SCEN-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:23:13.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80cc525329c4

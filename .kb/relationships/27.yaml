@@ -1756,3 +1756,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-547633000cdd
+  - type: implements
+    from: SYM-m1-views-app-fiefview-wakes-trades
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:35:36.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0898f28d9996
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-trades
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:35:36.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fe9fd2ad69
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-trades
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:35:36.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98b5b926b0de
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-trades
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:35:36.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04a6969494ab
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakereview-number
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:00:58.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c837b4eb0d
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakereview-number
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:00:58.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de25a7fbc925
+  - type: implements
+    from: SYM-m1-plugins-app-handover-field
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:25:03.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62f39efb05f4
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-field
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:25:04.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0daf6183db4c
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-field
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:25:04.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9f8937627bb

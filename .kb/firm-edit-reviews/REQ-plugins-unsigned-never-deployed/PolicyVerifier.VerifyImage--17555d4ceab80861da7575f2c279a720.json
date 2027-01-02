@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-unsigned-never-deployed",
+  "sourceFile": "internal/plugins/operator/verify.go",
+  "symbol": "PolicyVerifier.VerifyImage",
+  "verdict": "keeps",
+  "note": "Only the two results for a trusted signature also carry the signed config schema; every refusal is unchanged.",
+  "statementHash": "sha256:9207bd411f3c712a72beb88338fc7dfabaff6529b58d94590195178a6ff962f6",
+  "codeHash": "sha256:19b2a9ba26832e4437ae7fe14bf3e54845ea47f826e451a6d82ed9e795a3d85a",
+  "startLine": 122,
+  "endLine": 151,
+  "recordedAt": "2027-01-02T03:30:22.096Z"
+}

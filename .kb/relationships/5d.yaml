@@ -1763,3 +1763,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9942bc3b46c5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-reset
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:00:41.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbf4c2431d56
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-reset
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:00:41.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5ce7785f8a1
+  - type: implements
+    from: SYM-m1-views-connectapi-wakes-fiefservice-getfiefwake
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:39:41.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e6b2696e0d4
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-fiefservice-getfiefwake
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:39:42.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fc389f75ca6
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-fiefservice-getfiefwake
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:39:42.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c368edf862d1
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-fiefservice-getfiefwake
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:39:42.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc0c132c3bf3
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-getfiefid
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:39:49.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69eeb7ef2b1e
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-getfiefid
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:39:49.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2b7c3cabe0b

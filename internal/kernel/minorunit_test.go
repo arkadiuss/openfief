@@ -16,6 +16,8 @@ func TestMinorUnit(t *testing.T) {
 		"nothing":              {"0", "PLN", "0", "0"},
 		"no minor unit at all": {"1000.4", "JPY", "1000", "1001"},
 		"three places":         {"1.2341", "KWD", "1.234", "1.235"},
+		"the Iraqi dinar":      {"1.2341", "IQD", "1.234", "1.235"},
+		"the Libyan dinar":     {"1.2341", "LYD", "1.234", "1.235"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -32,5 +34,25 @@ func TestMinorUnit(t *testing.T) {
 				t.Errorf("%s is %s and %s, want %s and %s", tt.amount, down, up, tt.down, tt.up)
 			}
 		})
+	}
+}
+
+// TestMinorPlacesAgrees checks over every code there can be that an amount is paid with as many
+// decimal places as its currency's smallest unit has.
+func TestMinorPlacesAgrees(t *testing.T) {
+	t.Parallel()
+	const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	for _, a := range letters {
+		for _, b := range letters {
+			for _, d := range letters {
+				c, err := kernel.ParseCurrency(string([]rune{a, b, d}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if c.MinorPlaces() != c.Places() {
+					t.Errorf("%s: MinorPlaces() = %d, Places() = %d", c, c.MinorPlaces(), c.Places())
+				}
+			}
+		}
 	}
 }

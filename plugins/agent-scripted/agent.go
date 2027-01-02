@@ -35,9 +35,16 @@ type agent struct {
 	retryAfter time.Duration
 }
 
-// wake plays the script once.
+// wake plays the script once, and ends the wake with a review of what it read and did (D-298).
 func (a *agent) wake(ctx context.Context, w *openfief.Wake) error {
 	if w.Details().GetCause() == agentv1.WakeCause_WAKE_CAUSE_EVENTS && !a.cfg.Script.WakesOnEvents() {
+		// The script sends nothing then, and still says where the fief stands.
+		view, err := look(ctx, w)
+		if err != nil {
+			a.unreviewed(ctx, err)
+			return nil
+		}
+		a.review(ctx, w, view, nil)
 		return nil
 	}
 	view, err := look(ctx, w)
@@ -51,7 +58,66 @@ func (a *agent) wake(ctx context.Context, w *openfief.Wake) error {
 		return fmt.Errorf("decide: %w", err)
 	}
 	a.log.InfoContext(ctx, "the script decided", "intents", len(plan.Intents), "left_out", plan.LeftOut)
-	return blameless(a.send(ctx, w, &plan))
+	sent := &answered{to: w}
+	if err := a.send(ctx, sent, &plan); err != nil {
+		return blameless(err)
+	}
+	a.review(ctx, w, view, sent.answers())
+	return nil
+}
+
+// reviewer writes a wake's review, as openfief.Wake does.
+type reviewer interface {
+	Details() *agentv1.Wake
+	LastReview() *agentv1.WrittenReview
+	OpenIntents(ctx context.Context) ([]*agentv1.Intent, error)
+	WriteReview(ctx context.Context, r *agentv1.Review) error
+}
+
+// review writes the wake's review. One that can't be written changes nothing else: the wake ends
+// as it would have, and its intents stand.
+func (a *agent) review(ctx context.Context, w reviewer, view *script.View, answers []*agentv1.Intent) {
+	open, err := w.OpenIntents(ctx)
+	if err == nil {
+		err = w.WriteReview(ctx, script.Review(a.cfg.Script, view, &script.Done{
+			Events: w.Details().GetEvents(), Last: w.LastReview(), Answers: answers, Open: open,
+		}))
+	}
+	if err != nil {
+		a.unreviewed(ctx, err)
+	}
+}
+
+// unreviewed logs a review that wasn't written by its error's kind alone: the text could hold
+// what the agent knows of the owner (GR-12).
+func (a *agent) unreviewed(ctx context.Context, err error) {
+	a.log.WarnContext(ctx, "the wake's review wasn't written", "error", openfief.LogSafe(err))
+}
+
+// answered keeps the intents the core answered with, for the review.
+type answered struct {
+	to submitter
+
+	mu  sync.Mutex
+	got []*agentv1.Intent
+}
+
+// Submit sends the intent and keeps the answer.
+func (s *answered) Submit(ctx context.Context, in *openfief.NewIntent) (*agentv1.Intent, error) {
+	got, err := s.to.Submit(ctx, in)
+	if err == nil && got != nil {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		s.got = append(s.got, got)
+	}
+	return got, err //nolint:wrapcheck // send reads it as the core's own
+}
+
+// answers returns the intents kept so far.
+func (s *answered) answers() []*agentv1.Intent {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return slices.Clone(s.got)
 }
 
 // look reads all that a script goes by.

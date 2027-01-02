@@ -11,7 +11,9 @@ COPY sdk/go/ sdk/go/
 COPY plugins/ plugins/
 ARG TARGETOS
 ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/plugin ./plugins/agent-scripted
+# Go's build cache is a BuildKit cache mount: one Dockerfile reuses what another already compiled.
+RUN --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/plugin ./plugins/agent-scripted
 
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 # The plugin's manifest (D-42), signed with the image: written from manifest.json by `task plugins:labels`.

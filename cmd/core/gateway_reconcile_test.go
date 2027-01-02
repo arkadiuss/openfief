@@ -12,6 +12,7 @@ import (
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
 // holds opens fief-1 and has it buy 10 units.
@@ -453,7 +454,7 @@ func TestFiefThatCannotBeReadFailsTheReconciliation(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	f.trading(t, "fief-2")
-	_, err := f.pool.Exec(t.Context(), "ALTER TABLE fiefs.fief DISABLE TRIGGER ALL; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
+	_, err := f.pool.Exec(t.Context(), "ALTER TABLE fiefs.fief DISABLE TRIGGER USER; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
 	noErr(t, "damaging the fief", err)
 	c, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
 	if err == nil || c.Failed != executionapp.FailedLedger {
@@ -547,7 +548,7 @@ func TestSuspensionThatFailedIsDoneByTheNextRun(t *testing.T) {
 	f.clock.pass(time.Minute)
 	f.run(t)
 	f.clock.pass(30 * time.Second)
-	f.outbox.fails = "fief." + string(fiefs.EventSuspend)
+	f.outbox.fails = fiefsapp.KindFiefSuspend
 	if err := f.gateway.Run(t.Context()); !errors.Is(err, errOutboxDown) {
 		t.Fatalf("running: %v, want the outbox's failure", err)
 	}

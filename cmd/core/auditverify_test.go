@@ -158,11 +158,11 @@ func oldestAuditEntry(t *testing.T, pool *pgxpool.Pool) string {
 	return id
 }
 
-// tamperWithAudit runs sql on the log as the database's administrator can,
-// with the append-only trigger off.
+// tamperWithAudit runs sql on the log as the log's owner in the database can:
+// with the rights it gave up taken back and the append-only trigger off.
 func tamperWithAudit(t *testing.T, pool *pgxpool.Pool, sql string) {
 	t.Helper()
-	if _, err := pool.Exec(t.Context(), "ALTER TABLE identity.audit_log DISABLE TRIGGER audit_log_append_only; "+sql); err != nil {
+	if _, err := pool.Exec(t.Context(), "GRANT UPDATE, DELETE ON identity.audit_log TO CURRENT_USER; ALTER TABLE identity.audit_log DISABLE TRIGGER audit_log_append_only; "+sql); err != nil {
 		t.Fatalf("%s: %v", sql, err)
 	}
 }

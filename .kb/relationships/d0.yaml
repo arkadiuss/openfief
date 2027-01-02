@@ -1777,3 +1777,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7b72838dc7d
+  - type: implements
+    from: SYM-m1-identity-auditsignature-validatesignatureentry
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:02:49.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87d420909d42
+  - type: covered_by
+    from: SYM-m1-identity-auditsignature-validatesignatureentry
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:02:49.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-493f8be593c3
+  - type: implements
+    from: SYM-m1-identity-app-refusedsignatures-auth-enterrefused
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:04:42.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77f36a70b12e
+  - type: covered_by
+    from: SYM-m1-identity-app-refusedsignatures-auth-enterrefused
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:04:42.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11fd14a1ff32
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-review-done
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:02:54.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9fc2193cb7e
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-review-done
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:02:54.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22dec99fa9a8
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:39:13.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e33cc27417ef
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:39:13.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc992f9f512d
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-tell
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:14:34.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d894edc35f
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-tell
+    to: TEST-core-wake-events
+    created_at: 2027-01-02T00:14:34.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10d8610084d9
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-tell
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:14:34.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34a2f5a31469

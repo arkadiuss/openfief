@@ -1644,20 +1644,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ab104931fbc
-  - type: implements
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-enqueue
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:43:21.880Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c55ab6be41f5
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-enqueue
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:43:22.021Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0259ef87a92c
   - type: covered_by
     from: SYM-rights-cmd-core-authzwait-reporting
     to: TEST-core-view-plugins-after-sweep
@@ -2015,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c9b52931243
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-unwritable
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:06:42.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4404a79b0530

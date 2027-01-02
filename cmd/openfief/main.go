@@ -7,9 +7,10 @@
 //	openfief enroll [--origin https://HOST | --port 8080] [--ttl 15m]
 //	openfief plugin install <catalog-name|image@sha256:...> [--name NAME] [--config FILE]
 //	                        [--cluster-service NAMESPACE/SERVICE:PORT]
-//	                        [--trusted-signers FILE] [--yes] [--print]
+//	                        [--trusted-signers FILE] [--yes] [--export]
 //	openfief plugin upgrade <instance> <catalog-version|image@sha256:...> [--config FILE]
-//	                        [--trusted-signers FILE] [--yes]
+//	                        [--trusted-signers FILE] [--yes] [--export]
+//	openfief plugin handover <instance> [--yes]
 //	openfief plugin uninstall <instance> [--yes]
 //	openfief plugin list
 //	openfief check balances [--all] [--json]
@@ -18,10 +19,14 @@
 // install reads the catalog entry or the image, verifies the image's
 // signature with the operator's trust policy and signature check, shows the
 // permissions its signed manifest requests and, once the owner confirms,
-// creates the Plugin and a PluginGrant approving exactly those; --print
-// writes them as YAML for GitOps instead. upgrade verifies a new version the
-// same way, shows how its requested permissions differ and, once the owner
-// confirms, replaces the Plugin and its grant (D-90). uninstall deletes an
+// creates the Plugin and a PluginGrant approving exactly those; --export
+// (or --print, its older name) writes them as YAML for GitOps instead.
+// upgrade verifies a new version the same way, shows how its requested
+// permissions and its settings differ and, once the owner confirms,
+// replaces the Plugin and its grant (D-90); with --export it writes them as
+// YAML and changes nothing (D-308). handover gives up what only the CLI holds
+// of an instance that Git applies, once the owner confirms, so that what Git
+// drops goes (D-308). uninstall deletes an
 // instance's PluginGrant, Plugin and its Secrets (D-58, D-89).
 // enroll has the core issue D-60's one-time link for the first passkey by
 // running core enroll-link in its pod (D-80): with --origin, for that

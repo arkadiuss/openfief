@@ -1763,20 +1763,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2291c2cc79a
-  - type: implements
-    from: SYM-m1-cmd-core-wakeevents-answered
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:44:23.640Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-78a66a32ccc8
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-answered
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:44:23.755Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e6b73048d3ce
   - type: validates
     from: TEST-core-drawdown-watch
     to: SCEN-execution-drawdown-latest-prices
@@ -2064,3 +2050,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74c11fb42d56
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantkeptforotherfigures
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:21:39.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c710d2ead9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-protomessage
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:01:08.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f073b3a56e57
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-protomessage
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:01:08.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d844544313f8
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpeak
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:28:55.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e80f4e2c608b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpeak
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:28:55.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a12ebfcfdeee
+  - type: implements
+    from: SYM-m1-cmd-core-ownersanswer-test-ledgerfixture-saidanswers
+    to: REQ-execution-owners-answer
+    created_at: 2027-01-01T23:04:26.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ec6e09fed9
+  - type: covered_by
+    from: SYM-m1-cmd-core-ownersanswer-test-ledgerfixture-saidanswers
+    to: TEST-execution-owners-answer
+    created_at: 2027-01-01T23:04:27.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1f2c0790a9a

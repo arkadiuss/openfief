@@ -40,6 +40,9 @@ func fiefCalls(t *testing.T, c viewsv1connect.FiefServiceClient, session string,
 		"GetFiefWaiting": func() error {
 			return outcome(c.GetFiefWaiting(ctx, connect.NewRequest(&viewsv1.GetFiefWaitingRequest{Origin: localUI, SessionToken: session, FiefId: string(id)})))
 		},
+		"ListFiefWakes": func() error {
+			return outcome(c.ListFiefWakes(ctx, connect.NewRequest(&viewsv1.ListFiefWakesRequest{Origin: localUI, SessionToken: session, FiefId: string(id)})))
+		},
 		"ListFiefHistory": func() error {
 			return outcome(c.ListFiefHistory(ctx, connect.NewRequest(&viewsv1.ListFiefHistoryRequest{Origin: localUI, SessionToken: session, FiefId: string(id)})))
 		},

@@ -128,7 +128,7 @@ func (s *agentService) Wake(ctx context.Context, req *connect.Request[agentv1.Wa
 	if stream.Send(&agentv1.WakeResponse{}) != nil {
 		return refusal(connect.CodeCanceled, errWakeStopped)
 	}
-	err = s.work(ctx, &Wake{id: id, details: resp.Msg.GetWake(), tools: s.tools})
+	err = s.work(ctx, &Wake{id: id, details: resp.Msg.GetWake(), last: resp.Msg.GetLastReview(), tools: s.tools})
 	if err == nil {
 		return nil
 	}
@@ -232,11 +232,26 @@ func logWake(ctx context.Context, msg string, err error) {
 type Wake struct {
 	id      string
 	details *agentv1.Wake
+	last    *agentv1.WrittenReview
 	tools   agentv1connect.AgentToolsServiceClient
 }
 
 // Details says why the agent was woken and what happened since.
 func (w *Wake) Details() *agentv1.Wake { return w.details }
+
+// LastReview returns the latest review that this install wrote of its fief, nil before the first:
+// where the agent starts from (D-298).
+func (w *Wake) LastReview() *agentv1.WrittenReview { return w.last }
+
+// WriteReview writes the wake's review, which an agent ends a wake with (D-298). A wake has one:
+// the same one again succeeds, so a call whose answer got lost is made again, and another one
+// fails. One over a limit of the contract fails with a text that says which part.
+func (w *Wake) WriteReview(ctx context.Context, r *agentv1.Review) error {
+	if _, err := w.tools.WriteReview(ctx, connect.NewRequest(&agentv1.WriteReviewRequest{WakeId: w.id, Review: r})); err != nil {
+		return fmt.Errorf("write a review: %w", err)
+	}
+	return nil
+}
 
 // Fief returns the agent's fief as it is now.
 func (w *Wake) Fief(ctx context.Context) (*agentv1.Fief, error) {

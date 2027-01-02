@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/order.go",
   "symbol": "FillBooking",
   "verdict": "keeps",
-  "note": "The execution ID is checked first in every path, after the hand-over too, so a repeat still changes nothing.",
+  "note": "Only gains OtherFigures; Repeated still says that the same fill came again and nothing is to book.",
   "statementHash": "sha256:123f3661e2349a4ba7cb3ae40b367a57083c88424fa7b201d6ce6e829e88bb7f",
-  "codeHash": "sha256:9d83052b34aa647f9433adcfca381621f2622535590e267aa29d943bde9dbda2",
-  "startLine": 61,
-  "endLine": 68,
-  "recordedAt": "2026-12-23T14:10:11.412Z"
+  "codeHash": "sha256:b4d33cf1d43596f63ffaf232c835335d8b204d46b43ba7f9453027bd297169f9",
+  "startLine": 99,
+  "endLine": 110,
+  "recordedAt": "2027-01-01T17:29:06.937Z"
 }

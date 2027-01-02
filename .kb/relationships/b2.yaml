@@ -1882,3 +1882,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3cafe85f1ec
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:09:03.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85dbbcc040bc
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:09:04.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49787d5cd30d
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-requiredat
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:27:59.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2908ae7c28
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-requiredat
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:27:59.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01424f7cec58
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-test-declaredkinds
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:43.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa68cff6c37f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-test-declaredkinds
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:43.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db2b2ad470b
+  - type: implements
+    from: SYM-m1-fiefs-app-closes-storedcloses-read
+    to: REQ-core-fief-closes-read-once
+    created_at: 2027-01-02T06:21:32.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f35784ab4f7c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-storedcloses-read
+    to: TEST-core-fief-closes-read
+    created_at: 2027-01-02T06:21:32.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eb7601220c3
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-storedcloses-read
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:21:32.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd267b160dd

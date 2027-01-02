@@ -135,6 +135,8 @@ type core struct {
 	authz io.Closer
 	// access is what start settles about grants once the plugins are read.
 	access access
+	// auth writes some audit entries after their answers, which shutdown waits for.
+	auth *identityapp.Auth
 }
 
 // ingestDeps returns the ledger, with valuation's import hook (D-36), and
@@ -263,7 +265,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, &acc, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return withFiefsOwner(&core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps, agentTrading, acc.fiefs.installs()), auth, cfg.Auth.Origins, authz, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn.waitingWhile(untilComplete(demoHistory(pool, &cfg.Auth))), authz: acc.closer, access: acc, trading: agentTrading}, pool, cfg, auth, askCallers, now, log)
+	return withFiefsOwner(&core{auth: auth, agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps, agentTrading, acc.fiefs.installs()), auth, cfg.Auth.Origins, authz, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn.waitingWhile(untilComplete(demoHistory(pool, &cfg.Auth))), authz: acc.closer, access: acc, trading: agentTrading}, pool, cfg, auth, askCallers, now, log)
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the

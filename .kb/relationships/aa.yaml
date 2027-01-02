@@ -1896,3 +1896,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2baa3be928a8
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-review-test-reviewed
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:12:47.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d051ae018f4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-descriptor
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:48:34.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40b34623ebf9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-descriptor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:48:34.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a64f66c68603
+  - type: implements
+    from: SYM-m1-views-app-fiefview-wakes-views-mayreadreviews
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:37:56.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60dd51ca5fe4
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-views-mayreadreviews
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:37:56.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f0e8311e4db
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-views-mayreadreviews
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:37:56.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7a1fd8fe0c4
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-views-mayreadreviews
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:37:56.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0399dec011a6

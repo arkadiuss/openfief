@@ -80,21 +80,24 @@ func (a *Auth) FinishRevocation(ctx context.Context, origin, token, ceremonyID s
 		return SignedRevocation{}, fmt.Errorf("reading a revocation kept aside: %w", jsonErr)
 	}
 	out := SignedRevocation{Order: identity.RevocationOrder{Session: s.ID, Origin: o, Fief: state.Fief, ExpiresAt: c.ExpiresAt}}
-	person, keys, err := a.signers(ctx, o)
+	refused := func(err error) error {
+		return a.signatureRefused(ctx, &s, identity.ActionRevocationSigned, out.Order.SignedRefs(), err)
+	}
+	person, keys, err := a.signersOf(ctx, o, refused)
 	if err != nil {
 		return SignedRevocation{}, err
 	}
 	got, sig, err := a.ceremonies.FinishRevocation(o, &person, keys, &out.Order, state.Nonce, credential)
 	if err != nil {
-		return SignedRevocation{}, fmt.Errorf("%w: %w", ErrRevocationNotSigned, err)
+		return SignedRevocation{}, refused(fmt.Errorf("%w: %w", ErrRevocationNotSigned, err))
 	}
 	by, err := a.signedBy(o, keys, &got)
 	if err != nil {
-		return SignedRevocation{}, fmt.Errorf("%w: %w", ErrRevocationNotSigned, err)
+		return SignedRevocation{}, refused(fmt.Errorf("%w: %w", ErrRevocationNotSigned, err))
 	}
 	err = a.briefly(ctx, func(ctx context.Context) error { return a.useSigner(ctx, &s, by) })
 	if errors.Is(err, ErrSignatureRefused) {
-		return SignedRevocation{}, fmt.Errorf("%w: %w", ErrRevocationNotSigned, err)
+		return SignedRevocation{}, refused(fmt.Errorf("%w: %w", ErrRevocationNotSigned, err))
 	}
 	if err != nil {
 		return SignedRevocation{}, err

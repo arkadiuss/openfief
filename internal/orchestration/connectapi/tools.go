@@ -16,6 +16,7 @@ import (
 	"connectrpc.com/connect"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/orchestration"
 	"github.com/arkadiuss/openfief/internal/orchestration/app"
 	"github.com/arkadiuss/openfief/internal/orchestration/app/agenttools"
 	agentv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
@@ -23,9 +24,9 @@ import (
 )
 
 const (
-	// maxRequestBytes caps one request message before the caller is checked (D-184): each has a
-	// few short fields.
-	maxRequestBytes = 16 << 10
+	// maxRequestBytes caps one request message before the caller is checked (D-184). The largest
+	// is a review, whose texts are 12000 characters at most (orchestration.MaxReviewRunes).
+	maxRequestBytes = 64 << 10
 	// callTime is how long one call may take: a broker may be slow to take an order.
 	callTime = time.Minute
 )
@@ -54,6 +55,7 @@ type Tools interface {
 	Intent(ctx context.Context, c agenttools.Caller, wake, id string) (agenttools.Intent, error)
 	List(ctx context.Context, c agenttools.Caller, wake string, p agenttools.Page) ([]agenttools.Intent, bool, error)
 	Withdraw(ctx context.Context, c agenttools.Caller, wake, id string) (agenttools.Intent, error)
+	WriteReview(ctx context.Context, c agenttools.Caller, wake string, r *orchestration.Review) error
 }
 
 var _ Tools = (*agenttools.Tools)(nil)
@@ -98,7 +100,16 @@ func (s *toolsService) GetWake(ctx context.Context, req *connect.Request[agentv1
 	if err != nil {
 		return nil, err //nolint:wrapcheck // admit says what the agent is told
 	}
-	return connect.NewResponse(&agentv1.GetWakeResponse{Wake: wakeProto(&w)}), nil
+	return connect.NewResponse(&agentv1.GetWakeResponse{Wake: wakeProto(&w), LastReview: writtenReviewProto(w.LastReview)}), nil
+}
+
+// WriteReview writes the agent's review in the wake. One the contract doesn't allow is left for
+// the tools to refuse, once they know that the caller may ask at all.
+func (s *toolsService) WriteReview(ctx context.Context, req *connect.Request[agentv1.WriteReviewRequest]) (*connect.Response[agentv1.WriteReviewResponse], error) {
+	if err := s.tools.WriteReview(ctx, callerOf(ctx), req.Msg.GetWakeId(), reviewOf(req.Msg.GetReview())); err != nil {
+		return nil, err //nolint:wrapcheck // admit says what the agent is told
+	}
+	return connect.NewResponse(&agentv1.WriteReviewResponse{}), nil
 }
 
 // GetFief returns the agent's fief.
@@ -263,6 +274,13 @@ func (s *toolsService) answer(ctx context.Context, err error) *connect.Error {
 		}
 		out.AddDetail(detail)
 		return out
+	}
+	if errors.Is(err, orchestration.ErrInvalidReview) {
+		// The text says which part is over, and quotes nothing of it.
+		return connect.NewError(connect.CodeInvalidArgument, kernel.PublicTextOf(err))
+	}
+	if errors.Is(err, orchestration.ErrReviewWritten) {
+		return connect.NewError(connect.CodeAlreadyExists, kernel.PublicTextOf(err))
 	}
 	for _, c := range []struct {
 		is   error

@@ -1595,3 +1595,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45f4dff9f3a5
+  - type: implements
+    from: SYM-m1-orchestration-review-unshown
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T19:26:09.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd2a44a25790
+  - type: covered_by
+    from: SYM-m1-orchestration-review-unshown
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T19:26:09.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6e40b44946
+  - type: implements
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:31:36.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb7b245dff53
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:31:36.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2fefac7aa36
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:31:36.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11e072e6c6e8
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:31:36.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dddf4c84ecf
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-newaccountfigures
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:02:21.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24003d5de257
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-newaccountfigures
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:02:21.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de01bc30352a
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-newaccountfigures
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:02:21.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a334fc92bf
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-cashfixture-cashover
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:11:06.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75c8a97d47f0
+  - type: implements
+    from: SYM-m1-fiefs-closes-dayprice
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:16:52.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5c154a42c7e
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-dayprice
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:16:52.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc663261de4b
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-dayprice
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:16:52.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79fcdb239fb5
+  - type: executable_for
+    from: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkrow
+    to: TEST-ingest-xtb-xlsx
+    created_at: 2027-01-02T06:39:24.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46a8c5bf1eb3

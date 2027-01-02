@@ -1623,3 +1623,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81ec9ec3e880
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-texts
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:11:14.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3f0344412b7
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-store-addunknowns
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:57:17.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bd4a3a24d15
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-addunknowns
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:57:17.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e889b24529
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-addunknowns
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:57:17.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c83d1a994db
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalue
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:32:31.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71b580cd3e7c
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalue
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:32:31.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2bbaacf3307
+  - type: implements
+    from: SYM-m1-cmd-core-trading-tradingover
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:15:54.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91117109e239
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-tradingover
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:15:54.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1a177a003b6
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:10:08.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e10c6228872

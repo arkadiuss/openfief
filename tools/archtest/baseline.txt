@@ -45,7 +45,6 @@ plugins | plugins/xtb -> internal/ingest/xtb | built on internal/ before the rul
 
 # Privacy (GR-12): errors logged as they are, whose text may quote a value.
 privacy | cmd/core clusterOrNil logs an error | logs an error raw: pass it through kernel.LogSafe
-privacy | cmd/core main logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core runConnectors logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core startCluster logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/demo-seed fxRates logs an error | logs an error raw: pass it through kernel.LogSafe
@@ -65,3 +64,69 @@ pure-domain | internal/ingest var instanceName | a compiled regular expression h
 
 # Stable tests.
 stable-tests | sdk/go/openfief/run_test.go TestServeConnector time.Sleep | polls an in-process server with sleeps; wait on its readiness instead
+
+# The composition root (docs/dev/code-organization.md#the-composition-root): the ports that
+# cmd/core answers with a rule, a join of two contexts' data or a page of its own, each with where
+# it belongs, and the amounts it works. A type's line names every port it implements.
+root-ports | cmd/core agentEvals: fiefs/app.AgentEvals | decides which image may trade beyond draft_only (D-256): fiefs
+root-ports | cmd/core agentFiefs: orchestration/app/agenttools.Fiefs | joins fiefs, their rules and thesis into the agent's answers: orchestration or fiefs
+root-ports | cmd/core agentGate: fiefs/app.AgentSwitch orchestration/app.Switches | decides whether agents may run (D-212, D-261): orchestration
+root-ports | cmd/core agentIntents: orchestration/app/agenttools.Intents | decides what an agent's intent and withdrawal come to: execution
+root-ports | cmd/core agentPrices: orchestration/app/agenttools.Prices | leaves the disputed closes out of the stored ones: valuation
+root-ports | cmd/core askSessions: modelrouter/app.Askers | decides who may ask the Ask box and as whom: identity or modelrouter
+root-ports | cmd/core auditBacklog: attention/app.AuditBacklog | says when an audit entry is stuck: its thresholds need an owner
+root-ports | cmd/core connectorPrices: execution/app.LatestPrices | says which quoted listing is the instrument's, and prices only that one: execution
+root-ports | cmd/core demoMarker: identity/app.DemoMarker | reads the demo marker's table itself: an adapter
+root-ports | cmd/core fiefAccess: fiefs/app.AgentInstalls identity/app.FiefReader | derives whose each fief is and repairs SpiceDB: fiefs and identity
+root-ports | cmd/core fiefApprovals: execution/app.Requests fiefs/app.Requests fiefs/app.Signers | the kinds of approval of a fief and their rules: fiefs/app
+root-ports | cmd/core fiefAttention: attention/app.Trading attention/app.TradingAgents attention/app.TradingGaps attention/app.TradingReports | derives the attention items of trading: attention or the contexts it reads
+root-ports | cmd/core fiefChanges: views/app/fiefchange.Changing views/app/fiefchange.Core views/app/fiefchange.Ending views/app/fiefchange.Proposing | what the owner's pages change: views/app/fiefchange
+root-ports | cmd/core fiefLedger: fiefs/app.KillClearer fiefs/app.Ledger fiefs/app.ModeChanger fiefs/app.Reactivator fiefs/app.SettingsChanger | joins execution's ledger with fiefs' use cases: fiefs
+root-ports | cmd/core fiefMarkets: orchestration/app.Prices orchestration/app.TradingCalendar | says when a fief's market closed and its prices arrived: orchestration
+root-ports | cmd/core fiefPages: views/app/fiefview.Fiefs views/app/fiefview.Orders | composes the fief pages: views/app/fiefview
+root-ports | cmd/core fiefPlacing: fiefs/app.Outbox | chooses which events place a fief in SpiceDB: fiefs
+root-ports | cmd/core fiefReaders: views/app/fiefview.Readers | decides whose session reads the fief pages: views or identity
+root-ports | cmd/core followedFiefs: orchestration/app.Fiefs | joins fiefs, thesis and rights into what an agent is woken for: orchestration
+root-ports | cmd/core grantCleanup: portfolio/app.PlacementObserver | decides what follows from a removal: identity or portfolio
+root-ports | cmd/core grantDirectory: identity/app.Directory | joins ledger, portfolio and plugins into a grant's targets
+root-ports | cmd/core householdOnly: identity/app.Directory | a command's directory that knows the household alone: identity
+root-ports | cmd/core installReviewer: plugins/app.TokenReviewer | decides whose token an install's is: plugins
+root-ports | cmd/core killSwitch: views/app/killing.Core | composes the kill page and its outcome: views/app/killing
+root-ports | cmd/core maintainerAsker: portfolio/app.Asker | chooses the data tier of each part of the maintainer's question: portfolio
+root-ports | cmd/core maintainerHoldings: portfolio/app.HoldingsReader | decides that a holding without a value means no holdings: portfolio
+root-ports | cmd/core maintainerSessions: portfolio/app.Sessions | derives who views every account: portfolio or identity
+root-ports | cmd/core orderApprovals: attention/app.UnaskedOrders execution/app.OrderRequests | the approval kind of an order and what voids it: execution/app
+root-ports | cmd/core orderEnder: identity/app.ApprovalEnder | decides what an ended approval does to its intent: execution
+root-ports | cmd/core orderTaker: identity/app.ApprovalTaker | takes the approval of an order: execution/app
+root-ports | cmd/core ownerSessions: attention/app.ChangeAuditor attention/app.Owners ingest/app.ChangeAuditor ingest/app.Owners ledger/app.ChangeAuditor ledger/app.Owners modelrouter/app.Owners portfolio/app.ChangeAuditor portfolio/app.Owners thesis/app.Owners valuation/app.AccountOwners valuation/app.ChangeAuditor valuation/app.Owners views/app/fiefchange.Owners views/app/fiefview.Owners views/app/killing.Owners views/app/selling.Owners | decides who is the owner and what they may change: identity
+root-ports | cmd/core ownersRules: fiefs/app.FeeRules | works out a fief's fees by the owner's rule: fiefs
+root-ports | cmd/core placementSync: portfolio/app.PlacementObserver | decides what follows from a placement: portfolio or identity
+root-ports | cmd/core playedAgent: orchestration/app.Runner | the demo's agent in the run that plays its past, a stand-in of the demo's
+root-ports | cmd/core playedAgents: identity/app.Authorizer identity/app.FiefAuthorizer views/app/fiefview.Rights | lets the demo's played agent act, a rule of the demo's run
+root-ports | cmd/core playedPlugins: views/app.Plugins | the demo's installed plugins in the run that plays its past
+root-ports | cmd/core pricedForFiefs: ingest/app.FiefInstruments | joins pending approvals and fiefs into what needs a price: fiefs
+root-ports | cmd/core readTokens: views/app.TokenVerifier | decides which kind of token reads: views or identity
+root-ports | cmd/core saleDesk: views/app/selling.Core | composes the sale page and its outcome: views/app/selling
+root-ports | cmd/core simulatedVenue: execution/app.Calendars | the simulated venue's calendar: execution
+root-ports | cmd/core targetCover: identity/app.TargetCover | joins ledger and portfolio into a grant's accounts: identity's port for facts
+root-ports | cmd/core thesisPlacing: thesis/app.Auditor | chooses which thesis changes place a fief in SpiceDB: fiefs
+root-ports | cmd/core tradingAudit: fiefs/app.Outbox orchestration/app.Auditor | joins fiefs' names and the thesis's version into audit entries: fiefs
+root-ports | cmd/core transferSuggestions: attention/app.TransferSuggestions | derives the transfers to suggest: ledger
+root-ports | cmd/core unlessFiefs: ingest/app.AccountDeletions ingest/app.AccountHistory | refuses to delete an account that had a fief: ledger or ingest
+root-ports | cmd/core viewReviewer: plugins/app.TokenReviewer | decides which plugin tokens are a view's: plugins
+
+root-amounts | cmd/core agentOrderStatus Quantity.Add | says how far an order has filled: execution
+root-amounts | cmd/core agentOrderStatus Quantity.Cmp | says how far an order has filled: execution
+root-amounts | cmd/core agentOrderStatus Quantity.IsZero | says how far an order has filled: execution
+root-amounts | cmd/core costOf Decimal.Add | sums a fief's lots' cost for its page: views/app/fiefview
+root-amounts | cmd/core decisionView Money.IsZero | tests a fee for zero in a view: views/app/fiefview
+root-amounts | cmd/core exitLacks Decimal.Add | sums what an exit lacks: views/app/fiefview
+root-amounts | cmd/core exitLacks Decimal.IsZero | sums what an exit lacks: views/app/fiefview
+root-amounts | cmd/core fiefChanges.AskReapproval Money.Sign | tests a shortfall: fiefs
+root-amounts | cmd/core fiefChoices.free Decimal.Cmp | works out what is free to lease: fiefs
+root-amounts | cmd/core fiefChoices.free Decimal.Sign | works out what is free to lease: fiefs
+root-amounts | cmd/core fiefChoices.free Decimal.Sub | works out what is free to lease: fiefs
+root-amounts | cmd/core fiefLedger.Judged Decimal.Sub | works out a short amount: fiefs
+root-amounts | cmd/core fiefView Decimal.IsZero | tests a drawdown limit for zero: views/app/fiefview
+root-amounts | cmd/core ownersFees.Fee Money.Mul | works out an order's amount for its fee: fiefs
+root-amounts | cmd/core signedNumber Decimal.IsZero | tests what an approval is signed over: fiefs/app

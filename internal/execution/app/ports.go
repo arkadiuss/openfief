@@ -86,6 +86,8 @@ type Placed struct {
 	// Install is the UID of the install of the agent that sent it (Submission.Install), empty
 	// for the owner's own sale.
 	Install string
+	// Wake is the wake it was sent in (Submission.Wake), 0 for none.
+	Wake int64
 }
 
 // NewIntent is an intent to store for the first time.
@@ -98,6 +100,8 @@ type NewIntent struct {
 	MaxFee    kernel.Money
 	// Install is the UID of the install of the agent that sent it, empty for the owner's own.
 	Install string
+	// Wake is the wake it was sent in (Submission.Wake), 0 for none.
+	Wake int64
 }
 
 // Waiting is an intent that holds a reservation and is no order yet: reserved, and
@@ -148,12 +152,16 @@ const (
 	WhyNoTime Why = "no_time"
 	// WhyTaken: another order of its account has a fill with its execution ID.
 	WhyTaken Why = "execution_id_taken"
+	// WhyOtherFigures: its order has a fill with its execution ID and other
+	// units, cost or fee. It may be the broker's correction (D-290), which
+	// nothing books yet.
+	WhyOtherFigures Why = "other_figures"
 )
 
 // Whys returns every one.
 func Whys() []Why {
 	return []Why{
-		WhyOutsideFief, WhyUnexplained, WhyUnreadable, WhyOtherAccount, WhyUnknownIntent, WhyInvalidOrder, WhyFee, WhyNoTime, WhyTaken,
+		WhyOutsideFief, WhyUnexplained, WhyUnreadable, WhyOtherAccount, WhyUnknownIntent, WhyInvalidOrder, WhyFee, WhyNoTime, WhyTaken, WhyOtherFigures,
 	}
 }
 

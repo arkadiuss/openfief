@@ -1288,13 +1288,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4fcec87cb34a
   - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-sleevecash
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:10:06.551Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bdb68a0d6572
-  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-tradeddaily
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T12:55:16.906Z
@@ -1799,20 +1792,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-74202e933d5c
   - type: implements
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-besides
-    to: REQ-core-imported-fill-counts-once
-    created_at: 2026-12-27T08:50:24.256Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dd64337b68f1
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-besides
-    to: TEST-core-simulated-import
-    created_at: 2026-12-27T08:50:24.319Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4c3f36df565f
-  - type: implements
     from: SYM-public-text-tools-archtest-refusals-quoteserror
     to: REQ-tooling-archtest-public-texts
     created_at: 2026-12-29T22:33:09.672Z
@@ -2050,3 +2029,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e544b122e305
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-reading-note
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:58:21.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd7a7e43046
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-note
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:58:21.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e0535f028cf
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-note
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:58:21.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-410648013208
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakeresponse
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:40:14.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bcb8d3bdbb3
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakeresponse
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:40:14.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3077748321b
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-decode
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:17.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02707660264d
+  - type: implements
+    from: SYM-m1-tools-archtest-root-corepackages
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:21:23.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d66df3414dfb
+  - type: implements
+    from: SYM-m1-tools-archtest-root-corepackages
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:21:23.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dd031195cd4
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-corepackages
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:21:23.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f7e80f3fca8
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-corepackages
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:21:23.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f0a76ddbedb
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-sleeves
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:04:17.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cc681b93b6a
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-sleeves
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:04:17.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e255d79d4e95
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-sleeves
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:04:17.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-585602fdf3dd
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcash-sleevecash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:10:43.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8479cab2091e

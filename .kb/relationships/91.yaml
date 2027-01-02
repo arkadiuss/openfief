@@ -2064,3 +2064,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54dba3b6858e
+  - type: executable_for
+    from: SYM-cmd-core-wakes-listed-testafiefswakesarelisted
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T22:02:18.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cd9c38a06b3
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-waitdatabaseimage
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T23:38:56.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-628dc3a70244
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-raceleasechange
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:41:07.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e414f4da9a42

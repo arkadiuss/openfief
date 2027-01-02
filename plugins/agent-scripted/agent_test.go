@@ -5,11 +5,14 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
 	"testing/synctest"
 	"time"
+	"unicode/utf8"
 
 	"connectrpc.com/connect"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -348,6 +351,126 @@ func numbered(n int) []*openfief.NewIntent {
 	out := make([]*openfief.NewIntent, 0, n)
 	for i := range n {
 		out = append(out, &openfief.NewIntent{ID: fmt.Sprintf("a-%d", i)})
+	}
+	return out
+}
+
+// TestItEndsEveryWakeWithAReview has each script end a wake with a review made of that wake's
+// facts, one for events included, which only Trade trades in.
+func TestItEndsEveryWakeWithAReview(t *testing.T) {
+	t.Parallel()
+	for _, name := range []script.Name{script.Trade, script.Burst, script.Refusals, script.Resting} {
+		for _, cause := range []agentv1.WakeCause{agentv1.WakeCause_WAKE_CAUSE_SCHEDULE, agentv1.WakeCause_WAKE_CAUSE_EVENTS} {
+			t.Run(string(name)+" "+cause.String(), func(t *testing.T) {
+				t.Parallel()
+				reviewsAWake(t, name, cause)
+			})
+		}
+	}
+}
+
+// reviewsAWake wakes the script once, told of a fill, and checks the one review it ends with.
+func reviewsAWake(t *testing.T, name script.Name, cause agentv1.WakeCause) {
+	t.Helper()
+	core := agenttest.NewCore(t, setup(), scripted(name).wake)
+	w := scheduled()
+	w.Cause, w.Events = cause, []*agentv1.WakeEvent{{Kind: agentv1.WakeEventKind_WAKE_EVENT_KIND_FILLED}}
+	if err := core.Run(t.Context(), w); err != nil {
+		t.Fatal(err)
+	}
+	got := core.Reviews()
+	if len(got) != 1 {
+		t.Fatalf("%d reviews", len(got))
+	}
+	within(t, got[0])
+	if got[0].GetThesisHolds() != agentv1.ThesisHolds_THESIS_HOLDS_UNSURE || len(got[0].GetHoldings()) != 1 || got[0].GetLooksAgain() != "" {
+		t.Errorf("the review is %v", got[0])
+	}
+	saysTheWake(t, got[0], len(core.Sent()))
+}
+
+// saysTheWake checks that the review's changes are the wake's facts, sent intents among them, and
+// that it claims no thought.
+func saysTheWake(t *testing.T, got *agentv1.Review, sent int) {
+	t.Helper()
+	told := "In this wake the core answered " + strconv.Itoa(sent) + " intents"
+	if sent == 0 {
+		told = "no answer to an intent"
+	}
+	if said := changes(got); !strings.Contains(said, "told of fills: 1") || !strings.Contains(said, told) ||
+		!strings.Contains(said, "The latest close of SYN1 is 90 PLN, of 2026-03-02.") {
+		t.Errorf("the changes are %q", said)
+	}
+	if claimed := strings.ToLower(got.String()); strings.Contains(claimed, "i think") || strings.Contains(claimed, "i believe") {
+		t.Errorf("it claims to have thought: %v", got)
+	}
+}
+
+// TestAReviewThatIsNotWrittenFailsNothing has the core refuse the review: the wake is done and its
+// intents stand.
+func TestAReviewThatIsNotWrittenFailsNothing(t *testing.T) {
+	t.Parallel()
+	g := &unwritable{}
+	scripted(script.Trade).review(t.Context(), g, &script.View{Fief: setup().Fief}, nil)
+	if g.tried != 1 {
+		t.Errorf("it tried %d times", g.tried)
+	}
+}
+
+type unwritable struct{ tried int }
+
+func (*unwritable) Details() *agentv1.Wake                                 { return scheduled() }
+func (*unwritable) LastReview() *agentv1.WrittenReview                     { return nil }
+func (*unwritable) OpenIntents(context.Context) ([]*agentv1.Intent, error) { return nil, nil }
+func (u *unwritable) WriteReview(context.Context, *agentv1.Review) error {
+	u.tried++
+	return errLost
+}
+
+// changes joins the review's changes.
+func changes(r *agentv1.Review) string {
+	out := make([]string, 0, len(r.GetChanges()))
+	for _, c := range r.GetChanges() {
+		out = append(out, c.GetChange())
+	}
+	return strings.Join(out, "\n")
+}
+
+// within checks a review against the contract's limits.
+func within(t *testing.T, r *agentv1.Review) {
+	t.Helper()
+	if len(r.GetChanges()) > 10 || len(r.GetHoldings()) > 100 || len(r.GetIntentions()) > 10 {
+		t.Errorf("the review has too much of something: %v", r)
+	}
+	total := 0
+	for _, text := range texts(t, r) {
+		n := utf8.RuneCountInString(text)
+		total += n
+		if n == 0 || n > 500 {
+			t.Errorf("a text of %d characters: %q", n, text)
+		}
+	}
+	if total > 12000 {
+		t.Errorf("%d characters together", total)
+	}
+}
+
+// texts returns every text of a review, and checks that each change has a source, of 300
+// characters at most.
+func texts(t *testing.T, r *agentv1.Review) []string {
+	t.Helper()
+	out := []string{r.GetNearestInvalidation()}
+	for _, c := range r.GetChanges() {
+		if len(c.GetSources()) == 0 || slices.ContainsFunc(c.GetSources(), func(s string) bool { return utf8.RuneCountInString(s) > 300 }) {
+			t.Errorf("a change without a source, or with one too long: %v", c)
+		}
+		out = append(append(out, c.GetChange()), c.GetSources()...)
+	}
+	for _, h := range r.GetHoldings() {
+		out = append(out, h.GetReason())
+	}
+	for _, i := range r.GetIntentions() {
+		out = append(out, i.GetIntention(), i.GetWaitsFor())
 	}
 	return out
 }

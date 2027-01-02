@@ -1931,3 +1931,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d555b6a16d33
+  - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-newest
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:23:57.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85bc6cfc6898
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-newest
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:23:57.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4fa43529493
+  - type: executable_for
+    from: SYM-m1-test-e2e-snapshotcheck-compare-test-testcompareallowsonlylaterdays
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:25:05.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fe62d9ea134
+  - type: implements
+    from: SYM-m1-orchestration-review-notupperalnum
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:52:26.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5563fddd5f27
+  - type: covered_by
+    from: SYM-m1-orchestration-review-notupperalnum
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:52:27.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19f8ec14b91d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protomessage
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:54:03.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e974171e519a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-protomessage
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:54:03.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3010ae618b48
+  - type: implements
+    from: SYM-m1-execution-postgres-wakes-store-happened
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:41:35.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5cc5c8aa538
+  - type: covered_by
+    from: SYM-m1-execution-postgres-wakes-store-happened
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:35.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e39ce3f85bc
+  - type: implements
+    from: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:41.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476af2c1a9ac
+  - type: covered_by
+    from: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:41.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ac758d9c64a
+  - type: implements
+    from: SYM-m1-execution-app-events-breachkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:04.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8967ca5f51b8
+  - type: covered_by
+    from: SYM-m1-execution-app-events-breachkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:05.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c10bbfdb1b
+  - type: executable_for
+    from: SYM-m1-fiefs-app-sleevecash-test-sleeveoftwo-sleeverole
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:08:34.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-039150c45997

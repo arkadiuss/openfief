@@ -1952,3 +1952,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ddd640c4e76
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-records
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:12:40.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d62aad940ec2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-protomessage
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:50:06.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3da613b274fe
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-protomessage
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:50:06.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7822297d865
+  - type: implements
+    from: SYM-m1-orchestration-app-records-reviewrecords-settle
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:36:21.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c4d18e21438
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-settle
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:36:21.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-062b28bf4a26
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-settle
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:36:21.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc978339ce47

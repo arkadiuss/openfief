@@ -1924,3 +1924,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-254d2d5538a9
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-store-readholdings
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:37:36.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d24c6880ed
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-readholdings
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:37:36.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04658dc7f081
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-readholdings
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:37:36.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8061f920fdd1
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:25:22.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5de7f1346d86
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:25:23.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1337edc51b51
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:38:26.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dd896603717
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:38:26.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26de51f7f668
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-record
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:12:27.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49409869cc1b
+  - type: implements
+    from: SYM-m1-identity-auditsignature-issignatureaction
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:02:37.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9fa16beff6e
+  - type: covered_by
+    from: SYM-m1-identity-auditsignature-issignatureaction
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:02:38.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f0f257f82f0

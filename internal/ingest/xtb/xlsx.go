@@ -618,6 +618,10 @@ func (r *sheetReader) endCell() error {
 		}
 		r.col = c
 	}
+	// One without a reference takes the place after the cell before it.
+	if r.col >= maxColumns {
+		return fmt.Errorf("%w: sheet %q row %d: %w: a cell past the last column", ErrNotWorkbook, r.s.name, r.rowN, errCell)
+	}
 	r.c.V, r.c.Is = r.v.String(), r.is.String()
 	v, err := cellValue(&r.c, r.strs)
 	if err != nil {

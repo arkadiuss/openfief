@@ -1602,20 +1602,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-591b36faffe2
-  - type: covered_by
-    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-closesat
-    to: TEST-core-fief-value
-    created_at: 2026-12-25T02:00:35.345Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-73ffa540fc9a
-  - type: implements
-    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-closesat
-    to: REQ-execution-stored-closes
-    created_at: 2026-12-25T02:00:35.745Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fe4d4a5d4c3a
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-getscope
     to: REQ-views-fief-page-whole-budget
@@ -1847,3 +1833,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2568e05a9a21
+  - type: implements
+    from: SYM-m1-identity-auditsignature-saleorder-signedrefs
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:03:12.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7916be9672
+  - type: covered_by
+    from: SYM-m1-identity-auditsignature-saleorder-signedrefs
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:03:12.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adb296b11c63
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-descriptor
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:56:00.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fe89b83f408
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-descriptor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:56:00.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e54ce762ee71
+  - type: implements
+    from: SYM-m1-plugins-cli-upgrade-confirmupgrade
+    to: REQ-plugins-cli-upgrade-in-git
+    created_at: 2027-01-02T01:32:19.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8dd0643ba3
+  - type: covered_by
+    from: SYM-m1-plugins-cli-upgrade-confirmupgrade
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:32:19.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9a1ef4fdaf5
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-leasechange
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:40:20.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f45c35a218e

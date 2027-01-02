@@ -23,6 +23,20 @@ type world struct {
 	other     bool
 	asked     int
 	later     time.Duration
+	// written are the reviews by install, as the wakes keep them.
+	written map[string]*app.WrittenReview
+}
+
+func (w *world) WriteReview(_ context.Context, id app.WakeID, install string, thesisVersion int, r *orchestration.Review) error {
+	if w.written == nil {
+		w.written = map[string]*app.WrittenReview{}
+	}
+	w.written[install] = &app.WrittenReview{Wake: id, Install: install, ThesisVersion: thesisVersion, Review: *r}
+	return nil
+}
+
+func (w *world) LatestReview(_ context.Context, _ fiefs.ID, install string) (*app.WrittenReview, error) {
+	return w.written[install], nil
 }
 
 func (w *world) Named(_ context.Context, agent fiefsapp.AgentID, name app.WakeName) (app.Wake, error) {
@@ -49,7 +63,7 @@ func (*world) Fief(context.Context, fiefs.ID) (agenttools.Fief, error) {
 }
 
 func (*world) Thesis(context.Context, fiefs.ID) (agenttools.Thesis, error) {
-	return agenttools.Thesis{}, nil
+	return agenttools.Thesis{Version: 3}, nil
 }
 
 func (w *world) tools() *agenttools.Tools {
@@ -137,5 +151,52 @@ func TestCallsAreCapped(t *testing.T) {
 	w.later = time.Hour
 	if n := answered(); n != 300 {
 		t.Errorf("an hour later %d calls were answered, want 300", n)
+	}
+}
+
+// TestWriteReview has the fief's agent write a review, which is checked only once it may call, and
+// read it at its next wake.
+func TestWriteReview(t *testing.T) {
+	t.Parallel()
+	good := orchestration.Review{Holds: orchestration.ThesisHoldsUnsure, Nearest: "None."}
+	w := &world{}
+	tools := w.tools()
+	if wake, err := tools.Wake(t.Context(), caller(), "wake-1"); err != nil || wake.LastReview != nil {
+		t.Fatalf("a wake before the first review: %+v, %v", wake.LastReview, err)
+	}
+	refusesReviews(t, tools, &good)
+	if len(w.written) != 0 {
+		t.Fatalf("a refused review was written: %+v", w.written)
+	}
+	if err := tools.WriteReview(t.Context(), caller(), "wake-1", &good); err != nil {
+		t.Fatal(err)
+	}
+	wake, err := tools.Wake(t.Context(), caller(), "wake-1")
+	if err != nil || wake.LastReview == nil {
+		t.Fatalf("the wake after a review: %+v, %v", wake.LastReview, err)
+	}
+	if got := wake.LastReview; got.ThesisVersion != 3 || got.Wake != 1 || !got.Review.Same(&good) {
+		t.Errorf("the review: %+v", got)
+	}
+}
+
+// refusesReviews has the reviews that the tools don't take: another agent's, before anything of it
+// is looked at, none, and one over a limit.
+func refusesReviews(t *testing.T, tools *agenttools.Tools, good *orchestration.Review) {
+	t.Helper()
+	other := agenttools.Caller{Agent: "agent-2", Install: "uid-two"}
+	for name, tc := range map[string]struct {
+		caller agenttools.Caller
+		review *orchestration.Review
+		want   error
+	}{
+		"not its agent":       {caller: other, review: good, want: agenttools.ErrMayNot},
+		"not its agent, none": {caller: other, want: agenttools.ErrMayNot},
+		"none":                {caller: caller(), want: agenttools.ErrMalformed},
+		"over a limit":        {caller: caller(), review: &orchestration.Review{Holds: orchestration.ThesisHoldsYes}, want: orchestration.ErrInvalidReview},
+	} {
+		if err := tools.WriteReview(t.Context(), tc.caller, "wake-1", tc.review); !errors.Is(err, tc.want) {
+			t.Errorf("%s: %v, want %v", name, err, tc.want)
+		}
 	}
 }

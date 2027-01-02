@@ -1889,3 +1889,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bc97106e6e3
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-sweptport
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:30:19.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf4100e81849
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-oneaccount-cost
+    to: TEST-core-budget-ledger
+    created_at: 2027-01-02T04:11:52.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fbe92a78ea4

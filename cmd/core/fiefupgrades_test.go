@@ -217,7 +217,7 @@ func TestCoresTellOfAnUpgradeOnce(t *testing.T) {
 	f.approves(t, "fief-1")
 	f.upgraded(t, "as it was approved", 0, "made-up/agent:1")
 	f.runs("made-up/agent:2")
-	f.outbox.fails = fiefsapp.EventAgentUpgraded
+	f.outbox.fails = fiefsapp.KindFiefAgentUpgraded
 	f.upgraded(t, "while no entry can be made", 0, "made-up/agent:1")
 	f.outbox.fails = ""
 	const cores = 8

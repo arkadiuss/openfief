@@ -278,7 +278,7 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	if f.ruled {
 		sources = &reconciledRules{reconciledSources: reconciled, rules: executionapp.NewFiefRules(fiefStore)}
 	}
-	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
+	changes := fiefsapp.New(fiefStore, fixtureSleeveCash(f.sources), f.sources, f.sources, store.Store, f.sources, f.outbox).
 		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
 	var broker executionapp.Broker = f.brokers
@@ -818,7 +818,7 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 	breaks := map[string]func(*testing.T, *gatewayFixture){
 		"outbox": func(_ *testing.T, f *gatewayFixture) { f.outbox.fails = "fief.suspend" },
 		"kill's own event": func(_ *testing.T, f *gatewayFixture) {
-			f.outbox.before = func(kind string) {
+			f.outbox.before = func(kind fiefsapp.EventKind) {
 				if kind == "kill.stands" {
 					f.outbox.fails = kind
 				}
@@ -827,7 +827,7 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 		"kill's audit entry": func(_ *testing.T, f *gatewayFixture) { f.outbox.fails = "kill.recorded" },
 		"ledger that hangs": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
-			f.outbox.before = func(string) {
+			f.outbox.before = func(fiefsapp.EventKind) {
 				if !f.cancelledWithin(t, 1, 5*time.Second) {
 					t.Error("the cancel waited for the ledger")
 				}

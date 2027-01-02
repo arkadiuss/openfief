@@ -1805,20 +1805,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-969d1df68a20
-  - type: implements
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-killed
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:43:58.713Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6421742f0850
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-killed
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:43:58.864Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4e7589fd0967
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-bind
     to: TEST-identity-grants-end-with-install
@@ -2050,3 +2036,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84552b7bf1fc
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken-sent
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:47:18.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f97ee30822dc
+  - type: executable_for
+    from: SYM-fief-wake-reads-astold
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:48:59.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c483a1a622a
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:28:20.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21374d600267
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:28:20.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb52625e163e
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-authfixture-entriesof
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:07:38.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83b982d6a29d
+  - type: implements
+    from: SYM-m1-fiefs-closes-marketsession
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:17:05.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5527355e3cfd
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-marketsession
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:17:05.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f5da3770ea1
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-marketsession
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:17:05.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39be3925a5b8
+  - type: implements
+    from: SYM-m1-cmd-core-fiefvalue-closedays-quoteat
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:23:41.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6419c1b4641e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefvalue-closedays-quoteat
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:23:41.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b15fcee82254

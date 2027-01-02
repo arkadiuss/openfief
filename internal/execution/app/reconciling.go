@@ -205,7 +205,7 @@ func (g *Gateway) keep(ctx context.Context, c *Comparison, last int64, before []
 				continue
 			}
 			e := &fiefsapp.Event{
-				Kind: "reconciliation." + string(f.Kind), Fief: f.Fief, Intent: string(f.Intent), At: at,
+				Kind: differenceKind(f.Kind), Fief: f.Fief, Intent: string(f.Intent), At: at,
 				Reconciliation: strconv.FormatInt(c.ID, 10) + "/" + strconv.Itoa(i+1),
 			}
 			if err := g.publish(ctx, e); err != nil {

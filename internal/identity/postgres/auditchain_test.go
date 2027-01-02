@@ -217,7 +217,7 @@ const oldEntries = `INSERT INTO identity.audit_log (id, at, actor_kind, actor_id
 // follow them; and the log is as append-only as before.
 func TestMigrationChainsTheEntriesStored(t *testing.T) {
 	t.Parallel()
-	for name, appRole := range map[string]bool{"as the app role": true, "as a superuser": false} {
+	for name, appRole := range map[string]bool{"as the app role": true, "with the rights taken back": false} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			pool := emptyPool(t, appRole)
@@ -236,6 +236,7 @@ func TestMigrationChainsTheEntriesStored(t *testing.T) {
 				t.Errorf("the entries stored before (-before +after):\n%s", diff)
 			}
 			checkChainAfterUpgrade(t, postgres.New(pool))
+			takeRightsBack(t, pool, appRole)
 			checkAppendOnly(t, pool, map[bool]string{true: "42501", false: "23001"}[appRole])
 		})
 	}
@@ -282,13 +283,15 @@ func oldColumns(t *testing.T, pool *pgxpool.Pool) []string {
 	return out
 }
 
-// tamper runs sql on the log as the database's administrator can: with the
-// append-only trigger off and the constraints that would refuse it gone.
+// tamper runs sql on the log as the log's owner in the database can: with the
+// rights it gave up taken back, the append-only trigger off and the
+// constraints that would refuse it gone.
 // PostgreSQL 18 lists NOT NULL among the constraints, and refuses to drop the
 // primary key's; the second loop drops the others on every version.
 func tamper(t *testing.T, pool *pgxpool.Pool, sql string) {
 	t.Helper()
 	if _, err := pool.Exec(t.Context(), `
+		GRANT UPDATE, DELETE, TRUNCATE ON identity.audit_log TO CURRENT_USER;
 		ALTER TABLE identity.audit_log DISABLE TRIGGER audit_log_append_only;
 		DO $$ DECLARE c record; BEGIN
 			FOR c IN SELECT conname FROM pg_constraint WHERE conrelid = 'identity.audit_log'::regclass AND contype <> 'n' LOOP

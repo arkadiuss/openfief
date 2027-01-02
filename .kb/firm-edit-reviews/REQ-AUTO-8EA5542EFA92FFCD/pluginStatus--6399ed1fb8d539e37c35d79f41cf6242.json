@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/status.go",
   "symbol": "pluginStatus",
   "verdict": "keeps",
-  "note": "While an upgrade waits for its grant, the version that runs keeps its image, so it stays in status.deployed; while an approved one starts, the one before is kept in lastDeployed. The status deploys nothing.",
+  "note": "Adds the UpToDate condition; the pending permissions and which version runs are decided before it, as they were.",
   "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
-  "codeHash": "sha256:e7c9c7a29136c687affa4c70748601c26119d8fc9daeb3e861d59c00f2c21b06",
-  "startLine": 96,
-  "endLine": 132,
-  "recordedAt": "2026-12-27T09:08:24.127Z"
+  "codeHash": "sha256:4ed57b8d024cf018c82d3463b7adcbe5c47f33ab308ad1fc2060d29c2706a150",
+  "startLine": 103,
+  "endLine": 141,
+  "recordedAt": "2027-01-02T04:16:48.745Z"
 }

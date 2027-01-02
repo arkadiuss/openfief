@@ -1875,3 +1875,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-62873614bf4b
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-getintents
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:11:27.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c01aae321aa
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-getintents
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:11:27.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7742f00bc19
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspan-getdeniedorders
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:37:50.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb89badccd5c
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspan-getdeniedorders
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:37:50.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7e6820fbde5
+  - type: implements
+    from: SYM-m1-plugins-settings-schemanode
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:09:05.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c6fdb8291e4
+  - type: covered_by
+    from: SYM-m1-plugins-settings-schemanode
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:09:05.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d741823f3e7
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-itemname
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:28:58.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dbcc681f7a6
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-itemname
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:28:58.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1f8dcd851ff
+  - type: implements
+    from: SYM-m1-fiefs-closes-utcday
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:18:33.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8a2075bf021
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-utcday
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:18:34.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9cbc46f1295
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-utcday
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:18:34.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa258cae1df0

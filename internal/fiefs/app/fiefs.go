@@ -19,7 +19,7 @@ import (
 // nothing (D-248).
 type Fiefs struct {
 	store    Store
-	cash     SleeveCash
+	cash     *SleeveCash
 	accounts Accounts
 	valuer   Valuer
 	kept     KeptFills
@@ -38,10 +38,10 @@ type Fiefs struct {
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
-// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept,
+// cash worked out by cash, their accounts told by accounts, what a fief is worth by valuer, the fills its books lack by kept,
 // whether the passkey behind an approval still works by signers, and the events put in
 // outbox.
-func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
+func New(store Store, cash *SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
 	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, signers: signers, outbox: outbox}
 }
 
@@ -108,7 +108,7 @@ func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 		if bad = s.store.Insert(ctx, r, at); bad != nil {
 			return fmt.Errorf("storing it: %w", bad)
 		}
-		return s.publish(ctx, &Event{Kind: "fief.propose", Fief: p.ID, Thesis: p.Thesis, At: at, Session: p.Session, By: proposer(p.Session)})
+		return s.publish(ctx, &Event{Kind: KindFiefPropose, Fief: p.ID, Thesis: p.Thesis, At: at, Session: p.Session, By: proposer(p.Session)})
 	})
 	if err != nil {
 		return fmt.Errorf("proposing a fief: %w", err)
@@ -225,14 +225,14 @@ func (s *Fiefs) Reject(ctx context.Context, id fiefs.ID, ownerSession OwnerSessi
 	if _, err := ownerSession.Actor(); err != nil {
 		return fmt.Errorf("rejecting a fief: %w", err)
 	}
-	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventReject), Session: ownerSession}, fiefs.EventReject, (*fiefs.Fief).Reject)
+	return s.move(ctx, id, &Event{Kind: KindFiefReject, Session: ownerSession}, fiefs.EventReject, (*fiefs.Fief).Reject)
 }
 
 // Withdraw closes a proposed fief its proposer withdrew: the owner in the session
 // ownerSession, or with none its agent. The audit entry names whichever it is, so a caller
 // that acts for the owner always gives their session.
 func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSessionID) error {
-	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventWithdraw), Session: ownerSession, By: proposer(ownerSession)}, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
+	return s.move(ctx, id, &Event{Kind: KindFiefWithdraw, Session: ownerSession, By: proposer(ownerSession)}, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
 }
 
 // Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
@@ -246,7 +246,7 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSes
 // these that comes meanwhile waits until the fief is active or isn't, so a fief never becomes
 // active on an approval already gone.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
-	e := &Event{Kind: "fief." + string(fiefs.EventActivate)}
+	e := &Event{Kind: KindFiefActivate}
 	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
 		if err := s.mayActivate(ctx); err != nil {
 			return err
@@ -270,7 +270,7 @@ func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 // Expire closes an approved fief that isn't to be activated, whenever it was approved, which
 // gives its lease back to the sleeve. ExpireDue closes those whose time is up.
 func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventExpire)}, fiefs.EventExpire, (*fiefs.Fief).Expire)
+	return s.move(ctx, id, &Event{Kind: KindFiefExpire}, fiefs.EventExpire, (*fiefs.Fief).Expire)
 }
 
 // VoidApprovals takes the approvals of the fiefs back when the passkey that signed
@@ -326,7 +326,7 @@ func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessio
 	if err != nil {
 		return fmt.Errorf("closing a fief: %w", err)
 	}
-	e := &Event{Kind: "fief." + string(fiefs.EventClose), Session: ownerSession}
+	e := &Event{Kind: KindFiefClose, Session: ownerSession}
 	return s.inTx(ctx, fiefs.EventClose, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, nil, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := r.Fief.Close(by)
@@ -388,7 +388,7 @@ func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fi
 // the core when there is none.
 func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID, why fiefs.Voiding, session OwnerSessionID) error {
 	return s.inTx(ctx, fiefs.EventVoidApproval, func(ctx context.Context) error {
-		e := &Event{Kind: "fief." + string(fiefs.EventVoidApproval), Voiding: why, Session: session}
+		e := &Event{Kind: KindFiefVoidApproval, Voiding: why, Session: session}
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := r.Fief.VoidApproval(why)
 			return next, nil, err //nolint:wrapcheck // the caller says which change failed
@@ -441,7 +441,7 @@ func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, account ledger.AccountID,
 		if err := s.lockCash(ctx, id, r.Sleeve, account); err != nil {
 			return err
 		}
-		return s.apply(ctx, id, &Event{Kind: "fief." + string(d.Event), Approval: d.Approval}, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+		return s.apply(ctx, id, &Event{Kind: KindOfFiefEvent(d.Event), Approval: d.Approval}, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, value, err := change(ctx, r)
 			if err != nil {
 				return fiefs.Fief{}, nil, err
@@ -570,10 +570,8 @@ func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Con
 
 // kills returns the kills over the fief for a change that gives it authority, the
 // event, and Unasked for any other, which has no reason to wait for them.
-func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event string) (Standing, error) {
-	switch event {
-	case "fief." + string(fiefs.EventApprove), "fief." + string(fiefs.EventActivate), "fief." + string(fiefs.EventReapprove):
-	default:
+func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event EventKind) (Standing, error) {
+	if event != KindFiefApprove && event != KindFiefActivate && event != KindFiefReapprove {
 		return Unasked(), nil
 	}
 	kills, err := s.store.KillsOver(ctx, id)

@@ -394,3 +394,33 @@ func TestDecideFails(t *testing.T) {
 		})
 	}
 }
+
+// TestAReviewOfAFullFief has a fief with more of everything than a review names: it stays within
+// the contract's limits and says what it leaves out.
+func TestAReviewOfAFullFief(t *testing.T) {
+	t.Parallel()
+	fief := &agentv1.Fief{Limits: &agentv1.FiefLimits{Sides: []agentv1.Side{agentv1.Side_SIDE_BUY}}}
+	v := &script.View{Fief: fief}
+	d := &script.Done{}
+	for i := range 40 {
+		in := &agentv1.Instrument{Isin: fmt.Sprintf("XX%010d", i), Symbol: fmt.Sprintf("SYN%02d", i)}
+		fief.Holdings = append(fief.Holdings, &agentv1.Holding{Instrument: in, Quantity: "1", Cost: &agentv1.Money{Amount: "10", Currency: "PLN"}})
+		v.Series = append(v.Series, script.Series{Instrument: in, Closes: []*agentv1.DailyPrice{{Date: "2026-03-02", Close: &agentv1.Money{Amount: "9", Currency: "PLN"}}}})
+		d.Open = append(d.Open, &agentv1.Intent{Id: fmt.Sprintf("buy-%d", i), Instrument: in, Side: agentv1.Side_SIDE_BUY, Quantity: "1", LimitPrice: &agentv1.Money{Amount: "8", Currency: "PLN"}})
+	}
+	got := script.Review(script.Trade, v, d)
+	if len(got.GetHoldings()) != 30 || len(got.GetChanges()) != 10 || len(got.GetIntentions()) != 10 {
+		t.Errorf("it names %d holdings, %d changes and %d intentions", len(got.GetHoldings()), len(got.GetChanges()), len(got.GetIntentions()))
+	}
+	all := got.String()
+	for _, want := range []string{"The fief holds 40 instruments", "more instruments have a close as new", "Wait for ", "doesn't let the script sell"} {
+		if !strings.Contains(all, want) {
+			t.Errorf("the review doesn't say %q", want)
+		}
+	}
+	// Only closes of the last review's day or later are news.
+	d.Last = &agentv1.WrittenReview{WrittenAt: timestamppb.New(time.Date(2026, 3, 3, 0, 0, 0, 0, time.UTC))}
+	if said := script.Review(script.Trade, v, d).String(); strings.Contains(said, "latest close") {
+		t.Errorf("a close older than the last review is news: %s", said)
+	}
+}

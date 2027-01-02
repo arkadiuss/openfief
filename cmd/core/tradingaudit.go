@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
-	"strings"
 	"time"
 
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
@@ -141,41 +140,40 @@ const causeNotTheFiefs = "not_the_fiefs"
 
 // auditedOf says what the event is in the audit log.
 func auditedOf(e *fiefsapp.Event) (audited, error) {
-	did, ok := map[string]audited{
-		"fill.booked":              {action: identity.ActionFillBooked},
-		"flow.valued":              {action: identity.ActionFiefChanged, change: "flow_valued"},
-		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: causeNotTheFiefs},
-		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: causeNotTheFiefs},
-		"direct_trade.booked":      {action: identity.ActionDirectTradeBooked},
-		"by_hand.not_the_order":    {action: identity.ActionFillKept, cause: causeNotTheFiefs},
-		"by_hand.the_order":        {action: identity.ActionIntentChanged, change: "routed"},
-		"by_hand.day_corrected":    {action: identity.ActionIntentChanged, change: "routed"},
-		"by_hand.the_order_late":   {action: identity.ActionIntentChanged, change: "released"},
-		"kill.recorded":            {action: identity.ActionKillRecorded},
-		"kill.cleared":             {action: identity.ActionKillCleared},
+	did, ok := map[fiefsapp.EventKind]audited{
+		fiefsapp.KindFillBooked:            {action: identity.ActionFillBooked},
+		fiefsapp.KindFlowValued:            {action: identity.ActionFiefChanged, change: "flow_valued"},
+		fiefsapp.KindKeptFillNotTheFiefs:   {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		fiefsapp.KindKeptFillBookedOutside: {action: identity.ActionDirectTradeBooked, cause: causeNotTheFiefs},
+		fiefsapp.KindDirectTradeBooked:     {action: identity.ActionDirectTradeBooked},
+		fiefsapp.KindByHandNotTheOrder:     {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		fiefsapp.KindByHandTheOrder:        {action: identity.ActionIntentChanged, change: "routed"},
+		fiefsapp.KindByHandDayCorrected:    {action: identity.ActionIntentChanged, change: "routed"},
+		fiefsapp.KindByHandTheOrderLate:    {action: identity.ActionIntentChanged, change: "released"},
+		fiefsapp.KindKillRecorded:          {action: identity.ActionKillRecorded},
+		fiefsapp.KindKillCleared:           {action: identity.ActionKillCleared},
 	}[e.Kind]
 	if ok {
 		return did, nil
 	}
-	subject, word, _ := strings.Cut(e.Kind, ".")
-	return auditedBySubject(e, subject, word)
+	return auditedBySubject(e, e.Kind.Subject(), e.Kind.Word())
 }
 
 // auditedBySubject says what an event is whose kind says of what it is and then a word
 // that goes into the entry.
-func auditedBySubject(e *fiefsapp.Event, subject, word string) (audited, error) {
-	if subject == "intent" && e.By == fiefsapp.PartyAgent && e.Policy != "" {
+func auditedBySubject(e *fiefsapp.Event, subject fiefsapp.EventSubject, word string) (audited, error) {
+	if subject == fiefsapp.SubjectIntent && e.By == fiefsapp.PartyAgent && e.Policy != "" {
 		return audited{action: identity.ActionIntentSubmitted, change: word}, nil
 	}
-	did, ok := map[string]audited{
-		"intent":         {action: identity.ActionIntentChanged, change: word, cause: e.Cause},
-		"order":          {action: identity.ActionOrderChanged, change: word, cause: e.Cause},
-		"placement":      {action: identity.ActionOrderChanged, change: "answer_" + word},
-		"fief":           {action: identity.ActionFiefChanged, change: word, cause: causeOf(e)},
-		"breach":         {action: identity.ActionFiefChanged, change: "breach", cause: word},
-		"reconciliation": {action: identity.ActionBrokerDifference, cause: word},
-		"broker_event":   {action: identity.ActionBrokerReportKept, cause: word},
-		"fill":           {action: identity.ActionFillKept, cause: word},
+	did, ok := map[fiefsapp.EventSubject]audited{
+		fiefsapp.SubjectIntent:         {action: identity.ActionIntentChanged, change: word, cause: e.Cause},
+		fiefsapp.SubjectOrder:          {action: identity.ActionOrderChanged, change: word, cause: e.Cause},
+		fiefsapp.SubjectPlacement:      {action: identity.ActionOrderChanged, change: "answer_" + word},
+		fiefsapp.SubjectFief:           {action: identity.ActionFiefChanged, change: word, cause: causeOf(e)},
+		fiefsapp.SubjectBreach:         {action: identity.ActionFiefChanged, change: "breach", cause: word},
+		fiefsapp.SubjectReconciliation: {action: identity.ActionBrokerDifference, cause: word},
+		fiefsapp.SubjectBrokerEvent:    {action: identity.ActionBrokerReportKept, cause: word},
+		fiefsapp.SubjectFill:           {action: identity.ActionFillKept, cause: word},
 	}[subject]
 	if !ok {
 		return audited{}, errUnaudited
@@ -201,7 +199,7 @@ func causeOf(e *fiefsapp.Event) string {
 func tradingActor(e *fiefsapp.Event, names *fiefsapp.Names) identity.Actor {
 	owner := identity.Actor{Kind: identity.ActorOwner, ID: string(e.Session)}
 	switch {
-	case e.Session != "" && (e.Kind != "kill.recorded" || owner.Validate() == nil):
+	case e.Session != "" && (e.Kind != fiefsapp.KindKillRecorded || owner.Validate() == nil):
 		return owner
 	case e.By == fiefsapp.PartyAgent:
 		return identity.Actor{Kind: identity.ActorAgent, ID: identity.RecordID(string(names.Agent))}
@@ -267,7 +265,7 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 // an intent only a yes does: one that stands for a lost transaction books no fill, whose entry
 // would name it.
 func tradingNamesFill(e *fiefsapp.Event, action identity.AuditAction) bool {
-	return action != identity.ActionIntentChanged || e.Kind == "by_hand.the_order"
+	return action != identity.ActionIntentChanged || e.Kind == fiefsapp.KindByHandTheOrder
 }
 
 // tradingNamesAccount says whether the entries of action name an account: those of what the

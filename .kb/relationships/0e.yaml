@@ -1896,3 +1896,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-788754374d37
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:16:02.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e9af21d6ded
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:16:02.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11880a21c673
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-authfixture-wantentered
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:07:50.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e469a797544

@@ -19,12 +19,12 @@
       "producer": "command",
       "command": [
         "task",
-        "e2e"
+        "e2e:demo"
       ],
       "targets": [
         "default"
       ],
-      "description": "Command proof: runs task e2e once per kibi prove and judges every selected test by its exit code."
+      "description": "Command proof: runs task e2e:demo once per kibi prove and judges every selected test by its exit code."
     },
     {
       "id": "e2e-ghostfolio",
@@ -37,6 +37,30 @@
         "default"
       ],
       "description": "Command proof: runs task e2e:ghostfolio once per kibi prove and judges every selected test by its exit code."
+    },
+    {
+      "id": "e2e-bundle",
+      "producer": "command",
+      "command": [
+        "task",
+        "e2e:bundle"
+      ],
+      "targets": [
+        "default"
+      ],
+      "description": "Command proof: runs task e2e:bundle once per kibi prove and judges every selected test by its exit code."
+    },
+    {
+      "id": "e2e-upgrade",
+      "producer": "command",
+      "command": [
+        "task",
+        "e2e:upgrade"
+      ],
+      "targets": [
+        "default"
+      ],
+      "description": "Command proof: runs task e2e:upgrade once per kibi prove and judges every selected test by its exit code."
     }
   ]
 }

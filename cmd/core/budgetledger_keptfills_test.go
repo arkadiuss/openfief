@@ -481,3 +481,72 @@ func TestFillKeptWithoutAnAccountIsDone(t *testing.T) {
 	}
 	noErr(t, "approving again", reapproveIn(fiefs.ModeAutotrade)(t.Context(), t, f, "fief-1", newApproval()))
 }
+
+// TestAFillReportedWithOtherFiguresIsKeptApart checks that a booked fill reported
+// again with other figures changes no books (D-247): it is kept once as
+// other_figures, its fief is suspended, and neither approved again nor handed over
+// until the owner answered for it, which books nothing (D-294).
+func TestAFillReportedWithOtherFiguresIsKeptApart(t *testing.T) {
+	t.Parallel()
+	for name, change := range map[string]func(t *testing.T, x *execution.Fill){
+		"another price":              func(t *testing.T, x *execution.Fill) { t.Helper(); x.Price = zloty(t, "99") },
+		"another fee":                func(t *testing.T, x *execution.Fill) { t.Helper(); x.Fee = zloty(t, "2") },
+		"a rebate, which none takes": func(t *testing.T, x *execution.Fill) { t.Helper(); x.Fee = zloty(t, "-1") },
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 1)
+			_, err := f.fill(t, i, f.fillOf(t, "exec-1", 1))
+			noErr(t, "filling", err)
+			before, usage := f.booked(t), f.usage(t, "fief-1")
+			changed := f.fillOf(t, "exec-1", 1)
+			change(t, changed)
+			f.wantKeptForOtherFigures(t, i, changed)
+			if f.booked(t) != before || f.usage(t, "fief-1") != usage {
+				t.Errorf("the books are %s and the usage %s, want %s and %s", f.booked(t), f.usage(t, "fief-1"), before, usage)
+			}
+			if r := f.get(t, "fief-1").Fief; r.State != fiefs.StateSuspended || r.Suspension != fiefs.SuspensionReconciliation {
+				t.Errorf("the fief is %s, %s; want it suspended for a mismatch", r.State, r.Suspension)
+			}
+			if n := f.fillEvents(t, "fill.other_figures", "exec-1"); n != 1 {
+				t.Errorf("%d events tell of the kept fill, want 1", n)
+			}
+			f.wantAnsweredOtherFigures(t, i, before)
+		})
+	}
+}
+
+// wantAnsweredOtherFigures checks that the kept report of exec-1 holds back fief-1
+// and its order i until the owner answers, and that the answer leaves the books as
+// they were before it.
+func (f *ledgerFixture) wantAnsweredOtherFigures(t *testing.T, i execution.IntentID, before string) {
+	t.Helper()
+	kept := f.keptFor(t, "fief-1")
+	if _, err := f.ledger.Settle(t.Context(), i); !errors.Is(err, executionapp.ErrFillKept) {
+		t.Errorf("settling over the kept fill: %v, want ErrFillKept", err)
+	}
+	if got := f.answers(t, "fief-1", kept); got.Booked || got.Waits || f.outside(t) != "" || f.booked(t) != before {
+		t.Errorf("the answer did %+v, booked outside %q", got, f.outside(t))
+	}
+	if left, unread := executionpg.New(joined(f.pool)).Unresolved(t.Context(), "fief-1"); unread != nil || len(left) != 0 {
+		t.Errorf("after the answer the fief keeps %v, %v", left, unread)
+	}
+	_, err := f.ledger.Settle(t.Context(), i)
+	noErr(t, "settling", err)
+	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeAutotrade, AnsweredFills: []fiefs.FillID{"exec-1"}})
+	noErr(t, "approving again, naming the answered fill", err)
+}
+
+// wantKeptForOtherFigures reports changed to i twice and checks that it is kept once.
+func (f *ledgerFixture) wantKeptForOtherFigures(t *testing.T, i execution.IntentID, changed *execution.Fill) {
+	t.Helper()
+	for n := range 2 {
+		got, err := f.fill(t, i, changed)
+		noErr(t, "filling with other figures", err)
+		if (got.Unbooked == executionapp.WhyOtherFigures) != (n == 0) || got.Repeated != (n == 1) {
+			t.Errorf("report %d left %+v (repeated: %t), want it kept once as other_figures", n, got.Outcome, got.Repeated)
+		}
+	}
+}

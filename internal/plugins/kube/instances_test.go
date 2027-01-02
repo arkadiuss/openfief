@@ -23,7 +23,8 @@ import (
 // sampleImage is a synthetic digest-pinned image.
 const sampleImage = "registry.example.com/example/sample@sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
 
-// sampleYAML is what installing sample renders for GitOps.
+// sampleYAML is what installing sample renders for GitOps. Its manifest has a
+// config schema, which the Plugin doesn't repeat (D-308).
 const sampleYAML = `---
 apiVersion: openfief.io/v1alpha1
 kind: Plugin
@@ -37,8 +38,6 @@ spec:
   manifest:
     capabilities:
     - connector
-    configSchema:
-      type: object
     egress:
     - api.example.com:443
     secrets:
@@ -125,17 +124,20 @@ func TestInstancesCreateAndList(t *testing.T) {
 			Conditions: []metav1.Condition{
 				{Type: v1alpha1.ConditionReady, Status: metav1.ConditionFalse, Reason: "NoGrant"},
 				{Type: v1alpha1.ConditionSignatureVerified, Status: metav1.ConditionTrue, Reason: "SignedByTrustedSigner"},
+				{Type: v1alpha1.ConditionUpToDate, Status: metav1.ConditionFalse, Reason: "NoGrant"},
 			},
 			PendingApproval: &v1alpha1.Permissions{Capabilities: []string{"view"}},
 		},
 	}
 	stranger := &v1alpha1.Plugin{
-		ObjectMeta: metav1.ObjectMeta{Namespace: plugins.Namespace, Name: "stranger"},
+		// Its UpToDate is about an earlier generation, so it says nothing.
+		ObjectMeta: metav1.ObjectMeta{Namespace: plugins.Namespace, Name: "stranger", Generation: 2},
 		Spec:       v1alpha1.PluginSpec{Image: sampleImage, Manifest: v1alpha1.Manifest{Capabilities: []string{"view"}}},
 		Status: v1alpha1.PluginStatus{
 			Conditions: []metav1.Condition{
 				{Type: v1alpha1.ConditionReady, Status: metav1.ConditionFalse, Reason: "SignatureNotVerified"},
 				{Type: v1alpha1.ConditionSignatureVerified, Status: metav1.ConditionFalse, Reason: "UntrustedSigner"},
+				{Type: v1alpha1.ConditionUpToDate, Status: metav1.ConditionTrue, Reason: "Running", ObservedGeneration: 1},
 			},
 			UntrustedSigners: []string{"https://example.com/stranger (issuer https://issuer.example.com)"},
 		},
@@ -161,13 +163,13 @@ func TestInstancesCreateAndList(t *testing.T) {
 	}
 	want := []app.Instance{
 		{Name: "orphan", HasGrant: true, Secrets: []string{"orphan--key"}, SecretOwners: map[string]string{"orphan--key": ""}},
-		{Name: "running", Image: sampleImage, HasPlugin: true, Signature: "SignedByTrustedSigner", Ready: "False (NoGrant)", Pending: true},
+		{Name: "running", Image: sampleImage, HasPlugin: true, Signature: "SignedByTrustedSigner", Ready: "False (NoGrant)", UpToDate: "False (NoGrant)", Pending: true},
 		{
 			Name: "sample", Image: sampleImage, HasPlugin: true, HasGrant: true, Secrets: []string{"sample--credentials"},
-			SecretOwners: map[string]string{"sample--credentials": "sample"},
+			SecretOwners: map[string]string{"sample--credentials": "sample"}, UpToDate: "Unknown",
 		},
 		{
-			Name: "stranger", Image: sampleImage, HasPlugin: true, Ready: "False (SignatureNotVerified)",
+			Name: "stranger", Image: sampleImage, HasPlugin: true, Ready: "False (SignatureNotVerified)", UpToDate: "Unknown",
 			Signature: "UntrustedSigner (https://example.com/stranger (issuer https://issuer.example.com))",
 		},
 	}

@@ -60,6 +60,9 @@ type Authenticator struct {
 	// Unverified makes it answer without verifying the user, as an
 	// authenticator that ignores what the options require would.
 	Unverified bool
+	// Absent makes it answer without saying the user was there, as an
+	// authenticator that ignores what WebAuthn requires would.
+	Absent bool
 	// CrossOrigin makes the client data say that another site's page framed the
 	// one that signs.
 	CrossOrigin bool
@@ -180,6 +183,9 @@ func (a *Authenticator) authData(rpID string, extra byte) []byte {
 	flags := byte(flagUP|flagUV) | extra
 	if a.Unverified {
 		flags &^= flagUV
+	}
+	if a.Absent {
+		flags &^= flagUP
 	}
 	if a.Synced {
 		flags |= flagBE | flagBS

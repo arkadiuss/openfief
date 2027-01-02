@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ec613f20de3
+  - type: specified_by
+    from: REQ-plugins-cli-handover
+    to: SCEN-plugins-cli-handover
+    created_at: 2027-01-02T01:24:49.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8997134f69e
+  - type: executable_for
+    from: SYM-m1-identity-app-auth-test-testademosessionendswiththedemo
+    to: TEST-identity-app-demo-session-ends
+    created_at: 2027-01-02T04:54:54.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25097a194e79

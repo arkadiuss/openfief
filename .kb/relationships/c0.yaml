@@ -1519,20 +1519,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d85abaa73ace
   - type: implements
-    from: SYM-m1-cmd-core-wakeevents-eventtaker
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:42:30.724Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-62776c56291c
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-eventtaker
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:42:30.898Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0c4e082ebedc
-  - type: implements
     from: SYM-m1-cmd-core-fiefaccess-newfiefaccess
     to: REQ-identity-fief-projection
     created_at: 2026-12-26T04:48:36.733Z
@@ -1742,3 +1728,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f28b47fea5e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-string
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:00:55.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1bd0ad22bd5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewresponse-string
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:00:55.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8cf0054d105
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-agent-unreviewed
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:05:23.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6848432ab2a
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-agent-unreviewed
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:05:23.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe107dd9ae67
+  - type: implements
+    from: SYM-m1-tools-corecount-count-test-testcount
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:25:43.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ece8b9be12a0
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-test-testcount
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:25:43.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b42b9fad250
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-testrunexportupgrade
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:14:18.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b873cd6704bf

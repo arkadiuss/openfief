@@ -170,7 +170,7 @@ Each is a Go duration such as `90s`, and `0` turns it off. A parameter the conne
 
 ## Decisions
 
-- **GR-12**: `LogSafe(err, known...)` describes an error for a log line by the known errors in its chain, which the caller vouches name a rule and never a value, or else only by its innermost error's Go type, with the SQLSTATE of a database error (D-309). Every context's log sinks use it with their own known errors; the kernel trusts none by itself, but names a `RefusalError`, whose text is a constant.
+- **GR-12**: `LogSafe(err, known...)` describes an error for a log line by the known errors in its chain, which the caller vouches name a rule and never a value, or else only by the Go type of each innermost error, every branch of joined errors included. Either way it gives a database error's SQLSTATE (D-309). The core's own last log line, when a command fails, is written this way too. Every context's log sinks use it with their own known errors; the kernel trusts none by itself, but names a `RefusalError` that wraps nothing, whose text is a constant.
 - **D-20**: amounts keep their original currency; money never converts.
 - **D-21**: end-of-day data, so dates carry no time of day.
 - **D-34**: the half-even mode the ledger's lot-cost split uses.

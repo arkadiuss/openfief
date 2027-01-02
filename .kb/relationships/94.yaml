@@ -2029,3 +2029,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-964680025776
+  - type: implements
+    from: SYM-m1-views-fiefwake-newfiefspan
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:34:39.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-985b7a3f5792
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-newfiefspan
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:34:39.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e59fa5d42e8
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-newfiefspan
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:34:39.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0b7e96df10c
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-newfiefspan
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:34:39.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-710dcb3472e5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getfiefid
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:15:02.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd48936b1cfb
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getfiefid
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:15:02.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92064556bb74
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-getplan
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:17:30.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1662dbb5c9a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-getplan
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:17:31.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d4782d8058
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-getquantity
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:30:54.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-891d525c7351
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-getquantity
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:30:54.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0c1d2f52155
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-refusedsigning
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:06:52.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-581272de6d90
+  - type: implements
+    from: SYM-m1-plugins-cli-cli-writeresources
+    to: REQ-plugins-cli-export
+    created_at: 2027-01-02T00:11:32.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-323669c0b2a8
+  - type: covered_by
+    from: SYM-m1-plugins-cli-cli-writeresources
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:11:32.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd0ddeb4fae3
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-accountfigures-besidesfills
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:02:44.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25cd9e2d3883
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-besidesfills
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:02:44.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe02e5e5f69
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-besidesfills
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:02:44.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95288dc7fe30

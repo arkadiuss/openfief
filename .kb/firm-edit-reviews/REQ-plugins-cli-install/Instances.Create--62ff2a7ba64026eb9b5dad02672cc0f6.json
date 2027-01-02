@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-install",
+  "sourceFile": "internal/plugins/kube/instances.go",
+  "symbol": "Instances.Create",
+  "verdict": "keeps",
+  "note": "Only names the CLI as the field manager of the same two creates, made after the verification and the confirmation.",
+  "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
+  "codeHash": "sha256:d9800bdca7dd8e040c26546af5ec634208c9ba582b67fab96b0075adaaee4fb1",
+  "startLine": 122,
+  "endLine": 145,
+  "recordedAt": "2027-01-02T03:45:12.078Z"
+}

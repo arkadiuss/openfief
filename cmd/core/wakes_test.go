@@ -18,6 +18,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
@@ -182,6 +183,12 @@ func newWakesFixture(t *testing.T) *wakesFixture {
 	f := newLedgerFixture(t)
 	noErr(t, "migrating", errors.Join(orchestrationpg.Migrate(t.Context(), f.pool), orchestrationpg.Migrate(t.Context(), f.pool)))
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	return wakesOn(t, f)
+}
+
+// wakesOn is orchestration over f's database, which has its schema.
+func wakesOn(t *testing.T, f *ledgerFixture) *wakesFixture {
+	t.Helper()
 	w := &wakesFixture{ledgerFixture: f, sources: &wakeSources{fiefs: f.fiefs, horizon: thesis.HorizonShortTerm, activeSince: f.at}, runner: &runnertest.Runner{}}
 	w.wakes = w.service(t, jobs.Queued{Client: f.outbox.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 		tx, ok := txOf(ctx)
@@ -195,7 +202,8 @@ func (f *wakesFixture) service(t *testing.T, queue orchestrationapp.Queue) *orch
 	t.Helper()
 	s, err := orchestrationapp.New(&orchestrationapp.Setup{
 		Store: clockedWakes{Store: orchestrationpg.New(joined(f.pool)), now: func() time.Time { return f.at.Add(-f.ahead) }}, Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources, Prices: f.sources,
-		Runner: f.runner, Queue: queue, Auditor: f.sources, Limits: wakeLimits(), Location: time.UTC, Now: func() time.Time { return f.at },
+		Runner: f.runner, Queue: queue, Auditor: f.sources,
+		Figures: reviewFigures{pages: &fiefPages{fiefs: fiefspg.New(joined(f.pool)), log: slog.New(slog.DiscardHandler)}}, Limits: wakeLimits(), Location: time.UTC, Now: func() time.Time { return f.at },
 	})
 	noErr(t, "building orchestration", err)
 	return s

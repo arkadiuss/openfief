@@ -81,7 +81,7 @@ type HandNote struct {
 	execution.HandMatch
 
 	// Kind is one of the kinds of event that need the owner's attention.
-	Kind string
+	Kind fiefsapp.EventKind
 	// Says is why the transaction is held, empty once it isn't any more; the day of an order
 	// whose transaction is missing, with the units left; and what the import says of one that changed, empty for one
 	// it lost.
@@ -139,22 +139,22 @@ type HandStore interface {
 // The kinds of event that need the owner's attention.
 const (
 	// eventHeld: a transaction may be an intent's order, or a part of it. Is it?
-	eventHeld = "by_hand.held"
+	eventHeld = fiefsapp.KindByHandHeld
 	// eventMissing: the import has gone past the days in which a marked order's transaction
 	// would be, and has none. One for each transaction that may be a part of it, which it names,
 	// or one that names none.
-	eventMissing = "by_hand.missing"
+	eventMissing = fiefsapp.KindByHandMissing
 	// eventImportChanged: the import says something else of a transaction than when it was
 	// matched, or has lost it.
-	eventImportChanged = "by_hand.import_changed"
+	eventImportChanged = fiefsapp.KindByHandImportChanged
 	// eventNotTheOrder: the owner answered that a held transaction isn't the intent's.
-	eventNotTheOrder = "by_hand.not_the_order"
+	eventNotTheOrder = fiefsapp.KindByHandNotTheOrder
 	// eventTheOrder: the owner answered that one is, of an order marked before, and eventLate of
 	// an intent that had ended.
-	eventTheOrder = "by_hand.the_order"
-	eventLate     = "by_hand.the_order_late"
+	eventTheOrder = fiefsapp.KindByHandTheOrder
+	eventLate     = fiefsapp.KindByHandTheOrderLate
 	// eventDayCorrected: the owner said another day on which they placed the order.
-	eventDayCorrected = "by_hand.day_corrected"
+	eventDayCorrected = fiefsapp.KindByHandDayCorrected
 )
 
 // HandOrders are the use cases of the orders that the owner places by hand (D-291). The owner
@@ -657,7 +657,7 @@ func (h *HandOrders) note(ctx context.Context, b *handBook, n *HandNote, at time
 }
 
 // publish puts an event of m in the outbox.
-func (h *HandOrders) publish(ctx context.Context, kind string, m *execution.HandMatch, session fiefsapp.OwnerSessionID, at time.Time) error {
+func (h *HandOrders) publish(ctx context.Context, kind fiefsapp.EventKind, m *execution.HandMatch, session fiefsapp.OwnerSessionID, at time.Time) error {
 	fief, err := h.ledger.store.Fief(ctx, m.Intent)
 	if err != nil {
 		return fmt.Errorf("finding the intent: %w", err)

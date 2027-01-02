@@ -52,10 +52,10 @@ func (s *Instances) Update(ctx context.Context, p *plugins.Plugin, g *plugins.Gr
 	}
 	wantPlugin, wantGrant := Resources(p, g)
 	plugin.Spec, grant.Spec = wantPlugin.Spec, wantGrant.Spec
-	if err := s.Client.Update(ctx, &plugin); err != nil {
+	if err := s.Client.Update(ctx, &plugin, client.FieldOwner(cliManager)); err != nil {
 		return fmt.Errorf("update plugin %q: %w", p.Name, err)
 	}
-	if err := s.Client.Update(ctx, &grant); err != nil {
+	if err := s.Client.Update(ctx, &grant, client.FieldOwner(cliManager)); err != nil {
 		return fmt.Errorf("update plugin grant %q: %w", p.Name, err)
 	}
 	if hadAccess && (p.ClusterService == nil || *p.ClusterService != old) {

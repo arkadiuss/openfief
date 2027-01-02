@@ -1490,20 +1490,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a870a333684
-  - type: covered_by
-    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
-    to: TEST-core-fief-value
-    created_at: 2026-12-25T02:00:52.422Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-556b68629fbd
-  - type: implements
-    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
-    to: REQ-execution-stored-closes
-    created_at: 2026-12-25T02:00:52.563Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-046b90a85c1d
   - type: executable_for
     from: SYM-m1-cmd-core-fiefsales-test-testthescopesexpirystopsnoroutedorder
     to: TEST-core-fief-sales
@@ -1840,3 +1826,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdd8a229f499
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-reviewbody
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:08:27.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2248947f3e49
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-reviewbody
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:08:27.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f422baac0ee
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:29:54.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-622e884e234a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:29:54.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ee1e9f72c2
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-testrunupgradeshowssettings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:14:43.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-821be8256023
+  - type: verified_by
+    from: SCEN-plugins-signed-schema
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:11:28.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d55f064ba744
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-ledgerfixture-leasekept
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:41:35.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69536095660e

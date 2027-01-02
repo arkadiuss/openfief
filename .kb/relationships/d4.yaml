@@ -1756,3 +1756,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f040cc1df9ad
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-getwaitsfor
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:56:23.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d93f6f62732a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-getwaitsfor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:56:23.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24661312dabe
+  - type: executable_for
+    from: SYM-fief-wake-reads-testarevokedgrantisnotansweredwiththeoldright
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:50:54.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a6f8b300424
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefvalueunknown-getfiefnotopen
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:06:26.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bf10e04f65b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefvalueunknown-getfiefnotopen
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:06:26.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39f81fc57a3f
+  - type: executable_for
+    from: SYM-m1-plugins-cli-handover-test-testrunupgradeingit
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:33:03.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3383818528c9

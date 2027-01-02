@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-install-shows-market-data-list",
+  "sourceFile": "internal/plugins/cli/render.go",
+  "symbol": "RenderProposal",
+  "verdict": "keeps",
+  "note": "The line about what a market-data connector learns is unchanged; only secret config values are hidden.",
+  "statementHash": "sha256:4254f58525cab9947eefd46de8f80aeb96713ebfb4f40b6e970f564c85ce0d20",
+  "codeHash": "sha256:1ff53685ce4a7ee65aeab19436b5e9cf6569097e8967479701692a9f0c87c4de",
+  "startLine": 88,
+  "endLine": 137,
+  "recordedAt": "2027-01-02T03:15:15.401Z"
+}

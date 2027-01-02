@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-AC7E986366466A6A",
+  "sourceFile": "internal/plugins/operator/verify.go",
+  "symbol": "Verification",
+  "verdict": "keeps",
+  "note": "Adds the signed config schema to a verified result; the status and how it is reached are as before.",
+  "statementHash": "sha256:0ea1bf48b891992abd421773fff924b2a91794e60f6626f5390829914de5faa0",
+  "codeHash": "sha256:641e892f69c27f92c400b5195fbc59916716660883e5335804950b24219ca71e",
+  "startLine": 27,
+  "endLine": 41,
+  "recordedAt": "2027-01-02T03:30:18.731Z"
+}

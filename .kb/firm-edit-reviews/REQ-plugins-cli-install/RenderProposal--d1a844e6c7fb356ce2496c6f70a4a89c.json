@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-install",
+  "sourceFile": "internal/plugins/cli/render.go",
+  "symbol": "RenderProposal",
+  "verdict": "keeps",
+  "note": "Shows the same requested permissions; only a config value the schema marks as secret is now hidden.",
+  "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
+  "codeHash": "sha256:1ff53685ce4a7ee65aeab19436b5e9cf6569097e8967479701692a9f0c87c4de",
+  "startLine": 88,
+  "endLine": 137,
+  "recordedAt": "2027-01-02T03:15:11.336Z"
+}

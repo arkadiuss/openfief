@@ -12,3 +12,6 @@ import (
 func pastPlayer() func(ctx context.Context, args []string, getenv func(string) string, log *slog.Logger) error {
 	return nil
 }
+
+// pastFailures are none: a released core plays no past.
+func pastFailures() []error { return nil }

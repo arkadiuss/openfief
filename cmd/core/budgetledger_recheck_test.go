@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"slices"
+	"strconv"
 	"testing"
 	"time"
 
@@ -193,6 +194,44 @@ func TestLotKeepsWhenItWasOpened(t *testing.T) {
 	noErr(t, "selling a part", err)
 	if !one[bool](t, f, "SELECT units = 2 AND opened_at = $1 FROM fiefs.lot", opened) {
 		t.Error("the lot left doesn't have the time of its buy")
+	}
+}
+
+// TestLotsOfOneDaySellByTheirFills checks that of two buys of one day the one the
+// broker filled first is sold first, read back from the database, though as text
+// the key of order 10 comes before that of order 9. A row without its fill's time
+// still reads, and goes first.
+func TestLotsOfOneDaySellByTheirFills(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		forget string
+		cost   string
+	}{"with their times": {cost: "400"}, "one stored without": {forget: "sim-10-fill", cost: "500"}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			for n, buy := range []struct{ fill, price string }{{"sim-9-fill", "50"}, {"sim-10-fill", "40"}} {
+				f.at = f.at.Add(time.Minute)
+				i := f.place(t, "fief-1", "buy-"+strconv.Itoa(n), execution.SideBuy, 10)
+				fill := f.fillOf(t, buy.fill, 10)
+				fill.Price = zloty(t, buy.price)
+				_, err := f.fill(t, i, fill)
+				noErr(t, "buying", err)
+				_, err = f.ledger.Settle(t.Context(), i)
+				noErr(t, "settling", err)
+			}
+			if tt.forget != "" {
+				f.exec(t, "UPDATE fiefs.lot SET opened_at = NULL WHERE execution_id = '"+tt.forget+"'")
+			}
+			f.at = f.at.Add(time.Minute)
+			i := f.place(t, "fief-1", "sell-1", execution.SideSell, 10)
+			_, err := f.fill(t, i, f.fillOf(t, "sim-11-fill", 10))
+			noErr(t, "selling", err)
+			if got := f.get(t, "fief-1").Lots; len(got) != 1 || !got[0].Cost.Equal(zloty(t, tt.cost)) {
+				t.Errorf("the lot left is %v, want one of cost %s", got, tt.cost)
+			}
+		})
 	}
 }
 

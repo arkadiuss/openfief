@@ -1449,20 +1449,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f0648f5c4331
   - type: covered_by
-    from: SYM-honest-cmd-core-fiefvalue-pricesread
-    to: TEST-core-fief-closes-read
-    created_at: 2026-12-26T06:43:17.061Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fa3c6fd091da
-  - type: implements
-    from: SYM-honest-cmd-core-fiefvalue-pricesread
-    to: REQ-core-fief-closes-read-once
-    created_at: 2026-12-26T06:43:17.215Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4cbe147b2ca5
-  - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getinboxitems
     to: TEST-views-fief-waiting
     created_at: 2026-12-26T08:45:40.444Z
@@ -1714,3 +1700,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbecf099a0dd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getlastreview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:49:20.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cadd3ee96575
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getlastreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:49:20.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7c0af8548bd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protomessage
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:59:20.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e741b9df40f8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protomessage
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:59:20.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d2eafdbd8a
+  - type: implements
+    from: SYM-m1-orchestration-app-records-wakes-recordsof
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:36:10.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d9c3cac8886
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-wakes-recordsof
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:36:10.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef11f582c6a9
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-wakes-recordsof
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:36:10.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11e870a55750
+  - type: implements
+    from: SYM-m1-plugins-settings-secrecy-read
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:58:21.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7985b800821
+  - type: covered_by
+    from: SYM-m1-plugins-settings-secrecy-read
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:58:21.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03ff29a70f7f
+  - type: executable_for
+    from: SYM-m1-plugins-declared-schema-test-testdecidedeclaredschema
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:12:11.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e129b7bac56
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:05:39.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d9a3aa128b1
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2027-01-02T04:05:39.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84945e58df1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:05:39.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e684c394fb99
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-newsleevecash
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:05:39.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ace6a54c3b3

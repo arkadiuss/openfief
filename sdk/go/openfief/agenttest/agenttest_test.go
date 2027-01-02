@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -182,5 +183,34 @@ func TestCoreRefusesAWakeThatIsOver(t *testing.T) {
 	_, err := left.Submit(t.Context(), intent(func(*openfief.NewIntent) {}))
 	if reason, ok := openfief.CallRefusal(err); !ok || reason != agentv1.CallRefusalReason_CALL_REFUSAL_REASON_WAKE_OVER {
 		t.Errorf("Submit after the wake = %v, want it refused since the wake is over", err)
+	}
+}
+
+// TestAWakeHasOneReview writes the review of a wake, the same one again and another one, and
+// hands the next wake the one that was kept.
+func TestAWakeHasOneReview(t *testing.T) {
+	t.Parallel()
+	review := &agentv1.Review{NearestInvalidation: "one"}
+	var last []string
+	core := agenttest.NewCore(t, agenttest.Setup{Thesis: &agentv1.Thesis{Version: 4}}, func(ctx context.Context, w *openfief.Wake) error {
+		last = append(last, w.LastReview().GetReview().GetNearestInvalidation())
+		if err := w.WriteReview(ctx, review); err != nil {
+			return err //nolint:wrapcheck // the wake fails, which the test sees
+		}
+		if err := w.WriteReview(ctx, review); err != nil {
+			return err //nolint:wrapcheck // as above
+		}
+		if err := w.WriteReview(ctx, &agentv1.Review{NearestInvalidation: "two"}); connect.CodeOf(err) != connect.CodeAlreadyExists {
+			t.Errorf("another review of the wake: %v", err)
+		}
+		return nil
+	})
+	for range 2 {
+		if err := core.Run(t.Context(), &agentv1.Wake{Cause: agentv1.WakeCause_WAKE_CAUSE_SCHEDULE}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if !slices.Equal(last, []string{"", "one"}) || len(core.Reviews()) != 2 {
+		t.Errorf("the wakes were handed %q, and %d reviews are kept", last, len(core.Reviews()))
 	}
 }

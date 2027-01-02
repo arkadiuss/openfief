@@ -1392,3 +1392,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21a2b5afdbfe
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-spicedbcredentials
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T22:47:22.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd055272f65d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-string
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:52:16.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dee18ccfc40e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-string
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:52:16.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-881c83e43596
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-string
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:53:51.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b27ddec779d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-string
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:53:51.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e59f6fb4affe
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-wantkeptofwake
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T20:14:12.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-544eaa472079
+  - type: implements
+    from: SYM-m1-cmd-core-playedagent-playedagent-plays
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:25.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-778a6eef3f47
+  - type: covered_by
+    from: SYM-m1-cmd-core-playedagent-playedagent-plays
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:25.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ca0141187d3
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getvalue
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:28:43.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abe1eef9ecbf
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getvalue
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:28:43.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f445707b65a3
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalueunknown
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:32:42.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0feb8b6fb838
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalueunknown
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:32:42.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b56b7bf357
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-testhandoverremoves
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:35:14.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fd74164b189
+  - type: executable_for
+    from: SYM-m1-fiefs-app-sleevecash-test-sleeveoftwo-accountcash
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:08:58.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-951656368823
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcash-besidesfills
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:10:55.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edb2a681ea85

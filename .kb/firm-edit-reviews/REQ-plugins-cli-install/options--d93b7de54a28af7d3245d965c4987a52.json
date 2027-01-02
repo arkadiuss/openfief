@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/cli/cli.go",
   "symbol": "options",
   "verdict": "keeps",
-  "note": "Adds the version field for the new flag; no option skips verification or the permissions shown.",
+  "note": "The field print became export; install still verifies and shows before it applies.",
   "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
-  "codeHash": "sha256:44211716aa0bd9aa4a3919733d9e1ce547003e1867d5f7dd6fc8829d88ac72fe",
-  "startLine": 84,
-  "endLine": 94,
-  "recordedAt": "2026-12-23T08:32:34.510Z"
+  "codeHash": "sha256:489247f51e74b35d229d67895790502cff40b1249320fc3ca99d4fa36fb3e322",
+  "startLine": 89,
+  "endLine": 99,
+  "recordedAt": "2027-01-02T03:15:03.306Z"
 }

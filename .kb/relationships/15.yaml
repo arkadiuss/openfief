@@ -1910,3 +1910,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3106e21ed7a
+  - type: implements
+    from: SYM-m1-tools-corecount-count-branches
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:24:07.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6b3149e54c1
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-branches
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:24:07.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f878edfa418
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-runsettings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:14:06.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad4f8abfb2d5
+  - type: implements
+    from: SYM-identity-app-auth-auth-session
+    to: REQ-identity-demo-session-ends-with-the-demo
+    created_at: 2027-01-02T04:55:15.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8b16f8fa98f
+  - type: covered_by
+    from: SYM-identity-app-auth-auth-session
+    to: TEST-identity-demo-session-ends
+    created_at: 2027-01-02T04:55:16.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a89aae27f23
+  - type: covered_by
+    from: SYM-identity-app-auth-auth-session
+    to: TEST-identity-app-demo-session-ends
+    created_at: 2027-01-02T04:55:16.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90c37351f3c3

@@ -593,7 +593,7 @@ func TestKillSparesASaleConfirmedWhileItGoesOut(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.holds(t)
 	sold := make(chan struct{})
-	f.outbox.before = func(kind string) {
+	f.outbox.before = func(kind fiefsapp.EventKind) {
 		if kind == "fief.suspend" {
 			f.gatewayStore.once("Working", func() {
 				noErr(t, "selling", f.sellAll(t))

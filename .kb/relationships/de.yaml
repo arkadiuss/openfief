@@ -1532,20 +1532,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a699321aa271
-  - type: covered_by
-    from: SYM-fiefvalue-cmd-core-fiefvalue-overdue
-    to: TEST-core-fief-value
-    created_at: 2026-12-25T15:20:47.496Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-12cafbf019e8
-  - type: implements
-    from: SYM-fiefvalue-cmd-core-fiefvalue-overdue
-    to: REQ-execution-drawdown-check
-    created_at: 2026-12-25T15:20:47.599Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c50fe349a871
   - type: implements
     from: SYM-m1-attention-app-tradingdays-therest-add
     to: REQ-attention-agent-trading
@@ -1721,3 +1707,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a3bd97badff
+  - type: implements
+    from: SYM-cmd-core-fiefpages-logunread
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:39:59.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56fac0ff7cf1
+  - type: covered_by
+    from: SYM-cmd-core-fiefpages-logunread
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:39:59.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d72e8386705
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:25:10.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1ef83472b5e
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:25:11.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fa9a149d00d
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getbyoldprices
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:29:18.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0405292a480d
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getbyoldprices
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:29:19.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30ebea16925a
+  - type: implements
+    from: SYM-m1-tools-archtest-root-amounttype
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:23:37.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0270b47b5f1a
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-amounttype
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:23:37.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d018d35f11a
+  - type: implements
+    from: SYM-m1-views-kube-plugins-plugins-installgrant
+    to: REQ-identity-narrowed-plugin-grant-reviewed-again
+    created_at: 2027-01-02T05:47:20.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9315622c94c
+  - type: covered_by
+    from: SYM-m1-views-kube-plugins-plugins-installgrant
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:47:20.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f01040153f0b
