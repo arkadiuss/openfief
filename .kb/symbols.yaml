@@ -427840,3 +427840,15 @@ symbols:
         target: TEST-core-command-failure-log
       - type: implements
         target: REQ-core-logs-carry-no-values
+  - id: SYM-m1-kernel-minorunit-test-testminorplacesagrees
+    title: TestMinorPlacesAgrees
+    status: active
+    sourceFile: internal/kernel/minorunit_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-291
+      recorded_at: 2027-01-02T03:58:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-minor-unit

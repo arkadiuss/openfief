@@ -1595,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46dcbcb8fddc
+  - type: executable_for
+    from: SYM-m1-kernel-minorunit-test-testminorplacesagrees
+    to: TEST-kernel-minor-unit
+    created_at: 2027-01-02T03:58:41.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8bcffc86e96
