@@ -135,12 +135,12 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 var errPluginsUnawaited = fmt.Errorf("%w: the installed plugins weren't read yet", attentionapp.ErrUndecided)
 
 // awaitingPlugins returns checks that are undecided, and no failure, while they can't tell for
-// want of the installed plugins and less than pluginsWithin has passed since this call, the
+// want of the installed plugins and less than attentionapp.PluginsWithin has passed since this call, the
 // core's start.
 func awaitingPlugins(checks []attentionapp.Check, now func() time.Time) []attentionapp.Check {
 	started := now()
 	unread := func(err error) error {
-		if (errors.Is(err, viewsapp.ErrPluginsUnknown) || errors.Is(err, modelsapp.ErrPluginsNotFound)) && now().Sub(started) < pluginsWithin {
+		if (errors.Is(err, viewsapp.ErrPluginsUnknown) || errors.Is(err, modelsapp.ErrPluginsNotFound)) && now().Sub(started) < attentionapp.PluginsWithin {
 			return errPluginsUnawaited
 		}
 		return err
