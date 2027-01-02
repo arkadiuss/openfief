@@ -2001,3 +2001,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9fcd8b917e
+  - type: implements
+    from: SYM-m1-cmd-core-fiefvalue-closeprices-storedprices
+    to: REQ-execution-drawdown-latest-prices
+    created_at: 2027-01-02T06:24:08.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8736fea3fadd
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefvalue-closeprices-storedprices
+    to: TEST-core-fief-closes-read
+    created_at: 2027-01-02T06:24:08.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c463d9a94e8
+  - type: executable_for
+    from: SYM-m1-fiefs-closes-test-testcloseat
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:24:49.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ee04e4360f

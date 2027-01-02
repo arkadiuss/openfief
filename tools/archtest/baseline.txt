@@ -109,7 +109,6 @@ root-ports | cmd/core pricedForFiefs: ingest/app.FiefInstruments | joins pending
 root-ports | cmd/core readTokens: views/app.TokenVerifier | decides which kind of token reads: views or identity
 root-ports | cmd/core saleDesk: views/app/selling.Core | composes the sale page and its outcome: views/app/selling
 root-ports | cmd/core simulatedVenue: execution/app.Calendars | the simulated venue's calendar: execution
-root-ports | cmd/core storedCloses: fiefs/app.Closes | decides which stored close values a fief: valuation or fiefs
 root-ports | cmd/core targetCover: identity/app.TargetCover | joins ledger and portfolio into a grant's accounts: identity's port for facts
 root-ports | cmd/core thesisPlacing: thesis/app.Auditor | chooses which thesis changes place a fief in SpiceDB: fiefs
 root-ports | cmd/core tradingAudit: fiefs/app.Outbox orchestration/app.Auditor | joins fiefs' names and the thesis's version into audit entries: fiefs

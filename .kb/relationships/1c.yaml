@@ -2029,3 +2029,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb4e707f2e1a
+  - type: implements
+    from: SYM-m1-fiefs-closes-closehistory-closeat
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:18:02.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5999bb615277
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-closehistory-closeat
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:18:03.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-620a523f5f43
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-closehistory-closeat
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:18:03.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd8b417f0ddb

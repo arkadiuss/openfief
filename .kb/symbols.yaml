@@ -334983,105 +334983,6 @@ symbols:
         target: TEST-core-fief-value
       - type: implements
         target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-closesat
-    title: storedCloses.ClosesAt
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:00:25.398Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
-    title: storedCloses.disputed
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:00:44.007Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
-    title: closeHistory
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:00:57.870Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-history
-    title: storedCloses.history
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:01:17.900Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closeat
-    title: closeHistory.closeAt
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:01:33.957Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closedby
-    title: closeHistory.closedBy
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:01:46.730Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-utcday
-    title: utcDay
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
-      recorded_at: 2026-12-25T02:02:00.889Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-stored-closes
   - id: SYM-fiefvalue-fiefs-worth-test-testbudgetbook
     title: TestBudgetBook
     status: active
@@ -346949,20 +346850,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-value
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-overdue
-    title: overdue
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
-      recorded_at: 2026-12-25T15:20:41.346Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-drawdown-check
   - id: SYM-fiefvalue-execution-app-drawdown-drawdowns-check-once
     title: Drawdowns.check
     status: active
@@ -361116,20 +361003,6 @@ symbols:
         target: TEST-core-fief-value
       - type: implements
         target: REQ-execution-drawdown-latest-prices
-  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-ofunknownage
-    title: closeHistory.ofUnknownAge
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
-      recorded_at: 2026-12-26T03:45:36.287Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-value
-      - type: implements
-        target: REQ-execution-drawdown-latest-prices
   - id: SYM-fiefvalue-fiefs-worth-test-testlatestvalue
     title: TestLatestValue
     status: active
@@ -362983,121 +362856,6 @@ symbols:
         target: TEST-views-fief-waiting
       - type: implements
         target: REQ-ui-fief-waiting-said
-  - id: SYM-honest-cmd-core-fiefvalue-readingclosesonce
-    title: readingClosesOnce
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:51:38.504Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-storedcloses-read
-    title: storedCloses.read
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:51:45.878Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-readfor
-    title: readFor
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:51:53.364Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-pricesread-covers
-    title: pricesRead.covers
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:52:01.024Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-pricesread-within
-    title: pricesRead.within
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:52:08.285Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-closesread
-    title: closesRead
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: type-shape
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:52:15.392Z
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-closesreadkey
-    title: closesReadKey
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: type-shape
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:52:22.885Z
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
-  - id: SYM-honest-cmd-core-fiefvalue-pricesread
-    title: pricesRead
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: type-shape
-    origin:
-      kind: agent
-      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
-      recorded_at: 2026-12-26T06:52:29.775Z
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-core-fief-closes-read-once
   - id: SYM-honest-valuation-app-crosscheck-crosschecks-pricecheckssince
     title: CrossChecks.PriceChecksSince
     status: active
@@ -364166,20 +363924,6 @@ symbols:
       kind: agent
       ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
       recorded_at: 2026-12-26T08:28:56.247Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-closes-read
-      - type: implements
-        target: REQ-execution-drawdown-latest-prices
-  - id: SYM-honest-cmd-core-fiefvalue-storedcloses-check
-    title: storedCloses.check
-    status: active
-    sourceFile: cmd/core/fiefvalue.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
-      recorded_at: 2026-12-26T08:29:15.477Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-closes-read
@@ -425078,3 +424822,686 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-account-figures
+  - id: SYM-m1-fiefs-closes-dayprice
+    title: DayPrice
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-marketsession
+    title: MarketSession
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-marketcalendar
+    title: MarketCalendar
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-closehistory
+    title: CloseHistory
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-newclosehistory
+    title: NewCloseHistory
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-closehistory-closeat
+    title: CloseHistory.CloseAt
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-closehistory-closedby
+    title: CloseHistory.closedBy
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-utcday
+    title: UTCDay
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-closes-overdue
+    title: overdue
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-m1-fiefs-closes-closehistory-ofunknownage
+    title: CloseHistory.ofUnknownAge
+    status: active
+    sourceFile: internal/fiefs/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-close-history
+      - type: implements
+        target: REQ-execution-drawdown-latest-prices
+  - id: SYM-m1-fiefs-app-closes-closeprices
+    title: ClosePrices
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-app-closes-marketdays
+    title: MarketDays
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-app-closes-storedcloses
+    title: StoredCloses
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-app-closes-newstoredcloses
+    title: NewStoredCloses
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-app-closes-storedcloses-closesat
+    title: StoredCloses.ClosesAt
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-app-closes-storedcloses-history
+    title: StoredCloses.history
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-fiefs-app-closes-closesread
+    title: closesRead
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-closesreadkey
+    title: closesReadKey
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-readingclosesonce
+    title: ReadingClosesOnce
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-pricesread
+    title: pricesRead
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-storedcloses-read
+    title: StoredCloses.read
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-readfor
+    title: readFor
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-pricesread-covers
+    title: pricesRead.covers
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-pricesread-within
+    title: pricesRead.within
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-m1-fiefs-app-closes-storedcloses-check
+    title: StoredCloses.check
+    status: active
+    sourceFile: internal/fiefs/app/closes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: covered_by
+        target: TEST-fiefs-app-stored-closes
+      - type: implements
+        target: REQ-execution-drawdown-latest-prices
+  - id: SYM-m1-valuation-crosscheck-disputeddays
+    title: DisputedDays
+    status: active
+    sourceFile: internal/valuation/crosscheck.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: covered_by
+        target: TEST-valuation-disputed-days
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closeprices
+    title: closePrices
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closeprices-disputeddays
+    title: closePrices.DisputedDays
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closedays
+    title: closeDays
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closedays-marketsessions
+    title: closeDays.MarketSessions
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closedays-quoteat
+    title: closeDays.QuoteAt
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closedays-tradingday
+    title: closeDays.TradingDay
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-m1-cmd-core-fiefvalue-closeprices-storedprices
+    title: closePrices.StoredPrices
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-execution-drawdown-latest-prices
+  - id: SYM-m1-fiefs-closes-test-dayofmarch
+    title: dayOfMarch
+    status: active
+    sourceFile: internal/fiefs/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-close-history
+  - id: SYM-m1-fiefs-closes-test-morning
+    title: morning
+    status: active
+    sourceFile: internal/fiefs/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-close-history
+  - id: SYM-m1-fiefs-closes-test-testcloseat
+    title: TestCloseAt
+    status: active
+    sourceFile: internal/fiefs/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-close-history
+  - id: SYM-m1-fiefs-closes-test-testcloseataskstheageatthemomentbefore
+    title: TestCloseAtAsksTheAgeAtTheMomentBefore
+    status: active
+    sourceFile: internal/fiefs/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-close-history
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch
+    title: storedMarch
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch-storedprices
+    title: storedMarch.StoredPrices
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch-disputeddays
+    title: storedMarch.DisputedDays
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch-marketsessions
+    title: storedMarch.MarketSessions
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch-quoteat
+    title: storedMarch.QuoteAt
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch-tradingday
+    title: storedMarch.TradingDay
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-storedmarch-ask
+    title: storedMarch.ask
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-fiefs-app-closes-test-teststoredcloses
+    title: TestStoredCloses
+    status: active
+    sourceFile: internal/fiefs/app/closes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-stored-closes
+  - id: SYM-m1-valuation-disputed-test-testdisputeddays
+    title: TestDisputedDays
+    status: active
+    sourceFile: internal/valuation/disputed_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-246, D-278
+      recorded_at: 2027-01-02T06:15:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-disputed-days

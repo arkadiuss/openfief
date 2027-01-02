@@ -1749,3 +1749,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65740d387d5f
+  - type: implements
+    from: SYM-m1-fiefs-closes-marketcalendar
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:17:18.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28ce0b589fb8
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-marketcalendar
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:17:18.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65fd026aea02
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-marketcalendar
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:17:18.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a5b19a306dc

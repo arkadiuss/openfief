@@ -2085,3 +2085,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85ad606624a4
+  - type: implements
+    from: SYM-m1-fiefs-closes-closehistory
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:17:32.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bdfa8e57097
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-closehistory
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:17:32.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a1bb90e3b42
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-closehistory
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:17:32.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41bf9286c0ef

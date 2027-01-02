@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a7f07c0331e
+  - type: implements
+    from: SYM-m1-fiefs-app-closes-readfor
+    to: REQ-core-fief-closes-read-once
+    created_at: 2027-01-02T06:21:45.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-129267cf1d60
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-readfor
+    to: TEST-core-fief-closes-read
+    created_at: 2027-01-02T06:21:45.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69ee5b4edc24
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-readfor
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:21:45.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ae9b902425

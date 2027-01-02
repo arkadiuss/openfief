@@ -2120,3 +2120,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-108451befef5
+  - type: executable_for
+    from: SYM-m1-valuation-disputed-test-testdisputeddays
+    to: TEST-valuation-disputed-days
+    created_at: 2027-01-02T06:27:06.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65c33c1953ea

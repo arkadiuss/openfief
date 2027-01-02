@@ -12,6 +12,7 @@ covers:
   - cmd/core/fiefprices.go
   - cmd/core/fiefcalendar.go
   - cmd/core/fiefturnover.go
+  - cmd/core/fiefvalue.go
   - internal/views/app/answer/approvals/**
   - cmd/core/fiefapprovals.go
   - cmd/core/fiefreapproval.go
@@ -112,7 +113,9 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 | `no_history` | what the fief held then was never stored, as for one opened before it was |
 | `flow_unvalued` | a gain it swept has no value yet |
 
-The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on, and with the latest few from before those days, however old: a holding counts at the latest price there is (D-246, `Store.PricesValuing`). They are a few, since a source may date one on a day its market didn't trade, and that one is no close. The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
+The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on, and with the latest few from before those days, however old: a holding counts at the latest price there is (D-246, `ClosePrices.StoredPrices`, from valuation's `Store.PricesValuing`). They are a few, since a source may date one on a day its market didn't trade, and that one is no close. The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`ReadingClosesOnce`). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
+
+Which of them values a fief at a moment is the fiefs' rule (`fiefs.CloseHistory`, [closes.go](../../internal/fiefs/closes.go)), and `fiefs/app.StoredCloses` ([app/closes.go](../../internal/fiefs/app/closes.go)) reads what it needs. Which days are disputed is valuation's (`valuation.DisputedDays`). `cmd/core` translates valuation's prices and checks, and execution's calendar and age of a quote, into those ([fiefvalue.go](../../cmd/core/fiefvalue.go)).
 
 A known value may still rest on closes up to five trading days old. `Book.OldestClose` returns the day of the oldest, and no day for a fief that holds only cash.
 

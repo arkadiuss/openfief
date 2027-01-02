@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3397a804535f
+  - type: executable_for
+    from: SYM-m1-fiefs-closes-test-dayofmarch
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:24:22.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-863f808feee7

@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcb88e8d8388
+  - type: executable_for
+    from: SYM-m1-fiefs-app-closes-test-storedmarch-storedprices
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:25:30.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84c463ba8d50

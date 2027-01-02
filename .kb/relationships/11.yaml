@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e66cb5b6c23
+  - type: implements
+    from: SYM-m1-cmd-core-fiefvalue-closeprices
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:22:49.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4b822decbec
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefvalue-closeprices
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:22:49.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-241b638dd73d
