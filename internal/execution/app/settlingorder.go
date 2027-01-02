@@ -414,7 +414,6 @@ func (g *Gateway) endUnreported(ctx context.Context, o *settling, session fiefsa
 		return fmt.Errorf("storing the end of the order: %w", err)
 	}
 	told := &fiefsapp.Event{Kind: kind, Fief: o.pl.Fief, Intent: string(o.pl.Intent), Session: session, At: at}
-	told.OwnersAnswer = ownersAnswer(&o.p, told)
 	return g.publish(ctx, told)
 }
 

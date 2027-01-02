@@ -3,9 +3,9 @@ title: Given a change of an agent's intent, when its event is published, then it
 status: active
 origin:
   kind: agent
-  ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
-  recorded_at: '2027-01-01T22:58:45.000Z'
+  ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+  recorded_at: '2027-01-02T02:12:39.000Z'
 id: SCEN-execution-owners-answer
 type: scenario
 ---
-Given an intent of the agent's that is approved, denied, ended by a lower mode, placed or cancelled by hand, or settled on the owner's word, and given the owner's own sale, when the events are published, then each says whether it is the owner's answer.
+Given an intent of the agent's that is approved, also when the rules then refuse it, denied, or marked as placed by hand, when the events are published, then they say it is the owner's answer and the agent is woken. Given it ends by a lower mode, a revocation, a kill, an expired request, a cancel or a settling, and given the owner's own sale, then they say no answer.

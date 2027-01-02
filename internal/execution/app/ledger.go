@@ -104,6 +104,9 @@ type step struct {
 	// taking is the intent whose approval is being taken, if any. What becomes of its request
 	// is the approvals' part, also when a rule denies the order and releases the intent.
 	taking execution.IntentID
+	// answers says that the step is the owner's answer to the intent it moves: their approval,
+	// which its routing is decided on, their denial, or their word that they placed its order.
+	answers bool
 	// same says it changed nothing, so nothing is stored or published.
 	same bool
 }
@@ -425,9 +428,7 @@ func (s *step) changes(p *Placed) []fiefsapp.Event {
 	}
 	var out []fiefsapp.Event
 	if s.note != "" {
-		e := fiefsapp.Event{Kind: s.note, Intent: string(p.Intent.ID), Session: s.session, By: s.by}
-		e.OwnersAnswer = ownersAnswer(p, &e)
-		out = append(out, e)
+		out = append(out, fiefsapp.Event{Kind: s.note, Intent: string(p.Intent.ID), Session: s.session, By: s.by})
 	}
 	if !s.unmoved {
 		e := p.event(s.approval)
@@ -435,7 +436,7 @@ func (s *step) changes(p *Placed) []fiefsapp.Event {
 		if s.judged {
 			judged(&e, &p.Intent.RoutingDecision)
 		}
-		e.OwnersAnswer = ownersAnswer(p, &e)
+		e.OwnersAnswer = s.answers && p.Intent.Origin == execution.OriginAgent
 		out = append(out, e)
 	}
 	return out

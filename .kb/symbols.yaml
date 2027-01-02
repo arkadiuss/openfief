@@ -424141,20 +424141,6 @@ symbols:
         target: TEST-fiefs-event-kinds
       - type: implements
         target: REQ-fiefs-event-kinds
-  - id: SYM-m1-execution-app-events-ownersanswer
-    title: ownersAnswer
-    status: active
-    sourceFile: internal/execution/app/events.go
-    origin:
-      kind: agent
-      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
-      recorded_at: 2027-01-01T22:58:45.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-owners-answer
-      - type: implements
-        target: REQ-execution-owners-answer
   - id: SYM-m1-execution-app-events-internal-test-testkindstellwhattheyareof
     title: TestKindsTellWhatTheyAreOf
     status: active
@@ -424187,20 +424173,6 @@ symbols:
     title: TestOwnersAnswer
     status: active
     sourceFile: internal/execution/app/events_internal_test.go
-    origin:
-      kind: agent
-      ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
-      recorded_at: 2027-01-01T22:58:45.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-owners-answer
-      - type: implements
-        target: REQ-execution-owners-answer
-  - id: SYM-m1-cmd-core-ownersanswer-test-inferredanswer
-    title: inferredAnswer
-    status: active
-    sourceFile: cmd/core/ownersanswer_test.go
     origin:
       kind: agent
       ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
@@ -424452,5 +424424,33 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-ownerdenial-test-testadeniedorderwakesitsagent
+    title: TestADeniedOrderWakesItsAgent
+    status: active
+    sourceFile: cmd/core/ownerdenial_test.go
+    origin:
+      kind: agent
+      ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+      recorded_at: 2027-01-02T02:12:39.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-owners-answer
+      - type: implements
+        target: REQ-execution-owners-answer
+  - id: SYM-m1-cmd-core-wakes-test-wakeson
+    title: wakesOn
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+      recorded_at: 2027-01-02T02:12:39.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
       - type: implements
         target: REQ-core-agents-told

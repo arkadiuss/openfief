@@ -1903,17 +1903,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81f948f63e28
-  - type: implements
-    from: SYM-m1-cmd-core-ownersanswer-test-inferredanswer
-    to: REQ-execution-owners-answer
-    created_at: 2027-01-01T23:04:15.321Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9b3b656895e6
-  - type: covered_by
-    from: SYM-m1-cmd-core-ownersanswer-test-inferredanswer
-    to: TEST-execution-owners-answer
-    created_at: 2027-01-01T23:04:15.401Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6cfd3c52a2c2

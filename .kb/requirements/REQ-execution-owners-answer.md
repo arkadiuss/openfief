@@ -4,36 +4,36 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-semantic_text: An event of an intent or its order says that it is the owner's answer to an intent of the agent's when its approval is the one the intent was routed on, or when it comes of the owner's session and the intent has no order.
-rationale: 'The core told this apart from the approval and the session after the fact; the ledger knows it as it publishes. Exploratory: it keeps what the core did, including for a lower mode and for an order settled on the owner''s word, for the author to confirm or change.'
+semantic_text: An event of an intent says that it is the owner's answer to an intent of the agent's only when it comes of their approval that its routing is decided on, of their denial by either path, or of their word that they placed its order.
+rationale: 'D-260 wakes an agent when an approval is decided. The use case that makes a change states whether it is the owner''s answer, since its approval and session don''t tell that, so a lower mode, a revocation, a kill, an own sale, a settling and a cancel are no answer. Exploratory: the list of what answers is the coordinator session''s reading of D-260, for the author to confirm or change.'
 origin:
   kind: agent
-  ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
-  recorded_at: '2027-01-01T22:58:45.000Z'
+  ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+  recorded_at: '2027-01-02T02:22:57.000Z'
 semantic_inventory:
-  - claim_key: CLAIM-29FB4C9419CC14EA
-    claim_text: An event of an intent or its order says that it is the owner's answer to an intent of the agent's when its approval is the one the intent was routed on, or when it comes of the owner's session and the intent has no order
+  - claim_key: CLAIM-B8377BF36D5D8046
+    claim_text: An event of an intent says that it is the owner's answer to an intent of the agent's only when it comes of their approval that its routing is decided on, of their denial by either path, or of their word that they placed its order
     role: normative
     status: ontology_gap
     span:
       start: 0
-      end: 220
+      end: 229
     subjects:
       - execution.owners_answer
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 4c045a5fe5767ba9db6c9091226540936f40192f657d13d6e126c84812773b5e
+semantic_source_hash: e117f2b7a58c13284d9c2a560416abcc47fed1ebab7a6a0bf9effbf7ad7426a4
 logic_claims:
-  - CLAIM-29FB4C9419CC14EA
+  - CLAIM-B8377BF36D5D8046
 id: REQ-execution-owners-answer
 type: req
 ---
-An event of an intent or its order says that it is the owner's answer to an intent of the agent's when its approval is the one the intent was routed on, or when it comes of the owner's session and the intent has no order.
+An event of an intent says that it is the owner's answer to an intent of the agent's only when it comes of their approval that its routing is decided on, of their denial by either path, or of their word that they placed its order.
 
 ## Context
 
-The core told this apart from the approval and the session after the fact; the ledger knows it as it publishes. Exploratory: it keeps what the core did, including for a lower mode and for an order settled on the owner's word, for the author to confirm or change.
+D-260 wakes an agent when an approval is decided. The use case that makes a change states whether it is the owner's answer, since its approval and session don't tell that, so a lower mode, a revocation, a kill, an own sale, a settling and a cancel are no answer. Exploratory: the list of what answers is the coordinator session's reading of D-260, for the author to confirm or change.
 
 ## Source
 
-docs/dev/code-organization.md, "The composition root": typed kinds for the events.
+D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02.

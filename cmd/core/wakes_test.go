@@ -182,6 +182,12 @@ func newWakesFixture(t *testing.T) *wakesFixture {
 	f := newLedgerFixture(t)
 	noErr(t, "migrating", errors.Join(orchestrationpg.Migrate(t.Context(), f.pool), orchestrationpg.Migrate(t.Context(), f.pool)))
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	return wakesOn(t, f)
+}
+
+// wakesOn is orchestration over f's database, which has its schema.
+func wakesOn(t *testing.T, f *ledgerFixture) *wakesFixture {
+	t.Helper()
 	w := &wakesFixture{ledgerFixture: f, sources: &wakeSources{fiefs: f.fiefs, horizon: thesis.HorizonShortTerm, activeSince: f.at}, runner: &runnertest.Runner{}}
 	w.wakes = w.service(t, jobs.Queued{Client: f.outbox.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 		tx, ok := txOf(ctx)

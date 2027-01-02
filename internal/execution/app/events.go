@@ -120,14 +120,3 @@ func differenceKind(k execution.DifferenceKind) fiefsapp.EventKind {
 func OnlyTells(kind fiefsapp.EventKind) bool {
 	return kind == fiefsapp.KindKillStands || kind == eventHeld || kind == eventMissing || kind == eventImportChanged
 }
-
-// ownersAnswer says whether e, an event of the intent p as it is now, is the owner's answer to
-// an intent of the agent's: the approval that its routing was decided on, whatever the rules
-// then made of it, or a change in the owner's session that left it with no order. The agent is
-// woken for one (D-260).
-func ownersAnswer(p *Placed, e *fiefsapp.Event) bool {
-	if p.Intent.Origin != execution.OriginAgent {
-		return false
-	}
-	return (e.Approval != "" && p.Approval == e.Approval) || (e.Session != "" && p.Order == nil)
-}

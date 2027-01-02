@@ -5,9 +5,9 @@ fact_kind: subject
 subject_key: execution.owners_answer
 origin:
   kind: agent
-  ref: 'docs/dev/code-organization.md, "The composition root": typed kinds for the events'
-  recorded_at: '2027-01-01T22:58:45.000Z'
+  ref: D-260, row "Approval decided", with the coordinator session's brief on what counts as the owner's answer, 2027-01-02
+  recorded_at: '2027-01-02T02:12:39.000Z'
 id: FACT-SUBJECT-execution-owners-answer
 type: fact
 ---
-An event of an intent or its order says that it is the owner's answer to an intent of the agent's when its approval is the one the intent was routed on, or when it comes of the owner's session and the intent has no order.
+An event of an intent of the agent's says that it is the owner's answer when the owner's approval, which its routing is decided on, their denial, by either path, or their word that they placed its order made it. An event made by anything else, such as a lower mode, a revocation, a kill, an own sale, a settling or a cancel, says no answer.

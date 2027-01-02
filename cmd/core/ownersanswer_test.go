@@ -11,41 +11,18 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
-	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
-// inferredAnswer is how the core told the owner's answer to an agent's intent apart before
-// execution said it on the event: from the approval and the session, and the intent as the
-// transaction that publishes the event sees it.
-func inferredAnswer(ctx context.Context, t *testing.T, intents *executionpg.Store, e *fiefsapp.Event) bool {
-	t.Helper()
-	if !e.Kind.OfIntentOrOrder() || e.Intent == "" || (e.Approval == "" && e.Session == "") {
-		return false
-	}
-	p, err := intents.Intent(ctx, execution.IntentID(e.Intent))
-	if err != nil {
-		t.Errorf("reading the intent of %s: %v", e.Kind, err)
-		return false
-	}
-	return p.Intent.Origin == execution.OriginAgent && ((e.Approval != "" && p.Approval == e.Approval) || (e.Session != "" && p.Order == nil))
-}
-
-// saidAnswers has f note what is published of intents and orders with an approval or a session from
-// here on, each as whether it is the owner's answer, and fail on any event of which execution
-// says otherwise than the inference did.
+// saidAnswers has f note what is published of intents and orders with an approval, a session
+// or an answer of the owner's from here on, each as whether it is said to be their answer.
 func (f *ledgerFixture) saidAnswers(t *testing.T) *[]string {
 	t.Helper()
 	var said []string
-	intents := executionpg.New(joined(f.pool))
-	f.outbox.saw = func(ctx context.Context, events []fiefsapp.Event) {
+	f.outbox.saw = func(_ context.Context, events []fiefsapp.Event) {
 		for i := range events {
-			e := &events[i]
-			if got, want := e.OwnersAnswer, inferredAnswer(ctx, t, intents, e); got != want {
-				t.Errorf("%s of %s says answer %t, the inference %t", e.Kind, e.Intent, got, want)
-			}
-			if e.Kind.OfIntentOrOrder() && (e.Approval != "" || e.Session != "") {
+			if e := &events[i]; e.Kind.OfIntentOrOrder() && (e.Approval != "" || e.Session != "" || e.OwnersAnswer) {
 				said = append(said, fmt.Sprintf("%s %t", e.Kind, e.OwnersAnswer))
 			}
 		}
@@ -55,6 +32,8 @@ func (f *ledgerFixture) saidAnswers(t *testing.T) *[]string {
 
 // TestWhatIsTheOwnersAnswer goes through the paths that publish an intent or its order with an
 // approval or a session of the owner's, and through those that end an intent without either.
+// The owner's answer is an approval that the routing is decided on, a denial, and their word
+// that they placed the order: nothing else is (D-260).
 func TestWhatIsTheOwnersAnswer(t *testing.T) {
 	t.Parallel()
 	waiting := func(t *testing.T) *ledgerFixture {
@@ -84,6 +63,35 @@ func TestWhatIsTheOwnersAnswer(t *testing.T) {
 			noErr(t, "denying", err)
 			return said
 		}, []string{"intent.released true"}},
+		"approved, and refused by the rules": {func(t *testing.T) *[]string {
+			t.Helper()
+			f := waiting(t)
+			f.sources.market.Turnover = &execution.Turnover{}
+			said := f.saidAnswers(t)
+			got, err := f.ledger.Approve(t.Context(), "buy-1", newApproval())
+			noErr(t, "approving", err)
+			if got.Result.Outcome != execution.ApprovalDenied {
+				t.Errorf("the rules made %s of the approved intent", got.Result.Outcome)
+			}
+			return said
+		}, []string{"intent.released true"}},
+		"denied on the approval page": {func(t *testing.T) *[]string {
+			t.Helper()
+			w := newOrderWorld(t)
+			w.asks(t)
+			said := w.saidAnswers(t)
+			noErr(t, "ending", w.orders.asking.EndOrder(t.Context(), "buy-1", execution.EventDeny))
+			return said
+		}, []string{"intent.released true"}},
+		"a request that expired": {func(t *testing.T) *[]string {
+			t.Helper()
+			w := newOrderWorld(t)
+			w.asks(t)
+			said := w.saidAnswers(t)
+			noErr(t, "ending", w.orders.asking.EndOrder(t.Context(), "buy-1", execution.EventExpire))
+			w.want(t, "buy-1", "released")
+			return said
+		}, nil},
 		"lapsed": {func(t *testing.T) *[]string {
 			t.Helper()
 			f := newLedgerFixture(t)
@@ -120,7 +128,7 @@ func TestWhatIsTheOwnersAnswer(t *testing.T) {
 			_, err := f.ledger.LowerMode(t.Context(), "fief-1", fiefs.ModeDraftOnly, ownerSessionID)
 			noErr(t, "lowering the mode", err)
 			return said
-		}, []string{"intent.released true"}},
+		}, []string{"intent.released false"}},
 		"the owner's own sale": {func(t *testing.T) *[]string {
 			t.Helper()
 			f := newLedgerFixture(t)
@@ -165,7 +173,7 @@ func TestWhatIsTheOwnersAnswer(t *testing.T) {
 			noErr(t, "settling", f.settle(t, "lost", "a-listed"))
 			slices.Sort(*said)
 			return said
-		}, []string{"order.ended_by_list false", "order.settled_by_owner true"}},
+		}, []string{"order.ended_by_list false", "order.settled_by_owner false"}},
 		"cancelled on the owner's own sale": {func(t *testing.T) *[]string {
 			t.Helper()
 			f := newGatewayFixture(t)

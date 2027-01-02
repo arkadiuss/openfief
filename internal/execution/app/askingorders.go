@@ -194,6 +194,7 @@ func (a *OrderAsking) EndOrder(ctx context.Context, id execution.IntentID, on ex
 			s.same = true
 			return nil
 		}
+		s.answers = on == execution.EventDeny
 		return s.release(p, to)
 	})
 	if err != nil {

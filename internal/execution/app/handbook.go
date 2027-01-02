@@ -502,7 +502,7 @@ func (l *BudgetLedger) placeByHand(ctx context.Context, p *PlacedByHand) (fiefs.
 		if s.was.Fief.Mode != fiefs.ModeManual {
 			return ErrNotByHand
 		}
-		s.session = p.Session
+		s.session, s.answers = p.Session, true
 		return s.move(placed, func(i *execution.Intent) (execution.Intent, error) { return i.PlaceByHand(&s.was.Fief) })
 	})
 	return waiting[i].Fief, err

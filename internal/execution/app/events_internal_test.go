@@ -54,29 +54,31 @@ func TestEveryKindIsPublished(t *testing.T) {
 	}
 }
 
-// TestOwnersAnswer checks which events of an intent are the owner's answer to the agent's.
+// TestOwnersAnswer checks which events a step says are the owner's answer to the agent.
 func TestOwnersAnswer(t *testing.T) {
 	t.Parallel()
-	agent := Placed{Intent: execution.Intent{Origin: execution.OriginAgent}, Approval: "approval-1"}
-	ordered := agent
-	ordered.Order = &execution.Order{}
+	agent := Placed{Intent: execution.Intent{Request: execution.Request{ID: "buy-1"}, Origin: execution.OriginAgent, State: execution.StateRouted}}
 	sale := agent
 	sale.Intent.Origin = execution.OriginSellAll
 	for name, tt := range map[string]struct {
-		of    Placed
-		event fiefsapp.Event
-		want  bool
+		step step
+		of   Placed
+		want []bool
 	}{
-		"the approval it was routed on":              {agent, fiefsapp.Event{Approval: "approval-1"}, true},
-		"that one, once it has an order":             {ordered, fiefsapp.Event{Approval: "approval-1"}, true},
-		"another approval":                           {agent, fiefsapp.Event{Approval: "approval-2"}, false},
-		"the owner's session, with no order":         {agent, fiefsapp.Event{Session: "session"}, true},
-		"the owner's session, with an order":         {ordered, fiefsapp.Event{Session: "session"}, false},
-		"neither":                                    {agent, fiefsapp.Event{}, false},
-		"the owner's own sale, approved or answered": {sale, fiefsapp.Event{Approval: "approval-1", Session: "session"}, false},
+		"an answer":                          {step{answers: true}, agent, []bool{true}},
+		"an answer with a note beside it":    {step{answers: true, note: fiefsapp.KindOrderCorrected}, agent, []bool{false, true}},
+		"the owner's approval, by itself":    {step{approval: "approval-1"}, agent, []bool{false}},
+		"the owner's session, by itself":     {step{session: "session"}, agent, []bool{false}},
+		"an intent of the owner's own sale":  {step{answers: true}, sale, []bool{false}},
+		"an intent a stop of the fief swept": {step{answers: true, swept: []execution.IntentID{"buy-1"}}, agent, []bool{false}},
 	} {
-		if got := ownersAnswer(&tt.of, &tt.event); got != tt.want {
-			t.Errorf("%s: %t, want %t", name, got, tt.want)
+		events := tt.step.changes(&tt.of)
+		got := make([]bool, 0, len(events))
+		for _, e := range events {
+			got = append(got, e.OwnersAnswer)
+		}
+		if !slices.Equal(got, tt.want) {
+			t.Errorf("%s: %v, want %v", name, got, tt.want)
 		}
 	}
 }
