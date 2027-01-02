@@ -117,7 +117,6 @@ root-ports | cmd/core tradingAudit: fiefs/app.Outbox orchestration/app.Auditor |
 root-ports | cmd/core transferSuggestions: attention/app.TransferSuggestions | derives the transfers to suggest: ledger
 root-ports | cmd/core unlessFiefs: ingest/app.AccountDeletions ingest/app.AccountHistory | refuses to delete an account that had a fief: ledger or ingest
 root-ports | cmd/core viewReviewer: plugins/app.TokenReviewer | decides which plugin tokens are a view's: plugins
-root-ports | cmd/core wakeEvents: fiefs/app.Outbox | decides what an agent is told of: orchestration
 
 root-amounts | cmd/core agentOrderStatus Quantity.Add | says how far an order has filled: execution
 root-amounts | cmd/core agentOrderStatus Quantity.Cmp | says how far an order has filled: execution

@@ -1777,3 +1777,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7b72838dc7d
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-tell
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:14:34.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d894edc35f
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-tell
+    to: TEST-core-wake-events
+    created_at: 2027-01-02T00:14:34.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10d8610084d9
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-tell
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:14:34.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34a2f5a31469

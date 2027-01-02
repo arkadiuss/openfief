@@ -2309,3 +2309,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d916db679738
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-telling-killed
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:14:47.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df042f135ed6
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-telling-killed
+    to: TEST-core-wake-events
+    created_at: 2027-01-02T00:14:47.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-267765d527f5
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-telling-killed
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:14:47.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252e0d216419

@@ -3,8 +3,8 @@ title: Given a fief, when it becomes active, then its agent's wakes have an even
 status: active
 origin:
   kind: agent
-  ref: Author decisions D-239 and D-260 in section 4 of docs/DESIGN.md, with the plan of the agent's service, agreed with the coordinator session, 2026-12-26
-  recorded_at: '2026-12-27T01:21:26.000Z'
+  ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+  recorded_at: '2027-01-02T00:39:08.000Z'
 id: SCEN-core-agents-told
 type: scenario
 ---

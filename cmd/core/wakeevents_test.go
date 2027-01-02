@@ -11,11 +11,12 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/orchestration"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
 // tells has the wakes told of what the fiefs and the ledger publish, as an install's core does.
 func (f *wakesFixture) tells() {
-	f.outbox.audit.next = &wakeEvents{wakes: f.wakes, fiefs: f.store, log: quiet()}
+	f.outbox.audit.next = &orchestrationapp.Telling{Wakes: f.wakes, Fiefs: f.store, Log: quiet()}
 }
 
 // wantTold checks what the fief's agent was or will be told of, in order: each event's kind and
@@ -94,13 +95,13 @@ func TestAnEventThatCannotBeToldStopsNoChange(t *testing.T) {
 	f.tells()
 	f.propose(t, "fief-2", "5000")
 	noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-2", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
-	f.outbox.audit.next = &wakeEvents{wakes: takerThatFails{errSourceDown}, fiefs: f.store, log: quiet()}
+	f.outbox.audit.next = &orchestrationapp.Telling{Wakes: takerThatFails{errSourceDown}, Fiefs: f.store, Log: quiet()}
 	if err := f.fiefs.Activate(t.Context(), "fief-2"); !errors.Is(err, errSourceDown) {
 		t.Errorf("activating with no way to store the event: %v", err)
 	}
 	if got := f.get(t, "fief-2").Fief.State; got != fiefs.StateApproved {
 		t.Errorf("the fief is %s, want it left approved", got)
 	}
-	f.outbox.audit.next = &wakeEvents{wakes: takerThatFails{orchestration.ErrInvalidEvent}, fiefs: f.store, log: quiet()}
+	f.outbox.audit.next = &orchestrationapp.Telling{Wakes: takerThatFails{orchestration.ErrInvalidEvent}, Fiefs: f.store, Log: quiet()}
 	noErr(t, "activating with an event nobody can be told of", f.fiefs.Activate(t.Context(), "fief-2"))
 }

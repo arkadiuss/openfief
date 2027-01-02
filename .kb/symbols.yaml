@@ -356828,107 +356828,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-activation
-  - id: SYM-m1-cmd-core-wakeevents-eventtaker
-    title: eventTaker
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-toldfiefs
-    title: toldFiefs
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents
-    title: wakeEvents
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-enqueue
-    title: wakeEvents.Enqueue
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-of
-    title: wakeEvents.of
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-tell
-    title: tell
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
-  - id: SYM-m1-cmd-core-wakeevents-wakeevents-killed
-    title: wakeEvents.killed
-    status: active
-    sourceFile: cmd/core/wakeevents.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
-      recorded_at: 2026-12-26T03:42:10.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wake-events
-      - type: implements
-        target: REQ-core-agents-told
   - id: SYM-m1-cmd-core-wakeevents-test-wakesfixture-tells
     title: wakesFixture.tells
     status: active
@@ -424340,3 +424239,218 @@ symbols:
         target: TEST-execution-owners-answer
       - type: implements
         target: REQ-execution-owners-answer
+  - id: SYM-m1-orchestration-app-telling-eventtaker
+    title: EventTaker
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-toldfiefs
+    title: ToldFiefs
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling
+    title: Telling
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling-enqueue
+    title: Telling.Enqueue
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling-of
+    title: Telling.of
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-tell
+    title: tell
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-telling-killed
+    title: Telling.killed
+    status: active
+    sourceFile: internal/orchestration/app/telling.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-toldto
+    title: toldTo
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-toldto-receive
+    title: toldTo.Receive
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-somefiefs
+    title: someFiefs
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-somefiefs-ruleset
+    title: someFiefs.RuleSet
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-somefiefs-inscope
+    title: someFiefs.InScope
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-testwhatanagentistoldof
+    title: TestWhatAnAgentIsToldOf
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-orchestration-app-telling-test-testwhatfailsthechange
+    title: TestWhatFailsTheChange
+    status: active
+    sourceFile: internal/orchestration/app/telling_test.go
+    origin:
+      kind: agent
+      ref: 'docs/dev/code-organization.md, "The composition root": the wake events are orchestration''s'
+      recorded_at: 2027-01-02T00:12:38.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-telling
+      - type: implements
+        target: REQ-core-agents-told
