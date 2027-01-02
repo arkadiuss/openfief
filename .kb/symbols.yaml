@@ -48275,10 +48275,17 @@ symbols:
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-28T19:31:56.116Z
+      ref: docs/DESIGN.md, D-68
+      recorded_at: 2027-01-02T04:55:06.000Z
     relationships:
       - type: covered_by
+        target: TEST-identity-app-demo-session-ends
+      - type: covered_by
         target: TEST-identity-auth-app
+      - type: covered_by
+        target: TEST-identity-demo-session-ends
+      - type: implements
+        target: REQ-identity-demo-session-ends-with-the-demo
       - type: implements
         target: REQ-identity-session-opaque
       - type: implements
@@ -427852,3 +427859,49 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-kernel-minor-unit
+  - id: SYM-m1-cmd-core-demosessionend-test-testademosessionisrefusedoncethedemoisoff
+    title: TestADemoSessionIsRefusedOnceTheDemoIsOff
+    status: active
+    sourceFile: cmd/core/demosessionend_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-68
+      recorded_at: 2027-01-02T04:53:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-demo-session-ends
+  - id: SYM-m1-identity-app-auth-test-testademosessionendswiththedemo
+    title: TestADemoSessionEndsWithTheDemo
+    status: active
+    sourceFile: internal/identity/app/auth_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-68
+      recorded_at: 2027-01-02T04:53:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-app-demo-session-ends
+  - id: SYM-m1-identity-app-auth-auth-checkusable
+    title: Auth.checkUsable
+    status: active
+    sourceFile: internal/identity/app/auth.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-68
+      recorded_at: 2027-01-02T05:24:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-app-demo-session-ends
+      - type: covered_by
+        target: TEST-identity-auth-app
+      - type: covered_by
+        target: TEST-identity-demo-session-ends
+      - type: implements
+        target: REQ-identity-demo-session-ends-with-the-demo
+      - type: implements
+        target: REQ-identity-session-opaque
+      - type: implements
+        target: REQ-identity-session-scopes

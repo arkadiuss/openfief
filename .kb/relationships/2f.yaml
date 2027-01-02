@@ -1686,3 +1686,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4c121ff63e2
+  - type: specified_by
+    from: REQ-identity-demo-session-ends-with-the-demo
+    to: SCEN-identity-demo-session-ends
+    created_at: 2027-01-02T04:54:29.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bb61d5fb643

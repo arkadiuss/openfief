@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84466fb3fc3f
+  - type: verified_by
+    from: SCEN-identity-demo-session-ends
+    to: TEST-identity-demo-session-ends
+    created_at: 2027-01-02T04:54:24.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db770fbb5bb
+  - type: verified_by
+    from: SCEN-identity-demo-session-ends
+    to: TEST-identity-app-demo-session-ends
+    created_at: 2027-01-02T04:54:24.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f17c43380752

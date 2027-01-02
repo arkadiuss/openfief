@@ -229,7 +229,9 @@ func (a *Auth) Login(ctx context.Context, authenticator Authenticator, origin st
 // Session returns the session of token when it may be used now on origin's
 // host for what want allows, recording its use. Otherwise it fails with an
 // error wrapping ErrInvalidSession or, for a valid session without the
-// scope, ErrForbidden. A zero origin skips the host check.
+// scope, ErrForbidden. A zero origin skips the host check. A session of the
+// demo authenticator is one only while demo sessions are available: it ends
+// with the demo, however long it still had to run.
 func (a *Auth) Session(ctx context.Context, origin identity.Origin, token string, want identity.SessionScope) (identity.Session, error) {
 	id, key, err := identity.ParseSessionToken(token)
 	if err != nil {
@@ -246,15 +248,8 @@ func (a *Auth) Session(ctx context.Context, origin identity.Origin, token string
 		return identity.Session{}, fmt.Errorf("%w: key does not match", ErrInvalidSession)
 	}
 	now := a.now().UTC()
-	rpID := ""
-	if !origin.IsZero() {
-		rpID = origin.RPID()
-	}
-	if err := s.Check(now, rpID, want); err != nil {
-		if errors.Is(err, identity.ErrSessionScope) {
-			return identity.Session{}, fmt.Errorf("%w: %w", ErrForbidden, err)
-		}
-		return identity.Session{}, fmt.Errorf("%w: %w", ErrInvalidSession, err)
+	if err := a.checkUsable(ctx, &s, origin, want, now); err != nil {
+		return identity.Session{}, err
 	}
 	touched, store := s.Touched(now)
 	if store {
@@ -643,6 +638,33 @@ func (a *Auth) demoAvailable(ctx context.Context) (bool, error) {
 		return false, err
 	}
 	return identity.DemoSessionsAvailable(demo.sessions, demo.marked), nil
+}
+
+// checkUsable refuses the session s where it may not be used at now on
+// origin's host for what want allows, and one of the demo authenticator
+// once demo sessions aren't available.
+func (a *Auth) checkUsable(ctx context.Context, s *identity.Session, origin identity.Origin, want identity.SessionScope, now time.Time) error {
+	rpID := ""
+	if !origin.IsZero() {
+		rpID = origin.RPID()
+	}
+	if err := s.Check(now, rpID, want); err != nil {
+		if errors.Is(err, identity.ErrSessionScope) {
+			return fmt.Errorf("%w: %w", ErrForbidden, err)
+		}
+		return fmt.Errorf("%w: %w", ErrInvalidSession, err)
+	}
+	if s.Authenticator != identity.AuthenticatorDemo {
+		return nil
+	}
+	available, err := a.demoAvailable(ctx)
+	if err != nil {
+		return fmt.Errorf("checking a session: %w", err)
+	}
+	if !available {
+		return fmt.Errorf("%w: demo sessions are off", ErrInvalidSession)
+	}
+	return nil
 }
 
 // demoFlags is what the demo rules decide on: whether the configuration
