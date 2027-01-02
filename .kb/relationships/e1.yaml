@@ -1854,3 +1854,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aadc694300e1
+  - type: implements
+    from: SYM-m1-execution-app-stuck-notdrivenerror
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:51:07.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0c9375fa642
+  - type: covered_by
+    from: SYM-m1-execution-app-stuck-notdrivenerror
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:51:07.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-747cff470bef
+  - type: covered_by
+    from: SYM-m1-execution-app-stuck-notdrivenerror
+    to: TEST-execution-stuck-intents
+    created_at: 2027-01-02T08:51:07.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4801bd52314f

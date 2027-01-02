@@ -2197,3 +2197,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7df392547632
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-intentdriver-run
+    to: REQ-core-intents-driven
+    created_at: 2027-01-02T08:54:07.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc96ae0e083f
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-intentdriver-run
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:54:07.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59741f23e02d

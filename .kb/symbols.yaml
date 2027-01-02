@@ -356106,136 +356106,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
-  - id: SYM-m1-cmd-core-intentdriver-stuckfief
-    title: stuckFief
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-attention-intents-stuck
-  - id: SYM-m1-cmd-core-intentdriver-intentdriver-keep
-    title: intentDriver.keep
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-attention-intents-stuck
-  - id: SYM-m1-cmd-core-intentdriver-intentdriver-stuck
-    title: intentDriver.stuck
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-attention-intents-stuck
-  - id: SYM-m1-cmd-core-intentdriver-intentdriver-stucklong
-    title: intentDriver.stuckLong
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-attention-intents-stuck
-  - id: SYM-m1-cmd-core-intentdriver-waitingrounds
-    title: waitingRounds
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-core-intents-driven
-  - id: SYM-m1-cmd-core-intentdriver-waitingintents
-    title: waitingIntents
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-core-intents-driven
-  - id: SYM-m1-cmd-core-intentdriver-intentdriver
-    title: intentDriver
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-core-intents-driven
-  - id: SYM-m1-cmd-core-intentdriver-intentdriver-run
-    title: intentDriver.run
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-core-intents-driven
-  - id: SYM-m1-cmd-core-intentdriver-intentdriver-round
-    title: intentDriver.round
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
-      recorded_at: 2026-12-26T03:25:05.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-intent-driver
-      - type: implements
-        target: REQ-core-intents-driven
   - id: SYM-m1-attention-app-trading-stuckintents
     title: StuckIntents
     status: active
@@ -367845,21 +367715,6 @@ symbols:
       ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
       recorded_at: 2026-12-26T16:26:29.000Z
     symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-trading-approvals
-      - type: implements
-        target: REQ-core-trading-approvals
-  - id: SYM-m1-cmd-core-intentdriver-askingrounds
-    title: askingRounds
-    status: active
-    sourceFile: cmd/core/intentdriver.go
-    origin:
-      kind: agent
-      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
-      recorded_at: 2026-12-26T16:26:29.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-core-trading-approvals
@@ -425789,3 +425644,438 @@ symbols:
         target: TEST-execution-watched-limits
       - type: implements
         target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-stuck-stuckfief
+    title: StuckFief
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-seenstuck
+    title: SeenStuck
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-unendable
+    title: Unendable
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-keepstuck
+    title: KeepStuck
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-notdrivenerror
+    title: NotDrivenError
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-notdrivenerror-error
+    title: NotDrivenError.Error
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-stucklong
+    title: StuckLong
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-app-stuck-ordersleftopen
+    title: OrdersLeftOpen
+    status: active
+    sourceFile: internal/execution/app/stuck.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: covered_by
+        target: TEST-execution-stuck-intents
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-execution-jobs-intentdriver-waitingrounds
+    title: WaitingRounds
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-waitingintents
+    title: WaitingIntents
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-fiefaccounts
+    title: FiefAccounts
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-failures
+    title: Failures
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-driving
+    title: Driving
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-intentdriver
+    title: IntentDriver
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-newintentdriver
+    title: NewIntentDriver
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-intentdriver-run
+    title: IntentDriver.Run
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-intentdriver-round
+    title: IntentDriver.Round
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-execution-jobs-intentdriver-askingrounds
+    title: AskingRounds
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-execution-jobs-intentdriver-intentdriver-stucklong
+    title: IntentDriver.StuckLong
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-execution-jobs-intentdriver-intentdriver-stuck
+    title: IntentDriver.stuck
+    status: active
+    sourceFile: internal/execution/jobs/intentdriver.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-fiefattention-intentdriver
+    title: intentDriver
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-fiefattention-intentdriver-stuckintents
+    title: intentDriver.StuckIntents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-fiefattention-notdriven
+    title: notDriven
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-tradingloop-newintentdriver
+    title: newIntentDriver
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-intentdriver-test-driverof
+    title: driverOf
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-intentdriver-test-intentdriver-round
+    title: intentDriver.round
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-intentdriver-test-intentdriver-stucklong
+    title: intentDriver.stuckLong
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-execution-app-stuck-test-testonlyanagentsintentswithoutanendareunendable
+    title: TestOnlyAnAgentsIntentsWithoutAnEndAreUnendable
+    status: active
+    sourceFile: internal/execution/app/stuck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-stuck-intents
+  - id: SYM-m1-execution-app-stuck-test-testwhatadriversaysisstuck
+    title: TestWhatADriverSaysIsStuck
+    status: active
+    sourceFile: internal/execution/app/stuck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-stuck-intents
+  - id: SYM-m1-execution-app-stuck-test-testtheordersofeveryaccountarecounted
+    title: TestTheOrdersOfEveryAccountAreCounted
+    status: active
+    sourceFile: internal/execution/app/stuck_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-238 and D-285
+      recorded_at: 2027-01-02T08:49:04.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-stuck-intents

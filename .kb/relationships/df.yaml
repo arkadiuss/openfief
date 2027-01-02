@@ -1889,3 +1889,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-404ede78560d
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-intentdriver-stuck
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:55:55.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aa06c480993
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-intentdriver-stuck
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:55:55.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ef9364a06ac

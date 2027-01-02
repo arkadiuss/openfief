@@ -1826,3 +1826,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a511652e727d
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-fiefaccounts
+    to: REQ-core-intents-driven
+    created_at: 2027-01-02T08:52:32.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59995f47ac96
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-fiefaccounts
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:52:32.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-107517eb5046
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-failures
+    to: REQ-core-intents-driven
+    created_at: 2027-01-02T08:52:47.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2965234f40b
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-failures
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:52:47.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7231ffe61738

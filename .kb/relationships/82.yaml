@@ -2008,3 +2008,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66adf2de8ca9
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-intentdriver-stucklong
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:55:29.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa13cc174aca
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-intentdriver-stucklong
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:55:29.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbc669c729cb

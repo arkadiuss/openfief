@@ -241,7 +241,7 @@ func (y *playedYear) round(ctx context.Context) error {
 		y.activation.round(ctx)
 		// Before the wakes: an agent sends nothing for an instrument while an order that lapsed still
 		// counts.
-		y.driver.round(ctx)
+		y.driver.Round(ctx)
 		if err := y.wakesAgent(ctx); err != nil {
 			return fmt.Errorf("the agent's wakes: %w", err)
 		}

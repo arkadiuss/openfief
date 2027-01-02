@@ -1567,3 +1567,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff158cef9629
+  - type: implements
+    from: SYM-m1-execution-app-stuck-stucklong
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:51:35.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c576c21e4423
+  - type: covered_by
+    from: SYM-m1-execution-app-stuck-stucklong
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:51:35.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-266051a971c2
+  - type: covered_by
+    from: SYM-m1-execution-app-stuck-stucklong
+    to: TEST-execution-stuck-intents
+    created_at: 2027-01-02T08:51:35.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f583e53bb4

@@ -2064,3 +2064,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f5bf5316ead4
+  - type: implements
+    from: SYM-m1-execution-app-stuck-seenstuck
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:50:24.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eebcf953826a
+  - type: covered_by
+    from: SYM-m1-execution-app-stuck-seenstuck
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:50:24.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43490e716370
+  - type: covered_by
+    from: SYM-m1-execution-app-stuck-seenstuck
+    to: TEST-execution-stuck-intents
+    created_at: 2027-01-02T08:50:24.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66f8d9a02d85

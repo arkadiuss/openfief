@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c043824b0f6
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-newintentdriver
+    to: REQ-core-trading-loops
+    created_at: 2027-01-02T08:57:40.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2a5ad196b9c
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-newintentdriver
+    to: TEST-core-trading-loops
+    created_at: 2027-01-02T08:57:40.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a88fa82bfe83

@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dea8954f7eba
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-waitingintents
+    to: REQ-core-intents-driven
+    created_at: 2027-01-02T08:52:17.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e177285b136c
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-waitingintents
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:52:17.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0b36298dce

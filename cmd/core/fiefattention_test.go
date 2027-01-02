@@ -336,7 +336,7 @@ func TestTradingSwitchedOffClearsNothingThatStands(t *testing.T) {
 	off := noticesOf(t, f, nil, noTroubles{}, func() time.Time { return f.at })
 	now := func() time.Time { return f.at }
 	s := &scriptedWaiting{waiting: []executionapp.Waiting{{Intent: "a", Fief: "fief-1", Origin: execution.OriginAgent}}}
-	d := &intentDriver{rounds: s, asking: s, waiting: s, fiefs: &scriptedLimits{}, now: now, log: newQuietFailures(quiet(), now)}
+	d := driverOf(s, s, s, &scriptedLimits{}, now, newQuietFailures(quiet(), now))
 	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{driver: d}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindIntentsStuck })
 	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, checks...)}
 	d.round(t.Context())

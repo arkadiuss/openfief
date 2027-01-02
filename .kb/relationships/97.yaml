@@ -1749,3 +1749,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad9a183f239b
+  - type: implements
+    from: SYM-m1-execution-jobs-intentdriver-newintentdriver
+    to: REQ-core-intents-driven
+    created_at: 2027-01-02T08:53:43.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f801ce4273ed
+  - type: covered_by
+    from: SYM-m1-execution-jobs-intentdriver-newintentdriver
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:53:43.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4df9dd830480
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-intentdriver
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:56:19.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1138713a0e0
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-intentdriver
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:56:20.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc504464b0e9

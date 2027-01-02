@@ -10,6 +10,7 @@ import (
 
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionjobs "github.com/arkadiuss/openfief/internal/execution/jobs"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	simbrokerpg "github.com/arkadiuss/openfief/internal/execution/simbroker/postgres"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -39,7 +40,7 @@ func (t *trading) runLoops(ctx context.Context, quiet *quietFailures) {
 	loops.Go(func() {
 		t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })
 	})
-	loops.Go(func() { t.driver.run(ctx) })
+	loops.Go(func() { t.driver.Run(ctx) })
 	loops.Go(func() { t.activation.run(ctx) })
 	loops.Go(func() { t.handOver.run(ctx) })
 	loops.Wait()
@@ -86,11 +87,7 @@ func warnOfOpenOrders(ctx context.Context, orders executionapp.NeedsOwner, log *
 		log.Warn("trading is off, and whether orders are still open couldn't be read", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
 		return
 	}
-	n := 0
-	for _, o := range open {
-		n += o.Orders
-	}
-	if n > 0 {
+	if n := executionapp.OrdersLeftOpen(open); n > 0 {
 		log.Warn("trading is off while orders may still be open at the broker: nothing cancels them or books what fills",
 			slog.Int("orders", n), slog.Int("accounts", len(open)))
 	}
@@ -127,6 +124,12 @@ func (noWakes) Failing(context.Context) ([]orchestrationapp.Failing, error) { re
 
 // Unwoken returns none.
 func (noWakes) Unwoken(context.Context) ([]orchestrationapp.Unwoken, error) { return nil, nil }
+
+// newIntentDriver returns the driver of the waiting intents, logging its failures in quiet.
+func newIntentDriver(with *executionjobs.Driving, quiet *quietFailures) *intentDriver {
+	with.Log = executionjobs.Failures{Failed: quiet.failed, Say: quiet.say}
+	return &intentDriver{executionjobs.NewIntentDriver(with)}
+}
 
 // quietFailures logs failures of loops that try again within seconds: one that goes on is logged
 // when it starts and then every sameFailureEvery.

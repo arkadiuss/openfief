@@ -2029,3 +2029,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ea45180c1b9
+  - type: executable_for
+    from: SYM-m1-execution-app-stuck-test-testtheordersofeveryaccountarecounted
+    to: TEST-execution-stuck-intents
+    created_at: 2027-01-02T09:00:03.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83d4500a65cb

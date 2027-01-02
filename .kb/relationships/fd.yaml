@@ -2141,3 +2141,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ea27cd36f1d
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-notdriven
+    to: REQ-attention-intents-stuck
+    created_at: 2027-01-02T08:57:13.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1ee465438a4
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-notdriven
+    to: TEST-core-intent-driver
+    created_at: 2027-01-02T08:57:14.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce1380431ce

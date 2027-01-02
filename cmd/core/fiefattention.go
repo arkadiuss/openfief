@@ -81,6 +81,38 @@ func notWatched(err error) error {
 	}
 }
 
+// intentDriver answers the check of the stuck intents from execution's driver of the waiting ones.
+type intentDriver struct{ *executionjobs.IntentDriver }
+
+// errNotDriven reports intents that weren't looked at for long enough to say what is stuck.
+var errNotDriven = fmt.Errorf("%w: the waiting intents weren't looked at for long enough yet", attentionapp.ErrUndecided)
+
+// StuckIntents returns the fiefs that the driver saw stuck for long.
+func (d *intentDriver) StuckIntents() ([]attentionapp.StuckIntents, error) {
+	found, err := d.StuckLong()
+	if err != nil {
+		return nil, notDriven(err)
+	}
+	out := make([]attentionapp.StuckIntents, 0, len(found))
+	for _, s := range found {
+		out = append(out, attentionapp.StuckIntents{Account: s.Account, Fief: string(s.Fief), Intents: s.Intents})
+	}
+	return out, nil
+}
+
+// notDriven returns what a driver can't say as the attention checks have it.
+func notDriven(err error) error {
+	not, ok := errors.AsType[*executionapp.NotDrivenError](err)
+	switch {
+	case !ok:
+		return err
+	case not.Fief == "":
+		return errNotDriven
+	default:
+		return fmt.Errorf("%w: %s", errNotDriven, not.Fief)
+	}
+}
+
 // fiefAttention has the attention checks of agent trading read the fiefs' and the
 // orders' records (attentionapp.Trading), so that none of the three contexts knows
 // another for it.
@@ -367,7 +399,7 @@ func (f *fiefAttention) StuckIntents(context.Context) ([]attentionapp.StuckInten
 	if f.driver == nil {
 		return nil, errNotDriven
 	}
-	return f.driver.stuckLong()
+	return f.driver.StuckIntents()
 }
 
 // errAgentsUnread reports that nothing looks at which agents are installed.

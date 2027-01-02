@@ -11,8 +11,18 @@ import (
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionjobs "github.com/arkadiuss/openfief/internal/execution/jobs"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
+
+// driverOf returns the driver of the waiting intents, as the attention checks read it.
+func driverOf(rounds executionjobs.WaitingRounds, asking executionjobs.AskingRounds, waiting executionjobs.WaitingIntents, of executionjobs.FiefAccounts, now func() time.Time, quiet *quietFailures) *intentDriver {
+	return newIntentDriver(&executionjobs.Driving{Rounds: rounds, Asking: asking, Waiting: waiting, Fiefs: of, Now: now}, quiet)
+}
+
+func (d *intentDriver) round(ctx context.Context) { d.Round(ctx) }
+
+func (d *intentDriver) stuckLong() ([]attentionapp.StuckIntents, error) { return d.StuckIntents() }
 
 // TestTheDriverMovesOnWhatWaits leaves an intent reserved, as a core that died before it
 // routed it does: a driver's round routes it. One whose fief's scope expired while it awaited
@@ -21,10 +31,8 @@ func TestTheDriverMovesOnWhatWaits(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	ends := f.awaiting(t)
-	d := &intentDriver{
-		rounds: executionapp.NewRouter(f.ledger, func(context.Context, fiefs.ID, error) {}), asking: &scriptedWaiting{},
-		waiting: f.ledger, fiefs: f.store, now: func() time.Time { return f.at }, log: newQuietFailures(quiet(), time.Now),
-	}
+	d := driverOf(executionapp.NewRouter(f.ledger, func(context.Context, fiefs.ID, error) {}), &scriptedWaiting{},
+		f.ledger, f.store, func() time.Time { return f.at }, newQuietFailures(quiet(), time.Now))
 	d.round(t.Context())
 	if got := f.state(t, "agents"); got != "awaiting_approval" {
 		t.Errorf("before its scope ends the intent is %s", got)
@@ -66,7 +74,7 @@ func TestIntentsNothingCanEndAreToldOf(t *testing.T) {
 		{Intent: "d", Fief: "fief-3", Origin: execution.OriginAgent, ScopeEndsAt: at.Add(time.Hour)},
 	}}
 	now := func() time.Time { return at }
-	d := &intentDriver{rounds: s, asking: s, waiting: s, fiefs: &scriptedLimits{}, now: now, log: newQuietFailures(quiet(), now)}
+	d := driverOf(s, s, s, &scriptedLimits{}, now, newQuietFailures(quiet(), now))
 	notYet := func(when string) {
 		t.Helper()
 		if _, err := d.stuckLong(); !errors.Is(err, errNotDriven) {

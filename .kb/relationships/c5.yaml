@@ -1987,3 +1987,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7c939d19157
+  - type: executable_for
+    from: SYM-m1-execution-app-stuck-test-testwhatadriversaysisstuck
+    to: TEST-execution-stuck-intents
+    created_at: 2027-01-02T08:59:42.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a627f7206e39
