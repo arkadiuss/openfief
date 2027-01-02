@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31744f8039e8
+  - type: implements
+    from: SYM-m1-orchestration-app-pricemoves-wakes-pricemovesetting
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:00:43.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a65343227086
+  - type: covered_by
+    from: SYM-m1-orchestration-app-pricemoves-wakes-pricemovesetting
+    to: TEST-orchestration-wake-settings
+    created_at: 2027-01-02T08:00:43.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b69cce5794b

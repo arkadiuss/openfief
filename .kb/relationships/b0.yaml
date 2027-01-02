@@ -2029,3 +2029,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ebf37ca23e8d
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-sweptcore-refusesthevisitorfiefchanges
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-02T09:20:04.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-263d4846b61a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-descriptor
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:02:54.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12e661dbd747
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-descriptor
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:02:54.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a450738d899

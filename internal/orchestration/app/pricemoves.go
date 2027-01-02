@@ -98,7 +98,12 @@ func (s *Wakes) SetPriceMove(ctx context.Context, session fiefsapp.OwnerSessionI
 			return fmt.Errorf("setting a price move: %w", err)
 		}
 	}
-	return s.set(ctx, session, fief, ChangePriceMove, func(ctx context.Context, f *Followed, _ *FiefView, now time.Time) (bool, error) {
+	return s.set(ctx, session, fief, s.priceMoveSetting(fief, percent))
+}
+
+// priceMoveSetting stores the fief's price move, and the closes it passes over.
+func (s *Wakes) priceMoveSetting(fief fiefs.ID, percent *kernel.Decimal) setting {
+	return setting{ChangePriceMove, func(ctx context.Context, f *Followed, _ *FiefView, now time.Time) (bool, error) {
 		if samePercent(f.PriceMove, percent) {
 			return false, nil
 		}
@@ -110,7 +115,7 @@ func (s *Wakes) SetPriceMove(ctx context.Context, session fiefsapp.OwnerSessionI
 			}
 		}
 		return true, s.Store.SetPriceMove(ctx, fief, percent, passed)
-	})
+	}}
 }
 
 // stored returns the day of the newest close there is of each instrument on the fief's list.

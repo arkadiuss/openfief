@@ -2316,3 +2316,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a335b75dcf5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-getcadence
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:58:07.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fea79816408
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-getcadence
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:58:07.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7352586822a

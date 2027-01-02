@@ -2365,3 +2365,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7160cb42f81
+  - type: implements
+    from: SYM-m1-orchestration-app-owner-settingschange
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:00:04.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-420bf85bb127
+  - type: covered_by
+    from: SYM-m1-orchestration-app-owner-settingschange
+    to: TEST-orchestration-wake-settings
+    created_at: 2027-01-02T08:00:04.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7bd708ef1f3
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefwakesettings-pbschedule
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:04:21.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-877ffa34ad95
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefwakesettings-pbschedule
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T08:04:21.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5689871bb04c

@@ -2141,3 +2141,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d068552a174
+  - type: implements
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-setwakesettings
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:02:23.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a24a98caec5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefchanges-fiefchanges-setwakesettings
+    to: TEST-orchestration-wake-settings
+    created_at: 2027-01-02T08:02:23.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f73bd9f5015a

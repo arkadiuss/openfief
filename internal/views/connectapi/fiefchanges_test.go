@@ -35,6 +35,7 @@ type changePorts struct {
 	manual   bool
 	choices  views.FiefChoices
 	changed  views.FiefChanged
+	wakes    views.FiefWakeSettings
 	err      error
 
 	// asked are the names of the calls, and got what the last one was given.
@@ -105,6 +106,14 @@ func (p *changePorts) BeginRevocation(_ context.Context, by fiefchange.Caller, f
 func (p *changePorts) Revoke(ctx context.Context, by fiefchange.Caller, ceremony string, credential []byte) (string, error) {
 	p.ended = ctx.Err() != nil
 	return "fief-1", p.took("revoke", by, ceremony, string(credential))
+}
+
+func (p *changePorts) WakeSettings(_ context.Context, fief string) (views.FiefWakeSettings, error) {
+	return p.wakes, p.took("wake settings", fief)
+}
+
+func (p *changePorts) SetWakeSettings(_ context.Context, session, fief string, on *views.FiefWakeChange) error {
+	return p.took("set wake settings", session, fief, *on)
 }
 
 func (p *changePorts) Close(_ context.Context, session, fief string) error {
@@ -244,6 +253,20 @@ func changeCalls(t *testing.T) map[string]changeCall {
 		"RevokeFief": {asks: "revoke", given: []any{caller, "ceremony", theCredential}, says: &viewsv1.RevokeFiefResponse{FiefId: fief}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
 			return msgOf(c.RevokeFief(ctx, connect.NewRequest(&viewsv1.RevokeFiefRequest{Origin: "o", SessionToken: s, CeremonyId: "ceremony", CredentialJson: theCredential})))
 		}},
+		"GetFiefWakeSettings": {asks: "wake settings", given: []any{fief}, says: wakeSettingsAnswer(), do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
+			return msgOf(c.GetFiefWakeSettings(ctx, connect.NewRequest(&viewsv1.GetFiefWakeSettingsRequest{Origin: "o", SessionToken: s, FiefId: fief})))
+		}},
+		"SetFiefWakeSettings": {
+			asks: "set wake settings", given: []any{by, fief, theWakeChange()}, says: &viewsv1.SetFiefWakeSettingsResponse{},
+			do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
+				eventWakes := int32(0)
+				return msgOf(c.SetFiefWakeSettings(ctx, connect.NewRequest(&viewsv1.SetFiefWakeSettingsRequest{
+					Origin: "o", SessionToken: s, FiefId: fief, EventWakesADay: &eventWakes,
+					Schedule:  &viewsv1.FiefWakeSchedule{Cadence: viewsv1.FiefWakeCadence_FIEF_WAKE_CADENCE_WEEKLY, Weekday: viewsv1.FiefWeekday_FIEF_WEEKDAY_SUNDAY},
+					PriceMove: &viewsv1.FiefPriceMove{Move: &viewsv1.FiefPriceMove_Percent{Percent: "2.5"}},
+				})))
+			},
+		},
 		"CloseFief": {asks: "close", given: []any{by, fief}, says: &viewsv1.CloseFiefResponse{}, do: func(ctx context.Context, c viewsv1connect.FiefChangeServiceClient, s string) (proto.Message, error) {
 			return msgOf(c.CloseFief(ctx, connect.NewRequest(&viewsv1.CloseFiefRequest{Origin: "o", SessionToken: s, FiefId: fief})))
 		}},
@@ -302,7 +325,7 @@ func TestACoreThatTakesNoChangeSaysSo(t *testing.T) {
 func TestAChangeReachesTheCoreWhole(t *testing.T) {
 	t.Parallel()
 	for name, call := range changeCalls(t) {
-		p := &changePorts{changed: views.FiefChanged{EndedOrders: 2, Suspended: true}}
+		p := &changePorts{changed: views.FiefChanged{EndedOrders: 2, Suspended: true}, wakes: theWakeSettings()}
 		got, err := call.do(t.Context(), changeClient(t, p, &bytes.Buffer{}), "owner")
 		if err != nil {
 			t.Errorf("%s: %v", name, err)
@@ -382,6 +405,7 @@ func TestWhatARefusedChangeSays(t *testing.T) {
 		{fiefchange.ErrNotOwner, connect.CodePermissionDenied, nil},
 		{fiefchange.ErrUnknownFief, connect.CodeNotFound, nil},
 		{fiefchange.ErrInvalid, connect.CodeInvalidArgument, nil},
+		{fiefchange.ErrNoCalendar, connect.CodeUnavailable, nil},
 		{fiefchange.ErrExists, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_EXISTS)},
 		{fiefchange.ErrNotEmpty, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_NOT_EMPTY)},
 		{fiefchange.ErrAskedTooOften, connect.CodeFailedPrecondition, refused(viewsv1.FiefChangeRefusalReason_FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN)},
@@ -472,5 +496,79 @@ func TestWhatAFiefCanBeIsSaid(t *testing.T) {
 	}
 	if got, want := [3]any{f.Msg.GetFief().GetRulesVersion(), f.Msg.GetFief().GetConnected(), f.Msg.GetFief().GetOpenOrders()}, [3]any{int32(3), true, int32(2)}; got != want {
 		t.Errorf("the rules' version, the connection and the open orders are %v, want %v", got, want)
+	}
+}
+
+func theWakeSettings() views.FiefWakeSettings {
+	percent := kernel.NewDecimal(25, -1)
+	return views.FiefWakeSettings{
+		Schedule: views.FiefWakeSchedule{Cadence: "weekly", Weekday: time.Sunday}, OwnerSet: true,
+		Default: views.FiefWakeSchedule{Cadence: "trading_day"}, EventWakes: 5, DefaultEventWakes: 3,
+		PriceMovePercent: &percent, SuggestedPriceMovePercent: 5,
+	}
+}
+
+func wakeSettingsAnswer() *viewsv1.GetFiefWakeSettingsResponse {
+	return &viewsv1.GetFiefWakeSettingsResponse{
+		Schedule:    &viewsv1.FiefWakeSchedule{Cadence: viewsv1.FiefWakeCadence_FIEF_WAKE_CADENCE_WEEKLY, Weekday: viewsv1.FiefWeekday_FIEF_WEEKDAY_SUNDAY},
+		ScheduleSet: true, DefaultSchedule: &viewsv1.FiefWakeSchedule{Cadence: viewsv1.FiefWakeCadence_FIEF_WAKE_CADENCE_TRADING_DAY},
+		EventWakesADay: 5, DefaultEventWakesADay: 3,
+		PriceMove: &viewsv1.FiefPriceMove{Move: &viewsv1.FiefPriceMove_Percent{Percent: "2.5"}}, SuggestedPriceMovePercent: "5",
+	}
+}
+
+func theWakeChange() views.FiefWakeChange {
+	eventWakes, percent := 0, kernel.NewDecimal(25, -1)
+	return views.FiefWakeChange{
+		Schedule: &views.FiefWakeSchedule{Cadence: "weekly", Weekday: time.Sunday}, EventWakes: &eventWakes,
+		PriceMove: &views.FiefPriceMove{Percent: &percent},
+	}
+}
+
+// TestWakeSettingsReachTheCoreAsTheyWereSent sends one part at a time, which leaves the
+// others as they are, and values that are none, which reach no core.
+func TestWakeSettingsReachTheCoreAsTheyWereSent(t *testing.T) {
+	t.Parallel()
+	send := func(req *viewsv1.SetFiefWakeSettingsRequest) (*changePorts, error) {
+		p := &changePorts{}
+		req.SessionToken, req.FiefId = "owner", "fief-1"
+		_, err := changeClient(t, p, &bytes.Buffer{}).SetFiefWakeSettings(t.Context(), connect.NewRequest(req))
+		return p, err //nolint:wrapcheck // the test reads the client's own error
+	}
+	weekly := func(day viewsv1.FiefWeekday) *viewsv1.SetFiefWakeSettingsRequest {
+		return &viewsv1.SetFiefWakeSettingsRequest{Schedule: &viewsv1.FiefWakeSchedule{Cadence: viewsv1.FiefWakeCadence_FIEF_WAKE_CADENCE_WEEKLY, Weekday: day}}
+	}
+	none := &viewsv1.FiefPriceMove{Move: &viewsv1.FiefPriceMove_None{None: true}}
+	for name, tt := range map[string]struct {
+		req  *viewsv1.SetFiefWakeSettingsRequest
+		want views.FiefWakeChange
+	}{
+		"nothing":       {&viewsv1.SetFiefWakeSettingsRequest{}, views.FiefWakeChange{}},
+		"no price move": {&viewsv1.SetFiefWakeSettingsRequest{PriceMove: none}, views.FiefWakeChange{PriceMove: &views.FiefPriceMove{}}},
+		"a Monday":      {weekly(viewsv1.FiefWeekday_FIEF_WEEKDAY_MONDAY), views.FiefWakeChange{Schedule: &views.FiefWakeSchedule{Cadence: "weekly", Weekday: time.Monday}}},
+		"every trading day": {
+			&viewsv1.SetFiefWakeSettingsRequest{Schedule: &viewsv1.FiefWakeSchedule{Cadence: viewsv1.FiefWakeCadence_FIEF_WAKE_CADENCE_TRADING_DAY}},
+			views.FiefWakeChange{Schedule: &views.FiefWakeSchedule{Cadence: "trading_day"}},
+		},
+	} {
+		p, err := send(tt.req)
+		if err != nil || len(p.got) != 3 {
+			t.Fatalf("%s: %v, and the core was asked %q", name, err, p.asked)
+		}
+		if diff := cmp.Diff(tt.want, p.got[2]); diff != "" {
+			t.Errorf("%s gives the core (-want +got):\n%s", name, diff)
+		}
+	}
+	for name, req := range map[string]*viewsv1.SetFiefWakeSettingsRequest{
+		"a schedule without a cadence": {Schedule: &viewsv1.FiefWakeSchedule{}},
+		"a week without a day":         weekly(viewsv1.FiefWeekday_FIEF_WEEKDAY_UNSPECIFIED),
+		"a day there is none of":       weekly(8),
+		"a price move of nothing said": {PriceMove: &viewsv1.FiefPriceMove{}},
+		"a price move in words":        {PriceMove: &viewsv1.FiefPriceMove{Move: &viewsv1.FiefPriceMove_Percent{Percent: "some"}}},
+		"none that is false":           {PriceMove: &viewsv1.FiefPriceMove{Move: &viewsv1.FiefPriceMove_None{}}},
+	} {
+		if p, err := send(req); connect.CodeOf(err) != connect.CodeInvalidArgument || len(p.asked) != 0 {
+			t.Errorf("%s: %v, and the core was asked %q; want %s", name, err, p.asked, connect.CodeInvalidArgument)
+		}
 	}
 }

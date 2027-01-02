@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dbf6e96550b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-isfiefpricemove_move
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:00:32.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2711c8ebc059
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-isfiefpricemove_move
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:00:32.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74f1f47761b8

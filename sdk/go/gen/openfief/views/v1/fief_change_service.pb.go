@@ -124,6 +124,122 @@ func (FiefChangeRefusalReason) EnumDescriptor() ([]byte, []int) {
 	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{0}
 }
 
+// FiefWakeCadence is how often a fief's agent wakes on its schedule.
+type FiefWakeCadence int32
+
+const (
+	FiefWakeCadence_FIEF_WAKE_CADENCE_UNSPECIFIED FiefWakeCadence = 0
+	FiefWakeCadence_FIEF_WAKE_CADENCE_WEEKLY      FiefWakeCadence = 1
+	// After the close of every trading day.
+	FiefWakeCadence_FIEF_WAKE_CADENCE_TRADING_DAY FiefWakeCadence = 2
+)
+
+// Enum value maps for FiefWakeCadence.
+var (
+	FiefWakeCadence_name = map[int32]string{
+		0: "FIEF_WAKE_CADENCE_UNSPECIFIED",
+		1: "FIEF_WAKE_CADENCE_WEEKLY",
+		2: "FIEF_WAKE_CADENCE_TRADING_DAY",
+	}
+	FiefWakeCadence_value = map[string]int32{
+		"FIEF_WAKE_CADENCE_UNSPECIFIED": 0,
+		"FIEF_WAKE_CADENCE_WEEKLY":      1,
+		"FIEF_WAKE_CADENCE_TRADING_DAY": 2,
+	}
+)
+
+func (x FiefWakeCadence) Enum() *FiefWakeCadence {
+	p := new(FiefWakeCadence)
+	*p = x
+	return p
+}
+
+func (x FiefWakeCadence) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FiefWakeCadence) Descriptor() protoreflect.EnumDescriptor {
+	return file_openfief_views_v1_fief_change_service_proto_enumTypes[1].Descriptor()
+}
+
+func (FiefWakeCadence) Type() protoreflect.EnumType {
+	return &file_openfief_views_v1_fief_change_service_proto_enumTypes[1]
+}
+
+func (x FiefWakeCadence) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FiefWakeCadence.Descriptor instead.
+func (FiefWakeCadence) EnumDescriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{1}
+}
+
+// FiefWeekday is the day of a weekly schedule.
+type FiefWeekday int32
+
+const (
+	FiefWeekday_FIEF_WEEKDAY_UNSPECIFIED FiefWeekday = 0
+	FiefWeekday_FIEF_WEEKDAY_MONDAY      FiefWeekday = 1
+	FiefWeekday_FIEF_WEEKDAY_TUESDAY     FiefWeekday = 2
+	FiefWeekday_FIEF_WEEKDAY_WEDNESDAY   FiefWeekday = 3
+	FiefWeekday_FIEF_WEEKDAY_THURSDAY    FiefWeekday = 4
+	FiefWeekday_FIEF_WEEKDAY_FRIDAY      FiefWeekday = 5
+	FiefWeekday_FIEF_WEEKDAY_SATURDAY    FiefWeekday = 6
+	FiefWeekday_FIEF_WEEKDAY_SUNDAY      FiefWeekday = 7
+)
+
+// Enum value maps for FiefWeekday.
+var (
+	FiefWeekday_name = map[int32]string{
+		0: "FIEF_WEEKDAY_UNSPECIFIED",
+		1: "FIEF_WEEKDAY_MONDAY",
+		2: "FIEF_WEEKDAY_TUESDAY",
+		3: "FIEF_WEEKDAY_WEDNESDAY",
+		4: "FIEF_WEEKDAY_THURSDAY",
+		5: "FIEF_WEEKDAY_FRIDAY",
+		6: "FIEF_WEEKDAY_SATURDAY",
+		7: "FIEF_WEEKDAY_SUNDAY",
+	}
+	FiefWeekday_value = map[string]int32{
+		"FIEF_WEEKDAY_UNSPECIFIED": 0,
+		"FIEF_WEEKDAY_MONDAY":      1,
+		"FIEF_WEEKDAY_TUESDAY":     2,
+		"FIEF_WEEKDAY_WEDNESDAY":   3,
+		"FIEF_WEEKDAY_THURSDAY":    4,
+		"FIEF_WEEKDAY_FRIDAY":      5,
+		"FIEF_WEEKDAY_SATURDAY":    6,
+		"FIEF_WEEKDAY_SUNDAY":      7,
+	}
+)
+
+func (x FiefWeekday) Enum() *FiefWeekday {
+	p := new(FiefWeekday)
+	*p = x
+	return p
+}
+
+func (x FiefWeekday) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FiefWeekday) Descriptor() protoreflect.EnumDescriptor {
+	return file_openfief_views_v1_fief_change_service_proto_enumTypes[2].Descriptor()
+}
+
+func (FiefWeekday) Type() protoreflect.EnumType {
+	return &file_openfief_views_v1_fief_change_service_proto_enumTypes[2]
+}
+
+func (x FiefWeekday) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FiefWeekday.Descriptor instead.
+func (FiefWeekday) EnumDescriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{2}
+}
+
 type GetFiefChoicesRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
@@ -2126,6 +2242,423 @@ func (x *FiefChangeRefused) GetLater() string {
 	return ""
 }
 
+type FiefWakeSchedule struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Cadence FiefWakeCadence        `protobuf:"varint,1,opt,name=cadence,proto3,enum=openfief.views.v1.FiefWakeCadence" json:"cadence,omitempty"`
+	// Of a weekly schedule, and unspecified otherwise.
+	Weekday       FiefWeekday `protobuf:"varint,2,opt,name=weekday,proto3,enum=openfief.views.v1.FiefWeekday" json:"weekday,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FiefWakeSchedule) Reset() {
+	*x = FiefWakeSchedule{}
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FiefWakeSchedule) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FiefWakeSchedule) ProtoMessage() {}
+
+func (x *FiefWakeSchedule) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FiefWakeSchedule.ProtoReflect.Descriptor instead.
+func (*FiefWakeSchedule) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *FiefWakeSchedule) GetCadence() FiefWakeCadence {
+	if x != nil {
+		return x.Cadence
+	}
+	return FiefWakeCadence_FIEF_WAKE_CADENCE_UNSPECIFIED
+}
+
+func (x *FiefWakeSchedule) GetWeekday() FiefWeekday {
+	if x != nil {
+		return x.Weekday
+	}
+	return FiefWeekday_FIEF_WEEKDAY_UNSPECIFIED
+}
+
+// FiefPriceMove is how far an instrument on the fief's list has to close from its
+// previous close, up or down, to wake the agent (D-304).
+type FiefPriceMove struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Move:
+	//
+	//	*FiefPriceMove_Percent
+	//	*FiefPriceMove_None
+	Move          isFiefPriceMove_Move `protobuf_oneof:"move"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FiefPriceMove) Reset() {
+	*x = FiefPriceMove{}
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FiefPriceMove) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FiefPriceMove) ProtoMessage() {}
+
+func (x *FiefPriceMove) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FiefPriceMove.ProtoReflect.Descriptor instead.
+func (*FiefPriceMove) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *FiefPriceMove) GetMove() isFiefPriceMove_Move {
+	if x != nil {
+		return x.Move
+	}
+	return nil
+}
+
+func (x *FiefPriceMove) GetPercent() string {
+	if x != nil {
+		if x, ok := x.Move.(*FiefPriceMove_Percent); ok {
+			return x.Percent
+		}
+	}
+	return ""
+}
+
+func (x *FiefPriceMove) GetNone() bool {
+	if x != nil {
+		if x, ok := x.Move.(*FiefPriceMove_None); ok {
+			return x.None
+		}
+	}
+	return false
+}
+
+type isFiefPriceMove_Move interface {
+	isFiefPriceMove_Move()
+}
+
+type FiefPriceMove_Percent struct {
+	// More than 0 and less than 100, as a decimal such as "5" or "2.5".
+	Percent string `protobuf:"bytes,1,opt,name=percent,proto3,oneof"`
+}
+
+type FiefPriceMove_None struct {
+	// No price move wakes the agent. Set to true.
+	None bool `protobuf:"varint,2,opt,name=none,proto3,oneof"`
+}
+
+func (*FiefPriceMove_Percent) isFiefPriceMove_Move() {}
+
+func (*FiefPriceMove_None) isFiefPriceMove_Move() {}
+
+type GetFiefWakeSettingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	FiefId        string                 `protobuf:"bytes,3,opt,name=fief_id,json=fiefId,proto3" json:"fief_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFiefWakeSettingsRequest) Reset() {
+	*x = GetFiefWakeSettingsRequest{}
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFiefWakeSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFiefWakeSettingsRequest) ProtoMessage() {}
+
+func (x *GetFiefWakeSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFiefWakeSettingsRequest.ProtoReflect.Descriptor instead.
+func (*GetFiefWakeSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *GetFiefWakeSettingsRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *GetFiefWakeSettingsRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *GetFiefWakeSettingsRequest) GetFiefId() string {
+	if x != nil {
+		return x.FiefId
+	}
+	return ""
+}
+
+type GetFiefWakeSettingsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The schedule in force.
+	Schedule *FiefWakeSchedule `protobuf:"bytes,1,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	// Whether the owner set it, and the one there is without.
+	ScheduleSet     bool              `protobuf:"varint,2,opt,name=schedule_set,json=scheduleSet,proto3" json:"schedule_set,omitempty"`
+	DefaultSchedule *FiefWakeSchedule `protobuf:"bytes,3,opt,name=default_schedule,json=defaultSchedule,proto3" json:"default_schedule,omitempty"`
+	// How many wakes a day events may cause, and the default.
+	EventWakesADay        int32 `protobuf:"varint,4,opt,name=event_wakes_a_day,json=eventWakesADay,proto3" json:"event_wakes_a_day,omitempty"`
+	DefaultEventWakesADay int32 `protobuf:"varint,5,opt,name=default_event_wakes_a_day,json=defaultEventWakesADay,proto3" json:"default_event_wakes_a_day,omitempty"`
+	// None unless the owner set a percentage, which is the default.
+	PriceMove *FiefPriceMove `protobuf:"bytes,6,opt,name=price_move,json=priceMove,proto3" json:"price_move,omitempty"`
+	// What a form suggests for the price move. The core never applies it by itself.
+	SuggestedPriceMovePercent string `protobuf:"bytes,7,opt,name=suggested_price_move_percent,json=suggestedPriceMovePercent,proto3" json:"suggested_price_move_percent,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *GetFiefWakeSettingsResponse) Reset() {
+	*x = GetFiefWakeSettingsResponse{}
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFiefWakeSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFiefWakeSettingsResponse) ProtoMessage() {}
+
+func (x *GetFiefWakeSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFiefWakeSettingsResponse.ProtoReflect.Descriptor instead.
+func (*GetFiefWakeSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *GetFiefWakeSettingsResponse) GetSchedule() *FiefWakeSchedule {
+	if x != nil {
+		return x.Schedule
+	}
+	return nil
+}
+
+func (x *GetFiefWakeSettingsResponse) GetScheduleSet() bool {
+	if x != nil {
+		return x.ScheduleSet
+	}
+	return false
+}
+
+func (x *GetFiefWakeSettingsResponse) GetDefaultSchedule() *FiefWakeSchedule {
+	if x != nil {
+		return x.DefaultSchedule
+	}
+	return nil
+}
+
+func (x *GetFiefWakeSettingsResponse) GetEventWakesADay() int32 {
+	if x != nil {
+		return x.EventWakesADay
+	}
+	return 0
+}
+
+func (x *GetFiefWakeSettingsResponse) GetDefaultEventWakesADay() int32 {
+	if x != nil {
+		return x.DefaultEventWakesADay
+	}
+	return 0
+}
+
+func (x *GetFiefWakeSettingsResponse) GetPriceMove() *FiefPriceMove {
+	if x != nil {
+		return x.PriceMove
+	}
+	return nil
+}
+
+func (x *GetFiefWakeSettingsResponse) GetSuggestedPriceMovePercent() string {
+	if x != nil {
+		return x.SuggestedPriceMovePercent
+	}
+	return ""
+}
+
+// A part that is unset stays as it is.
+type SetFiefWakeSettingsRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Origin         string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken   string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	FiefId         string                 `protobuf:"bytes,3,opt,name=fief_id,json=fiefId,proto3" json:"fief_id,omitempty"`
+	Schedule       *FiefWakeSchedule      `protobuf:"bytes,4,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	EventWakesADay *int32                 `protobuf:"varint,5,opt,name=event_wakes_a_day,json=eventWakesADay,proto3,oneof" json:"event_wakes_a_day,omitempty"`
+	PriceMove      *FiefPriceMove         `protobuf:"bytes,6,opt,name=price_move,json=priceMove,proto3" json:"price_move,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SetFiefWakeSettingsRequest) Reset() {
+	*x = SetFiefWakeSettingsRequest{}
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetFiefWakeSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetFiefWakeSettingsRequest) ProtoMessage() {}
+
+func (x *SetFiefWakeSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetFiefWakeSettingsRequest.ProtoReflect.Descriptor instead.
+func (*SetFiefWakeSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *SetFiefWakeSettingsRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *SetFiefWakeSettingsRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *SetFiefWakeSettingsRequest) GetFiefId() string {
+	if x != nil {
+		return x.FiefId
+	}
+	return ""
+}
+
+func (x *SetFiefWakeSettingsRequest) GetSchedule() *FiefWakeSchedule {
+	if x != nil {
+		return x.Schedule
+	}
+	return nil
+}
+
+func (x *SetFiefWakeSettingsRequest) GetEventWakesADay() int32 {
+	if x != nil && x.EventWakesADay != nil {
+		return *x.EventWakesADay
+	}
+	return 0
+}
+
+func (x *SetFiefWakeSettingsRequest) GetPriceMove() *FiefPriceMove {
+	if x != nil {
+		return x.PriceMove
+	}
+	return nil
+}
+
+type SetFiefWakeSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetFiefWakeSettingsResponse) Reset() {
+	*x = SetFiefWakeSettingsResponse{}
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetFiefWakeSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetFiefWakeSettingsResponse) ProtoMessage() {}
+
+func (x *SetFiefWakeSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_change_service_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetFiefWakeSettingsResponse.ProtoReflect.Descriptor instead.
+func (*SetFiefWakeSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_change_service_proto_rawDescGZIP(), []int{38}
+}
+
 var File_openfief_views_v1_fief_change_service_proto protoreflect.FileDescriptor
 
 const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
@@ -2272,7 +2805,37 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"\x11FiefChangeRefused\x12B\n" +
 	"\x06reason\x18\x01 \x01(\x0e2*.openfief.views.v1.FiefChangeRefusalReasonR\x06reason\x12\x12\n" +
 	"\x04rule\x18\x02 \x01(\tR\x04rule\x12\x14\n" +
-	"\x05later\x18\x03 \x01(\tR\x05later*\xff\x03\n" +
+	"\x05later\x18\x03 \x01(\tR\x05later\"\x8a\x01\n" +
+	"\x10FiefWakeSchedule\x12<\n" +
+	"\acadence\x18\x01 \x01(\x0e2\".openfief.views.v1.FiefWakeCadenceR\acadence\x128\n" +
+	"\aweekday\x18\x02 \x01(\x0e2\x1e.openfief.views.v1.FiefWeekdayR\aweekday\"I\n" +
+	"\rFiefPriceMove\x12\x1a\n" +
+	"\apercent\x18\x01 \x01(\tH\x00R\apercent\x12\x14\n" +
+	"\x04none\x18\x02 \x01(\bH\x00R\x04noneB\x06\n" +
+	"\x04move\"r\n" +
+	"\x1aGetFiefWakeSettingsRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
+	"\afief_id\x18\x03 \x01(\tR\x06fiefId\"\xb8\x03\n" +
+	"\x1bGetFiefWakeSettingsResponse\x12?\n" +
+	"\bschedule\x18\x01 \x01(\v2#.openfief.views.v1.FiefWakeScheduleR\bschedule\x12!\n" +
+	"\fschedule_set\x18\x02 \x01(\bR\vscheduleSet\x12N\n" +
+	"\x10default_schedule\x18\x03 \x01(\v2#.openfief.views.v1.FiefWakeScheduleR\x0fdefaultSchedule\x12)\n" +
+	"\x11event_wakes_a_day\x18\x04 \x01(\x05R\x0eeventWakesADay\x128\n" +
+	"\x19default_event_wakes_a_day\x18\x05 \x01(\x05R\x15defaultEventWakesADay\x12?\n" +
+	"\n" +
+	"price_move\x18\x06 \x01(\v2 .openfief.views.v1.FiefPriceMoveR\tpriceMove\x12?\n" +
+	"\x1csuggested_price_move_percent\x18\a \x01(\tR\x19suggestedPriceMovePercent\"\xba\x02\n" +
+	"\x1aSetFiefWakeSettingsRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
+	"\afief_id\x18\x03 \x01(\tR\x06fiefId\x12?\n" +
+	"\bschedule\x18\x04 \x01(\v2#.openfief.views.v1.FiefWakeScheduleR\bschedule\x12.\n" +
+	"\x11event_wakes_a_day\x18\x05 \x01(\x05H\x00R\x0eeventWakesADay\x88\x01\x01\x12?\n" +
+	"\n" +
+	"price_move\x18\x06 \x01(\v2 .openfief.views.v1.FiefPriceMoveR\tpriceMoveB\x14\n" +
+	"\x12_event_wakes_a_day\"\x1d\n" +
+	"\x1bSetFiefWakeSettingsResponse*\xff\x03\n" +
 	"\x17FiefChangeRefusalReason\x12*\n" +
 	"&FIEF_CHANGE_REFUSAL_REASON_UNSPECIFIED\x10\x00\x12)\n" +
 	"%FIEF_CHANGE_REFUSAL_REASON_NOT_SERVED\x10\x01\x12%\n" +
@@ -2285,8 +2848,20 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"\x1fFIEF_CHANGE_REFUSAL_REASON_RULE\x10\b\x12.\n" +
 	"*FIEF_CHANGE_REFUSAL_REASON_ASKED_TOO_OFTEN\x10\t\x12,\n" +
 	"(FIEF_CHANGE_REFUSAL_REASON_TOO_MANY_WAIT\x10\n" +
-	"2\xdd\n" +
-	"\n" +
+	"*u\n" +
+	"\x0fFiefWakeCadence\x12!\n" +
+	"\x1dFIEF_WAKE_CADENCE_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18FIEF_WAKE_CADENCE_WEEKLY\x10\x01\x12!\n" +
+	"\x1dFIEF_WAKE_CADENCE_TRADING_DAY\x10\x02*\xe2\x01\n" +
+	"\vFiefWeekday\x12\x1c\n" +
+	"\x18FIEF_WEEKDAY_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13FIEF_WEEKDAY_MONDAY\x10\x01\x12\x18\n" +
+	"\x14FIEF_WEEKDAY_TUESDAY\x10\x02\x12\x1a\n" +
+	"\x16FIEF_WEEKDAY_WEDNESDAY\x10\x03\x12\x19\n" +
+	"\x15FIEF_WEEKDAY_THURSDAY\x10\x04\x12\x17\n" +
+	"\x13FIEF_WEEKDAY_FRIDAY\x10\x05\x12\x19\n" +
+	"\x15FIEF_WEEKDAY_SATURDAY\x10\x06\x12\x17\n" +
+	"\x13FIEF_WEEKDAY_SUNDAY\x10\a2\xc9\f\n" +
 	"\x11FiefChangeService\x12e\n" +
 	"\x0eGetFiefChoices\x12(.openfief.views.v1.GetFiefChoicesRequest\x1a).openfief.views.v1.GetFiefChoicesResponse\x12\\\n" +
 	"\vProposeFief\x12%.openfief.views.v1.ProposeFiefRequest\x1a&.openfief.views.v1.ProposeFiefResponse\x12h\n" +
@@ -2302,7 +2877,9 @@ const file_openfief_views_v1_fief_change_service_proto_rawDesc = "" +
 	"\x13BeginFiefRevocation\x12-.openfief.views.v1.BeginFiefRevocationRequest\x1a..openfief.views.v1.BeginFiefRevocationResponse\x12Y\n" +
 	"\n" +
 	"RevokeFief\x12$.openfief.views.v1.RevokeFiefRequest\x1a%.openfief.views.v1.RevokeFiefResponse\x12V\n" +
-	"\tCloseFief\x12#.openfief.views.v1.CloseFiefRequest\x1a$.openfief.views.v1.CloseFiefResponseB\xd9\x01\n" +
+	"\tCloseFief\x12#.openfief.views.v1.CloseFiefRequest\x1a$.openfief.views.v1.CloseFiefResponse\x12t\n" +
+	"\x13GetFiefWakeSettings\x12-.openfief.views.v1.GetFiefWakeSettingsRequest\x1a..openfief.views.v1.GetFiefWakeSettingsResponse\x12t\n" +
+	"\x13SetFiefWakeSettings\x12-.openfief.views.v1.SetFiefWakeSettingsRequest\x1a..openfief.views.v1.SetFiefWakeSettingsResponseB\xd9\x01\n" +
 	"\x15com.openfief.views.v1B\x16FiefChangeServiceProtoP\x01ZBgithub.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1;viewsv1\xa2\x02\x03OVX\xaa\x02\x11Openfief.Views.V1\xca\x02\x11Openfief\\Views\\V1\xe2\x02\x1dOpenfief\\Views\\V1\\GPBMetadata\xea\x02\x13Openfief::Views::V1b\x06proto3"
 
 var (
@@ -2317,104 +2894,123 @@ func file_openfief_views_v1_fief_change_service_proto_rawDescGZIP() []byte {
 	return file_openfief_views_v1_fief_change_service_proto_rawDescData
 }
 
-var file_openfief_views_v1_fief_change_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_openfief_views_v1_fief_change_service_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_openfief_views_v1_fief_change_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_openfief_views_v1_fief_change_service_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_openfief_views_v1_fief_change_service_proto_goTypes = []any{
 	(FiefChangeRefusalReason)(0),         // 0: openfief.views.v1.FiefChangeRefusalReason
-	(*GetFiefChoicesRequest)(nil),        // 1: openfief.views.v1.GetFiefChoicesRequest
-	(*GetFiefChoicesResponse)(nil),       // 2: openfief.views.v1.GetFiefChoicesResponse
-	(*FiefChoiceThesis)(nil),             // 3: openfief.views.v1.FiefChoiceThesis
-	(*FiefChoiceSleeve)(nil),             // 4: openfief.views.v1.FiefChoiceSleeve
-	(*FiefChoiceAccount)(nil),            // 5: openfief.views.v1.FiefChoiceAccount
-	(*FiefSettings)(nil),                 // 6: openfief.views.v1.FiefSettings
-	(*FiefConditions)(nil),               // 7: openfief.views.v1.FiefConditions
-	(*ProposeFiefRequest)(nil),           // 8: openfief.views.v1.ProposeFiefRequest
-	(*ProposeFiefResponse)(nil),          // 9: openfief.views.v1.ProposeFiefResponse
-	(*AskFiefApprovalRequest)(nil),       // 10: openfief.views.v1.AskFiefApprovalRequest
-	(*AskFiefApprovalResponse)(nil),      // 11: openfief.views.v1.AskFiefApprovalResponse
-	(*RejectFiefRequest)(nil),            // 12: openfief.views.v1.RejectFiefRequest
-	(*RejectFiefResponse)(nil),           // 13: openfief.views.v1.RejectFiefResponse
-	(*TakeBackFiefApprovalRequest)(nil),  // 14: openfief.views.v1.TakeBackFiefApprovalRequest
-	(*TakeBackFiefApprovalResponse)(nil), // 15: openfief.views.v1.TakeBackFiefApprovalResponse
-	(*ChangeFiefLeaseRequest)(nil),       // 16: openfief.views.v1.ChangeFiefLeaseRequest
-	(*ChangeFiefLeaseResponse)(nil),      // 17: openfief.views.v1.ChangeFiefLeaseResponse
-	(*FiefChanged)(nil),                  // 18: openfief.views.v1.FiefChanged
-	(*ChangeFiefModeRequest)(nil),        // 19: openfief.views.v1.ChangeFiefModeRequest
-	(*ChangeFiefModeResponse)(nil),       // 20: openfief.views.v1.ChangeFiefModeResponse
-	(*ChangeFiefRulesRequest)(nil),       // 21: openfief.views.v1.ChangeFiefRulesRequest
-	(*ChangeFiefRulesResponse)(nil),      // 22: openfief.views.v1.ChangeFiefRulesResponse
-	(*ChangeFiefSettingsRequest)(nil),    // 23: openfief.views.v1.ChangeFiefSettingsRequest
-	(*ChangeFiefSettingsResponse)(nil),   // 24: openfief.views.v1.ChangeFiefSettingsResponse
-	(*AskFiefReapprovalRequest)(nil),     // 25: openfief.views.v1.AskFiefReapprovalRequest
-	(*AskFiefReapprovalResponse)(nil),    // 26: openfief.views.v1.AskFiefReapprovalResponse
-	(*BeginFiefRevocationRequest)(nil),   // 27: openfief.views.v1.BeginFiefRevocationRequest
-	(*BeginFiefRevocationResponse)(nil),  // 28: openfief.views.v1.BeginFiefRevocationResponse
-	(*RevokeFiefRequest)(nil),            // 29: openfief.views.v1.RevokeFiefRequest
-	(*RevokeFiefResponse)(nil),           // 30: openfief.views.v1.RevokeFiefResponse
-	(*CloseFiefRequest)(nil),             // 31: openfief.views.v1.CloseFiefRequest
-	(*CloseFiefResponse)(nil),            // 32: openfief.views.v1.CloseFiefResponse
-	(*FiefChangeRefused)(nil),            // 33: openfief.views.v1.FiefChangeRefused
-	(*Money)(nil),                        // 34: openfief.views.v1.Money
-	(FiefGains)(0),                       // 35: openfief.views.v1.FiefGains
-	(FiefMode)(0),                        // 36: openfief.views.v1.FiefMode
-	(*FiefRules)(nil),                    // 37: openfief.views.v1.FiefRules
-	(*timestamppb.Timestamp)(nil),        // 38: google.protobuf.Timestamp
+	(FiefWakeCadence)(0),                 // 1: openfief.views.v1.FiefWakeCadence
+	(FiefWeekday)(0),                     // 2: openfief.views.v1.FiefWeekday
+	(*GetFiefChoicesRequest)(nil),        // 3: openfief.views.v1.GetFiefChoicesRequest
+	(*GetFiefChoicesResponse)(nil),       // 4: openfief.views.v1.GetFiefChoicesResponse
+	(*FiefChoiceThesis)(nil),             // 5: openfief.views.v1.FiefChoiceThesis
+	(*FiefChoiceSleeve)(nil),             // 6: openfief.views.v1.FiefChoiceSleeve
+	(*FiefChoiceAccount)(nil),            // 7: openfief.views.v1.FiefChoiceAccount
+	(*FiefSettings)(nil),                 // 8: openfief.views.v1.FiefSettings
+	(*FiefConditions)(nil),               // 9: openfief.views.v1.FiefConditions
+	(*ProposeFiefRequest)(nil),           // 10: openfief.views.v1.ProposeFiefRequest
+	(*ProposeFiefResponse)(nil),          // 11: openfief.views.v1.ProposeFiefResponse
+	(*AskFiefApprovalRequest)(nil),       // 12: openfief.views.v1.AskFiefApprovalRequest
+	(*AskFiefApprovalResponse)(nil),      // 13: openfief.views.v1.AskFiefApprovalResponse
+	(*RejectFiefRequest)(nil),            // 14: openfief.views.v1.RejectFiefRequest
+	(*RejectFiefResponse)(nil),           // 15: openfief.views.v1.RejectFiefResponse
+	(*TakeBackFiefApprovalRequest)(nil),  // 16: openfief.views.v1.TakeBackFiefApprovalRequest
+	(*TakeBackFiefApprovalResponse)(nil), // 17: openfief.views.v1.TakeBackFiefApprovalResponse
+	(*ChangeFiefLeaseRequest)(nil),       // 18: openfief.views.v1.ChangeFiefLeaseRequest
+	(*ChangeFiefLeaseResponse)(nil),      // 19: openfief.views.v1.ChangeFiefLeaseResponse
+	(*FiefChanged)(nil),                  // 20: openfief.views.v1.FiefChanged
+	(*ChangeFiefModeRequest)(nil),        // 21: openfief.views.v1.ChangeFiefModeRequest
+	(*ChangeFiefModeResponse)(nil),       // 22: openfief.views.v1.ChangeFiefModeResponse
+	(*ChangeFiefRulesRequest)(nil),       // 23: openfief.views.v1.ChangeFiefRulesRequest
+	(*ChangeFiefRulesResponse)(nil),      // 24: openfief.views.v1.ChangeFiefRulesResponse
+	(*ChangeFiefSettingsRequest)(nil),    // 25: openfief.views.v1.ChangeFiefSettingsRequest
+	(*ChangeFiefSettingsResponse)(nil),   // 26: openfief.views.v1.ChangeFiefSettingsResponse
+	(*AskFiefReapprovalRequest)(nil),     // 27: openfief.views.v1.AskFiefReapprovalRequest
+	(*AskFiefReapprovalResponse)(nil),    // 28: openfief.views.v1.AskFiefReapprovalResponse
+	(*BeginFiefRevocationRequest)(nil),   // 29: openfief.views.v1.BeginFiefRevocationRequest
+	(*BeginFiefRevocationResponse)(nil),  // 30: openfief.views.v1.BeginFiefRevocationResponse
+	(*RevokeFiefRequest)(nil),            // 31: openfief.views.v1.RevokeFiefRequest
+	(*RevokeFiefResponse)(nil),           // 32: openfief.views.v1.RevokeFiefResponse
+	(*CloseFiefRequest)(nil),             // 33: openfief.views.v1.CloseFiefRequest
+	(*CloseFiefResponse)(nil),            // 34: openfief.views.v1.CloseFiefResponse
+	(*FiefChangeRefused)(nil),            // 35: openfief.views.v1.FiefChangeRefused
+	(*FiefWakeSchedule)(nil),             // 36: openfief.views.v1.FiefWakeSchedule
+	(*FiefPriceMove)(nil),                // 37: openfief.views.v1.FiefPriceMove
+	(*GetFiefWakeSettingsRequest)(nil),   // 38: openfief.views.v1.GetFiefWakeSettingsRequest
+	(*GetFiefWakeSettingsResponse)(nil),  // 39: openfief.views.v1.GetFiefWakeSettingsResponse
+	(*SetFiefWakeSettingsRequest)(nil),   // 40: openfief.views.v1.SetFiefWakeSettingsRequest
+	(*SetFiefWakeSettingsResponse)(nil),  // 41: openfief.views.v1.SetFiefWakeSettingsResponse
+	(*Money)(nil),                        // 42: openfief.views.v1.Money
+	(FiefGains)(0),                       // 43: openfief.views.v1.FiefGains
+	(FiefMode)(0),                        // 44: openfief.views.v1.FiefMode
+	(*FiefRules)(nil),                    // 45: openfief.views.v1.FiefRules
+	(*timestamppb.Timestamp)(nil),        // 46: google.protobuf.Timestamp
 }
 var file_openfief_views_v1_fief_change_service_proto_depIdxs = []int32{
-	3,  // 0: openfief.views.v1.GetFiefChoicesResponse.theses:type_name -> openfief.views.v1.FiefChoiceThesis
-	4,  // 1: openfief.views.v1.GetFiefChoicesResponse.sleeves:type_name -> openfief.views.v1.FiefChoiceSleeve
-	5,  // 2: openfief.views.v1.FiefChoiceSleeve.accounts:type_name -> openfief.views.v1.FiefChoiceAccount
-	34, // 3: openfief.views.v1.FiefChoiceAccount.free:type_name -> openfief.views.v1.Money
-	35, // 4: openfief.views.v1.FiefSettings.gains:type_name -> openfief.views.v1.FiefGains
-	34, // 5: openfief.views.v1.FiefSettings.ceiling:type_name -> openfief.views.v1.Money
-	36, // 6: openfief.views.v1.FiefConditions.mode:type_name -> openfief.views.v1.FiefMode
-	37, // 7: openfief.views.v1.FiefConditions.rules:type_name -> openfief.views.v1.FiefRules
-	6,  // 8: openfief.views.v1.FiefConditions.settings:type_name -> openfief.views.v1.FiefSettings
-	34, // 9: openfief.views.v1.ProposeFiefRequest.lease:type_name -> openfief.views.v1.Money
-	7,  // 10: openfief.views.v1.ProposeFiefRequest.conditions:type_name -> openfief.views.v1.FiefConditions
-	7,  // 11: openfief.views.v1.AskFiefApprovalRequest.conditions:type_name -> openfief.views.v1.FiefConditions
-	34, // 12: openfief.views.v1.ChangeFiefLeaseRequest.lease:type_name -> openfief.views.v1.Money
-	36, // 13: openfief.views.v1.ChangeFiefModeRequest.mode:type_name -> openfief.views.v1.FiefMode
-	18, // 14: openfief.views.v1.ChangeFiefModeResponse.changed:type_name -> openfief.views.v1.FiefChanged
-	37, // 15: openfief.views.v1.ChangeFiefRulesRequest.rules:type_name -> openfief.views.v1.FiefRules
-	18, // 16: openfief.views.v1.ChangeFiefRulesResponse.changed:type_name -> openfief.views.v1.FiefChanged
-	6,  // 17: openfief.views.v1.ChangeFiefSettingsRequest.settings:type_name -> openfief.views.v1.FiefSettings
-	6,  // 18: openfief.views.v1.ChangeFiefSettingsRequest.seen:type_name -> openfief.views.v1.FiefSettings
-	18, // 19: openfief.views.v1.ChangeFiefSettingsResponse.changed:type_name -> openfief.views.v1.FiefChanged
-	36, // 20: openfief.views.v1.AskFiefReapprovalRequest.mode:type_name -> openfief.views.v1.FiefMode
-	38, // 21: openfief.views.v1.BeginFiefRevocationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	5,  // 0: openfief.views.v1.GetFiefChoicesResponse.theses:type_name -> openfief.views.v1.FiefChoiceThesis
+	6,  // 1: openfief.views.v1.GetFiefChoicesResponse.sleeves:type_name -> openfief.views.v1.FiefChoiceSleeve
+	7,  // 2: openfief.views.v1.FiefChoiceSleeve.accounts:type_name -> openfief.views.v1.FiefChoiceAccount
+	42, // 3: openfief.views.v1.FiefChoiceAccount.free:type_name -> openfief.views.v1.Money
+	43, // 4: openfief.views.v1.FiefSettings.gains:type_name -> openfief.views.v1.FiefGains
+	42, // 5: openfief.views.v1.FiefSettings.ceiling:type_name -> openfief.views.v1.Money
+	44, // 6: openfief.views.v1.FiefConditions.mode:type_name -> openfief.views.v1.FiefMode
+	45, // 7: openfief.views.v1.FiefConditions.rules:type_name -> openfief.views.v1.FiefRules
+	8,  // 8: openfief.views.v1.FiefConditions.settings:type_name -> openfief.views.v1.FiefSettings
+	42, // 9: openfief.views.v1.ProposeFiefRequest.lease:type_name -> openfief.views.v1.Money
+	9,  // 10: openfief.views.v1.ProposeFiefRequest.conditions:type_name -> openfief.views.v1.FiefConditions
+	9,  // 11: openfief.views.v1.AskFiefApprovalRequest.conditions:type_name -> openfief.views.v1.FiefConditions
+	42, // 12: openfief.views.v1.ChangeFiefLeaseRequest.lease:type_name -> openfief.views.v1.Money
+	44, // 13: openfief.views.v1.ChangeFiefModeRequest.mode:type_name -> openfief.views.v1.FiefMode
+	20, // 14: openfief.views.v1.ChangeFiefModeResponse.changed:type_name -> openfief.views.v1.FiefChanged
+	45, // 15: openfief.views.v1.ChangeFiefRulesRequest.rules:type_name -> openfief.views.v1.FiefRules
+	20, // 16: openfief.views.v1.ChangeFiefRulesResponse.changed:type_name -> openfief.views.v1.FiefChanged
+	8,  // 17: openfief.views.v1.ChangeFiefSettingsRequest.settings:type_name -> openfief.views.v1.FiefSettings
+	8,  // 18: openfief.views.v1.ChangeFiefSettingsRequest.seen:type_name -> openfief.views.v1.FiefSettings
+	20, // 19: openfief.views.v1.ChangeFiefSettingsResponse.changed:type_name -> openfief.views.v1.FiefChanged
+	44, // 20: openfief.views.v1.AskFiefReapprovalRequest.mode:type_name -> openfief.views.v1.FiefMode
+	46, // 21: openfief.views.v1.BeginFiefRevocationResponse.expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 22: openfief.views.v1.FiefChangeRefused.reason:type_name -> openfief.views.v1.FiefChangeRefusalReason
-	1,  // 23: openfief.views.v1.FiefChangeService.GetFiefChoices:input_type -> openfief.views.v1.GetFiefChoicesRequest
-	8,  // 24: openfief.views.v1.FiefChangeService.ProposeFief:input_type -> openfief.views.v1.ProposeFiefRequest
-	10, // 25: openfief.views.v1.FiefChangeService.AskFiefApproval:input_type -> openfief.views.v1.AskFiefApprovalRequest
-	12, // 26: openfief.views.v1.FiefChangeService.RejectFief:input_type -> openfief.views.v1.RejectFiefRequest
-	14, // 27: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:input_type -> openfief.views.v1.TakeBackFiefApprovalRequest
-	16, // 28: openfief.views.v1.FiefChangeService.ChangeFiefLease:input_type -> openfief.views.v1.ChangeFiefLeaseRequest
-	19, // 29: openfief.views.v1.FiefChangeService.ChangeFiefMode:input_type -> openfief.views.v1.ChangeFiefModeRequest
-	21, // 30: openfief.views.v1.FiefChangeService.ChangeFiefRules:input_type -> openfief.views.v1.ChangeFiefRulesRequest
-	23, // 31: openfief.views.v1.FiefChangeService.ChangeFiefSettings:input_type -> openfief.views.v1.ChangeFiefSettingsRequest
-	25, // 32: openfief.views.v1.FiefChangeService.AskFiefReapproval:input_type -> openfief.views.v1.AskFiefReapprovalRequest
-	27, // 33: openfief.views.v1.FiefChangeService.BeginFiefRevocation:input_type -> openfief.views.v1.BeginFiefRevocationRequest
-	29, // 34: openfief.views.v1.FiefChangeService.RevokeFief:input_type -> openfief.views.v1.RevokeFiefRequest
-	31, // 35: openfief.views.v1.FiefChangeService.CloseFief:input_type -> openfief.views.v1.CloseFiefRequest
-	2,  // 36: openfief.views.v1.FiefChangeService.GetFiefChoices:output_type -> openfief.views.v1.GetFiefChoicesResponse
-	9,  // 37: openfief.views.v1.FiefChangeService.ProposeFief:output_type -> openfief.views.v1.ProposeFiefResponse
-	11, // 38: openfief.views.v1.FiefChangeService.AskFiefApproval:output_type -> openfief.views.v1.AskFiefApprovalResponse
-	13, // 39: openfief.views.v1.FiefChangeService.RejectFief:output_type -> openfief.views.v1.RejectFiefResponse
-	15, // 40: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:output_type -> openfief.views.v1.TakeBackFiefApprovalResponse
-	17, // 41: openfief.views.v1.FiefChangeService.ChangeFiefLease:output_type -> openfief.views.v1.ChangeFiefLeaseResponse
-	20, // 42: openfief.views.v1.FiefChangeService.ChangeFiefMode:output_type -> openfief.views.v1.ChangeFiefModeResponse
-	22, // 43: openfief.views.v1.FiefChangeService.ChangeFiefRules:output_type -> openfief.views.v1.ChangeFiefRulesResponse
-	24, // 44: openfief.views.v1.FiefChangeService.ChangeFiefSettings:output_type -> openfief.views.v1.ChangeFiefSettingsResponse
-	26, // 45: openfief.views.v1.FiefChangeService.AskFiefReapproval:output_type -> openfief.views.v1.AskFiefReapprovalResponse
-	28, // 46: openfief.views.v1.FiefChangeService.BeginFiefRevocation:output_type -> openfief.views.v1.BeginFiefRevocationResponse
-	30, // 47: openfief.views.v1.FiefChangeService.RevokeFief:output_type -> openfief.views.v1.RevokeFiefResponse
-	32, // 48: openfief.views.v1.FiefChangeService.CloseFief:output_type -> openfief.views.v1.CloseFiefResponse
-	36, // [36:49] is the sub-list for method output_type
-	23, // [23:36] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	1,  // 23: openfief.views.v1.FiefWakeSchedule.cadence:type_name -> openfief.views.v1.FiefWakeCadence
+	2,  // 24: openfief.views.v1.FiefWakeSchedule.weekday:type_name -> openfief.views.v1.FiefWeekday
+	36, // 25: openfief.views.v1.GetFiefWakeSettingsResponse.schedule:type_name -> openfief.views.v1.FiefWakeSchedule
+	36, // 26: openfief.views.v1.GetFiefWakeSettingsResponse.default_schedule:type_name -> openfief.views.v1.FiefWakeSchedule
+	37, // 27: openfief.views.v1.GetFiefWakeSettingsResponse.price_move:type_name -> openfief.views.v1.FiefPriceMove
+	36, // 28: openfief.views.v1.SetFiefWakeSettingsRequest.schedule:type_name -> openfief.views.v1.FiefWakeSchedule
+	37, // 29: openfief.views.v1.SetFiefWakeSettingsRequest.price_move:type_name -> openfief.views.v1.FiefPriceMove
+	3,  // 30: openfief.views.v1.FiefChangeService.GetFiefChoices:input_type -> openfief.views.v1.GetFiefChoicesRequest
+	10, // 31: openfief.views.v1.FiefChangeService.ProposeFief:input_type -> openfief.views.v1.ProposeFiefRequest
+	12, // 32: openfief.views.v1.FiefChangeService.AskFiefApproval:input_type -> openfief.views.v1.AskFiefApprovalRequest
+	14, // 33: openfief.views.v1.FiefChangeService.RejectFief:input_type -> openfief.views.v1.RejectFiefRequest
+	16, // 34: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:input_type -> openfief.views.v1.TakeBackFiefApprovalRequest
+	18, // 35: openfief.views.v1.FiefChangeService.ChangeFiefLease:input_type -> openfief.views.v1.ChangeFiefLeaseRequest
+	21, // 36: openfief.views.v1.FiefChangeService.ChangeFiefMode:input_type -> openfief.views.v1.ChangeFiefModeRequest
+	23, // 37: openfief.views.v1.FiefChangeService.ChangeFiefRules:input_type -> openfief.views.v1.ChangeFiefRulesRequest
+	25, // 38: openfief.views.v1.FiefChangeService.ChangeFiefSettings:input_type -> openfief.views.v1.ChangeFiefSettingsRequest
+	27, // 39: openfief.views.v1.FiefChangeService.AskFiefReapproval:input_type -> openfief.views.v1.AskFiefReapprovalRequest
+	29, // 40: openfief.views.v1.FiefChangeService.BeginFiefRevocation:input_type -> openfief.views.v1.BeginFiefRevocationRequest
+	31, // 41: openfief.views.v1.FiefChangeService.RevokeFief:input_type -> openfief.views.v1.RevokeFiefRequest
+	33, // 42: openfief.views.v1.FiefChangeService.CloseFief:input_type -> openfief.views.v1.CloseFiefRequest
+	38, // 43: openfief.views.v1.FiefChangeService.GetFiefWakeSettings:input_type -> openfief.views.v1.GetFiefWakeSettingsRequest
+	40, // 44: openfief.views.v1.FiefChangeService.SetFiefWakeSettings:input_type -> openfief.views.v1.SetFiefWakeSettingsRequest
+	4,  // 45: openfief.views.v1.FiefChangeService.GetFiefChoices:output_type -> openfief.views.v1.GetFiefChoicesResponse
+	11, // 46: openfief.views.v1.FiefChangeService.ProposeFief:output_type -> openfief.views.v1.ProposeFiefResponse
+	13, // 47: openfief.views.v1.FiefChangeService.AskFiefApproval:output_type -> openfief.views.v1.AskFiefApprovalResponse
+	15, // 48: openfief.views.v1.FiefChangeService.RejectFief:output_type -> openfief.views.v1.RejectFiefResponse
+	17, // 49: openfief.views.v1.FiefChangeService.TakeBackFiefApproval:output_type -> openfief.views.v1.TakeBackFiefApprovalResponse
+	19, // 50: openfief.views.v1.FiefChangeService.ChangeFiefLease:output_type -> openfief.views.v1.ChangeFiefLeaseResponse
+	22, // 51: openfief.views.v1.FiefChangeService.ChangeFiefMode:output_type -> openfief.views.v1.ChangeFiefModeResponse
+	24, // 52: openfief.views.v1.FiefChangeService.ChangeFiefRules:output_type -> openfief.views.v1.ChangeFiefRulesResponse
+	26, // 53: openfief.views.v1.FiefChangeService.ChangeFiefSettings:output_type -> openfief.views.v1.ChangeFiefSettingsResponse
+	28, // 54: openfief.views.v1.FiefChangeService.AskFiefReapproval:output_type -> openfief.views.v1.AskFiefReapprovalResponse
+	30, // 55: openfief.views.v1.FiefChangeService.BeginFiefRevocation:output_type -> openfief.views.v1.BeginFiefRevocationResponse
+	32, // 56: openfief.views.v1.FiefChangeService.RevokeFief:output_type -> openfief.views.v1.RevokeFiefResponse
+	34, // 57: openfief.views.v1.FiefChangeService.CloseFief:output_type -> openfief.views.v1.CloseFiefResponse
+	39, // 58: openfief.views.v1.FiefChangeService.GetFiefWakeSettings:output_type -> openfief.views.v1.GetFiefWakeSettingsResponse
+	41, // 59: openfief.views.v1.FiefChangeService.SetFiefWakeSettings:output_type -> openfief.views.v1.SetFiefWakeSettingsResponse
+	45, // [45:60] is the sub-list for method output_type
+	30, // [30:45] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_fief_change_service_proto_init() }
@@ -2424,13 +3020,18 @@ func file_openfief_views_v1_fief_change_service_proto_init() {
 	}
 	file_openfief_views_v1_fief_service_proto_init()
 	file_openfief_views_v1_read_service_proto_init()
+	file_openfief_views_v1_fief_change_service_proto_msgTypes[34].OneofWrappers = []any{
+		(*FiefPriceMove_Percent)(nil),
+		(*FiefPriceMove_None)(nil),
+	}
+	file_openfief_views_v1_fief_change_service_proto_msgTypes[37].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_views_v1_fief_change_service_proto_rawDesc), len(file_openfief_views_v1_fief_change_service_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   33,
+			NumEnums:      3,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a65e56d56c78
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-reset
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:37:44.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc0519a2cb5b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-reset
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:37:44.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04c58c471e3b

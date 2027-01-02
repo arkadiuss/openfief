@@ -1917,3 +1917,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea8a5a177045
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-protoreflect
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:35:33.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73e760597807
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-protoreflect
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:35:33.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6d15e9f670b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getpricemove
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:37:00.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fb0a75693f7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getpricemove
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:37:00.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-574f6fa5e3b6

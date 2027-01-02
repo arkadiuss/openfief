@@ -2078,3 +2078,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddf7fa6e76dd
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefwakesettings-fiefchangeservice-setfiefwakesettings
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:03:24.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39f561b177e0
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefwakesettings-fiefchangeservice-setfiefwakesettings
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T08:03:24.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c5cabbacbe
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:01:41.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-270f55ffd718
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:01:41.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f4a30f57a25

@@ -64,6 +64,8 @@ type wakeSources struct {
 	// list is what is on the fief's list, and closes are each instrument's stored ones.
 	list   []orchestrationapp.Instrument
 	closes map[orchestrationapp.Instrument][]orchestration.DayClose
+	// closesDown has the stored closes unreadable.
+	closesDown bool
 	// lost is the fief whose agent isn't the one it is leased to, and early the one SpiceDB
 	// doesn't have yet.
 	lost, early fiefs.ID
@@ -138,6 +140,9 @@ func (s *wakeSources) List(context.Context, fiefs.ID) ([]orchestrationapp.Instru
 }
 
 func (s *wakeSources) Closes(_ context.Context, in orchestrationapp.Instrument, _ kernel.Date) ([]orchestration.DayClose, error) {
+	if s.closesDown {
+		return nil, errSourceDown
+	}
 	return s.closes[in], nil
 }
 

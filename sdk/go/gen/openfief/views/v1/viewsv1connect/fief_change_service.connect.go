@@ -89,6 +89,12 @@ const (
 	// FiefChangeServiceCloseFiefProcedure is the fully-qualified name of the FiefChangeService's
 	// CloseFief RPC.
 	FiefChangeServiceCloseFiefProcedure = "/openfief.views.v1.FiefChangeService/CloseFief"
+	// FiefChangeServiceGetFiefWakeSettingsProcedure is the fully-qualified name of the
+	// FiefChangeService's GetFiefWakeSettings RPC.
+	FiefChangeServiceGetFiefWakeSettingsProcedure = "/openfief.views.v1.FiefChangeService/GetFiefWakeSettings"
+	// FiefChangeServiceSetFiefWakeSettingsProcedure is the fully-qualified name of the
+	// FiefChangeService's SetFiefWakeSettings RPC.
+	FiefChangeServiceSetFiefWakeSettingsProcedure = "/openfief.views.v1.FiefChangeService/SetFiefWakeSettings"
 )
 
 // FiefChangeServiceClient is a client for the openfief.views.v1.FiefChangeService service.
@@ -132,6 +138,14 @@ type FiefChangeServiceClient interface {
 	RevokeFief(context.Context, *connect.Request[v1.RevokeFiefRequest]) (*connect.Response[v1.RevokeFiefResponse], error)
 	// CloseFief closes a fief that holds nothing and has no order open.
 	CloseFief(context.Context, *connect.Request[v1.CloseFiefRequest]) (*connect.Response[v1.CloseFiefResponse], error)
+	// GetFiefWakeSettings returns what wakes a fief's agent, and what is the
+	// default (D-260, D-304).
+	GetFiefWakeSettings(context.Context, *connect.Request[v1.GetFiefWakeSettingsRequest]) (*connect.Response[v1.GetFiefWakeSettingsResponse], error)
+	// SetFiefWakeSettings sets what wakes a fief's agent, at once and in the owner's
+	// session alone, since a wake gives the agent nothing more (D-304). All of it is
+	// stored or none; a value that is set already changes nothing. While the fief's
+	// trading calendar can't be read a new schedule can fail with UNAVAILABLE.
+	SetFiefWakeSettings(context.Context, *connect.Request[v1.SetFiefWakeSettingsRequest]) (*connect.Response[v1.SetFiefWakeSettingsResponse], error)
 }
 
 // NewFiefChangeServiceClient constructs a client for the openfief.views.v1.FiefChangeService
@@ -223,6 +237,18 @@ func NewFiefChangeServiceClient(httpClient connect.HTTPClient, baseURL string, o
 			connect.WithSchema(fiefChangeServiceMethods.ByName("CloseFief")),
 			connect.WithClientOptions(opts...),
 		),
+		getFiefWakeSettings: connect.NewClient[v1.GetFiefWakeSettingsRequest, v1.GetFiefWakeSettingsResponse](
+			httpClient,
+			baseURL+FiefChangeServiceGetFiefWakeSettingsProcedure,
+			connect.WithSchema(fiefChangeServiceMethods.ByName("GetFiefWakeSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		setFiefWakeSettings: connect.NewClient[v1.SetFiefWakeSettingsRequest, v1.SetFiefWakeSettingsResponse](
+			httpClient,
+			baseURL+FiefChangeServiceSetFiefWakeSettingsProcedure,
+			connect.WithSchema(fiefChangeServiceMethods.ByName("SetFiefWakeSettings")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -241,6 +267,8 @@ type fiefChangeServiceClient struct {
 	beginFiefRevocation  *connect.Client[v1.BeginFiefRevocationRequest, v1.BeginFiefRevocationResponse]
 	revokeFief           *connect.Client[v1.RevokeFiefRequest, v1.RevokeFiefResponse]
 	closeFief            *connect.Client[v1.CloseFiefRequest, v1.CloseFiefResponse]
+	getFiefWakeSettings  *connect.Client[v1.GetFiefWakeSettingsRequest, v1.GetFiefWakeSettingsResponse]
+	setFiefWakeSettings  *connect.Client[v1.SetFiefWakeSettingsRequest, v1.SetFiefWakeSettingsResponse]
 }
 
 // GetFiefChoices calls openfief.views.v1.FiefChangeService.GetFiefChoices.
@@ -308,6 +336,16 @@ func (c *fiefChangeServiceClient) CloseFief(ctx context.Context, req *connect.Re
 	return c.closeFief.CallUnary(ctx, req)
 }
 
+// GetFiefWakeSettings calls openfief.views.v1.FiefChangeService.GetFiefWakeSettings.
+func (c *fiefChangeServiceClient) GetFiefWakeSettings(ctx context.Context, req *connect.Request[v1.GetFiefWakeSettingsRequest]) (*connect.Response[v1.GetFiefWakeSettingsResponse], error) {
+	return c.getFiefWakeSettings.CallUnary(ctx, req)
+}
+
+// SetFiefWakeSettings calls openfief.views.v1.FiefChangeService.SetFiefWakeSettings.
+func (c *fiefChangeServiceClient) SetFiefWakeSettings(ctx context.Context, req *connect.Request[v1.SetFiefWakeSettingsRequest]) (*connect.Response[v1.SetFiefWakeSettingsResponse], error) {
+	return c.setFiefWakeSettings.CallUnary(ctx, req)
+}
+
 // FiefChangeServiceHandler is an implementation of the openfief.views.v1.FiefChangeService service.
 type FiefChangeServiceHandler interface {
 	// GetFiefChoices says what a new fief can be made of.
@@ -349,6 +387,14 @@ type FiefChangeServiceHandler interface {
 	RevokeFief(context.Context, *connect.Request[v1.RevokeFiefRequest]) (*connect.Response[v1.RevokeFiefResponse], error)
 	// CloseFief closes a fief that holds nothing and has no order open.
 	CloseFief(context.Context, *connect.Request[v1.CloseFiefRequest]) (*connect.Response[v1.CloseFiefResponse], error)
+	// GetFiefWakeSettings returns what wakes a fief's agent, and what is the
+	// default (D-260, D-304).
+	GetFiefWakeSettings(context.Context, *connect.Request[v1.GetFiefWakeSettingsRequest]) (*connect.Response[v1.GetFiefWakeSettingsResponse], error)
+	// SetFiefWakeSettings sets what wakes a fief's agent, at once and in the owner's
+	// session alone, since a wake gives the agent nothing more (D-304). All of it is
+	// stored or none; a value that is set already changes nothing. While the fief's
+	// trading calendar can't be read a new schedule can fail with UNAVAILABLE.
+	SetFiefWakeSettings(context.Context, *connect.Request[v1.SetFiefWakeSettingsRequest]) (*connect.Response[v1.SetFiefWakeSettingsResponse], error)
 }
 
 // NewFiefChangeServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -436,6 +482,18 @@ func NewFiefChangeServiceHandler(svc FiefChangeServiceHandler, opts ...connect.H
 		connect.WithSchema(fiefChangeServiceMethods.ByName("CloseFief")),
 		connect.WithHandlerOptions(opts...),
 	)
+	fiefChangeServiceGetFiefWakeSettingsHandler := connect.NewUnaryHandler(
+		FiefChangeServiceGetFiefWakeSettingsProcedure,
+		svc.GetFiefWakeSettings,
+		connect.WithSchema(fiefChangeServiceMethods.ByName("GetFiefWakeSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fiefChangeServiceSetFiefWakeSettingsHandler := connect.NewUnaryHandler(
+		FiefChangeServiceSetFiefWakeSettingsProcedure,
+		svc.SetFiefWakeSettings,
+		connect.WithSchema(fiefChangeServiceMethods.ByName("SetFiefWakeSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/openfief.views.v1.FiefChangeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case FiefChangeServiceGetFiefChoicesProcedure:
@@ -464,6 +522,10 @@ func NewFiefChangeServiceHandler(svc FiefChangeServiceHandler, opts ...connect.H
 			fiefChangeServiceRevokeFiefHandler.ServeHTTP(w, r)
 		case FiefChangeServiceCloseFiefProcedure:
 			fiefChangeServiceCloseFiefHandler.ServeHTTP(w, r)
+		case FiefChangeServiceGetFiefWakeSettingsProcedure:
+			fiefChangeServiceGetFiefWakeSettingsHandler.ServeHTTP(w, r)
+		case FiefChangeServiceSetFiefWakeSettingsProcedure:
+			fiefChangeServiceSetFiefWakeSettingsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -523,4 +585,12 @@ func (UnimplementedFiefChangeServiceHandler) RevokeFief(context.Context, *connec
 
 func (UnimplementedFiefChangeServiceHandler) CloseFief(context.Context, *connect.Request[v1.CloseFiefRequest]) (*connect.Response[v1.CloseFiefResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.views.v1.FiefChangeService.CloseFief is not implemented"))
+}
+
+func (UnimplementedFiefChangeServiceHandler) GetFiefWakeSettings(context.Context, *connect.Request[v1.GetFiefWakeSettingsRequest]) (*connect.Response[v1.GetFiefWakeSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.views.v1.FiefChangeService.GetFiefWakeSettings is not implemented"))
+}
+
+func (UnimplementedFiefChangeServiceHandler) SetFiefWakeSettings(context.Context, *connect.Request[v1.SetFiefWakeSettingsRequest]) (*connect.Response[v1.SetFiefWakeSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.views.v1.FiefChangeService.SetFiefWakeSettings is not implemented"))
 }

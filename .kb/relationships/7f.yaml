@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e49f243e8adb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-enumdescriptor
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:54:44.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a0d3206be40
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-enumdescriptor
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:54:44.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56e7e8459e05
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-descriptor
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:38:53.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbf8bf8a3efa
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-descriptor
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:38:53.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2ed07c3afd1

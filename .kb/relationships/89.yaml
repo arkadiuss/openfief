@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5796dcc4560
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-number
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:56:13.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee144c4ad444
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-number
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:56:13.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da9a81ca06e0

@@ -1910,3 +1910,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1a3f1fb0d42
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:58:33.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd3adbfe5d2a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:58:33.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-352cdc6ca49c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-getpercent
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:00:06.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5230c5f894f9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-getpercent
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:00:06.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec471efcae68
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-geteventwakesaday
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T10:40:21.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d6c48d91d3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-geteventwakesaday
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T10:40:21.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d78ada43f2

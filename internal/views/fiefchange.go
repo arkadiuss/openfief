@@ -58,6 +58,38 @@ type FiefReapproval struct {
 	Restore       bool
 }
 
+// FiefWakeSchedule is when a fief's agent wakes on its schedule: Cadence is "weekly", on
+// Weekday, or "trading_day".
+type FiefWakeSchedule struct {
+	Cadence string
+	Weekday time.Weekday
+}
+
+// FiefWakeSettings are what wakes a fief's agent (D-260, D-304).
+type FiefWakeSettings struct {
+	Schedule FiefWakeSchedule
+	// OwnerSet says that the owner set the schedule, and Default is the one there is
+	// without.
+	OwnerSet bool
+	Default  FiefWakeSchedule
+	// EventWakes is how many wakes a day events may cause.
+	EventWakes, DefaultEventWakes int
+	// PriceMovePercent is how far a close has to move to wake the agent, nil for not at
+	// all, which is the default, and SuggestedPriceMovePercent what a form suggests.
+	PriceMovePercent          *kernel.Decimal
+	SuggestedPriceMovePercent int
+}
+
+// FiefWakeChange is what the owner sets of the wake settings. A part that is nil stays.
+type FiefWakeChange struct {
+	Schedule   *FiefWakeSchedule
+	EventWakes *int
+	PriceMove  *FiefPriceMove
+}
+
+// FiefPriceMove is a price move to set: a percentage, or nil for none.
+type FiefPriceMove struct{ Percent *kernel.Decimal }
+
 // FiefChanged is what became of a change that may hold at once: it holds, or Approval is the request
 // that waits for the owner.
 type FiefChanged struct {
