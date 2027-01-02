@@ -2148,3 +2148,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d6de049f8c2
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-acceptedtheses-acceptedversion
+    to: REQ-views-thesis-proposal-read
+    created_at: 2027-01-02T13:23:22.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-699aff57151a
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-acceptedtheses-acceptedversion
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T13:23:22.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f06295a082be
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-acceptedtheses-acceptedversion
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T13:23:22.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98a7af368bdf

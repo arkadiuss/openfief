@@ -15,6 +15,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app/fiefview"
 )
@@ -29,9 +30,18 @@ type fiefWakes struct {
 }
 
 var (
-	_ fiefview.Reviews = (*fiefWakes)(nil)
-	_ fiefview.Trades  = fiefTrades{}
+	_ fiefview.Reviews     = (*fiefWakes)(nil)
+	_ fiefview.Trades      = fiefTrades{}
+	_ fiefview.Acceptances = acceptedTheses{}
 )
+
+// acceptedTheses answers fiefview's Acceptances from the theses' own store.
+type acceptedTheses struct{ store *thesispg.Store }
+
+// AcceptedVersion returns the version accepted from the wake.
+func (a acceptedTheses) AcceptedVersion(ctx context.Context, number int64) (int, error) {
+	return a.store.AcceptedVersion(ctx, number) //nolint:wrapcheck // the store says what it did
+}
 
 // Wakes returns at most limit of the fief's wakes after the one named after.
 func (w *fiefWakes) Wakes(ctx context.Context, fief, after string, limit int) ([]views.FiefWake, error) {
@@ -156,6 +166,13 @@ func reviewView(w *orchestrationapp.WrittenReview) *views.FiefReview {
 	}
 	if !r.LooksAgain.IsZero() {
 		out.LooksAgain = r.LooksAgain.String()
+	}
+	if p := r.Proposal; p != nil {
+		d := &p.Draft
+		out.Proposal = &views.FiefThesisProposal{
+			Statement: d.Statement, Instruments: d.Instruments, Horizon: string(d.Horizon),
+			Invalidation: d.Invalidation, Sources: d.Sources, Why: p.Why,
+		}
 	}
 	return out
 }

@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-867f342e0c67
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreview-getthesisproposal
+    to: REQ-views-thesis-proposal-read
+    created_at: 2027-01-02T13:24:25.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2212a49e8839
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreview-getthesisproposal
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T13:24:25.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e40cff71433

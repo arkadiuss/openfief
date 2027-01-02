@@ -1882,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d55f064ba744
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-protoreflect
+    to: REQ-views-thesis-proposal-read
+    created_at: 2027-01-02T13:25:32.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc8ac2002af1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T13:25:32.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43e03d0318bf

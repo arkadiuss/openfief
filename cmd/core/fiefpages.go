@@ -71,6 +71,8 @@ type fiefPages struct {
 	// wakes reads the wakes of the fiefs' agents, and names the instruments' display names, nil for none.
 	wakes *fiefWakes
 	names fiefview.Names
+	// accepted tells which of the texts the agents proposed the owner accepted.
+	accepted acceptedTheses
 	// closes tells which of the instruments a fief may trade have a price today.
 	closes ingestapp.StoredCloses
 	today  func() kernel.Date
@@ -96,6 +98,7 @@ func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db), agents: agents,
 	}
 	out.wakes = &fiefWakes{store: orchestrationpg.New(db), pages: out}
+	out.accepted = acceptedTheses{store: thesispg.New(db)}
 	if d.names != nil {
 		out.names = d.names
 	}
@@ -113,7 +116,7 @@ func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 func withFiefService(h http.Handler, pages *fiefPages, auth *identityapp.Auth, origins identity.Origins, authz identityapp.Authorizer, browser identityconnect.Callers, log *slog.Logger) http.Handler {
 	owners := &ownerSessions{auth: auth, origins: origins, noSession: fiefview.ErrNoSession, notOwner: fiefview.ErrNotOwner}
 	uses := fiefview.New(owners, pages, pages).WithReaders(fiefReaders{auth: auth, origins: origins}, identityapp.FiefRights(authz)).
-		WithWakes(pages.wakes, fiefTrades{pages: pages}, pages.names)
+		WithWakes(pages.wakes, fiefTrades{pages: pages}, pages.names, pages.accepted)
 	path, handler := connectapi.NewFiefs(uses, identityconnect.NewCallerInterceptor(browser, log), log)
 	mux := http.NewServeMux()
 	mux.Handle(path, noStore(handler))

@@ -6,6 +6,7 @@ import (
 	"connectrpc.com/connect"
 
 	"github.com/arkadiuss/openfief/internal/views"
+	thesisv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/thesis/v1"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -75,6 +76,14 @@ func pbFiefReview(r *views.FiefReview) *viewsv1.FiefReview {
 		out.Intentions = append(out.Intentions, &viewsv1.FiefReviewIntention{Intention: i.Intention, WaitsFor: i.WaitsFor})
 	}
 	out.Records = pbReviewRecords(r.Records)
+	if p := r.Proposal; p != nil {
+		out.ThesisProposal = &viewsv1.FiefThesisProposal{
+			Why: p.Why, AcceptedVersion: pbCount(p.AcceptedAs), Draft: &thesisv1.ThesisDraft{
+				Statement: p.Statement, Instruments: p.Instruments, Invalidation: p.Invalidation, Sources: p.Sources,
+				Horizon: fiefWord[thesisv1.Horizon](thesisv1.Horizon_value, "HORIZON_", p.Horizon),
+			},
+		}
+	}
 	return out
 }
 

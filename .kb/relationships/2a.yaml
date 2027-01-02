@@ -2008,3 +2008,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f0ed1f39be2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-descriptor
+    to: REQ-views-thesis-proposal-read
+    created_at: 2027-01-02T13:25:45.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-955070b29568
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T13:25:45.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aedc089505af

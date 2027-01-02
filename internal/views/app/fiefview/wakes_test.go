@@ -96,6 +96,9 @@ func (w *woken) Wake(_ context.Context, fief, id string) (views.FiefWake, *views
 			for _, isin := range []string{isinTraded, isinNamed, isinNobody} {
 				review.Holdings = append(review.Holdings, views.FiefReviewHolding{Instrument: views.FiefNamedInstrument{ISIN: isin}, Reason: secret})
 			}
+			if x.ID == "w3" {
+				review.Proposal = &views.FiefThesisProposal{Statement: secret, Why: secret}
+			}
 		}
 		w.reading()
 		return x, review, nil
@@ -161,8 +164,17 @@ func (w *woken) Orders(ctx context.Context, id string, awaiting bool, after stri
 	return out, err
 }
 
+// AcceptedVersion says that the third wake's proposal was accepted as version 4.
+func (w *woken) AcceptedVersion(_ context.Context, number int64) (int, error) {
+	w.reading()
+	if number == 3 {
+		return 4, nil
+	}
+	return 0, nil
+}
+
 func (w *woken) views() *fiefview.Views {
-	return fiefview.New(w, w, w).WithReaders(w, w).WithWakes(w, w, w)
+	return fiefview.New(w, w, w).WithReaders(w, w).WithWakes(w, w, w, w)
 }
 
 // told is what a caller of the wakes, the third wake, the first one and the orders is told.
@@ -447,5 +459,21 @@ func TestAPlanIsOfAnActiveFief(t *testing.T) {
 	page, err := w.views().Wakes(t.Context(), as("owner"), "open", fiefview.Page{})
 	if err != nil || page.Plan == nil || page.Plan.AgentsOn == nil || *page.Plan.AgentsOn {
 		t.Errorf("the plan is %+v, %v", page.Plan, err)
+	}
+}
+
+// TestAProposalGoesWithItsReview gives the text an agent proposes, and what it was accepted
+// as, to those who are given the review (D-301).
+func TestAProposalGoesWithItsReview(t *testing.T) {
+	t.Parallel()
+	for name, proposes := range map[string]bool{"owner": true, "viewer with theses": true, "demo with theses": true, "viewer": false, "demo": false} {
+		got, err := newWoken().views().Wake(t.Context(), as(name), "open", "w3")
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		has := got.Review != nil && got.Review.Proposal != nil
+		if has != proposes || (has && got.Review.Proposal.AcceptedAs != 4) {
+			t.Errorf("%s is given the proposal %t (%+v), want %t as version 4", name, has, got.Review, proposes)
+		}
 	}
 }

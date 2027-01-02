@@ -58,18 +58,27 @@ type Names interface {
 	Current(ctx context.Context) (map[ledger.ISIN]string, error)
 }
 
+// Acceptances tells which of the texts the agents proposed the owner accepted (D-301).
+type Acceptances interface {
+	// AcceptedVersion returns the version of the thesis that was accepted from the wake with the number,
+	// and 0 when none was.
+	AcceptedVersion(ctx context.Context, number int64) (int, error)
+}
+
 // wakePorts are what the wakes and their reviews are read from.
 type wakePorts struct {
 	reviews Reviews
 	trades  Trades
 	names   Names
+	// accepted is asked of a review that proposes a text.
+	accepted Acceptances
 }
 
-// WithWakes returns v with the wakes of the fiefs' agents, their reviews and their intents; names may be
-// nil, and no instrument then has a name.
-func (v *Views) WithWakes(reviews Reviews, trades Trades, names Names) *Views {
+// WithWakes returns v with the wakes of the fiefs' agents, their reviews and their intents, and which of
+// their proposed texts were accepted; names may be nil, and no instrument then has a name.
+func (v *Views) WithWakes(reviews Reviews, trades Trades, names Names, accepted Acceptances) *Views {
 	out := *v
-	out.wakes = wakePorts{reviews: reviews, trades: trades, names: names}
+	out.wakes = wakePorts{reviews: reviews, trades: trades, names: names, accepted: accepted}
 	return &out
 }
 
@@ -303,7 +312,7 @@ func (v *Views) detail(ctx context.Context, fief, id string, owner bool) (WakeDe
 	if review == nil {
 		return out, nil
 	}
-	if failed := v.named(ctx, fief, review, owner); failed != nil {
+	if failed := v.completed(ctx, fief, w.Number, review, owner); failed != nil {
 		return WakeDetail{}, failed
 	}
 	previous, err := v.wakes.reviews.ReviewBefore(ctx, fief, w.Number)
@@ -345,6 +354,23 @@ func (v *Views) span(ctx context.Context, fief string, from, to time.Time) (*vie
 	}
 	out := views.NewFiefSpan(history, &happened, wakeLimit)
 	return &out, nil
+}
+
+// completed adds to the review of the wake numbered number what isn't stored with it: the names
+// of its instruments, and which version its proposal was accepted as.
+func (v *Views) completed(ctx context.Context, fief string, number int64, review *views.FiefReview, owner bool) error {
+	if err := v.named(ctx, fief, review, owner); err != nil {
+		return err
+	}
+	p := review.Proposal
+	if p == nil {
+		return nil
+	}
+	var err error
+	if p.AcceptedAs, err = v.wakes.accepted.AcceptedVersion(ctx, number); err != nil {
+		return fmt.Errorf("reading whether the proposed text was accepted: %w", err)
+	}
+	return nil
 }
 
 // named names the instruments of a review from the core's records.

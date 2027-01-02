@@ -14,6 +14,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
+	thesisv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/thesis/v1"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -35,6 +36,7 @@ func (f *readersFixture) reviewedSharedWake(t *testing.T) orchestrationapp.Liste
 		WakeCause: wake.Cause, WakeBegan: wake.Began, WakeEvents: wake.Events,
 		Review: orchestration.Review{
 			Holds: orchestration.ThesisHoldsYes, Nearest: readersThesis,
+			Proposal: &orchestration.ThesisProposal{Why: "A proposedwhy.", Draft: *draftSaying(t, "A proposedtext.")},
 			Holdings: []orchestration.ReviewHolding{{ISIN: f.in.ISIN.String(), Symbol: "AGENTSWORD", Reason: "a reason"}},
 		},
 		Records: &orchestrationapp.ReviewRecords{
@@ -61,14 +63,32 @@ func TestAWakeAndItsReviewAreServed(t *testing.T) {
 		noErr(t, "reading the wake", err)
 		return got.Msg
 	}
-	wantOwnersWake(t, get(f.owner))
+	owner := get(f.owner)
+	wantOwnersWake(t, owner)
+	wantProposed(t, owner)
 	reader := get(f.viewer)
-	if text := prototext.Format(reader); reader.GetReview() != nil || strings.Contains(text, readersThesis) || strings.Contains(text, "5000") || !reader.GetWake().GetWithheld() {
+	if text := prototext.Format(reader); reader.GetReview() != nil || strings.Contains(text, readersThesis) || strings.Contains(text, "5000") || strings.Contains(text, "proposed") || !reader.GetWake().GetWithheld() {
 		t.Errorf("a viewer without the thesis grant is told %s", text)
 	}
 	f.exec(t, thesesToAlice)
-	if got := get(f.viewer); got.GetReview().GetRecords() == nil {
+	if got := get(f.viewer); got.GetReview().GetRecords() == nil || got.GetReview().GetThesisProposal().GetDraft() == nil {
 		t.Errorf("a viewer with the thesis grant is told %s", prototext.Format(got))
+	}
+	f.acceptsTheProposal(t, string(wake.Name))
+	for _, session := range []string{f.owner, f.viewer} {
+		if got := get(session).GetReview().GetThesisProposal().GetAcceptedVersion(); got != 2 {
+			t.Errorf("a reader of the review is told it was accepted as version %d, want 2", got)
+		}
+	}
+}
+
+// wantProposed fails the test unless the owner got the proposal, not yet accepted, under the
+// first version.
+func wantProposed(t *testing.T, owner *viewsv1.GetFiefWakeResponse) {
+	t.Helper()
+	p := owner.GetReview().GetThesisProposal()
+	if p.GetDraft().GetStatement() != "A proposedtext." || p.GetWhy() != "A proposedwhy." || p.GetAcceptedVersion() != 0 || owner.GetReview().GetThesisVersion() != 1 {
+		t.Errorf("the owner is told of the proposal %v", p)
 	}
 }
 
@@ -87,5 +107,25 @@ func wantOwnersWake(t *testing.T, owner *viewsv1.GetFiefWakeResponse) {
 	}
 	if text := prototext.Format(owner); !strings.Contains(text, readersThesis) || strings.Contains(text, "AGENTSWORD") || len(owner.GetOrders()) != 1 {
 		t.Errorf("the owner is told %s", text)
+	}
+}
+
+// acceptsTheProposal has the owner accept what the wake's review proposes, through the core.
+func (f *readersFixture) acceptsTheProposal(t *testing.T, wake string) {
+	t.Helper()
+	got, err := f.theses.AcceptProposedThesis(t.Context(), connect.NewRequest(&thesisv1.AcceptProposedThesisRequest{
+		Origin: localUI, SessionToken: f.owner, FiefId: string(sharedFief), WakeId: wake,
+	}))
+	noErr(t, "accepting the proposed thesis", err)
+	versions := got.Msg.GetThesis().GetVersions()
+	if len(versions) != 2 || versions[1].GetDraft().GetStatement() != "A proposedtext." {
+		t.Errorf("the accepted thesis is %v", got.Msg.GetThesis())
+	}
+	// The fief's page has the new version beside the approved one, from which the pages of
+	// what was written under the first tell that the text changed since.
+	fief, err := f.client(uiCaller).GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{Origin: localUI, SessionToken: f.owner, FiefId: string(sharedFief)}))
+	noErr(t, "reading the fief", err)
+	if th := fief.Msg.GetFief().GetThesis(); th.GetApprovedVersion() != 1 || th.GetLatestVersion() != 2 {
+		t.Errorf("the fief's thesis is %v", th)
 	}
 }

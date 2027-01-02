@@ -16,6 +16,7 @@ import (
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
+	thesisv1connect "github.com/arkadiuss/openfief/sdk/go/gen/openfief/thesis/v1/thesisv1connect"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1/viewsv1connect"
 )
@@ -55,6 +56,7 @@ type readersFixture struct {
 	*ledgerFixture
 
 	client        func(caller string) viewsv1connect.FiefServiceClient
+	theses        thesisv1connect.ThesisServiceClient
 	auth          authAPI
 	owner, viewer string
 }
@@ -108,7 +110,8 @@ func newReadersFixture(t *testing.T) *readersFixture {
 	key := passkeyEnroll(t, auth, code)
 	owner := passkeyLogin(t, auth, key)
 	_, reg := viewerEnroll(t, auth, inviteAlice(t, auth, key, owner))
-	return &readersFixture{ledgerFixture: f, auth: auth, owner: owner, viewer: reg.GetSessionToken(), client: func(caller string) viewsv1connect.FiefServiceClient {
+	theses := thesisv1connect.NewThesisServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(callerToken(uiCaller)))
+	return &readersFixture{ledgerFixture: f, auth: auth, owner: owner, viewer: reg.GetSessionToken(), theses: theses, client: func(caller string) viewsv1connect.FiefServiceClient {
 		return viewsv1connect.NewFiefServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(callerToken(caller)))
 	}}
 }

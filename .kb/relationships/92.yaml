@@ -2029,3 +2029,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7eb1dc39e8ea
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-reset
+    to: REQ-views-thesis-proposal-read
+    created_at: 2027-01-02T13:24:52.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac7da8d9bc59
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T13:24:52.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7436df4d520a

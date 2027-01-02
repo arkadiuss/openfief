@@ -109,6 +109,22 @@ type FiefReview struct {
 	LooksAgain string
 	// Records are the core's own figures of the fief as it was written (D-320), nil when none were kept.
 	Records *FiefReviewRecords
+	// Proposal is the text the agent proposes for its thesis, nil when it proposes none (D-301). The
+	// thesis version it was written under is ThesisVersion.
+	Proposal *FiefThesisProposal
+}
+
+// FiefThesisProposal is a text an agent proposes for its thesis, and why. Every text is the agent's and
+// untrusted.
+type FiefThesisProposal struct {
+	Statement    string
+	Instruments  []string
+	Horizon      string
+	Invalidation []string
+	Sources      []string
+	Why          string
+	// AcceptedAs is the version of the thesis the owner accepted it as, 0 while they haven't.
+	AcceptedAs int
 }
 
 // FiefReviewRecords are the figures of a fief that are stored with its agent's review. Each that isn't

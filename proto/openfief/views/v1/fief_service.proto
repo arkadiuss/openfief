@@ -40,6 +40,7 @@ package openfief.views.v1;
 
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
+import "openfief/thesis/v1/thesis.proto";
 import "openfief/views/v1/read_service.proto";
 
 // FiefService reads the fiefs.
@@ -1041,6 +1042,20 @@ message FiefReview {
   // The core's own figures of the fief as the review was written (D-320). Unset
   // when none were kept of it, as of a review from before they were.
   FiefReviewRecords records = 9;
+  // The text the agent proposes for its thesis, unset when it proposes none
+  // (D-301). It was written under thesis_version.
+  FiefThesisProposal thesis_proposal = 10;
+}
+
+// FiefThesisProposal is a text an agent proposes for its thesis. The owner
+// accepts it with ThesisService.AcceptProposedThesis, naming the fief and the
+// wake.
+message FiefThesisProposal {
+  openfief.thesis.v1.ThesisDraft draft = 1;
+  // Why the agent proposes it.
+  string why = 2;
+  // The version of the thesis the owner accepted it as; 0 while they haven't.
+  int32 accepted_version = 3;
 }
 
 // FiefRecordedValue is a fief's value by the latest prices there were.

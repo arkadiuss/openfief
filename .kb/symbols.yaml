@@ -436835,3 +436835,275 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-thesis-store
+  - id: SYM-m1-cmd-core-fiefwakeread-test-readersfixture-acceptstheproposal
+    title: readersFixture.acceptsTheProposal
+    status: active
+    sourceFile: cmd/core/fiefwakeread_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wake-read
+  - id: SYM-m1-cmd-core-fiefwakereads-acceptedtheses
+    title: acceptedTheses
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-cmd-core-fiefwakereads-acceptedtheses-acceptedversion
+    title: acceptedTheses.AcceptedVersion
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-views-app-fiefview-wakes-acceptances
+    title: Acceptances
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-views-app-fiefview-wakes-test-woken-acceptedversion
+    title: woken.AcceptedVersion
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-m1-views-app-fiefview-wakes-test-testaproposalgoeswithitsreview
+    title: TestAProposalGoesWithItsReview
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-m1-views-fiefwake-fiefthesisproposal
+    title: FiefThesisProposal
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreview-getthesisproposal
+    title: FiefReview.GetThesisProposal
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal
+    title: FiefThesisProposal
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-reset
+    title: FiefThesisProposal.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-string
+    title: FiefThesisProposal.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-protomessage
+    title: FiefThesisProposal.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-protoreflect
+    title: FiefThesisProposal.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-descriptor
+    title: FiefThesisProposal.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-getdraft
+    title: FiefThesisProposal.GetDraft
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-getwhy
+    title: FiefThesisProposal.GetWhy
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesisproposal-getacceptedversion
+    title: FiefThesisProposal.GetAcceptedVersion
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-thesis-proposal-read
+  - id: SYM-m1-cmd-core-fiefwakeread-test-wantproposed
+    title: wantProposed
+    status: active
+    sourceFile: cmd/core/fiefwakeread_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wake-read
+  - id: SYM-m1-views-app-fiefview-wakes-views-completed
+    title: Views.completed
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T13:45:15.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-thesis-proposal-read

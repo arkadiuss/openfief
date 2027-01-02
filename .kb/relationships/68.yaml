@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9229af379db
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-wakes-test-testaproposalgoeswithitsreview
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T13:24:01.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3485483d6a0

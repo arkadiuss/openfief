@@ -2197,3 +2197,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5824c73479da
+  - type: verified_by
+    from: SCEN-views-thesis-proposal-read
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T13:22:44.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70a544eb2869
+  - type: verified_by
+    from: SCEN-views-thesis-proposal-read
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T13:22:45.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7ddce7244d0
