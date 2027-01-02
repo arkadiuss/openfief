@@ -16,6 +16,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/app/simbroker"
+	executionjobs "github.com/arkadiuss/openfief/internal/execution/jobs"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -315,7 +316,7 @@ func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
 		worth:      worth,
 		history:    d.history,
 		wakes:      wakes,
-		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
+		limits:     &drawdownWatch{executionjobs.NewDrawdownWatch(store, executionapp.NewDrawdowns(l, worth), d.now, d.log)},
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
 		handOver:   &fiefHandOver{revoked: store, ledger: l, log: newQuietFailures(d.log, d.now)},

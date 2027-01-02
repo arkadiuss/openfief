@@ -1952,20 +1952,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d233cbc11288
-  - type: implements
-    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unjudged
-    to: REQ-attention-limits-unwatched
-    created_at: 2026-12-26T03:13:59.382Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2a0d12d2ecdb
-  - type: covered_by
-    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unjudged
-    to: TEST-core-drawdown-watch
-    created_at: 2026-12-26T03:13:59.518Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-02f8cf95d7b8
   - type: executable_for
     from: SYM-honest-views-ui-fiefwaiting-test-testnoanswerbutanemptyoneisnothing
     to: TEST-ui-fief-waiting
@@ -2267,3 +2253,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49d821e0fa42
+  - type: implements
+    from: SYM-m1-execution-app-watch-unjudged
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T07:34:25.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-159850abd01b
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-unjudged
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:34:25.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c170e282777
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-unjudged
+    to: TEST-execution-watched-limits
+    created_at: 2027-01-02T07:34:25.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79b7a37f40af

@@ -1980,3 +1980,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1674294c04de
+  - type: implements
+    from: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-round
+    to: REQ-core-limits-watched
+    created_at: 2027-01-02T07:36:30.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44f431ec240d
+  - type: covered_by
+    from: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-round
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:36:30.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f11247da3db

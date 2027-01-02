@@ -2064,3 +2064,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54dba3b6858e
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-drawdownwatch
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T07:38:12.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81af92e6155f
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-drawdownwatch
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:38:12.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24845349293a

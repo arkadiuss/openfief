@@ -2274,3 +2274,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33612ffb00c4
+  - type: implements
+    from: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-unjudged
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T07:37:49.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-010bec39de3a
+  - type: covered_by
+    from: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-unjudged
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:37:49.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff6cce3adb67

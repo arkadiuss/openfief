@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"slices"
 	"strings"
 	"testing"
@@ -17,17 +18,32 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	executionjobs "github.com/arkadiuss/openfief/internal/execution/jobs"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
+// uncheckedAfter is how long a look at a fief may fail before the owner is told of it.
+const uncheckedAfter = executionapp.UncheckedAfter
+
+// watchOf returns the watch of the drawdown limits, as the attention checks read it.
+func watchOf(of executionjobs.WatchedFiefs, limits executionjobs.LimitCheck, now func() time.Time, log *slog.Logger) *drawdownWatch {
+	return &drawdownWatch{executionjobs.NewDrawdownWatch(of, limits, now, log)}
+}
+
+func (w *drawdownWatch) round(ctx context.Context) { w.Round(ctx) }
+
+func (w *drawdownWatch) unwatched() ([]attentionapp.UnwatchedFief, error) { return w.UnwatchedFiefs() }
+
+func (w *drawdownWatch) unjudged() ([]attentionapp.UnjudgedDays, error) { return w.UnjudgedDays() }
+
 // watchedBy returns a watch over the fixture's fiefs and the owner's items that come of it.
 func (f *valuedFixture) watchedBy(t *testing.T) (*drawdownWatch, notices) {
 	t.Helper()
 	now := func() time.Time { return f.at }
-	watch := &drawdownWatch{fiefs: f.store, limits: f.checks, now: now, log: quiet()}
+	watch := watchOf(f.store, f.checks, now, quiet())
 	noErr(t, "migrating", attentionpg.Migrate(t.Context(), f.pool))
 	db := joined(f.pool)
 	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{fiefs: f.store, orders: executionpg.New(db), wakes: noTroubles{}, limits: watch, now: now}),
@@ -202,7 +218,7 @@ func TestAFiefThatCannotBeCheckedIsToldOf(t *testing.T) {
 		down: map[fiefs.ID]bool{"never": true},
 	}
 	at := time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
-	w := &drawdownWatch{fiefs: s, limits: s, now: func() time.Time { return at }, log: quiet()}
+	w := watchOf(s, s, func() time.Time { return at }, quiet())
 	w.round(t.Context())
 	if _, err := w.unwatched(); !errors.Is(err, errNotWatched) {
 		t.Errorf("with a fief that was never checked: %v, want errNotWatched", err)

@@ -359,7 +359,7 @@ func TestAnUncheckedLimitStaysWithTradingOff(t *testing.T) {
 	off := noticesOf(t, f, nil, noTroubles{}, now, attentiondomain.KindFiefUnwatched)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	limits := &scriptedLimits{found: map[fiefs.ID]executionapp.Drawdown{"fief-1": {}}, down: map[fiefs.ID]bool{"fief-1": true}}
-	w := &drawdownWatch{fiefs: limits, limits: limits, now: now, log: quiet()}
+	w := watchOf(limits, limits, now, quiet())
 	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{limits: w}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindFiefUnwatched })
 	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, checks...)}
 	w.round(t.Context())

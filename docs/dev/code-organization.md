@@ -86,11 +86,11 @@ It holds more than that today. Ports are declared by their consumer, so code tha
 
 | What grew in `cmd/core` | Such as | Where it belongs |
 |---|---|---|
-| A decision: a rule, a derivation, or what follows from an event | Which cash backs a lease (`fiefcash.go`), which close values a fief (`fiefvalue.go`), what an agent is told of (`wakeevents.go`) | The `app` package of the context that owns the decision, or its domain package when it is pure |
-| A loop with state | `drawdownwatch.go`, `intentdriver.go`, `tradingloop.go` | That context's `jobs` adapter, as `orchestration/jobs` and `portfolio/jobs` are |
+| A decision: a rule, a derivation, or what follows from an event | Whose each fief is (`fiefaccess.go`), what an agent's intent comes to (`agenttools.go`) | The `app` package of the context that owns the decision, or its domain package when it is pure |
+| A loop with state | `fiefactivation.go`, `fiefhandover.go` | That context's `jobs` adapter, as `orchestration/jobs` and `portfolio/jobs` are |
 | A translator: it reads one context to answer another's port | `fiefturnover.go`, `fiefprices.go` | It stays, named in a list (below) |
 | What a page is composed of | `fiefpages.go`, `fiefwaiting.go`, `fiefchoices.go` | `views/app/fiefview` |
-| The demo's market and simulator | Built inside `newTrading` | Handed to `newTrading` from outside, as a real broker will be |
+| The demo's market and simulator | Built in `newDemoMarket` | Handed to `newTrading` from outside, as a real broker will be |
 
 **Ports ask for facts.** A port asks another context for what that context owns: an account's transactions, a sleeve's role. What the consumer makes of it is the consumer's use case. A port that asks for the consumer's own answer, as `SleeveCash` asks for the cash a lease may be backed by, leaves the derivation with no owner.
 

@@ -1490,3 +1490,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0485fa502edc
+  - type: implements
+    from: SYM-m1-execution-app-watch-unjudgeddays
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T07:33:19.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c943e50eea4b
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-unjudgeddays
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:33:19.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb08b7b81f55
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-unjudgeddays
+    to: TEST-execution-watched-limits
+    created_at: 2027-01-02T07:33:19.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-029dea3a7399

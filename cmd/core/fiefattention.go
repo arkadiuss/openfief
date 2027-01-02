@@ -10,6 +10,7 @@ import (
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionjobs "github.com/arkadiuss/openfief/internal/execution/jobs"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -34,6 +35,51 @@ type wakeTroubles interface {
 
 // errNotCompared reports an account this core hasn't tried to compare with its broker yet.
 var errNotCompared = fmt.Errorf("%w: the accounts weren't compared with their brokers yet", attentionapp.ErrUndecided)
+
+// drawdownWatch answers the checks of the drawdown limits from execution's watch of them.
+type drawdownWatch struct{ *executionjobs.DrawdownWatch }
+
+// errNotWatched reports a watch that hasn't been round yet, or isn't there, so that nothing is taken for well.
+var errNotWatched = fmt.Errorf("%w: the fiefs' drawdown limits weren't looked at yet", attentionapp.ErrUndecided)
+
+// UnwatchedFiefs returns the fiefs that the watch saw unwatched.
+func (w *drawdownWatch) UnwatchedFiefs() ([]attentionapp.UnwatchedFief, error) {
+	found, err := w.Unwatched()
+	if err != nil {
+		return nil, notWatched(err)
+	}
+	out := make([]attentionapp.UnwatchedFief, 0, len(found))
+	for _, u := range found {
+		out = append(out, attentionapp.UnwatchedFief{Account: u.Account, Fief: string(u.Fief), Why: string(u.Why), Symbol: u.Symbol})
+	}
+	return out, nil
+}
+
+// UnjudgedDays returns the days that the watch saw unjudged.
+func (w *drawdownWatch) UnjudgedDays() ([]attentionapp.UnjudgedDays, error) {
+	found, err := w.Unjudged()
+	if err != nil {
+		return nil, notWatched(err)
+	}
+	out := make([]attentionapp.UnjudgedDays, 0, len(found))
+	for _, u := range found {
+		out = append(out, attentionapp.UnjudgedDays{Account: u.Account, Fief: string(u.Fief), From: u.From, Why: string(u.Why), Symbol: u.Symbol})
+	}
+	return out, nil
+}
+
+// notWatched returns what a watch can't say as the attention checks have it.
+func notWatched(err error) error {
+	not, ok := errors.AsType[*executionapp.NotWatchedError](err)
+	switch {
+	case !ok:
+		return err
+	case not.Fief == "":
+		return errNotWatched
+	default:
+		return fmt.Errorf("%w: %s", errNotWatched, not.Fief)
+	}
+}
 
 // fiefAttention has the attention checks of agent trading read the fiefs' and the
 // orders' records (attentionapp.Trading), so that none of the three contexts knows
@@ -302,7 +348,7 @@ func (f *fiefAttention) UnwatchedFiefs(ctx context.Context) ([]attentionapp.Unwa
 	if f.limits == nil {
 		return nil, f.unless(ctx, errNotWatched, fiefs.StateActive)
 	}
-	return f.limits.unwatched()
+	return f.limits.UnwatchedFiefs()
 }
 
 // UnjudgedDays returns the days on which the fiefs had no value. It fails with errNotWatched
@@ -312,7 +358,7 @@ func (f *fiefAttention) UnjudgedDays(ctx context.Context) ([]attentionapp.Unjudg
 	if f.limits == nil {
 		return nil, f.unless(ctx, errNotWatched, fiefs.StateActive, fiefs.StateSuspended)
 	}
-	return f.limits.unjudged()
+	return f.limits.UnjudgedDays()
 }
 
 // StuckIntents returns the fiefs whose agents' intents nothing can route or end. It fails with

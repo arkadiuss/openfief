@@ -1770,3 +1770,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a5b19a306dc
+  - type: implements
+    from: SYM-m1-execution-app-watch-notwatchederror-error
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T07:32:44.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e998d059ce8f
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-notwatchederror-error
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:32:45.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfaa04869b21
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-notwatchederror-error
+    to: TEST-execution-watched-limits
+    created_at: 2027-01-02T07:32:45.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42f94854c997

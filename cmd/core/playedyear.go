@@ -237,7 +237,7 @@ func (y *playedYear) round(ctx context.Context) error {
 		if err := y.gateway.Run(ctx); err != nil {
 			return fmt.Errorf("the order gateway: %w", err)
 		}
-		y.limits.round(ctx)
+		y.limits.Round(ctx)
 		y.activation.round(ctx)
 		// Before the wakes: an agent sends nothing for an instrument while an order that lapsed still
 		// counts.

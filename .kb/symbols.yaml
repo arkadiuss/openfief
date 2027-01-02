@@ -355865,178 +355865,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-loops
-  - id: SYM-m1-cmd-core-drawdownwatch-watched
-    title: watched
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-each
-    title: drawdownWatch.each
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unchecked
-    title: drawdownWatch.unchecked
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unwatched
-    title: drawdownWatch.unwatched
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unjudged
-    title: drawdownWatch.unjudged
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-attention-limits-unwatched
-  - id: SYM-m1-cmd-core-drawdownwatch-watchedfiefs
-    title: watchedFiefs
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
-  - id: SYM-m1-cmd-core-drawdownwatch-limitcheck
-    title: limitCheck
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch
-    title: drawdownWatch
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-run
-    title: drawdownWatch.run
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-round
-    title: drawdownWatch.round
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-look
-    title: drawdownWatch.look
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
-  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-warn
-    title: drawdownWatch.warn
-    status: active
-    sourceFile: cmd/core/drawdownwatch.go
-    origin:
-      kind: agent
-      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
-      recorded_at: 2026-12-26T03:12:42.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-drawdown-watch
-      - type: implements
-        target: REQ-core-limits-watched
   - id: SYM-m1-attention-app-trading-unwatchedfief
     title: UnwatchedFief
     status: active
@@ -425505,3 +425333,459 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-valuation-disputed-days
+  - id: SYM-m1-execution-app-watch-watched
+    title: Watched
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:57:51.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-app-watch-watched-checked
+    title: Watched.Checked
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-app-watch-watched-failed
+    title: Watched.Failed
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-app-watch-watched-unchecked
+    title: Watched.unchecked
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-watch-notwatchederror
+    title: NotWatchedError
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-watch-notwatchederror-error
+    title: NotWatchedError.Error
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-watch-unwatchedfief
+    title: UnwatchedFief
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-watch-unjudgeddays
+    title: UnjudgedDays
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-watch-unwatched
+    title: Unwatched
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-app-watch-unjudged
+    title: Unjudged
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-jobs-drawdownwatch-watchedfiefs
+    title: WatchedFiefs
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-limitcheck
+    title: LimitCheck
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch
+    title: DrawdownWatch
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-newdrawdownwatch
+    title: NewDrawdownWatch
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-run
+    title: DrawdownWatch.Run
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-round
+    title: DrawdownWatch.Round
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-look
+    title: DrawdownWatch.look
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-warn
+    title: DrawdownWatch.warn
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-unwatched
+    title: DrawdownWatch.Unwatched
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-unjudged
+    title: DrawdownWatch.Unjudged
+    status: active
+    sourceFile: internal/execution/jobs/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-drawdownwatch
+    title: drawdownWatch
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-drawdownwatch-unwatchedfiefs
+    title: drawdownWatch.UnwatchedFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-drawdownwatch-unjudgeddays
+    title: drawdownWatch.UnjudgedDays
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-notwatched
+    title: notWatched
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-test-watchof
+    title: watchOf
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-drawdownwatch-round
+    title: drawdownWatch.round
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-drawdownwatch-unwatched
+    title: drawdownWatch.unwatched
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-drawdownwatch-unjudged
+    title: drawdownWatch.unjudged
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-execution-app-watch-test-testwhatawatchsaysofthelimits
+    title: TestWhatAWatchSaysOfTheLimits
+    status: active
+    sourceFile: internal/execution/app/watch_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-watched-limits
+  - id: SYM-m1-execution-app-watch-test-testdaysinarowareonegap
+    title: TestDaysInARowAreOneGap
+    status: active
+    sourceFile: internal/execution/app/watch_test.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:30:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-execution-watched-limits
+  - id: SYM-m1-execution-app-watch-unseen
+    title: unseen
+    status: active
+    sourceFile: internal/execution/app/watch.go
+    origin:
+      kind: agent
+      ref: docs/dev/code-organization.md, "The composition root", with D-246 and D-272
+      recorded_at: 2027-01-02T07:57:51.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: covered_by
+        target: TEST-execution-watched-limits
+      - type: implements
+        target: REQ-attention-limits-unwatched

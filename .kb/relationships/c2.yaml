@@ -1973,3 +1973,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b848fc668e0
+  - type: executable_for
+    from: SYM-m1-cmd-core-drawdownwatch-test-drawdownwatch-round
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:39:54.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9829c7bab6c

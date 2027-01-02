@@ -35,7 +35,7 @@ func (t *trading) run(ctx context.Context, log *slog.Logger) {
 // runLoops runs the loops until ctx ends.
 func (t *trading) runLoops(ctx context.Context, quiet *quietFailures) {
 	var loops sync.WaitGroup
-	loops.Go(func() { t.limits.run(ctx) })
+	loops.Go(func() { t.limits.Run(ctx) })
 	loops.Go(func() {
 		t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })
 	})

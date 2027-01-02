@@ -1973,3 +1973,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fd5c5a8ed8c
+  - type: implements
+    from: SYM-m1-execution-app-watch-unwatched
+    to: REQ-attention-limits-unwatched
+    created_at: 2027-01-02T07:34:05.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac0ace647671
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-unwatched
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:34:05.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2fccae0ba34
+  - type: covered_by
+    from: SYM-m1-execution-app-watch-unwatched
+    to: TEST-execution-watched-limits
+    created_at: 2027-01-02T07:34:05.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa40e4225da

@@ -12,6 +12,7 @@ import (
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionjobs "github.com/arkadiuss/openfief/internal/execution/jobs"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
@@ -46,7 +47,7 @@ type intentDriver struct {
 	rounds  waitingRounds
 	asking  askingRounds
 	waiting waitingIntents
-	fiefs   watchedFiefs
+	fiefs   executionjobs.WatchedFiefs
 	now     func() time.Time
 	log     *quietFailures
 
@@ -113,7 +114,7 @@ func (d *intentDriver) keep(stuck []attentionapp.StuckIntents) {
 	d.seen = next
 }
 
-// stuckLong returns the fiefs that are stuck for longer than uncheckedAfter: rules that can't
+// stuckLong returns the fiefs that are stuck for longer than executionapp.UncheckedAfter: rules that can't
 // be read for a moment are nothing to tell the owner of. It fails before the first round and
 // while one is stuck for less, since what an earlier core found of it still stands.
 func (d *intentDriver) stuckLong() ([]attentionapp.StuckIntents, error) {
@@ -124,7 +125,7 @@ func (d *intentDriver) stuckLong() ([]attentionapp.StuckIntents, error) {
 	}
 	out := make([]attentionapp.StuckIntents, 0, len(d.seen))
 	for _, s := range d.seen {
-		if d.now().Sub(s.since) < uncheckedAfter {
+		if d.now().Sub(s.since) < executionapp.UncheckedAfter {
 			return nil, fmt.Errorf("%w: %s", errNotDriven, s.Fief)
 		}
 		out = append(out, s.StuckIntents)

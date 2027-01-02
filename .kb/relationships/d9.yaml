@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6375868cbde4
+  - type: implements
+    from: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-run
+    to: REQ-core-limits-watched
+    created_at: 2027-01-02T07:36:03.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b04342a60fc
+  - type: covered_by
+    from: SYM-m1-execution-jobs-drawdownwatch-drawdownwatch-run
+    to: TEST-core-drawdown-watch
+    created_at: 2027-01-02T07:36:03.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da33c963bb41
