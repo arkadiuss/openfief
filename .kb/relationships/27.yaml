@@ -1756,3 +1756,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-547633000cdd
+  - type: implements
+    from: SYM-m1-plugins-app-handover-field
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:25:03.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62f39efb05f4
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-field
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:25:04.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0daf6183db4c
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-field
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:25:04.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9f8937627bb

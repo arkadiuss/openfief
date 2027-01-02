@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be3164773ddd
+  - type: executable_for
+    from: SYM-m1-plugins-cli-cli-test-fakecluster-release
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:37:10.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad9ef860ff34

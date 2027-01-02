@@ -28,6 +28,7 @@ const Usage = `usage:
                           [--extra-ca | --no-extra-ca] [--trusted-signers FILE] [--yes] [--export]
   openfief plugin ca-bundle set <instance> <pem-file> [--export]
   openfief plugin ca-bundle unset <instance> [--yes]
+  openfief plugin handover <instance> [--yes]
   openfief plugin uninstall <instance> [--yes]
   openfief plugin list
   openfief enroll [--port 8080] [--ttl 15m]
@@ -53,6 +54,7 @@ var (
 type Cluster interface {
 	app.InstanceStore
 	app.CABundleStore
+	app.HandoverStore
 	OwnerSigners(ctx context.Context) ([]plugins.Signer, error)
 	// ClusterService reads an in-cluster service the owner picked (D-74).
 	ClusterService(ctx context.Context, cs plugins.ClusterService) (app.ClusterServiceInfo, error)
@@ -120,6 +122,8 @@ func Run(ctx context.Context, args []string, env *Env) error {
 		return install(ctx, env, &o, pos[0])
 	case cmdUpgrade:
 		return upgrade(ctx, env, &o, pos[0], pos[1])
+	case cmdHandover:
+		return handover(ctx, env, &o, pos[0])
 	case cmdUninstall:
 		return uninstall(ctx, env, &o, pos[0])
 	}
@@ -130,6 +134,7 @@ func Run(ctx context.Context, args []string, env *Env) error {
 const (
 	cmdInstall   = "install"
 	cmdUpgrade   = "upgrade"
+	cmdHandover  = "handover"
 	cmdUninstall = "uninstall"
 	cmdList      = "list"
 	cmdCABundle  = "ca-bundle"
@@ -143,7 +148,7 @@ func argsFit(cmd string, pos []string) bool {
 	if cmd == cmdCABundle {
 		return caBundleArgs(pos)
 	}
-	n, ok := map[string]int{cmdInstall: 1, cmdUpgrade: upgradeArgs, cmdUninstall: 1, cmdList: 0}[cmd]
+	n, ok := map[string]int{cmdInstall: 1, cmdUpgrade: upgradeArgs, cmdUninstall: 1, cmdHandover: 1, cmdList: 0}[cmd]
 	return ok && len(pos) == n
 }
 
@@ -175,8 +180,8 @@ func parseFlags(cmd string, args []string) (options, []string, error) {
 		fs.StringVar(&o.trustedSigners, "trusted-signers", "", "the owner's signers file; default: the cluster's openfief-trusted-signers ConfigMap")
 		fs.BoolVar(&o.yes, "yes", false, "upgrade without asking")
 		fs.BoolVar(&o.export, "export", false, "write the new Plugin and PluginGrant as YAML for GitOps and change nothing")
-	case cmdUninstall:
-		fs.BoolVar(&o.yes, "yes", false, "uninstall without asking")
+	case cmdUninstall, cmdHandover:
+		fs.BoolVar(&o.yes, "yes", false, "do it without asking")
 	case cmdCABundle:
 		fs.BoolVar(&o.yes, "yes", false, "unset without asking")
 		exportFlags(fs, &o, "write the Secret and the Plugin's checksum stamp as YAML for GitOps instead of applying them")

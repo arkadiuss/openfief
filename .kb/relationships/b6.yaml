@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b34df85b0f65
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-fieldsof
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:28:30.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c618c58120cd
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-fieldsof
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:28:30.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee9e4fd41784

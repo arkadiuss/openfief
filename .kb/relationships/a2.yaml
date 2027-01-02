@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-481f744dcd3c
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-checkdropped
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:35:38.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b96aa2048d1

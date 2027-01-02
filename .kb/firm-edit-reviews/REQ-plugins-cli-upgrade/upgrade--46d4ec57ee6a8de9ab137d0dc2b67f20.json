@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/cli/upgrade.go",
   "symbol": "upgrade",
   "verdict": "keeps",
-  "note": "Applies only after the confirmation, as before; with --export it writes YAML after the same verification and applies nothing.",
+  "note": "Still verifies, shows the permissions diff and applies only once confirmed; an instance Git applies is asked about once more.",
   "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
-  "codeHash": "sha256:c57e008ff34e47bf1a4ab3d27b81d426fabaf7f7cecf90d04cfa9392a6f2c67d",
+  "codeHash": "sha256:4073ca8ef8f7328661d3b887be413660484267303c6696c5cedc652847237393",
   "startLine": 15,
   "endLine": 49,
-  "recordedAt": "2027-01-02T03:15:30.585Z"
+  "recordedAt": "2027-01-02T03:45:16.781Z"
 }

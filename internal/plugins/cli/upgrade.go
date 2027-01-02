@@ -39,13 +39,22 @@ func upgrade(ctx context.Context, env *Env, o *options, instance, version string
 	if err := say(env.Out, RenderUpgrade(&up)+rule); err != nil {
 		return err
 	}
-	if err := confirm(env, o, "Upgrade "+instance); err != nil {
+	if err := confirmUpgrade(ctx, env, o, cluster, instance); err != nil {
 		return err
 	}
 	if err := app.Upgrade(ctx, cluster, &up); err != nil {
 		return fmt.Errorf("upgrade: %w", err)
 	}
 	return say(env.Out, "Upgraded "+instance+". The operator verifies the new image again and replaces the running version.\n")
+}
+
+// confirmUpgrade asks before an upgrade changes the cluster: apart for an
+// instance Git applies, then as every upgrade does.
+func confirmUpgrade(ctx context.Context, env *Env, o *options, cluster Cluster, instance string) error {
+	if err := checkInGit(ctx, env, o, cluster, instance); err != nil {
+		return err
+	}
+	return confirm(env, o, "Upgrade "+instance)
 }
 
 // exportUpgrade runs `openfief plugin upgrade --export` (D-308): the

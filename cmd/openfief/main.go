@@ -10,6 +10,7 @@
 //	                        [--trusted-signers FILE] [--yes] [--export]
 //	openfief plugin upgrade <instance> <catalog-version|image@sha256:...> [--config FILE]
 //	                        [--trusted-signers FILE] [--yes] [--export]
+//	openfief plugin handover <instance> [--yes]
 //	openfief plugin uninstall <instance> [--yes]
 //	openfief plugin list
 //	openfief check balances [--all] [--json]
@@ -23,7 +24,9 @@
 // upgrade verifies a new version the same way, shows how its requested
 // permissions and its settings differ and, once the owner confirms,
 // replaces the Plugin and its grant (D-90); with --export it writes them as
-// YAML and changes nothing (D-308). uninstall deletes an
+// YAML and changes nothing (D-308). handover gives up what only the CLI holds
+// of an instance that Git applies, once the owner confirms, so that what Git
+// drops goes (D-308). uninstall deletes an
 // instance's PluginGrant, Plugin and its Secrets (D-58, D-89).
 // enroll has the core issue D-60's one-time link for the first passkey by
 // running core enroll-link in its pod (D-80): with --origin, for that

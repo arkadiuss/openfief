@@ -135,10 +135,10 @@ func (s *Instances) Create(ctx context.Context, p *plugins.Plugin, g *plugins.Gr
 			return err
 		}
 	}
-	if err := s.Client.Create(ctx, plugin); err != nil {
+	if err := s.Client.Create(ctx, plugin, client.FieldOwner(cliManager)); err != nil {
 		return fmt.Errorf("create plugin %q: %w", p.Name, err)
 	}
-	if err := s.Client.Create(ctx, grant); err != nil {
+	if err := s.Client.Create(ctx, grant, client.FieldOwner(cliManager)); err != nil {
 		return fmt.Errorf("create plugin grant %q: %w", p.Name, err)
 	}
 	return nil

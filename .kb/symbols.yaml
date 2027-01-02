@@ -427363,7 +427363,7 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:36:18.000Z
+      recorded_at: 2027-01-02T02:38:56.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -427800,6 +427800,738 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-plugins-signed-schema
+  - id: SYM-m1-plugins-app-handover-field
+    title: Field
+    status: active
+    sourceFile: internal/plugins/app/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-app-handover-ownership
+    title: Ownership
+    status: active
+    sourceFile: internal/plugins/app/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-app-handover-ownership-ingit
+    title: Ownership.InGit
+    status: active
+    sourceFile: internal/plugins/app/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-upgrade-in-git
+  - id: SYM-m1-plugins-app-handover-checkhandover
+    title: CheckHandover
+    status: active
+    sourceFile: internal/plugins/app/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-app-handover-handoverstore
+    title: HandoverStore
+    status: active
+    sourceFile: internal/plugins/app/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-holder
+    title: holder
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-holderof
+    title: holderOf
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-specsets
+    title: specSets
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-readsets
+    title: readSets
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-holdsspec
+    title: holdsSpec
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-ownership
+    title: ownership
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-requiredlost
+    title: requiredLost
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-requiredat
+    title: requiredAt
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-namesof
+    title: namesOf
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-fieldsof
+    title: fieldsOf
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-fieldof
+    title: fieldOf
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-itemname
+    title: itemName
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-valueat
+    title: valueAt
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-emptyat
+    title: emptyAt
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-servicenames
+    title: serviceNames
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-managersof
+    title: managersOf
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-instances-object
+    title: Instances.object
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-instances-ownership
+    title: Instances.Ownership
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-kube-handover-instances-release
+    title: Instances.Release
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T02:38:56.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-handover
+    title: handover
+    status: active
+    sourceFile: internal/plugins/cli/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-renderhandover
+    title: RenderHandover
+    status: active
+    sourceFile: internal/plugins/cli/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-grantwords
+    title: grantWords
+    status: active
+    sourceFile: internal/plugins/cli/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-pluginwords
+    title: pluginWords
+    status: active
+    sourceFile: internal/plugins/cli/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-checkingit
+    title: checkInGit
+    status: active
+    sourceFile: internal/plugins/cli/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-upgrade-in-git
+  - id: SYM-m1-plugins-cli-upgrade-confirmupgrade
+    title: confirmUpgrade
+    status: active
+    sourceFile: internal/plugins/cli/upgrade.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-handover
+      - type: implements
+        target: REQ-plugins-cli-upgrade-in-git
+  - id: SYM-m1-plugins-cli-handover-test-gitowns
+    title: gitOwns
+    status: active
+    sourceFile: internal/plugins/cli/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-test-testrunhandover
+    title: TestRunHandover
+    status: active
+    sourceFile: internal/plugins/cli/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-handover-test-testrunupgradeingit
+    title: TestRunUpgradeInGit
+    status: active
+    sourceFile: internal/plugins/cli/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
+  - id: SYM-m1-plugins-operator-handover-test-handedplugin
+    title: handedPlugin
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-gitapplies
+    title: gitApplies
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-apply
+    title: apply
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-applyas
+    title: applyAs
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-clistore
+    title: cliStore
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-testcluster-resources
+    title: testCluster.resources
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-handover
+    title: handover
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-removed
+    title: removed
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-testhandover
+    title: TestHandover
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-testhandoverremoves
+    title: testHandoverRemoves
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-checkhanded
+    title: checkHanded
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-checkdropped
+    title: checkDropped
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-testhandoversame
+    title: testHandoverSame
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-testhandoverrefused
+    title: testHandoverRefused
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-testhandoverservice
+    title: testHandoverService
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-operator-handover-test-checkservicegone
+    title: checkServiceGone
+    status: active
+    sourceFile: internal/plugins/operator/handover_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-handover-cluster
+  - id: SYM-m1-plugins-cli-export-test-runanswering
+    title: runAnswering
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-export-test-runwith
+    title: runWith
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-cli-test-fakecluster-ownership
+    title: fakeCluster.Ownership
+    status: active
+    sourceFile: internal/plugins/cli/cli_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
+  - id: SYM-m1-plugins-cli-cli-test-fakecluster-release
+    title: fakeCluster.Release
+    status: active
+    sourceFile: internal/plugins/cli/cli_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:24:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-handover
   - id: SYM-m1-plugins-settings-secrecy-redact-found
     title: Secrecy.redact
     status: active
@@ -427807,10 +428539,24 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:36:18.000Z
+      recorded_at: 2027-01-02T02:38:56.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-plugins-settings
       - type: implements
         target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-kube-handover-instances-release-one
+    title: Instances.release
+    status: active
+    sourceFile: internal/plugins/kube/handover.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T02:38:56.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-handover-cluster
+      - type: implements
+        target: REQ-plugins-cli-handover

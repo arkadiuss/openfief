@@ -1952,3 +1952,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b94c88e5ace5
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-readsets
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:26:59.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c856e3079a3e
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-readsets
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:26:59.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ea347dfa6be
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-instances-release-one
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T02:39:41.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54960df6947c
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-instances-release-one
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T02:39:41.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17bbd7e7bee3

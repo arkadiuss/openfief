@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-901deac086e1
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-runanswering
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:36:37.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b9120196a7

@@ -214,21 +214,30 @@ Don't edit only the image's digest: a version whose manifest differs is refused 
 openfief plugin upgrade ollama 2026.11.1 --export >ollama.yaml.new && mv ollama.yaml.new ollama.yaml
 ```
 
-Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` without `--export` changes the cluster directly. Don't use it on a plugin that Git manages, nor `plugin install` or `ca-bundle set` without `--export`: what the CLI wrote into a grant can stay there after Git drops it, as the next section explains.
+Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` without `--export` changes the cluster directly. Don't use it on a plugin that Git manages, nor `ca-bundle set` without `--export`: what the CLI writes can stay there after Git drops it, as the next section explains. An upgrade of such a plugin warns and asks a second time.
 
 ## Move plugins you installed with the CLI
 
 Render the plugin with the same name, version, config and flags, and commit it. Your controller then takes it over without a restart, as long as the two are the same.
 
-**What you remove later doesn't go away by itself.** With server-side apply Kubernetes remembers who wrote each entry, and an entry the CLI wrote stays even when your file no longer has it. In the `PluginGrant` that is a permission you meant to take away. In the `Plugin` it is an entry the new version's manifest no longer has, so the operator refuses the upgrade as `ManifestMismatch`. So after every upgrade of such a plugin, and whenever you take a permission away, compare both with your file and delete what is left over:
+Then hand it over, once per plugin, from the first release after `2026.11.0-alpha.4` on:
 
 ```bash
-kubectl -n openfief get plugin.openfief.io/ui plugingrant.openfief.io/ui -o yaml
-kubectl -n openfief edit plugingrant.openfief.io/ui
-kubectl -n openfief edit plugin.openfief.io/ui
+openfief plugin handover ollama
 ```
 
-A plugin that Git created from the start doesn't have this problem.
+Do this because with server-side apply Kubernetes remembers who wrote each entry, and an entry the CLI wrote stays even when your file no longer has it: a permission you meant to take away, or an old manifest entry that makes the operator refuse an upgrade as `ManifestMismatch`. `handover` gives up what the CLI wrote. It first lists what only the CLI holds, which is what goes: permissions, then entries of the `Plugin`, config settings by name only. It asks before doing it (`--yes` answers). From then on, what you delete in Git goes with the controller's next apply.
+
+- It refuses until Git has applied **both** the `Plugin` and the `PluginGrant` with server-side apply. Flux does; for Argo CD set the sync option `ServerSideApply=true`. Anything the openfief CLI, the operator or `kubectl` wrote doesn't count as Git.
+- It refuses when only the CLI holds a field the resources need, such as `spec.image`: add it to your file first.
+- It only removes. It never adds a permission, and it writes no value. The grant goes first, so a handover that stops half-way leaves less permitted, not more: run it again.
+- What `kubectl edit` or another tool wrote stays, and `handover` lists it under "Stays".
+- A removed in-cluster service also loses the Role and RoleBinding the CLI made for it.
+- A plugin whose Git files already hold everything keeps running: nothing restarts.
+
+A plugin that Git created from the start needs no handover.
+
+Afterwards, `openfief plugin upgrade` without `--export` warns that Git applies the plugin and asks a second time, which `--yes` doesn't answer. `plugin install` never writes over an installed plugin.
 
 ## Remove a plugin
 

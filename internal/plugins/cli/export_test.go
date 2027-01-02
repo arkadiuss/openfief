@@ -65,8 +65,17 @@ type ran struct {
 
 // runSettings runs the command line against c.
 func runSettings(c *fakeCluster, images settingsImages, args ...string) ran {
+	return runWith(c, images, "", args...)
+}
+
+// runAnswering is runSettings with the owner's answers.
+func runAnswering(c *fakeCluster, answers string, args ...string) ran {
+	return runWith(c, settingsImages{}, answers, args...)
+}
+
+func runWith(c *fakeCluster, images settingsImages, answers string, args ...string) ran {
 	var stdout, stderr bytes.Buffer
-	e := env(c, "", &stdout, &stderr)
+	e := env(c, answers, &stdout, &stderr)
 	e.Images = func(*plugins.TrustPolicy) (app.ImageInspector, error) { return images, nil }
 	e.ValidateConfig = func(_, config []byte) error {
 		if bytes.Contains(config, []byte("bad-")) {

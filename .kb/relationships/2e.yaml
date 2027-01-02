@@ -2190,3 +2190,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0127d89905db
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-servicenames
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:29:42.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f68fe12f91
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-servicenames
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:29:42.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9a18bc15da5

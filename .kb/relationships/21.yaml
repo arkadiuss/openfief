@@ -1805,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d038ad1b94a
+  - type: implements
+    from: SYM-m1-plugins-app-handover-ownership-ingit
+    to: REQ-plugins-cli-upgrade-in-git
+    created_at: 2027-01-02T01:25:31.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0a7592b2c9f
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-ownership-ingit
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:25:31.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c439d34f48af

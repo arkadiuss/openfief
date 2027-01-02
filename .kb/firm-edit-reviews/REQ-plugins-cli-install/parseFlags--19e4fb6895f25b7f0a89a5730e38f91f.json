@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/cli/cli.go",
   "symbol": "parseFlags",
   "verdict": "keeps",
-  "note": "--export is a second name of --print on install; applying still needs the verified proposal and the confirmation.",
+  "note": "Adds the handover command with its --yes flag; the flags of install are unchanged.",
   "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
-  "codeHash": "sha256:440f2eb1708844ed4749d490d796c3f5c8a641aed7e63b6c37410f2ea118d1fa",
-  "startLine": 152,
-  "endLine": 198,
-  "recordedAt": "2027-01-02T03:15:07.346Z"
+  "codeHash": "sha256:c98a035084bc6495db13bc02512233e25ae9eeac90c31f545b6668cd4178ec59",
+  "startLine": 157,
+  "endLine": 203,
+  "recordedAt": "2027-01-02T03:45:07.399Z"
 }

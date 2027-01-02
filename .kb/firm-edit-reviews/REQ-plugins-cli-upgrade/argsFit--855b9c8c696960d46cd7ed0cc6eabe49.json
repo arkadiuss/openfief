@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/cli/cli.go",
+  "symbol": "argsFit",
+  "verdict": "keeps",
+  "note": "Adds the handover command with one argument; upgrade still takes an instance and a version.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:355c7b5d7f5287efa4fd254912c96a8d84647d68315758d9ce61f68e5b83da90",
+  "startLine": 147,
+  "endLine": 153,
+  "recordedAt": "2027-01-02T03:45:14.449Z"
+}

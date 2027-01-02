@@ -1833,3 +1833,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab3a8a40171a
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-namesof
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:28:14.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8662329d5a28
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-namesof
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:28:14.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8add7a05e184
+  - type: executable_for
+    from: SYM-m1-plugins-cli-cli-test-fakecluster-ownership
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:36:59.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-341556da0344
