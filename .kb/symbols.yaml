@@ -427746,3 +427746,97 @@ symbols:
         target: TEST-core-trading-join
       - type: implements
         target: REQ-core-trading-handed
+  - id: SYM-m1-cmd-core-main-commandfailures
+    title: commandFailures
+    status: active
+    sourceFile: cmd/core/main.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:15:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-command-failure-log
+      - type: implements
+        target: REQ-core-logs-carry-no-values
+  - id: SYM-m1-cmd-core-pastplayer-pastfailures
+    title: pastFailures
+    status: active
+    sourceFile: cmd/core/pastplayer.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:15:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-command-failure-log
+      - type: implements
+        target: REQ-core-logs-carry-no-values
+  - id: SYM-m1-cmd-core-nopast-pastfailures
+    title: pastFailures
+    status: active
+    sourceFile: cmd/core/nopast.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:15:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-command-failure-log
+      - type: implements
+        target: REQ-core-logs-carry-no-values
+  - id: SYM-m1-kernel-logsafe-describe
+    title: describe
+    status: active
+    sourceFile: internal/kernel/logsafe.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:15:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-logsafe
+      - type: implements
+        target: REQ-core-logs-carry-no-values
+  - id: SYM-m1-cmd-core-failurelog-test-testmainfailurelogcarriesnovalue
+    title: TestMainFailureLogCarriesNoValue
+    status: active
+    sourceFile: cmd/core/failurelog_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:15:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-command-failure-log
+  - id: SYM-m1-cmd-core-failurelog-test-testcommandfailures
+    title: TestCommandFailures
+    status: active
+    sourceFile: cmd/core/failurelog_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:15:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-command-failure-log
+  - id: SYM-m1-cmd-core-main-commandfailure
+    title: commandFailure
+    status: active
+    sourceFile: cmd/core/main.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T03:23:07.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-command-failure-log
+      - type: implements
+        target: REQ-core-logs-carry-no-values

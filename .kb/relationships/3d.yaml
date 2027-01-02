@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d4dca0b3c91
+  - type: verified_by
+    from: SCEN-core-logs-carry-no-values
+    to: TEST-core-command-failure-log
+    created_at: 2027-01-02T03:16:07.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84abab6e8c6c

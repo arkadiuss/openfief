@@ -45,7 +45,6 @@ plugins | plugins/xtb -> internal/ingest/xtb | built on internal/ before the rul
 
 # Privacy (GR-12): errors logged as they are, whose text may quote a value.
 privacy | cmd/core clusterOrNil logs an error | logs an error raw: pass it through kernel.LogSafe
-privacy | cmd/core main logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core runConnectors logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core startCluster logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/demo-seed fxRates logs an error | logs an error raw: pass it through kernel.LogSafe
