@@ -108,6 +108,7 @@ func (Stop) InsertOpts() river.InsertOpts {
 type Wakes interface {
 	Tick(ctx context.Context) error
 	Consider(ctx context.Context, fief fiefs.ID) error
+	PriceMoves(ctx context.Context, fief fiefs.ID) error
 	Run(ctx context.Context, id app.WakeID) (app.Wake, error)
 	Stop(ctx context.Context, id app.WakeID) error
 	Forget(ctx context.Context) error
@@ -184,9 +185,11 @@ type considerWorker struct {
 // Timeout bounds a look at one fief.
 func (*considerWorker) Timeout(*river.Job[Consider]) time.Duration { return lookTimeout }
 
-// Work looks at the job's fief.
+// Work takes in the price moves of the job's fief, and looks at it. Moves that can't be told
+// keep nothing else from waking the agent.
 func (w *considerWorker) Work(ctx context.Context, job *river.Job[Consider]) error {
-	return failed(ctx, w.log, "looking at a fief", w.wakes.Consider(ctx, job.Args.Fief))
+	moves := w.wakes.PriceMoves(ctx, job.Args.Fief)
+	return failed(ctx, w.log, "looking at a fief", errors.Join(moves, w.wakes.Consider(ctx, job.Args.Fief)))
 }
 
 type runWorker struct {

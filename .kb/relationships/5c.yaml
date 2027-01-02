@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6400304bdc92
+  - type: implements
+    from: SYM-m1-orchestration-postgres-store-store-setpricemove
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T07:01:33.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d22f3c13a234
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-store-store-setpricemove
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:01:33.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-463731c39475

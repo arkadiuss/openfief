@@ -1896,3 +1896,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2aa9a76c6cc4
+  - type: verified_by
+    from: SCEN-orchestration-price-move
+    to: TEST-orchestration-price-move-rule
+    created_at: 2027-01-02T06:58:17.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4e9ea1c668
+  - type: verified_by
+    from: SCEN-orchestration-price-move
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T06:58:17.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc822162695f
+  - type: verified_by
+    from: SCEN-orchestration-price-move
+    to: TEST-orchestration-price-move-told
+    created_at: 2027-01-02T06:58:17.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a475307190f7
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefwakesettings-scheduleof
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:04:01.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfc83953e7ff
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefwakesettings-scheduleof
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T08:04:01.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0568da1e01c

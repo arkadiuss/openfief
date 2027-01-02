@@ -78,6 +78,16 @@ service FiefChangeService {
 
   // CloseFief closes a fief that holds nothing and has no order open.
   rpc CloseFief(CloseFiefRequest) returns (CloseFiefResponse);
+
+  // GetFiefWakeSettings returns what wakes a fief's agent, and what is the
+  // default (D-260, D-304).
+  rpc GetFiefWakeSettings(GetFiefWakeSettingsRequest) returns (GetFiefWakeSettingsResponse);
+
+  // SetFiefWakeSettings sets what wakes a fief's agent, at once and in the owner's
+  // session alone, since a wake gives the agent nothing more (D-304). All of it is
+  // stored or none; a value that is set already changes nothing. While the fief's
+  // trading calendar can't be read a new schedule can fail with UNAVAILABLE.
+  rpc SetFiefWakeSettings(SetFiefWakeSettingsRequest) returns (SetFiefWakeSettingsResponse);
 }
 
 message GetFiefChoicesRequest {
@@ -350,3 +360,73 @@ message FiefChangeRefused {
   // Why the same change may pass later, such as "busy"; empty when it can't.
   string later = 3;
 }
+
+// FiefWakeCadence is how often a fief's agent wakes on its schedule.
+enum FiefWakeCadence {
+  FIEF_WAKE_CADENCE_UNSPECIFIED = 0;
+  FIEF_WAKE_CADENCE_WEEKLY = 1;
+  // After the close of every trading day.
+  FIEF_WAKE_CADENCE_TRADING_DAY = 2;
+}
+
+// FiefWeekday is the day of a weekly schedule.
+enum FiefWeekday {
+  FIEF_WEEKDAY_UNSPECIFIED = 0;
+  FIEF_WEEKDAY_MONDAY = 1;
+  FIEF_WEEKDAY_TUESDAY = 2;
+  FIEF_WEEKDAY_WEDNESDAY = 3;
+  FIEF_WEEKDAY_THURSDAY = 4;
+  FIEF_WEEKDAY_FRIDAY = 5;
+  FIEF_WEEKDAY_SATURDAY = 6;
+  FIEF_WEEKDAY_SUNDAY = 7;
+}
+
+message FiefWakeSchedule {
+  FiefWakeCadence cadence = 1;
+  // Of a weekly schedule, and unspecified otherwise.
+  FiefWeekday weekday = 2;
+}
+
+// FiefPriceMove is how far an instrument on the fief's list has to close from its
+// previous close, up or down, to wake the agent (D-304).
+message FiefPriceMove {
+  oneof move {
+    // More than 0 and less than 100, as a decimal such as "5" or "2.5".
+    string percent = 1;
+    // No price move wakes the agent. Set to true.
+    bool none = 2;
+  }
+}
+
+message GetFiefWakeSettingsRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message GetFiefWakeSettingsResponse {
+  // The schedule in force.
+  FiefWakeSchedule schedule = 1;
+  // Whether the owner set it, and the one there is without.
+  bool schedule_set = 2;
+  FiefWakeSchedule default_schedule = 3;
+  // How many wakes a day events may cause, and the default.
+  int32 event_wakes_a_day = 4;
+  int32 default_event_wakes_a_day = 5;
+  // None unless the owner set a percentage, which is the default.
+  FiefPriceMove price_move = 6;
+  // What a form suggests for the price move. The core never applies it by itself.
+  string suggested_price_move_percent = 7;
+}
+
+// A part that is unset stays as it is.
+message SetFiefWakeSettingsRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  FiefWakeSchedule schedule = 4;
+  optional int32 event_wakes_a_day = 5;
+  FiefPriceMove price_move = 6;
+}
+
+message SetFiefWakeSettingsResponse {}

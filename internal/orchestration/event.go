@@ -22,7 +22,8 @@ type EventKind string
 
 // The kinds of event, a closed set.
 const (
-	// EventPriceTrigger is a price the agent registered, reached.
+	// EventPriceTrigger is a price move the owner set for the fief (D-304), or a price the
+	// agent registered, reached.
 	EventPriceTrigger EventKind = "price_trigger"
 	// EventNewsTrigger is a typed note of the reader's.
 	EventNewsTrigger EventKind = "news_trigger"

@@ -424,3 +424,12 @@ func TestAReviewOfAFullFief(t *testing.T) {
 		t.Errorf("a close older than the last review is news: %s", said)
 	}
 }
+
+// TestAReviewTellsOfAPriceMove has a wake for a price move of the owner's (D-304).
+func TestAReviewTellsOfAPriceMove(t *testing.T) {
+	t.Parallel()
+	d := &script.Done{Events: []*agentv1.WakeEvent{{Kind: agentv1.WakeEventKind_WAKE_EVENT_KIND_PRICE_MOVED}}}
+	if said := script.Review(script.Trade, &script.View{Fief: &agentv1.Fief{}}, d).String(); !strings.Contains(said, "price moves: 1") {
+		t.Errorf("the review doesn't tell of the move: %s", said)
+	}
+}

@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f45c35a218e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-descriptor
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:57:53.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e35810258e1d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-descriptor
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:57:53.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4229f3a2e3c7

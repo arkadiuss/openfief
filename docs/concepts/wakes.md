@@ -7,6 +7,9 @@ covers:
   - internal/orchestration/app/telling.go
   - cmd/core/agentwakes.go
   - cmd/core/wakeaudit.go
+  - cmd/core/pricemoves.go
+  - cmd/core/fiefchanges.go
+  - internal/views/connectapi/fiefwakesettings.go
 ---
 
 An [agent](../glossary.md) doesn't run all the time. It is woken, works through what it is told, and stops. A [wake](../glossary.md) is one such run, for one [fief](fiefs.md), and the `orchestration` context decides when there is one (D-260).
@@ -19,7 +22,18 @@ An [agent](../glossary.md) doesn't run all the time. It is woken, works through 
 
 **The day's prices.** A scheduled wake that is due starts once that day's prices have arrived, so the agent doesn't decide on yesterday's. It waits four hours after the close at most: a source that is down makes a wake late and never cancels it. After that the agent wakes without the prices and is told so (`Wake.NoPrices`). Events wake it as ever meanwhile.
 
-**Events.** A fill, a decided approval, a denied intent, a price the agent registered and a note of the reader's wake the agent, and so does its fief when it becomes active (`orchestration.EventActivated`), for the first time or again after a kill or a suspension. A lease breach and a kill don't, since both suspend the fief: the agent learns of them at its next wake. An event is known by its fief, its kind and the ID of what happened, so one delivered again is no new one. It carries that ID and nothing else, never an amount or a text (GR-12). The ID is plain ASCII of at most 256 bytes; `orchestration.RefOf` gives one from outside, such as a broker's, a reference that always is.
+**Events.** A fill, a decided approval, a denied intent, a price move (below), a price the agent registered and a note of the reader's wake the agent, and so does its fief when it becomes active (`orchestration.EventActivated`), for the first time or again after a kill or a suspension. A lease breach and a kill don't, since both suspend the fief: the agent learns of them at its next wake. An event is known by its fief, its kind and the ID of what happened, so one delivered again is no new one. It carries that ID and nothing else, never an amount or a text (GR-12). The ID is plain ASCII of at most 256 bytes; `orchestration.RefOf` gives one from outside, such as a broker's, a reference that always is.
+
+**Price moves.** The owner may set a percentage on a fief (D-304). An instrument on the fief's list (the ones its rules name) that closes further than that from its previous close, up or down, wakes the agent (`orchestration.PriceMove`). A move of exactly the percentage doesn't.
+
+- Nothing is set until the owner sets it: a form is to suggest 5 percent (`orchestration.SuggestedPriceMovePercent`). It is a decimal above 0 and below 100.
+- The previous close is the last one stored before the newest, and only a newest close of the venue's last completed trading day counts. So an old pair of closes wakes nobody, after a restart or an import of history.
+- Setting or changing the percentage passes over the newest close stored of each instrument then.
+- Nothing can be told, and nobody is woken, with a close missing or of zero, two currencies, or either close disputed by another source and not acknowledged (D-112). A fief whose market has no calendar has no price moves.
+- The look at an active fief takes each move in as an event, `price_trigger`, known by the ISIN and the day: the same close seen again, or corrected later that day, is the same event. Moves of several instruments found together wake the agent once.
+- The agent is told that a price moved (`WAKE_EVENT_KIND_PRICE_MOVED`), not which: it reads the closes.
+
+**The owner's settings.** Per fief, the owner sets the schedule, the cap and the price move with `SetFiefWakeSettings`, and reads them beside the defaults with `GetFiefWakeSettings` ([Fiefs](fiefs.md#what-the-owner-changes)). A wake gives the agent nothing more, so their session is enough and no passkey is asked (D-304). A part that is left out stays, a price move is taken away by setting `none`, and all that is sent is stored or none of it (`Wakes.SetSettings`). A demo's visitor, a viewer, a script token and an agent are refused, and read none of it.
 
 **The cap.** Events may cause three wakes a day, by the owner's calendar, unless the owner sets another number. Scheduled wakes and the wake of a fief that became active are outside it. Only a wake its agent heard of counts, and the days go by the database's clock, which is one for all replicas (only a demo's past, which is played, has a clock of its own: `WithClock`). One wake takes the events there are, up to 50, so ten fills that arrive together count once. In a flood the oldest go first, and the rest is held for the next wake.
 
@@ -91,11 +105,11 @@ stateDiagram-v2
 
 **What agents are told of.** `Telling` ([telling.go](../../internal/orchestration/app/telling.go)) makes an event of what the fiefs and the order gateway publish, in the transaction that publishes it: a fief that became active, by the ID of the approval that did it, a fill, by the ID of its intent and a hash of the broker's ID for the fill (`orchestration.FillRef`), so that the agent learns which of its intents it was and never the broker's name, an intent a rule denied, the owner's answer to an intent, as the ledger says on the event, a suspension for a breach or at the drawdown limit, and a kill, for every fief it reaches. The owner answers an intent by approving it, also when the rules then refuse it, by denying it, on the approval page or elsewhere, and by saying that they placed its order. Nothing else is an answer: a request that expired, a lower mode, a revocation, a kill, a cancel, the settling of an order that nobody reported, and the owner's own sale tell the agent nothing of the kind.
 
-**River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that. The core looks at one fief at a time, and has two agents awake at once at most. Each step holds one connection to the database at most and none while an agent runs, so no number of wakes can use up the pool and wait for itself. While a demo's history is played none of them does anything ([Demo](../dev/demo.md#the-core-while-the-history-is-played)): to the core's clock every wake of it is long overdue.
+**River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, which first takes in its price moves, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that. The core looks at one fief at a time, and has two agents awake at once at most. Each step holds one connection to the database at most and none while an agent runs, so no number of wakes can use up the pool and wait for itself. While a demo's history is played none of them does anything ([Demo](../dev/demo.md#the-core-while-the-history-is-played)): to the core's clock every wake of it is long overdue.
 
 **A shutdown.** A wake may last longer than the core has to stop. So it ends as `core_stopped` as soon as the core begins to stop, and is tried again by the next core unless its agent was awake.
 
-**Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made ([wakeaudit.go](../../cmd/core/wakeaudit.go)). A wake's entry, `wake_changed`, says why it was recorded or what it failed for, and a setting is a `fief_changed` in the owner's name. The owner sets the schedule and the cap in their own session.
+**Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made ([wakeaudit.go](../../cmd/core/wakeaudit.go)). A wake's entry, `wake_changed`, says why it was recorded or what it failed for, and a setting is a `fief_changed` in the owner's name. Each setting has its own entry, and one that is set already changes nothing and writes none.
 
 **What is forgotten.** `Wakes.Forget` deletes an event 90 days after the last wake that took it ended, and a wake after a year. A review stays, and of a wake that ended without one nothing stays here. The audit log keeps the states of each. An event the agent hasn't been told of stays, and so does one that was set aside, until the owner has seen it. An event delivered again after it was forgotten counts as new.
 
@@ -104,6 +118,10 @@ stateDiagram-v2
 **A review's records** ([records.go](../../internal/orchestration/app/records.go)) are the core's figures of the fief as the review was written (D-320), stored with it in its transaction and guarded against change as it is. They are read through the `Figures` port, apart in that transaction, so that a read that fails leaves the review stored with the figures not known ([Agents](agents.md#the-review)).
 
 **The owner's list of wakes** ([listed.go](../../internal/orchestration/postgres/listed.go)) is a fief's wakes newest first, a page at a time, each with when it began, why, what it told the agent of, how it stands and whether it has a review. A wake that is forgotten is still in it when it left a review, whichever install of the agent wrote it, with what the review keeps of it; how it ended is gone. The event kinds of a wake without a review are gone once its events are forgotten.
+
+## Known limits
+
+A split reads as a price move: the closes are as the source delivered them, so a split of two for one wakes the agent as a fall of a half would.
 
 ## Settings
 
@@ -128,6 +146,8 @@ Some of this is how the design reads D-260 and D-212, and not the author's words
 ## Verification
 
 - The rules are table tests: [schedule_test.go](../../internal/orchestration/schedule_test.go) and [decide_test.go](../../internal/orchestration/decide_test.go).
+- [pricemove_test.go](../../internal/orchestration/pricemove_test.go) has the rule of a price move, and [wakes_pricemove_test.go](../../cmd/core/wakes_pricemove_test.go) has moves wake an agent, a changed percentage, the owner setting it, and the list and closes as they are read.
+- [wakesettings_test.go](../../cmd/core/wakesettings_test.go) has the owner read and set the three settings, and a refused change leave all of them as they were.
 - [wakes_test.go](../../cmd/core/wakes_test.go) runs the whole flow over PostgreSQL and the job queue, with real fiefs and kills and a scripted runner: repeated events, several replicas at once, a crash mid-wake, a lost job, and a kill between a wake's record and its start.
 - [wakes_kill_test.go](../../cmd/core/wakes_kill_test.go) has a kill come just as an agent is started, while the core restarts, and during a call; [wakes_prices_test.go](../../cmd/core/wakes_prices_test.go) has prices come late or never, and an agent fail wake after wake.
 - [wakes_blame_test.go](../../cmd/core/wakes_blame_test.go) covers what a failed wake is held against, a kill that was cleared before anybody looked, and a fief that is over.
@@ -164,7 +184,8 @@ sequenceDiagram
 
 - The agents' model access and spend.
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
-- Price triggers and the reader's notes, two kinds of event that nothing sends.
+- The agent's own price triggers, which nothing sends.
+- The kinds of news (D-304). There is no reader and no news source yet, so there is no setting for them and nothing sends the reader's notes.
 - A trading calendar of a real exchange.
-- The pages where the owner sees and sets a schedule.
+- The pages where the owner sees and sets the schedule, the cap and the price move.
 - The page of a fief's wakes and [reviews](agents.md#the-review) (D-298). The core serves them ([Fiefs](fiefs.md#wakes-and-reviews)).

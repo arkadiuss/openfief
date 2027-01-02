@@ -17,6 +17,8 @@ import (
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/orchestration"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	"github.com/arkadiuss/openfief/internal/thesis"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
@@ -258,6 +260,53 @@ func (f *fiefChanges) Revoke(ctx context.Context, by fiefchange.Caller, ceremony
 			slog.String("error", kernel.LogSafe(err, executionapp.ErrUnavailable, context.DeadlineExceeded)))
 	}
 	return signed.Order.Fief, nil
+}
+
+// WakeSettings returns what wakes the fief's agent.
+func (f *fiefChanges) WakeSettings(ctx context.Context, fief string) (views.FiefWakeSettings, error) {
+	got, err := f.trading.wakes.Settings(ctx, fiefs.ID(fief))
+	if err != nil {
+		return views.FiefWakeSettings{}, wakeRefused(err)
+	}
+	return views.FiefWakeSettings{
+		Schedule: scheduleView(got.Schedule), OwnerSet: got.OwnerSet, Default: scheduleView(got.Default),
+		EventWakes: got.EventWakes, DefaultEventWakes: orchestration.DefaultEventWakes,
+		PriceMovePercent: got.PriceMove, SuggestedPriceMovePercent: orchestration.SuggestedPriceMovePercent,
+	}, nil
+}
+
+// SetWakeSettings sets what on has of the fief's wake settings.
+func (f *fiefChanges) SetWakeSettings(ctx context.Context, session, fief string, on *views.FiefWakeChange) error {
+	change := orchestrationapp.SettingsChange{EventWakes: on.EventWakes}
+	if s := on.Schedule; s != nil {
+		change.Schedule = &orchestration.Schedule{Cadence: orchestration.Cadence(s.Cadence), Weekday: s.Weekday}
+	}
+	if p := on.PriceMove; p != nil {
+		change.PriceMove = &orchestrationapp.PriceMoveSetting{Percent: p.Percent}
+	}
+	return wakeRefused(f.trading.wakes.SetSettings(ctx, fiefsapp.OwnerSessionID(session), fiefs.ID(fief), change))
+}
+
+func scheduleView(s orchestration.Schedule) views.FiefWakeSchedule {
+	return views.FiefWakeSchedule{Cadence: string(s.Cadence), Weekday: s.Weekday}
+}
+
+// wakeRefused is changeRefused for an error of orchestration's.
+func wakeRefused(err error) error {
+	for _, r := range []struct {
+		of, is error
+		says   kernel.PublicText
+	}{
+		{orchestration.ErrInvalidSchedule, fiefchange.ErrInvalid, "Pick a weekly schedule with its day, or every trading day. Nothing was changed."},
+		{orchestration.ErrInvalidCap, fiefchange.ErrInvalid, "The cap on event wakes is zero or more, so nothing was changed. Enter a number such as 3."},
+		{orchestration.ErrInvalidPriceMove, fiefchange.ErrInvalid, kernel.PublicTextOf(orchestration.ErrInvalidPriceMove)},
+		{orchestrationapp.ErrNoCalendar, fiefchange.ErrNoCalendar, kernel.PublicTextOf(fiefchange.ErrNoCalendar)},
+	} {
+		if errors.Is(err, r.of) {
+			return fmt.Errorf("%w: %w", r.is, kernel.Refuse(err, r.says))
+		}
+	}
+	return changeRefused(err)
 }
 
 // Close closes a fief that holds nothing and has no order open.

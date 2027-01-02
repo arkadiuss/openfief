@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b15db01dcf82
+  - type: implements
+    from: SYM-m1-orchestration-pricemove-dayclose
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T06:59:33.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc7537275f98
+  - type: covered_by
+    from: SYM-m1-orchestration-pricemove-dayclose
+    to: TEST-orchestration-price-move-rule
+    created_at: 2027-01-02T06:59:33.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec5e3acadaac

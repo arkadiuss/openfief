@@ -2001,3 +2001,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9c694b017c
+  - type: implements
+    from: SYM-m1-cmd-core-pricemoves-fieflists
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T07:02:00.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb963f375e36
+  - type: covered_by
+    from: SYM-m1-cmd-core-pricemoves-fieflists
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:02:00.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccfbb717cbe1
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-close
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:03:15.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8099d843f83a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-protomessage
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:59:13.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae861f46a7fc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-protomessage
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:59:14.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-239e736e89c6

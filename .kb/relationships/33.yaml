@@ -1938,3 +1938,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3bc6ef717ab
+  - type: implements
+    from: SYM-m1-orchestration-pricemove-checkpricemove
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T06:58:34.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-570f0dfba001
+  - type: covered_by
+    from: SYM-m1-orchestration-pricemove-checkpricemove
+    to: TEST-orchestration-price-move-rule
+    created_at: 2027-01-02T06:58:35.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aadbf1a05e6
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefwakesettings-wakechangeof
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:03:41.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92e5330b745e
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefwakesettings-wakechangeof
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T08:03:41.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a9a1091d0d5

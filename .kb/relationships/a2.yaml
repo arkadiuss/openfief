@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b96aa2048d1
+  - type: implements
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-wakesettings
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T08:01:45.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b99d1d1e5e2
+  - type: covered_by
+    from: SYM-m1-views-app-fiefchange-fiefchange-changes-wakesettings
+    to: TEST-orchestration-wake-settings
+    created_at: 2027-01-02T08:01:45.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-270c755c9a5a

@@ -49,6 +49,12 @@ var (
 		Text:   "the fief exists",
 		Public: "This fief is proposed already, so nothing was changed. Look at its page.",
 	}
+	// ErrNoCalendar reports a schedule that can't be set because when the fief's market
+	// closes isn't known.
+	ErrNoCalendar error = &kernel.RefusalError{
+		Text:   "the fief's trading calendar can't be read",
+		Public: "OpenFief can't tell when this fief's market closes now, so nothing was changed. Try again later.",
+	}
 	// ErrNotEmpty reports a fief to close that holds something or has an order open.
 	ErrNotEmpty error = &kernel.RefusalError{
 		Text:   "the fief isn't empty",
@@ -163,6 +169,10 @@ type Changing interface {
 	ChangeSettings(ctx context.Context, session, fief string, seen, to *views.FiefSettings) (views.FiefChanged, error)
 	// AskReapproval asks to put back what the exit-fee reserves lack too, whatever on says.
 	AskReapproval(ctx context.Context, session, fief string, on *views.FiefReapproval) (string, error)
+	// WakeSettings returns what wakes the fief's agent, and SetWakeSettings sets what on
+	// has of it, all or nothing.
+	WakeSettings(ctx context.Context, fief string) (views.FiefWakeSettings, error)
+	SetWakeSettings(ctx context.Context, session, fief string, on *views.FiefWakeChange) error
 }
 
 // Ending ends one for good.
@@ -245,6 +255,17 @@ func (c *Changes) ChangeSettings(ctx context.Context, by Caller, fief string, se
 // AskReapproval asks for the approval that makes a suspended fief active again.
 func (c *Changes) AskReapproval(ctx context.Context, by Caller, fief string, on *views.FiefReapproval) (string, error) {
 	return in(ctx, c, by, "asking for a fief's re-approval", func(session string) (string, error) { return c.core.AskReapproval(ctx, session, fief, on) })
+}
+
+// WakeSettings returns what wakes a fief's agent.
+func (c *Changes) WakeSettings(ctx context.Context, by Caller, fief string) (views.FiefWakeSettings, error) {
+	return in(ctx, c, by, "reading a fief's wake settings", func(string) (views.FiefWakeSettings, error) { return c.core.WakeSettings(ctx, fief) })
+}
+
+// SetWakeSettings sets what wakes a fief's agent. It gives the agent nothing more, so the
+// owner's session is enough (D-304).
+func (c *Changes) SetWakeSettings(ctx context.Context, by Caller, fief string, on *views.FiefWakeChange) error {
+	return c.do(ctx, by, "changing a fief's wake settings", func(session string) error { return c.core.SetWakeSettings(ctx, session, fief, on) })
 }
 
 // BeginRevocation asks for the owner's signature of revoking the fief.

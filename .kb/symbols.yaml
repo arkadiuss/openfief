@@ -438735,3 +438735,2144 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-command-failure-log
+  - id: SYM-m1-orchestration-pricemove-checkpricemove
+    title: CheckPriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-hundred
+    title: hundred
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-pricemove
+    title: PriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-movedfurther
+    title: movedFurther
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-dayclose
+    title: DayClose
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-lists
+    title: Lists
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-closes
+    title: Closes
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-pricemoves
+    title: Wakes.PriceMoves
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-receivemoves
+    title: Wakes.receiveMoves
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-setpricemove
+    title: Wakes.SetPriceMove
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-stored
+    title: Wakes.stored
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-samepercent
+    title: samePercent
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-postgres-store-store-setpricemove
+    title: Store.SetPriceMove
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-postgres-store-store-passed
+    title: Store.Passed
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-fieflists
+    title: fiefLists
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-fieflists-list
+    title: fiefLists.List
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-movedcloses
+    title: movedCloses
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-movedcloses-closes
+    title: movedCloses.Closes
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-test-testpricemove
+    title: TestPriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-rule
+  - id: SYM-m1-orchestration-pricemove-test-testcheckpricemove
+    title: TestCheckPriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-rule
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-close
+    title: wakesFixture.close
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-setmove
+    title: wakesFixture.setMove
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-newmovesfixture
+    title: newMovesFixture
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-movedon
+    title: wakesFixture.movedOn
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testpricemoveswaketheagent
+    title: TestPriceMovesWakeTheAgent
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testchangedpricemovepassesoverstoredcloses
+    title: TestChangedPriceMovePassesOverStoredCloses
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testownersetsthepricemove
+    title: TestOwnerSetsThePriceMove
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testpricemovehasitsauditentry
+    title: TestPriceMoveHasItsAuditEntry
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testpricemovewakesonriver
+    title: TestPriceMoveWakesOnRiver
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-staticchecks
+    title: staticChecks
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-staticchecks-pricecheckssince
+    title: staticChecks.PriceChecksSince
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testfactsofapricemove
+    title: TestFactsOfAPriceMove
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-test-wakesources-list
+    title: wakeSources.List
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-test-wakesources-closes
+    title: wakeSources.Closes
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testareviewtellsofapricemove
+    title: TestAReviewTellsOfAPriceMove
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-told
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-pricemoves
+    title: noWakes.PriceMoves
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304
+      recorded_at: 2027-01-02T07:06:12.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-movesup
+    title: movesUp
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T08:21:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-movesdown
+    title: movesDown
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T08:21:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-staysput
+    title: staysPut
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T08:21:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-orchestration-app-owner-wakes-schedulesetting
+    title: Wakes.scheduleSetting
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-wakes-capsetting
+    title: Wakes.capSetting
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-setting
+    title: setting
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-settings
+    title: Settings
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-wakes-settings
+    title: Wakes.Settings
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-settingschange
+    title: SettingsChange
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-pricemovesetting
+    title: PriceMoveSetting
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-owner-wakes-setsettings
+    title: Wakes.SetSettings
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-pricemovesetting
+    title: Wakes.priceMoveSetting
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-fiefchange-fiefwakeschedule
+    title: FiefWakeSchedule
+    status: active
+    sourceFile: internal/views/fiefchange.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-fiefchange-fiefwakesettings
+    title: FiefWakeSettings
+    status: active
+    sourceFile: internal/views/fiefchange.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-fiefchange-fiefwakechange
+    title: FiefWakeChange
+    status: active
+    sourceFile: internal/views/fiefchange.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-fiefchange-fiefpricemove
+    title: FiefPriceMove
+    status: active
+    sourceFile: internal/views/fiefchange.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-app-fiefchange-fiefchange-changes-wakesettings
+    title: Changes.WakeSettings
+    status: active
+    sourceFile: internal/views/app/fiefchange/fiefchange.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-app-fiefchange-fiefchange-changes-setwakesettings
+    title: Changes.SetWakeSettings
+    status: active
+    sourceFile: internal/views/app/fiefchange/fiefchange.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-cmd-core-fiefchanges-fiefchanges-wakesettings
+    title: fiefChanges.WakeSettings
+    status: active
+    sourceFile: cmd/core/fiefchanges.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-cmd-core-fiefchanges-fiefchanges-setwakesettings
+    title: fiefChanges.SetWakeSettings
+    status: active
+    sourceFile: cmd/core/fiefchanges.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-cmd-core-fiefchanges-scheduleview
+    title: scheduleView
+    status: active
+    sourceFile: cmd/core/fiefchanges.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-cmd-core-fiefchanges-wakerefused
+    title: wakeRefused
+    status: active
+    sourceFile: cmd/core/fiefchanges.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-connectapi-fiefwakesettings-fiefchangeservice-getfiefwakesettings
+    title: fiefChangeService.GetFiefWakeSettings
+    status: active
+    sourceFile: internal/views/connectapi/fiefwakesettings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-connectapi-fiefwakesettings-fiefchangeservice-setfiefwakesettings
+    title: fiefChangeService.SetFiefWakeSettings
+    status: active
+    sourceFile: internal/views/connectapi/fiefwakesettings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-connectapi-fiefwakesettings-wakechangeof
+    title: wakeChangeOf
+    status: active
+    sourceFile: internal/views/connectapi/fiefwakesettings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-connectapi-fiefwakesettings-scheduleof
+    title: scheduleOf
+    status: active
+    sourceFile: internal/views/connectapi/fiefwakesettings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-views-connectapi-fiefwakesettings-pbschedule
+    title: pbSchedule
+    status: active
+    sourceFile: internal/views/connectapi/fiefwakesettings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-cmd-core-wakesettings-test-wakesettings
+    title: wakeSettings
+    status: active
+    sourceFile: cmd/core/wakesettings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wake-settings
+  - id: SYM-m1-cmd-core-wakesettings-test-readwakesettings
+    title: readWakeSettings
+    status: active
+    sourceFile: cmd/core/wakesettings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wake-settings
+  - id: SYM-m1-cmd-core-wakesettings-test-wakesfixture-changekinds
+    title: wakesFixture.changeKinds
+    status: active
+    sourceFile: cmd/core/wakesettings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wake-settings
+  - id: SYM-m1-cmd-core-wakesettings-test-testownersetsthewakesettings
+    title: TestOwnerSetsTheWakeSettings
+    status: active
+    sourceFile: cmd/core/wakesettings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wake-settings
+  - id: SYM-m1-cmd-core-wakesettings-test-testwakesettingschangetogetherornotatall
+    title: TestWakeSettingsChangeTogetherOrNotAtAll
+    status: active
+    sourceFile: cmd/core/wakesettings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wake-settings
+  - id: SYM-m1-views-connectapi-fiefchanges-test-changeports-wakesettings
+    title: changePorts.WakeSettings
+    status: active
+    sourceFile: internal/views/connectapi/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-wake-settings
+  - id: SYM-m1-views-connectapi-fiefchanges-test-changeports-setwakesettings
+    title: changePorts.SetWakeSettings
+    status: active
+    sourceFile: internal/views/connectapi/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-wake-settings
+  - id: SYM-m1-views-connectapi-fiefchanges-test-thewakesettings
+    title: theWakeSettings
+    status: active
+    sourceFile: internal/views/connectapi/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-wake-settings
+  - id: SYM-m1-views-connectapi-fiefchanges-test-wakesettingsanswer
+    title: wakeSettingsAnswer
+    status: active
+    sourceFile: internal/views/connectapi/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-wake-settings
+  - id: SYM-m1-views-connectapi-fiefchanges-test-thewakechange
+    title: theWakeChange
+    status: active
+    sourceFile: internal/views/connectapi/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-wake-settings
+  - id: SYM-m1-views-connectapi-fiefchanges-test-testwakesettingsreachthecoreastheyweresent
+    title: TestWakeSettingsReachTheCoreAsTheyWereSent
+    status: active
+    sourceFile: internal/views/connectapi/fiefchanges_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T07:58:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-wake-settings
+  - id: SYM-m1-cmd-core-wakesettings-test-wantnothingset
+    title: wantNothingSet
+    status: active
+    sourceFile: cmd/core/wakesettings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:19:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-wake-settings
+  - id: SYM-m1-cmd-core-ownersweep-test-sweptcore-refusesthevisitorfiefchanges
+    title: sweptCore.refusesTheVisitorFiefChanges
+    status: active
+    sourceFile: cmd/core/ownersweep_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:19:41.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-identity-owner-only-sweep
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence
+    title: FiefWakeCadence
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-enum
+    title: FiefWakeCadence.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-string
+    title: FiefWakeCadence.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-descriptor
+    title: FiefWakeCadence.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-type
+    title: FiefWakeCadence.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-number
+    title: FiefWakeCadence.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-enumdescriptor
+    title: FiefWakeCadence.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday
+    title: FiefWeekday
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-enum
+    title: FiefWeekday.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-string
+    title: FiefWeekday.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-descriptor
+    title: FiefWeekday.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-type
+    title: FiefWeekday.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-number
+    title: FiefWeekday.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-enumdescriptor
+    title: FiefWeekday.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule
+    title: FiefWakeSchedule
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-reset
+    title: FiefWakeSchedule.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-string
+    title: FiefWakeSchedule.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-protomessage
+    title: FiefWakeSchedule.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-protoreflect
+    title: FiefWakeSchedule.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-descriptor
+    title: FiefWakeSchedule.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-getcadence
+    title: FiefWakeSchedule.GetCadence
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakeschedule-getweekday
+    title: FiefWakeSchedule.GetWeekday
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove
+    title: FiefPriceMove
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-reset
+    title: FiefPriceMove.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-string
+    title: FiefPriceMove.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-protomessage
+    title: FiefPriceMove.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-protoreflect
+    title: FiefPriceMove.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-descriptor
+    title: FiefPriceMove.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-getmove
+    title: FiefPriceMove.GetMove
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-getpercent
+    title: FiefPriceMove.GetPercent
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove-getnone
+    title: FiefPriceMove.GetNone
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-isfiefpricemove_move
+    title: isFiefPriceMove_Move
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove_percent
+    title: FiefPriceMove_Percent
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove_none
+    title: FiefPriceMove_None
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove_percent-isfiefpricemove_move
+    title: FiefPriceMove_Percent.isFiefPriceMove_Move
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefpricemove_none-isfiefpricemove_move
+    title: FiefPriceMove_None.isFiefPriceMove_Move
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest
+    title: GetFiefWakeSettingsRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-reset
+    title: GetFiefWakeSettingsRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-string
+    title: GetFiefWakeSettingsRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-protomessage
+    title: GetFiefWakeSettingsRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-protoreflect
+    title: GetFiefWakeSettingsRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-descriptor
+    title: GetFiefWakeSettingsRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T09:52:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-getorigin
+    title: GetFiefWakeSettingsRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-getsessiontoken
+    title: GetFiefWakeSettingsRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsrequest-getfiefid
+    title: GetFiefWakeSettingsRequest.GetFiefId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse
+    title: GetFiefWakeSettingsResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-reset
+    title: GetFiefWakeSettingsResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-string
+    title: GetFiefWakeSettingsResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-protomessage
+    title: GetFiefWakeSettingsResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-protoreflect
+    title: GetFiefWakeSettingsResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-descriptor
+    title: GetFiefWakeSettingsResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getschedule
+    title: GetFiefWakeSettingsResponse.GetSchedule
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getscheduleset
+    title: GetFiefWakeSettingsResponse.GetScheduleSet
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getdefaultschedule
+    title: GetFiefWakeSettingsResponse.GetDefaultSchedule
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-geteventwakesaday
+    title: GetFiefWakeSettingsResponse.GetEventWakesADay
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getdefaulteventwakesaday
+    title: GetFiefWakeSettingsResponse.GetDefaultEventWakesADay
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getpricemove
+    title: GetFiefWakeSettingsResponse.GetPriceMove
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-getfiefwakesettingsresponse-getsuggestedpricemovepercent
+    title: GetFiefWakeSettingsResponse.GetSuggestedPriceMovePercent
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest
+    title: SetFiefWakeSettingsRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-reset
+    title: SetFiefWakeSettingsRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-string
+    title: SetFiefWakeSettingsRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-protomessage
+    title: SetFiefWakeSettingsRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-protoreflect
+    title: SetFiefWakeSettingsRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-descriptor
+    title: SetFiefWakeSettingsRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-getorigin
+    title: SetFiefWakeSettingsRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-getsessiontoken
+    title: SetFiefWakeSettingsRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-getfiefid
+    title: SetFiefWakeSettingsRequest.GetFiefId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-getschedule
+    title: SetFiefWakeSettingsRequest.GetSchedule
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-geteventwakesaday
+    title: SetFiefWakeSettingsRequest.GetEventWakesADay
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsrequest-getpricemove
+    title: SetFiefWakeSettingsRequest.GetPriceMove
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsresponse
+    title: SetFiefWakeSettingsResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsresponse-reset
+    title: SetFiefWakeSettingsResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsresponse-string
+    title: SetFiefWakeSettingsResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsresponse-protomessage
+    title: SetFiefWakeSettingsResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsresponse-protoreflect
+    title: SetFiefWakeSettingsResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-setfiefwakesettingsresponse-descriptor
+    title: SetFiefWakeSettingsResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_change_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-getfiefwakesettings
+    title: fiefChangeServiceClient.GetFiefWakeSettings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_change_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-fiefchangeserviceclient-setfiefwakesettings
+    title: fiefChangeServiceClient.SetFiefWakeSettings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_change_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-getfiefwakesettings
+    title: UnimplementedFiefChangeServiceHandler.GetFiefWakeSettings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_change_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-change-service-connect-unimplementedfiefchangeservicehandler-setfiefwakesettings
+    title: UnimplementedFiefChangeServiceHandler.SetFiefWakeSettings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_change_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304 and D-260, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T10:33:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-wake-settings
+      - type: implements
+        target: REQ-orchestration-owner-settings

@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb0ef1a1eaa3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-enumdescriptor
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:56:27.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a0ccecdcc09
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefweekday-enumdescriptor
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:56:28.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70ac95cd4db5

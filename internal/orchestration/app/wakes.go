@@ -22,9 +22,12 @@ type Setup struct {
 	Switches Switches
 	Calendar TradingCalendar
 	Prices   Prices
-	Runner   Runner
-	Queue    Queue
-	Auditor  Auditor
+	// Lists and Closes are what a price move is judged on (D-304).
+	Lists   Lists
+	Closes  Closes
+	Runner  Runner
+	Queue   Queue
+	Auditor Auditor
 	// Figures are what a review's records are read from (D-320).
 	Figures Figures
 	Limits  orchestration.Limits
@@ -42,7 +45,7 @@ type Wakes struct {
 func New(s *Setup) (*Wakes, error) {
 	missing := []bool{
 		s.Store == nil, s.Fiefs == nil, s.Kills == nil, s.Switches == nil, s.Calendar == nil, s.Prices == nil,
-		s.Runner == nil, s.Queue == nil, s.Auditor == nil, s.Figures == nil, s.Location == nil, s.Now == nil,
+		s.Runner == nil, s.Queue == nil, s.Auditor == nil, s.Figures == nil, s.Location == nil, s.Now == nil, s.Lists == nil, s.Closes == nil,
 	}
 	if slices.Contains(missing, true) {
 		return nil, fmt.Errorf("%w: every port, a time zone and a clock", ErrInvalidSetup)

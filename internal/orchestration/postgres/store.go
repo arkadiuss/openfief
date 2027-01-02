@@ -10,6 +10,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	"github.com/arkadiuss/openfief/internal/orchestration/app"
 )
@@ -114,6 +115,52 @@ func (s *Store) SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int
 	return s.exec(ctx, "storing a cap", "UPDATE orchestration.fief SET event_wakes = $2 WHERE fief_id = $1", string(fief), eventWakes)
 }
 
+// SetPriceMove stores the price move the owner set, and the days of the closes it passes over.
+func (s *Store) SetPriceMove(ctx context.Context, fief fiefs.ID, percent *kernel.Decimal, passed map[app.Instrument]kernel.Date) error {
+	var value *string
+	if percent != nil {
+		text := percent.String()
+		value = &text
+	}
+	return s.InTx(ctx, func(ctx context.Context) error {
+		if err := s.exec(ctx, "storing a price move", "UPDATE orchestration.fief SET price_move = $2::numeric WHERE fief_id = $1", string(fief), value); err != nil {
+			return err
+		}
+		if err := s.exec(ctx, "forgetting passed closes", "DELETE FROM orchestration.price_passed WHERE fief_id = $1", string(fief)); err != nil {
+			return err
+		}
+		for in, day := range passed {
+			if err := s.exec(ctx, "storing a passed close", "INSERT INTO orchestration.price_passed (fief_id, isin, symbol, day) VALUES ($1, $2, $3, $4)",
+				string(fief), in.ISIN, in.Symbol, day.String()); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}
+
+// Passed returns the days of the closes that the fief's price move passes over.
+func (s *Store) Passed(ctx context.Context, fief fiefs.ID) (map[app.Instrument]kernel.Date, error) {
+	rows, err := s.db.Query(ctx, "SELECT isin, symbol, day::text FROM orchestration.price_passed WHERE fief_id = $1", string(fief))
+	if err != nil {
+		return nil, fmt.Errorf("reading the passed closes: %w", err)
+	}
+	out := map[app.Instrument]kernel.Date{}
+	var (
+		in  app.Instrument
+		day string
+	)
+	_, err = pgx.ForEachRow(rows, []any{&in.ISIN, &in.Symbol, &day}, func() error {
+		d, parsed := kernel.ParseDate(day)
+		out[in] = d
+		return parsed //nolint:wrapcheck // wrapped below
+	})
+	if err != nil {
+		return nil, fmt.Errorf("reading the passed closes: %w", err)
+	}
+	return out, nil
+}
+
 // PassDue stores until when the fief's scheduled wakes are dealt with. It never goes
 // back, as with a replica whose clock is behind. Nothing is owed from before any more.
 func (s *Store) PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error {
@@ -134,16 +181,17 @@ func (s *Store) Reached(ctx context.Context, fief fiefs.ID, until time.Time) err
 
 // readFief reads the fief's row, with lock as the query's locking clause.
 func (s *Store) readFief(ctx context.Context, fief fiefs.ID, lock string) (app.Followed, error) {
-	const read = "SELECT cadence, weekday, event_wakes, began_at, due_through, owed_at, planned_at FROM orchestration.fief WHERE fief_id = $1"
+	const read = "SELECT cadence, weekday, event_wakes, price_move::text, began_at, due_through, owed_at, planned_at FROM orchestration.fief WHERE fief_id = $1"
 	out := app.Followed{Fief: fief}
 	var (
 		cadence              *string
 		weekday              *int
 		began, through, owed *time.Time
 		planned              *time.Time
+		move                 *string
 	)
 	scan := func() error {
-		return s.db.QueryRow(ctx, read+lock, string(fief)).Scan(&cadence, &weekday, &out.EventWakes, &began, &through, &owed, &planned)
+		return s.db.QueryRow(ctx, read+lock, string(fief)).Scan(&cadence, &weekday, &out.EventWakes, &move, &began, &through, &owed, &planned)
 	}
 	err := scan()
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -159,6 +207,13 @@ func (s *Store) readFief(ctx context.Context, fief fiefs.ID, lock string) (app.F
 		if weekday != nil {
 			out.Schedule.Weekday = time.Weekday(*weekday)
 		}
+	}
+	if move != nil {
+		percent, err := kernel.ParseDecimal(*move)
+		if err != nil {
+			return app.Followed{}, fmt.Errorf("reading a fief's price move: %w", err)
+		}
+		out.PriceMove = &percent
 	}
 	out.Began, out.Through, out.Owed, out.Planned = utc(began), utc(through), utc(owed), utc(planned)
 	return out, nil

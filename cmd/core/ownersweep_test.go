@@ -150,6 +150,7 @@ func TestOnlyTheOwnerMayCall(t *testing.T) {
 			}
 		}
 	}
+	s.refusesTheVisitorFiefChanges(t, ownerOnly)
 	// The callers are still who they were: nobody was refused for a session or token that had ended.
 	for procedure, name := range map[string]string{
 		"/openfief.identity.v1.AuthService/WhoAmI":   "a viewer",
@@ -195,6 +196,23 @@ type sweptCore struct {
 	port    sweptPort
 	callers map[string]sweptCaller
 	owner   func() string
+	// visitor is a demo's, who reads some of what is the owner's alone and so is swept over
+	// the fiefs' changes only.
+	visitor sweptCaller
+}
+
+// refusesTheVisitorFiefChanges fails for an RPC of FiefChangeService that a demo's visitor
+// gets past.
+func (s *sweptCore) refusesTheVisitorFiefChanges(t *testing.T, ownerOnly []string) {
+	t.Helper()
+	for _, p := range ownerOnly {
+		if !strings.HasPrefix(p, "/openfief.views.v1.FiefChangeService/") {
+			continue
+		}
+		if got := sweep(t, s.port, p, s.visitor); got != "unauthenticated" && got != "permission_denied" {
+			t.Errorf("%s by a demo's visitor is answered %q, want it refused", p, got)
+		}
+	}
 }
 
 // startsASweep serves the demo with trading on, with a viewer, a script token and an agent.
@@ -218,6 +236,7 @@ func startsASweep(t *testing.T) *sweptCore {
 	code := enrollCode(t, enrollCmd(t, dsn))
 	_, ports, pool := startCorePorts(t, dsn, cl, func(cfg *serveConfig) {
 		// With trading and its approvals every owner service is mounted.
+		cfg.Auth.DemoSessions = true
 		cfg.Trading.Mode = tradingSimulated
 		cfg.offerApprovals()
 		noErr(t, "the trading's pools", cfg.Trading.open(t.Context(), dsn))
@@ -225,17 +244,28 @@ func startsASweep(t *testing.T) *sweptCore {
 	})
 	waitForGrantCutover(t, pool)
 	loadDemo(t, pool)
+	// A demo's marker, without which nobody visits.
+	for _, statement := range []string{
+		`CREATE SCHEMA demo`, `CREATE TABLE demo.marker (demo boolean PRIMARY KEY CHECK (demo), seed text NOT NULL, loaded_on date NOT NULL)`,
+		`INSERT INTO demo.marker VALUES (true, '1', '2026-10-28')`,
+	} {
+		_, marked := pool.Exec(t.Context(), statement)
+		noErr(t, "marking the demo", marked)
+	}
 	auth := authClient(ports.plugin.URL, ports.plugin.Client(), uiCaller)
 	key := passkeyEnroll(t, auth, code)
 	owner := passkeyLogin(t, auth, key)
 	_, viewer := viewerEnroll(t, auth, inviteAlice(t, auth, key, owner))
+	visitor, err := auth.CreateDemoSession(t.Context(), connect.NewRequest(&identityv1.CreateDemoSessionRequest{Origin: localUI}))
+	noErr(t, "a demo's visitor", err)
 	issued, err := auth.CreateScriptToken(t.Context(), connect.NewRequest(&identityv1.CreateScriptTokenRequest{Origin: localUI, SessionToken: owner, Name: "nightly"}))
 	noErr(t, "issuing a script token", err)
 	script := issued.Msg.GetSecret()
 
 	return &sweptCore{
-		port:  sweptPort{ports.plugin.Client(), ports.plugin.URL},
-		owner: func() string { return passkeyLogin(t, auth, key) },
+		visitor: sweptCaller{uiCaller, visitor.Msg.GetSessionToken()},
+		port:    sweptPort{ports.plugin.Client(), ports.plugin.URL},
+		owner:   func() string { return passkeyLogin(t, auth, key) },
 		callers: map[string]sweptCaller{
 			"a viewer":                    {uiCaller, viewer.GetSessionToken()},
 			"a script token as a session": {uiCaller, script},
@@ -291,7 +321,7 @@ func ownerOnlyProcedures() []string {
 			"SetChartStart SetClientEvents",
 		"views.v1.FiefChangeService": "GetFiefChoices ProposeFief AskFiefApproval RejectFief TakeBackFiefApproval ChangeFiefLease " +
 			"ChangeFiefMode ChangeFiefRules ChangeFiefSettings AskFiefReapproval BeginFiefRevocation " +
-			"RevokeFief CloseFief",
+			"RevokeFief CloseFief GetFiefWakeSettings SetFiefWakeSettings",
 		"views.v1.FiefService": "GetFiefWaiting",
 		"views.v1.KillService": "ListKills PreviewKill BeginKill Kill AskKillClear",
 		"views.v1.SaleService": "PreviewSale BeginSale Sell CancelSale",
@@ -389,6 +419,7 @@ func wellFormed() map[string]map[string]any {
 		"views.v1.FiefChangeService/ChangeFiefSettings":         {"fiefId": "a-fief", "settings": settings, "seen": settings},
 		"views.v1.FiefChangeService/ProposeFief":                {"fiefId": "a-fief", "agentId": "an-agent", "sleeveId": "a-sleeve", "thesisId": "a-thesis", "lease": money, "conditions": conditions},
 		"views.v1.FiefChangeService/RevokeFief":                 signed,
+		"views.v1.FiefChangeService/SetFiefWakeSettings":        {"fiefId": "a-fief", "eventWakesADay": 1},
 		"views.v1.SaleService/Sell":                             signed,
 		"views.v1.SaleService/BeginSale":                        {"belowPercent": "2", "holdings": []fields{{"fiefId": "a-fief", "instrument": instrument, "quantity": "1", "pricing": "SALE_PRICING_PERCENT"}}},
 	}

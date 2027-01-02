@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-029dea3a7399
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-pricemove-test-testpricemovehasitsauditentry
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:04:38.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcef2423663

@@ -37,8 +37,8 @@ func causes() map[orchestration.Cause]agentv1.WakeCause {
 	}
 }
 
-// eventKinds are what happened to a fief. The two triggers are missing: nothing sends them yet, and
-// the contract has no word for them.
+// eventKinds are what happened to a fief. The news trigger is missing: nothing sends it yet, and the
+// contract has no word for it.
 func eventKinds() map[orchestration.EventKind]agentv1.WakeEventKind {
 	return map[orchestration.EventKind]agentv1.WakeEventKind{
 		orchestration.EventFill:            agentv1.WakeEventKind_WAKE_EVENT_KIND_FILLED,
@@ -47,6 +47,7 @@ func eventKinds() map[orchestration.EventKind]agentv1.WakeEventKind {
 		orchestration.EventActivated:       agentv1.WakeEventKind_WAKE_EVENT_KIND_ACTIVATED,
 		orchestration.EventLeaseBreach:     agentv1.WakeEventKind_WAKE_EVENT_KIND_SUSPENDED,
 		orchestration.EventKill:            agentv1.WakeEventKind_WAKE_EVENT_KIND_KILLED,
+		orchestration.EventPriceTrigger:    agentv1.WakeEventKind_WAKE_EVENT_KIND_PRICE_MOVED,
 	}
 }
 

@@ -155,7 +155,7 @@ func ChangeWords() []string {
 		// Of a fief.
 		"propose", "approve", "reject", "withdraw", "activate", "expire", "void_approval", "change_lease", "change_mode", "change_settings", "change_rules",
 		"suspend", "reapprove", "revoke", "hand_over", "close", "breach", "flow_valued", "agent_upgraded",
-		"change_schedule", "change_event_wakes",
+		"change_schedule", "change_event_wakes", "change_price_move",
 		// Of a wake.
 		"recorded", "running", "done", "failed", "timed_out",
 	}

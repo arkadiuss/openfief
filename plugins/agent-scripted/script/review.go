@@ -81,13 +81,14 @@ func told(events []*agentv1.WakeEvent) string {
 		agentv1.WakeEventKind_WAKE_EVENT_KIND_ACTIVATED:      "times the fief became active",
 		agentv1.WakeEventKind_WAKE_EVENT_KIND_SUSPENDED:      "suspensions of the fief",
 		agentv1.WakeEventKind_WAKE_EVENT_KIND_KILLED:         "kills",
+		agentv1.WakeEventKind_WAKE_EVENT_KIND_PRICE_MOVED:    "price moves",
 	}
 	count := map[agentv1.WakeEventKind]int{}
 	for _, e := range events {
 		count[e.GetKind()]++
 	}
 	var said []string
-	for kind := agentv1.WakeEventKind_WAKE_EVENT_KIND_FILLED; kind <= agentv1.WakeEventKind_WAKE_EVENT_KIND_KILLED; kind++ {
+	for kind := agentv1.WakeEventKind_WAKE_EVENT_KIND_FILLED; kind <= agentv1.WakeEventKind_WAKE_EVENT_KIND_PRICE_MOVED; kind++ {
 		if n := count[kind]; n > 0 {
 			said = append(said, fmt.Sprintf("%s: %d", words[kind], n))
 		}

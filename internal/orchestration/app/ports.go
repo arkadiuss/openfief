@@ -15,6 +15,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	"github.com/arkadiuss/openfief/internal/thesis"
 )
@@ -107,6 +108,8 @@ type Followed struct {
 	Schedule *orchestration.Schedule
 	// EventWakes is the day's cap the owner set, nil for the default.
 	EventWakes *int
+	// PriceMove is the percentage of a price move that wakes the agent, nil for none (D-304).
+	PriceMove *kernel.Decimal
 	// Through is until when scheduled wakes are dealt with, zero until the fief began.
 	Through time.Time
 	// Owed is when a scheduled wake was due that waited while the owner changed the
@@ -167,6 +170,10 @@ type FiefStore interface {
 	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule, owed, now time.Time) error
 	SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int) error
 	PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error
+	// SetPriceMove stores the price move the owner set, nil for none, and in place of the
+	// ones before the days whose closes it passes over, which Passed returns.
+	SetPriceMove(ctx context.Context, fief fiefs.ID, percent *kernel.Decimal, passed map[Instrument]kernel.Date) error
+	Passed(ctx context.Context, fief fiefs.ID) (map[Instrument]kernel.Date, error)
 	// Plan stores when the next scheduled wake is due, and Reached that one planned until then
 	// is done with, or skipped for something known.
 	Plan(ctx context.Context, fief fiefs.ID, at time.Time) error
@@ -354,6 +361,7 @@ const (
 	ChangeSchedule   ChangeKind = "schedule"
 	ChangeEventWakes ChangeKind = "event_wakes"
 	ChangeReview     ChangeKind = "review"
+	ChangePriceMove  ChangeKind = "price_move"
 )
 
 // Change is a change for the audit log (D-211): IDs and kinds, never a text or an
@@ -369,7 +377,7 @@ type Change struct {
 	Block   orchestration.Block
 	// ThesisVersion is that of a review that was written, whose text a Change never has.
 	ThesisVersion int
-	// Session is the owner's behind a schedule or a cap.
+	// Session is the owner's behind a setting.
 	Session string
 	At      time.Time
 }

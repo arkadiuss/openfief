@@ -15,7 +15,7 @@ const (
 	RecordNotOpen = "not_open"
 )
 
-// Instrument is an instrument as a review's records name it.
+// Instrument is an instrument as a review's records and a fief's list name it.
 type Instrument struct{ ISIN, Symbol string }
 
 // Unknown is why a figure isn't known; the zero Unknown is of a figure that is. Where a price of an

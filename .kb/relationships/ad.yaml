@@ -2309,3 +2309,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1deed08373af
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-movedon
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:03:50.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca8c679a6984

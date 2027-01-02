@@ -2050,3 +2050,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8499b2ca4f4
+  - type: implements
+    from: SYM-m1-orchestration-app-pricemoves-closes
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T07:00:02.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab358c311547
+  - type: covered_by
+    from: SYM-m1-orchestration-app-pricemoves-closes
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:00:02.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-636e80dc7607

@@ -2029,3 +2029,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd0a8969ab18
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-descriptor
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T09:54:03.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a5d128e3d98
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-fiefwakecadence-descriptor
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T09:54:03.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6b2f971dd63

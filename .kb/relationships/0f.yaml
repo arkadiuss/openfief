@@ -2071,3 +2071,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8aa4999f28c7
+  - type: implements
+    from: SYM-m1-orchestration-app-owner-wakes-schedulesetting
+    to: REQ-orchestration-owner-settings
+    created_at: 2027-01-02T07:58:52.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbce44bc5fcc
+  - type: covered_by
+    from: SYM-m1-orchestration-app-owner-wakes-schedulesetting
+    to: TEST-orchestration-wake-settings
+    created_at: 2027-01-02T07:58:52.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc5290f648c1
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefchanges-test-thewakechange
+    to: TEST-views-wake-settings
+    created_at: 2027-01-02T08:07:01.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d9c6812efb4

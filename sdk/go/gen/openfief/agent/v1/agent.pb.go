@@ -213,6 +213,10 @@ const (
 	WakeEventKind_WAKE_EVENT_KIND_SUSPENDED WakeEventKind = 5
 	// The fief was killed, and is active again.
 	WakeEventKind_WAKE_EVENT_KIND_KILLED WakeEventKind = 6
+	// An instrument on the fief's list closed further from its previous close than
+	// the percentage the owner set. The event doesn't name it: read the closes
+	// (ListPrices).
+	WakeEventKind_WAKE_EVENT_KIND_PRICE_MOVED WakeEventKind = 7
 )
 
 // Enum value maps for WakeEventKind.
@@ -225,6 +229,7 @@ var (
 		4: "WAKE_EVENT_KIND_ACTIVATED",
 		5: "WAKE_EVENT_KIND_SUSPENDED",
 		6: "WAKE_EVENT_KIND_KILLED",
+		7: "WAKE_EVENT_KIND_PRICE_MOVED",
 	}
 	WakeEventKind_value = map[string]int32{
 		"WAKE_EVENT_KIND_UNSPECIFIED":    0,
@@ -234,6 +239,7 @@ var (
 		"WAKE_EVENT_KIND_ACTIVATED":      4,
 		"WAKE_EVENT_KIND_SUSPENDED":      5,
 		"WAKE_EVENT_KIND_KILLED":         6,
+		"WAKE_EVENT_KIND_PRICE_MOVED":    7,
 	}
 )
 
@@ -3372,7 +3378,7 @@ const file_openfief_agent_v1_agent_proto_rawDesc = "" +
 	"\x16WAKE_CAUSE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13WAKE_CAUSE_SCHEDULE\x10\x01\x12\x15\n" +
 	"\x11WAKE_CAUSE_EVENTS\x10\x02\x12\x19\n" +
-	"\x15WAKE_CAUSE_ACTIVATION\x10\x03*\xeb\x01\n" +
+	"\x15WAKE_CAUSE_ACTIVATION\x10\x03*\x8c\x02\n" +
 	"\rWakeEventKind\x12\x1f\n" +
 	"\x1bWAKE_EVENT_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16WAKE_EVENT_KIND_FILLED\x10\x01\x12\"\n" +
@@ -3380,7 +3386,8 @@ const file_openfief_agent_v1_agent_proto_rawDesc = "" +
 	"\x1bWAKE_EVENT_KIND_RULE_DENIED\x10\x03\x12\x1d\n" +
 	"\x19WAKE_EVENT_KIND_ACTIVATED\x10\x04\x12\x1d\n" +
 	"\x19WAKE_EVENT_KIND_SUSPENDED\x10\x05\x12\x1a\n" +
-	"\x16WAKE_EVENT_KIND_KILLED\x10\x06*o\n" +
+	"\x16WAKE_EVENT_KIND_KILLED\x10\x06\x12\x1f\n" +
+	"\x1bWAKE_EVENT_KIND_PRICE_MOVED\x10\a*o\n" +
 	"\vThesisHolds\x12\x1c\n" +
 	"\x18THESIS_HOLDS_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10THESIS_HOLDS_YES\x10\x01\x12\x13\n" +

@@ -225,6 +225,7 @@ func (s *fiefChangeService) fail(ctx context.Context, err error) *connect.Error 
 		{fiefchange.ErrNotOwner, connect.CodePermissionDenied},
 		{fiefchange.ErrUnknownFief, connect.CodeNotFound},
 		{fiefchange.ErrInvalid, connect.CodeInvalidArgument},
+		{fiefchange.ErrNoCalendar, connect.CodeUnavailable},
 	} {
 		if errors.Is(err, c.class) {
 			return connect.NewError(c.code, kernel.PublicTextOf(err))
