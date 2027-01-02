@@ -42,7 +42,8 @@ mockups/wakes/serve.sh shots 02   # only the pages whose name starts with 02
 | The card *Wakes* | How many event wakes the day has used |
 | The states above the form | Whether the fief is suspended, a kill holds it, or agents are off |
 | A wake for a price move | In the wake's record: which instrument moved, how far and on which day, for the review's first line and its row in the earlier reviews |
-| A move that couldn't be told | Not offered today. A close that is disputed counts for nothing, so no move is told and nobody is told that. The last but one card of `02-states` draws the line the page would need |
+
+A close that two sources differ on tells no move. The fief's page already lists disputed prices beside its value, each with its instrument and day, so the wake settings add no line of their own for it.
 
 ## Readings of mine
 
