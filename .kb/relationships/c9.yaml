@@ -2225,3 +2225,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edbc89719b73
+  - type: implements
+    from: SYM-m1-plugins-operator-status-whynotasked
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:29.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ace512c6ec6d
+  - type: covered_by
+    from: SYM-m1-plugins-operator-status-whynotasked
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:29.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b8b18db4807

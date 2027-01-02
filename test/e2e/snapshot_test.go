@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+
+	"github.com/arkadiuss/openfief/test/e2e/snapshotcheck"
 )
 
 // The upgrade run compares what the published release stored with what the upgraded install holds (D-161). It reads
@@ -35,6 +37,18 @@ import (
 //   - Sessions, ceremonies and enrollment codes are ephemeral, the revaluation queue is a work queue, and the
 //     migrations' own bookkeeping records the new migrations.
 //
+// Those are the exceptions of the upgrade from firstRelease. From a later release, which has the migrations above,
+// revalued_at alone is derived (its valuation rules' version is this checkout's), nothing is renamed, and
+// identity.audit_log, which that release keeps already, may have grown as attention.* may.
+// identity.plugin_generations holds the generation of each plugin that the core last saw: the run itself upgrades the
+// UI, and the core enters an install or an upgrade up to a minute later, before or after a snapshot, so generation and
+// observed_at are left out, and a plugin's row may be added but not lost.
+//
+// A new day is no difference: the core values each day of its time zone (--time-zone, Europe/Warsaw), so a run that
+// crosses midnight there finds the derived valuation tables with that day too. Rows of days up to the newest one of
+// the first snapshot are compared as above; only rows of later days may be added, in valuation.holding_valuations,
+// and an account's valued_through in valuation.account_status may move past it (snapshotcheck).
+//
 // snapshotSchemas are the schemas the contexts own; River's tables and the migrations' are left out.
 func snapshotSchemas() []string {
 	return []string{"attention", "demo", "identity", "ingest", "ledger", "portfolio", "valuation"}
@@ -47,6 +61,12 @@ func ephemeralTables() []string {
 
 // derivedColumns are left out of a table's rows: what the valuation rules derive, and what a migration moved.
 func derivedColumns() map[string][]string {
+	if !fromFirstRelease() {
+		return map[string][]string{
+			"valuation.account_status":    {"revalued_at"},
+			"identity.plugin_generations": {"generation", "observed_at"},
+		}
+	}
 	return map[string][]string{
 		"valuation.holding_valuations": {"net", "liquidation", "tax_cost", "sale_cost", "net_missing", "liquidation_missing"},
 		"valuation.account_status":     {"revalued_at"},
@@ -56,12 +76,18 @@ func derivedColumns() map[string][]string {
 
 // derivedRows leaves a row out of a table: the recorded rules version.
 func derivedRows() map[string]string {
+	if !fromFirstRelease() {
+		return nil
+	}
 	return map[string]string{"valuation.settings": `key <> 'rules_version'`}
 }
 
 // renamedColumns is the one column whose stored values a migration rewrites: what a published row's column should
 // read after the upgrade.
 func renamedColumns() map[string]map[string]string {
+	if !fromFirstRelease() {
+		return nil
+	}
 	return map[string]map[string]string{
 		"ledger.accounts": {"institution": `CASE "institution" WHEN 'treasury-bonds' THEN 'pl-treasury-bonds' ELSE "institution" END`},
 	}
@@ -80,7 +106,25 @@ func upgraded(tables []tableSpec) []tableSpec {
 
 // growingTables only gain rows: every row of before must be in after, and more may be.
 func growingTables() []string {
-	return []string{"attention.items", "attention.changes", "attention.outbox", "attention.published"}
+	tables := []string{"attention.items", "attention.changes", "attention.outbox", "attention.published"}
+	if !fromFirstRelease() {
+		tables = append(tables, "identity.audit_log", "identity.plugin_generations")
+	}
+	return tables
+}
+
+// datedTables are the derived valuation tables that a new day changes, with the column that holds the day.
+func datedTables() map[string]datedColumn {
+	return map[string]datedColumn{
+		"valuation.holding_valuations": {column: "date", days: snapshotcheck.RowPerDay},
+		"valuation.account_status":     {column: "valued_through", days: snapshotcheck.DayReached},
+	}
+}
+
+// datedColumn is the column of a table that holds a row's day, and what that day says.
+type datedColumn struct {
+	column string
+	days   snapshotcheck.Days
 }
 
 // tableSpec is what to hash of one table: the columns, and a row filter, or "" for every row.
@@ -88,54 +132,50 @@ type tableSpec struct {
 	name, columns, where string
 }
 
-// query returns the SELECT that prints the table's rows as their hashes, one line each: name|hash.
+// query returns the SELECT that prints the table's rows as their hashes, one line each: name|hash, or for a table
+// with days name|day hash. ROW(...)::text is the text of a record of the same columns.
 func (s tableSpec) query() string {
-	q := fmt.Sprintf(`SELECT '%s', md5(r::text) FROM (SELECT %s FROM %s`, s.name, s.columns, s.name)
-	if s.where != "" {
-		q += " WHERE " + s.where
+	key, from := `md5(ROW(`+s.columns+`)::text)`, s.name
+	if d, dated := datedTables()[s.name]; dated {
+		key = `to_char("` + d.column + `", 'YYYY-MM-DD') || ' ' || ` + key
 	}
-	return q + ") r;\n"
+	if s.where != "" {
+		from += " WHERE " + s.where
+	}
+	return fmt.Sprintf("SELECT '%s', %s FROM %s;\n", s.name, key, from)
 }
 
 // snapshot is the hashed rows of the tables it names.
 type snapshot struct {
 	tables []tableSpec
 	// rows maps a table to its rows' hashes and how many rows have each.
-	rows map[string]map[string]int
+	rows map[string]snapshotcheck.Rows
 }
 
 // count returns the number of rows the snapshot holds of table.
 func (s *snapshot) count(table string) int {
-	n := 0
-	for _, c := range s.rows[table] {
-		n += c
-	}
-	return n
+	return s.rows[table].Count()
 }
 
-// surplus returns how many rows of a have no equal row in b: the rows a holds more of than b.
-func surplus(a, b map[string]int) int {
-	n := 0
-	for hash, count := range a {
-		if d := count - b[hash]; d > 0 {
-			n += d
-		}
+// newest is the latest day of the rows the snapshot holds.
+func (s *snapshot) newest() string {
+	rows := make([]snapshotcheck.Rows, 0, len(s.rows))
+	for _, r := range s.rows {
+		rows = append(rows, r)
 	}
-	return n
+	return snapshotcheck.Newest(rows...)
 }
 
 // compare returns what differs between s, taken before the upgrade, and after: rows of s that are gone or changed
-// and, but for the growing tables, rows that were added or changed. It prints counts only.
+// and, but for the growing tables and later days, rows that were added or changed. It prints counts only.
 func (s *snapshot) compare(after *snapshot) []string {
-	var diffs []string
+	diffs := make([]string, 0, len(s.tables))
+	newest := s.newest()
 	for _, spec := range s.tables {
-		was, now := s.rows[spec.name], after.rows[spec.name]
-		if lost := surplus(was, now); lost > 0 {
-			diffs = append(diffs, fmt.Sprintf("%s: %d of %d rows are gone or changed", spec.name, lost, s.count(spec.name)))
+		table := snapshotcheck.Table{
+			Name: spec.name, Days: datedTables()[spec.name].days, Grows: slices.Contains(growingTables(), spec.name),
 		}
-		if added := surplus(now, was); added > 0 && !slices.Contains(growingTables(), spec.name) {
-			diffs = append(diffs, fmt.Sprintf("%s: %d rows were added or changed (%d before, %d after)", spec.name, added, s.count(spec.name), after.count(spec.name)))
-		}
+		diffs = append(diffs, table.Compare(s.rows[spec.name], after.rows[spec.name], newest)...)
 	}
 	return diffs
 }
@@ -253,7 +293,10 @@ func tablesFrom(lines []string) ([]tableSpec, error) {
 		if !ok {
 			return nil, fmt.Errorf("%w: %q", errQuery, line)
 		}
-		if slices.Contains(ephemeralTables(), table) || slices.Contains(derivedColumns()[table], column) {
+		// A day reached is compared as the row's day, not as part of its hash (datedTables).
+		d := datedTables()[table]
+		reached := d.days == snapshotcheck.DayReached && column == d.column
+		if reached || slices.Contains(ephemeralTables(), table) || slices.Contains(derivedColumns()[table], column) {
 			continue
 		}
 		expression := `"` + column + `"`
@@ -280,9 +323,9 @@ func takeSnapshot(ctx context.Context, k *kube, tables []tableSpec) (*snapshot, 
 	if err != nil {
 		return nil, err
 	}
-	snap := &snapshot{tables: tables, rows: make(map[string]map[string]int, len(tables))}
+	snap := &snapshot{tables: tables, rows: make(map[string]snapshotcheck.Rows, len(tables))}
 	for _, spec := range tables {
-		snap.rows[spec.name] = map[string]int{}
+		snap.rows[spec.name] = snapshotcheck.Rows{}
 	}
 	for line := range strings.SplitSeq(strings.TrimSpace(out), "\n") {
 		if line == "" {

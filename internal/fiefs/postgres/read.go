@@ -30,7 +30,7 @@ const readFief = `
 				'exit', h.exit_reserve::text, 'lacks', h.lacks::text) ORDER BY h.isin, h.symbol), '[]')
 			FROM fiefs.holding h WHERE h.fief_id = f.fief_id),
 		(SELECT COALESCE(json_agg(json_build_object('fill', l.execution_id, 'isin', l.isin, 'symbol', l.symbol, 'opened', l.opened::text,
-				'units', l.units::text, 'cost', l.cost::text) ORDER BY l.opened, l.execution_id), '[]')
+				'units', l.units::text, 'cost', l.cost::text, 'at', l.opened_at) ORDER BY l.opened, l.execution_id), '[]')
 			FROM fiefs.lot l WHERE l.fief_id = f.fief_id),
 		(SELECT COALESCE(json_agg(json_build_object('kind', b.kind, 'fill', b.execution_id) ORDER BY b.seq), '[]')
 			FROM fiefs.breach b WHERE b.fief_id = f.fief_id),
@@ -94,6 +94,8 @@ type lotRow struct {
 	Opened string `json:"opened"`
 	Units  string `json:"units"`
 	Cost   string `json:"cost"`
+	// At is when the broker filled the buy, nil for a row without it.
+	At *time.Time `json:"at"`
 }
 
 type breachRow struct {
@@ -162,6 +164,12 @@ func (r *fiefRow) record(d *decoder, id fiefs.ID) app.Record {
 			Instrument: d.instrument(l.ISIN, l.Symbol), Opened: decode(d, l.Opened, kernel.ParseDate),
 			Quantity: d.units(l.Units), Cost: d.money(l.Cost), Origin: app.LotOrigin(fiefs.FillID(l.Fill)),
 		})
+		if l.At != nil {
+			if out.LotTimes == nil {
+				out.LotTimes = map[fiefs.FillID]time.Time{}
+			}
+			out.LotTimes[fiefs.FillID(l.Fill)] = l.At.UTC()
+		}
 	}
 	return out
 }

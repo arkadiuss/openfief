@@ -1966,3 +1966,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e091f71018a
+  - type: implements
+    from: SYM-m1-plugins-app-handover-checkhandover
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:25:46.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b2867f360f
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-checkhandover
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:25:46.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3abf2a3382bc
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-checkhandover
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:25:46.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b24624d42dcf
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-grantauditentries
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T22:48:12.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1934b715bd6a

@@ -1574,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2afd72f4250
+  - type: specified_by
+    from: REQ-tooling-release-ci-gate
+    to: SCEN-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:25.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c320a54b40a4
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest
     to: REQ-orchestration-review-written
@@ -1672,3 +1679,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b231860bca4
+  - type: implements
+    from: SYM-m1-tools-archtest-root-kernelamounts
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:22:44.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fc64f76f1c1
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-kernelamounts
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:22:44.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c36637582ec6
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-applyas
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:33:57.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e49f243e8adb

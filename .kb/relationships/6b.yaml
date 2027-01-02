@@ -2058,6 +2058,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-277fe5b45ad1
   - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-dated
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:23:46.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0470a4c82859
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-dated
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:23:46.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2013626333a3
+  - type: implements
     from: SYM-m1-orchestration-review-reviewtexts-count
     to: REQ-orchestration-review-shape
     created_at: 2027-01-01T16:51:44.569Z
@@ -2127,3 +2141,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e70556a9f3f1
+  - type: implements
+    from: SYM-m1-tools-archtest-root-isport
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:36:45.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-834a621c2ef1
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-isport
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:36:45.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d1c797d1ac
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-settingsimages
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:15:21.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad123b4d3eae

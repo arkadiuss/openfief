@@ -89,17 +89,20 @@ func (a *Auth) FinishKill(ctx context.Context, origin, token, ceremonyID string,
 	out := SignedKill{Order: identity.KillOrder{
 		Session: s.ID, Origin: o, Scope: identity.KillScope{Kind: state.Kind, ID: state.ID}, ExpiresAt: c.ExpiresAt,
 	}}
-	person, keys, err := a.signers(ctx, o)
+	refused := func(err error) error {
+		return a.killRefused(ctx, &s, &out.Order.Scope, err)
+	}
+	person, keys, err := a.signersOf(ctx, o, refused)
 	if err != nil {
 		return SignedKill{}, err
 	}
 	got, sig, err := a.ceremonies.FinishKill(o, &person, keys, &out.Order, state.Nonce, credential)
 	if err != nil {
-		return SignedKill{}, fmt.Errorf("%w: %w", ErrKillNotSigned, err)
+		return SignedKill{}, refused(fmt.Errorf("%w: %w", ErrKillNotSigned, err))
 	}
 	by, err := a.signedBy(o, keys, &got)
 	if err != nil {
-		return SignedKill{}, fmt.Errorf("%w: %w", ErrKillNotSigned, err)
+		return SignedKill{}, refused(fmt.Errorf("%w: %w", ErrKillNotSigned, err))
 	}
 	out.Signature = sig
 	soon, cancel := context.WithTimeout(ctx, killPatience)
@@ -107,7 +110,7 @@ func (a *Auth) FinishKill(ctx context.Context, origin, token, ceremonyID string,
 	err = a.briefly(soon, func(ctx context.Context) error { return a.useSigner(ctx, &s, by) })
 	switch {
 	case errors.Is(err, ErrSignatureRefused):
-		return SignedKill{}, fmt.Errorf("%w: %w", ErrKillNotSigned, err)
+		return SignedKill{}, refused(fmt.Errorf("%w: %w", ErrKillNotSigned, err))
 	case errors.Is(err, ErrInvalidSession):
 		return SignedKill{}, err
 	case err != nil:

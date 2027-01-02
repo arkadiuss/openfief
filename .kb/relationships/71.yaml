@@ -1805,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a39018ac5ea9
+  - type: implements
+    from: SYM-m1-plugins-cli-handover-grantwords
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:31:33.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-265ba0a23c3e
+  - type: covered_by
+    from: SYM-m1-plugins-cli-handover-grantwords
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:31:33.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee764aab0a70

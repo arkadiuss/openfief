@@ -1805,20 +1805,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-969d1df68a20
-  - type: implements
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-killed
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:43:58.713Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6421742f0850
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-killed
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:43:58.864Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4e7589fd0967
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-bind
     to: TEST-identity-grants-end-with-install
@@ -2078,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb52625e163e
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-authfixture-entriesof
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:07:38.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83b982d6a29d

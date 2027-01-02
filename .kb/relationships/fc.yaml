@@ -1889,3 +1889,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ed831a130e9
+  - type: specified_by
+    from: REQ-plugins-signed-config-schema
+    to: SCEN-plugins-signed-schema
+    created_at: 2027-01-02T01:14:51.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-886508b8f0cc

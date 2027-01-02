@@ -102,6 +102,10 @@ type Record struct {
 	// Lots are the fief's own, each opened by one of its buys' fills. How a
 	// fief appears in the account's ledger is open (OQ-33).
 	Lots []ledger.Lot
+	// LotTimes is when the broker filled the buy of each lot, by the fill that
+	// opened it: what orders the lots of one day (ConsumeLots). It lacks one
+	// whose time isn't stored.
+	LotTimes map[fiefs.FillID]time.Time
 	// Version counts the changes to the fief. A change is stored only over the
 	// version it was computed from.
 	Version int64
@@ -391,18 +395,8 @@ type Signers interface {
 // Event says that something of a fief changed, naming records by ID and never
 // an amount or a quantity (GR-12).
 type Event struct {
-	// Kind is what changed and how: "fief." with the lifecycle's event or EventAgentUpgraded,
-	// "intent." or "order." with the state it is in now, "order.corrected" and
-	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
-	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
-	// kind of difference, "broker_event.refused", "placement.unknown",
-	// "order.settled_by_owner", "order.ended_by_list", "order.sending" and
-	// "order.cancel_requested", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
-	// "kept_fill.booked_outside", both of no fief. "by_hand." and "held", "missing",
-	// "import_changed" or "not_the_order" are of an order the owner places by hand (D-291).
-	// "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
-	// intent.
-	Kind string
+	// Kind is what changed and how (eventkinds.go).
+	Kind EventKind
 	Fief fiefs.ID
 	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version of it
 	// that the fief followed as the change was made, its latest, 0 for none (D-250). Whoever
@@ -421,6 +415,9 @@ type Event struct {
 	Kill  KillID
 	// Fill is the execution ID of the fill behind the change, if any.
 	Fill fiefs.FillID
+	// OwnersAnswer says that the change is the owner's answer to an intent of the agent's,
+	// which the agent is woken for.
+	OwnersAnswer bool
 	// Approval is the owner's approval of the change, if it had one.
 	Approval fiefs.Approval
 	// Session is the owner's session behind a change that needs no approval, for the
@@ -448,19 +445,6 @@ type Event struct {
 	// broker, if the change is one. The numbers are in the record alone.
 	Reconciliation string
 	At             time.Time
-}
-
-// EventKinds returns every kind of event the use cases of the fiefs publish, for whoever
-// has to handle each.
-func EventKinds() []string {
-	others := []string{"fief.propose", "flow.valued", EventAgentUpgraded}
-	events := fiefs.Events()
-	out := make([]string, 0, len(events)+len(others))
-	out = append(out, others...)
-	for _, e := range events {
-		out = append(out, "fief."+string(e))
-	}
-	return out
 }
 
 // Names are whose a fief is, as a record of its changes names it.

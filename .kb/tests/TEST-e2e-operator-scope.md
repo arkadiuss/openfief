@@ -10,7 +10,7 @@ id: TEST-e2e-operator-scope
 type: test
 proof_contract:
   version: kibi.proof-contract.v1
-  integration: e2e
+  integration: e2e-bundle
   required_proofs:
     - symbol_id: SYM-e2e-scope-test-bundle-operator-scope
       target: default

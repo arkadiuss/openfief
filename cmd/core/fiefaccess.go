@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log/slog"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -407,7 +406,7 @@ func (o fiefPlacing) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 	seen := map[fiefs.ID]bool{}
 	for i := range events {
 		id := events[i].Fief
-		if id == "" || seen[id] || !strings.HasPrefix(events[i].Kind, "fief.") {
+		if id == "" || seen[id] || !events[i].Kind.OfFief() {
 			continue
 		}
 		seen[id] = true

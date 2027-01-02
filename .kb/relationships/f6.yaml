@@ -1952,3 +1952,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a703ee1fb2e
+  - type: implements
+    from: SYM-m1-plugins-settings-secrecy-found
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:59:47.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cbca2068f99
+  - type: covered_by
+    from: SYM-m1-plugins-settings-secrecy-found
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:59:47.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acac24d93c23
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T05:59:21.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f0e2a2f91fb
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T05:59:21.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ca878ffdea7
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T05:59:21.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d18ddf48552
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T05:59:21.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ff314c18c88

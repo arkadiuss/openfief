@@ -128,7 +128,8 @@ func RenderProposal(p *app.Proposal) string {
 	b.WriteString("\n")
 	config := noneText
 	if len(p.Plugin.Config) > 0 {
-		config = shown(string(p.Plugin.Config))
+		secrecy := plugins.SecretSettings(m.ConfigSchema)
+		config = shown(string(secrecy.Redact(p.Plugin.Config)))
 	}
 	fmt.Fprintf(&b, "\nConfig given: %s\n", config)
 	writeShared(&b, p.Shared)
@@ -183,7 +184,7 @@ func describeSchema(schema []byte) []string {
 		AdditionalProperties *bool                      `json:"additionalProperties"`
 	}
 	if json.Unmarshal(schema, &doc) != nil || len(doc.Properties) == 0 {
-		return []string{"a JSON Schema; --print shows it in full"}
+		return []string{"a JSON Schema that lists no settings"}
 	}
 	names := make([]string, 0, len(doc.Properties))
 	for n := range doc.Properties {
@@ -204,31 +205,14 @@ func describeSchema(schema []byte) []string {
 	return out
 }
 
-// propertyType names a schema property's type, or its allowed values.
+// propertyType is plugins.SettingType with each of its names shown.
 func propertyType(raw json.RawMessage) string {
-	var p struct {
-		Type any   `json:"type"`
-		Enum []any `json:"enum"`
-	}
-	if json.Unmarshal(raw, &p) != nil {
-		return "any"
-	}
-	if len(p.Enum) > 0 {
-		vals := make([]string, 0, len(p.Enum))
-		for _, v := range p.Enum {
-			vals = append(vals, shown(fmt.Sprint(v)))
-		}
-		return "one of " + strings.Join(vals, ", ")
-	}
-	switch t := p.Type.(type) {
-	case string:
-		return shown(t)
-	case []any:
-		ts := make([]string, 0, len(t))
-		for _, x := range t {
-			ts = append(ts, shown(fmt.Sprint(x)))
-		}
-		return strings.Join(ts, " or ")
+	values, oneOf := plugins.SettingTypes(raw)
+	switch {
+	case oneOf:
+		return "one of " + strings.Join(shownAll(values), ", ")
+	case len(values) > 0:
+		return strings.Join(shownAll(values), " or ")
 	}
 	return "any"
 }
@@ -262,11 +246,11 @@ func RenderUninstallPlan(plan *app.UninstallPlan) string {
 // WriteInstances writes the installed instances as a table.
 func WriteInstances(w io.Writer, instances []app.Instance) error {
 	var b strings.Builder
-	b.WriteString("NAME\tIMAGE\tSIGNATURE\tREADY\tGRANT\tPENDING APPROVAL\n")
+	b.WriteString("NAME\tIMAGE\tSIGNATURE\tREADY\tUP TO DATE\tGRANT\tPENDING APPROVAL\n")
 	for i := range instances {
 		in := &instances[i]
 		b.WriteString(strings.Join(shownAll([]string{
-			in.Name, orDash(in.Image), orDash(in.Signature), orDash(in.Ready), yesNo(in.HasGrant), yesNo(in.Pending),
+			in.Name, orDash(in.Image), orDash(in.Signature), orDash(in.Ready), orDash(in.UpToDate), yesNo(in.HasGrant), yesNo(in.Pending),
 		}), "\t") + "\n")
 	}
 	tw := tabwriter.NewWriter(w, 0, 0, tablePadding, ' ', 0)

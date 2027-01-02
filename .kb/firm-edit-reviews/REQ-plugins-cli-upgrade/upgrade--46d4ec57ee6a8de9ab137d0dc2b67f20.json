@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/cli/upgrade.go",
+  "symbol": "upgrade",
+  "verdict": "keeps",
+  "note": "Still verifies, shows the permissions diff and applies only once confirmed; an instance Git applies is asked about once more.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:4073ca8ef8f7328661d3b887be413660484267303c6696c5cedc652847237393",
+  "startLine": 15,
+  "endLine": 49,
+  "recordedAt": "2027-01-02T03:45:16.781Z"
+}

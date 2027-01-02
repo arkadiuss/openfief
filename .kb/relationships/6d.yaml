@@ -1938,20 +1938,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce28e469a517
-  - type: implements
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-decided
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:44:10.602Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b6ba6114df75
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-decided
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:44:10.742Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2f7caa302f53
   - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-fiefaccess-agentinstall
     to: TEST-core-fief-leased-to-install
@@ -2267,3 +2253,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-076ef30b6d57
+  - type: implements
+    from: SYM-m1-identity-app-refusedsignatures-auth-drainaudit
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:05:07.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e111729fd16
+  - type: covered_by
+    from: SYM-m1-identity-app-refusedsignatures-auth-drainaudit
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:05:07.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e216bf4a8c0
+  - type: implements
+    from: SYM-m1-tools-archtest-root-computed
+    to: REQ-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:37:00.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbacfef558ff
+  - type: covered_by
+    from: SYM-m1-tools-archtest-root-computed
+    to: TEST-tooling-archtest-root-amounts
+    created_at: 2027-01-01T18:37:00.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c32615e7e7ce
+  - type: verified_by
+    from: SCEN-plugins-cli-export
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:07:51.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd96faba1eb
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-fieldof
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:28:45.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1243b415334b
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-fieldof
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:28:45.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c381a8b291d4

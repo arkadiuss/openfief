@@ -43,6 +43,9 @@ type fakeCluster struct {
 	grants    map[string]plugins.Grant
 	instances []app.Instance
 	signers   []plugins.Signer
+	// ownership is what Ownership reports; released names what Release gave up.
+	ownership app.Ownership
+	released  []string
 	deleted   []string
 	// granted is what each Create's grant approves.
 	granted []plugins.Permissions
@@ -102,6 +105,15 @@ func (c *fakeCluster) ClusterService(_ context.Context, cs plugins.ClusterServic
 func (c *fakeCluster) Delete(_ context.Context, name string, secrets []string) error {
 	c.deleted = append(append(c.deleted, name), secrets...)
 	c.instances = slices.DeleteFunc(c.instances, func(i app.Instance) bool { return i.Name == name })
+	return nil
+}
+
+func (c *fakeCluster) Ownership(context.Context, string) (app.Ownership, error) {
+	return c.ownership, nil
+}
+
+func (c *fakeCluster) Release(_ context.Context, name string, _ *app.Ownership) error {
+	c.released = append(c.released, name)
 	return nil
 }
 

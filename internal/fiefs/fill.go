@@ -170,7 +170,7 @@ type Purchase struct {
 }
 
 // Sale is one fill of a sale: the units of the instrument it sold, the price
-// of each, the cost of the lots it consumed (FIFO, ledger.ConsumeFIFO, which
+// of each, the cost of the lots it consumed (FIFO, app.ConsumeLots, which
 // consumes no more than the fief's lots hold), the gross proceeds and the fee.
 // A fill is one record, booked at once: its fee and its proceeds are never two
 // steps.

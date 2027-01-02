@@ -56,12 +56,12 @@ classDiagram
   class Plugin {
     metadata.name : the instance name
     spec.image : repository@sha256 digest
-    spec.manifest : capabilities, egress, secrets, dataTiers, configSchema, browserPath, egressFromConfig, clusterService, crossCheckPrices, statementFiles, marketData, fiefInstruments, institutions, bondTerms, indexLevels, indexReadings
+    spec.manifest : capabilities, egress, secrets, dataTiers, configSchema (optional), browserPath, egressFromConfig, clusterService, crossCheckPrices, statementFiles, marketData, fiefInstruments, institutions, bondTerms, indexLevels, indexReadings
     spec.config : JSON object
     spec.clusterService : namespace, service, port
     spec.extraCa : bool
     spec.caBundleSha256 : string
-    status.conditions : Ready, ApprovalRequired, SignatureVerified, CABundleMissing
+    status.conditions : Ready, UpToDate, ApprovalRequired, SignatureVerified, CABundleMissing
     status.deployed : the PluginSpec that runs now, none while another image starts
     status.lastDeployed : the PluginSpec that ran last, while another image starts or an outage stops it
     status.effective : Permissions
@@ -138,7 +138,7 @@ The NetworkPolicy denies both directions by default. It admits ingress only from
 flowchart TD
   start(["Reconcile openfief/NAME"]) --> exists{"Plugin exists?"}
   exists -- "no, deleted" --> drop["Remove NAME's allow-list key.<br/>Garbage collection removes the rest."]
-  exists -- yes --> check["pluginFromSpec and ValidateConfig check the current version.<br/>verify: ParseImageRef, then signature and manifest label"]
+  exists -- yes --> check["pluginFromSpec checks the current version.<br/>verify: ParseImageRef, then signature and manifest label.<br/>ValidateConfig: config against the signed schema, once verified"]
   check --> grant{"PluginGrant NAME?"}
   grant -- "none" --> nogrant["NoGrant: everything requested is pending"]
   grant -- "invalid" --> badgrant["InvalidGrant: approves nothing"]
@@ -161,7 +161,7 @@ flowchart TD
   unpublish --> status
 ```
 
-"Deployable" means the spec is valid, its config passes the manifest's JSON Schema, and the image check below returned `True`. `ValidateConfig` treats a missing config as `{}` and gives the schema a loader that refuses every `$ref` outside the schema itself, so a schema can't make the operator read a file or reach the network.
+"Deployable" means the spec is valid, its config passes the JSON Schema of the signed manifest label, and the image check below returned `True`. `ValidateConfig` treats a missing config as `{}` and gives the schema a loader that refuses every `$ref` outside the schema itself, so a schema can't make the operator read a file or reach the network.
 
 These cases are worth tracing:
 
@@ -174,11 +174,13 @@ These cases are worth tracing:
 
 `Ready`'s reason gives the first cause: `Running`, `RunningPreviousVersion`, `Progressing` (Deployment not yet available), `NoGrant`, `InvalidGrant`, `InvalidPreviousVersion`, `BrowserPathHeld`, `SecretHeld`, `NameTaken`, `ClusterUnavailable`, `AwaitingApproval`, `NothingGranted`, `InvalidSpec`, `InvalidConfig` or `SignatureNotVerified` ([status.go](../../internal/plugins/operator/status.go)). Messages are capped at 1024 bytes.
 
+**`UpToDate`** (D-308) says whether what the `Plugin` asks for is what runs, which `Ready` doesn't: the old version stays ready while a new one is refused or waits. It is `True/Running` only when the rollout runs the current spec and its Deployment is available. While it does but the pod isn't available, it is `False/RollingOut`, or `False/ProgressDeadlineExceeded` once the Deployment gives up, which is how an image the kubelet can't pull shows: the operator reads no pods. Otherwise it is `False` with what keeps the current spec from running: `Ready`'s reason, the signature's own reason in place of `SignatureNotVerified`, or `AwaitingApproval` while an earlier version runs. A refused change of the config alone is `False` too, although the image is the same. A reader takes the condition as `Unknown` when it is absent or its `observedGeneration` isn't the `Plugin`'s generation, as `openfief plugin list` does. `kubectl get plugins` shows it as `Up to date`.
+
 **An extra CA bundle.** The operator never reads an instance's CA bundle Secret, `<instance>--ca-bundle`: its Role reads no Secret (D-15, D-29), and the bundle is no exception. Instead the owner's CLI, `openfief plugin ca-bundle set <instance> <pem-file>`, checks the file, writes the Secret and stamps the SHA-256 of what it holds on the `Plugin` as `spec.caBundleSha256` ([Plugins](plugins.md#installing-with-the-cli)). The operator copies that stamp to the pod template (above), so a rotation rolls the pod, and reads the `CABundleMissing` condition from the spec alone (`plugins.CABundleStateOf`):
 
 | `CABundleMissing` | Reason | When | What to do |
 |---|---|---|---|
-| `True` | `ChecksumNotStamped` | `spec.extraCa` is set and no `spec.caBundleSha256` is, so no bundle was set and the plugin likely trusts only the system's roots | run `openfief plugin ca-bundle set <instance> <pem-file>`, or apply what its `--print` writes |
+| `True` | `ChecksumNotStamped` | `spec.extraCa` is set and no `spec.caBundleSha256` is, so no bundle was set and the plugin likely trusts only the system's roots | run `openfief plugin ca-bundle set <instance> <pem-file>`, or apply what its `--export` writes |
 | `False` | `ChecksumStamped` | a checksum is stamped | nothing |
 | absent | | `spec.extraCa` isn't set | nothing |
 
@@ -206,12 +208,12 @@ flowchart TD
   label --> keep["cache the signed image"] --> decide{"TrustPolicy.Decide"}
   decide -- "no signature at all" --> unsigned["False: Unsigned"]
   decide -- "only untrusted signers" --> untrusted["False: UntrustedSigner,<br/>status.untrustedSigners names them"]
-  decide -- "label is not spec.manifest" --> mismatch["False: ManifestMismatch"]
+  decide -- "label is not spec.manifest,<br/>its config schema aside when absent" --> mismatch["False: ManifestMismatch"]
   decide -- "catalog pins the digest,<br/>its publisher signed" --> verified["True: Verified"]
   decide -- "another trusted signer" --> signed["True: SignedByTrustedSigner"]
 ```
 
-`PolicyVerifier` ([verify.go](../../internal/plugins/operator/verify.go)) turns the outcome into the `SignatureVerified` condition, so the status tells a [verified plugin](../glossary.md) from one only signed by a trusted signer (D-56). It runs for the current spec with its manifest, and again for the previous version with that version's manifest when the previous version would keep running. While the current spec's condition is `True`, `status.signature` also names who signed: `trust` (`Verified` or `Unverified`), the signer's kind (`OpenFiefCI`, `Publisher` or `Owner`) and its name, such as `openfief-ci` or a name from `signers.json`. The core reads it, with the condition, to show each instance's trust in the [read API](read-api.md) and the [built-in UI](ui.md) (D-56); the condition's reason alone can't tell OpenFief's CI from an owner's signer. It is absent while the condition isn't `True`. When a reconcile newly refuses the current image, because `SignatureVerified` turns `False`, or stays `False` for another reason or a new generation, the operator also records a `Warning` event on the `Plugin` with the condition's reason and message and the action `VerifySignature` (`newlyRefused` in [reconciler.go](../../internal/plugins/operator/reconciler.go)), so `kubectl describe plugin` says why nothing runs; reconciles of the same refusal record no more.
+`PolicyVerifier` ([verify.go](../../internal/plugins/operator/verify.go)) turns the outcome into the `SignatureVerified` condition, so the status tells a [verified plugin](../glossary.md) from one only signed by a trusted signer (D-56). The `Verification` carries the signed label's config schema, and `spec.config` is checked against that one, never against a copy in the `Plugin`, which may leave it out (D-308). It runs for the current spec with its manifest, and again for the previous version with that version's manifest when the previous version would keep running. While the current spec's condition is `True`, `status.signature` also names who signed: `trust` (`Verified` or `Unverified`), the signer's kind (`OpenFiefCI`, `Publisher` or `Owner`) and its name, such as `openfief-ci` or a name from `signers.json`. The core reads it, with the condition, to show each instance's trust in the [read API](read-api.md) and the [built-in UI](ui.md) (D-56); the condition's reason alone can't tell OpenFief's CI from an owner's signer. It is absent while the condition isn't `True`. When a reconcile newly refuses the current image, because `SignatureVerified` turns `False`, or stays `False` for another reason or a new generation, the operator also records a `Warning` event on the `Plugin` with the condition's reason and message and the action `VerifySignature` (`newlyRefused` in [reconciler.go](../../internal/plugins/operator/reconciler.go)), so `kubectl describe plugin` says why nothing runs; reconciles of the same refusal record no more.
 
 An image signed only by signers the operator doesn't trust is refused apart from an unsigned one, as `UntrustedSigner`, and the status names who signed it, so the owner can trust that signer (D-45) or recognise a forgery (D-169). The cosign adapter (`untrustedSigner` in [verifier.go](../../internal/plugins/cosign/verifier.go)) names a bundle that no trusted signer's check accepted only when it is itself a valid `cosign sign` signature over the image digest. A keyless bundle must pass every check a trusted one does against the same trust root, the Fulcio chain, the SCT, the Rekor entry and the timestamp, all but the certificate identity, and is named by its certificate's subject and issuer, with the source repository and ref when the certificate has them, as `<subject> (issuer <issuer>, source <repository>, ref <ref>)`, so a signature by OpenFief's reusable workflow called from another repository reads differently from OpenFief's own. A bundle signed with a key can't be checked without that key, which the bundle doesn't carry, only its hint: the base64 SHA-256 of the key's DER form, as sigstore-go and cosign write it. So the adapter checks that its DSSE statement is a `cosign sign` statement about this digest and names the key by that fingerprint, as `public key sha256:<hex>`, the form `SignerIdentity.String` gives a trusted key, so the owner can compare it with the keys in `signers.json`. A bundle whose hint names a key the operator trusts has already failed that key's check, so it names nothing. `Decide` returns an `UntrustedSignerError` listing each signer once, which the condition's message carries, and `PolicyVerifier` copies the list into `status.untrustedSigners`, at most 32, each cut like a message. The `UntrustedSigner` refusal never adds to what is deployed: the trusted signatures alone decide, and the manifest label is still read only from an image a trusted signer signed. The CLI's `plugin install` refuses the same way, and `plugin list` and the built-in UI's plugins page show the signers (see [Plugins](plugins.md)). The manifest label is compared as sets with `spec.manifest` (`Manifest.Equal`), and it is read only from an image a trusted signer signed (D-42). Its signature covers the image config, and so the label.
 
@@ -338,6 +340,7 @@ With tracing on ([Send traces to a collector](../guides/tracing.md)), the operat
 | Bundles verified: Referrers API and tag, image indexes, owner keys and patterns, an owner identity pinned to its source repository and ref; refused: forks, OpenFief's reusable workflow called from another repository or ref or with no source at all, wrong issuer, wrong digest, attestations, expired or foreign certificates, missing SCT, missing or tampered labels. GitHub Actions certificates with Fulcio's source repository extensions come from a test CA the virtual Sigstore's log and timestamps vouch for | `TestInspect` (30 cases), `TestProductionVerifierRequiresSCT`, `TestInspectUnreachableRegistry`, `TestTrustedRoot` in [verifier_test.go](../../internal/plugins/cosign/verifier_test.go) | REQ-plugins-cosign-bundle-verification, REQ-plugins-bundled-trust-root, REQ-plugins-signer-source-pinned |
 | Trust decisions and the operator's trust configuration | `TestTrustPolicyDecide` in [trust_test.go](../../internal/plugins/trust_test.go); `TestTrustPolicy`, `TestImageVerifier`, `TestParseFlagsTrustedSigners` in [main_test.go](../../cmd/operator/main_test.go) | REQ-plugins-trust-decision, REQ-operator-trust-config |
 | Config checked against its schema, which loads nothing | `TestValidateConfig` in [config_test.go](../../internal/plugins/operator/config_test.go); `TestReconcile/config_its_schema_rejects_is_never_deployed` | REQ-operator-config-schema |
+| The signed schema is the one checked, with or without a copy in the `Plugin` | `TestReconcile/the_config_is_checked_against_the_signed_schema,_with_or_without_a_copy`; `TestDecideDeclaredSchema` in [declared_schema_test.go](../../internal/plugins/declared_schema_test.go) | REQ-plugins-signed-config-schema |
 | Invalid grant marked and enforced as no grant | `TestReconcile/invalid_grant_is_marked_and_enforced_as_no_grant` | REQ-operator-grant-validity |
 | Allow-list key set while running, removed after deletion | the upgrade subtest; `TestDeletedPluginLeavesTheAllowList`; `TestAllowListConfigMap` | REQ-operator-allow-list-publish |
 | A plugin installed again before the one of its name was collected gets a ServiceAccount and a Deployment of its own, waits for the old ServiceAccount to go, and no token of the old one passes; once it runs it keeps them | `TestReconcile/a_plugin_installed_again_takes_nothing_over` ([reinstall_test.go](../../internal/plugins/operator/reinstall_test.go)); on kind and k3d, with the garbage collector and a pod that is still shutting down, `TestReplacedPluginsTokensAreRefused` ([replacedplugin_test.go](../../test/e2e/replacedplugin_test.go)) | REQ-operator-installed-again |

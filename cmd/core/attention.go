@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -10,17 +11,21 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	attentionconnect "github.com/arkadiuss/openfief/internal/attention/connectapi"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
 	ingestpg "github.com/arkadiuss/openfief/internal/ingest/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
 )
 
 // attentionEvery is how often the core runs the checks that raise
@@ -118,10 +123,43 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 		// that matters to a wait of a week (D-214).
 		attentionapp.IncompleteBondSeries(l, vstore, valuationpg.TodayIn(time.UTC, now)),
 	}
-	items := attentionapp.New(store, owners, now, slices.Concat(all, extra)...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth}).WithAccounts(l)
+	checked := awaitingPlugins(slices.Concat(all, extra), now)
+	items := attentionapp.New(store, owners, now, checked...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth}).WithAccounts(l)
 	l.WithAttention(ledgerAttention{items: items})
 	loading := valuationapp.NewLoadingGaps(valuationAttention{items: items}, vstore, catchUps{store: imports, now: now}, valuationpg.TodayIn(zone, now))
 	return &attention{items: items, loading: loading, relay: &attentionapp.Relay{Outbox: store, Publisher: attentionapp.LogPublisher{Log: log}, Now: now}}
+}
+
+// errPluginsUnawaited leaves a check undecided that a core which has just started can't run yet,
+// since it doesn't know the installed plugins.
+var errPluginsUnawaited = fmt.Errorf("%w: the installed plugins weren't read yet", attentionapp.ErrUndecided)
+
+// awaitingPlugins returns checks that are undecided, and no failure, while they can't tell for
+// want of the installed plugins and less than pluginsWithin has passed since this call, the
+// core's start.
+func awaitingPlugins(checks []attentionapp.Check, now func() time.Time) []attentionapp.Check {
+	started := now()
+	unread := func(err error) error {
+		if (errors.Is(err, viewsapp.ErrPluginsUnknown) || errors.Is(err, modelsapp.ErrPluginsNotFound)) && now().Sub(started) < pluginsWithin {
+			return errPluginsUnawaited
+		}
+		return err
+	}
+	out := slices.Clone(checks)
+	for i := range out {
+		find, among := out[i].Find, out[i].Among
+		out[i].Find = func(ctx context.Context) ([]attentiondomain.Condition, error) {
+			found, err := find(ctx)
+			return found, unread(err)
+		}
+		if among != nil {
+			out[i].Among = func(ctx context.Context, items []attentiondomain.Item) ([]attentiondomain.Condition, error) {
+				found, err := among(ctx, items)
+				return found, unread(err)
+			}
+		}
+	}
+	return out
 }
 
 // waitingWhile returns a that runs no check while waits says so.
@@ -145,7 +183,8 @@ func (a *attention) tick(ctx context.Context, log *slog.Logger) {
 		}
 	}
 	if err := a.items.Sweep(ctx); err != nil {
-		log.Warn("an attention check failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
+		log.Warn("an attention check failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded,
+			viewsapp.ErrPluginsUnknown, modelsapp.ErrPluginsNotFound, fiefsapp.ErrAgentUnknown))
 	}
 	if err := a.loading.Check(ctx); err != nil {
 		log.Warn("checking the items about data still loading failed", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))

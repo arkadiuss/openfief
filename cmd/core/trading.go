@@ -13,6 +13,7 @@ import (
 
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/demo"
+	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/app/simbroker"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
@@ -95,11 +96,12 @@ func buildTrading(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, boo
 	if err := cfg.Trading.Approvals.opened(pool, &cfg.Auth, now); err != nil {
 		return nil, nil, err
 	}
-	t, err := newTrading(&tradingDeps{
+	deps := &tradingDeps{
 		approvals: cfg.Trading.Approvals, scripted: cfg.Trading.Scripted,
 		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log, stopping: ctx.Done(),
 		runner: cfg.Trading.Runner, history: demoHistory(pool, &cfg.Auth),
-	})
+	}
+	t, _, err := newDemoTrading(deps)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -194,7 +196,7 @@ type trading struct {
 	intents intentTaker
 	router  *executionapp.Router
 	gateway *executionapp.Gateway
-	broker  *simulatedConnection
+	broker  executionapp.Broker
 	// worth values the fiefs, and limits checks them against their drawdown limits by it.
 	worth  *fiefsapp.Worth
 	limits *drawdownWatch
@@ -230,16 +232,51 @@ type followedVersions interface {
 
 var _ executionapp.Sources = (*tradingSources)(nil)
 
-// newTrading returns the parts over the simulated broker, the one there is.
-func newTrading(d *tradingDeps) (*trading, error) {
-	market, err := newDemoMarket(d)
+// venueCalendar is the calendar of the venue the core trades on: *simulatedVenue.
+type venueCalendar interface {
+	executionapp.Calendars
+	// Trades says whether the venue trades the instrument, so that its days are known.
+	Trades(in ledger.Instrument) bool
+	// Between returns the sessions from the day first to the day it is at the time until.
+	Between(first kernel.Date, until time.Time) ([]execution.TradingSession, error)
+	// Location is the time zone whose midnight ends a trading day.
+	Location() *time.Location
+}
+
+// tradingOver is what the core trades over. newTrading is handed it: a demo's is the simulated
+// broker's (newDemoMarket).
+type tradingOver struct {
+	// market tells what the fiefs' rules read of an instrument.
+	market *executionapp.MarketData
+	// connections are the accounts kept for agents, and broker reaches them.
+	connections tradingConnections
+	broker      executionapp.Broker
+	// closes are what the fiefs are valued by, and calendar the venue's days.
+	closes   *storedCloses
+	calendar venueCalendar
+}
+
+// newDemoTrading makes a demo's trading, over the simulated broker, which it returns as itself
+// too.
+func newDemoTrading(d *tradingDeps) (*trading, *simulatedConnection, error) {
+	over, simulated, err := newDemoMarket(d)
+	if err != nil {
+		return nil, nil, err
+	}
+	t, err := newTrading(d, over)
+	return t, simulated, err
+}
+
+// newTrading returns the parts over what it is handed.
+func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
+	prices, err := joinedStore(d.pool)
 	if err != nil {
 		return nil, err
 	}
 	db := joined(d.pool)
 	store := fiefspg.New(db, fiefspg.WithKillPools(joined(d.pools.kills.recording), joined(d.pools.kills.stopping)), fiefspg.WithClock(d.played))
 	intents := executionpg.New(db)
-	connections := tradingConnections{{account: market.terms.account, fees: simbroker.FlatFee{Amount: market.terms.fee}, simulated: true}}
+	connections := over.connections
 	accounts, err := executionapp.NewStoredAccounts(store, connections.accounts)
 	if err != nil {
 		return nil, fmt.Errorf("the agents' trading: %w", err)
@@ -248,31 +285,30 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
 	theses := thesispg.New(db)
-	told := &wakeEvents{fiefs: store, intents: intents, log: d.log}
+	told := &orchestrationapp.Telling{Fiefs: store, Log: d.log}
 	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: theses, next: told}, d.changes.insert)
-	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
+	worth := fiefsapp.NewWorth(store, over.closes, d.loc)
 	signed := d.approvals.fiefs
 	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
-	rules := &ownersRules{store: market.prices, home: jurisdictionPack().ReportingCurrency()}
+	rules := &ownersRules{store: prices, home: jurisdictionPack().ReportingCurrency()}
 	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithFeeRules(rules).
 		WithAgentEvals(agentEvals{scripted: d.scripted, connections: connections}).WithAgentSwitch(gate)
-	wakes, err := newAgentWakes(d, f, worth, market, gate)
+	wakes, err := newAgentWakes(d, f, worth, over.calendar, prices, gate)
 	if err != nil {
 		return nil, err
 	}
-	told.wakes = wakes
+	told.Wakes = wakes
 	l := executionapp.New(store, intents, &tradingSources{
-		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections, rules: rules},
+		FiefRules: executionapp.NewFiefRules(store), MarketData: over.market, fiefFees: &fiefFees{fiefs: store, connections: connections, rules: rules},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
-		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)}, followedVersions: d.access.fiefs,
+		auditStopped: &auditStopped{jobs: prices, log: identitypg.New(d.pool)}, followedVersions: d.access.fiefs,
 	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
-	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc, played: d.played}
 	gateway := executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
-		Broker: broker,
+		Broker: over.broker,
 	}, d.params)
-	d.approvals.acts(f, theses, l, market.venue, gateway)
+	d.approvals.acts(f, theses, l, over.calendar, gateway)
 	taker, err := newIntentRefusals(&unnamedIntents{next: router, log: d.log}, otel.Meter(coreService))
 	if err != nil {
 		return nil, err
@@ -285,10 +321,10 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
 		handOver:   &fiefHandOver{revoked: store, ledger: l, log: newQuietFailures(d.log, d.now)},
-		broker:     broker, connections: connections, cash: cash, fiefs: f, ledger: l, router: router, intents: taker,
+		broker:     over.broker, connections: connections, cash: cash, fiefs: f, ledger: l, router: router, intents: taker,
 		gateway: gateway, asking: d.approvals.fiefs.asking,
 		tools: agenttools.New(&agenttools.Deps{
-			Wakes: wakes, Fiefs: &agentFiefs{fiefs: store, theses: theses, leases: f}, Prices: &agentPrices{prices: market.prices, closes: market.closes},
+			Wakes: wakes, Fiefs: &agentFiefs{fiefs: store, theses: theses, leases: f}, Prices: &agentPrices{prices: prices, closes: over.closes},
 			Intents: &agentIntents{taker: taker, ends: gateway, sent: intents, log: d.log}, Run: wakes.Limits.Run, Now: d.now,
 		}),
 	}, nil
@@ -303,21 +339,14 @@ func unrouted(log *slog.Logger) func(context.Context, fiefs.ID, error) {
 	}
 }
 
-// demoMarket is the market of a demo's agents: the made-up instruments, which no market-data
-// connector lists, at the prices that are stored, on the simulated venue's days (D-300).
-type demoMarket struct {
-	terms  simulatedTerms
-	venue  *simulatedVenue
-	data   *executionapp.MarketData
-	closes *storedCloses
-	prices *valuationpg.Store
-}
-
-// newDemoMarket returns the market over d's database.
-func newDemoMarket(d *tradingDeps) (*demoMarket, error) {
+// newDemoMarket returns what a demo's agents trade over, on d's database: the made-up
+// instruments, which no market-data connector lists, at the prices that are stored, on the
+// simulated venue's days (D-300). The simulated broker is returned as itself too, for the
+// run that plays a demo's past.
+func newDemoMarket(d *tradingDeps) (*tradingOver, *simulatedConnection, error) {
 	made, err := demo.Instruments()
 	if err != nil {
-		return nil, fmt.Errorf("the demo's instruments: %w", err)
+		return nil, nil, fmt.Errorf("the demo's instruments: %w", err)
 	}
 	trades := make([]ledger.Instrument, 0, len(made))
 	for i := range made {
@@ -325,21 +354,24 @@ func newDemoMarket(d *tradingDeps) (*demoMarket, error) {
 	}
 	cash, fee, err := demo.AgentsTerms()
 	if err != nil {
-		return nil, fmt.Errorf("the demo's account for agents: %w", err)
+		return nil, nil, fmt.Errorf("the demo's account for agents: %w", err)
 	}
 	prices, err := joinedStore(d.pool)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	venue := &simulatedVenue{trades: trades, loc: d.loc}
 	closes, err := newStoredCloses(d.pool, venue)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	today := valuationpg.TodayIn(d.loc, d.now)
-	return &demoMarket{
-		terms: simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}, venue: venue, closes: closes, prices: prices,
-		data: executionapp.NewMarketData(&storedLatest{prices: prices, lists: trades, today: today}, venue,
+	terms := simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}
+	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: terms, loc: d.loc, played: d.played}
+	return &tradingOver{
+		market: executionapp.NewMarketData(&storedLatest{prices: prices, lists: trades, today: today}, venue,
 			&storedTurnovers{prices: prices, days: venue, today: today}, fiefspg.New(joined(d.pool), fiefspg.WithClock(d.played))),
-	}, nil
+		connections: tradingConnections{{account: terms.account, fees: simbroker.FlatFee{Amount: terms.fee}, simulated: true}},
+		broker:      broker, closes: closes, calendar: venue,
+	}, broker, nil
 }

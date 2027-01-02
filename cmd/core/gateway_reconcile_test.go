@@ -12,6 +12,7 @@ import (
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
 // holds opens fief-1 and has it buy 10 units.
@@ -547,7 +548,7 @@ func TestSuspensionThatFailedIsDoneByTheNextRun(t *testing.T) {
 	f.clock.pass(time.Minute)
 	f.run(t)
 	f.clock.pass(30 * time.Second)
-	f.outbox.fails = "fief." + string(fiefs.EventSuspend)
+	f.outbox.fails = fiefsapp.KindFiefSuspend
 	if err := f.gateway.Run(t.Context()); !errors.Is(err, errOutboxDown) {
 		t.Fatalf("running: %v, want the outbox's failure", err)
 	}

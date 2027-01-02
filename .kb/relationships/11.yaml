@@ -1904,30 +1904,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c06e683fcb5f
   - type: implements
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-sent
-    to: REQ-views-fief-wake-reads
-    created_at: 2027-01-02T02:44:12.441Z
+    from: SYM-m1-tools-archtest-root-imported
+    to: REQ-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:22:03.886Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ce209d6de1d5
+    id: rel-1a47b271f287
   - type: covered_by
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-sent
-    to: TEST-views-fiefview-wakes
-    created_at: 2027-01-02T02:44:12.543Z
+    from: SYM-m1-tools-archtest-root-imported
+    to: TEST-tooling-archtest-root-ports
+    created_at: 2027-01-01T18:22:03.963Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-5001a60a9442
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-sent
-    to: TEST-views-fief-wake
-    created_at: 2027-01-02T02:44:12.604Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d0f2f91f1081
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-sent
-    to: TEST-core-fief-wake-read
-    created_at: 2027-01-02T02:44:12.646Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-90e241aa9b75
+    id: rel-2e66cb5b6c23

@@ -406,14 +406,15 @@ func (g *Gateway) endUnreported(ctx context.Context, o *settling, session fiefsa
 	} else if ended, err := g.store.End(ctx, &o.pl, PlacementWithdrawn, at); err != nil || !ended {
 		return errors.Join(err, notEnded(ended))
 	}
-	kind := "order.ended_by_list"
+	kind := fiefsapp.KindOrderEndedByList
 	if o.byWord() {
-		kind = "order.settled_by_owner"
+		kind = fiefsapp.KindOrderSettledByOwner
 	}
 	if err := g.store.Receive(ctx, o.pl.Account, &Reading{Events: []BrokerEvent{*e}}, at); err != nil {
 		return fmt.Errorf("storing the end of the order: %w", err)
 	}
-	return g.publish(ctx, &fiefsapp.Event{Kind: kind, Fief: o.pl.Fief, Intent: string(o.pl.Intent), Session: session, At: at})
+	told := &fiefsapp.Event{Kind: kind, Fief: o.pl.Fief, Intent: string(o.pl.Intent), Session: session, At: at}
+	return g.publish(ctx, told)
 }
 
 // ownersWord is the reference of the end of an order that nobody reported and the owner

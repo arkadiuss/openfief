@@ -113,7 +113,7 @@ func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 func withFiefService(h http.Handler, pages *fiefPages, auth *identityapp.Auth, origins identity.Origins, authz identityapp.Authorizer, browser identityconnect.Callers, log *slog.Logger) http.Handler {
 	owners := &ownerSessions{auth: auth, origins: origins, noSession: fiefview.ErrNoSession, notOwner: fiefview.ErrNotOwner}
 	uses := fiefview.New(owners, pages, pages).WithReaders(fiefReaders{auth: auth, origins: origins}, identityapp.FiefRights(authz)).
-		WithWakes(pages.wakes, pages, pages.names)
+		WithWakes(pages.wakes, fiefTrades{pages: pages}, pages.names)
 	path, handler := connectapi.NewFiefs(uses, identityconnect.NewCallerInterceptor(browser, log), log)
 	mux := http.NewServeMux()
 	mux.Handle(path, noStore(handler))

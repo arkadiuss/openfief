@@ -10,7 +10,7 @@ id: TEST-e2e-bundle-install
 type: test
 proof_contract:
   version: kibi.proof-contract.v1
-  integration: e2e
+  integration: e2e-bundle
   required_proofs:
     - symbol_id: SYM-e2e-bundle-test-bundle-pins-image-digests
       target: default

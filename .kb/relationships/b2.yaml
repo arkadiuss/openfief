@@ -1896,3 +1896,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49787d5cd30d
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-requiredat
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:27:59.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2908ae7c28
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-requiredat
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:27:59.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01424f7cec58
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-test-declaredkinds
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:43.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa68cff6c37f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-test-declaredkinds
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:43.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db2b2ad470b

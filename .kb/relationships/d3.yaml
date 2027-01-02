@@ -2351,3 +2351,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1a5eb1f117c
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-telling-killed
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:14:47.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df042f135ed6
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-telling-killed
+    to: TEST-core-wake-events
+    created_at: 2027-01-02T00:14:47.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-267765d527f5
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-telling-killed
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:14:47.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252e0d216419
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades-happened
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T05:58:10.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2f923654b1e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades-happened
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T05:58:11.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d93f0925bcdb
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades-happened
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T05:58:11.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25ff1166cbff
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fieftrades-happened
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T05:58:11.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d46f7a7fb05d

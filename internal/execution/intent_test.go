@@ -1103,3 +1103,40 @@ func TestIntentFillRefuses(t *testing.T) {
 		t.Errorf("another order's fill: err = %v; want ErrInvalidOrder", err)
 	}
 }
+
+// TestAFillWithOtherFiguresIsNoRepeat checks that a booked fill's ID reported
+// again with other units, cost or fee changes nothing and is told apart from a
+// repeat, while the same figures written otherwise, or another time, are one.
+func TestAFillWithOtherFiguresIsNoRepeat(t *testing.T) {
+	t.Parallel()
+	first := fill(t, 3, "100")
+	o := cancelledAhead(t, first)
+	for name, tt := range map[string]struct {
+		change func(f *execution.Fill)
+		other  bool
+	}{
+		"the same":              {change: func(*execution.Fill) {}},
+		"the price rewritten":   {change: func(f *execution.Fill) { f.Price = pln(t, "100.00") }},
+		"its total instead":     {change: func(f *execution.Fill) { f.Total = pln(t, "300") }},
+		"another time":          {change: func(f *execution.Fill) { f.At = f.At.Add(time.Second) }},
+		"other units":           {change: func(f *execution.Fill) { f.Quantity = units(2) }, other: true},
+		"another price":         {change: func(f *execution.Fill) { f.Price = pln(t, "99") }, other: true},
+		"another total":         {change: func(f *execution.Fill) { f.Total = pln(t, "299.99") }, other: true},
+		"another fee":           {change: func(f *execution.Fill) { f.Fee = pln(t, "2") }, other: true},
+		"a rebate":              {change: func(f *execution.Fill) { f.Fee = pln(t, "-1") }, other: true},
+		"an unknown fill's fee": {change: func(f *execution.Fill) { f.ID, f.Fee = "exec-new", pln(t, "2") }},
+	} {
+		again := *first
+		tt.change(&again)
+		if got := o.Contradicts(&again); got != tt.other {
+			t.Errorf("%s: contradicts the booked fill: %t, want %t", name, got, tt.other)
+		}
+		if again.ID != first.ID {
+			continue
+		}
+		next, booking, err := o.Fill(&again)
+		if err != nil || booking.Repeated == tt.other || booking.OtherFigures != tt.other || len(next.Fills) != 1 || !next.Fills[0].Price.Equal(first.Price) {
+			t.Errorf("%s: %v, %+v, %d fills; want nothing changed, other figures: %t", name, err, booking, len(next.Fills), tt.other)
+		}
+	}
+}

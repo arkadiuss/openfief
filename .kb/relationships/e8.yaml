@@ -1623,3 +1623,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a99478c0a285
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-settingsimages-inspect
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:13:42.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-268a2d4f373f
+  - type: implements
+    from: SYM-m1-plugins-cli-handover-checkingit
+    to: REQ-plugins-cli-upgrade-in-git
+    created_at: 2027-01-02T01:32:03.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9869aa5b3f57
+  - type: covered_by
+    from: SYM-m1-plugins-cli-handover-checkingit
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:32:03.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac36d848e44f

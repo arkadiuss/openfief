@@ -2001,6 +2001,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9fcd8b917e
+  - type: implements
+    from: SYM-m1-identity-app-refusedsignatures-auth-signaturerefused
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:04:07.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ca0468f77be
+  - type: covered_by
+    from: SYM-m1-identity-app-refusedsignatures-auth-signaturerefused
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:04:08.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d85815b65fd
   - type: specified_by
     from: REQ-identity-agent-review-audit
     to: SCEN-identity-agent-review-audit
@@ -2064,3 +2078,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cce89593877
+  - type: constrains
+    from: REQ-identity-agent-review-audit
+    to: FACT-SUBJECT-0C034E8357860F52
+    created_at: 2027-01-01T22:24:45.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b4d53064cb
+  - type: requires_property
+    from: REQ-identity-agent-review-audit
+    to: FACT-PROP-identity-agent-review-audit
+    created_at: 2027-01-01T22:24:45.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aba5c28b4532
+  - type: implements
+    from: SYM-m1-plugins-settings-addmissing
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:58:08.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b46ccd4adfdf
+  - type: covered_by
+    from: SYM-m1-plugins-settings-addmissing
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:58:08.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09bec9cdf252

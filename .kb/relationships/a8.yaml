@@ -2015,6 +2015,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0a67ca465ec
+  - type: specified_by
+    from: REQ-attention-plugins-awaited
+    to: SCEN-attention-plugins-awaited
+    created_at: 2027-01-01T21:22:59.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b661bea3e73
   - type: executable_for
     from: SYM-m1-orchestration-app-agenttools-tools-test-world-latestreview
     to: TEST-orchestration-review-tools
@@ -2106,3 +2113,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0012294b1e17
+  - type: implements
+    from: SYM-m1-tools-corecount-count-errorcheck
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:24:21.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-008b62034d59
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-errorcheck
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:24:21.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6f19dd1c2ab
+  - type: implements
+    from: SYM-m1-plugins-trust-declaredmatches
+    to: REQ-plugins-manifest-label-match
+    created_at: 2027-01-02T01:11:37.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51739c7429e9
+  - type: covered_by
+    from: SYM-m1-plugins-trust-declaredmatches
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:11:37.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30ebb8a68e0
+  - type: implements
+    from: SYM-m1-plugins-trust-declaredmatches
+    to: REQ-plugins-signed-config-schema
+    created_at: 2027-01-02T01:15:01.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84f22d43036
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-eventkind-word
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:00:44.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a1bcf157a96
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-eventkind-word
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:00:44.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47adedfefd85

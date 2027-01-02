@@ -525,7 +525,7 @@ func TestCrashBetweenTheMatchAndItsFill(t *testing.T) {
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
 	f.mark(t, "buy-1")
 	f.bought(t, "7", 3, 10, "1000")
-	for _, event := range []string{"fill.booked", "order.committed"} {
+	for _, event := range []fiefsapp.EventKind{"fill.booked", "order.committed"} {
 		f.outbox.fails = event
 		if _, err := f.hand.Match(t.Context(), manualAccount); !errors.Is(err, errOutboxDown) {
 			t.Fatalf("with %s failing: %v, want errOutboxDown", event, err)

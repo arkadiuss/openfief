@@ -2106,3 +2106,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adaf39bdf913
+  - type: implements
+    from: SYM-m1-plugins-settings-redaction
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T01:01:01.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76e39fdb3706
+  - type: covered_by
+    from: SYM-m1-plugins-settings-redaction
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T01:01:01.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c032a7a6b07f
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-instances-ownership
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:30:23.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5748ef2a35b5
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-instances-ownership
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:30:23.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ee30a56b2f8

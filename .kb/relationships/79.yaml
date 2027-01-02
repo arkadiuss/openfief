@@ -1995,6 +1995,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-47ba2209c203
   - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-owneronlyprocedures
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:32:26.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2df5fcd61705
+  - type: executable_for
     from: SYM-m1-cmd-core-agentreviews-test-areview
     to: TEST-core-agent-review-written
     created_at: 2027-01-01T17:30:33.314Z
@@ -2057,3 +2064,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad8a0001efe2
+  - type: implements
+    from: SYM-m1-plugins-kube-instances-uptodate
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:53.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eaa9039edea
+  - type: covered_by
+    from: SYM-m1-plugins-kube-instances-uptodate
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:53.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fa17cf2d01b

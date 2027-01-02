@@ -295,7 +295,7 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 			units, price, fee, order_units, order_limit, currency, filled_at, kept_at, fee_currency, said_side, said_isin, said_symbol, total)
 		SELECT $1, $2, $3, $4, NULLIF($5, ''), $6, NULLIF($7, ''), $8, $9,
 			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, ''), $19, $20, $21, $22::numeric
-		WHERE $4 IN ('outside_fief', 'unexplained') OR NOT EXISTS (
+		WHERE $4 IN ('outside_fief', 'unexplained', 'other_figures') OR NOT EXISTS (
 			SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.account_id = $1 AND f.execution_id = $2
 				AND ($4 NOT IN ('execution_id_taken', 'unknown_intent') OR f.intent_id = $3 OR o.broker_order_id = $6)
 			UNION ALL SELECT FROM execution.unbooked_fill
@@ -416,8 +416,9 @@ func (s *Store) Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, err
 // expression: those kept under it, and those kept elsewhere whose report named an order
 // of its, on its account or on none, but for those of which the owner said that they aren't
 // the fief's. A report is done once its execution ID is booked
-// for its intent or to the broker's order it named, whatever else of it was wrong; one
-// booked to any other order may be another fill. So may one booked to an order of the ID
+// for its intent or to the broker's order it named, whatever else of it was wrong, but
+// for one kept for other figures than the booked fill's, which only the owner's answer
+// ends; one booked to any other order may be another fill. So may one booked to an order of the ID
 // it named when it named no account and several have one: only its intent tells then.
 func unresolvedOf(fief string) string {
 	return `
@@ -430,10 +431,10 @@ func unresolvedOf(fief string) string {
 			WHERE i.fief_id = ` + fief + ` AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM ` + fief + `) u
 		WHERE NOT EXISTS (SELECT FROM execution.kept_fill_answer a WHERE a.account_id = u.account_id AND a.execution_id = u.execution_id
 				AND a.intent_id = u.intent_id AND a.why = u.why AND a.fief_id = ` + fief + `)
-			AND NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
-			AND (f.intent_id = u.intent_id
-				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
-					OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id))))))`
+			AND (u.why = 'other_figures' OR NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id)
+				WHERE f.execution_id = u.execution_id AND (f.intent_id = u.intent_id
+					OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
+						OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id)))))))`
 }
 
 // Unresolved reads the names of the kept fills that may be the fief's (unresolvedOf).

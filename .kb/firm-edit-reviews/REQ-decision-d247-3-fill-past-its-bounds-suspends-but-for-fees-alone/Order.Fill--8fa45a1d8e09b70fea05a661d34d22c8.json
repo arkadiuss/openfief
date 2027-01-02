@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-fees-alone",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Fill",
+  "verdict": "keeps",
+  "note": "Only the branch for an ID that is already booked changed; a new fill past its bounds is booked as before.",
+  "statementHash": "sha256:3cadf594dbca441ab9445785b45bdfee9f711032e0380d3396697aabf2cf014d",
+  "codeHash": "sha256:11c7b4c16fa1fbf1086dc9cf481095072c57dfccdee08b835f708a6bc8d91ab6",
+  "startLine": 163,
+  "endLine": 187,
+  "recordedAt": "2027-01-01T17:29:09.357Z"
+}

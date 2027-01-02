@@ -1924,3 +1924,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2156def8d2e
+  - type: implements
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:41.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d214f56d0bf
+  - type: implements
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:12:41.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8a800cf4108
+  - type: covered_by
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:41.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d67b91b5492
+  - type: covered_by
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: TEST-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:12:41.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbd4c3508ae3
+  - type: executable_for
+    from: SYM-m1-plugins-operator-uptodate-test-testcluster-deploymentreports
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:57:27.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a5a772f9320
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-eventkind-subject
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:00:33.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffd12303e0ac
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-eventkind-subject
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:00:33.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce3a12340f87

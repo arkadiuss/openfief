@@ -1848,6 +1848,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-33ca2b3bf944
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testlotsofonedaysellbytheirfills
+    to: TEST-core-fief-lots-by-fill-time
+    created_at: 2027-01-01T16:51:29.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5d28ab8a42f
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-startsasweep
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:59.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ead9ab8ec3b
+  - type: executable_for
     from: SYM-m1-cmd-core-wakes-review-test-storedwake
     to: TEST-core-agent-review-store
     created_at: 2027-01-01T17:11:40.835Z
@@ -1896,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe849c581bc5
+  - type: implements
+    from: SYM-m1-plugins-settings-settingtype
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:09:51.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7eccb45380e
+  - type: covered_by
+    from: SYM-m1-plugins-settings-settingtype
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:09:51.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d33d449f1fb

@@ -1966,3 +1966,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f939587d239a
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-managersof
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:29:56.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f690764ef01d
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-managersof
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:29:56.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48892bf21ce0

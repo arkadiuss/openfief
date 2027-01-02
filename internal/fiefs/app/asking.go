@@ -326,7 +326,7 @@ func (a *Asking) hold(ctx context.Context, id fiefs.ID, sleeve SleeveID, account
 	if err := a.fiefs.lockCash(ctx, id, sleeve, account); err != nil {
 		return Record{}, err
 	}
-	if _, err := a.fiefs.kills(ctx, id, "fief."+string(event)); err != nil {
+	if _, err := a.fiefs.kills(ctx, id, KindOfFiefEvent(event)); err != nil {
 		return Record{}, err
 	}
 	r, err := a.fiefs.store.Lock(ctx, id)

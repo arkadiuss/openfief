@@ -1938,6 +1938,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4932f7f88d3
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-everyrpcislisted
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:30.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7577e1d51004
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange-descriptor
     to: REQ-orchestration-review-written
@@ -1952,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-252d9cd02933
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-specsets
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:26:43.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8325bef5ae49
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-specsets
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:26:43.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff35a774bc7d

@@ -1932,6 +1932,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d555b6a16d33
   - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-newest
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:23:57.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85bc6cfc6898
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-newest
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:23:57.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4fa43529493
+  - type: executable_for
+    from: SYM-m1-test-e2e-snapshotcheck-compare-test-testcompareallowsonlylaterdays
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:25:05.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fe62d9ea134
+  - type: implements
     from: SYM-m1-orchestration-review-notupperalnum
     to: REQ-orchestration-review-shape
     created_at: 2027-01-01T16:52:26.960Z
@@ -1973,3 +1994,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e39ce3f85bc
+  - type: implements
+    from: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:41.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476af2c1a9ac
+  - type: covered_by
+    from: SYM-m1-plugins-operator-reconciler-deploymentstalled
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:41.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ac758d9c64a
+  - type: implements
+    from: SYM-m1-execution-app-events-breachkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:04.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8967ca5f51b8
+  - type: covered_by
+    from: SYM-m1-execution-app-events-breachkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:03:05.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c10bbfdb1b

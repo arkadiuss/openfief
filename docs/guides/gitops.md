@@ -7,7 +7,7 @@ covers:
   - internal/plugins/kube/instances.go
 ---
 
-OpenFief can be run entirely from Git. A release is a few YAML files, and the `openfief` CLI prints a plugin as YAML instead of applying it when you pass `--print` (D-46). A controller such as [Flux](https://fluxcd.io) or [Argo CD](https://argo-cd.readthedocs.io) applies what you commit. Git doesn't replace the signature check: the operator verifies every plugin image itself, however the `Plugin` reached the cluster (D-56). It doesn't check the release's own files, so verify those before you commit them.
+OpenFief can be run entirely from Git. A release is a few YAML files, and the `openfief` CLI writes a plugin as YAML instead of applying it when you pass `--export` (D-46). `--export` is there from the first release after `2026.11.0-alpha.4` on; an earlier CLI takes only `--print`, its older name, which keeps working. A controller such as [Flux](https://fluxcd.io) or [Argo CD](https://argo-cd.readthedocs.io) applies what you commit. Git doesn't replace the signature check: the operator verifies every plugin image itself, however the `Plugin` reached the cluster (D-56). It doesn't check the release's own files, so verify those before you commit them.
 
 **Committing a plugin's `PluginGrant` approves its permissions.** An interactive install shows them and waits for your `y`. With GitOps that question becomes the review of the commit, so read the grant before you merge it.
 
@@ -109,9 +109,9 @@ A container's `args`, such as `--authz`, can't be patched one by one this way: t
 
 ## Add a plugin
 
-`openfief plugin install <name> --version <version> --print` verifies the image and checks your config like any install, then writes the `Plugin` and `PluginGrant` to standard output and the summary of permissions to standard error. It never contacts the cluster. The CLI's catalog is the one of its own release, so use the CLI of the version you install.
+`openfief plugin install <name> --version <version> --export` verifies the image and checks your config like any install, then writes the `Plugin` and `PluginGrant` to standard output and the summary of permissions to standard error. It never contacts the cluster. The CLI's catalog is the one of its own release, so use the CLI of the version you install.
 
-Keep the command in a script, since you need the same flags again at every upgrade:
+Keep the command in a script, since you need the same flags again at every upgrade. With a CLI that has no `--export`, such as the one of the version below, write `--print` in its place:
 
 ```bash
 #!/usr/bin/env bash
@@ -122,7 +122,7 @@ VERSION=2026.11.0-alpha.4
 
 render() { # <instance> <catalog name> [flags of plugin install]
   local yaml
-  yaml="$(openfief plugin install "$2" --version "$VERSION" --name "$1" "${@:3}" --print)"
+  yaml="$(openfief plugin install "$2" --version "$VERSION" --name "$1" "${@:3}" --export)"
   printf '%s\n' "$yaml" >"$1.yaml"
 }
 
@@ -153,7 +153,7 @@ resources:
   - ollama.yaml
 ```
 
-Because `--print` doesn't ask anything or read the cluster, pass what an interactive install would have found out:
+Because `plugin install --export` doesn't ask anything or read the cluster, pass what an interactive install would have found out:
 
 | Your plugin | Flag |
 |---|---|
@@ -161,13 +161,15 @@ Because `--print` doesn't ask anything or read the cluster, pass what an interac
 | Is signed by a key or workflow you added yourself | `--trusted-signers <file>`, the same file as in the operator's ConfigMap `openfief-trusted-signers`, which belongs in Git too; the operator reads it only when it starts |
 | Must trust a CA of your own | `--extra-ca`, and the [CA bundle](#trust-a-ca-of-your-own) |
 
-`--print` can't compare with what is installed either. Before you merge a connector, check that no other instance has the same `institutions` in its grant, which an interactive install warns about.
+It can't compare with what is installed either. Before you merge a connector, check that no other instance has the same `institutions` in its grant, which an interactive install warns about.
 
 For an in-cluster service, the output also holds a Role and a RoleBinding in that service's namespace, so your controller needs the right to create them there. If that namespace has NetworkPolicies, the summary says what to admit.
 
 ### What to review
 
-The `PluginGrant` at the end of each file is what you approve: `capabilities`, `egress` hosts, `secrets`, `dataTiers`, in-cluster services and the rest. The `Plugin` above it repeats what the image's signed label declares, `spec.manifest` with its `configSchema` included. Don't edit that part: the operator compares it with the label and refuses a difference as `ManifestMismatch`.
+The `PluginGrant` at the end of each file is what you approve: `capabilities`, `egress` hosts, `secrets`, `dataTiers`, in-cluster services and the rest. The `Plugin` above it repeats what the image's signed label declares, in `spec.manifest`. Don't edit that part: the operator compares it with the label and refuses a difference as `ManifestMismatch`.
+
+The config schema is not repeated there, from the first release after `2026.11.0-alpha.4` on: the operator reads it from the signed label and checks your config against it. A `Plugin` rendered before still holds `spec.manifest.configSchema` and keeps working, as long as it is the image's own. **Upgrade the operator before the CLI writes your plugins again:** an operator of an earlier release refuses a `Plugin` without the schema as `ManifestMismatch`, so a new plugin doesn't start and an upgraded one stays on the old version. An earlier CLI works with a newer operator.
 
 Protect the branch so that a grant can't be merged without you. This matters most when an agent or a bot opens the change: printing the YAML is harmless, merging it is the approval.
 
@@ -181,7 +183,7 @@ A `PluginGrant` says what a plugin may reach, not whose accounts it may read. A 
 
 ## Trust a CA of your own
 
-`openfief plugin ca-bundle set ollama my-ca.pem --print` writes two documents: the Secret `ollama--ca-bundle`, which holds only public certificates, and a `Plugin` with nothing but `spec.caBundleSha256`. The second is a patch for the `Plugin` you already have, and kustomize refuses it as a duplicate if you list it as a resource. Save the two as separate files, and add `--extra-ca` to the plugin's line in `render.sh`:
+`openfief plugin ca-bundle set ollama my-ca.pem --export` writes two documents: the Secret `ollama--ca-bundle`, which holds only public certificates, and a `Plugin` with nothing but `spec.caBundleSha256`. The second is a patch for the `Plugin` you already have, and kustomize refuses it as a duplicate if you list it as a resource. Save the two as separate files, and add `--extra-ca` to the plugin's line in `render.sh`:
 
 ```yaml
 resources:
@@ -206,21 +208,36 @@ Read the release notes, back up the database and verify the new files as in the 
 
 Don't edit only the image's digest: a version whose manifest differs is refused as `ManifestMismatch`, and the version that ran keeps running. If you commit the new `Plugin` without its new grant, the old version keeps running as well, and the `Plugin`'s `status.pendingApproval` names what is missing.
 
-Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` has no `--print` and changes the cluster directly. Don't use it on a plugin that Git manages, nor `plugin install` or `ca-bundle set` without `--print`: what the CLI wrote into a grant can stay there after Git drops it, as the next section explains.
+`render.sh` writes what an install would, so it can't say what changes. `openfief plugin upgrade <instance> <version> --export` can: it reads the installed plugin from your cluster, verifies the new image, writes the new `Plugin` and `PluginGrant` to standard output and applies nothing. On standard error it says how the permissions change, and how the plugin's settings do (added, removed, a new type or default, newly required), from the two images' signed manifests. It keeps the instance's config unless you give `--config`, and fails by name when the new version requires a setting the config lacks. It also says what the new grant approves that the one in the cluster doesn't, such as a permission you took away. It won't write a config that holds a value the plugin's schema marks as secret: a credential belongs in a Secret.
+
+```bash
+openfief plugin upgrade ollama 2026.11.1 --export >ollama.yaml.new && mv ollama.yaml.new ollama.yaml
+```
+
+Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` without `--export` changes the cluster directly. Don't use it on a plugin that Git manages, nor `ca-bundle set` without `--export`: what the CLI writes can stay there after Git drops it, as the next section explains. An upgrade of such a plugin warns and asks a second time.
 
 ## Move plugins you installed with the CLI
 
 Render the plugin with the same name, version, config and flags, and commit it. Your controller then takes it over without a restart, as long as the two are the same.
 
-**What you remove later doesn't go away by itself.** With server-side apply Kubernetes remembers who wrote each entry, and an entry the CLI wrote stays even when your file no longer has it. In the `PluginGrant` that is a permission you meant to take away. In the `Plugin` it is an entry the new version's manifest no longer has, so the operator refuses the upgrade as `ManifestMismatch`. So after every upgrade of such a plugin, and whenever you take a permission away, compare both with your file and delete what is left over:
+Then hand it over, once per plugin, from the first release after `2026.11.0-alpha.4` on:
 
 ```bash
-kubectl -n openfief get plugin.openfief.io/ui plugingrant.openfief.io/ui -o yaml
-kubectl -n openfief edit plugingrant.openfief.io/ui
-kubectl -n openfief edit plugin.openfief.io/ui
+openfief plugin handover ollama
 ```
 
-A plugin that Git created from the start doesn't have this problem.
+Do this because with server-side apply Kubernetes remembers who wrote each entry, and an entry the CLI wrote stays even when your file no longer has it: a permission you meant to take away, or an old manifest entry that makes the operator refuse an upgrade as `ManifestMismatch`. `handover` gives up what the CLI wrote. It first lists what only the CLI holds, which is what goes: permissions, then entries of the `Plugin`, config settings by name only. It asks before doing it (`--yes` answers). From then on, what you delete in Git goes with the controller's next apply.
+
+- It refuses until Git has applied **both** the `Plugin` and the `PluginGrant` with server-side apply. Flux does; for Argo CD set the sync option `ServerSideApply=true`. Anything the openfief CLI, the operator or `kubectl` wrote doesn't count as Git.
+- It refuses when only the CLI holds a field the resources need, such as `spec.image`: add it to your file first.
+- It only removes. It never adds a permission, and it writes no value. The grant goes first, so a handover that stops half-way leaves less permitted, not more: run it again.
+- What `kubectl edit` or another tool wrote stays, and `handover` lists it under "Stays".
+- A removed in-cluster service also loses the Role and RoleBinding the CLI made for it.
+- A plugin whose Git files already hold everything keeps running: nothing restarts.
+
+A plugin that Git created from the start needs no handover.
+
+Afterwards, `openfief plugin upgrade` without `--export` warns that Git applies the plugin and asks a second time, which `--yes` doesn't answer. `plugin install` never writes over an installed plugin.
 
 ## Remove a plugin
 
@@ -233,7 +250,60 @@ kubectl -n openfief get plugins
 openfief plugin list
 ```
 
-`READY` alone isn't enough after an upgrade: it stays true while the old version keeps running. In `openfief plugin list`, `SIGNATURE` must be `Verified` (`SignedByTrustedSigner` for a plugin that isn't in the catalog) and `PENDING APPROVAL` must be `no`. Otherwise `kubectl -n openfief describe plugin.openfief.io/<instance>` gives the reason, such as `ManifestMismatch` for a manifest that isn't the image's own or `NoGrant` for a missing `PluginGrant`.
+`READY` alone isn't enough after an upgrade: it stays true while the old version keeps running. `UP TO DATE` says whether the version your `Plugin` asks for is the one that runs. It is the `Plugin`'s `UpToDate` condition, from the first release after `2026.11.0-alpha.4` on:
+
+| `UpToDate` | Meaning |
+|---|---|
+| `True` | What the `Plugin` asks for runs. |
+| `False`, `RollingOut` | Its pod isn't available yet. |
+| `False`, `ProgressDeadlineExceeded` | The pod didn't become available in time. It may be unable to pull the image: `kubectl -n openfief describe pod`. |
+| `False`, `AwaitingApproval` | It asks for more than its `PluginGrant` approves; `status.pendingApproval` names it. |
+| `False`, another reason | It was refused, such as `ManifestMismatch`, `Unsigned`, `InvalidConfig` or `NoGrant`; `RegistryUnavailable` means the operator couldn't read the image. |
+| `Unknown` | The operator hasn't answered about this version of the `Plugin` yet. |
+
+`kubectl -n openfief describe plugin.openfief.io/<instance>` gives each reason's message. In `openfief plugin list`, `SIGNATURE` must also be `Verified` (`SignedByTrustedSigner` for a plugin that isn't in the catalog).
+
+### Have Flux wait for it
+
+Flux reads a custom resource as ready by its `Ready` condition, which stays true for the old version. Tell it to wait for `UpToDate` instead, in the `Kustomization` of your plugins:
+
+```yaml
+spec:
+  wait: true
+  healthCheckExprs:
+    - apiVersion: openfief.io/v1alpha1
+      kind: Plugin
+      current: >-
+        has(status.observedGeneration) && status.observedGeneration == metadata.generation &&
+        has(status.conditions) && status.conditions.exists(c, c.type == 'UpToDate' && c.status == 'True')
+```
+
+A `Plugin` that isn't current by the `Kustomization`'s `timeout` fails it.
+
+### Have Argo CD wait for it
+
+Argo CD takes the health check of a custom resource from its `argocd-cm` ConfigMap:
+
+```yaml
+data:
+  resource.customizations.health.openfief.io_Plugin: |
+    hs = {status = "Progressing", message = "Waiting for the operator"}
+    if obj.status ~= nil and obj.status.observedGeneration == obj.metadata.generation then
+      for _, c in ipairs(obj.status.conditions or {}) do
+        if c.type == "UpToDate" then
+          hs.message = c.reason .. ": " .. (c.message or "")
+          if c.status == "True" then
+            hs.status = "Healthy"
+          elseif c.reason ~= "RollingOut" then
+            hs.status = "Degraded"
+          end
+        end
+      end
+    end
+    return hs
+```
+
+Both snippets follow the health check syntax of [Flux](https://fluxcd.io/flux/components/kustomize/kustomizations/#health-check-expressions) and [Argo CD](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/); OpenFief's tests don't run either.
 
 On a new install, create the first passkey once `ui` is ready, with [`openfief enroll`](install.md#7-create-the-first-passkey).
 

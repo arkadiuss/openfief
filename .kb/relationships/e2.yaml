@@ -2330,3 +2330,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-187c58937857
+  - type: executable_for
+    from: SYM-release-ci-gate-test-answer
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:09.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8bd9fe5cbf2
+  - type: executable_for
+    from: SYM-m1-cmd-core-attentionstart-test-testawaitingpluginsleavesotherfailures
+    to: TEST-attention-plugins-awaited
+    created_at: 2027-01-01T21:23:37.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf33f42a5620
+  - type: implements
+    from: SYM-m1-tools-corecount-count-isnil
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:24:49.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da55243ef151
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-isnil
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:24:49.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d60b2941f382

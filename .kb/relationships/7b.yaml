@@ -1791,3 +1791,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4ccfc98630f
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-test-testeventkinds
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:55.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84f62901434d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-test-testeventkinds
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:01:55.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6195650910af
+  - type: implements
+    from: SYM-m1-execution-app-events-orderkind
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:02:41.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d66bcac3dd0f
+  - type: covered_by
+    from: SYM-m1-execution-app-events-orderkind
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:02:41.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4d107b980e1

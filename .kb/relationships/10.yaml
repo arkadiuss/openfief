@@ -2085,3 +2085,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af7c53980817
+  - type: verified_by
+    from: SCEN-identity-refused-signature-audit
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:02:13.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28acd32bb663
+  - type: specified_by
+    from: REQ-tooling-core-count
+    to: SCEN-tooling-core-count
+    created_at: 2027-01-01T19:23:00.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d96014854ef9

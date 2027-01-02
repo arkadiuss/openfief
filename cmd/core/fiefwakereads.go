@@ -30,7 +30,7 @@ type fiefWakes struct {
 
 var (
 	_ fiefview.Reviews = (*fiefWakes)(nil)
-	_ fiefview.Trades  = (*fiefPages)(nil)
+	_ fiefview.Trades  = fiefTrades{}
 )
 
 // Wakes returns at most limit of the fief's wakes after the one named after.
@@ -166,14 +166,11 @@ func recordsView(r *orchestrationapp.ReviewRecords) *views.FiefReviewRecords {
 		return nil
 	}
 	out := &views.FiefReviewRecords{
-		Fall: r.Fall, ValueUnknown: unknownView(r.ValueUnknown), FallUnknown: unknownView(r.FallUnknown),
+		Fall: r.Fall, DrawdownLimit: r.Limit(), ValueUnknown: unknownView(r.ValueUnknown), FallUnknown: unknownView(r.FallUnknown),
 		LimitUnknown: unknownView(r.LimitUnknown), HoldingsUnknown: unknownView(r.HoldingsUnknown),
 	}
 	if v := r.Value; v != nil {
 		out.Value = &views.FiefRecordedValue{Value: v.Value, Peak: v.Peak, PricedOn: v.PricedOn, ByOldPrices: v.ByOldPrices}
-	}
-	if !r.DrawdownLimit.IsZero() {
-		out.DrawdownLimit = &r.DrawdownLimit
 	}
 	for _, h := range r.Holdings {
 		out.Holdings = append(out.Holdings, views.FiefHolding{Instrument: instrumentView(h.Instrument), Quantity: h.Units, Cost: h.Cost})
@@ -194,9 +191,12 @@ func unknownView(u orchestrationapp.Unknown) *views.FiefValueUnknown {
 	return &views.FiefValueUnknown{Why: u.Why, Instrument: instrumentView(u.Instrument), Day: u.Day}
 }
 
+// fiefTrades reads what the intents sent in the wakes became, for fiefview over execution's store.
+type fiefTrades struct{ pages *fiefPages }
+
 // WakeCounts counts the intents of each of the fief's wakes.
-func (p *fiefPages) WakeCounts(ctx context.Context, fief string, numbers []int64) (map[int64]views.FiefIntentCounts, error) {
-	got, err := p.intents.CountsOfWakes(ctx, fiefs.ID(fief), numbers)
+func (t fiefTrades) WakeCounts(ctx context.Context, fief string, numbers []int64) (map[int64]views.FiefIntentCounts, error) {
+	got, err := t.pages.intents.CountsOfWakes(ctx, fiefs.ID(fief), numbers)
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the store says what it did
 	}
@@ -208,18 +208,18 @@ func (p *fiefPages) WakeCounts(ctx context.Context, fief string, numbers []int64
 }
 
 // Sent returns at most limit of the orders of the intents sent in the wake.
-func (p *fiefPages) Sent(ctx context.Context, fief string, number int64, limit int) ([]views.FiefOrder, error) {
-	listed, err := p.intents.OfWake(ctx, fiefs.ID(fief), number, limit)
+func (t fiefTrades) Sent(ctx context.Context, fief string, number int64, limit int) ([]views.FiefOrder, error) {
+	listed, err := t.pages.intents.OfWake(ctx, fiefs.ID(fief), number, limit)
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the store says what it did
 	}
-	return p.ordersOf(ctx, fiefs.ID(fief), listed)
+	return t.pages.ordersOf(ctx, fiefs.ID(fief), listed)
 }
 
 // Happened returns what became of the fief's intents in the span.
-func (p *fiefPages) Happened(ctx context.Context, fief string, from, to time.Time, limit int) (views.FiefHappened, error) {
+func (t fiefTrades) Happened(ctx context.Context, fief string, from, to time.Time, limit int) (views.FiefHappened, error) {
 	id := fiefs.ID(fief)
-	got, err := p.intents.Happened(ctx, id, from, to, limit)
+	got, err := t.pages.intents.Happened(ctx, id, from, to, limit)
 	if err != nil {
 		return views.FiefHappened{}, err //nolint:wrapcheck // the store says what it did
 	}
@@ -229,11 +229,11 @@ func (p *fiefPages) Happened(ctx context.Context, fief string, from, to time.Tim
 		out.Filled = append(out.Filled, views.FiefFillRef{Order: string(f.Intent), Fill: string(f.Fill)})
 		named = append(named, f.Intent)
 	}
-	listed, err := p.intents.Named(ctx, id, named)
+	listed, err := t.pages.intents.Named(ctx, id, named)
 	if err != nil {
 		return views.FiefHappened{}, err //nolint:wrapcheck // the store says what it did
 	}
-	out.Orders, err = p.ordersOf(ctx, id, listed)
+	out.Orders, err = t.pages.ordersOf(ctx, id, listed)
 	return out, err
 }
 
@@ -246,6 +246,6 @@ func intentWords(ids []execution.IntentID) []string {
 }
 
 // Symbols returns the symbol of each of isins that an intent of the fief has one for.
-func (p *fiefPages) Symbols(ctx context.Context, fief string, isins []string) (map[string]string, error) {
-	return p.intents.LastSymbols(ctx, fiefs.ID(fief), isins) //nolint:wrapcheck // the store says what it did
+func (t fiefTrades) Symbols(ctx context.Context, fief string, isins []string) (map[string]string, error) {
+	return t.pages.intents.LastSymbols(ctx, fiefs.ID(fief), isins) //nolint:wrapcheck // the store says what it did
 }

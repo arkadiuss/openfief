@@ -2022,3 +2022,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcd608db2f07
+  - type: implements
+    from: SYM-m1-plugins-settings-settingtypes
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:10:02.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf0cfc99c8af
+  - type: covered_by
+    from: SYM-m1-plugins-settings-settingtypes
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:10:02.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b582cfd81e9
+  - type: executable_for
+    from: SYM-m1-plugins-operator-schema-test-checkcopyremoved
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:12:00.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d040a79218
+  - type: implements
+    from: SYM-m1-fiefs-app-eventkinds-kinds
+    to: REQ-fiefs-event-kinds
+    created_at: 2027-01-01T23:00:21.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78c7e7193964
+  - type: covered_by
+    from: SYM-m1-fiefs-app-eventkinds-kinds
+    to: TEST-fiefs-event-kinds
+    created_at: 2027-01-01T23:00:21.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53e7b0ca8c76

@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/status.go",
   "symbol": "observation",
   "verdict": "keeps",
-  "note": "It gains the field started, which only says whether a pod of the running version was made. Which version runs is still what PlanRollout decides from the grant.",
+  "note": "Adds whether the Deployment gave up waiting, which only the status reads; what may run is decided as before.",
   "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
-  "codeHash": "sha256:829da73cb557aefc5531f398f9d52940870b68185fc8825a5b97de5f13658aae",
-  "startLine": 47,
-  "endLine": 78,
-  "recordedAt": "2026-12-27T09:08:22.254Z"
+  "codeHash": "sha256:490c8cb5338a4b4fa88effb6338402bb354c40c396e4e8f69ae9f924a9b3568c",
+  "startLine": 52,
+  "endLine": 85,
+  "recordedAt": "2027-01-02T04:16:46.278Z"
 }

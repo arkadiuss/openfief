@@ -1931,6 +1931,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e1596caa100
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-shardof
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:11:59.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5f3ecd8ee71
+  - type: executable_for
+    from: SYM-m1-test-e2e-upgrade-test-accountstable
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-02T00:29:48.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c8e408f8c5c
+  - type: specified_by
+    from: REQ-execution-fill-other-figures-kept
+    to: SCEN-execution-fill-other-figures
+    created_at: 2027-01-01T17:10:13.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5beeb3bfd58
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewchange
     to: REQ-orchestration-review-written

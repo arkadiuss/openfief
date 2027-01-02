@@ -1861,6 +1861,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88d28d63ba0c
+  - type: implements
+    from: SYM-m1-cmd-core-attention-awaitingplugins
+    to: REQ-attention-plugins-awaited
+    created_at: 2027-01-01T21:23:10.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-750e5b85a3be
+  - type: covered_by
+    from: SYM-m1-cmd-core-attention-awaitingplugins
+    to: TEST-attention-plugins-awaited
+    created_at: 2027-01-01T21:23:11.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d740952601b3
   - type: verified_by
     from: SCEN-identity-agent-review-audit
     to: TEST-identity-agent-review-audit
@@ -1868,3 +1882,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9eecbfb93b80
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-testtradinggoesbythebrokeritishanded
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:17:33.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6f5ddae93b4
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-testhandoverrefused
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:36:02.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-294c46eb2450
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-test-somefiefs-ruleset
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:15:41.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9646032c1783
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-test-somefiefs-ruleset
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:15:41.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9118c887988

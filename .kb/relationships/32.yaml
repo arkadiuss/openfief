@@ -1987,3 +1987,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e409a5cb9359
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-testrunexportflagnames
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:14:32.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0bf7d496824

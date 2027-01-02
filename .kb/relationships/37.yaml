@@ -1931,6 +1931,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0786d487ce7
+  - type: implements
+    from: SYM-m1-execution-app-orders-step-keepapart
+    to: REQ-execution-fill-other-figures-kept
+    created_at: 2027-01-01T17:10:47.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b54eddfbaa3b
+  - type: implements
+    from: SYM-m1-execution-app-orders-step-keepapart
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2027-01-01T17:10:47.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f3931b6fc52
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-keepapart
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:10:47.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4c81bde142d
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-keepapart
+    to: TEST-core-budget-ledger
+    created_at: 2027-01-01T17:10:47.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eb9af73653d
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-testonlytheownermaycall
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:15.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0530b1a5ba9b
   - type: executable_for
     from: SYM-m1-cmd-core-wakes-review-test-testreviewsarekept
     to: TEST-core-agent-review-store

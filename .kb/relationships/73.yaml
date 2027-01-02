@@ -1553,6 +1553,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bc28c4ce6dd
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeveryreceiptcomesfromashardthatranthetest
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:12:54.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8af8936dab86
+  - type: implements
+    from: SYM-release-ci-gate-stop
+    to: REQ-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:34.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b5f0b22c45
+  - type: covered_by
+    from: SYM-release-ci-gate-stop
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:34.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-808bdcf1f96b
   - type: implements
     from: SYM-m1-orchestration-postgres-reviews-holdingbody
     to: REQ-orchestration-review-kept

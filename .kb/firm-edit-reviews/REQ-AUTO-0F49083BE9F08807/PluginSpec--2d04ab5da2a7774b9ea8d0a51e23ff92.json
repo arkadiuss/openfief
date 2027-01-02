@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-0F49083BE9F08807",
+  "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
+  "symbol": "PluginSpec",
+  "verdict": "keeps",
+  "note": "Only the comment of config changed; the Plugin resource still describes the whole plugin.",
+  "statementHash": "sha256:6c6fd870fce51d054058c15ac63f5376f597ee9754bf6fa85ca589ce9ab037d3",
+  "codeHash": "sha256:b87ccb70cf606db4a4fa0f21a79ce110e9d4e32c9c5922841ce35a83d37a72c9",
+  "startLine": 50,
+  "endLine": 90,
+  "recordedAt": "2027-01-02T03:30:09.146Z"
+}

@@ -28,6 +28,8 @@ const (
 	RuleTestBroker   = "test-broker"
 	RuleTrading      = "trading"
 	RulePublicTexts  = "public-texts"
+	RuleRootPorts    = "root-ports"
+	RuleRootAmounts  = "root-amounts"
 )
 
 // Violation is one break of a rule. Key identifies it stably across edits
@@ -66,6 +68,8 @@ func ruleTitle(rule string) string {
 		RuleTestBroker:   "Test broker",
 		RuleTrading:      "One place for trading",
 		RulePublicTexts:  "Public texts of errors",
+		RuleRootPorts:    "No port answered in the composition root",
+		RuleRootAmounts:  "No amounts worked in the composition root",
 	}
 	if title, ok := titles[rule]; ok {
 		return title

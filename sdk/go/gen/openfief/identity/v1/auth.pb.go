@@ -567,6 +567,13 @@ const (
 	// A fief's agent wrote its review in a wake (D-298). The entry names the
 	// fief, the wake and the thesis version, and never a word of the review.
 	AuditAction_AUDIT_ACTION_REVIEW_WRITTEN AuditAction = 91
+	// A kill's signature was refused (D-275). The entry names the agent or the
+	// sleeve it was for.
+	AuditAction_AUDIT_ACTION_KILL_SIGNED AuditAction = 92
+	// A sale's signature was refused. The entry names its fiefs.
+	AuditAction_AUDIT_ACTION_SALE_SIGNED AuditAction = 93
+	// A revocation's signature was refused. The entry names its fief.
+	AuditAction_AUDIT_ACTION_REVOCATION_SIGNED AuditAction = 94
 )
 
 // Enum value maps for AuditAction.
@@ -651,6 +658,9 @@ var (
 		89: "AUDIT_ACTION_BROKER_REPORT_KEPT",
 		90: "AUDIT_ACTION_WAKE_CHANGED",
 		91: "AUDIT_ACTION_REVIEW_WRITTEN",
+		92: "AUDIT_ACTION_KILL_SIGNED",
+		93: "AUDIT_ACTION_SALE_SIGNED",
+		94: "AUDIT_ACTION_REVOCATION_SIGNED",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -732,6 +742,9 @@ var (
 		"AUDIT_ACTION_BROKER_REPORT_KEPT":            89,
 		"AUDIT_ACTION_WAKE_CHANGED":                  90,
 		"AUDIT_ACTION_REVIEW_WRITTEN":                91,
+		"AUDIT_ACTION_KILL_SIGNED":                   92,
+		"AUDIT_ACTION_SALE_SIGNED":                   93,
+		"AUDIT_ACTION_REVOCATION_SIGNED":             94,
 	}
 )
 
@@ -7033,7 +7046,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_AGENT\x10\t\x12\x1b\n" +
 	"\x17AUDIT_ACTOR_KIND_BROKER\x10\n" +
-	"*\xf5\x15\n" +
+	"*\xd5\x16\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -7114,7 +7127,10 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1eAUDIT_ACTION_BROKER_DIFFERENCE\x10X\x12#\n" +
 	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10Y\x12\x1d\n" +
 	"\x19AUDIT_ACTION_WAKE_CHANGED\x10Z\x12\x1f\n" +
-	"\x1bAUDIT_ACTION_REVIEW_WRITTEN\x10[*\x90\x01\n" +
+	"\x1bAUDIT_ACTION_REVIEW_WRITTEN\x10[\x12\x1c\n" +
+	"\x18AUDIT_ACTION_KILL_SIGNED\x10\\\x12\x1c\n" +
+	"\x18AUDIT_ACTION_SALE_SIGNED\x10]\x12\"\n" +
+	"\x1eAUDIT_ACTION_REVOCATION_SIGNED\x10^*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +

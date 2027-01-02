@@ -2114,6 +2114,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-752a8fc6d969
   - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-table-compare
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:24:53.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7d2534cd706
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-table-compare
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:24:53.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55d1e2385158
+  - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisholds-string
     to: REQ-orchestration-review-written
     created_at: 2027-01-01T17:48:23.426Z
@@ -2169,3 +2183,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8d962594235
+  - type: implements
+    from: SYM-m1-tools-corecount-count-counts
+    to: REQ-tooling-core-count
+    created_at: 2027-01-01T19:23:23.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b4a23fcf02e
+  - type: covered_by
+    from: SYM-m1-tools-corecount-count-counts
+    to: TEST-tooling-core-count
+    created_at: 2027-01-01T19:23:23.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5824c73479da

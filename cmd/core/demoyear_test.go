@@ -471,7 +471,7 @@ func (y *sketchedYear) longestWithoutAnOrder(today kernel.Date) (int, kernel.Dat
 // internal/demo's TestTheVersionNamesTheDataset when that fails too.
 func TestTheVersionNamesTheAgentsYear(t *testing.T) {
 	t.Parallel()
-	const version, want = "4", "384128fd9982a75a904cdab465cf47c661c14ef31156a56260449f443a850116"
+	const version, want = "5", "384128fd9982a75a904cdab465cf47c661c14ef31156a56260449f443a850116"
 	sum := sha256.New()
 	for _, on := range []string{"2026-12-30", "2028-02-29"} {
 		today, err := kernel.ParseDate(on)

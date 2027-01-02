@@ -1882,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c89e94ac69f8
+  - type: implements
+    from: SYM-m1-valuation-eodhd-usage-countsfor
+    to: REQ-valuation-eodhd-usage
+    created_at: 2027-01-01T19:52:26.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-344c40c0491d
+  - type: covered_by
+    from: SYM-m1-valuation-eodhd-usage-countsfor
+    to: TEST-valuation-eodhd-usage
+    created_at: 2027-01-01T19:52:26.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b231d0d712d3

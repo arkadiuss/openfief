@@ -46,6 +46,14 @@ type ReviewRecords struct {
 	HoldingsUnknown Unknown
 }
 
+// Limit returns the drawdown limit, nil when the fief had none or it isn't known.
+func (r *ReviewRecords) Limit() *kernel.Decimal {
+	if r.DrawdownLimit.IsZero() {
+		return nil
+	}
+	return &r.DrawdownLimit
+}
+
 // RecordedValue is a fief's value as its drawdown limit is checked by it, by the latest prices there were.
 type RecordedValue struct {
 	Value, Peak kernel.Money

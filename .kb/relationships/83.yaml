@@ -1924,3 +1924,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-463f44b0453f
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-suitetests
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:54.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c28f00ee35b2

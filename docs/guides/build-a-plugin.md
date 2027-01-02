@@ -122,7 +122,7 @@ A plugin of your own should import only the SDK module, [sdk/go](../../sdk/go/),
 - `institutions`: every delivery names `nbp` as its institution (D-182).
 - `egress`: it may reach `api.nbp.pl` on port 443, the default. NBP's API is public, so it needs no credential.
 - `egressFromConfig` and `baseUrl`: the owner may point it at another endpoint, such as a mirror, with the config's `baseUrl`. The schema takes only `https://host[:port][/path]`, so plain `http` is refused before anything is shown; the install reads the host from the config and asks the grant for it beside `api.nbp.pl` (D-75). Without `baseUrl` it calls NBP.
-- `clusterService`: the owner may instead pick a service in the cluster at install (D-74), which the plugin then calls directly, outside the proxy. Picking none is fine, and is what the install does with `--yes` or `--print` without `--cluster-service`.
+- `clusterService`: the owner may instead pick a service in the cluster at install (D-74), which the plugin then calls directly, outside the proxy. Picking none is fine, and is what the install does with `--yes` or `--export` without `--cluster-service`.
 - `secrets`: an optional extra CA bundle, `<instance>--ca-bundle`, for an endpoint whose certificate a private CA signs. It is `optional`, so the plugin runs without it, and it is mounted only when the owner installs, or upgrades, with `--extra-ca`.
 - `configSchema`: an instance takes two optional keys, `start`, the first day of the first sync, and `baseUrl`. The CLI and the operator both check the owner's config against it.
 
@@ -239,7 +239,7 @@ The operator never reads the Secret: its Role reads no Secret at all (D-15, D-29
 kubectl -n openfief get plugin nbp-dev -o jsonpath='{.status.conditions[?(@.type=="CABundleMissing")]}'
 ```
 
-`True` with reason `ChecksumNotStamped` means no bundle was set: run `ca-bundle set` as above. `False` with reason `ChecksumStamped` means one was. With GitOps, `openfief plugin ca-bundle set nbp-dev ./my-ca.pem --print` writes the Secret and the `Plugin`'s stamp instead of applying them; commit both, and keep the stamp the `sha256sum` of the Secret's `ca.crt` whenever the bundle changes. A stamp that doesn't match shows only as the plugin's TLS failures, and a Secret changed without a new stamp reaches the plugin only when it next restarts.
+`True` with reason `ChecksumNotStamped` means no bundle was set: run `ca-bundle set` as above. `False` with reason `ChecksumStamped` means one was. With GitOps, `openfief plugin ca-bundle set nbp-dev ./my-ca.pem --export` writes the Secret and the `Plugin`'s stamp instead of applying them; commit both, and keep the stamp the `sha256sum` of the Secret's `ca.crt` whenever the bundle changes. A stamp that doesn't match shows only as the plugin's TLS failures, and a Secret changed without a new stamp reaches the plugin only when it next restarts.
 
 A mirror in the same cluster has a private address, so the proxy would refuse it. Pick it as the instance's in-cluster service instead (D-74); its certificate, signed by the CA in the bundle, names its in-cluster DNS name, which goes in the base URL:
 
@@ -253,7 +253,7 @@ The grant approves that service, and the operator gives the plugin an egress rul
 
 ## Manifest reference
 
-The label holds one JSON object. [ParseManifestLabel](../../internal/plugins/manifest_label.go) reads it, refuses unknown fields, and validates it with `Manifest.Validate` in [manifest.go](../../internal/plugins/manifest.go). The `Plugin` resource's `spec.manifest` has the same fields and must equal the label.
+The label holds one JSON object. [ParseManifestLabel](../../internal/plugins/manifest_label.go) reads it, refuses unknown fields, and validates it with `Manifest.Validate` in [manifest.go](../../internal/plugins/manifest.go). The `Plugin` resource's `spec.manifest` has the same fields and must equal the label, but for `configSchema`, which it leaves out (D-308): the operator reads the signed one, and refuses a copy that differs. A release before that, up to `2026.11.0-alpha.4`, needs the copy.
 
 | Field | Meaning | Example |
 |---|---|---|
@@ -404,9 +404,9 @@ Config given: {"start": "2025-01-01"}
 Install nbp-dev? [y/N]
 ```
 
-Only `y` or `yes` creates the `Plugin` and its `PluginGrant`. The flags are `--name` (default: the last part of the repository, here `nbp-fx`), `--config`, `--trusted-signers FILE` to read the signers from a file instead of the ConfigMap, `--yes` to skip the question, `--print`, and `--kubeconfig` and `--context`.
+Only `y` or `yes` creates the `Plugin` and its `PluginGrant`. The flags are `--name` (default: the last part of the repository, here `nbp-fx`), `--config`, `--trusted-signers FILE` to read the signers from a file instead of the ConfigMap, `--yes` to skip the question, `--export`, and `--kubeconfig` and `--context`.
 
-- **GitOps.** `--print` contacts no cluster. It writes the summary to standard error and the `Plugin` and `PluginGrant` as YAML to standard output, for your repository. It then trusts OpenFief's CI and the catalog only, unless `--trusted-signers` names a file. [Manage OpenFief with GitOps](gitops.md) has the whole workflow.
+- **GitOps.** `--export` (`--print` before the first release after `2026.11.0-alpha.4`, and still) contacts no cluster. It writes the summary to standard error and the `Plugin` and `PluginGrant` as YAML to standard output, for your repository. It then trusts OpenFief's CI and the catalog only, unless `--trusted-signers` names a file. [Manage OpenFief with GitOps](gitops.md) has the whole workflow.
 - **Secrets.** The CLI never creates one. The summary lists each Secret the manifest names, and the pod starts once the owner has created them in `openfief`.
 - **Trust.** The catalog pins every first-party plugin's released image, so those install as [verified plugins](../glossary.md) (D-44). A plugin of your own isn't in it and installs as unverified.
 

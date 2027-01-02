@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-15-approved-lasts-seven-days",
+  "sourceFile": "internal/fiefs/app/lapsing.go",
+  "symbol": "Fiefs.expireLapsed",
+  "verdict": "keeps",
+  "note": "Only the event's kind is now the constant KindFiefExpire with the same text, fief.expire. When an approval lapses, after seven days, is untouched.",
+  "statementHash": "sha256:e6646d5e2ae6b53cba7659c51b98bd6b027abb779772237e271c934518a1fe20",
+  "codeHash": "sha256:f25471cc0a510970bc3e4aa25fe2272d6574406eb746e9e2ed58c73435612c81",
+  "startLine": 62,
+  "endLine": 79,
+  "recordedAt": "2027-01-01T23:43:49.764Z"
+}

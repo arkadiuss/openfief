@@ -154,7 +154,7 @@ The UI is a plugin like any other ([Built-in UI](../concepts/ui.md)), and the pa
 openfief plugin install ui --version "$VERSION"
 ```
 
-It shows what the UI's signed manifest requests and asks you to confirm. With `--print` it writes the `Plugin` and `PluginGrant` as YAML instead of applying them, for [GitOps](gitops.md).
+It shows what the UI's signed manifest requests and asks you to confirm. With `--export` it writes the `Plugin` and `PluginGrant` as YAML instead of applying them, for [GitOps](gitops.md); releases up to `2026.11.0-alpha.4` call that flag `--print`, which keeps working.
 
 The operator then verifies the image again and starts the UI. The passkey pages are the UI's, so wait until it is ready before you enrol:
 
@@ -210,7 +210,11 @@ An upgrade puts a newer release over the one you run, with the same files, the s
    kubectl -n openfief get cluster.postgresql.cnpg.io/openfief-db -o jsonpath='{.spec.imageName}{"\n"}'
    ```
 
-   **Keep your own major version.** From the first release after `2026.11.0-alpha.3` on, our file pins PostgreSQL 18 in `spec.imageName`. If the first number above isn't 18, don't copy that line: leave `spec.imageName` in your copy at the image the second command printed. A newer major version there makes CloudNativePG upgrade the database as soon as you apply the file, without asking and with the database stopped, and an older one is refused. OpenFief itself doesn't need 18; approvals need 17 or newer. Upgrade the major version on its own, another day, after a backup.
+   **Keep your own major version.** From the first release after `2026.11.0-alpha.3` on, our file pins PostgreSQL 18 in `spec.imageName`. If the first number above isn't 18, don't copy that line: leave `spec.imageName` in your copy at the image the second command printed. A newer major version there makes CloudNativePG upgrade the database as soon as you apply the file, without asking and with the database stopped, and an older one is refused. OpenFief itself doesn't need 18; approvals need 17 or newer. Upgrade the major version on its own, another day, after a backup. From the first release after `2026.11.0-alpha.4` on, that line also pins the image by its digest. Copying it restarts the database once: after you apply your file, wait until the database runs the new image, before you go on to step 6:
+
+   ```bash
+   until [ "$(kubectl -n openfief get pod openfief-db-1 -o jsonpath='{.spec.containers[0].image}' 2>/dev/null)" = "$(kubectl -n openfief get cluster.postgresql.cnpg.io/openfief-db -o jsonpath='{.spec.imageName}')" ]; do sleep 5; done
+   ```
 
    `openfief-db-$VERSION.yaml` is the one file you edited, so don't apply the new one over it: compare it with the file you applied, `diff openfief-db-<old version>.yaml openfief-db-$VERSION.yaml`, copy what changed into your edited copy and apply that. The first release after `2026.11.0-alpha.3` also adds `log_min_messages` and `log_min_error_statement` under `spec.postgresql.parameters`: copy both, they keep your holdings out of the database's log. It also adds `smartShutdownTimeout: 10` under `spec`, so that restarting the database doesn't wait minutes for open connections. A release can add objects to it: the first release after `2026.11.0-alpha.1` adds SpiceDB's `Database` and its `managed` role (step 5 above). They are required: SpiceDB answers authorization by default, and without its role and database it can't start, so the new core refuses every authorization check and doesn't become ready, and its `/readyz` and log say that the `openfief-db` cluster has no role or no database `spicedb` yet. [Run without SpiceDB](#run-without-spicedb) if you'd rather not run it. Then wait for the cluster:
 
@@ -230,7 +234,9 @@ An upgrade puts a newer release over the one you run, with the same files, the s
 
    A release that adds a Deployment to the install, such as SpiceDB, rolls it out too; add its name to the loop. The credentials Job of this release makes SpiceDB's two Secrets only if they are missing and rotates nothing, so credentials you made yourself stay (D-216); the commands under step 5 clear the Jobs of earlier releases.
 
-7. **Upgrade the plugins you installed.** An upgrade never changes a plugin's image by itself (D-47): `openfief plugin list` lists your instances, and `openfief plugin upgrade ui <version>` verifies the release's new image, shows how its permissions differ from the installed one and applies it only when you confirm. Do it for each instance, the built-in UI first:
+7. **Upgrade the plugins you installed**, only after step 6 has finished: from the first release after `2026.11.0-alpha.4` on, the CLI writes a `Plugin` without its config schema, which an earlier operator refuses as `ManifestMismatch`. The plugins you run keep running through the upgrade of OpenFief, and nothing about them needs to change.
+
+   An upgrade never changes a plugin's image by itself (D-47): `openfief plugin list` lists your instances, and `openfief plugin upgrade ui <version>` verifies the release's new image, shows how its permissions differ from the installed one and applies it only when you confirm. Do it for each instance, the built-in UI first:
 
    ```bash
    openfief plugin upgrade ui "$VERSION"

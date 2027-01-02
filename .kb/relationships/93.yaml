@@ -2274,6 +2274,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e70cd81ed4f
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentsweep-test-agentrpc
+    to: TEST-orchestration-no-agent-reaches-anothers
+    created_at: 2027-01-01T21:04:12.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aea08764bba3
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewintention-protomessage
     to: REQ-orchestration-review-written

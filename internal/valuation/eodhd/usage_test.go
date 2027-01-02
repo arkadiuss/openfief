@@ -20,6 +20,22 @@ func TestUsage(t *testing.T) {
 	}
 }
 
+// TestNothingIsUsedBeforeTheDaysFirstRequest checks the answers that name no day yet,
+// or an earlier one: nothing of the limit is used today.
+func TestNothingIsUsedBeforeTheDaysFirstRequest(t *testing.T) {
+	t.Parallel()
+	for name, body := range map[string]string{
+		"before the key's first request": `{"apiRequests":0,"apiRequestsDate":null,"dailyRateLimit":20}`,
+		"before the day's first request": `{"apiRequests":17,"apiRequestsDate":"2025-01-06","dailyRateLimit":20}`,
+		"a use above the limit then":     `{"apiRequests":25,"apiRequestsDate":"2024-12-31","dailyRateLimit":20}`,
+	} {
+		got, err := eodhd.New(stubClient(http.StatusOK, body), eodhd.DefaultBaseURL, fakeKey).Usage(t.Context(), date(t, "2025-01-07"))
+		if want := (eodhd.Usage{DailyLimit: 20}); err != nil || got != want {
+			t.Errorf("%s: Usage = %+v, %v, want %+v", name, got, err, want)
+		}
+	}
+}
+
 // TestAnOddUsageIsNone checks every answer that can't be used: it is ErrNoUsage, and the
 // error holds neither the key nor anything of the account.
 func TestAnOddUsageIsNone(t *testing.T) {
@@ -37,7 +53,12 @@ func TestAnOddUsageIsNone(t *testing.T) {
 		{name: "a fraction", body: `{` + account + `,"apiRequests":1.5,"apiRequestsDate":"2025-01-07","dailyRateLimit":20}`},
 		{name: "a number too large", body: `{` + account + `,"apiRequests":1,"apiRequestsDate":"2025-01-07","dailyRateLimit":99999999999999999999}`},
 		{name: "a text for a number", body: `{` + account + `,"apiRequests":"Made-Up Name","apiRequestsDate":"2025-01-07","dailyRateLimit":20}`},
-		{name: "yesterday's", body: `{` + account + `,"apiRequests":3,"apiRequestsDate":"2025-01-06","dailyRateLimit":20}`},
+		{name: "tomorrow's", body: `{` + account + `,"apiRequests":3,"apiRequestsDate":"2025-01-08","dailyRateLimit":20}`},
+		{name: "a day written otherwise", body: `{` + account + `,"apiRequests":3,"apiRequestsDate":"06-01-2025","dailyRateLimit":20}`},
+		{name: "a number for a day", body: `{` + account + `,"apiRequests":3,"apiRequestsDate":20250107,"dailyRateLimit":20}`},
+		{name: "an empty day", body: `{` + account + `,"apiRequests":3,"apiRequestsDate":"","dailyRateLimit":20}`},
+		{name: "no day yet and no limit", body: `{` + account + `,"apiRequests":0,"apiRequestsDate":null}`},
+		{name: "an earlier day and a limit of zero", body: `{` + account + `,"apiRequests":0,"apiRequestsDate":"2025-01-06","dailyRateLimit":0}`},
 		{name: "without a day", body: `{` + account + `,"apiRequests":3,"dailyRateLimit":20}`},
 		{name: "a list", body: `[{` + account + `}]`},
 		{name: "no JSON", body: `Made-Up Name`},

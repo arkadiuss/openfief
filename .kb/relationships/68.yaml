@@ -1770,3 +1770,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51e78139e0d4
+  - type: verified_by
+    from: SCEN-plugins-cli-handover
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:24:46.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab7f0edf707b
+  - type: verified_by
+    from: SCEN-plugins-cli-handover
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:24:46.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef594b6c247b
+  - type: verified_by
+    from: SCEN-core-agents-told
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:39:13.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9229af379db

@@ -1490,3 +1490,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1437580c7192
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-test-countedbroker-openorders
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:17:16.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-446ea8f05d36
+  - type: implements
+    from: SYM-m1-cmd-core-trading-test-countedbroker-openorders
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:18:49.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fd6735cf00e
+  - type: verified_by
+    from: SCEN-plugins-cli-upgrade-settings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:07:52.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75b053ce073a
+  - type: verified_by
+    from: SCEN-plugins-cli-upgrade-settings
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:07:52.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c02bdbce0d96
+  - type: verified_by
+    from: SCEN-execution-owners-answer
+    to: TEST-execution-owners-answer
+    created_at: 2027-01-01T22:59:34.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c43df0da5f1

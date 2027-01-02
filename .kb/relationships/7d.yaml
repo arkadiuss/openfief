@@ -2057,6 +2057,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-380531105216
+  - type: executable_for
+    from: SYM-m1-test-e2e-snapshot-test-snapshot-newest
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T23:25:50.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-096a25c835b8
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-swepterror
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:30:33.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7942fe92c2f0
   - type: implements
     from: SYM-m1-orchestration-postgres-reviews-store-reviewof
     to: REQ-orchestration-review-kept

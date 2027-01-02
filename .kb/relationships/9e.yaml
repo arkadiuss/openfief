@@ -1763,20 +1763,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13443be4df5d
-  - type: implements
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-of
-    to: REQ-core-agents-told
-    created_at: 2026-12-26T03:43:33.945Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7ed081f2f917
-  - type: covered_by
-    from: SYM-m1-cmd-core-wakeevents-wakeevents-of
-    to: TEST-core-wake-events
-    created_at: 2026-12-26T03:43:34.100Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-653d626ad3c9
   - type: executable_for
     from: SYM-m1-cmd-core-fieffollow-test-testthecorerepairswhatspicedblacks
     to: TEST-core-fief-projection
@@ -2015,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2e0d7c6d063
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-flagpattern
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:42.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36ed63db219a

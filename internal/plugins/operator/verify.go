@@ -31,6 +31,10 @@ type Verification struct {
 	// Signature names the trusted signer when Status is True; nil
 	// otherwise.
 	Signature *v1alpha1.SignatureStatus
+	// ConfigSchema is the config schema of the image's signed manifest label
+	// when Status is True, which the config is checked against (D-308);
+	// empty when the label has none.
+	ConfigSchema []byte
 	// UntrustedSigners names who signed the image when Reason is
 	// ReasonUntrustedSigner (D-169); empty otherwise.
 	UntrustedSigners []string
@@ -135,13 +139,13 @@ func (v *PolicyVerifier) VerifyImage(ctx context.Context, image plugins.ImageRef
 	switch d.Trust {
 	case plugins.Verified:
 		return Verification{
-			Status: metav1.ConditionTrue, Reason: ReasonVerifiedPlugin, Signature: sig,
+			Status: metav1.ConditionTrue, Reason: ReasonVerifiedPlugin, Signature: sig, ConfigSchema: signed.Manifest.ConfigSchema,
 			Message: "verified plugin: the catalog pins this image, signed by its publisher " + d.Signer.Name,
 		}
 	case plugins.Unverified:
 	}
 	return Verification{
-		Status: metav1.ConditionTrue, Reason: ReasonTrustedSigner, Signature: sig,
+		Status: metav1.ConditionTrue, Reason: ReasonTrustedSigner, Signature: sig, ConfigSchema: signed.Manifest.ConfigSchema,
 		Message: "unverified plugin signed by trusted signer " + d.Signer.Name + " (" + string(d.Signer.Kind) + ")",
 	}
 }

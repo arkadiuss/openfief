@@ -124,6 +124,10 @@ type Auth struct {
 	// contexts opens the transactions in which contexts' takers and enders run.
 	contexts  ApprovalStore
 	callbacks *Callbacks
+	// later runs what is written after a call's answer, and unaudited hears why
+	// such a write failed (WithUnaudited).
+	later     afterAnswers
+	unaudited func(error)
 }
 
 // AuthOption configures the auth use cases.

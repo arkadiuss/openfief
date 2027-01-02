@@ -1932,34 +1932,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e050cafedd90
   - type: implements
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-happened
-    to: REQ-views-fief-wake-reads
-    created_at: 2027-01-02T02:44:25.204Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0368789f789b
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-happened
-    to: TEST-views-fiefview-wakes
-    created_at: 2027-01-02T02:44:25.315Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6427689a7c41
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-happened
-    to: TEST-views-fief-wake
-    created_at: 2027-01-02T02:44:25.377Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6d4c96d33eda
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefwakereads-fiefpages-happened
-    to: TEST-core-fief-wake-read
-    created_at: 2027-01-02T02:44:25.425Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7acfd2e3eef5
-  - type: implements
     from: SYM-fief-wake-reads-gen-getfiefwakerequest
     to: REQ-views-fief-wake-reads
     created_at: 2027-01-02T04:38:14.385Z
@@ -1973,3 +1945,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79d3e99bd25a
+  - type: implements
+    from: SYM-m1-plugins-settings-setting
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:08:31.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccad218cc07e
+  - type: covered_by
+    from: SYM-m1-plugins-settings-setting
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:08:31.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dc9dc86dcf8
+  - type: implements
+    from: SYM-m1-orchestration-app-telling-test-toldto-receive
+    to: REQ-core-agents-told
+    created_at: 2027-01-02T00:15:14.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8af0da6398a
+  - type: covered_by
+    from: SYM-m1-orchestration-app-telling-test-toldto-receive
+    to: TEST-orchestration-telling
+    created_at: 2027-01-02T00:15:14.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-867f342e0c67

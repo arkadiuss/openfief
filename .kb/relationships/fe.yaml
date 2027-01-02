@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9723d8626eb4
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-testcluster-resources
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:34:26.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4addade56acd
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-read
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:05.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab16df108c39

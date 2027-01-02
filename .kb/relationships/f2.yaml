@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2bbaacf3307
+  - type: implements
+    from: SYM-m1-cmd-core-trading-tradingover
+    to: REQ-core-trading-handed
+    created_at: 2027-01-01T20:15:54.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91117109e239
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-tradingover
+    to: TEST-core-trading-handed
+    created_at: 2027-01-01T20:15:54.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1a177a003b6

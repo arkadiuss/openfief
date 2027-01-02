@@ -438,7 +438,7 @@ func (p *TrustPolicy) Signers() []Signer { return append([]Signer(nil), p.signer
 
 // Decide checks a signed image against the policy and, when declared is not
 // nil, the Plugin's declared manifest against the image's signed manifest
-// label (D-42). The image is Verified when a catalog entry pins its digest
+// label (D-42), which it may repeat without the config schema (D-308). The image is Verified when a catalog entry pins its digest
 // and that entry's publisher signed it, Unverified when any other trusted
 // signer signed it. It fails with ErrUnsigned when the image has no valid
 // signature at all, with an *UntrustedSignerError naming the signers when
@@ -463,10 +463,21 @@ func (p *TrustPolicy) Decide(img *SignedImage, declared *Manifest) (TrustDecisio
 		}
 		return TrustDecision{}, &UntrustedSignerError{Image: img.Image, Signers: names}
 	}
-	if declared != nil && !declared.Equal(&img.Manifest) {
+	if declared != nil && !declaredMatches(declared, &img.Manifest) {
 		return TrustDecision{}, fmt.Errorf("%w: %s", ErrManifestMismatch, img.Image)
 	}
 	return d, nil
+}
+
+// declaredMatches reports whether declared is the signed manifest. A config
+// schema declared doesn't hold isn't compared: the operator reads the signed
+// one (D-308). One it does hold must be the signed one.
+func declaredMatches(declared, signed *Manifest) bool {
+	want := *signed
+	if len(declared.ConfigSchema) == 0 {
+		want.ConfigSchema = nil
+	}
+	return declared.Equal(&want)
 }
 
 // trusted finds the best trusted signature on img: a catalog pin first,
