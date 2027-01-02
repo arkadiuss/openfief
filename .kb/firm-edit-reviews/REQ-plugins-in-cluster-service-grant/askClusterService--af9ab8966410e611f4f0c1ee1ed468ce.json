@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-in-cluster-service-grant",
+  "sourceFile": "internal/plugins/cli/cli.go",
+  "symbol": "askClusterService",
+  "verdict": "keeps",
+  "note": "Only the renamed export field: the owner is asked as before, and nobody is asked with --yes or --export, as with --print.",
+  "statementHash": "sha256:6d4d53bee6fde0b8c2dc741210236d3bcca36b34e083a70d1c08c19ba6c6cdc7",
+  "codeHash": "sha256:7911c0d108cdf08c194909d2e41a6fb2426b47ed6ee5b3e050b577adf9ec750e",
+  "startLine": 286,
+  "endLine": 306,
+  "recordedAt": "2027-01-02T03:15:19.447Z"
+}

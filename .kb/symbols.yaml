@@ -427140,3 +427140,622 @@ symbols:
         target: TEST-core-trading-join
       - type: implements
         target: REQ-core-trading-handed
+  - id: SYM-m1-plugins-settings-redactedvalue
+    title: RedactedValue
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-setting
+    title: Setting
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-settingchange
+    title: SettingChange
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-settingsdiff
+    title: SettingsDiff
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-schemanode
+    title: schemaNode
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-settingsdiff-isempty
+    title: SettingsDiff.IsEmpty
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-diffsettings
+    title: DiffSettings
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-settingsbyname
+    title: settingsByName
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-settingtype
+    title: SettingType
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-settingtypes
+    title: SettingTypes
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-jsontext
+    title: jsonText
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-missingsettings
+    title: MissingSettings
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-secrecy
+    title: Secrecy
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-secrecy-holds
+    title: Secrecy.Holds
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-secretsettings
+    title: SecretSettings
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-secrecy-redact
+    title: Secrecy.Redact
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T02:33:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-cli-cli-exportflags
+    title: exportFlags
+    status: active
+    sourceFile: internal/plugins/cli/cli.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-export
+      - type: implements
+        target: REQ-plugins-cli-export
+  - id: SYM-m1-plugins-cli-cli-writeresources
+    title: writeResources
+    status: active
+    sourceFile: internal/plugins/cli/cli.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-export
+      - type: implements
+        target: REQ-plugins-cli-export
+  - id: SYM-m1-plugins-cli-cli-checkexport
+    title: checkExport
+    status: active
+    sourceFile: internal/plugins/cli/cli.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-secret-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-cli-upgrade-exportupgrade
+    title: exportUpgrade
+    status: active
+    sourceFile: internal/plugins/cli/upgrade.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-export
+      - type: implements
+        target: REQ-plugins-cli-export
+  - id: SYM-m1-plugins-cli-upgrade-writesettings
+    title: writeSettings
+    status: active
+    sourceFile: internal/plugins/cli/upgrade.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-upgrade-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-cli-upgrade-settingtext
+    title: settingText
+    status: active
+    sourceFile: internal/plugins/cli/upgrade.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-upgrade-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-app-upgrade-installer-signedschema
+    title: Installer.signedSchema
+    status: active
+    sourceFile: internal/plugins/app/upgrade.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-upgrade-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-app-install-installer-checkconfig
+    title: Installer.checkConfig
+    status: active
+    sourceFile: internal/plugins/app/install.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-secret-settings
+      - type: covered_by
+        target: TEST-plugins-cli-upgrade-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-test-testdiffsettings
+    title: TestDiffSettings
+    status: active
+    sourceFile: internal/plugins/settings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-settings
+  - id: SYM-m1-plugins-settings-test-testmissingsettings
+    title: TestMissingSettings
+    status: active
+    sourceFile: internal/plugins/settings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-settings
+  - id: SYM-m1-plugins-settings-test-testsecretsettings
+    title: TestSecretSettings
+    status: active
+    sourceFile: internal/plugins/settings_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-settings
+  - id: SYM-m1-plugins-cli-export-test-settingsimages-inspect
+    title: settingsImages.Inspect
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-cli-export-test-onsettings
+    title: onSettings
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-cli-export-test-runsettings
+    title: runSettings
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-cli-export-test-testrunexportupgrade
+    title: TestRunExportUpgrade
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-export
+  - id: SYM-m1-plugins-cli-export-test-testrunexportflagnames
+    title: TestRunExportFlagNames
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-export
+  - id: SYM-m1-plugins-cli-export-test-testrunupgradeshowssettings
+    title: TestRunUpgradeShowsSettings
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-cli-export-test-testrunupgradenamesamissingsetting
+    title: TestRunUpgradeNamesAMissingSetting
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-cli-export-test-testrunhidessecretsettings
+    title: TestRunHidesSecretSettings
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:07:36.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-cli-export-test-settingsimages
+    title: settingsImages
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:15:13.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-addmissing
+    title: addMissing
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:57:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-secrecy-read
+    title: Secrecy.read
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:57:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-secrecy-hide
+    title: Secrecy.hide
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:57:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-app-upgrade-installer-compare
+    title: Installer.compare
+    status: active
+    sourceFile: internal/plugins/app/upgrade.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:57:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-cli-upgrade-settings
+      - type: implements
+        target: REQ-plugins-cli-upgrade-regrant
+      - type: implements
+        target: REQ-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-secrecy-readnode
+    title: Secrecy.readNode
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-secrecy-found
+    title: Secrecy.Found
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-cli-export-test-ran
+    title: ran
+    status: active
+    sourceFile: internal/plugins/cli/export_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T00:59:25.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-upgrade-settings
+  - id: SYM-m1-plugins-settings-redaction
+    title: redaction
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:00:51.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-settings-secrecy-redact-found
+    title: Secrecy.redact
+    status: active
+    sourceFile: internal/plugins/settings.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T02:33:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-settings
+      - type: implements
+        target: REQ-plugins-cli-secret-settings

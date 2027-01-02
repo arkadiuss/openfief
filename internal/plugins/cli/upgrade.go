@@ -17,11 +17,9 @@ func upgrade(ctx context.Context, env *Env, o *options, instance, version string
 	if err != nil {
 		return fmt.Errorf("cluster: %w", err)
 	}
-	var config []byte
-	if o.config != "" {
-		if config, err = readConfig(env, o.config); err != nil {
-			return err
-		}
+	config, err := readConfig(env, o.config)
+	if err != nil {
+		return err
 	}
 	in, err := installer(ctx, env, o, cluster)
 	if err != nil {
@@ -35,6 +33,9 @@ func upgrade(ctx context.Context, env *Env, o *options, instance, version string
 	if err != nil {
 		return err
 	}
+	if o.export {
+		return exportUpgrade(env, &up, rule)
+	}
 	if err := say(env.Out, RenderUpgrade(&up)+rule); err != nil {
 		return err
 	}
@@ -45,6 +46,19 @@ func upgrade(ctx context.Context, env *Env, o *options, instance, version string
 		return fmt.Errorf("upgrade: %w", err)
 	}
 	return say(env.Out, "Upgraded "+instance+". The operator verifies the new image again and replaces the running version.\n")
+}
+
+// exportUpgrade runs `openfief plugin upgrade --export` (D-308): the
+// summary goes to Err and the new Plugin and PluginGrant to Out. Nothing is
+// applied.
+func exportUpgrade(env *Env, up *app.UpgradeProposal, rule string) error {
+	if err := checkExport(&up.Proposal, up.Secrecy); err != nil {
+		return err
+	}
+	if err := say(env.Err, RenderUpgrade(up)+rule); err != nil {
+		return err
+	}
+	return writeResources(env, &up.Proposal)
 }
 
 // extraCAChoice is what --extra-ca or --no-extra-ca asked of an upgrade;
@@ -78,6 +92,11 @@ func RenderUpgrade(up *app.UpgradeProposal) string {
 		writePermissions(&b, "  + ", &up.Diff.Added)
 		writePermissions(&b, "  - ", &up.Diff.Removed)
 	}
+	if !up.Regranted.IsEmpty() {
+		b.WriteString("\nThe new PluginGrant also approves what the installed one doesn't:\n")
+		writePermissions(&b, "  + ", &up.Regranted)
+	}
+	writeSettings(&b, up)
 	writeShared(&b, up.Shared)
 	writeExtraCA(&b, up)
 	if r := up.Plugin.Manifest.ClusterService; r != nil {
@@ -85,10 +104,57 @@ func RenderUpgrade(up *app.UpgradeProposal) string {
 	}
 	config := noneText
 	if len(up.Plugin.Config) > 0 {
-		config = shown(string(up.Plugin.Config))
+		config = shown(string(up.Secrecy.Redact(up.Plugin.Config)))
 	}
 	fmt.Fprintf(&b, "\nConfig:       %s\n", config)
 	return b.String()
+}
+
+// writeSettings says how the plugin's settings change, from the two
+// versions' signed manifests (D-308).
+func writeSettings(b *strings.Builder, up *app.UpgradeProposal) {
+	d := &up.Settings
+	switch {
+	case up.SettingsUnknown != nil:
+		fmt.Fprintf(b, "\nSettings:     can't compare, since the installed version's can't be read: %s\n", shown(up.SettingsUnknown.Error()))
+		return
+	case d.IsEmpty():
+		b.WriteString("\nIts settings don't change.\n")
+		return
+	case d.Other:
+		b.WriteString("\nIts config schema changes in something other than its settings, types and defaults, such as a limit.\n")
+		return
+	}
+	b.WriteString("\nIts settings change:\n")
+	line := func(mark, name, what string) { fmt.Fprintf(b, "  %s %-20s %s\n", mark, shown(name), what) }
+	for _, s := range d.Added {
+		line("+", s.Name, settingText(s, s.Required))
+	}
+	for _, s := range d.Removed {
+		line("-", s.Name, settingText(s, false))
+	}
+	for _, c := range d.Changed {
+		line("~", c.To.Name, settingText(c.From, false)+" -> "+settingText(c.To, false))
+	}
+	for _, s := range d.NewlyRequired {
+		line("!", s.Name, "required from now on")
+	}
+}
+
+// settingText is a setting's type and default, and whether it is required.
+func settingText(s plugins.Setting, required bool) string {
+	text := shown(s.Type)
+	if s.Default != "" {
+		def := s.Default
+		if s.Secret {
+			def = plugins.RedactedValue
+		}
+		text += ", default " + shown(def)
+	}
+	if required {
+		text += ", required"
+	}
+	return text
 }
 
 // writePermissions writes one line per permission in p, each after prefix.

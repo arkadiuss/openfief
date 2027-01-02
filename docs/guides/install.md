@@ -154,7 +154,7 @@ The UI is a plugin like any other ([Built-in UI](../concepts/ui.md)), and the pa
 openfief plugin install ui --version "$VERSION"
 ```
 
-It shows what the UI's signed manifest requests and asks you to confirm. With `--print` it writes the `Plugin` and `PluginGrant` as YAML instead of applying them, for [GitOps](gitops.md).
+It shows what the UI's signed manifest requests and asks you to confirm. With `--export` it writes the `Plugin` and `PluginGrant` as YAML instead of applying them, for [GitOps](gitops.md); releases up to `2026.11.0-alpha.4` call that flag `--print`, which keeps working.
 
 The operator then verifies the image again and starts the UI. The passkey pages are the UI's, so wait until it is ready before you enrol:
 

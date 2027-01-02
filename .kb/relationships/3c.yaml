@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42f8d2e86241
+  - type: implements
+    from: SYM-m1-plugins-settings-settingsbyname
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:09:39.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d74195d2193
+  - type: covered_by
+    from: SYM-m1-plugins-settings-settingsbyname
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:09:39.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05a0a0d19f67

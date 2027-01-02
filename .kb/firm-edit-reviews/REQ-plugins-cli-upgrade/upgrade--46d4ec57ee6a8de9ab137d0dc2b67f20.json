@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/cli/upgrade.go",
+  "symbol": "upgrade",
+  "verdict": "keeps",
+  "note": "Applies only after the confirmation, as before; with --export it writes YAML after the same verification and applies nothing.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:c57e008ff34e47bf1a4ab3d27b81d426fabaf7f7cecf90d04cfa9392a6f2c67d",
+  "startLine": 15,
+  "endLine": 49,
+  "recordedAt": "2027-01-02T03:15:30.585Z"
+}

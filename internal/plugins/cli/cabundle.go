@@ -33,6 +33,9 @@ func caBundleArgs(pos []string) bool {
 // caBundle runs `openfief plugin ca-bundle set|unset`.
 func caBundle(ctx context.Context, env *Env, o *options, pos []string) error {
 	if pos[0] == caBundleUnset {
+		if o.export {
+			return fmt.Errorf("%w: ca-bundle unset has nothing to export\n%s", ErrUsage, Usage)
+		}
 		return unsetCABundle(ctx, env, o, pos[1])
 	}
 	return setCABundle(ctx, env, o, pos[1], pos[2])
@@ -42,14 +45,14 @@ func caBundle(ctx context.Context, env *Env, o *options, pos []string) error {
 // it checks the file is PEM certificates, creates or replaces the Secret
 // <instance>--ca-bundle and stamps its checksum on the Plugin, so the
 // operator, which never reads the Secret, restarts the plugin with it. With
-// --print it writes both for GitOps instead, and says that the owner keeps
+// --export it writes both for GitOps instead, and says that the owner keeps
 // them in step.
 func setCABundle(ctx context.Context, env *Env, o *options, instance, path string) error {
 	data, err := env.ReadFile(path)
 	if err != nil {
 		return fmt.Errorf("ca bundle: %w", err)
 	}
-	if o.print {
+	if o.export {
 		return printCABundle(env, instance, data)
 	}
 	cluster, err := env.Cluster(o.kubeconfig, o.context)
@@ -85,7 +88,7 @@ func printCABundle(env *Env, instance string, data []byte) error {
 	return nil
 }
 
-// RenderCABundleNote is what --print says next to the YAML: the operator
+// RenderCABundleNote is what --export says next to the YAML: the operator
 // never reads the Secret, so the Plugin's spec.caBundleSha256 must stay the
 // SHA-256 of the Secret's ca.crt, or a rotated bundle doesn't restart the
 // plugin.

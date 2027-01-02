@@ -2085,3 +2085,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85ad606624a4
+  - type: implements
+    from: SYM-m1-plugins-settings-missingsettings
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:10:25.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0eede8455116
+  - type: covered_by
+    from: SYM-m1-plugins-settings-missingsettings
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:10:25.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b91084186286

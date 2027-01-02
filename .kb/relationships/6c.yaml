@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-258d6155eace
+  - type: implements
+    from: SYM-m1-plugins-cli-upgrade-writesettings
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:06.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-342cd52ec322
+  - type: covered_by
+    from: SYM-m1-plugins-cli-upgrade-writesettings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:07.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f50a2ff6f655

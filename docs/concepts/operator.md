@@ -178,7 +178,7 @@ These cases are worth tracing:
 
 | `CABundleMissing` | Reason | When | What to do |
 |---|---|---|---|
-| `True` | `ChecksumNotStamped` | `spec.extraCa` is set and no `spec.caBundleSha256` is, so no bundle was set and the plugin likely trusts only the system's roots | run `openfief plugin ca-bundle set <instance> <pem-file>`, or apply what its `--print` writes |
+| `True` | `ChecksumNotStamped` | `spec.extraCa` is set and no `spec.caBundleSha256` is, so no bundle was set and the plugin likely trusts only the system's roots | run `openfief plugin ca-bundle set <instance> <pem-file>`, or apply what its `--export` writes |
 | `False` | `ChecksumStamped` | a checksum is stamped | nothing |
 | absent | | `spec.extraCa` isn't set | nothing |
 

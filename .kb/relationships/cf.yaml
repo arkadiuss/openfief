@@ -2295,3 +2295,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3876ba37ad39
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-onsettings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:13:54.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-720af56eb12d

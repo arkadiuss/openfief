@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e916d277cba
+  - type: specified_by
+    from: REQ-plugins-cli-secret-settings
+    to: SCEN-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:08:05.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8daeccfcd0eb

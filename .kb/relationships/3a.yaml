@@ -1462,3 +1462,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fd6735cf00e
+  - type: verified_by
+    from: SCEN-plugins-cli-upgrade-settings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:07:52.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75b053ce073a
+  - type: verified_by
+    from: SCEN-plugins-cli-upgrade-settings
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:07:52.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c02bdbce0d96

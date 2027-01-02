@@ -2036,3 +2036,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-581272de6d90
+  - type: implements
+    from: SYM-m1-plugins-cli-cli-writeresources
+    to: REQ-plugins-cli-export
+    created_at: 2027-01-02T00:11:32.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-323669c0b2a8
+  - type: covered_by
+    from: SYM-m1-plugins-cli-cli-writeresources
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:11:32.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd0ddeb4fae3

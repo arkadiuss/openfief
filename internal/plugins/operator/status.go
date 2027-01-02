@@ -165,7 +165,7 @@ func caBundleCondition(o *observation) (condition, bool) {
 	case plugins.CABundleNotStamped:
 		return condition{metav1.ConditionTrue, ReasonCABundleChecksumNotStamped, fmt.Sprintf(
 			"spec.extraCa expects a CA bundle in Secret %s, but no spec.caBundleSha256 is stamped, so none was set and the plugin likely trusts only the system's roots: "+
-				"run `openfief plugin ca-bundle set %s <pem-file>`, which creates the Secret and stamps its checksum, or apply what its --print writes",
+				"run `openfief plugin ca-bundle set %s <pem-file>`, which creates the Secret and stamps its checksum, or apply what its --export writes",
 			secret, instance,
 		)}, true
 	case plugins.CABundleStamped:

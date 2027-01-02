@@ -1581,3 +1581,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34bf135c86b4
+  - type: implements
+    from: SYM-m1-plugins-settings-settingsdiff
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:08:53.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-117bc03d2967
+  - type: covered_by
+    from: SYM-m1-plugins-settings-settingsdiff
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:08:53.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d77014bc41dc
+  - type: implements
+    from: SYM-m1-plugins-settings-secrecy-redact
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:11:09.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c367cb63155a
+  - type: covered_by
+    from: SYM-m1-plugins-settings-secrecy-redact
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:11:09.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e96c41e27ac

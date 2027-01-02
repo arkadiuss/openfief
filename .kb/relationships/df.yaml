@@ -1868,3 +1868,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a48eb50fd711
+  - type: implements
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:41.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d214f56d0bf
+  - type: implements
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:12:41.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8a800cf4108
+  - type: covered_by
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:41.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d67b91b5492
+  - type: covered_by
+    from: SYM-m1-plugins-app-install-installer-checkconfig
+    to: TEST-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:12:41.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbd4c3508ae3

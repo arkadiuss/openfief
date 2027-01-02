@@ -7,7 +7,7 @@ covers:
   - internal/plugins/kube/instances.go
 ---
 
-OpenFief can be run entirely from Git. A release is a few YAML files, and the `openfief` CLI prints a plugin as YAML instead of applying it when you pass `--print` (D-46). A controller such as [Flux](https://fluxcd.io) or [Argo CD](https://argo-cd.readthedocs.io) applies what you commit. Git doesn't replace the signature check: the operator verifies every plugin image itself, however the `Plugin` reached the cluster (D-56). It doesn't check the release's own files, so verify those before you commit them.
+OpenFief can be run entirely from Git. A release is a few YAML files, and the `openfief` CLI writes a plugin as YAML instead of applying it when you pass `--export` (D-46). `--export` is there from the first release after `2026.11.0-alpha.4` on; an earlier CLI takes only `--print`, its older name, which keeps working. A controller such as [Flux](https://fluxcd.io) or [Argo CD](https://argo-cd.readthedocs.io) applies what you commit. Git doesn't replace the signature check: the operator verifies every plugin image itself, however the `Plugin` reached the cluster (D-56). It doesn't check the release's own files, so verify those before you commit them.
 
 **Committing a plugin's `PluginGrant` approves its permissions.** An interactive install shows them and waits for your `y`. With GitOps that question becomes the review of the commit, so read the grant before you merge it.
 
@@ -109,9 +109,9 @@ A container's `args`, such as `--authz`, can't be patched one by one this way: t
 
 ## Add a plugin
 
-`openfief plugin install <name> --version <version> --print` verifies the image and checks your config like any install, then writes the `Plugin` and `PluginGrant` to standard output and the summary of permissions to standard error. It never contacts the cluster. The CLI's catalog is the one of its own release, so use the CLI of the version you install.
+`openfief plugin install <name> --version <version> --export` verifies the image and checks your config like any install, then writes the `Plugin` and `PluginGrant` to standard output and the summary of permissions to standard error. It never contacts the cluster. The CLI's catalog is the one of its own release, so use the CLI of the version you install.
 
-Keep the command in a script, since you need the same flags again at every upgrade:
+Keep the command in a script, since you need the same flags again at every upgrade. With a CLI that has no `--export`, such as the one of the version below, write `--print` in its place:
 
 ```bash
 #!/usr/bin/env bash
@@ -122,7 +122,7 @@ VERSION=2026.11.0-alpha.4
 
 render() { # <instance> <catalog name> [flags of plugin install]
   local yaml
-  yaml="$(openfief plugin install "$2" --version "$VERSION" --name "$1" "${@:3}" --print)"
+  yaml="$(openfief plugin install "$2" --version "$VERSION" --name "$1" "${@:3}" --export)"
   printf '%s\n' "$yaml" >"$1.yaml"
 }
 
@@ -153,7 +153,7 @@ resources:
   - ollama.yaml
 ```
 
-Because `--print` doesn't ask anything or read the cluster, pass what an interactive install would have found out:
+Because `plugin install --export` doesn't ask anything or read the cluster, pass what an interactive install would have found out:
 
 | Your plugin | Flag |
 |---|---|
@@ -161,7 +161,7 @@ Because `--print` doesn't ask anything or read the cluster, pass what an interac
 | Is signed by a key or workflow you added yourself | `--trusted-signers <file>`, the same file as in the operator's ConfigMap `openfief-trusted-signers`, which belongs in Git too; the operator reads it only when it starts |
 | Must trust a CA of your own | `--extra-ca`, and the [CA bundle](#trust-a-ca-of-your-own) |
 
-`--print` can't compare with what is installed either. Before you merge a connector, check that no other instance has the same `institutions` in its grant, which an interactive install warns about.
+It can't compare with what is installed either. Before you merge a connector, check that no other instance has the same `institutions` in its grant, which an interactive install warns about.
 
 For an in-cluster service, the output also holds a Role and a RoleBinding in that service's namespace, so your controller needs the right to create them there. If that namespace has NetworkPolicies, the summary says what to admit.
 
@@ -181,7 +181,7 @@ A `PluginGrant` says what a plugin may reach, not whose accounts it may read. A 
 
 ## Trust a CA of your own
 
-`openfief plugin ca-bundle set ollama my-ca.pem --print` writes two documents: the Secret `ollama--ca-bundle`, which holds only public certificates, and a `Plugin` with nothing but `spec.caBundleSha256`. The second is a patch for the `Plugin` you already have, and kustomize refuses it as a duplicate if you list it as a resource. Save the two as separate files, and add `--extra-ca` to the plugin's line in `render.sh`:
+`openfief plugin ca-bundle set ollama my-ca.pem --export` writes two documents: the Secret `ollama--ca-bundle`, which holds only public certificates, and a `Plugin` with nothing but `spec.caBundleSha256`. The second is a patch for the `Plugin` you already have, and kustomize refuses it as a duplicate if you list it as a resource. Save the two as separate files, and add `--extra-ca` to the plugin's line in `render.sh`:
 
 ```yaml
 resources:
@@ -206,7 +206,13 @@ Read the release notes, back up the database and verify the new files as in the 
 
 Don't edit only the image's digest: a version whose manifest differs is refused as `ManifestMismatch`, and the version that ran keeps running. If you commit the new `Plugin` without its new grant, the old version keeps running as well, and the `Plugin`'s `status.pendingApproval` names what is missing.
 
-Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` has no `--print` and changes the cluster directly. Don't use it on a plugin that Git manages, nor `plugin install` or `ca-bundle set` without `--print`: what the CLI wrote into a grant can stay there after Git drops it, as the next section explains.
+`render.sh` writes what an install would, so it can't say what changes. `openfief plugin upgrade <instance> <version> --export` can: it reads the installed plugin from your cluster, verifies the new image, writes the new `Plugin` and `PluginGrant` to standard output and applies nothing. On standard error it says how the permissions change, and how the plugin's settings do (added, removed, a new type or default, newly required), from the two images' signed manifests. It keeps the instance's config unless you give `--config`, and fails by name when the new version requires a setting the config lacks. It also says what the new grant approves that the one in the cluster doesn't, such as a permission you took away. It won't write a config that holds a value the plugin's schema marks as secret: a credential belongs in a Secret.
+
+```bash
+openfief plugin upgrade ollama 2026.11.1 --export >ollama.yaml.new && mv ollama.yaml.new ollama.yaml
+```
+
+Plugin upgrades are always manual (D-47), so don't let Renovate or a similar bot merge them by itself. `openfief plugin upgrade` without `--export` changes the cluster directly. Don't use it on a plugin that Git manages, nor `plugin install` or `ca-bundle set` without `--export`: what the CLI wrote into a grant can stay there after Git drops it, as the next section explains.
 
 ## Move plugins you installed with the CLI
 

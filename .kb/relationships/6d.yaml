@@ -2288,3 +2288,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c32615e7e7ce
+  - type: verified_by
+    from: SCEN-plugins-cli-export
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:07:51.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd96faba1eb

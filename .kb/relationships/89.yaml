@@ -1910,3 +1910,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0c93baf4121
+  - type: implements
+    from: SYM-m1-plugins-settings-secrecy-hide
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:58:34.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf93c10d286e
+  - type: covered_by
+    from: SYM-m1-plugins-settings-secrecy-hide
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:58:34.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e6364481d9
