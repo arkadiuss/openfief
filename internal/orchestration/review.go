@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/thesis"
 )
 
 // ThesisHolds is what an agent says of its thesis in a review.
@@ -57,6 +58,25 @@ type Review struct {
 	Intentions []ReviewIntention
 	// LooksAgain is when it expects to look again, zero when it doesn't know.
 	LooksAgain kernel.Date
+	// Proposal is the text the agent proposes for its thesis, nil when it proposes none (D-301).
+	Proposal *ThesisProposal
+}
+
+// ThesisProposal is a text an agent proposes for its thesis, and why. It changes nothing:
+// only the owner makes it the thesis's next version.
+type ThesisProposal struct {
+	Draft thesis.Draft
+	Why   string
+}
+
+// same says whether two proposals say the same, none and none alike.
+func (p *ThesisProposal) same(o *ThesisProposal) bool {
+	if p == nil || o == nil {
+		return p == o
+	}
+	return p.Why == o.Why && p.Draft.Statement == o.Draft.Statement && p.Draft.Horizon == o.Draft.Horizon &&
+		slices.Equal(p.Draft.Instruments, o.Draft.Instruments) && slices.Equal(p.Draft.Invalidation, o.Draft.Invalidation) &&
+		slices.Equal(p.Draft.Sources, o.Draft.Sources)
 }
 
 // ReviewChange is something that changed, and where the agent has it from.
@@ -105,6 +125,8 @@ func (r *Review) Check() error {
 	if t.err == nil && t.runes > MaxReviewRunes {
 		return invalidReview("its texts together are longer than %d characters", MaxReviewRunes)
 	}
+	// A proposed thesis has limits of its own and isn't counted with the rest.
+	t.checkProposal(r.Proposal)
 	return t.err
 }
 
@@ -118,11 +140,21 @@ type reviewTexts struct {
 // add checks the text that what names: not blank, at most limit characters, valid
 // UTF-8 and without a character that isn't seen or that changes how others are.
 func (t *reviewTexts) add(what, text string, limit int) {
+	t.addText(what, text, limit, unshown)
+}
+
+// addLines checks a text as add does, but one that may have line breaks.
+func (t *reviewTexts) addLines(what, text string, limit int) {
+	text = strings.ReplaceAll(strings.ReplaceAll(text, "\r\n", "\n"), "\r", "\n")
+	t.addText(what, text, limit, func(r rune) bool { return r != '\n' && unshown(r) })
+}
+
+func (t *reviewTexts) addText(what, text string, limit int, refused func(rune) bool) {
 	if t.err != nil {
 		return
 	}
 	switch n := utf8.RuneCountInString(text); {
-	case !utf8.ValidString(text) || strings.IndexFunc(text, unshown) >= 0:
+	case !utf8.ValidString(text) || strings.IndexFunc(text, refused) >= 0:
 		t.err = invalidReview("%s has a control or invisible character, such as a line break, or isn't UTF-8", what)
 	case strings.TrimSpace(text) == "":
 		t.err = invalidReview("%s is empty", what)
@@ -185,11 +217,39 @@ func (t *reviewTexts) checkIntentions(intentions []ReviewIntention) {
 	}
 }
 
+// checkProposal checks the text an agent proposes for its thesis: each part's characters
+// and length as it was sent, and then that the whole is a thesis as the owner could save it.
+// Only a statement may have line breaks, as a thesis's own.
+func (t *reviewTexts) checkProposal(p *ThesisProposal) {
+	if p == nil {
+		return
+	}
+	t.addLines("the proposed statement", p.Draft.Statement, thesis.MaxStatementRunes)
+	t.checkItems("instrument", p.Draft.Instruments, thesis.MaxInstruments, thesis.MaxInstrumentRunes)
+	t.checkItems("invalidation condition", p.Draft.Invalidation, thesis.MaxInvalidation, thesis.MaxInvalidationRunes)
+	t.checkItems("source", p.Draft.Sources, thesis.MaxSources, thesis.MaxSourceRunes)
+	t.add("why the thesis is proposed", p.Why, MaxReviewTextRunes)
+	if t.err != nil {
+		return
+	}
+	if _, err := thesis.New(&p.Draft); err != nil {
+		t.err = invalidReview("the proposed thesis lacks its statement, horizon, instruments, invalidation conditions or sources, or names a lease size or an amount")
+	}
+}
+
+// checkItems checks a list of a proposed thesis, whose items are each called what.
+func (t *reviewTexts) checkItems(what string, items []string, limit, runes int) {
+	t.count("proposed "+what+"s", len(items), limit)
+	for i, item := range items {
+		t.add(fmt.Sprintf("proposed %s %d", what, i+1), item, runes)
+	}
+}
+
 // Same says whether two reviews say the same, an empty list and none alike.
 func (r *Review) Same(o *Review) bool {
 	return r.Holds == o.Holds && r.Nearest == o.Nearest && r.LooksAgain == o.LooksAgain &&
 		slices.EqualFunc(r.Changes, o.Changes, func(a, b ReviewChange) bool {
 			return a.Change == b.Change && slices.Equal(a.Sources, b.Sources)
 		}) &&
-		slices.Equal(r.Holdings, o.Holdings) && slices.Equal(r.Intentions, o.Intentions)
+		slices.Equal(r.Holdings, o.Holdings) && slices.Equal(r.Intentions, o.Intentions) && r.Proposal.same(o.Proposal)
 }

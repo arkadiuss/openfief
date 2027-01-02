@@ -6,6 +6,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	"github.com/arkadiuss/openfief/internal/orchestration/app"
+	"github.com/arkadiuss/openfief/internal/thesis"
 	agentv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/agent/v1"
 )
 
@@ -34,6 +35,16 @@ func reviewOf(r *agentv1.Review) *orchestration.Review {
 	}
 	for _, i := range r.GetIntentions() {
 		out.Intentions = append(out.Intentions, orchestration.ReviewIntention{Intention: i.GetIntention(), WaitsFor: i.GetWaitsFor()})
+	}
+	if p := r.GetThesisProposal(); p != nil {
+		out.Proposal = &orchestration.ThesisProposal{Why: p.GetWhy(), Draft: thesis.Draft{
+			Statement: p.GetStatement(), Instruments: p.GetInstruments(), Invalidation: p.GetInvalidation(), Sources: p.GetSources(),
+		}}
+		for horizon, value := range horizons() {
+			if value == p.GetHorizon() {
+				out.Proposal.Draft.Horizon = horizon
+			}
+		}
 	}
 	if day := r.GetLooksAgain(); day != "" {
 		var err error
@@ -67,6 +78,13 @@ func writtenReviewProto(w *app.WrittenReview) *agentv1.WrittenReview {
 	}
 	if !r.LooksAgain.IsZero() {
 		out.LooksAgain = r.LooksAgain.String()
+	}
+	if p := r.Proposal; p != nil {
+		d := &p.Draft
+		out.ThesisProposal = &agentv1.ThesisProposal{
+			Statement: d.Statement, Horizon: horizons()[d.Horizon], Instruments: d.Instruments,
+			Invalidation: d.Invalidation, Sources: d.Sources, Why: p.Why,
+		}
 	}
 	return &agentv1.WrittenReview{Review: out, ThesisVersion: int32(w.ThesisVersion), WrittenAt: timestamppb.New(w.Written)} //nolint:gosec // a thesis has far fewer versions
 }

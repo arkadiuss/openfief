@@ -281,7 +281,8 @@ enum ThesisHolds {
 // that turns the direction of a text or can't be seen, the joiners U+200C and
 // U+200D included. The owner reads it as text: it is never read as markup or as
 // instructions. The core records the wake, the time and the thesis version
-// itself.
+// itself. A proposed thesis has limits of its own (ThesisProposal) and isn't
+// counted with the rest.
 message Review {
   // Required.
   ThesisHolds thesis_holds = 1;
@@ -296,6 +297,28 @@ message Review {
   repeated ReviewIntention intentions = 5;
   // The day it expects to look again, "YYYY-MM-DD", empty when it doesn't know.
   string looks_again = 6;
+  // The text the agent proposes for its thesis, unset when it proposes none
+  // (D-301). It changes nothing: only the owner, in their own session, makes it
+  // the thesis's next version.
+  ThesisProposal thesis_proposal = 7;
+}
+
+// ThesisProposal is a whole new text of the thesis, in the parts of Thesis, and
+// why. Every part is needed, within a thesis's limits, and none may name a
+// lease size or an amount of money to put to work. Its characters are those a
+// review's text may have, and the statement may have line breaks too.
+message ThesisProposal {
+  // At most 1000 characters.
+  string statement = 1;
+  Horizon horizon = 2;
+  // 1 to 10, each at most 60 characters.
+  repeated string instruments = 3;
+  // 1 to 8, each at most 300 characters.
+  repeated string invalidation = 4;
+  // 1 to 10, each at most 200 characters.
+  repeated string sources = 5;
+  // Why the agent proposes it: at most 500 characters. Required.
+  string why = 6;
 }
 
 // ReviewChange is something that changed since the last review.

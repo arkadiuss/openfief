@@ -2078,3 +2078,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fa17cf2d01b
+  - type: specified_by
+    from: REQ-orchestration-thesis-proposal
+    to: SCEN-orchestration-thesis-proposal
+    created_at: 2027-01-02T09:33:22.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54d619a6a768

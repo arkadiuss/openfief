@@ -1282,7 +1282,8 @@ func (x *GetWakeResponse) GetLastReview() *WrittenReview {
 // that turns the direction of a text or can't be seen, the joiners U+200C and
 // U+200D included. The owner reads it as text: it is never read as markup or as
 // instructions. The core records the wake, the time and the thesis version
-// itself.
+// itself. A proposed thesis has limits of its own (ThesisProposal) and isn't
+// counted with the rest.
 type Review struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
@@ -1297,9 +1298,13 @@ type Review struct {
 	// What the agent intends next: at most 10.
 	Intentions []*ReviewIntention `protobuf:"bytes,5,rep,name=intentions,proto3" json:"intentions,omitempty"`
 	// The day it expects to look again, "YYYY-MM-DD", empty when it doesn't know.
-	LooksAgain    string `protobuf:"bytes,6,opt,name=looks_again,json=looksAgain,proto3" json:"looks_again,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	LooksAgain string `protobuf:"bytes,6,opt,name=looks_again,json=looksAgain,proto3" json:"looks_again,omitempty"`
+	// The text the agent proposes for its thesis, unset when it proposes none
+	// (D-301). It changes nothing: only the owner, in their own session, makes it
+	// the thesis's next version.
+	ThesisProposal *ThesisProposal `protobuf:"bytes,7,opt,name=thesis_proposal,json=thesisProposal,proto3" json:"thesis_proposal,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Review) Reset() {
@@ -1374,6 +1379,106 @@ func (x *Review) GetLooksAgain() string {
 	return ""
 }
 
+func (x *Review) GetThesisProposal() *ThesisProposal {
+	if x != nil {
+		return x.ThesisProposal
+	}
+	return nil
+}
+
+// ThesisProposal is a whole new text of the thesis, in the parts of Thesis, and
+// why. Every part is needed, within a thesis's limits, and none may name a
+// lease size or an amount of money to put to work. Its characters are those a
+// review's text may have, and the statement may have line breaks too.
+type ThesisProposal struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// At most 1000 characters.
+	Statement string  `protobuf:"bytes,1,opt,name=statement,proto3" json:"statement,omitempty"`
+	Horizon   Horizon `protobuf:"varint,2,opt,name=horizon,proto3,enum=openfief.agent.v1.Horizon" json:"horizon,omitempty"`
+	// 1 to 10, each at most 60 characters.
+	Instruments []string `protobuf:"bytes,3,rep,name=instruments,proto3" json:"instruments,omitempty"`
+	// 1 to 8, each at most 300 characters.
+	Invalidation []string `protobuf:"bytes,4,rep,name=invalidation,proto3" json:"invalidation,omitempty"`
+	// 1 to 10, each at most 200 characters.
+	Sources []string `protobuf:"bytes,5,rep,name=sources,proto3" json:"sources,omitempty"`
+	// Why the agent proposes it: at most 500 characters. Required.
+	Why           string `protobuf:"bytes,6,opt,name=why,proto3" json:"why,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThesisProposal) Reset() {
+	*x = ThesisProposal{}
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThesisProposal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThesisProposal) ProtoMessage() {}
+
+func (x *ThesisProposal) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThesisProposal.ProtoReflect.Descriptor instead.
+func (*ThesisProposal) Descriptor() ([]byte, []int) {
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ThesisProposal) GetStatement() string {
+	if x != nil {
+		return x.Statement
+	}
+	return ""
+}
+
+func (x *ThesisProposal) GetHorizon() Horizon {
+	if x != nil {
+		return x.Horizon
+	}
+	return Horizon_HORIZON_UNSPECIFIED
+}
+
+func (x *ThesisProposal) GetInstruments() []string {
+	if x != nil {
+		return x.Instruments
+	}
+	return nil
+}
+
+func (x *ThesisProposal) GetInvalidation() []string {
+	if x != nil {
+		return x.Invalidation
+	}
+	return nil
+}
+
+func (x *ThesisProposal) GetSources() []string {
+	if x != nil {
+		return x.Sources
+	}
+	return nil
+}
+
+func (x *ThesisProposal) GetWhy() string {
+	if x != nil {
+		return x.Why
+	}
+	return ""
+}
+
 // ReviewChange is something that changed since the last review.
 type ReviewChange struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
@@ -1386,7 +1491,7 @@ type ReviewChange struct {
 
 func (x *ReviewChange) Reset() {
 	*x = ReviewChange{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[12]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1398,7 +1503,7 @@ func (x *ReviewChange) String() string {
 func (*ReviewChange) ProtoMessage() {}
 
 func (x *ReviewChange) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[12]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1411,7 +1516,7 @@ func (x *ReviewChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewChange.ProtoReflect.Descriptor instead.
 func (*ReviewChange) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{12}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ReviewChange) GetChange() string {
@@ -1443,7 +1548,7 @@ type ReviewHolding struct {
 
 func (x *ReviewHolding) Reset() {
 	*x = ReviewHolding{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[13]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1455,7 +1560,7 @@ func (x *ReviewHolding) String() string {
 func (*ReviewHolding) ProtoMessage() {}
 
 func (x *ReviewHolding) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[13]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1468,7 +1573,7 @@ func (x *ReviewHolding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewHolding.ProtoReflect.Descriptor instead.
 func (*ReviewHolding) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{13}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ReviewHolding) GetInstrument() *Instrument {
@@ -1497,7 +1602,7 @@ type ReviewIntention struct {
 
 func (x *ReviewIntention) Reset() {
 	*x = ReviewIntention{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[14]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1509,7 +1614,7 @@ func (x *ReviewIntention) String() string {
 func (*ReviewIntention) ProtoMessage() {}
 
 func (x *ReviewIntention) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[14]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1522,7 +1627,7 @@ func (x *ReviewIntention) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewIntention.ProtoReflect.Descriptor instead.
 func (*ReviewIntention) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{14}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ReviewIntention) GetIntention() string {
@@ -1552,7 +1657,7 @@ type WrittenReview struct {
 
 func (x *WrittenReview) Reset() {
 	*x = WrittenReview{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[15]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1564,7 +1669,7 @@ func (x *WrittenReview) String() string {
 func (*WrittenReview) ProtoMessage() {}
 
 func (x *WrittenReview) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[15]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1577,7 +1682,7 @@ func (x *WrittenReview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WrittenReview.ProtoReflect.Descriptor instead.
 func (*WrittenReview) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{15}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *WrittenReview) GetReview() *Review {
@@ -1611,7 +1716,7 @@ type WriteReviewRequest struct {
 
 func (x *WriteReviewRequest) Reset() {
 	*x = WriteReviewRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[16]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1623,7 +1728,7 @@ func (x *WriteReviewRequest) String() string {
 func (*WriteReviewRequest) ProtoMessage() {}
 
 func (x *WriteReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[16]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1636,7 +1741,7 @@ func (x *WriteReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteReviewRequest.ProtoReflect.Descriptor instead.
 func (*WriteReviewRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{16}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *WriteReviewRequest) GetWakeId() string {
@@ -1661,7 +1766,7 @@ type WriteReviewResponse struct {
 
 func (x *WriteReviewResponse) Reset() {
 	*x = WriteReviewResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[17]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1673,7 +1778,7 @@ func (x *WriteReviewResponse) String() string {
 func (*WriteReviewResponse) ProtoMessage() {}
 
 func (x *WriteReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[17]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1686,7 +1791,7 @@ func (x *WriteReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteReviewResponse.ProtoReflect.Descriptor instead.
 func (*WriteReviewResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{17}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{18}
 }
 
 // Fief is the agent's own fief.
@@ -1708,7 +1813,7 @@ type Fief struct {
 
 func (x *Fief) Reset() {
 	*x = Fief{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[18]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1720,7 +1825,7 @@ func (x *Fief) String() string {
 func (*Fief) ProtoMessage() {}
 
 func (x *Fief) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[18]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1733,7 +1838,7 @@ func (x *Fief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Fief.ProtoReflect.Descriptor instead.
 func (*Fief) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{18}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Fief) GetMode() FiefMode {
@@ -1793,7 +1898,7 @@ type Holding struct {
 
 func (x *Holding) Reset() {
 	*x = Holding{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[19]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1805,7 +1910,7 @@ func (x *Holding) String() string {
 func (*Holding) ProtoMessage() {}
 
 func (x *Holding) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[19]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1818,7 +1923,7 @@ func (x *Holding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Holding.ProtoReflect.Descriptor instead.
 func (*Holding) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{19}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Holding) GetInstrument() *Instrument {
@@ -1881,7 +1986,7 @@ type FiefLimits struct {
 
 func (x *FiefLimits) Reset() {
 	*x = FiefLimits{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[20]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1893,7 +1998,7 @@ func (x *FiefLimits) String() string {
 func (*FiefLimits) ProtoMessage() {}
 
 func (x *FiefLimits) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[20]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1906,7 +2011,7 @@ func (x *FiefLimits) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefLimits.ProtoReflect.Descriptor instead.
 func (*FiefLimits) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{20}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *FiefLimits) GetSides() []Side {
@@ -1976,7 +2081,7 @@ type RateLimit struct {
 
 func (x *RateLimit) Reset() {
 	*x = RateLimit{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[21]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1988,7 +2093,7 @@ func (x *RateLimit) String() string {
 func (*RateLimit) ProtoMessage() {}
 
 func (x *RateLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[21]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2001,7 +2106,7 @@ func (x *RateLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RateLimit.ProtoReflect.Descriptor instead.
 func (*RateLimit) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{21}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *RateLimit) GetMaxIntents() int32 {
@@ -2027,7 +2132,7 @@ type GetFiefRequest struct {
 
 func (x *GetFiefRequest) Reset() {
 	*x = GetFiefRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[22]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2039,7 +2144,7 @@ func (x *GetFiefRequest) String() string {
 func (*GetFiefRequest) ProtoMessage() {}
 
 func (x *GetFiefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[22]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2052,7 +2157,7 @@ func (x *GetFiefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFiefRequest.ProtoReflect.Descriptor instead.
 func (*GetFiefRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{22}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetFiefRequest) GetWakeId() string {
@@ -2071,7 +2176,7 @@ type GetFiefResponse struct {
 
 func (x *GetFiefResponse) Reset() {
 	*x = GetFiefResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[23]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2083,7 +2188,7 @@ func (x *GetFiefResponse) String() string {
 func (*GetFiefResponse) ProtoMessage() {}
 
 func (x *GetFiefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[23]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2096,7 +2201,7 @@ func (x *GetFiefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFiefResponse.ProtoReflect.Descriptor instead.
 func (*GetFiefResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{23}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetFiefResponse) GetFief() *Fief {
@@ -2126,7 +2231,7 @@ type Thesis struct {
 
 func (x *Thesis) Reset() {
 	*x = Thesis{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[24]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2138,7 +2243,7 @@ func (x *Thesis) String() string {
 func (*Thesis) ProtoMessage() {}
 
 func (x *Thesis) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[24]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2151,7 +2256,7 @@ func (x *Thesis) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Thesis.ProtoReflect.Descriptor instead.
 func (*Thesis) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{24}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Thesis) GetVersion() int32 {
@@ -2205,7 +2310,7 @@ type GetThesisRequest struct {
 
 func (x *GetThesisRequest) Reset() {
 	*x = GetThesisRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[25]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2217,7 +2322,7 @@ func (x *GetThesisRequest) String() string {
 func (*GetThesisRequest) ProtoMessage() {}
 
 func (x *GetThesisRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[25]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2230,7 +2335,7 @@ func (x *GetThesisRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetThesisRequest.ProtoReflect.Descriptor instead.
 func (*GetThesisRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{25}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetThesisRequest) GetWakeId() string {
@@ -2249,7 +2354,7 @@ type GetThesisResponse struct {
 
 func (x *GetThesisResponse) Reset() {
 	*x = GetThesisResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[26]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2261,7 +2366,7 @@ func (x *GetThesisResponse) String() string {
 func (*GetThesisResponse) ProtoMessage() {}
 
 func (x *GetThesisResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[26]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2274,7 +2379,7 @@ func (x *GetThesisResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetThesisResponse.ProtoReflect.Descriptor instead.
 func (*GetThesisResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{26}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetThesisResponse) GetThesis() *Thesis {
@@ -2297,7 +2402,7 @@ type ListPricesRequest struct {
 
 func (x *ListPricesRequest) Reset() {
 	*x = ListPricesRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[27]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2309,7 +2414,7 @@ func (x *ListPricesRequest) String() string {
 func (*ListPricesRequest) ProtoMessage() {}
 
 func (x *ListPricesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[27]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2322,7 +2427,7 @@ func (x *ListPricesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPricesRequest.ProtoReflect.Descriptor instead.
 func (*ListPricesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{27}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListPricesRequest) GetWakeId() string {
@@ -2364,7 +2469,7 @@ type DailyPrice struct {
 
 func (x *DailyPrice) Reset() {
 	*x = DailyPrice{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[28]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2376,7 +2481,7 @@ func (x *DailyPrice) String() string {
 func (*DailyPrice) ProtoMessage() {}
 
 func (x *DailyPrice) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[28]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2389,7 +2494,7 @@ func (x *DailyPrice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DailyPrice.ProtoReflect.Descriptor instead.
 func (*DailyPrice) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{28}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DailyPrice) GetDate() string {
@@ -2416,7 +2521,7 @@ type ListPricesResponse struct {
 
 func (x *ListPricesResponse) Reset() {
 	*x = ListPricesResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[29]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2428,7 +2533,7 @@ func (x *ListPricesResponse) String() string {
 func (*ListPricesResponse) ProtoMessage() {}
 
 func (x *ListPricesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[29]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2441,7 +2546,7 @@ func (x *ListPricesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPricesResponse.ProtoReflect.Descriptor instead.
 func (*ListPricesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{29}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListPricesResponse) GetPrices() []*DailyPrice {
@@ -2480,7 +2585,7 @@ type SubmitIntentRequest struct {
 
 func (x *SubmitIntentRequest) Reset() {
 	*x = SubmitIntentRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[30]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2492,7 +2597,7 @@ func (x *SubmitIntentRequest) String() string {
 func (*SubmitIntentRequest) ProtoMessage() {}
 
 func (x *SubmitIntentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[30]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2505,7 +2610,7 @@ func (x *SubmitIntentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitIntentRequest.ProtoReflect.Descriptor instead.
 func (*SubmitIntentRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{30}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *SubmitIntentRequest) GetWakeId() string {
@@ -2577,7 +2682,7 @@ type SubmitIntentResponse struct {
 
 func (x *SubmitIntentResponse) Reset() {
 	*x = SubmitIntentResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[31]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2589,7 +2694,7 @@ func (x *SubmitIntentResponse) String() string {
 func (*SubmitIntentResponse) ProtoMessage() {}
 
 func (x *SubmitIntentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[31]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2602,7 +2707,7 @@ func (x *SubmitIntentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitIntentResponse.ProtoReflect.Descriptor instead.
 func (*SubmitIntentResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{31}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SubmitIntentResponse) GetResult() isSubmitIntentResponse_Result {
@@ -2672,7 +2777,7 @@ type Intent struct {
 
 func (x *Intent) Reset() {
 	*x = Intent{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[32]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2684,7 +2789,7 @@ func (x *Intent) String() string {
 func (*Intent) ProtoMessage() {}
 
 func (x *Intent) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[32]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2697,7 +2802,7 @@ func (x *Intent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Intent.ProtoReflect.Descriptor instead.
 func (*Intent) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{32}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *Intent) GetId() string {
@@ -2805,7 +2910,7 @@ type Fill struct {
 
 func (x *Fill) Reset() {
 	*x = Fill{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[33]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2817,7 +2922,7 @@ func (x *Fill) String() string {
 func (*Fill) ProtoMessage() {}
 
 func (x *Fill) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[33]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2830,7 +2935,7 @@ func (x *Fill) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Fill.ProtoReflect.Descriptor instead.
 func (*Fill) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{33}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *Fill) GetQuantity() string {
@@ -2871,7 +2976,7 @@ type GetIntentRequest struct {
 
 func (x *GetIntentRequest) Reset() {
 	*x = GetIntentRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[34]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2883,7 +2988,7 @@ func (x *GetIntentRequest) String() string {
 func (*GetIntentRequest) ProtoMessage() {}
 
 func (x *GetIntentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[34]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2896,7 +3001,7 @@ func (x *GetIntentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIntentRequest.ProtoReflect.Descriptor instead.
 func (*GetIntentRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{34}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetIntentRequest) GetWakeId() string {
@@ -2922,7 +3027,7 @@ type GetIntentResponse struct {
 
 func (x *GetIntentResponse) Reset() {
 	*x = GetIntentResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[35]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2934,7 +3039,7 @@ func (x *GetIntentResponse) String() string {
 func (*GetIntentResponse) ProtoMessage() {}
 
 func (x *GetIntentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[35]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2947,7 +3052,7 @@ func (x *GetIntentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIntentResponse.ProtoReflect.Descriptor instead.
 func (*GetIntentResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{35}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetIntentResponse) GetIntent() *Intent {
@@ -2972,7 +3077,7 @@ type ListIntentsRequest struct {
 
 func (x *ListIntentsRequest) Reset() {
 	*x = ListIntentsRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[36]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2984,7 +3089,7 @@ func (x *ListIntentsRequest) String() string {
 func (*ListIntentsRequest) ProtoMessage() {}
 
 func (x *ListIntentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[36]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2997,7 +3102,7 @@ func (x *ListIntentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIntentsRequest.ProtoReflect.Descriptor instead.
 func (*ListIntentsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{36}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListIntentsRequest) GetWakeId() string {
@@ -3039,7 +3144,7 @@ type ListIntentsResponse struct {
 
 func (x *ListIntentsResponse) Reset() {
 	*x = ListIntentsResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[37]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3051,7 +3156,7 @@ func (x *ListIntentsResponse) String() string {
 func (*ListIntentsResponse) ProtoMessage() {}
 
 func (x *ListIntentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[37]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3064,7 +3169,7 @@ func (x *ListIntentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIntentsResponse.ProtoReflect.Descriptor instead.
 func (*ListIntentsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{37}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListIntentsResponse) GetIntents() []*Intent {
@@ -3091,7 +3196,7 @@ type WithdrawIntentRequest struct {
 
 func (x *WithdrawIntentRequest) Reset() {
 	*x = WithdrawIntentRequest{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[38]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3103,7 +3208,7 @@ func (x *WithdrawIntentRequest) String() string {
 func (*WithdrawIntentRequest) ProtoMessage() {}
 
 func (x *WithdrawIntentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[38]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3116,7 +3221,7 @@ func (x *WithdrawIntentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WithdrawIntentRequest.ProtoReflect.Descriptor instead.
 func (*WithdrawIntentRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{38}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *WithdrawIntentRequest) GetWakeId() string {
@@ -3142,7 +3247,7 @@ type WithdrawIntentResponse struct {
 
 func (x *WithdrawIntentResponse) Reset() {
 	*x = WithdrawIntentResponse{}
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[39]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3154,7 +3259,7 @@ func (x *WithdrawIntentResponse) String() string {
 func (*WithdrawIntentResponse) ProtoMessage() {}
 
 func (x *WithdrawIntentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_agent_v1_agent_proto_msgTypes[39]
+	mi := &file_openfief_agent_v1_agent_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3167,7 +3272,7 @@ func (x *WithdrawIntentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WithdrawIntentResponse.ProtoReflect.Descriptor instead.
 func (*WithdrawIntentResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{39}
+	return file_openfief_agent_v1_agent_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *WithdrawIntentResponse) GetIntent() *Intent {
@@ -3212,7 +3317,7 @@ const file_openfief_agent_v1_agent_proto_rawDesc = "" +
 	"\x0fGetWakeResponse\x12+\n" +
 	"\x04wake\x18\x01 \x01(\v2\x17.openfief.agent.v1.WakeR\x04wake\x12A\n" +
 	"\vlast_review\x18\x02 \x01(\v2 .openfief.agent.v1.WrittenReviewR\n" +
-	"lastReview\"\xdc\x02\n" +
+	"lastReview\"\xa8\x03\n" +
 	"\x06Review\x12A\n" +
 	"\fthesis_holds\x18\x01 \x01(\x0e2\x1e.openfief.agent.v1.ThesisHoldsR\vthesisHolds\x121\n" +
 	"\x14nearest_invalidation\x18\x02 \x01(\tR\x13nearestInvalidation\x129\n" +
@@ -3222,7 +3327,15 @@ const file_openfief_agent_v1_agent_proto_rawDesc = "" +
 	"intentions\x18\x05 \x03(\v2\".openfief.agent.v1.ReviewIntentionR\n" +
 	"intentions\x12\x1f\n" +
 	"\vlooks_again\x18\x06 \x01(\tR\n" +
-	"looksAgain\"@\n" +
+	"looksAgain\x12J\n" +
+	"\x0fthesis_proposal\x18\a \x01(\v2!.openfief.agent.v1.ThesisProposalR\x0ethesisProposal\"\xd6\x01\n" +
+	"\x0eThesisProposal\x12\x1c\n" +
+	"\tstatement\x18\x01 \x01(\tR\tstatement\x124\n" +
+	"\ahorizon\x18\x02 \x01(\x0e2\x1a.openfief.agent.v1.HorizonR\ahorizon\x12 \n" +
+	"\vinstruments\x18\x03 \x03(\tR\vinstruments\x12\"\n" +
+	"\finvalidation\x18\x04 \x03(\tR\finvalidation\x12\x18\n" +
+	"\asources\x18\x05 \x03(\tR\asources\x12\x10\n" +
+	"\x03why\x18\x06 \x01(\tR\x03why\"@\n" +
 	"\fReviewChange\x12\x16\n" +
 	"\x06change\x18\x01 \x01(\tR\x06change\x12\x18\n" +
 	"\asources\x18\x02 \x03(\tR\asources\"f\n" +
@@ -3460,7 +3573,7 @@ func file_openfief_agent_v1_agent_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_agent_v1_agent_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_openfief_agent_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
+var file_openfief_agent_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
 var file_openfief_agent_v1_agent_proto_goTypes = []any{
 	(CallRefusalReason)(0),         // 0: openfief.agent.v1.CallRefusalReason
 	(WakeCause)(0),                 // 1: openfief.agent.v1.WakeCause
@@ -3484,122 +3597,125 @@ var file_openfief_agent_v1_agent_proto_goTypes = []any{
 	(*GetWakeRequest)(nil),         // 19: openfief.agent.v1.GetWakeRequest
 	(*GetWakeResponse)(nil),        // 20: openfief.agent.v1.GetWakeResponse
 	(*Review)(nil),                 // 21: openfief.agent.v1.Review
-	(*ReviewChange)(nil),           // 22: openfief.agent.v1.ReviewChange
-	(*ReviewHolding)(nil),          // 23: openfief.agent.v1.ReviewHolding
-	(*ReviewIntention)(nil),        // 24: openfief.agent.v1.ReviewIntention
-	(*WrittenReview)(nil),          // 25: openfief.agent.v1.WrittenReview
-	(*WriteReviewRequest)(nil),     // 26: openfief.agent.v1.WriteReviewRequest
-	(*WriteReviewResponse)(nil),    // 27: openfief.agent.v1.WriteReviewResponse
-	(*Fief)(nil),                   // 28: openfief.agent.v1.Fief
-	(*Holding)(nil),                // 29: openfief.agent.v1.Holding
-	(*FiefLimits)(nil),             // 30: openfief.agent.v1.FiefLimits
-	(*RateLimit)(nil),              // 31: openfief.agent.v1.RateLimit
-	(*GetFiefRequest)(nil),         // 32: openfief.agent.v1.GetFiefRequest
-	(*GetFiefResponse)(nil),        // 33: openfief.agent.v1.GetFiefResponse
-	(*Thesis)(nil),                 // 34: openfief.agent.v1.Thesis
-	(*GetThesisRequest)(nil),       // 35: openfief.agent.v1.GetThesisRequest
-	(*GetThesisResponse)(nil),      // 36: openfief.agent.v1.GetThesisResponse
-	(*ListPricesRequest)(nil),      // 37: openfief.agent.v1.ListPricesRequest
-	(*DailyPrice)(nil),             // 38: openfief.agent.v1.DailyPrice
-	(*ListPricesResponse)(nil),     // 39: openfief.agent.v1.ListPricesResponse
-	(*SubmitIntentRequest)(nil),    // 40: openfief.agent.v1.SubmitIntentRequest
-	(*SubmitIntentResponse)(nil),   // 41: openfief.agent.v1.SubmitIntentResponse
-	(*Intent)(nil),                 // 42: openfief.agent.v1.Intent
-	(*Fill)(nil),                   // 43: openfief.agent.v1.Fill
-	(*GetIntentRequest)(nil),       // 44: openfief.agent.v1.GetIntentRequest
-	(*GetIntentResponse)(nil),      // 45: openfief.agent.v1.GetIntentResponse
-	(*ListIntentsRequest)(nil),     // 46: openfief.agent.v1.ListIntentsRequest
-	(*ListIntentsResponse)(nil),    // 47: openfief.agent.v1.ListIntentsResponse
-	(*WithdrawIntentRequest)(nil),  // 48: openfief.agent.v1.WithdrawIntentRequest
-	(*WithdrawIntentResponse)(nil), // 49: openfief.agent.v1.WithdrawIntentResponse
-	(*timestamppb.Timestamp)(nil),  // 50: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),    // 51: google.protobuf.Duration
+	(*ThesisProposal)(nil),         // 22: openfief.agent.v1.ThesisProposal
+	(*ReviewChange)(nil),           // 23: openfief.agent.v1.ReviewChange
+	(*ReviewHolding)(nil),          // 24: openfief.agent.v1.ReviewHolding
+	(*ReviewIntention)(nil),        // 25: openfief.agent.v1.ReviewIntention
+	(*WrittenReview)(nil),          // 26: openfief.agent.v1.WrittenReview
+	(*WriteReviewRequest)(nil),     // 27: openfief.agent.v1.WriteReviewRequest
+	(*WriteReviewResponse)(nil),    // 28: openfief.agent.v1.WriteReviewResponse
+	(*Fief)(nil),                   // 29: openfief.agent.v1.Fief
+	(*Holding)(nil),                // 30: openfief.agent.v1.Holding
+	(*FiefLimits)(nil),             // 31: openfief.agent.v1.FiefLimits
+	(*RateLimit)(nil),              // 32: openfief.agent.v1.RateLimit
+	(*GetFiefRequest)(nil),         // 33: openfief.agent.v1.GetFiefRequest
+	(*GetFiefResponse)(nil),        // 34: openfief.agent.v1.GetFiefResponse
+	(*Thesis)(nil),                 // 35: openfief.agent.v1.Thesis
+	(*GetThesisRequest)(nil),       // 36: openfief.agent.v1.GetThesisRequest
+	(*GetThesisResponse)(nil),      // 37: openfief.agent.v1.GetThesisResponse
+	(*ListPricesRequest)(nil),      // 38: openfief.agent.v1.ListPricesRequest
+	(*DailyPrice)(nil),             // 39: openfief.agent.v1.DailyPrice
+	(*ListPricesResponse)(nil),     // 40: openfief.agent.v1.ListPricesResponse
+	(*SubmitIntentRequest)(nil),    // 41: openfief.agent.v1.SubmitIntentRequest
+	(*SubmitIntentResponse)(nil),   // 42: openfief.agent.v1.SubmitIntentResponse
+	(*Intent)(nil),                 // 43: openfief.agent.v1.Intent
+	(*Fill)(nil),                   // 44: openfief.agent.v1.Fill
+	(*GetIntentRequest)(nil),       // 45: openfief.agent.v1.GetIntentRequest
+	(*GetIntentResponse)(nil),      // 46: openfief.agent.v1.GetIntentResponse
+	(*ListIntentsRequest)(nil),     // 47: openfief.agent.v1.ListIntentsRequest
+	(*ListIntentsResponse)(nil),    // 48: openfief.agent.v1.ListIntentsResponse
+	(*WithdrawIntentRequest)(nil),  // 49: openfief.agent.v1.WithdrawIntentRequest
+	(*WithdrawIntentResponse)(nil), // 50: openfief.agent.v1.WithdrawIntentResponse
+	(*timestamppb.Timestamp)(nil),  // 51: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),    // 52: google.protobuf.Duration
 }
 var file_openfief_agent_v1_agent_proto_depIdxs = []int32{
 	0,  // 0: openfief.agent.v1.CallRefusal.reason:type_name -> openfief.agent.v1.CallRefusalReason
 	1,  // 1: openfief.agent.v1.Wake.cause:type_name -> openfief.agent.v1.WakeCause
-	50, // 2: openfief.agent.v1.Wake.due_at:type_name -> google.protobuf.Timestamp
-	50, // 3: openfief.agent.v1.Wake.ends_at:type_name -> google.protobuf.Timestamp
+	51, // 2: openfief.agent.v1.Wake.due_at:type_name -> google.protobuf.Timestamp
+	51, // 3: openfief.agent.v1.Wake.ends_at:type_name -> google.protobuf.Timestamp
 	18, // 4: openfief.agent.v1.Wake.events:type_name -> openfief.agent.v1.WakeEvent
 	2,  // 5: openfief.agent.v1.WakeEvent.kind:type_name -> openfief.agent.v1.WakeEventKind
 	17, // 6: openfief.agent.v1.GetWakeResponse.wake:type_name -> openfief.agent.v1.Wake
-	25, // 7: openfief.agent.v1.GetWakeResponse.last_review:type_name -> openfief.agent.v1.WrittenReview
+	26, // 7: openfief.agent.v1.GetWakeResponse.last_review:type_name -> openfief.agent.v1.WrittenReview
 	3,  // 8: openfief.agent.v1.Review.thesis_holds:type_name -> openfief.agent.v1.ThesisHolds
-	22, // 9: openfief.agent.v1.Review.changes:type_name -> openfief.agent.v1.ReviewChange
-	23, // 10: openfief.agent.v1.Review.holdings:type_name -> openfief.agent.v1.ReviewHolding
-	24, // 11: openfief.agent.v1.Review.intentions:type_name -> openfief.agent.v1.ReviewIntention
-	16, // 12: openfief.agent.v1.ReviewHolding.instrument:type_name -> openfief.agent.v1.Instrument
-	21, // 13: openfief.agent.v1.WrittenReview.review:type_name -> openfief.agent.v1.Review
-	50, // 14: openfief.agent.v1.WrittenReview.written_at:type_name -> google.protobuf.Timestamp
-	21, // 15: openfief.agent.v1.WriteReviewRequest.review:type_name -> openfief.agent.v1.Review
-	4,  // 16: openfief.agent.v1.Fief.mode:type_name -> openfief.agent.v1.FiefMode
-	15, // 17: openfief.agent.v1.Fief.lease:type_name -> openfief.agent.v1.Money
-	15, // 18: openfief.agent.v1.Fief.available:type_name -> openfief.agent.v1.Money
-	29, // 19: openfief.agent.v1.Fief.holdings:type_name -> openfief.agent.v1.Holding
-	16, // 20: openfief.agent.v1.Fief.instruments:type_name -> openfief.agent.v1.Instrument
-	30, // 21: openfief.agent.v1.Fief.limits:type_name -> openfief.agent.v1.FiefLimits
-	16, // 22: openfief.agent.v1.Holding.instrument:type_name -> openfief.agent.v1.Instrument
-	15, // 23: openfief.agent.v1.Holding.cost:type_name -> openfief.agent.v1.Money
-	6,  // 24: openfief.agent.v1.FiefLimits.sides:type_name -> openfief.agent.v1.Side
-	15, // 25: openfief.agent.v1.FiefLimits.max_buy:type_name -> openfief.agent.v1.Money
-	50, // 26: openfief.agent.v1.FiefLimits.expires_at:type_name -> google.protobuf.Timestamp
-	31, // 27: openfief.agent.v1.FiefLimits.rate_limit:type_name -> openfief.agent.v1.RateLimit
-	15, // 28: openfief.agent.v1.FiefLimits.min_turnover:type_name -> openfief.agent.v1.Money
-	15, // 29: openfief.agent.v1.FiefLimits.lease_ceiling:type_name -> openfief.agent.v1.Money
-	51, // 30: openfief.agent.v1.RateLimit.window:type_name -> google.protobuf.Duration
-	28, // 31: openfief.agent.v1.GetFiefResponse.fief:type_name -> openfief.agent.v1.Fief
-	5,  // 32: openfief.agent.v1.Thesis.horizon:type_name -> openfief.agent.v1.Horizon
-	34, // 33: openfief.agent.v1.GetThesisResponse.thesis:type_name -> openfief.agent.v1.Thesis
-	16, // 34: openfief.agent.v1.ListPricesRequest.instrument:type_name -> openfief.agent.v1.Instrument
-	15, // 35: openfief.agent.v1.DailyPrice.close:type_name -> openfief.agent.v1.Money
-	38, // 36: openfief.agent.v1.ListPricesResponse.prices:type_name -> openfief.agent.v1.DailyPrice
-	16, // 37: openfief.agent.v1.SubmitIntentRequest.instrument:type_name -> openfief.agent.v1.Instrument
-	6,  // 38: openfief.agent.v1.SubmitIntentRequest.side:type_name -> openfief.agent.v1.Side
-	15, // 39: openfief.agent.v1.SubmitIntentRequest.limit_price:type_name -> openfief.agent.v1.Money
-	50, // 40: openfief.agent.v1.SubmitIntentRequest.expires_at:type_name -> google.protobuf.Timestamp
-	42, // 41: openfief.agent.v1.SubmitIntentResponse.intent:type_name -> openfief.agent.v1.Intent
-	7,  // 42: openfief.agent.v1.SubmitIntentResponse.refusal:type_name -> openfief.agent.v1.IntentRefusal
-	16, // 43: openfief.agent.v1.Intent.instrument:type_name -> openfief.agent.v1.Instrument
-	6,  // 44: openfief.agent.v1.Intent.side:type_name -> openfief.agent.v1.Side
-	15, // 45: openfief.agent.v1.Intent.limit_price:type_name -> openfief.agent.v1.Money
-	50, // 46: openfief.agent.v1.Intent.submitted_at:type_name -> google.protobuf.Timestamp
-	50, // 47: openfief.agent.v1.Intent.expires_at:type_name -> google.protobuf.Timestamp
-	8,  // 48: openfief.agent.v1.Intent.status:type_name -> openfief.agent.v1.IntentStatus
-	9,  // 49: openfief.agent.v1.Intent.end_reason:type_name -> openfief.agent.v1.IntentEndReason
-	43, // 50: openfief.agent.v1.Intent.fills:type_name -> openfief.agent.v1.Fill
-	15, // 51: openfief.agent.v1.Fill.price:type_name -> openfief.agent.v1.Money
-	15, // 52: openfief.agent.v1.Fill.fee:type_name -> openfief.agent.v1.Money
-	50, // 53: openfief.agent.v1.Fill.filled_at:type_name -> google.protobuf.Timestamp
-	42, // 54: openfief.agent.v1.GetIntentResponse.intent:type_name -> openfief.agent.v1.Intent
-	42, // 55: openfief.agent.v1.ListIntentsResponse.intents:type_name -> openfief.agent.v1.Intent
-	42, // 56: openfief.agent.v1.WithdrawIntentResponse.intent:type_name -> openfief.agent.v1.Intent
-	10, // 57: openfief.agent.v1.AgentService.Wake:input_type -> openfief.agent.v1.WakeRequest
-	12, // 58: openfief.agent.v1.AgentService.Stop:input_type -> openfief.agent.v1.StopRequest
-	19, // 59: openfief.agent.v1.AgentToolsService.GetWake:input_type -> openfief.agent.v1.GetWakeRequest
-	32, // 60: openfief.agent.v1.AgentToolsService.GetFief:input_type -> openfief.agent.v1.GetFiefRequest
-	35, // 61: openfief.agent.v1.AgentToolsService.GetThesis:input_type -> openfief.agent.v1.GetThesisRequest
-	37, // 62: openfief.agent.v1.AgentToolsService.ListPrices:input_type -> openfief.agent.v1.ListPricesRequest
-	40, // 63: openfief.agent.v1.AgentToolsService.SubmitIntent:input_type -> openfief.agent.v1.SubmitIntentRequest
-	44, // 64: openfief.agent.v1.AgentToolsService.GetIntent:input_type -> openfief.agent.v1.GetIntentRequest
-	46, // 65: openfief.agent.v1.AgentToolsService.ListIntents:input_type -> openfief.agent.v1.ListIntentsRequest
-	48, // 66: openfief.agent.v1.AgentToolsService.WithdrawIntent:input_type -> openfief.agent.v1.WithdrawIntentRequest
-	26, // 67: openfief.agent.v1.AgentToolsService.WriteReview:input_type -> openfief.agent.v1.WriteReviewRequest
-	11, // 68: openfief.agent.v1.AgentService.Wake:output_type -> openfief.agent.v1.WakeResponse
-	13, // 69: openfief.agent.v1.AgentService.Stop:output_type -> openfief.agent.v1.StopResponse
-	20, // 70: openfief.agent.v1.AgentToolsService.GetWake:output_type -> openfief.agent.v1.GetWakeResponse
-	33, // 71: openfief.agent.v1.AgentToolsService.GetFief:output_type -> openfief.agent.v1.GetFiefResponse
-	36, // 72: openfief.agent.v1.AgentToolsService.GetThesis:output_type -> openfief.agent.v1.GetThesisResponse
-	39, // 73: openfief.agent.v1.AgentToolsService.ListPrices:output_type -> openfief.agent.v1.ListPricesResponse
-	41, // 74: openfief.agent.v1.AgentToolsService.SubmitIntent:output_type -> openfief.agent.v1.SubmitIntentResponse
-	45, // 75: openfief.agent.v1.AgentToolsService.GetIntent:output_type -> openfief.agent.v1.GetIntentResponse
-	47, // 76: openfief.agent.v1.AgentToolsService.ListIntents:output_type -> openfief.agent.v1.ListIntentsResponse
-	49, // 77: openfief.agent.v1.AgentToolsService.WithdrawIntent:output_type -> openfief.agent.v1.WithdrawIntentResponse
-	27, // 78: openfief.agent.v1.AgentToolsService.WriteReview:output_type -> openfief.agent.v1.WriteReviewResponse
-	68, // [68:79] is the sub-list for method output_type
-	57, // [57:68] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	23, // 9: openfief.agent.v1.Review.changes:type_name -> openfief.agent.v1.ReviewChange
+	24, // 10: openfief.agent.v1.Review.holdings:type_name -> openfief.agent.v1.ReviewHolding
+	25, // 11: openfief.agent.v1.Review.intentions:type_name -> openfief.agent.v1.ReviewIntention
+	22, // 12: openfief.agent.v1.Review.thesis_proposal:type_name -> openfief.agent.v1.ThesisProposal
+	5,  // 13: openfief.agent.v1.ThesisProposal.horizon:type_name -> openfief.agent.v1.Horizon
+	16, // 14: openfief.agent.v1.ReviewHolding.instrument:type_name -> openfief.agent.v1.Instrument
+	21, // 15: openfief.agent.v1.WrittenReview.review:type_name -> openfief.agent.v1.Review
+	51, // 16: openfief.agent.v1.WrittenReview.written_at:type_name -> google.protobuf.Timestamp
+	21, // 17: openfief.agent.v1.WriteReviewRequest.review:type_name -> openfief.agent.v1.Review
+	4,  // 18: openfief.agent.v1.Fief.mode:type_name -> openfief.agent.v1.FiefMode
+	15, // 19: openfief.agent.v1.Fief.lease:type_name -> openfief.agent.v1.Money
+	15, // 20: openfief.agent.v1.Fief.available:type_name -> openfief.agent.v1.Money
+	30, // 21: openfief.agent.v1.Fief.holdings:type_name -> openfief.agent.v1.Holding
+	16, // 22: openfief.agent.v1.Fief.instruments:type_name -> openfief.agent.v1.Instrument
+	31, // 23: openfief.agent.v1.Fief.limits:type_name -> openfief.agent.v1.FiefLimits
+	16, // 24: openfief.agent.v1.Holding.instrument:type_name -> openfief.agent.v1.Instrument
+	15, // 25: openfief.agent.v1.Holding.cost:type_name -> openfief.agent.v1.Money
+	6,  // 26: openfief.agent.v1.FiefLimits.sides:type_name -> openfief.agent.v1.Side
+	15, // 27: openfief.agent.v1.FiefLimits.max_buy:type_name -> openfief.agent.v1.Money
+	51, // 28: openfief.agent.v1.FiefLimits.expires_at:type_name -> google.protobuf.Timestamp
+	32, // 29: openfief.agent.v1.FiefLimits.rate_limit:type_name -> openfief.agent.v1.RateLimit
+	15, // 30: openfief.agent.v1.FiefLimits.min_turnover:type_name -> openfief.agent.v1.Money
+	15, // 31: openfief.agent.v1.FiefLimits.lease_ceiling:type_name -> openfief.agent.v1.Money
+	52, // 32: openfief.agent.v1.RateLimit.window:type_name -> google.protobuf.Duration
+	29, // 33: openfief.agent.v1.GetFiefResponse.fief:type_name -> openfief.agent.v1.Fief
+	5,  // 34: openfief.agent.v1.Thesis.horizon:type_name -> openfief.agent.v1.Horizon
+	35, // 35: openfief.agent.v1.GetThesisResponse.thesis:type_name -> openfief.agent.v1.Thesis
+	16, // 36: openfief.agent.v1.ListPricesRequest.instrument:type_name -> openfief.agent.v1.Instrument
+	15, // 37: openfief.agent.v1.DailyPrice.close:type_name -> openfief.agent.v1.Money
+	39, // 38: openfief.agent.v1.ListPricesResponse.prices:type_name -> openfief.agent.v1.DailyPrice
+	16, // 39: openfief.agent.v1.SubmitIntentRequest.instrument:type_name -> openfief.agent.v1.Instrument
+	6,  // 40: openfief.agent.v1.SubmitIntentRequest.side:type_name -> openfief.agent.v1.Side
+	15, // 41: openfief.agent.v1.SubmitIntentRequest.limit_price:type_name -> openfief.agent.v1.Money
+	51, // 42: openfief.agent.v1.SubmitIntentRequest.expires_at:type_name -> google.protobuf.Timestamp
+	43, // 43: openfief.agent.v1.SubmitIntentResponse.intent:type_name -> openfief.agent.v1.Intent
+	7,  // 44: openfief.agent.v1.SubmitIntentResponse.refusal:type_name -> openfief.agent.v1.IntentRefusal
+	16, // 45: openfief.agent.v1.Intent.instrument:type_name -> openfief.agent.v1.Instrument
+	6,  // 46: openfief.agent.v1.Intent.side:type_name -> openfief.agent.v1.Side
+	15, // 47: openfief.agent.v1.Intent.limit_price:type_name -> openfief.agent.v1.Money
+	51, // 48: openfief.agent.v1.Intent.submitted_at:type_name -> google.protobuf.Timestamp
+	51, // 49: openfief.agent.v1.Intent.expires_at:type_name -> google.protobuf.Timestamp
+	8,  // 50: openfief.agent.v1.Intent.status:type_name -> openfief.agent.v1.IntentStatus
+	9,  // 51: openfief.agent.v1.Intent.end_reason:type_name -> openfief.agent.v1.IntentEndReason
+	44, // 52: openfief.agent.v1.Intent.fills:type_name -> openfief.agent.v1.Fill
+	15, // 53: openfief.agent.v1.Fill.price:type_name -> openfief.agent.v1.Money
+	15, // 54: openfief.agent.v1.Fill.fee:type_name -> openfief.agent.v1.Money
+	51, // 55: openfief.agent.v1.Fill.filled_at:type_name -> google.protobuf.Timestamp
+	43, // 56: openfief.agent.v1.GetIntentResponse.intent:type_name -> openfief.agent.v1.Intent
+	43, // 57: openfief.agent.v1.ListIntentsResponse.intents:type_name -> openfief.agent.v1.Intent
+	43, // 58: openfief.agent.v1.WithdrawIntentResponse.intent:type_name -> openfief.agent.v1.Intent
+	10, // 59: openfief.agent.v1.AgentService.Wake:input_type -> openfief.agent.v1.WakeRequest
+	12, // 60: openfief.agent.v1.AgentService.Stop:input_type -> openfief.agent.v1.StopRequest
+	19, // 61: openfief.agent.v1.AgentToolsService.GetWake:input_type -> openfief.agent.v1.GetWakeRequest
+	33, // 62: openfief.agent.v1.AgentToolsService.GetFief:input_type -> openfief.agent.v1.GetFiefRequest
+	36, // 63: openfief.agent.v1.AgentToolsService.GetThesis:input_type -> openfief.agent.v1.GetThesisRequest
+	38, // 64: openfief.agent.v1.AgentToolsService.ListPrices:input_type -> openfief.agent.v1.ListPricesRequest
+	41, // 65: openfief.agent.v1.AgentToolsService.SubmitIntent:input_type -> openfief.agent.v1.SubmitIntentRequest
+	45, // 66: openfief.agent.v1.AgentToolsService.GetIntent:input_type -> openfief.agent.v1.GetIntentRequest
+	47, // 67: openfief.agent.v1.AgentToolsService.ListIntents:input_type -> openfief.agent.v1.ListIntentsRequest
+	49, // 68: openfief.agent.v1.AgentToolsService.WithdrawIntent:input_type -> openfief.agent.v1.WithdrawIntentRequest
+	27, // 69: openfief.agent.v1.AgentToolsService.WriteReview:input_type -> openfief.agent.v1.WriteReviewRequest
+	11, // 70: openfief.agent.v1.AgentService.Wake:output_type -> openfief.agent.v1.WakeResponse
+	13, // 71: openfief.agent.v1.AgentService.Stop:output_type -> openfief.agent.v1.StopResponse
+	20, // 72: openfief.agent.v1.AgentToolsService.GetWake:output_type -> openfief.agent.v1.GetWakeResponse
+	34, // 73: openfief.agent.v1.AgentToolsService.GetFief:output_type -> openfief.agent.v1.GetFiefResponse
+	37, // 74: openfief.agent.v1.AgentToolsService.GetThesis:output_type -> openfief.agent.v1.GetThesisResponse
+	40, // 75: openfief.agent.v1.AgentToolsService.ListPrices:output_type -> openfief.agent.v1.ListPricesResponse
+	42, // 76: openfief.agent.v1.AgentToolsService.SubmitIntent:output_type -> openfief.agent.v1.SubmitIntentResponse
+	46, // 77: openfief.agent.v1.AgentToolsService.GetIntent:output_type -> openfief.agent.v1.GetIntentResponse
+	48, // 78: openfief.agent.v1.AgentToolsService.ListIntents:output_type -> openfief.agent.v1.ListIntentsResponse
+	50, // 79: openfief.agent.v1.AgentToolsService.WithdrawIntent:output_type -> openfief.agent.v1.WithdrawIntentResponse
+	28, // 80: openfief.agent.v1.AgentToolsService.WriteReview:output_type -> openfief.agent.v1.WriteReviewResponse
+	70, // [70:81] is the sub-list for method output_type
+	59, // [59:70] is the sub-list for method input_type
+	59, // [59:59] is the sub-list for extension type_name
+	59, // [59:59] is the sub-list for extension extendee
+	0,  // [0:59] is the sub-list for field type_name
 }
 
 func init() { file_openfief_agent_v1_agent_proto_init() }
@@ -3607,7 +3723,7 @@ func file_openfief_agent_v1_agent_proto_init() {
 	if File_openfief_agent_v1_agent_proto != nil {
 		return
 	}
-	file_openfief_agent_v1_agent_proto_msgTypes[31].OneofWrappers = []any{
+	file_openfief_agent_v1_agent_proto_msgTypes[32].OneofWrappers = []any{
 		(*SubmitIntentResponse_Intent)(nil),
 		(*SubmitIntentResponse_Refusal)(nil),
 	}
@@ -3617,7 +3733,7 @@ func file_openfief_agent_v1_agent_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_agent_v1_agent_proto_rawDesc), len(file_openfief_agent_v1_agent_proto_rawDesc)),
 			NumEnums:      10,
-			NumMessages:   40,
+			NumMessages:   41,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

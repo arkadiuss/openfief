@@ -202,3 +202,47 @@ func TestAnOrdersReasonIsOneStepAway(t *testing.T) {
 		t.Errorf("sent again, the intent is of wake %d, want %d", got, first.Wake)
 	}
 }
+
+// proposing returns a review that proposes a new text of the thesis.
+func proposing(statement string) *agentv1.Review {
+	r := aReview("A condition.")
+	r.ThesisProposal = &agentv1.ThesisProposal{
+		Statement: statement, Horizon: agentv1.Horizon_HORIZON_SHORT_TERM, Instruments: []string{"AAA"},
+		Invalidation: []string{"A secretfall."}, Sources: []string{"A secretfiling."}, Why: "A secretwhy.",
+	}
+	return r
+}
+
+// TestAnAgentProposesAThesis has the agent propose a text of its thesis in its review: it is
+// kept and handed back to it, and the thesis stays as the owner wrote it (D-301).
+func TestAnAgentProposesAThesis(t *testing.T) {
+	t.Parallel()
+	a := wakesAnAgent(t)
+	if err := a.writes(t, proposing("Raise the lease.")); connect.CodeOf(err) != connect.CodeInvalidArgument || !strings.Contains(err.Error(), "names a lease size") {
+		t.Errorf("a proposal with a lease size: %v", err)
+	}
+	if n := one[int](t, &ledgerFixture{pool: a.pool}, "SELECT count(*) FROM orchestration.review"); n != 0 {
+		t.Fatalf("%d reviews are stored", n)
+	}
+	first := proposing("Demand secretly widens.")
+	noErr(t, "writing the review", a.writes(t, first))
+	noErr(t, "writing the same one again", a.writes(t, first))
+	if err := a.writes(t, proposing("Another text.")); connect.CodeOf(err) != connect.CodeAlreadyExists {
+		t.Errorf("another proposal for the wake: %v, want it to exist already", err)
+	}
+	got, err := a.core.GetThesis(t.Context(), connect.NewRequest(&agentv1.GetThesisRequest{WakeId: a.wake}))
+	noErr(t, "reading the thesis", err)
+	if th := got.Msg.GetThesis(); th.GetVersion() != 1 || strings.Contains(th.GetStatement(), "widens") {
+		t.Errorf("the thesis is %v after a proposal", th)
+	}
+	if n := one[int](t, &ledgerFixture{pool: a.pool}, "SELECT count(*) FROM thesis.thesis"); n != 1 {
+		t.Errorf("%d versions of the thesis after a proposal, want the owner's one", n)
+	}
+	a.wakesAgain(t)
+	if last := a.lastReview(t); !proto.Equal(last.GetReview(), first) {
+		t.Errorf("the next wake is told of %v", last)
+	}
+	if strings.Contains(a.log.String(), "secret") {
+		t.Errorf("the log has a proposal's text:\n%s", a.log.String())
+	}
+}

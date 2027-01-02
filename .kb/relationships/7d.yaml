@@ -2113,3 +2113,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff0bbae54ae2
+  - type: verified_by
+    from: SCEN-orchestration-thesis-proposal
+    to: TEST-orchestration-review
+    created_at: 2027-01-02T09:33:17.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa35605b4b4a
+  - type: verified_by
+    from: SCEN-orchestration-thesis-proposal
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-02T09:33:17.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af5bfab76aad
+  - type: verified_by
+    from: SCEN-orchestration-thesis-proposal
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-02T09:33:17.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3cbbed8bb91

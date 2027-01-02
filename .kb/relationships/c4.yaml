@@ -2134,3 +2134,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ee30a56b2f8
+  - type: implements
+    from: SYM-m1-orchestration-review-reviewtexts-addlines
+    to: REQ-orchestration-thesis-proposal
+    created_at: 2027-01-02T09:35:07.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7e961ac0d81
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewtexts-addlines
+    to: TEST-orchestration-review
+    created_at: 2027-01-02T09:35:07.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aae2b0c5ad9
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewtexts-addlines
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-02T09:35:07.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-321d53a6c50f
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewtexts-addlines
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-02T09:35:07.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28bca8641c2a

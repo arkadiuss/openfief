@@ -435604,3 +435604,386 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-audit-postgres
+  - id: SYM-m1-cmd-core-agentreviews-test-proposing
+    title: proposing
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-agentreviews-test-testanagentproposesathesis
+    title: TestAnAgentProposesAThesis
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-wakes-review-test-testareviewsproposalisstored
+    title: TestAReviewsProposalIsStored
+    status: active
+    sourceFile: cmd/core/wakes_review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-store
+  - id: SYM-m1-orchestration-postgres-reviews-proposalbody
+    title: proposalBody
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-thesisproposal
+    title: ThesisProposal
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-thesisproposal-same
+    title: ThesisProposal.same
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-reviewtexts-addlines
+    title: reviewTexts.addLines
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-reviewtexts-addtext
+    title: reviewTexts.addText
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-reviewtexts-checkproposal
+    title: reviewTexts.checkProposal
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-reviewtexts-checkitems
+    title: reviewTexts.checkItems
+    status: active
+    sourceFile: internal/orchestration/review.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-store
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: covered_by
+        target: TEST-orchestration-review
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-orchestration-review-test-aproposal
+    title: aProposal
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-testreviewcheckproposal
+    title: TestReviewCheckProposal
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-orchestration-review-test-testreviewsameproposal
+    title: TestReviewSameProposal
+    status: active
+    sourceFile: internal/orchestration/review_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T09:32:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getthesisproposal
+    title: Review.GetThesisProposal
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal
+    title: ThesisProposal
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-reset
+    title: ThesisProposal.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-string
+    title: ThesisProposal.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-protomessage
+    title: ThesisProposal.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-protoreflect
+    title: ThesisProposal.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-descriptor
+    title: ThesisProposal.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-getstatement
+    title: ThesisProposal.GetStatement
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-gethorizon
+    title: ThesisProposal.GetHorizon
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-getinstruments
+    title: ThesisProposal.GetInstruments
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-getinvalidation
+    title: ThesisProposal.GetInvalidation
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-getsources
+    title: ThesisProposal.GetSources
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-getwhy
+    title: ThesisProposal.GetWhy
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T10:08:33.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-review-written
+      - type: implements
+        target: REQ-orchestration-thesis-proposal

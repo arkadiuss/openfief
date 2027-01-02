@@ -8,6 +8,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
+	"github.com/arkadiuss/openfief/internal/thesis"
 )
 
 // aReview returns a review that has one of everything.
@@ -152,4 +153,98 @@ func TestReviewSame(t *testing.T) {
 			t.Error("Same() = false, want true")
 		}
 	})
+}
+
+// aProposal returns a proposed thesis with each part.
+func aProposal() *orchestration.ThesisProposal {
+	return &orchestration.ThesisProposal{Why: "The margin held.", Draft: thesis.Draft{
+		Statement: "Demand lasts.\nMargins widen.", Instruments: []string{"AAA"}, Horizon: thesis.HorizonLongTerm,
+		Invalidation: []string{"The margin falls."}, Sources: []string{"daily closes"},
+	}}
+}
+
+func TestReviewCheckProposal(t *testing.T) {
+	t.Parallel()
+	long := func(n int) string { return strings.Repeat("ż", n) }
+	tests := []struct {
+		name string
+		edit func(p *orchestration.ThesisProposal)
+		// want is a part of the public text, empty for a proposal that is allowed.
+		want string
+	}{
+		{name: "every part", edit: func(*orchestration.ThesisProposal) {}},
+		{name: "a statement with Windows line breaks", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "a\r\nb\rc" }},
+		{name: "the longest statement", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = long(1000) }},
+		{name: "a statement too long", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = long(1001) }, want: "the proposed statement is longer than 1000"},
+		{name: "a statement padded past its limit", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "a" + strings.Repeat(" ", 1000) }, want: "the proposed statement is longer than 1000"},
+		{name: "a tab in the statement", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "a\tb" }, want: "the proposed statement has a control or invisible"},
+		{name: "a turned direction in the statement", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "a\u202eb" }, want: "the proposed statement has a control or invisible"},
+		{name: "a line separator in the statement", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "a\u2028b" }, want: "the proposed statement has a control or invisible"},
+		{name: "a line break in an instrument", edit: func(p *orchestration.ThesisProposal) { p.Draft.Instruments = []string{"A\nB"} }, want: "proposed instrument 1 has a control or invisible"},
+		{name: "a zero-width space in a condition", edit: func(p *orchestration.ThesisProposal) { p.Draft.Invalidation = []string{"a\u200bb"} }, want: "proposed invalidation condition 1 has a control or invisible"},
+		{name: "a zero-width joiner in a source", edit: func(p *orchestration.ThesisProposal) { p.Draft.Sources = []string{"a\u200db"} }, want: "proposed source 1 has a control or invisible"},
+		{name: "a line break in why", edit: func(p *orchestration.ThesisProposal) { p.Why = "a\nb" }, want: "why the thesis is proposed has a control or invisible"},
+		{name: "no why", edit: func(p *orchestration.ThesisProposal) { p.Why = "" }, want: "why the thesis is proposed is empty"},
+		{name: "why too long", edit: func(p *orchestration.ThesisProposal) { p.Why = long(501) }, want: "why the thesis is proposed is longer than 500"},
+		{name: "a blank source", edit: func(p *orchestration.ThesisProposal) { p.Draft.Sources = []string{"s", " "} }, want: "proposed source 2 is empty"},
+		{name: "an instrument too long", edit: func(p *orchestration.ThesisProposal) { p.Draft.Instruments = []string{long(61)} }, want: "proposed instrument 1 is longer than 60"},
+		{name: "a condition too long", edit: func(p *orchestration.ThesisProposal) { p.Draft.Invalidation = []string{long(301)} }, want: "proposed invalidation condition 1 is longer than 300"},
+		{name: "a source too long", edit: func(p *orchestration.ThesisProposal) { p.Draft.Sources = []string{long(201)} }, want: "proposed source 1 is longer than 200"},
+		{name: "too many instruments", edit: func(p *orchestration.ThesisProposal) { p.Draft.Instruments = repeated("a", 11) }, want: "more than 10 proposed instruments"},
+		{name: "too many conditions", edit: func(p *orchestration.ThesisProposal) { p.Draft.Invalidation = repeated("a", 9) }, want: "more than 8 proposed invalidation conditions"},
+		{name: "too many sources", edit: func(p *orchestration.ThesisProposal) { p.Draft.Sources = repeated("a", 11) }, want: "more than 10 proposed sources"},
+		{name: "no statement", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "" }, want: "the proposed statement is empty"},
+		{name: "no horizon", edit: func(p *orchestration.ThesisProposal) { p.Draft.Horizon = "" }, want: "lacks its statement, horizon"},
+		{name: "no instrument", edit: func(p *orchestration.ThesisProposal) { p.Draft.Instruments = nil }, want: "lacks its statement, horizon"},
+		{name: "a lease size", edit: func(p *orchestration.ThesisProposal) { p.Draft.Statement = "Raise the lease." }, want: "names a lease size or an amount"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			r := aReview(t)
+			r.Proposal = aProposal()
+			tt.edit(r.Proposal)
+			err := r.Check()
+			if tt.want == "" {
+				if err != nil {
+					t.Fatalf("Check() = %v, want none", err)
+				}
+				return
+			}
+			if !errors.Is(err, orchestration.ErrInvalidReview) {
+				t.Fatalf("Check() = %v, want ErrInvalidReview", err)
+			}
+			if got := string(kernel.PublicTextOf(err)); !strings.Contains(got, tt.want) {
+				t.Errorf("the public text is %q, want it to say %q", got, tt.want)
+			}
+		})
+	}
+}
+
+// TestReviewSameProposal tells two reviews apart by the thesis they propose.
+func TestReviewSameProposal(t *testing.T) {
+	t.Parallel()
+	with := func(edit func(p *orchestration.ThesisProposal)) *orchestration.Review {
+		r := aReview(t)
+		r.Proposal = aProposal()
+		edit(r.Proposal)
+		return &r
+	}
+	same := with(func(*orchestration.ThesisProposal) {})
+	without := aReview(t)
+	if !same.Same(with(func(*orchestration.ThesisProposal) {})) || same.Same(&without) || without.Same(same) || !without.Same(&without) {
+		t.Error("a proposal and none are not told apart, or two alike are")
+	}
+	for name, edit := range map[string]func(p *orchestration.ThesisProposal){
+		"why":          func(p *orchestration.ThesisProposal) { p.Why = "x" },
+		"statement":    func(p *orchestration.ThesisProposal) { p.Draft.Statement = "x" },
+		"horizon":      func(p *orchestration.ThesisProposal) { p.Draft.Horizon = thesis.HorizonShortTerm },
+		"instruments":  func(p *orchestration.ThesisProposal) { p.Draft.Instruments = []string{"x"} },
+		"invalidation": func(p *orchestration.ThesisProposal) { p.Draft.Invalidation = []string{"x"} },
+		"sources":      func(p *orchestration.ThesisProposal) { p.Draft.Sources = []string{"x"} },
+	} {
+		if same.Same(with(edit)) {
+			t.Errorf("two reviews that differ in the proposed %s are the same", name)
+		}
+	}
 }

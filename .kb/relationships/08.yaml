@@ -2281,3 +2281,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59e47597d4c3
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-proposalbody
+    to: REQ-orchestration-thesis-proposal
+    created_at: 2027-01-02T09:34:23.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ff696d8cfbf
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-proposalbody
+    to: TEST-orchestration-review
+    created_at: 2027-01-02T09:34:24.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06a21094d9de
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-proposalbody
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-02T09:34:24.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aa2748f3acf
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-proposalbody
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-02T09:34:24.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-023980933cac

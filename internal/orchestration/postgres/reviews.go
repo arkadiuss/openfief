@@ -13,6 +13,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	"github.com/arkadiuss/openfief/internal/orchestration/app"
+	"github.com/arkadiuss/openfief/internal/thesis"
 )
 
 // reviewBody is a review as it is stored.
@@ -24,6 +25,17 @@ type reviewBody struct {
 	Intentions []intentionsEntry `json:"intentions,omitempty"`
 	// LooksAgain is "YYYY-MM-DD", empty when the agent didn't know.
 	LooksAgain string `json:"looksAgain,omitempty"`
+	// Proposal is the text the agent proposes for its thesis, left out when it proposes none.
+	Proposal *proposalBody `json:"proposal,omitempty"`
+}
+
+type proposalBody struct {
+	Statement    string   `json:"statement"`
+	Instruments  []string `json:"instruments"`
+	Horizon      string   `json:"horizon"`
+	Invalidation []string `json:"invalidation"`
+	Sources      []string `json:"sources"`
+	Why          string   `json:"why"`
 }
 
 type changeBody struct {
@@ -137,6 +149,13 @@ func bodyOf(r *orchestration.Review) reviewBody {
 	if !r.LooksAgain.IsZero() {
 		out.LooksAgain = r.LooksAgain.String()
 	}
+	if p := r.Proposal; p != nil {
+		d := &p.Draft
+		out.Proposal = &proposalBody{
+			Statement: d.Statement, Instruments: d.Instruments, Horizon: string(d.Horizon),
+			Invalidation: d.Invalidation, Sources: d.Sources, Why: p.Why,
+		}
+	}
 	return out
 }
 
@@ -158,6 +177,12 @@ func (b *reviewBody) review() (orchestration.Review, error) {
 			return orchestration.Review{}, fmt.Errorf("the day it looks again: %w", err)
 		}
 		out.LooksAgain = day
+	}
+	if p := b.Proposal; p != nil {
+		out.Proposal = &orchestration.ThesisProposal{Why: p.Why, Draft: thesis.Draft{
+			Statement: p.Statement, Instruments: p.Instruments, Horizon: thesis.Horizon(p.Horizon),
+			Invalidation: p.Invalidation, Sources: p.Sources,
+		}}
 	}
 	return out, nil
 }

@@ -2008,3 +2008,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f8aad0bee38
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-descriptor
+    to: REQ-orchestration-thesis-proposal
+    created_at: 2027-01-02T10:10:15.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c914cdedf75c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesisproposal-descriptor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-02T10:10:16.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8898135f728

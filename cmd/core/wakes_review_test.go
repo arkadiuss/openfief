@@ -172,3 +172,45 @@ func endUnstarted(ctx context.Context, s *orchestrationpg.Store, id orchestratio
 	_, err := s.EndWake(ctx, id, orchestration.WakeRecorded, orchestrationapp.End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: orchestration.BlockKill}, at)
 	return err //nolint:wrapcheck // the test reads it
 }
+
+// bodyWithoutProposal is the stored body of writtenReview's review, as it was before a review
+// could propose a thesis.
+const bodyWithoutProposal = `{"holds":"yes","nearest":"nearest","changes":[{"change":"a change","sources":["one","two"]}],` +
+	`"holdings":[{"isin":"PL0000000011","symbol":"AAA","reason":"a reason"}],` +
+	`"intentions":[{"intention":"an intention","waitsFor":"a price"}],"looksAgain":"2026-03-09"}`
+
+// TestAReviewsProposalIsStored checks that a proposed thesis is kept with its review, and that
+// a review without one is stored and read as it was before there were proposals (D-301).
+func TestAReviewsProposalIsStored(t *testing.T) {
+	t.Parallel()
+	f := newWakesFixture(t)
+	s := orchestrationpg.New(joined(f.pool))
+	plain := storedWake(t, f, s)
+	noErr(t, "a review", s.AddReview(t.Context(), writtenReview(t, f, plain, "install-1", "nearest")))
+	if !one[bool](t, f.ledgerFixture, "SELECT body::text = ($1::jsonb)::text FROM orchestration.review WHERE wake_id = $2", bodyWithoutProposal, plain) {
+		t.Errorf("a review without a proposal is stored as %s", one[string](t, f.ledgerFixture, "SELECT body::text FROM orchestration.review"))
+	}
+
+	// A row as an earlier core wrote it.
+	const old = 900
+	_, err := f.pool.Exec(t.Context(), `INSERT INTO orchestration.review
+		(wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body, wake_cause, wake_began_at, wake_event_kinds)
+		VALUES ($1, 'fief-1', 'agent-1', 'install-1', 2, $2, $3, 'schedule', $2, '{}')`, old, f.at, bodyWithoutProposal)
+	noErr(t, "storing an earlier review", err)
+	got, err := s.ReviewOf(t.Context(), old)
+	noErr(t, "reading it", err)
+	if want := writtenReview(t, f, old, "install-1", "nearest").Review; got.Review.Proposal != nil || !got.Review.Same(&want) {
+		t.Errorf("an earlier review reads as %+v", got.Review)
+	}
+
+	noErr(t, "ending the wake", endUnstarted(t.Context(), s, plain, f.at))
+	next := storedWake(t, f, s)
+	want := writtenReview(t, f, next, "install-1", "nearest")
+	want.Review.Proposal = &orchestration.ThesisProposal{Why: "why", Draft: *draftSaying(t, "Demand widens.")}
+	noErr(t, "a review with a proposal", s.AddReview(t.Context(), want))
+	got, err = s.ReviewOf(t.Context(), next)
+	noErr(t, "reading it", err)
+	if diff := cmp.Diff(want.Review.Proposal, got.Review.Proposal); diff != "" {
+		t.Errorf("the stored proposal (-want +got):\n%s", diff)
+	}
+}
