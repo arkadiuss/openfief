@@ -131,10 +131,11 @@ func (r *PluginReconciler) observe(ctx context.Context, p *v1alpha1.Plugin) (*ob
 	o := &observation{generation: p.Generation, instance: p.Name, lastRan: lastRan(p), caBundle: plugins.CABundleStateOf(p.Spec.ExtraCA, p.Spec.CABundleSHA256)}
 	current, specErr := pluginFromSpec(p.Name, &p.Spec)
 	o.specErr = specErr
-	if current != nil {
-		o.configErr = ValidateConfig(current.Manifest.ConfigSchema, current.Config)
-	}
 	o.signature = r.verify(ctx, p.Spec.Image, declaredManifest(current))
+	// The schema is the signed one: the Plugin need not repeat it (D-308).
+	if current != nil && o.signature.Verified() {
+		o.configErr = ValidateConfig(o.signature.ConfigSchema, current.Config)
+	}
 	grant, err := r.grant(ctx, p)
 	if err != nil {
 		return nil, err

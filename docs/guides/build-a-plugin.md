@@ -253,7 +253,7 @@ The grant approves that service, and the operator gives the plugin an egress rul
 
 ## Manifest reference
 
-The label holds one JSON object. [ParseManifestLabel](../../internal/plugins/manifest_label.go) reads it, refuses unknown fields, and validates it with `Manifest.Validate` in [manifest.go](../../internal/plugins/manifest.go). The `Plugin` resource's `spec.manifest` has the same fields and must equal the label.
+The label holds one JSON object. [ParseManifestLabel](../../internal/plugins/manifest_label.go) reads it, refuses unknown fields, and validates it with `Manifest.Validate` in [manifest.go](../../internal/plugins/manifest.go). The `Plugin` resource's `spec.manifest` has the same fields and must equal the label, but for `configSchema`, which it leaves out (D-308): the operator reads the signed one, and refuses a copy that differs. A release before that, up to `2026.11.0-alpha.4`, needs the copy.
 
 | Field | Meaning | Example |
 |---|---|---|

@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03ff29a70f7f
+  - type: executable_for
+    from: SYM-m1-plugins-declared-schema-test-testdecidedeclaredschema
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:12:11.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e129b7bac56

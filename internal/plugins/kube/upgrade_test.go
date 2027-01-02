@@ -29,7 +29,10 @@ func TestInstancesGet(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Get: %v", err)
 	}
-	if diff := cmp.Diff(p, gotP); diff != "" {
+	// The Plugin doesn't repeat the signed config schema (D-308).
+	want := p
+	want.Manifest.ConfigSchema = nil
+	if diff := cmp.Diff(want, gotP); diff != "" {
 		t.Errorf("plugin (-want +got):\n%s", diff)
 	}
 	if diff := cmp.Diff(g.Permissions, gotG.Permissions); diff != "" {

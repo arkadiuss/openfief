@@ -259,7 +259,8 @@ func OwnerSigners(ctx context.Context, c client.Reader) ([]plugins.Signer, error
 }
 
 // Resources returns an install's Plugin and PluginGrant resources in the
-// openfief namespace.
+// openfief namespace. The Plugin repeats the signed manifest without its
+// config schema, which the operator reads from the image (D-308).
 func Resources(p *plugins.Plugin, g *plugins.Grant) (*v1alpha1.Plugin, *v1alpha1.PluginGrant) {
 	m := &p.Manifest
 	plugin := &v1alpha1.Plugin{
@@ -271,7 +272,6 @@ func Resources(p *plugins.Plugin, g *plugins.Grant) (*v1alpha1.Plugin, *v1alpha1
 				Capabilities:     strs(m.Capabilities),
 				Egress:           hosts(m.Egress),
 				DataTiers:        strs(m.DataTiers),
-				ConfigSchema:     raw(m.ConfigSchema),
 				BrowserPath:      m.BrowserPath,
 				EgressFromConfig: slices.Clone(m.EgressFromConfig),
 				CrossCheckPrices: m.CrossCheckPrices,

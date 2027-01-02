@@ -427363,7 +427363,7 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:33:43.000Z
+      recorded_at: 2027-01-02T02:36:18.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -427745,6 +427745,61 @@ symbols:
         target: TEST-plugins-settings
       - type: implements
         target: REQ-plugins-cli-secret-settings
+  - id: SYM-m1-plugins-trust-declaredmatches
+    title: declaredMatches
+    status: active
+    sourceFile: internal/plugins/trust.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:14:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-signed-schema
+      - type: implements
+        target: REQ-plugins-manifest-label-match
+      - type: implements
+        target: REQ-plugins-signed-config-schema
+  - id: SYM-m1-plugins-operator-schema-test-testsignedschema
+    title: testSignedSchema
+    status: active
+    sourceFile: internal/plugins/operator/schema_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:13:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-signed-schema
+  - id: SYM-m1-plugins-operator-schema-test-checkcopyremoved
+    title: checkCopyRemoved
+    status: active
+    sourceFile: internal/plugins/operator/schema_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:13:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-signed-schema
+  - id: SYM-m1-plugins-declared-schema-test-testdecidedeclaredschema
+    title: TestDecideDeclaredSchema
+    status: active
+    sourceFile: internal/plugins/declared_schema_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-308
+      recorded_at: 2027-01-02T01:13:36.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-signed-schema
   - id: SYM-m1-plugins-settings-secrecy-redact-found
     title: Secrecy.redact
     status: active
@@ -427752,7 +427807,7 @@ symbols:
     origin:
       kind: agent
       ref: docs/DESIGN.md, D-308
-      recorded_at: 2027-01-02T02:33:43.000Z
+      recorded_at: 2027-01-02T02:36:18.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by

@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e426f4a29c11
+  - type: specified_by
+    from: REQ-plugins-signed-config-schema
+    to: SCEN-plugins-signed-schema
+    created_at: 2027-01-02T01:14:51.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-886508b8f0cc

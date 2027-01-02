@@ -23,7 +23,8 @@ import (
 // sampleImage is a synthetic digest-pinned image.
 const sampleImage = "registry.example.com/example/sample@sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
 
-// sampleYAML is what installing sample renders for GitOps.
+// sampleYAML is what installing sample renders for GitOps. Its manifest has a
+// config schema, which the Plugin doesn't repeat (D-308).
 const sampleYAML = `---
 apiVersion: openfief.io/v1alpha1
 kind: Plugin
@@ -37,8 +38,6 @@ spec:
   manifest:
     capabilities:
     - connector
-    configSchema:
-      type: object
     egress:
     - api.example.com:443
     secrets:

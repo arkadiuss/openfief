@@ -2064,3 +2064,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-144010c29aea
+  - type: executable_for
+    from: SYM-m1-plugins-operator-schema-test-testsignedschema
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:11:48.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-671f500d8a89

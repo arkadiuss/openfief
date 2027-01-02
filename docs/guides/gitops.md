@@ -167,7 +167,9 @@ For an in-cluster service, the output also holds a Role and a RoleBinding in tha
 
 ### What to review
 
-The `PluginGrant` at the end of each file is what you approve: `capabilities`, `egress` hosts, `secrets`, `dataTiers`, in-cluster services and the rest. The `Plugin` above it repeats what the image's signed label declares, `spec.manifest` with its `configSchema` included. Don't edit that part: the operator compares it with the label and refuses a difference as `ManifestMismatch`.
+The `PluginGrant` at the end of each file is what you approve: `capabilities`, `egress` hosts, `secrets`, `dataTiers`, in-cluster services and the rest. The `Plugin` above it repeats what the image's signed label declares, in `spec.manifest`. Don't edit that part: the operator compares it with the label and refuses a difference as `ManifestMismatch`.
+
+The config schema is not repeated there, from the first release after `2026.11.0-alpha.4` on: the operator reads it from the signed label and checks your config against it. A `Plugin` rendered before still holds `spec.manifest.configSchema` and keeps working, as long as it is the image's own. **Upgrade the operator before the CLI writes your plugins again:** an operator of an earlier release refuses a `Plugin` without the schema as `ManifestMismatch`, so a new plugin doesn't start and an upgraded one stays on the old version. An earlier CLI works with a newer operator.
 
 Protect the branch so that a grant can't be merged without you. This matters most when an agent or a bot opens the change: printing the YAML is harmless, merging it is the approval.
 

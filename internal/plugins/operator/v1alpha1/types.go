@@ -57,8 +57,8 @@ type PluginSpec struct {
 	// Manifest is what the plugin requests.
 	Manifest Manifest `json:"manifest"`
 
-	// Config is the plugin's configuration, a JSON object checked against
-	// manifest.configSchema. It must not hold credentials: those belong in
+	// Config is the plugin's configuration, a JSON object checked against the
+	// config schema of the image's signed manifest. It must not hold credentials: those belong in
 	// Secrets (D-29).
 	// +optional
 	// +kubebuilder:validation:Type=object
@@ -149,7 +149,9 @@ type Manifest struct {
 	// +listType=set
 	DataTiers []string `json:"dataTiers,omitempty"`
 
-	// ConfigSchema is the JSON Schema that spec.config must satisfy.
+	// ConfigSchema repeats the JSON Schema of the image's signed manifest.
+	// It need not be here: the operator reads the signed one, and refuses a
+	// copy that differs from it (D-308).
 	// +optional
 	// +kubebuilder:validation:Type=object
 	// +kubebuilder:pruning:PreserveUnknownFields

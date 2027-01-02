@@ -230,7 +230,9 @@ An upgrade puts a newer release over the one you run, with the same files, the s
 
    A release that adds a Deployment to the install, such as SpiceDB, rolls it out too; add its name to the loop. The credentials Job of this release makes SpiceDB's two Secrets only if they are missing and rotates nothing, so credentials you made yourself stay (D-216); the commands under step 5 clear the Jobs of earlier releases.
 
-7. **Upgrade the plugins you installed.** An upgrade never changes a plugin's image by itself (D-47): `openfief plugin list` lists your instances, and `openfief plugin upgrade ui <version>` verifies the release's new image, shows how its permissions differ from the installed one and applies it only when you confirm. Do it for each instance, the built-in UI first:
+7. **Upgrade the plugins you installed**, only after step 6 has finished: from the first release after `2026.11.0-alpha.4` on, the CLI writes a `Plugin` without its config schema, which an earlier operator refuses as `ManifestMismatch`. The plugins you run keep running through the upgrade of OpenFief, and nothing about them needs to change.
+
+   An upgrade never changes a plugin's image by itself (D-47): `openfief plugin list` lists your instances, and `openfief plugin upgrade ui <version>` verifies the release's new image, shows how its permissions differ from the installed one and applies it only when you confirm. Do it for each instance, the built-in UI first:
 
    ```bash
    openfief plugin upgrade ui "$VERSION"

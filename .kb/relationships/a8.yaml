@@ -2050,3 +2050,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6f19dd1c2ab
+  - type: implements
+    from: SYM-m1-plugins-trust-declaredmatches
+    to: REQ-plugins-manifest-label-match
+    created_at: 2027-01-02T01:11:37.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51739c7429e9
+  - type: covered_by
+    from: SYM-m1-plugins-trust-declaredmatches
+    to: TEST-plugins-signed-schema
+    created_at: 2027-01-02T01:11:37.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30ebb8a68e0
+  - type: implements
+    from: SYM-m1-plugins-trust-declaredmatches
+    to: REQ-plugins-signed-config-schema
+    created_at: 2027-01-02T01:15:01.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84f22d43036
