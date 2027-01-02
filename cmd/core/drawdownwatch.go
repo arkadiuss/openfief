@@ -81,7 +81,7 @@ func (w *drawdownWatch) round(ctx context.Context) {
 		w.warn(ctx, "the fiefs whose drawdown limit is to be checked couldn't be listed", "", err)
 		return
 	}
-	once := readingClosesOnce(ctx)
+	once := fiefsapp.ReadingClosesOnce(ctx)
 	next := make(map[fiefs.ID]*watched, len(open))
 	for _, id := range open {
 		next[id] = w.look(once, id)

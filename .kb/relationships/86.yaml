@@ -1386,20 +1386,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5d0d98d25c8d
   - type: covered_by
-    from: SYM-honest-cmd-core-fiefvalue-pricesread-covers
-    to: TEST-core-fief-closes-read
-    created_at: 2026-12-26T06:42:31.495Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9c155355705
-  - type: implements
-    from: SYM-honest-cmd-core-fiefvalue-pricesread-covers
-    to: REQ-core-fief-closes-read-once
-    created_at: 2026-12-26T06:42:31.621Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2b3959a8604d
-  - type: covered_by
     from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-getfiefwaitingresponse-getmore
     to: TEST-core-fief-waiting
     created_at: 2026-12-26T21:30:13.152Z
@@ -1707,3 +1693,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-454fa77036c3
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:04:52.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82820e165eff
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:04:52.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-869782ce9758
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:04:52.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46370fef4595
+  - type: executable_for
+    from: SYM-m1-fiefs-closes-test-testcloseataskstheageatthemomentbefore
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:25:03.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86f6e503cbe6
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-ledgerfixture-overlaponthefief
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:41:21.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb3aa4410e8a

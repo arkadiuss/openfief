@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81d1b64308e8
+  - type: executable_for
+    from: SYM-m1-execution-app-accountfigures-test-oneaccount-ask
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:07:13.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-082617d3b619

@@ -2127,3 +2127,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c322c832cc94
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-oneaccount-sleeveaccounts
+    to: TEST-core-budget-ledger
+    created_at: 2027-01-02T04:11:29.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f208c92e8a89
+  - type: executable_for
+    from: SYM-m1-orchestration-connectapi-convert-fuzz-internal-test-checktakenorder
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2027-01-02T06:46:29.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b60bee1c666

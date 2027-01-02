@@ -136,7 +136,7 @@ func (a *agentPrices) Closes(ctx context.Context, in agenttools.Instrument, from
 	if err != nil {
 		return nil, fmt.Errorf("the stored closes: %w", err)
 	}
-	disputed, err := a.closes.disputed(ctx, []string{name}, from)
+	disputed, err := a.closes.DisputedDays(ctx, []string{name}, from)
 	if err != nil {
 		return nil, err
 	}

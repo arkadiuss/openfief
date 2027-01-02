@@ -2211,3 +2211,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2578b52a5ede
+  - type: implements
+    from: SYM-m1-cmd-core-fiefvalue-closedays
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:23:16.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baa089a4ddf8
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefvalue-closedays
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:23:16.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ca0f5dd03a8

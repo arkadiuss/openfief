@@ -1931,3 +1931,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad4f8abfb2d5
+  - type: implements
+    from: SYM-identity-app-auth-auth-session
+    to: REQ-identity-demo-session-ends-with-the-demo
+    created_at: 2027-01-02T04:55:15.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8b16f8fa98f
+  - type: covered_by
+    from: SYM-identity-app-auth-auth-session
+    to: TEST-identity-demo-session-ends
+    created_at: 2027-01-02T04:55:16.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a89aae27f23
+  - type: covered_by
+    from: SYM-identity-app-auth-auth-session
+    to: TEST-identity-app-demo-session-ends
+    created_at: 2027-01-02T04:55:16.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90c37351f3c3

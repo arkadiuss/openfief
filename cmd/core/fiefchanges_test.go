@@ -13,6 +13,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app/fiefchange"
@@ -376,7 +377,10 @@ func TestRevokingFromAPage(t *testing.T) {
 // choices returns what a new fief can be made of on the fixture's accounts.
 func (f *cashFixture) choices(agents installedPlugins) *fiefChoices {
 	db := joined(f.pool)
-	return &fiefChoices{fiefs: fiefspg.New(db), theses: thesispg.New(db), agents: agents, accounts: f.books, sleeves: f.cash.sleeves, cash: f.cash, log: quiet()}
+	return &fiefChoices{
+		fiefs: fiefspg.New(db), theses: thesispg.New(db), agents: agents, accounts: f.books, sleeves: portfoliopg.New(db), cash: f.cash.parts,
+		connections: tradingConnections{{account: gatewayAccount}}, log: quiet(),
+	}
 }
 
 // TestFreeForANewFief reads what each account has free of the other fiefs' leases: never more than the

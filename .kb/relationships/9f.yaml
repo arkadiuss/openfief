@@ -1511,3 +1511,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90aa39c39aca
+  - type: implements
+    from: SYM-m1-identity-app-auth-auth-checkusable
+    to: REQ-identity-demo-session-ends-with-the-demo
+    created_at: 2027-01-02T05:25:16.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e2fdb73c3f7
+  - type: implements
+    from: SYM-m1-identity-app-auth-auth-checkusable
+    to: REQ-identity-session-opaque
+    created_at: 2027-01-02T05:25:17.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91f8f71d9646
+  - type: implements
+    from: SYM-m1-identity-app-auth-auth-checkusable
+    to: REQ-identity-session-scopes
+    created_at: 2027-01-02T05:25:17.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdeb5f270f74
+  - type: covered_by
+    from: SYM-m1-identity-app-auth-auth-checkusable
+    to: TEST-identity-demo-session-ends
+    created_at: 2027-01-02T05:25:17.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-824de4ffca56
+  - type: covered_by
+    from: SYM-m1-identity-app-auth-auth-checkusable
+    to: TEST-identity-app-demo-session-ends
+    created_at: 2027-01-02T05:25:17.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3faa15de3ad1
+  - type: covered_by
+    from: SYM-m1-identity-app-auth-auth-checkusable
+    to: TEST-identity-auth-app
+    created_at: 2027-01-02T05:25:17.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e701f48115c8

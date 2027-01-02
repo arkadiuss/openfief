@@ -7,6 +7,7 @@ import (
 	"maps"
 	"slices"
 
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
@@ -30,8 +31,9 @@ type fiefChoices struct {
 	sleeves interface {
 		Sleeves(ctx context.Context) ([]portfolio.Sleeve, error)
 	}
-	cash *fiefCash
-	log  *slog.Logger
+	cash        *accountsCash
+	connections tradingConnections
+	log         *slog.Logger
 }
 
 // newFiefChoices returns the choices for fiefs that t trades.
@@ -39,7 +41,7 @@ func newFiefChoices(d *connectorDeps, t *trading, agents fiefAccess) *fiefChoice
 	db := joined(d.pool)
 	return &fiefChoices{
 		fiefs: fiefspg.New(db), theses: thesispg.New(db), agents: agents.agents, accounts: d.ledger, sleeves: d.sleeves,
-		cash: t.cash, log: d.log,
+		cash: t.cash, connections: t.connections, log: d.log,
 	}
 }
 
@@ -124,9 +126,9 @@ func (c *fiefChoices) leasable(ctx context.Context) ([]views.FiefChoiceSleeve, e
 
 // on returns the accounts of the sleeve.
 func (c *fiefChoices) on(ctx context.Context, sleeve fiefsapp.SleeveID, names map[ledger.AccountID]string) ([]views.FiefChoiceAccount, error) {
-	of, err := c.cash.SleeveAccounts(ctx, sleeve)
+	of, err := c.cash.accounts.SleeveAccounts(ctx, sleeve)
 	if err != nil {
-		return nil, err
+		return nil, err //nolint:wrapcheck // it says what it read
 	}
 	out := make([]views.FiefChoiceAccount, 0, len(of))
 	for _, a := range of {
@@ -134,11 +136,11 @@ func (c *fiefChoices) on(ctx context.Context, sleeve fiefsapp.SleeveID, names ma
 		if !there {
 			continue
 		}
-		one := views.FiefChoiceAccount{ID: string(a.ID), Name: name, Connected: c.cash.connections.has(a.ID)}
+		one := views.FiefChoiceAccount{ID: string(a.ID), Name: name, Connected: c.connections.has(a.ID)}
 		if one.Free, err = c.free(ctx, sleeve, a.ID); err != nil {
 			// The other accounts still have a choice. The core checks each lease anew.
 			c.log.LogAttrs(ctx, slog.LevelWarn, "it can't be told what an account has free for a new fief",
-				slog.String("account", string(a.ID)), slog.String("error", kernel.LogSafe(err, errFillsUnconnected)))
+				slog.String("account", string(a.ID)), slog.String("error", kernel.LogSafe(err, executionapp.ErrFillsUnconnected)))
 			one.Free, one.FreeUnknown = nil, true
 		}
 		out = append(out, one)
@@ -153,9 +155,9 @@ func (c *fiefChoices) on(ctx context.Context, sleeve fiefsapp.SleeveID, names ma
 // lower of what the leases leave of the sleeve's cash and what they leave of the account's. The
 // approval checks both again under their locks.
 func (c *fiefChoices) free(ctx context.Context, sleeve fiefsapp.SleeveID, account ledger.AccountID) ([]kernel.Money, error) {
-	has, err := c.cash.held(ctx, account)
+	has, err := c.cash.figures.Held(ctx, account)
 	if err != nil {
-		return nil, err
+		return nil, err //nolint:wrapcheck // it says what it read
 	}
 	var out []kernel.Money
 	for _, in := range slices.SortedFunc(maps.Keys(has), func(a, b kernel.Currency) int { return cmp.Compare(a.String(), b.String()) }) {
@@ -166,9 +168,9 @@ func (c *fiefChoices) free(ctx context.Context, sleeve fiefsapp.SleeveID, accoun
 		if err != nil {
 			return nil, err //nolint:wrapcheck // the store says what it did
 		}
-		whole, err := c.cash.SleeveCash(ctx, sleeve, in)
+		whole, err := c.cash.sleeve.SleeveCash(ctx, sleeve, in)
 		if err != nil {
-			return nil, err
+			return nil, err //nolint:wrapcheck // it says what it read
 		}
 		leased, err := c.fiefs.Leased(ctx, sleeve, in, "")
 		if err != nil {

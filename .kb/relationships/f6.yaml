@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ff314c18c88
+  - type: executable_for
+    from: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkread
+    to: TEST-ingest-xtb-xlsx
+    created_at: 2027-01-02T06:39:12.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79c08d1b6a00

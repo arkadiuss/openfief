@@ -283,3 +283,20 @@ func (a *PriceCheckAcknowledgement) Acknowledges(c *PriceCheck) bool {
 	return a.Instrument == c.CrossCheck.Instrument && a.Date.Equal(c.CrossCheck.Date) && a.Source == c.CrossCheck.Source &&
 		a.CrossCheck.Equal(c.CrossCheck.Close) && a.PriceDate.Equal(c.Price.Date) && a.Price.Equal(c.Price.Close)
 }
+
+// DisputedDays returns, by instrument as the prices write it, the days whose price another
+// source's differs from and the owner hasn't acknowledged (D-112).
+func DisputedDays(checks []PriceCheck) map[string]map[kernel.Date]bool {
+	out := map[string]map[kernel.Date]bool{}
+	for i := range checks {
+		c := &checks[i]
+		if c.Status != PriceFlagged || c.Acknowledged {
+			continue
+		}
+		if out[c.Price.Instrument] == nil {
+			out[c.Price.Instrument] = map[kernel.Date]bool{}
+		}
+		out[c.Price.Instrument][c.Price.Date] = true
+	}
+	return out
+}

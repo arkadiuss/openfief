@@ -2022,3 +2022,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28c10bbfdb1b
+  - type: executable_for
+    from: SYM-m1-fiefs-app-sleevecash-test-sleeveoftwo-sleeverole
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:08:34.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-039150c45997

@@ -1826,20 +1826,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd3122cdbed9
-  - type: covered_by
-    from: SYM-honest-cmd-core-fiefvalue-readingclosesonce
-    to: TEST-core-fief-closes-read
-    created_at: 2026-12-26T06:41:49.195Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3765ad42ee46
-  - type: implements
-    from: SYM-honest-cmd-core-fiefvalue-readingclosesonce
-    to: REQ-core-fief-closes-read-once
-    created_at: 2026-12-26T06:41:49.454Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-52608c9e5f93
   - type: verified_by
     from: SCEN-execution-intent-session-close
     to: TEST-core-intent-close

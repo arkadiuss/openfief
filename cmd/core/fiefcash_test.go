@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"testing"
 
@@ -21,6 +22,25 @@ import (
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 )
 
+// testCash is what the core tells of the accounts, its parts asked as one.
+type testCash struct{ parts *accountsCash }
+
+func (c *testCash) SleeveAccounts(ctx context.Context, sleeve fiefsapp.SleeveID) ([]fiefs.SleeveAccount, error) {
+	return c.parts.accounts.SleeveAccounts(ctx, sleeve) //nolint:wrapcheck // it stands in for the use case
+}
+
+func (c *testCash) AccountCash(ctx context.Context, account ledger.AccountID, in kernel.Currency) (kernel.Money, error) {
+	return c.parts.figures.AccountCash(ctx, account, in) //nolint:wrapcheck // it stands in for the use case
+}
+
+func (c *testCash) SleeveCash(ctx context.Context, sleeve fiefsapp.SleeveID, in kernel.Currency) (kernel.Money, error) {
+	return c.parts.sleeve.SleeveCash(ctx, sleeve, in) //nolint:wrapcheck // it stands in for the use case
+}
+
+func (c *testCash) BesidesFills(ctx context.Context, account ledger.AccountID) (execution.Amounts, error) {
+	return c.parts.figures.BesidesFills(ctx, account) //nolint:wrapcheck // it stands in for the use case
+}
+
 // cashFixture is the gateway's fixture whose accounts are the portfolio's own: account-1
 // with a trading connection and a manual one in the offensive sleeve-1, and another account
 // in a sleeve that isn't offensive.
@@ -28,7 +48,7 @@ type cashFixture struct {
 	*gatewayFixture
 
 	books *ledgerapp.Ledger
-	cash  *fiefCash
+	cash  *testCash
 }
 
 func newCashFixture(t *testing.T) *cashFixture {
@@ -47,13 +67,17 @@ func newCashFixture(t *testing.T) *cashFixture {
 	}
 	place("sleeve-1", portfolio.KindAgentPool, portfolio.RoleOffensive, manualAccount, gatewayAccount)
 	place("sleeve-2", portfolio.KindCore, portfolio.RoleDefensive, "account-core")
-	f.cash = &fiefCash{
-		ledger: f.books, fills: executionpg.New(db), spent: fiefspg.New(db), sleeves: portfoliopg.New(db),
-		connections: tradingConnections{{account: gatewayAccount}},
-		today:       func() kernel.Date { return f.date(t, 0) },
-	}
+	f.cash = f.cashOver(t, tradingConnections{{account: gatewayAccount}})
 	f.sources.real = f.cash
 	return f
+}
+
+// cashOver is what the core tells of the accounts with these trading connections.
+func (f *cashFixture) cashOver(t *testing.T, connections tradingConnections) *testCash {
+	t.Helper()
+	db := joined(f.pool)
+	return &testCash{newAccountsCash(f.books, executionpg.New(db), fiefspg.New(db), portfoliopg.New(db), connections,
+		func() kernel.Date { return f.date(t, 0) })}
 }
 
 // date is the fixture's day and so many after.
@@ -180,10 +204,9 @@ func TestCashThatCantBeTold(t *testing.T) {
 	f.run(t)
 	f.brokerFills(t, f.onlyOrder(t, ref("fief-1", "buy")), 10)
 	f.run(t)
-	alone := *f.cash
-	alone.connections = nil
-	if _, err := alone.AccountCash(t.Context(), gatewayAccount, zloty(t, "1").Currency()); !errors.Is(err, errFillsUnconnected) {
-		t.Errorf("without its connection: %v, want errFillsUnconnected", err)
+	alone := f.cashOver(t, nil)
+	if _, err := alone.AccountCash(t.Context(), gatewayAccount, zloty(t, "1").Currency()); !errors.Is(err, executionapp.ErrFillsUnconnected) {
+		t.Errorf("without its connection: %v, want ErrFillsUnconnected", err)
 	}
 	bought, err := ledger.NewBuy(f.header(t, gatewayAccount, "buy", 0), f.in, quantity(10), zloty(t, "1000"), zloty(t, "1"))
 	f.adds(t, bought, err)

@@ -369,7 +369,7 @@ func (p *fiefPages) read(ctx context.Context, listed []fiefsapp.Listed) ([]views
 	if err != nil {
 		return nil, err
 	}
-	out, once := make([]views.Fief, 0, len(listed)), readingClosesOnce(ctx)
+	out, once := make([]views.Fief, 0, len(listed)), fiefsapp.ReadingClosesOnce(ctx)
 	for _, l := range listed {
 		f, err := p.readFief(once, l, around)
 		if err != nil {

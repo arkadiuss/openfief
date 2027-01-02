@@ -2015,3 +2015,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fe1064461c5
+  - type: implements
+    from: SYM-m1-fiefs-app-closes-closesread
+    to: REQ-core-fief-closes-read-once
+    created_at: 2027-01-02T06:20:34.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a2395e1c1cc
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-closesread
+    to: TEST-core-fief-closes-read
+    created_at: 2027-01-02T06:20:34.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beccd384006e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-closesread
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:20:34.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34abc0823999

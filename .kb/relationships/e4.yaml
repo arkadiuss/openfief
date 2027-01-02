@@ -1336,20 +1336,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b39935d2186c
-  - type: covered_by
-    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
-    to: TEST-core-fief-value
-    created_at: 2026-12-25T02:01:07.199Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-045d34a38e6b
-  - type: implements
-    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
-    to: REQ-execution-stored-closes
-    created_at: 2026-12-25T02:01:07.423Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-742d72c93838
   - type: implements
     from: SYM-m1-views-ui-fiefs-server-hasfiefs
     to: REQ-ui-fiefs-under-accounts
@@ -1728,20 +1714,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adc013a01f8a
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-held
-    to: TEST-core-fief-changes
-    created_at: 2026-12-30T11:00:50.044Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f45c1a0004a0
-  - type: implements
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-held
-    to: REQ-fiefs-proposed-with-request
-    created_at: 2026-12-30T11:00:50.208Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f37f8ee5fee8
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-change-service-pb-rejectfiefrequest-string
     to: TEST-core-fief-changes

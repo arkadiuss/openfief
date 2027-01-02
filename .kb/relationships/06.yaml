@@ -1938,3 +1938,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11b05b012f83
+  - type: implements
+    from: SYM-m1-views-kube-plugins-plugins-current
+    to: REQ-identity-narrowed-plugin-grant-reviewed-again
+    created_at: 2027-01-02T05:47:34.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eb732ebab66
+  - type: covered_by
+    from: SYM-m1-views-kube-plugins-plugins-current
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:47:34.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b78dd5c22d7b
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-leasechanges
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:40:36.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-991615e53001

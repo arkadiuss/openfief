@@ -1910,3 +1910,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1a3f1fb0d42
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-bookedfills
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:01:58.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57d085aafa4d
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-bookedfills
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:01:58.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274d478c1fc7
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-bookedfills
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:01:58.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0a2e98b8334

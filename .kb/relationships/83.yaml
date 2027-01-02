@@ -1484,20 +1484,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-50b6a3dea552
   - type: implements
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-sleeveaccounts
-    to: REQ-core-fief-account-money
-    created_at: 2026-12-25T06:50:27.604Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f0712b3b3d3e
-  - type: covered_by
-    from: SYM-m1-cmd-core-fiefcash-fiefcash-sleeveaccounts
-    to: TEST-core-fief-cash
-    created_at: 2026-12-25T06:50:27.667Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4cbf164069fb
-  - type: implements
     from: SYM-mp-answer-missingpricesnote
     to: REQ-ui-missing-prices
     created_at: 2026-12-25T06:11:04.644Z
@@ -1931,3 +1917,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c28f00ee35b2
+  - type: implements
+    from: SYM-m1-fiefs-closes-closehistory-closedby
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:18:17.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6d8590ee9be
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-closehistory-closedby
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:18:17.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb73f115724d
+  - type: covered_by
+    from: SYM-m1-fiefs-closes-closehistory-closedby
+    to: TEST-fiefs-close-history
+    created_at: 2027-01-02T06:18:18.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f280d080e086

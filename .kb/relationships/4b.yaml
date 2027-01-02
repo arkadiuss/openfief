@@ -1539,20 +1539,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a30e71d291b9
-  - type: covered_by
-    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closeat
-    to: TEST-core-fief-value
-    created_at: 2026-12-25T02:01:41.791Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f2a421730935
-  - type: implements
-    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closeat
-    to: REQ-execution-stored-closes
-    created_at: 2026-12-25T02:01:41.858Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-09fe4f2dfc5c
   - type: executable_for
     from: SYM-mp-test-ingest-rpc-notokens
     to: TEST-ingest-connectrpc-missing-prices
@@ -1889,3 +1875,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0af10cb5e1ec
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-accountfigures-posted
+    to: REQ-core-imported-fill-counts-once
+    created_at: 2027-01-02T04:03:19.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-900446b0c2fd
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-posted
+    to: TEST-core-simulated-import
+    created_at: 2027-01-02T04:03:19.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cefa438b0a0
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-posted
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:03:19.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dea8954f7eba

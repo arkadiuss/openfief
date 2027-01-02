@@ -1819,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4d107b980e1
+  - type: executable_for
+    from: SYM-m1-execution-app-accountfigures-test-oneaccount-bookedfills
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:07:37.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b15db01dcf82

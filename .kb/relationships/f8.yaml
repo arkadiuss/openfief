@@ -2085,3 +2085,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb9c4c33fb9b
+  - type: implements
+    from: SYM-m1-fiefs-app-closes-readfor
+    to: REQ-core-fief-closes-read-once
+    created_at: 2027-01-02T06:21:45.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-129267cf1d60
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-readfor
+    to: TEST-core-fief-closes-read
+    created_at: 2027-01-02T06:21:45.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69ee5b4edc24
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-readfor
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:21:45.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ae9b902425
+  - type: executable_for
+    from: SYM-m1-cmd-core-viewplugingate-test-newgrantedplugin
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:54:08.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9e6ac0b0aef

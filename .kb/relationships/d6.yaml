@@ -2421,3 +2421,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d0a04ab067
+  - type: implements
+    from: SYM-m1-fiefs-app-closes-storedcloses-history
+    to: REQ-execution-stored-closes
+    created_at: 2027-01-02T06:20:19.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b3e2f6f104c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-storedcloses-history
+    to: TEST-core-fief-value
+    created_at: 2027-01-02T06:20:19.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bd2b40e6d7a
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-storedcloses-history
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:20:19.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cd7546f5990
+  - type: implements
+    from: SYM-m1-fiefs-app-closes-pricesread
+    to: REQ-core-fief-closes-read-once
+    created_at: 2027-01-02T06:21:18.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cbdfd94ffc3
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-pricesread
+    to: TEST-core-fief-closes-read
+    created_at: 2027-01-02T06:21:18.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c317c81af419
+  - type: covered_by
+    from: SYM-m1-fiefs-app-closes-pricesread
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:21:18.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69f79cdb236f

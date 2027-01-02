@@ -191,7 +191,7 @@ type trading struct {
 	// asking puts what gives an agent more before the owner, nil while the core serves no
 	// approval of it. cash is what the accounts have for the leases.
 	asking *fiefsapp.Asking
-	cash   *fiefCash
+	cash   *accountsCash
 	// intents is where an agent's intent goes in.
 	intents intentTaker
 	router  *executionapp.Router
@@ -281,9 +281,7 @@ func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
 	if err != nil {
 		return nil, fmt.Errorf("the agents' trading: %w", err)
 	}
-	cash := &fiefCash{
-		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
-	}
+	cash := newAccountsCash(d.books, intents, store, portfoliopg.New(db), connections, valuationpg.TodayIn(d.loc, d.now))
 	theses := thesispg.New(db)
 	told := &orchestrationapp.Telling{Fiefs: store, Log: d.log}
 	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: theses, next: told}, d.changes.insert)
@@ -291,7 +289,7 @@ func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
 	signed := d.approvals.fiefs
 	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
 	rules := &ownersRules{store: prices, home: jurisdictionPack().ReportingCurrency()}
-	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithFeeRules(rules).
+	f := fiefsapp.New(store, cash.sleeve, cash.accounts, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithFeeRules(rules).
 		WithAgentEvals(agentEvals{scripted: d.scripted, connections: connections}).WithAgentSwitch(gate)
 	wakes, err := newAgentWakes(d, f, worth, over.calendar, prices, gate)
 	if err != nil {
@@ -305,7 +303,7 @@ func newTrading(d *tradingDeps, over *tradingOver) (*trading, error) {
 	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	gateway := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
+		Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash.figures, Signers: signed, Outbox: outbox, Now: d.now,
 		Broker: over.broker,
 	}, d.params)
 	d.approvals.acts(f, theses, l, over.calendar, gateway)

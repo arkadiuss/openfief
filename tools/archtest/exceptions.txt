@@ -37,6 +37,8 @@ stable-tests | test/e2e/ui_test.go skipUnlessK3s Skip | needs k3s's bundled Trae
 root-ports | cmd/core accountTerms: attention/app.BondTerms attention/app.Holdings attention/app.Values ingest/app.AccountTerms ingest/app.BondSeries ingest/app.InstrumentRekeyer ingest/app.StoredTerms ingest/app.TaxWrappers ingest/app.TermsForgetter portfolio/app.MarketData valuation/app.AccountTermsReader valuation/app.BondFees valuation/app.ChartStartStore valuation/app.ClientEventsStore valuation/app.CrossCheckStore valuation/app.Inputs valuation/app.LoadingStore valuation/app.RankingStore valuation/app.Recorder valuation/app.SettingsReader valuation/app.Store valuation/app.TermsRecorder valuation/app.ValuationStore views/app.BondTerms views/app.ChartStarts views/app.FXRates views/app.InstrumentPrices views/app.Terms views/app.ValuationStatuses views/app.Valuations | wiring: embeds valuation's own recorder and store as one value; reads valuation alone, no code of its own
 root-ports | cmd/core agentWakes: orchestration/app.EventTaker orchestration/app/agenttools.Wakes | wiring: embeds orchestration's own wakes, which take in events too, and ends one when the core stops; reads nothing of another context
 root-ports | cmd/core catchUps: valuation/app.CatchUps views/app.CatchUps | translator: valuation's CatchUps from ingest's sync state
+root-ports | cmd/core closeDays: fiefs/app.MarketDays | translator: fiefs' MarketDays from execution's venue calendar, trading days and age of a quote
+root-ports | cmd/core closePrices: fiefs/app.ClosePrices | translator: fiefs' ClosePrices from valuation's stored prices and price checks
 root-ports | cmd/core crossCheckInputs: ingest/app.CrossCheckPriceStore | translator: ingest's cross-check store onto valuation's cross-check use cases
 root-ports | cmd/core demoCloses: execution/app/simbroker.Closes | translator: the simulated broker's closes (execution) from the demo dataset, which is no context
 root-ports | cmd/core entryCaller: ingest/app.ConnectorCaller ingest/app.ConnectorDeclarations ingest/app.InstanceLister ingest/app.InstrumentLookup ingest/app.QuoteLookup | wiring: ingest's connector ports answered by the connector client once the core has found the instances; reads no context
@@ -47,7 +49,7 @@ root-ports | cmd/core gatedSyncer: identity/app.FiefProjector identity/app.Grant
 root-ports | cmd/core heldSources: ingest/app.HeldSources | translator: ingest's HeldSources from valuation's price series
 root-ports | cmd/core heldTheses: identity/app.GrantReader | translator: identity's GrantReader from identity's own store, its thesis grants
 root-ports | cmd/core ledgerAttention: ingest/app.AttentionRaiser ledger/app.AttentionRaiser modelrouter/app.AttentionRaiser portfolio/app.Decisions | translator: ledger's and other contexts' AttentionRaiser onto attention's items
-root-ports | cmd/core ledgerImporter: ingest/app.AccountTransactions ingest/app.AssertionWithdrawer ingest/app.LedgerImporter ingest/app.PayoutLedger | translator: ingest's ledger ports onto the ledger's use cases
+root-ports | cmd/core ledgerImporter: execution/app.AccountTransactions ingest/app.AccountTransactions ingest/app.AssertionWithdrawer ingest/app.LedgerImporter ingest/app.PayoutLedger | translator: ingest's ledger ports onto the ledger's use cases
 root-ports | cmd/core maintainerAudit: portfolio/app.Auditor | translator: portfolio's Auditor onto identity's audit log
 root-ports | cmd/core maintainerGate: portfolio/app.Gate | translator: portfolio's Gate from modelrouter's switch
 root-ports | cmd/core modelAudit: modelrouter/app.Auditor | translator: modelrouter's Auditor onto identity's audit log
@@ -63,7 +65,9 @@ root-ports | cmd/core settingsAudit: modelrouter/app.SettingsAuditor | translato
 root-ports | cmd/core simulatedConnection: execution/app.Broker | wiring: opens execution's own simulated broker at the first call and passes every call on
 root-ports | cmd/core simulatedStatement: ingest/app.StatementFetcher | translator: ingest's StatementFetcher from the simulated broker's events (execution)
 root-ports | cmd/core sourceInputs: ingest/app.SourceStore | translator: ingest's SourceStore onto valuation's rankings
+root-ports | cmd/core sleeveFacts: fiefs/app.Sleeves | translator: fiefs' Sleeves from the portfolio's sleeves and account placements, with the core's trading connections
 root-ports | cmd/core startsNobody: orchestration/app.Runner | wiring: the runner of a core that has none; reads no context
+root-ports | cmd/core storedCloses: fiefs/app.ClosePrices fiefs/app.Closes fiefs/app.MarketDays | wiring: fiefs' own use case over the two translators, which it embeds
 root-ports | cmd/core storedLatest: execution/app.LatestPrices | translator: execution's LatestPrices from valuation's stored prices
 root-ports | cmd/core storedTurnovers: execution/app.Turnovers | translator: execution's Turnovers from valuation's stored prices
 root-ports | cmd/core syncTrigger: ingest/app.SyncTrigger | wiring: ingest's SyncTrigger answered by the scheduler once it runs

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d253-2-agent-sees-its-own-fief-alone",
+  "sourceFile": "cmd/core/agenttools.go",
+  "symbol": "agentPrices.Closes",
+  "verdict": "keeps",
+  "note": "Read in full. It still reads the stored closes of the one instrument asked about and leaves out the disputed days: public prices, nothing of the portfolio, the accounts or any fief. Only the name of the call that tells the disputed days changed (closes.DisputedDays), and its rule moved unchanged to valuation.DisputedDays.",
+  "statementHash": "sha256:3daa4486e513ae565c07462819b502c306cdcff4d1d296b4f34b8b6e31d01bcb",
+  "codeHash": "sha256:30f94ac95a8fe3cebcbf4495d884b700d555fbb6972b3151eaa5548c25185dd2",
+  "startLine": 133,
+  "endLine": 150,
+  "recordedAt": "2027-01-02T07:11:57.381Z"
+}

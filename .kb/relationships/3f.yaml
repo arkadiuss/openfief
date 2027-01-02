@@ -2092,3 +2092,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-671f500d8a89
+  - type: executable_for
+    from: SYM-m1-fiefs-app-closes-test-storedmarch-ask
+    to: TEST-fiefs-app-stored-closes
+    created_at: 2027-01-02T06:26:41.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c05ea3ccc889

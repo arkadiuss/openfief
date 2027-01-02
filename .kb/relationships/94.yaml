@@ -2120,3 +2120,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd0ddeb4fae3
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-accountfigures-besidesfills
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:02:44.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25cd9e2d3883
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-besidesfills
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:02:44.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe02e5e5f69
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accountfigures-besidesfills
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:02:44.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95288dc7fe30

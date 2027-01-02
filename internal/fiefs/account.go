@@ -26,6 +26,27 @@ var (
 	ErrAccountCash = errors.New("the account's fiefs would have more left to spend than its cash")
 )
 
+// SleeveRole is what a sleeve is for, as the portfolio names it.
+type SleeveRole string
+
+// SleeveOffensive is the role of the sleeve that fiefs are leased from.
+const SleeveOffensive SleeveRole = "offensive"
+
+// BacksLeases says whether fiefs are leased from a sleeve of the role: from an offensive one
+// alone (GR-6).
+func (r SleeveRole) BacksLeases() bool { return r == SleeveOffensive }
+
+// SleeveCash returns what the leases of a sleeve may add up to in c (D-238): the cash of its
+// accounts, with spent, what their fiefs spent on the holdings they have, since a lease stays
+// whole while it is spent. What they lost is in neither. All are in c.
+func SleeveCash(c kernel.Currency, accounts []kernel.Money, spent kernel.Money) kernel.Money {
+	total := kernel.Decimal{}
+	for _, cash := range accounts {
+		total = total.Add(cash.Amount())
+	}
+	return kernel.NewMoney(total.Add(spent.Amount()), c)
+}
+
 // SleeveAccount is an account of an offensive sleeve, with whether it has a trading
 // connection now.
 type SleeveAccount struct {

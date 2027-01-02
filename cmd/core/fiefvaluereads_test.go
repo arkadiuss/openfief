@@ -126,7 +126,7 @@ func TestPricesWhoseChecksFailAreReadAgain(t *testing.T) {
 	noErr(t, "the closes", err)
 	down := &countedReads{priceChecks: closes.checks, err: errChecksUnread}
 	closes.checks = down
-	ctx, ins, now := readingClosesOnce(t.Context()), []ledger.Instrument{f.in}, []time.Time{f.at}
+	ctx, ins, now := fiefsapp.ReadingClosesOnce(t.Context()), []ledger.Instrument{f.in}, []time.Time{f.at}
 	if _, err = closes.ClosesAt(ctx, ins, now); !errors.Is(err, errChecksUnread) {
 		t.Errorf("with the checks unread: %v, want their error", err)
 	}
@@ -166,10 +166,10 @@ func TestTheLatestCloseIsReadAtAnyAge(t *testing.T) {
 		}
 	}
 	want(t.Context(), fiefs.UnknownPriceDisputed)
-	want(readingClosesOnce(t.Context()), fiefs.UnknownPriceDisputed)
+	want(fiefsapp.ReadingClosesOnce(t.Context()), fiefs.UnknownPriceDisputed)
 	f.acknowledge(t)
 	want(t.Context(), "")
-	want(readingClosesOnce(t.Context()), "")
+	want(fiefsapp.ReadingClosesOnce(t.Context()), "")
 }
 
 // TestACloseOfNoSessionHidesNoOlderOne stores a price of a Saturday after the Friday's close: weeks
@@ -181,7 +181,7 @@ func TestACloseOfNoSessionHidesNoOlderOne(t *testing.T) {
 	f.closeOf(t, "2026-03-07", "90")
 	closes, err := newStoredCloses(f.pool, f.venue)
 	noErr(t, "the closes", err)
-	once := readingClosesOnce(t.Context())
+	once := fiefsapp.ReadingClosesOnce(t.Context())
 	for _, day := range []string{"2026-04-20", "2026-05-01", "2026-04-20"} {
 		f.on(t, day)
 		got, err := closes.ClosesAt(once, []ledger.Instrument{f.in}, []time.Time{f.at})

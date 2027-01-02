@@ -2071,3 +2071,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbc948f06dee
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:05:27.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ed5bb61a480
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2027-01-02T04:05:27.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6d80f3172cf
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:05:27.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b568fe94cb1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:05:27.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a1123322a9d
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash-sleevecash
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:05:51.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75de1c2ea92d
+  - type: implements
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash-sleevecash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2027-01-02T04:05:51.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f43bd8bcac3c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash-sleevecash
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:05:51.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-295d084ab57f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-sleevecash-sleevecash-sleevecash
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:05:51.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2e5e53d1892

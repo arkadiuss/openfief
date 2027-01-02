@@ -1539,20 +1539,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d70ceebb331
-  - type: covered_by
-    from: SYM-honest-cmd-core-fiefvalue-readfor
-    to: TEST-core-fief-closes-read
-    created_at: 2026-12-26T06:42:18.806Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-31082c6e9c2d
-  - type: implements
-    from: SYM-honest-cmd-core-fiefvalue-readfor
-    to: REQ-core-fief-closes-read-once
-    created_at: 2026-12-26T06:42:18.937Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-afce42bf19ed
   - type: specified_by
     from: REQ-orchestration-wake-name
     to: SCEN-orchestration-wake-name
@@ -1840,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0b175b0fe38
+  - type: executable_for
+    from: SYM-m1-ingest-xtb-xlsx-fuzz-test-fuzzlimits
+    to: TEST-ingest-xtb-xlsx
+    created_at: 2027-01-02T06:38:59.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42e38bf61d28

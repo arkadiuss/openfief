@@ -2162,3 +2162,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47adedfefd85
+  - type: implements
+    from: SYM-m1-fiefs-account-sleeverole
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:03:42.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d77ae5a5b3cc
+  - type: covered_by
+    from: SYM-m1-fiefs-account-sleeverole
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:03:42.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd99eb0af30a
+  - type: covered_by
+    from: SYM-m1-fiefs-account-sleeverole
+    to: TEST-fiefs-sleeve-sum
+    created_at: 2027-01-02T04:03:43.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01325422a47d
+  - type: executable_for
+    from: SYM-m1-orchestration-connectapi-convert-fuzz-internal-test-fuzznewintentof
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2027-01-02T06:40:12.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb130d4e61c1

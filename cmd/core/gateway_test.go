@@ -278,7 +278,7 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	if f.ruled {
 		sources = &reconciledRules{reconciledSources: reconciled, rules: executionapp.NewFiefRules(fiefStore)}
 	}
-	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
+	changes := fiefsapp.New(fiefStore, fixtureSleeveCash(f.sources), f.sources, f.sources, store.Store, f.sources, f.outbox).
 		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources).WithAgentEvals(f.sources).WithFeeRules(f.sources).WithManualOrders()
 	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
 	var broker executionapp.Broker = f.brokers

@@ -1763,3 +1763,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7aeca9be7687
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-accountmoney
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:04:29.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b742574297a1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-accountmoney
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:04:29.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6cf74adfbe3
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-accountmoney
+    to: TEST-fiefs-app-sleeve-cash
+    created_at: 2027-01-02T04:04:29.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2571f978d925

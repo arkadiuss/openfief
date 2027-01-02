@@ -45,7 +45,6 @@ plugins | plugins/xtb -> internal/ingest/xtb | built on internal/ before the rul
 
 # Privacy (GR-12): errors logged as they are, whose text may quote a value.
 privacy | cmd/core clusterOrNil logs an error | logs an error raw: pass it through kernel.LogSafe
-privacy | cmd/core main logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core runConnectors logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core startCluster logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/demo-seed fxRates logs an error | logs an error raw: pass it through kernel.LogSafe
@@ -81,7 +80,6 @@ root-ports | cmd/core demoMarker: identity/app.DemoMarker | reads the demo marke
 root-ports | cmd/core fiefAccess: fiefs/app.AgentInstalls identity/app.FiefReader | derives whose each fief is and repairs SpiceDB: fiefs and identity
 root-ports | cmd/core fiefApprovals: execution/app.Requests fiefs/app.Requests fiefs/app.Signers | the kinds of approval of a fief and their rules: fiefs/app
 root-ports | cmd/core fiefAttention: attention/app.Trading attention/app.TradingAgents attention/app.TradingGaps attention/app.TradingReports | derives the attention items of trading: attention or the contexts it reads
-root-ports | cmd/core fiefCash: execution/app.AccountLedger fiefs/app.Accounts fiefs/app.SleeveCash | derives the cash that may back a lease: fiefs
 root-ports | cmd/core fiefChanges: views/app/fiefchange.Changing views/app/fiefchange.Core views/app/fiefchange.Ending views/app/fiefchange.Proposing | what the owner's pages change: views/app/fiefchange
 root-ports | cmd/core fiefLedger: fiefs/app.KillClearer fiefs/app.Ledger fiefs/app.ModeChanger fiefs/app.Reactivator fiefs/app.SettingsChanger | joins execution's ledger with fiefs' use cases: fiefs
 root-ports | cmd/core fiefMarkets: orchestration/app.Prices orchestration/app.TradingCalendar | says when a fief's market closed and its prices arrived: orchestration
@@ -110,7 +108,6 @@ root-ports | cmd/core pricedForFiefs: ingest/app.FiefInstruments | joins pending
 root-ports | cmd/core readTokens: views/app.TokenVerifier | decides which kind of token reads: views or identity
 root-ports | cmd/core saleDesk: views/app/selling.Core | composes the sale page and its outcome: views/app/selling
 root-ports | cmd/core simulatedVenue: execution/app.Calendars | the simulated venue's calendar: execution
-root-ports | cmd/core storedCloses: fiefs/app.Closes | decides which stored close values a fief: valuation or fiefs
 root-ports | cmd/core targetCover: identity/app.TargetCover | joins ledger and portfolio into a grant's accounts: identity's port for facts
 root-ports | cmd/core thesisPlacing: thesis/app.Auditor | chooses which thesis changes place a fief in SpiceDB: fiefs
 root-ports | cmd/core tradingAudit: fiefs/app.Outbox orchestration/app.Auditor | joins fiefs' names and the thesis's version into audit entries: fiefs
@@ -125,7 +122,6 @@ root-amounts | cmd/core costOf Decimal.Add | sums a fief's lots' cost for its pa
 root-amounts | cmd/core decisionView Money.IsZero | tests a fee for zero in a view: views/app/fiefview
 root-amounts | cmd/core exitLacks Decimal.Add | sums what an exit lacks: views/app/fiefview
 root-amounts | cmd/core exitLacks Decimal.IsZero | sums what an exit lacks: views/app/fiefview
-root-amounts | cmd/core fiefCash.SleeveCash Decimal.Add | sums the cash that may back a lease: fiefs
 root-amounts | cmd/core fiefChanges.AskReapproval Money.Sign | tests a shortfall: fiefs
 root-amounts | cmd/core fiefChoices.free Decimal.Cmp | works out what is free to lease: fiefs
 root-amounts | cmd/core fiefChoices.free Decimal.Sign | works out what is free to lease: fiefs

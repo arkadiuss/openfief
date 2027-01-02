@@ -1721,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b88f55fde2d0
+  - type: implements
+    from: SYM-m1-execution-app-accountfigures-accounttransactions
+    to: REQ-core-fief-account-money
+    created_at: 2027-01-02T04:01:46.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a30c6bb63690
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accounttransactions
+    to: TEST-core-fief-cash
+    created_at: 2027-01-02T04:01:47.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-755bee9c89b4
+  - type: covered_by
+    from: SYM-m1-execution-app-accountfigures-accounttransactions
+    to: TEST-execution-account-figures
+    created_at: 2027-01-02T04:01:47.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7acfd5d149f0
+  - type: executable_for
+    from: SYM-m1-ingest-ibkrflex-decode-fuzz-test-checkbooked
+    to: TEST-ibkrflex-hostile
+    created_at: 2027-01-02T06:46:17.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c68160190b
