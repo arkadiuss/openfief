@@ -7,6 +7,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/orchestration"
+	"github.com/arkadiuss/openfief/internal/orchestration/app"
 	"github.com/arkadiuss/openfief/internal/thesis"
 )
 
@@ -26,6 +27,9 @@ type Wake struct {
 	Ends time.Time
 	// Events are what happened since the agent was last told, oldest first.
 	Events []Event
+	// LastReview is the latest review this install wrote of the fief, nil before its first
+	// (D-298).
+	LastReview *app.WrittenReview
 }
 
 // Event is something that happened to the fief, and the agent's own ID of the intent it was

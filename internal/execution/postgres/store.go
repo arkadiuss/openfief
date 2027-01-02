@@ -152,10 +152,10 @@ func (s *Store) Insert(ctx context.Context, added *app.NewIntent, at time.Time) 
 	b.Queue(`
 		INSERT INTO execution.intent (
 			intent_id, fief_id, origin, side, isin, symbol, units, limit_price, currency, thesis_version, state, route, submitted_at, changed_at,
-			expires_at, max_fee, install_uid)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13, $14, $15, NULLIF($16, ''))`,
+			expires_at, max_fee, install_uid, wake_id)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13, $14, $15, NULLIF($16, ''), NULLIF($17::bigint, 0))`,
 		string(i.ID), string(i.Fief), string(i.Origin), string(i.Side), i.Instrument.ISIN.String(), i.Instrument.Symbol, n[0], n[1],
-		i.Limit.Currency().String(), i.ThesisVersion, string(i.State), string(i.Route), at, nullTime(added.ExpiresAt), fee, added.Install)
+		i.Limit.Currency().String(), i.ThesisVersion, string(i.State), string(i.Route), at, nullTime(added.ExpiresAt), fee, added.Install, added.Wake)
 	b.Queue(`
 		INSERT INTO execution.policy_decision (
 			intent_id, outcome, rules, policy_version, reservation_id, decided_at, band_price, band_currency, band_basis, band_age_days, band_tick)
@@ -295,7 +295,7 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 			units, price, fee, order_units, order_limit, currency, filled_at, kept_at, fee_currency, said_side, said_isin, said_symbol, total)
 		SELECT $1, $2, $3, $4, NULLIF($5, ''), $6, NULLIF($7, ''), $8, $9,
 			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, ''), $19, $20, $21, $22::numeric
-		WHERE $4 IN ('outside_fief', 'unexplained') OR NOT EXISTS (
+		WHERE $4 IN ('outside_fief', 'unexplained', 'other_figures') OR NOT EXISTS (
 			SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.account_id = $1 AND f.execution_id = $2
 				AND ($4 NOT IN ('execution_id_taken', 'unknown_intent') OR f.intent_id = $3 OR o.broker_order_id = $6)
 			UNION ALL SELECT FROM execution.unbooked_fill
@@ -416,8 +416,9 @@ func (s *Store) Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, err
 // expression: those kept under it, and those kept elsewhere whose report named an order
 // of its, on its account or on none, but for those of which the owner said that they aren't
 // the fief's. A report is done once its execution ID is booked
-// for its intent or to the broker's order it named, whatever else of it was wrong; one
-// booked to any other order may be another fill. So may one booked to an order of the ID
+// for its intent or to the broker's order it named, whatever else of it was wrong, but
+// for one kept for other figures than the booked fill's, which only the owner's answer
+// ends; one booked to any other order may be another fill. So may one booked to an order of the ID
 // it named when it named no account and several have one: only its intent tells then.
 func unresolvedOf(fief string) string {
 	return `
@@ -430,10 +431,10 @@ func unresolvedOf(fief string) string {
 			WHERE i.fief_id = ` + fief + ` AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM ` + fief + `) u
 		WHERE NOT EXISTS (SELECT FROM execution.kept_fill_answer a WHERE a.account_id = u.account_id AND a.execution_id = u.execution_id
 				AND a.intent_id = u.intent_id AND a.why = u.why AND a.fief_id = ` + fief + `)
-			AND NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
-			AND (f.intent_id = u.intent_id
-				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
-					OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id))))))`
+			AND (u.why = 'other_figures' OR NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id)
+				WHERE f.execution_id = u.execution_id AND (f.intent_id = u.intent_id
+					OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
+						OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id)))))))`
 }
 
 // Unresolved reads the names of the kept fills that may be the fief's (unresolvedOf).
@@ -560,7 +561,7 @@ const readIntents = `
 		d.band_price::text, d.band_currency, d.band_basis, d.band_age_days, d.band_tick::text,
 		COALESCE(r.outcome, ''), r.rules, COALESCE(r.policy_version, ''),
 		r.band_price::text, r.band_currency, r.band_basis, r.band_age_days, r.band_tick::text,
-		COALESCE(r.approval_ref, ''), i.expires_at, COALESCE(i.install_uid, ''),
+		COALESCE(r.approval_ref, ''), i.expires_at, COALESCE(i.install_uid, ''), COALESCE(i.wake_id, 0),
 		(SELECT json_build_object('account', o.account_id, 'broker', o.broker_order_id, 'units', o.units::text, 'limit', o.limit_price::text,
 				'state', o.state, 'confirmed', o.confirmed_filled::text, 'settled', o.settled, 'forReconciler', o.for_reconciler)
 			FROM execution.broker_order o WHERE o.intent_id = i.intent_id),
@@ -750,6 +751,7 @@ type intentRow struct {
 	approval                                                     string
 	expires                                                      *time.Time
 	install                                                      string
+	wake                                                         int64
 	order                                                        *orderRow
 	fills                                                        []fillRow
 	confirmations                                                []confirmationRow
@@ -797,7 +799,7 @@ func scanIntent(row pgx.CollectableRow) (intentRow, error) {
 		&r.band.price, &r.band.currency, &r.band.basis, &r.band.age, &r.band.tick,
 		&r.routing.outcome, &r.routing.rules, &r.routing.policyVersion,
 		&r.routing.band.price, &r.routing.band.currency, &r.routing.band.basis, &r.routing.band.age, &r.routing.band.tick,
-		&r.approval, &r.expires, &r.install,
+		&r.approval, &r.expires, &r.install, &r.wake,
 		&r.order, &r.fills, &r.confirmations)
 	if err != nil {
 		return intentRow{}, fmt.Errorf("scanning an intent: %w", err)
@@ -823,7 +825,7 @@ func (r *intentRow) placed() (app.Placed, error) {
 		RoutingDecision: execution.PolicyDecision{
 			Outcome: execution.Outcome(r.routing.outcome), Rules: r.routing.rules, PolicyVersion: r.routing.policyVersion, BandQuote: r.routing.band.quote(d),
 		},
-	}, ExpiresAt: timeOf(r.expires), Approval: fiefs.Approval(r.approval), Install: r.install}
+	}, ExpiresAt: timeOf(r.expires), Approval: fiefs.Approval(r.approval), Install: r.install, Wake: r.wake}
 	if o := r.order; o != nil {
 		p.Order = &execution.Order{
 			Intent: p.Intent.ID, Side: p.Intent.Side, BrokerID: execution.BrokerOrderID(o.Broker), Account: ledger.AccountID(o.Account),

@@ -382,7 +382,7 @@ Each close comes with EODHD's `volume` when the two fit. EODHD's [documentation]
 
 The adapter keeps EODHD's JSON inside the package, parses every close from its text into a `kernel.Decimal`, and rejects, as `ErrMalformedResponse`, a body that isn't the documented array, a bad date or a close that isn't a number. The API key travels as the `api_token` query parameter, so the client strips the request URL from transport errors: no error it returns contains the key. It sends `User-Agent: openfief` and reads at most 16 MiB. The caller supplies the `http.Client`, including its proxy.
 
-`Usage` ([usage.go](../../internal/valuation/eodhd/usage.go)) reads how many of the day's requests the API key has used, and the plan's daily limit, which the plugin needs to [put holdings first](plugins.md#first-party-plugins). The answer also names the account's owner, so only those numbers and their day are parsed, an answer that can't be used is `ErrNoUsage` without a word of it, and a redirect isn't followed.
+`Usage` ([usage.go](../../internal/valuation/eodhd/usage.go)) reads how many of the day's requests the API key has used, and the plan's daily limit, which the plugin needs to [put holdings first](plugins.md#first-party-plugins). The answer also names the account's owner, so only those numbers and their day are parsed, a day that is null (before the key's first request) or earlier than today (before the day's first) means nothing is used today, an answer that can't be used, such as one about a later day or without the field, is `ErrNoUsage` without a word of it, and a redirect isn't followed.
 
 ### Looking an EODHD instrument up
 

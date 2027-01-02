@@ -1658,6 +1658,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0031cf865d7c
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-lastreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:30:56.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-addf9da559b0
+  - type: implements
+    from: SYM-m1-orchestration-postgres-listed-store-reviewwrittenbefore
+    to: REQ-orchestration-wakes-listed
+    created_at: 2027-01-01T21:43:44.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b67f510f4a0c
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-listed-store-reviewwrittenbefore
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T21:43:44.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db1956b9cfd0
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:09:27.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-670d43598c07
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:09:27.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acc4caa0d4c0
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspanfill-getorder
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:35:34.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f390f0fb3fb6
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspanfill-getorder
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:35:34.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74fd2323b8e0
   - type: implements
     from: SYM-m1-cmd-core-trading-newdemomarket
     to: REQ-core-trading-handed
@@ -1707,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-009ea53b01df
+  - type: executable_for
+    from: SYM-m1-ingest-ibkrflex-decode-fuzz-test-checkbooked
+    to: TEST-ibkrflex-hostile
+    created_at: 2027-01-02T06:46:17.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c68160190b

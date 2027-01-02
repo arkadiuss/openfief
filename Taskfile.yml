@@ -88,6 +88,12 @@ vars:
   UPGRADE_FROM_REPO: arkadiuss/openfief
   UPGRADE_FROM_CNPG_VERSION: 1.30.1
   UPGRADE_FROM_CNPG_SHA256: 37237f145d8138256ea25ae830f87759255665ff08f8d552fdd8224a5ec032fb
+  # The newest release, which the bundle shard also upgrades from, as its owners would: move it, with its
+  # CloudNativePG manifest's version and sha256, to each release once it is published (docs/dev/sdlc.md). A migration
+  # after it that moves or derives stored data again is named in test/e2e/snapshot_test.go.
+  UPGRADE_LATEST: 2026.11.0-alpha.4
+  UPGRADE_LATEST_CNPG_VERSION: 1.30.2
+  UPGRADE_LATEST_CNPG_SHA256: ea4cc355b394e10661d30c6b409cefb19029dd973bccb76b1ed8c789985bc68c
   E2E_PUBLISHED_DIR: '{{.ROOT_DIR}}/.bin/e2e/published'
   # The Gateway API implementations the end-to-end suite's exposure test reaches the core through (task e2e:gateway):
   # Envoy Gateway on kind, from its release manifest (which brings the Gateway API CRDs), and on k3d, should k3s's
@@ -519,6 +525,13 @@ tasks:
     cmds:
       - '{{.GO_GUARD}} cd {{.MODULE}} && KUBEBUILDER_ASSETS="{{.BIN}}/envtest/{{.ENVTEST_K8S_VERSION}}" go test {{.PKGS | default "./..."}}'
 
+  fuzz:
+    desc: 'One Go fuzz target for a while (plain `go test` runs its seeds only), e.g. task fuzz PKG=./internal/ingest FUZZ=FuzzReadBondLotLines TIME=60s'
+    requires:
+      vars: [PKG, FUZZ]
+    cmds:
+      - "{{.GO_GUARD}} go test -run '^$' -fuzz '^{{.FUZZ}}$' -fuzztime {{.TIME | default \"60s\"}} -fuzzminimizetime 20x {{.PKG}}"
+
   test:race:
     desc: 'The Go tests of the packages that run goroutines under the race detector (the egress proxy, the operator, ingest/app, identity, modelrouter, ask, fiefs, execution, orchestration, the Go SDK, and with a disposable PostgreSQL valuation/postgres and cmd/core), which CI runs as its own job; any other package that fails under -race is a bug to fix, not to leave out'
     deps: [tool:envtest]
@@ -547,29 +560,108 @@ tasks:
       - '{{.GO_GUARD}} SPICEDB="{{.BIN}}/spicedb" bash scripts/test-authz.sh {{.CLI_ARGS}}'
 
   e2e:
-    desc: 'End-to-end tests (test/e2e) on a local kind or k3d cluster, after task e2e:images: first an install from the release bundle of this checkout''s images, then an upgrade in place from the published 2026.11.0-alpha.1 (needs gh with GH_TOKEN, cosign and kubectl), then the demo''s stack; refuses non-local clusters'
+    desc: 'The end-to-end suite (test/e2e) on a local kind or k3d cluster, after task e2e:images: its three shards one after another, e2e:bundle, e2e:upgrade and e2e:demo, which CI runs as jobs of their own; TestGhostfolio has a fourth (task e2e:ghostfolio)'
+    cmds:
+      # A failed shard still lets the others report; the task fails if any failed.
+      - |
+        failed=0
+        for shard in bundle upgrade demo; do
+          '{{.TASK_EXE}}' "e2e:$shard" || { echo "e2e: the $shard shard failed (see its output above)" >&2; failed=1; }
+        done
+        exit "$failed"
+
+  # Each shard is go test runs of one suite, each with its own TestMain install, chosen by -run and -skip. A test
+  # no run selects fails test/e2e/shardcheck, which reads the patterns from these tasks. -v streams each step and
+  # wait as it happens, so a CI log shows where a run stopped.
+  e2e:demo:
+    desc: 'The end-to-end demo shard (test/e2e: every test but TestBundle*, TestUpgrade* and TestGhostfolio) on a local kind or k3d cluster, after task e2e:images: the demo''s stack; refuses non-local clusters'
     # kibi:install brings playwright-core, with which the passkey test drives Chromium (test/e2e/passkey.mjs).
     deps: [tool:kustomize, tool:gojq, kibi:install]
     cmds:
-      - bash scripts/assert-local-cluster.sh
-      - task: cnpg:manifest
-      # -v streams each step and wait as it happens, so a CI log shows where a run stopped.
-      # The suite runs kustomize by name, so the pinned one goes first on PATH.
+      - task: e2e:require
       # The registry addresses and images task e2e:images wrote (OPENFIEF_E2E_REGISTRY, OPENFIEF_E2E_CLUSTER_REGISTRY,
-      # OPENFIEF_E2E_BUNDLE_IMAGES).
-      # Two runs of one suite, each with its own TestMain install: the bundle run (OPENFIEF_E2E_BUNDLE, the TestBundle
-      # tests) installs the release bundle task release:bundle renders from the images in the suite's registry, pinned
-      # by digest, with the CloudNativePG manifest and the openfief-db cluster it ships, runs the owner's first run with
-      # the openfief CLI it builds from this checkout (test/e2e/firstrun_test.go), and removes it again; the upgrade
-      # run (OPENFIEF_E2E_UPGRADE, the TestUpgrade tests) installs the published release UPGRADE_FROM, which
-      # scripts/release-fetch.sh downloaded and verified into E2E_PUBLISHED_DIR, seeds it and upgrades it in place to
-      # that same bundle (test/e2e/upgrade_test.go); the demo run installs the demo's stack.
+      # OPENFIEF_E2E_BUNDLE_IMAGES). The suite runs kustomize by name, so the pinned one goes first on PATH.
+      # The install has 16 minutes of these (installTimeout in test/e2e/main_test.go).
       - |
         set -e
+        . '{{.E2E_REGISTRY_ENV}}'
+        export PATH='{{.BIN}}':"$PATH" OPENFIEF_E2E_CNPG_MANIFEST='{{.CNPG_MANIFEST}}'
+        go test -tags e2e -count=1 -v -timeout 26m -skip '^(TestBundle|TestUpgrade|TestGhostfolio)' ./test/e2e/...
+
+  e2e:bundle:
+    desc: 'The end-to-end bundle shard (test/e2e, TestBundle*, then TestUpgrade* from the newest release) on a local kind or k3d cluster, after task e2e:images: an install from the release bundle of this checkout''s images and the owner''s first run, then an upgrade in place from the published 2026.11.0-alpha.4 to that bundle (needs gh with GH_TOKEN, cosign and kubectl); refuses non-local clusters'
+    deps: [tool:kustomize, tool:gojq, kibi:install]
+    cmds:
+      - task: e2e:require
+      - task: e2e:render
+      # The bundle run (OPENFIEF_E2E_BUNDLE) installs the release bundle rendered from the images in the suite's
+      # registry, pinned by digest, with the CloudNativePG manifest and the openfief-db cluster it ships, runs the
+      # owner's first run with the openfief CLI it builds from this checkout (test/e2e/firstrun_test.go), and
+      # removes it again. Then the upgrade run, from the newest release (UPGRADE_LATEST) to the same bundle; a failed
+      # bundle run doesn't stop it.
+      - |
+        set -e
+        . '{{.E2E_REGISTRY_ENV}}'
+        export PATH='{{.BIN}}':"$PATH" OPENFIEF_E2E_CNPG_MANIFEST='{{.CNPG_MANIFEST}}'
+        failed=0
+        OPENFIEF_E2E_BUNDLE='{{.E2E_BUNDLE_DIR}}' \
+          go test -tags e2e -count=1 -v -timeout 20m -run '^TestBundle' ./test/e2e/... || failed=1
+        for tool in gh cosign kubectl; do
+          command -v "$tool" >/dev/null || {
+            echo "e2e: the upgrade run needs $tool on PATH (gh also needs GH_TOKEN) to fetch and verify the published release" >&2
+            exit 1
+          }
+        done
+        rm -rf '{{.E2E_PUBLISHED_DIR}}'
+        CNPG_VERSION='{{.UPGRADE_LATEST_CNPG_VERSION}}' CNPG_SHA256='{{.UPGRADE_LATEST_CNPG_SHA256}}' \
+          bash scripts/release-fetch.sh '{{.UPGRADE_LATEST}}' '{{.UPGRADE_FROM_REPO}}' '{{.E2E_PUBLISHED_DIR}}'
+        OPENFIEF_E2E_UPGRADE='{{.UPGRADE_LATEST}}' OPENFIEF_E2E_BUNDLE='{{.E2E_BUNDLE_DIR}}' \
+          go test -tags e2e -count=1 -v -timeout 30m -run '^TestUpgrade' ./test/e2e/... || failed=1
+        exit "$failed"
+
+  e2e:upgrade:
+    desc: 'The end-to-end upgrade shard (test/e2e, TestUpgrade*) on a local kind or k3d cluster, after task e2e:images: an upgrade in place from the published 2026.11.0-alpha.1 to the release bundle of this checkout (needs gh with GH_TOKEN, cosign and kubectl); refuses non-local clusters'
+    deps: [tool:kustomize, tool:gojq]
+    cmds:
+      - task: e2e:require
+      - task: e2e:render
+      # The upgrade run (OPENFIEF_E2E_UPGRADE) installs the published release UPGRADE_FROM, which
+      # scripts/release-fetch.sh downloaded and verified into E2E_PUBLISHED_DIR as an owner does, seeds it and
+      # upgrades it in place to this checkout's bundle (test/e2e/upgrade_test.go).
+      - |
+        set -e
+        . '{{.E2E_REGISTRY_ENV}}'
+        export PATH='{{.BIN}}':"$PATH" OPENFIEF_E2E_CNPG_MANIFEST='{{.CNPG_MANIFEST}}'
+        for tool in gh cosign kubectl; do
+          command -v "$tool" >/dev/null || {
+            echo "e2e: the upgrade run needs $tool on PATH (gh also needs GH_TOKEN) to fetch and verify the published release" >&2
+            exit 1
+          }
+        done
+        rm -rf '{{.E2E_PUBLISHED_DIR}}'
+        CNPG_VERSION='{{.UPGRADE_FROM_CNPG_VERSION}}' CNPG_SHA256='{{.UPGRADE_FROM_CNPG_SHA256}}' \
+          bash scripts/release-fetch.sh '{{.UPGRADE_FROM}}' '{{.UPGRADE_FROM_REPO}}' '{{.E2E_PUBLISHED_DIR}}'
+        OPENFIEF_E2E_UPGRADE='{{.UPGRADE_FROM}}' OPENFIEF_E2E_BUNDLE='{{.E2E_BUNDLE_DIR}}' \
+          go test -tags e2e -count=1 -v -timeout 40m -run '^TestUpgrade' ./test/e2e/...
+
+  e2e:require:
+    internal: true
+    cmds:
+      - bash scripts/assert-local-cluster.sh
+      - task: cnpg:manifest
+      - |
         if [ ! -f '{{.E2E_REGISTRY_ENV}}' ]; then
           echo 'e2e: {{.E2E_REGISTRY_ENV}} is missing; run task e2e:images CLUSTER=<k3d|kind> first' >&2
           exit 1
         fi
+
+  # The release bundle the bundle run installs and the upgrade run upgrades to, rendered from the images task
+  # e2e:images pushed to the suite's registry.
+  e2e:render:
+    internal: true
+    cmds:
+      - |
+        set -e
         . '{{.E2E_REGISTRY_ENV}}'
         if [ -z "${OPENFIEF_E2E_BUNDLE_IMAGES:-}" ]; then
           echo 'e2e: {{.E2E_REGISTRY_ENV}} names no bundle images; run task e2e:images CLUSTER=<k3d|kind> again' >&2
@@ -578,46 +670,14 @@ tasks:
         rm -rf '{{.E2E_BUNDLE_DIR}}'
         PATH='{{.BIN}}':"$PATH" CNPG='{{.CNPG_MANIFEST}}' CNPG_SHA256='{{.CNPG_MANIFEST_SHA256}}' \
           bash scripts/release-bundle.sh e2e '{{.E2E_BUNDLE_DIR}}' $OPENFIEF_E2E_BUNDLE_IMAGES
-        export PATH='{{.BIN}}':"$PATH" OPENFIEF_E2E_CNPG_MANIFEST='{{.CNPG_MANIFEST}}'
-        # A failed bundle or upgrade run still lets the demo run report; the task fails if any failed.
-        bundle=0
-        OPENFIEF_E2E_BUNDLE='{{.E2E_BUNDLE_DIR}}' \
-          go test -tags e2e -count=1 -v -timeout 20m -run '^TestBundle' ./test/e2e/... || bundle=$?
-        # The upgrade run: the published release, fetched and verified like an owner does, then upgraded in place.
-        upgrade=0
-        for tool in gh cosign kubectl; do
-          command -v "$tool" >/dev/null || {
-            echo "e2e: the upgrade run needs $tool on PATH (gh also needs GH_TOKEN) to fetch and verify the published release" >&2
-            upgrade=1
-          }
-        done
-        if [ "$upgrade" -eq 0 ]; then
-          rm -rf '{{.E2E_PUBLISHED_DIR}}'
-          CNPG_VERSION='{{.UPGRADE_FROM_CNPG_VERSION}}' CNPG_SHA256='{{.UPGRADE_FROM_CNPG_SHA256}}' \
-            bash scripts/release-fetch.sh '{{.UPGRADE_FROM}}' '{{.UPGRADE_FROM_REPO}}' '{{.E2E_PUBLISHED_DIR}}' || upgrade=$?
-        fi
-        if [ "$upgrade" -eq 0 ]; then
-          OPENFIEF_E2E_UPGRADE=1 OPENFIEF_E2E_BUNDLE='{{.E2E_BUNDLE_DIR}}' \
-            go test -tags e2e -count=1 -v -timeout 40m -run '^TestUpgrade' ./test/e2e/... || upgrade=$?
-        fi
-        # TestGhostfolio runs in its own shard (task e2e:ghostfolio).
-        # Its install has 16 minutes (installTimeout in test/e2e/main_test.go). CI's job has an hour, about half of it gone here.
-        go test -tags e2e -count=1 -v -timeout 26m -skip '^(TestBundle|TestUpgrade|TestGhostfolio)' ./test/e2e/...
-        if [ "$bundle" -ne 0 ]; then
-          echo 'e2e: the bundle run failed (see the TestBundle output above)' >&2
-          exit "$bundle"
-        fi
-        if [ "$upgrade" -ne 0 ]; then
-          echo 'e2e: the upgrade run failed (see the TestUpgrade output above)' >&2
-          exit "$upgrade"
-        fi
 
   e2e:prove:
-    desc: 'Run the end-to-end suite through kibi prove, which runs task e2e and records a receipt on each end-to-end test (what CI''s e2e job runs; docs/dev/kibi.md)'
+    desc: 'Run the end-to-end suite through kibi prove, which runs each shard''s task and records a receipt on each of its end-to-end tests (docs/dev/kibi.md); SHARD=demo, bundle or upgrade runs that one alone, as CI''s e2e jobs do'
     deps: [kibi:install]
     cmds:
       - task: kibi:sync
-      - '{{.KIBI}} prove --integration e2e'
+      # The integrations of .kb/proof/integrations.json: e2e is the demo shard's, e2e-<shard> the others'.
+      - '{{.KIBI}} prove --integration {{if not .SHARD}}e2e,e2e-bundle,e2e-upgrade{{else if eq .SHARD "demo"}}e2e{{else}}e2e-{{.SHARD}}{{end}}'
 
   e2e:prove:ghostfolio:
     desc: 'Run the Ghostfolio shard through kibi prove, which runs task e2e:ghostfolio and records a receipt on its end-to-end test (what CI''s e2e-ghostfolio job runs; docs/dev/kibi.md)'
@@ -942,6 +1002,14 @@ tasks:
       vars: [CHANNEL, VERSION]
     cmds:
       - bash scripts/release-version.sh '{{.CHANNEL}}' '{{.VERSION}}' {{if .COMMIT}}'{{.COMMIT}}'{{end}}
+
+  release:ci:check:
+    desc: 'Stop a release unless CI''s run of the commit on main finished green (release.yml runs it before publishing; needs gh with GH_TOKEN), e.g. task release:ci:check REPO=owner/name COMMIT=<40 hex digits>'
+    deps: [tool:gojq]
+    requires:
+      vars: [REPO, COMMIT]
+    cmds:
+      - PATH='{{.BIN}}':"$PATH" bash scripts/release-ci-gate.sh '{{.REPO}}' '{{.COMMIT}}'
 
   release:notes:
     desc: 'Release notes from Conventional Commits since the previous release, e.g. task release:notes VERSION=2026.11.0'

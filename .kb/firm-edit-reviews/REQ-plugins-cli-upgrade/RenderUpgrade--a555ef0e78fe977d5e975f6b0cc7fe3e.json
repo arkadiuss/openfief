@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/cli/upgrade.go",
+  "symbol": "RenderUpgrade",
+  "verdict": "keeps",
+  "note": "Shows the same permissions diff, and now also what is approved again and how the settings change.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:fe4d0aa10738faaf83ace871b24d0ff7850f68c13995499cf282b9041f03f76b",
+  "startLine": 82,
+  "endLine": 111,
+  "recordedAt": "2027-01-02T03:15:27.081Z"
+}

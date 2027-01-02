@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d275-3-kill-needs-the-owners-passkey",
+  "sourceFile": "internal/identity/app/killsignature.go",
+  "symbol": "Auth.FinishKill",
+  "verdict": "keeps",
+  "note": "The same signature is checked, bound to what is killed and used once; a refusal is now also entered in the audit log, after the answer.",
+  "statementHash": "sha256:b259d34160084342ec4817030f601fcc5498bc9e028776def113e3abc6dd588a",
+  "codeHash": "sha256:3b5b22ec33be1a2bc945df6e18c3d600ba64f4ed3ef52585588e9c78ad34471c",
+  "startLine": 76,
+  "endLine": 120,
+  "recordedAt": "2027-01-01T18:56:28.642Z"
+}

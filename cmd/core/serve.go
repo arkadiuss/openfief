@@ -499,6 +499,7 @@ func shutdown(ctx context.Context, s *server, c *core, timeout time.Duration, se
 		case <-sctx.Done():
 		}
 	}
+	errs = append(errs, c.drainAudit(sctx))
 	if err := c.river.Stop(sctx); err != nil {
 		if cancelErr := c.river.StopAndCancel(context.WithoutCancel(ctx)); cancelErr != nil {
 			errs = append(errs, fmt.Errorf("stopping the revaluation workers: %w", cancelErr))
@@ -506,4 +507,12 @@ func shutdown(ctx context.Context, s *server, c *core, timeout time.Duration, se
 	}
 	errs = append(errs, c.closeAuthz())
 	return errors.Join(errs...)
+}
+
+// drainAudit waits for the audit entries the core writes after its answers.
+func (c *core) drainAudit(ctx context.Context) error {
+	if c.auth == nil {
+		return nil
+	}
+	return c.auth.DrainAudit(ctx) //nolint:wrapcheck // it says what it waited for
 }

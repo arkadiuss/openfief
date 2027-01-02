@@ -1861,3 +1861,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9058d8d04095
+  - type: executable_for
+    from: SYM-fief-wake-reads-isinof
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:45:16.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-275da9a69bf9
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:30:18.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6b6bc4c2824
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:30:18.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b3e2ff7580
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspanfill-getfill
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:35:48.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab48dba5e32c
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspanfill-getfill
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:35:48.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ff66b18e7af
+  - type: implements
+    from: SYM-m1-plugins-app-upgrade-installer-compare
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:58:47.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a370d657c889
+  - type: implements
+    from: SYM-m1-plugins-app-upgrade-installer-compare
+    to: REQ-plugins-cli-upgrade-regrant
+    created_at: 2027-01-02T00:58:47.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6429cdff15f
+  - type: covered_by
+    from: SYM-m1-plugins-app-upgrade-installer-compare
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:58:47.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea8a5a177045

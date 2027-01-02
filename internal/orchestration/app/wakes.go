@@ -25,7 +25,9 @@ type Setup struct {
 	Runner   Runner
 	Queue    Queue
 	Auditor  Auditor
-	Limits   orchestration.Limits
+	// Figures are what a review's records are read from (D-320).
+	Figures Figures
+	Limits  orchestration.Limits
 	// Location is the owner's time zone, whose days the cap on event wakes counts.
 	Location *time.Location
 	Now      func() time.Time
@@ -40,7 +42,7 @@ type Wakes struct {
 func New(s *Setup) (*Wakes, error) {
 	missing := []bool{
 		s.Store == nil, s.Fiefs == nil, s.Kills == nil, s.Switches == nil, s.Calendar == nil, s.Prices == nil,
-		s.Runner == nil, s.Queue == nil, s.Auditor == nil, s.Location == nil, s.Now == nil,
+		s.Runner == nil, s.Queue == nil, s.Auditor == nil, s.Figures == nil, s.Location == nil, s.Now == nil,
 	}
 	if slices.Contains(missing, true) {
 		return nil, fmt.Errorf("%w: every port, a time zone and a clock", ErrInvalidSetup)

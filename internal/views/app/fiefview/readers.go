@@ -191,6 +191,9 @@ func (v *Views) ordersFor(ctx context.Context, reader identity.Caller, fief, aft
 	for i := range got {
 		out = append(out, got[i].ForReader())
 	}
+	if err := v.mark(ctx, &reader, fief, out); err != nil {
+		return nil, "", err
+	}
 	if !more {
 		return out, "", nil
 	}

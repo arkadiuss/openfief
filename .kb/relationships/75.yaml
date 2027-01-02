@@ -1924,3 +1924,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-197c78fec9f1
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-review-holdings
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:04:10.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-315390bf9da3
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-review-holdings
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:04:10.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-901deac086e1
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-runanswering
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:36:37.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b9120196a7

@@ -2029,6 +2029,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee19a4fd90ed
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-cijobs
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:25:05.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fd48ce96536
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-review-test-endunstarted
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:13:13.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2809299c9ecc
+  - type: verified_by
+    from: SCEN-execution-intent-wake
+    to: TEST-core-intent-keeps-wake
+    created_at: 2027-01-01T20:48:44.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bb186b4a573
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeend-enum
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:03:47.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c19d598d0e0f
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeend-enum
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:03:47.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ae1e8cd5d15
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-getdenied
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:08:27.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-443df0204218
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-getdenied
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:08:28.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3e949859995
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:17:58.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96d96cb977b5
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:17:58.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cb24e8b184b
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-getchanges
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:26:34.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36a036903031
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-getchanges
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:26:34.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78c4835af7f4
   - type: implements
     from: SYM-m1-tools-archtest-load-repo-tagged
     to: REQ-tooling-archtest-root-ports

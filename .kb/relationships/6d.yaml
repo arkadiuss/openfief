@@ -2232,6 +2232,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ffcfab753b99
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:45:26.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-076ef30b6d57
+  - type: implements
+    from: SYM-m1-identity-app-refusedsignatures-auth-drainaudit
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:05:07.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e111729fd16
+  - type: covered_by
+    from: SYM-m1-identity-app-refusedsignatures-auth-drainaudit
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:05:07.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e216bf4a8c0
   - type: implements
     from: SYM-m1-tools-archtest-root-computed
     to: REQ-tooling-archtest-root-amounts
@@ -2246,3 +2267,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c32615e7e7ce
+  - type: verified_by
+    from: SCEN-plugins-cli-export
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:07:51.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd96faba1eb
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-fieldof
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:28:45.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1243b415334b
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-fieldof
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:28:45.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c381a8b291d4

@@ -1883,6 +1883,83 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4be553d151df
   - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-bodyof
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:11:04.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fc52879e6b0
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-bodyof
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:11:04.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0c93baf4121
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-store-addholdings
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:57:28.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95fbd874861f
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-addholdings
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:57:28.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10f7b8d8ee07
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-addholdings
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:57:28.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3683fbca5abb
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-getsources
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:21:12.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17ecd0db9be4
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-getsources
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:21:12.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5831d3a0f16f
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:23:35.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31817b1807c4
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:23:35.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3d5c2a2f821
+  - type: implements
+    from: SYM-m1-plugins-settings-secrecy-hide
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:58:34.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf93c10d286e
+  - type: covered_by
+    from: SYM-m1-plugins-settings-secrecy-hide
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:58:34.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e6364481d9
+  - type: implements
     from: SYM-m1-fiefs-app-eventkinds-test-kindtexts
     to: REQ-fiefs-event-kinds
     created_at: 2027-01-01T23:01:31.491Z

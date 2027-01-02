@@ -1574,6 +1574,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2afd72f4250
+  - type: specified_by
+    from: REQ-tooling-release-ci-gate
+    to: SCEN-tooling-release-ci-gate
+    created_at: 2027-01-01T23:11:25.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c320a54b40a4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:58:40.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3554804f8fcf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:58:40.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4670f38a5e44
+  - type: implements
+    from: SYM-m1-views-app-fiefview-wakes-wakeports
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:35:59.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f14fe773187
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-wakeports
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:35:59.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7aa7e04a540
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-wakeports
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:35:59.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdcf8123706e
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-wakeports
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:35:59.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c675f6d8150
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-reviewview
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:43:07.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c8ce744116b
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-reviewview
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:43:07.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4071cdad809c
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-reviewview
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:43:07.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3ee585da8c8
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-reviewview
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:43:07.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad73b55d4eb
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-getintentions
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:26:57.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc9528515c69
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-getintentions
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:26:57.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fec11f1b62ba
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspanfill-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:35:07.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-853ed8f124d3
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspanfill-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:35:08.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b231860bca4
   - type: implements
     from: SYM-m1-tools-archtest-root-kernelamounts
     to: REQ-tooling-archtest-root-amounts
@@ -1609,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4e76a48d896
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-applyas
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:33:57.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e49f243e8adb

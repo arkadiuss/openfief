@@ -1784,6 +1784,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3f89b69591e
+  - type: executable_for
+    from: SYM-fief-wake-reads-accountonly
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:50:07.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94eb95a93077
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakereview-enum
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:00:10.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03e2b0442014
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakereview-enum
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:00:10.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09328a46b03f
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-workflowjob
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:11:19.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9aa67c249eb
   - type: specified_by
     from: REQ-tooling-archtest-root-amounts
     to: SCEN-tooling-archtest-root-amounts
@@ -1791,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b1d960dc9a
+  - type: implements
+    from: SYM-m1-plugins-cli-upgrade-settingtext
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:18.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84bec46e6ade
+  - type: covered_by
+    from: SYM-m1-plugins-cli-upgrade-settingtext
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:12:18.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-300d869c3aaf

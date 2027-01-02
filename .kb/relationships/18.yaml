@@ -2036,3 +2036,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83d4500a65cb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-descriptor
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:54:26.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b61c8a38e933
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-reviewholding-descriptor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:54:26.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-287f91f72db4
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakereview-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:00:22.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-559df5e8ebb4
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakereview-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:00:22.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad374bd68893

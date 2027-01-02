@@ -1554,6 +1554,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a894f8005df8
   - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-reviewbefore
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:41:48.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa456d865dd8
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-reviewbefore
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:41:49.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651475ccb77d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-reviewbefore
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:41:49.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2817062ef22
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-reviewbefore
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:41:49.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72738ba288cb
+  - type: implements
+    from: SYM-m1-cmd-core-auth-logunaudited
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:05:54.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12e1beb264f9
+  - type: covered_by
+    from: SYM-m1-cmd-core-auth-logunaudited
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:05:54.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42cb27705d12
+  - type: implements
+    from: SYM-m1-cmd-core-serve-core-drainaudit
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:06:06.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b9cad26ebfb
+  - type: covered_by
+    from: SYM-m1-cmd-core-serve-core-drainaudit
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:06:06.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-753fc8b93447
+  - type: implements
     from: SYM-m1-cmd-core-fiefcash-sleevefacts-sleeverole
     to: REQ-core-fief-account-money
     created_at: 2027-01-02T04:06:14.392Z

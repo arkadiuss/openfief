@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d260-2-scheduled-wake-runs-the-agent",
+  "sourceFile": "internal/orchestration/app/agenttools/view.go",
+  "symbol": "Wake",
+  "verdict": "keeps",
+  "note": "The type only gains LastReview, the latest review this install wrote of the fief, which adds to the context the agent reads; when and how a scheduled wake runs the agent is unchanged.",
+  "statementHash": "sha256:d50330b92ad8f07a3b05d6e5c71eaaa5e92a59edd7d2ee5db50a9f5b16fbb0d2",
+  "codeHash": "sha256:bc012d606e06878d61674bb90eb7262b11a0c5b8bc56b88b18973ca4761e0f15",
+  "startLine": 19,
+  "endLine": 33,
+  "recordedAt": "2027-01-01T18:25:28.666Z"
+}

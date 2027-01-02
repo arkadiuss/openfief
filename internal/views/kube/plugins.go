@@ -154,15 +154,37 @@ func (l Live) InstalledPlugins(ctx context.Context) ([]views.PluginRecord, error
 // another installed under its name doesn't share, and empty when there is none, it is being
 // uninstalled, or nobody can tell before Start synced the cache.
 func (p *Plugins) InstallUID(instance string) string {
-	if !p.started.Load() {
+	u := p.current(instance)
+	if u == nil {
 		return ""
+	}
+	return string(u.GetUID())
+}
+
+// InstallGrant returns what a caller proven to be the instance was accepted on: its install
+// (InstallUID) with the capabilities and browser paths its grant approves now
+// (status.effective), so that it differs once either moves. Empty as InstallUID is.
+func (p *Plugins) InstallGrant(instance string) string {
+	u := p.current(instance)
+	if u == nil {
+		return ""
+	}
+	return fmt.Sprintf("%s %q %q", u.GetUID(),
+		nestedStrings(u, "status", "effective", "capabilities"), nestedStrings(u, "status", "effective", "browserPaths"))
+}
+
+// current returns the instance's Plugin resource from the watch's cache, and nil when there
+// is none, it is being uninstalled, or Start hasn't synced the cache.
+func (p *Plugins) current(instance string) *unstructured.Unstructured {
+	if !p.started.Load() {
+		return nil
 	}
 	o, err := p.informer.Lister().ByNamespace(p.namespace).Get(instance)
 	u, ok := o.(*unstructured.Unstructured)
 	if err != nil || !ok || u.GetDeletionTimestamp() != nil {
-		return ""
+		return nil
 	}
-	return string(u.GetUID())
+	return u
 }
 
 // RecordOf reads what the views show of a Plugin resource: its name and UID,

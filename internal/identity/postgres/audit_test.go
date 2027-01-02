@@ -47,6 +47,19 @@ func signIn(at time.Time, session string) identity.AuditEntry {
 	}
 }
 
+// takeRightsBack gives the log's owner, whom pool connects as, the rights to
+// change it that the migration took, unless it is to do without, as the core's
+// own role does.
+func takeRightsBack(t *testing.T, pool *pgxpool.Pool, without bool) {
+	t.Helper()
+	if without {
+		return
+	}
+	if _, err := pool.Exec(t.Context(), "GRANT UPDATE, DELETE, TRUNCATE ON identity.audit_log TO CURRENT_USER"); err != nil {
+		t.Fatalf("taking the rights back: %v", err)
+	}
+}
+
 // TestAuditLogIsAppendOnly checks that neither layer of D-211's append-only
 // rule lets an entry change: the core's role holds no UPDATE, DELETE or
 // TRUNCATE on the table, and a trigger refuses them even to a role that does.
@@ -65,12 +78,13 @@ func TestAuditLogIsAppendOnly(t *testing.T) {
 		appRole  bool
 		wantCode string
 	}{
-		{name: "as the app role", appRole: true, wantCode: "42501"}, // insufficient_privilege
-		{name: "as a superuser", appRole: false, wantCode: "23001"}, // restrict_violation, the trigger
+		{name: "as the app role", appRole: true, wantCode: "42501"},             // insufficient_privilege
+		{name: "with the rights taken back", appRole: false, wantCode: "23001"}, // restrict_violation, the trigger
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			pool := newPool(t, tc.appRole)
+			takeRightsBack(t, pool, tc.appRole)
 			store := postgres.New(pool)
 			ctx := t.Context()
 			e := signIn(issuedAt(), auditSession)

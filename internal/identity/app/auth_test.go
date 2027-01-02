@@ -688,3 +688,35 @@ func checkDemoSession(t *testing.T, f *authFixture, ns *app.NewSession, err erro
 		t.Errorf("demo session caller = %+v, want %+v", p.Caller(), want)
 	}
 }
+
+// TestADemoSessionEndsWithTheDemo checks that a session the demo authenticator issued is refused
+// once demo sessions are off or the database no longer carries the marker, and that the owner's
+// passkey session isn't.
+func TestADemoSessionEndsWithTheDemo(t *testing.T) {
+	t.Parallel()
+	for name, now := range map[string]demoConfig{
+		"demo sessions off": {marked: true},
+		"no marker":         {on: true},
+		"neither":           {},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newAuthFixture(t, demoConfig{on: true, marked: true})
+			visitor, err := f.auth.Login(t.Context(), f.auth.Demo(), local, app.Proof{})
+			if err != nil {
+				t.Fatalf("demo login: %v", err)
+			}
+			cfg := app.AuthConfig{Origins: f.origins, Sessions: identity.DefaultSessionPolicy(), DemoSessions: now.on}
+			after, err := app.NewAuth(f.store, webauthn.New("OpenFief"), app.NewTokens(newMemStore(), f.clock.now, nil), demoMarker(now.marked), cfg, f.clock.now, nil)
+			if err != nil {
+				t.Fatalf("NewAuth: %v", err)
+			}
+			if _, err := after.Authenticate(t.Context(), visitor.Token); !errors.Is(err, app.ErrInvalidToken) {
+				t.Errorf("the read API takes the visitor's session: %v, want %v", err, app.ErrInvalidToken)
+			}
+			if _, _, err := after.WhoAmI(t.Context(), local, visitor.Token); !errors.Is(err, app.ErrInvalidSession) {
+				t.Errorf("WhoAmI of the visitor's session = %v, want %v", err, app.ErrInvalidSession)
+			}
+		})
+	}
+}

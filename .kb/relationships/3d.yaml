@@ -1721,6 +1721,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02fa73752424
+  - type: verified_by
+    from: SCEN-execution-fief-lots-by-fill-time
+    to: TEST-fiefs-lots
+    created_at: 2027-01-01T16:50:51.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a689b169cef3
+  - type: verified_by
+    from: SCEN-execution-fief-lots-by-fill-time
+    to: TEST-core-fief-lots-by-fill-time
+    created_at: 2027-01-01T16:50:51.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d4dca0b3c91
   - type: executable_for
     from: SYM-m1-execution-app-accountfigures-test-wantbesides
     to: TEST-execution-account-figures
@@ -1728,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d39828e357c3
+  - type: verified_by
+    from: SCEN-core-logs-carry-no-values
+    to: TEST-core-command-failure-log
+    created_at: 2027-01-02T03:16:07.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84abab6e8c6c

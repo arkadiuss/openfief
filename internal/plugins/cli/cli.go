@@ -23,16 +23,18 @@ import (
 const Usage = `usage:
   openfief plugin install <catalog-name|image@sha256:...> [--version VERSION] [--name NAME] [--config FILE]
                           [--cluster-service NAMESPACE/SERVICE:PORT] [--extra-ca]
-                          [--trusted-signers FILE] [--yes] [--print]
+                          [--trusted-signers FILE] [--yes] [--export]
   openfief plugin upgrade <instance> <catalog-version|image@sha256:...> [--config FILE]
-                          [--extra-ca | --no-extra-ca] [--trusted-signers FILE] [--yes]
-  openfief plugin ca-bundle set <instance> <pem-file> [--print]
+                          [--extra-ca | --no-extra-ca] [--trusted-signers FILE] [--yes] [--export]
+  openfief plugin ca-bundle set <instance> <pem-file> [--export]
   openfief plugin ca-bundle unset <instance> [--yes]
+  openfief plugin handover <instance> [--yes]
   openfief plugin uninstall <instance> [--yes]
   openfief plugin list
   openfief enroll [--port 8080] [--ttl 15m]
   openfief version
-common flags: --kubeconfig PATH, --context NAME`
+common flags: --kubeconfig PATH, --context NAME
+--export writes YAML for GitOps and changes nothing; --print is its older name`
 
 // Errors of the command line.
 var (
@@ -40,6 +42,10 @@ var (
 	ErrUsage = errors.New("bad arguments")
 	// ErrAborted reports that the owner did not confirm.
 	ErrAborted = errors.New("not confirmed; nothing changed")
+	// ErrSecretInConfig reports an --export of a config with a value its
+	// schema marks as secret.
+	ErrSecretInConfig = errors.New("the config holds a value the plugin marks as secret, which --export won't write into a file; " +
+		"a credential belongs in a Secret (D-29)")
 )
 
 // Cluster is the owner's cluster, reached with their kubeconfig: the
@@ -48,6 +54,7 @@ var (
 type Cluster interface {
 	app.InstanceStore
 	app.CABundleStore
+	app.HandoverStore
 	OwnerSigners(ctx context.Context) ([]plugins.Signer, error)
 	// ClusterService reads an in-cluster service the owner picked (D-74).
 	ClusterService(ctx context.Context, cs plugins.ClusterService) (app.ClusterServiceInfo, error)
@@ -58,7 +65,7 @@ type Env struct {
 	In  io.Reader
 	Out io.Writer
 	// Err gets messages that must stay out of Out, such as the summary
-	// next to --print's YAML.
+	// next to --export's YAML.
 	Err     io.Writer
 	Catalog plugins.Catalog
 	// ReadFile reads a file the owner named.
@@ -70,12 +77,12 @@ type Env struct {
 	Images func(policy *plugins.TrustPolicy) (app.ImageInspector, error)
 	// ValidateConfig checks a config against a JSON Schema.
 	ValidateConfig func(schema, config []byte) error
-	// Render renders an install's resources as YAML, for --print.
+	// Render renders an install's resources as YAML, for --export.
 	Render func(p *plugins.Plugin, g *plugins.Grant) ([]byte, error)
 	// IngressRule renders the NetworkPolicy the owner adds in an in-cluster
 	// service's namespace that has NetworkPolicies of its own (D-74).
 	IngressRule func(instance string, cs plugins.ClusterService, info *app.ClusterServiceInfo) ([]byte, error)
-	// RenderCABundle renders, for `ca-bundle set --print`, the CA bundle
+	// RenderCABundle renders, for `ca-bundle set --export`, the CA bundle
 	// Secret and the Plugin stamp of its checksum as YAML.
 	RenderCABundle func(instance string, pem []byte, checksum string) ([]byte, error)
 }
@@ -88,7 +95,7 @@ type options struct {
 	clusterService      string
 	extraCA, noExtraCA  bool
 	trustedSigners      string
-	yes, print          bool
+	yes, export         bool
 	// in reads the owner's answers, line by line.
 	in *bufio.Reader
 }
@@ -115,6 +122,8 @@ func Run(ctx context.Context, args []string, env *Env) error {
 		return install(ctx, env, &o, pos[0])
 	case cmdUpgrade:
 		return upgrade(ctx, env, &o, pos[0], pos[1])
+	case cmdHandover:
+		return handover(ctx, env, &o, pos[0])
 	case cmdUninstall:
 		return uninstall(ctx, env, &o, pos[0])
 	}
@@ -125,6 +134,7 @@ func Run(ctx context.Context, args []string, env *Env) error {
 const (
 	cmdInstall   = "install"
 	cmdUpgrade   = "upgrade"
+	cmdHandover  = "handover"
 	cmdUninstall = "uninstall"
 	cmdList      = "list"
 	cmdCABundle  = "ca-bundle"
@@ -138,7 +148,7 @@ func argsFit(cmd string, pos []string) bool {
 	if cmd == cmdCABundle {
 		return caBundleArgs(pos)
 	}
-	n, ok := map[string]int{cmdInstall: 1, cmdUpgrade: upgradeArgs, cmdUninstall: 1, cmdList: 0}[cmd]
+	n, ok := map[string]int{cmdInstall: 1, cmdUpgrade: upgradeArgs, cmdUninstall: 1, cmdHandover: 1, cmdList: 0}[cmd]
 	return ok && len(pos) == n
 }
 
@@ -161,7 +171,7 @@ func parseFlags(cmd string, args []string) (options, []string, error) {
 			"expect an extra CA bundle in the Secret <instance>--ca-bundle, for an endpoint a private CA signs; the manifest must ask for role ca-bundle")
 		fs.StringVar(&o.trustedSigners, "trusted-signers", "", "the owner's signers file; default: the cluster's openfief-trusted-signers ConfigMap")
 		fs.BoolVar(&o.yes, "yes", false, "install without asking")
-		fs.BoolVar(&o.print, "print", false, "print the Plugin and PluginGrant as YAML for GitOps instead of applying them")
+		exportFlags(fs, &o, "write the Plugin and PluginGrant as YAML for GitOps instead of applying them")
 	case cmdUpgrade:
 		fs.StringVar(&o.config, "config", "", "JSON file with the instance's new config; default: keep its config")
 		fs.BoolVar(&o.extraCA, "extra-ca", false,
@@ -169,11 +179,12 @@ func parseFlags(cmd string, args []string) (options, []string, error) {
 		fs.BoolVar(&o.noExtraCA, "no-extra-ca", false, "expect no extra CA bundle from now on")
 		fs.StringVar(&o.trustedSigners, "trusted-signers", "", "the owner's signers file; default: the cluster's openfief-trusted-signers ConfigMap")
 		fs.BoolVar(&o.yes, "yes", false, "upgrade without asking")
-	case cmdUninstall:
-		fs.BoolVar(&o.yes, "yes", false, "uninstall without asking")
+		fs.BoolVar(&o.export, "export", false, "write the new Plugin and PluginGrant as YAML for GitOps and change nothing")
+	case cmdUninstall, cmdHandover:
+		fs.BoolVar(&o.yes, "yes", false, "do it without asking")
 	case cmdCABundle:
 		fs.BoolVar(&o.yes, "yes", false, "unset without asking")
-		fs.BoolVar(&o.print, "print", false, "print the Secret and the Plugin's checksum stamp as YAML for GitOps instead of applying them")
+		exportFlags(fs, &o, "write the Secret and the Plugin's checksum stamp as YAML for GitOps instead of applying them")
 	}
 	var pos []string
 	for {
@@ -191,10 +202,16 @@ func parseFlags(cmd string, args []string) (options, []string, error) {
 	}
 }
 
+// exportFlags adds --export and --print, its older name (D-308).
+func exportFlags(fs *flag.FlagSet, o *options, usage string) {
+	fs.BoolVar(&o.export, "export", false, usage)
+	fs.BoolVar(&o.export, "print", false, "the older name of --export")
+}
+
 // install runs `openfief plugin install`.
 func install(ctx context.Context, env *Env, o *options, arg string) error {
 	var cluster Cluster
-	if !o.print {
+	if !o.export {
 		c, err := env.Cluster(o.kubeconfig, o.context)
 		if err != nil {
 			return fmt.Errorf("cluster: %w", err)
@@ -205,7 +222,7 @@ func install(ctx context.Context, env *Env, o *options, arg string) error {
 	if err != nil {
 		return err
 	}
-	if o.print {
+	if o.export {
 		return printResources(env, &p)
 	}
 	if err = checkInstall(ctx, cluster, &p); err != nil {
@@ -268,12 +285,12 @@ func prepare(ctx context.Context, env *Env, o *options, cluster Cluster, arg str
 }
 
 // askClusterService asks the owner for the in-cluster service a manifest
-// asks for, unless --cluster-service named one, --yes or --print was given
+// asks for, unless --cluster-service named one, --yes or --export was given
 // (then there is none), or the manifest asks for none (D-74). An empty
 // namespace picks none.
 func askClusterService(env *Env, o *options, p *app.Proposal) error {
 	r := p.Plugin.Manifest.ClusterService
-	if r == nil || p.Plugin.ClusterService != nil || o.yes || o.print {
+	if r == nil || p.Plugin.ClusterService != nil || o.yes || o.export {
 		return nil
 	}
 	what := shown(r.Description)
@@ -368,7 +385,7 @@ func installer(ctx context.Context, env *Env, o *options, cluster Cluster) (*app
 }
 
 // ownerSigners reads the owner's signers from the file the owner named,
-// else from the cluster; with --print and no file, there are none.
+// else from the cluster; with --export and no file, there are none.
 func ownerSigners(ctx context.Context, env *Env, o *options, cluster Cluster) ([]plugins.Signer, error) {
 	switch {
 	case o.trustedSigners != "":
@@ -395,6 +412,9 @@ func ownerSigners(ctx context.Context, env *Env, o *options, cluster Cluster) ([
 // an in-cluster service it can't read the cluster, so it says what an
 // ingress rule in that namespace must admit (D-74).
 func printResources(env *Env, p *app.Proposal) error {
+	if err := checkExport(p, plugins.SecretSettings(p.Plugin.Manifest.ConfigSchema)); err != nil {
+		return err
+	}
 	summary := RenderProposal(p)
 	if cs := p.Plugin.ClusterService; cs != nil {
 		summary += fmt.Sprintf("\nIf namespace %s has NetworkPolicies of its own, add one there that admits pods labelled\n"+
@@ -404,6 +424,20 @@ func printResources(env *Env, p *app.Proposal) error {
 	if err := say(env.Err, summary); err != nil {
 		return err
 	}
+	return writeResources(env, p)
+}
+
+// checkExport refuses to export a config that holds a value its schema
+// marks as secret: the YAML would carry it into Git.
+func checkExport(p *app.Proposal, secrecy plugins.Secrecy) error {
+	if secret := secrecy.Found(p.Plugin.Config); len(secret) > 0 {
+		return fmt.Errorf("%w: setting %s", ErrSecretInConfig, strings.Join(shownAll(secret), ", "))
+	}
+	return nil
+}
+
+// writeResources writes the proposal's resources to Out as YAML.
+func writeResources(env *Env, p *app.Proposal) error {
 	data, err := env.Render(&p.Plugin, &p.Grant)
 	if err != nil {
 		return fmt.Errorf("render: %w", err)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/kube/upgrade.go",
+  "symbol": "Instances.Update",
+  "verdict": "keeps",
+  "note": "Only names the CLI as the field manager of the same two updates, made after the confirmation.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:25b481914c4aa6a6940a1902a6416eb9698af13684a3454c1bcc50e69603fa63",
+  "startLine": 38,
+  "endLine": 65,
+  "recordedAt": "2027-01-02T03:45:19.093Z"
+}

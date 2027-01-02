@@ -1777,3 +1777,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07da878c0012
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-within
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:08:00.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-784ea7f82851
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:09:51.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0befa3274a9c
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:09:51.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cecd898f4a1b
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getsessiontoken
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:14:50.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9da1363fa847
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getsessiontoken
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:14:50.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df5464ac32c0
+  - type: implements
+    from: SYM-m1-plugins-app-handover-ownership
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:25:16.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7e967ca98ad
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-ownership
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:25:16.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c832429477
+  - type: covered_by
+    from: SYM-m1-plugins-app-handover-ownership
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:25:17.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0f9e1af4260

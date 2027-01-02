@@ -2281,3 +2281,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34af1756311e
+  - type: implements
+    from: SYM-m1-orchestration-review-reviewintention
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:50:42.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a23d685d596
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewintention
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:50:42.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df34dfdf7199
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getlooksagain
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:51:41.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8274d994040
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-getlooksagain
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:51:41.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3876ba37ad39
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-getbeganat
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:10:15.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93ee7d0cdfe9
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-getbeganat
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:10:15.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2f348faca18
+  - type: executable_for
+    from: SYM-m1-plugins-cli-export-test-onsettings
+    to: TEST-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:13:54.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-720af56eb12d
+  - type: executable_for
+    from: SYM-m1-plugins-operator-handover-test-handover
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:34:39.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9f021530180

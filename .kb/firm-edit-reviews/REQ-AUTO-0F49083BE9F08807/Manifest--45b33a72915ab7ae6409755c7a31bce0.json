@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
   "symbol": "Manifest",
   "verdict": "keeps",
-  "note": "Keeps: the operator still manages plugins through the Plugin resource; its manifest's capabilities may also be `agent`. The author allowed checked reviews on 2026-12-24.",
+  "note": "Only the comment of configSchema changed: the field stays and may be left out.",
   "statementHash": "sha256:6c6fd870fce51d054058c15ac63f5376f597ee9754bf6fa85ca589ce9ab037d3",
-  "codeHash": "sha256:3fe7fdbbd5b4c547c8c25b55a37c26bedc37db5b62a155615c83f834a80522af",
+  "codeHash": "sha256:cbc643edf52b13bb06df9a34ce6f60968f4dc1d721bb88a0fedd84f692786343",
   "startLine": 120,
-  "endLine": 226,
-  "recordedAt": "2026-12-26T17:30:28.304Z"
+  "endLine": 228,
+  "recordedAt": "2027-01-02T03:30:05.876Z"
 }

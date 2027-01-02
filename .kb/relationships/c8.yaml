@@ -2008,3 +2008,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a88fa82bfe83
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:05:25.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20583a77748a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:05:25.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21dfe211433e
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:09:39.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c5c4358b98d
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:09:39.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffe34921ec85
+  - type: executable_for
+    from: SYM-m1-identity-app-refusedsignatures-test-testtheauditlogneverholdsuparefusedkill
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:06:29.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a8911d5cda5

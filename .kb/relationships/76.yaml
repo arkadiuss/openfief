@@ -2106,3 +2106,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3032bb234cb
+  - type: verified_by
+    from: SCEN-orchestration-review-over-limit
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:49:35.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-206ce3afacb2
+  - type: implements
+    from: SYM-m1-orchestration-review-reviewtexts-checkintentions
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:52:42.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30e1af20d1d
+  - type: covered_by
+    from: SYM-m1-orchestration-review-reviewtexts-checkintentions
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:52:42.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c6dead27927

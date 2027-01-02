@@ -25,8 +25,10 @@ type Usage struct {
 }
 
 // Usage returns the usage on today. EODHD's usage endpoint costs none of the requests.
-// Its answer counts only when it is about today and its numbers make sense: a
-// positive limit and a use between none and the limit; anything else is ErrNoUsage. A
+// The day its answer names is null before the key's first request, and an earlier one
+// before the day's first: nothing is used today then, whatever number it gives, and the
+// limit must be positive. About today it counts only when its numbers make sense, a
+// positive limit and a use between none and the limit. Anything else is ErrNoUsage. A
 // redirect isn't followed, since the API key is in the request's URL.
 func (c *Client) Usage(ctx context.Context, today kernel.Date) (Usage, error) {
 	hc := *c.http
@@ -42,17 +44,43 @@ func (c *Client) Usage(ctx context.Context, today kernel.Date) (Usage, error) {
 // parseUsage reads the day, its use and the limit from a usage response, and nothing else.
 func parseUsage(body []byte, today kernel.Date) (Usage, error) {
 	var r struct {
-		Date  string      `json:"apiRequestsDate"`
-		Used  json.Number `json:"apiRequests"`
-		Limit json.Number `json:"dailyRateLimit"`
+		// Date is kept as it is written, which tells a null day from none.
+		Date  json.RawMessage `json:"apiRequestsDate"`
+		Used  json.Number     `json:"apiRequests"`
+		Limit json.Number     `json:"dailyRateLimit"`
 	}
 	if json.Unmarshal(body, &r) != nil {
 		return Usage{}, ErrNoUsage
 	}
-	used, usedErr := strconv.Atoi(r.Used.String())
 	limit, limitErr := strconv.Atoi(r.Limit.String())
-	if usedErr != nil || limitErr != nil || r.Date != today.String() || used < 0 || limit <= 0 || used > limit {
+	usedToday, dayErr := countsFor(r.Date, today)
+	if limitErr != nil || limit <= 0 || dayErr != nil {
+		return Usage{}, ErrNoUsage
+	}
+	if !usedToday {
+		return Usage{DailyLimit: limit}, nil
+	}
+	used, usedErr := strconv.Atoi(r.Used.String())
+	if usedErr != nil || used < 0 || used > limit {
 		return Usage{}, ErrNoUsage
 	}
 	return Usage{Requests: used, DailyLimit: limit}, nil
+}
+
+// countsFor reads the day a usage answer names and says whether its use is today's,
+// which it isn't when the day is null or earlier. A day that is later, missing or no
+// day is ErrNoUsage.
+func countsFor(day json.RawMessage, today kernel.Date) (bool, error) {
+	if string(day) == "null" {
+		return false, nil
+	}
+	var text string
+	if json.Unmarshal(day, &text) != nil {
+		return false, ErrNoUsage
+	}
+	on, err := kernel.ParseDate(text)
+	if err != nil || on.After(today) {
+		return false, ErrNoUsage
+	}
+	return on.Equal(today), nil
 }

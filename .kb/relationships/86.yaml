@@ -1645,6 +1645,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1f09ae888ea3
   - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-store-insertreview
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T22:40:12.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6996caa1c89
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-store-insertreview
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:40:12.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e404909cf3ef
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakereview-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:00:34.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2b6dacef1e4
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakereview-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:00:34.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-366b854a92e5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpricedon
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:29:07.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1084b70b905
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpricedon
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:29:07.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e9196114e14
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-sweep
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:30:05.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-454fa77036c3
+  - type: implements
     from: SYM-m1-fiefs-app-sleevecash-leaseaccounts
     to: REQ-core-fief-account-money
     created_at: 2027-01-02T04:04:52.316Z
@@ -1693,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66fe4458d673
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-ledgerfixture-overlaponthefief
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:41:21.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb3aa4410e8a

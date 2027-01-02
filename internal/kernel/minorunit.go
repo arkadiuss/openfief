@@ -1,17 +1,8 @@
 package kernel
 
 // MinorPlaces returns how many digits after the decimal point an amount of c has when it is
-// paid (ISO 4217): two for PLN, whose minor unit is the grosz.
-func (c Currency) MinorPlaces() int32 {
-	const none, usual, thousandth = 0, 2, 3
-	switch c.code {
-	case "CLP", "ISK", "JPY", "KRW", "VND":
-		return none
-	case "BHD", "JOD", "KWD", "OMR", "TND":
-		return thousandth
-	}
-	return usual
-}
+// paid: as many as its smallest unit has (Places), two for PLN, whose minor unit is the grosz.
+func (c Currency) MinorPlaces() int32 { return c.Places() }
 
 // MinorDown returns m without what is less than its currency's minor unit, toward zero.
 func (m Money) MinorDown() Money {

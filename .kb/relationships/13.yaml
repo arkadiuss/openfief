@@ -2127,3 +2127,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f4f15f16796
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-descriptor
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:57:43.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e6af82e5f32
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-descriptor
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:57:43.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b8b5f6999e9
+  - type: implements
+    from: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:56:21.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c745606944
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:56:21.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d711958bd5
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:56:21.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4d1c4415776
+  - type: implements
+    from: SYM-m1-views-fiefwake-endoffiefwake
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:31:13.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-418f34cbff11
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-endoffiefwake
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:31:13.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9237f79ae826
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-endoffiefwake
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:31:13.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01876417b925
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-endoffiefwake
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:31:13.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaa33a2ff951
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken-views
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:48:25.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f2ef2f4b0be
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-enumdescriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:06:02.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f226f366430
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-enumdescriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:06:02.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-477e849e8eaa
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:08:03.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc9b66d79e6
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:08:03.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59f455242369
+  - type: implements
+    from: SYM-m1-plugins-cli-cli-checkexport
+    to: REQ-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:11:43.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-837358fcf234
+  - type: covered_by
+    from: SYM-m1-plugins-cli-cli-checkexport
+    to: TEST-plugins-cli-secret-settings
+    created_at: 2027-01-02T00:11:43.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8e2eac0df42

@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea99a3d50168
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-unwritable
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:06:42.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4404a79b0530

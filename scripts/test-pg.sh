@@ -2,7 +2,8 @@
 # Runs the PostgreSQL integration tests (every internal/*/postgres package, plus the cmd/ packages listed below)
 # against a disposable server. Each test creates its own database and drops it afterwards.
 #
-# - OPENFIEF_PG_DSN set: use that server. It must allow CREATE DATABASE; never point it at real data.
+# - OPENFIEF_PG_DSN set: use that server. Its role must be allowed CREATE DATABASE, and be no superuser, or a missing
+#   privilege goes unnoticed (scripts/test-pg-role.sql makes one); never point it at real data.
 # - Otherwise: start a throwaway cluster from the local PostgreSQL binaries (initdb and pg_ctl on PATH, or the newest
 #   /usr/lib/postgresql/*/bin), listening only on a Unix socket in a temporary directory, and remove it on exit.
 #   As root, the cluster runs as the postgres user, because PostgreSQL refuses to run as root.
@@ -56,9 +57,10 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 trap '"${as_pg[@]}" "${bindir}pg_ctl" -D "$dir/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$dir"' EXIT
 
-"${as_pg[@]}" "${bindir}initdb" -D "$dir/data" -U openfief --auth=trust --no-sync -E UTF8 --locale=C >/dev/null
+"${as_pg[@]}" "${bindir}initdb" -D "$dir/data" -U postgres --auth=trust --no-sync -E UTF8 --locale=C >/dev/null
 "${as_pg[@]}" "${bindir}pg_ctl" -D "$dir/data" -l "$dir/server.log" -w \
-  -o "-k $dir -c listen_addresses='' -c fsync=off -c synchronous_commit=off -c full_page_writes=off" start >/dev/null
+  -o "-k $dir -c listen_addresses='' -c autovacuum=off -c fsync=off -c synchronous_commit=off -c full_page_writes=off" start >/dev/null
+"${as_pg[@]}" "${bindir}psql" -q -X -v ON_ERROR_STOP=1 -h "$dir" -U postgres -d postgres <scripts/test-pg-role.sql
 echo "test:pg: started $("${bindir}postgres" --version) in $dir"
 
 OPENFIEF_PG_DSN="host=$dir user=openfief dbname=postgres sslmode=disable" go test -count=1 -timeout 16m "${tags[@]}" "$@" "${pkgs[@]}"

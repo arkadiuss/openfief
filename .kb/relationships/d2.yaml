@@ -1875,6 +1875,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9424c198d3c
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeplan-geteventwakesaday
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:13:02.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc3cd6708fd4
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeplan-geteventwakesaday
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:13:03.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7ebbe71405d
   - type: executable_for
     from: SYM-m1-fiefs-app-sleevecash-test-sleeveoftwo-insleeve
     to: TEST-fiefs-app-sleeve-cash

@@ -7,7 +7,9 @@
 // each fief's first approval on, and a fief's thesis only with the thesis grant.
 // What a reader isn't given is said where it stands: what waits for the owner,
 // why an approval was voided, and what an agent named its orders. To a reader, a
-// fief they may not see is one that doesn't exist.
+// fief they may not see is one that doesn't exist. What the agent wrote of the
+// fief in its reviews follows the thesis grant, as the thesis does, and so does
+// whether it wrote one (D-297, D-298).
 //
 // FiefService is no part of the read API (D-137): ReadService serves none of it,
 // so no script token, MCP client or Ask box reads it.
@@ -29,8 +31,8 @@
 //   UNAVAILABLE.
 //
 // Money, quantities and percentages are decimal strings, never numbers, and
-// every percentage says what it is of. The text an agent writes, its thesis and
-// the IDs and symbols it names, is untrusted: a page shows it as text and marks
+// every percentage says what it is of. The text an agent writes, its thesis, its
+// reviews and the IDs and symbols it names, is untrusted: a page shows it as text and marks
 // it as the agent's.
 syntax = "proto3";
 
@@ -67,6 +69,17 @@ service FiefService {
   // approval and the orders that wait for theirs. It answers for a fief whose
   // record can't be read too. It is the owner's alone.
   rpc GetFiefWaiting(GetFiefWaitingRequest) returns (GetFiefWaitingResponse);
+
+  // ListFiefWakes returns the wakes of a fief's agent, the newest first, a page
+  // at a time, with what the intents sent in each became (D-298). A wake that the
+  // core forgot is still listed while it has a review. Of a fief that doesn't
+  // exist the owner gets none.
+  rpc ListFiefWakes(ListFiefWakesRequest) returns (ListFiefWakesResponse);
+
+  // GetFiefWake returns one wake with the agent's review of it, the orders of
+  // the intents it sent, and what the core recorded of the fief around the
+  // review. A wake the fief doesn't have fails with NOT_FOUND.
+  rpc GetFiefWake(GetFiefWakeRequest) returns (GetFiefWakeResponse);
 }
 
 // FiefState is where a fief is in its life (D-239).
@@ -203,6 +216,12 @@ message FiefValueUnknown {
   FiefValueUnknownReason reason = 1;
   // The instrument it is for; unset when it is for none.
   Instrument instrument = 2;
+  // In a review's records, where a price of it lacked: the day the figure was
+  // for, as 2026-03-02. Empty elsewhere.
+  string day = 3;
+  // In a review's records: the fief wasn't open, so there was nothing to value.
+  // The reason is then unspecified.
+  bool fief_not_open = 4;
 }
 
 // FiefValue is what a fief is worth (D-246, D-272), by prices that aren't too old
@@ -536,6 +555,21 @@ message FiefOrder {
   // When the owner settled it on their word that it filled no further than was
   // booked (D-279, D-292); unset when they didn't.
   google.protobuf.Timestamp settled_by_owner_at = 18;
+  // The wake in which the agent sent it, as FiefWake.id has it; empty for an
+  // order no wake sent, and for a caller without the thesis grant once only the
+  // wake's review is left. Only ListFiefOrders sets this and wake_review.
+  string wake_id = 19;
+  FiefWakeReview wake_review = 20;
+}
+
+// FiefWakeReview says whether the wake that sent an order has a review.
+enum FiefWakeReview {
+  // No wake sent it, or it wasn't asked.
+  FIEF_WAKE_REVIEW_UNSPECIFIED = 0;
+  FIEF_WAKE_REVIEW_WRITTEN = 1;
+  FIEF_WAKE_REVIEW_NONE = 2;
+  // The caller has no thesis grant for the fief, and isn't told (D-297).
+  FIEF_WAKE_REVIEW_WITHHELD = 3;
 }
 
 // FiefKeptFillReason is why a fill the broker reported isn't booked (D-294).
@@ -850,4 +884,238 @@ message GetFiefWaitingResponse {
   // (D-271), which CancelSale cancels. They wait for nobody, and have no
   // submitted_at.
   repeated FiefOrder own_sales = 50;
+}
+
+// FiefWakeCause is why an agent was woken (D-260).
+enum FiefWakeCause {
+  FIEF_WAKE_CAUSE_UNSPECIFIED = 0;
+  FIEF_WAKE_CAUSE_SCHEDULE = 1;
+  FIEF_WAKE_CAUSE_EVENT = 2;
+  FIEF_WAKE_CAUSE_ACTIVATION = 3;
+}
+
+// FiefWakeEvent is the kind of an event a wake told the agent of.
+enum FiefWakeEvent {
+  FIEF_WAKE_EVENT_UNSPECIFIED = 0;
+  FIEF_WAKE_EVENT_PRICE_TRIGGER = 1;
+  FIEF_WAKE_EVENT_NEWS_TRIGGER = 2;
+  FIEF_WAKE_EVENT_FILL = 3;
+  FIEF_WAKE_EVENT_APPROVAL_DECIDED = 4;
+  FIEF_WAKE_EVENT_POLICY_DENIED = 5;
+  FIEF_WAKE_EVENT_FIEF_ACTIVATED = 6;
+  FIEF_WAKE_EVENT_LEASE_BREACH = 7;
+  FIEF_WAKE_EVENT_KILL = 8;
+}
+
+// FiefWakeEnd is how a wake stands or ended, and so why one without a review has
+// none.
+enum FiefWakeEnd {
+  FIEF_WAKE_END_UNSPECIFIED = 0;
+  // It hasn't ended.
+  FIEF_WAKE_END_AT_WORK = 1;
+  // The agent ended it.
+  FIEF_WAKE_END_ENDED = 2;
+  // The agent ended in an error.
+  FIEF_WAKE_END_AGENT_STOPPED = 3;
+  // The agent ran past the time a wake may take.
+  FIEF_WAKE_END_TIMED_OUT = 4;
+  // A kill stopped it.
+  FIEF_WAKE_END_KILLED = 5;
+  // What is stored doesn't say which of these, if any.
+  FIEF_WAKE_END_NOT_KNOWN = 6;
+}
+
+// FiefIntentCounts are what became of the intents sent in a wake.
+message FiefIntentCounts {
+  // Those the rules let through.
+  int32 allowed = 1;
+  // Those a rule denied, when they were sent or when they were about to be
+  // routed.
+  int32 denied = 2;
+  // Those whose decision OpenFief can't read.
+  int32 unreadable = 3;
+}
+
+// FiefWake is a wake of a fief's agent.
+message FiefWake {
+  // What OpenFief names it by.
+  string id = 1;
+  google.protobuf.Timestamp began_at = 2;
+  // Whether the caller has no thesis grant for the fief (D-297): of the rest,
+  // only intents is set then.
+  bool withheld = 3;
+  FiefWakeCause cause = 4;
+  // The kinds of the events it told the agent of. They may be gone for a wake
+  // without a review, once the core forgot its events.
+  repeated FiefWakeEvent events = 5;
+  // Unspecified once only its review is left of the wake.
+  FiefWakeEnd end = 6;
+  bool reviewed = 7;
+  FiefIntentCounts intents = 8;
+}
+
+// FiefWakePlan is when the core wakes a fief's agent again.
+message FiefWakePlan {
+  // When the next scheduled wake is due; unset when that can't be told. The agent
+  // is woken then only if it may be.
+  google.protobuf.Timestamp next_scheduled_at = 1;
+  // How many wakes a day events may cause.
+  int32 event_wakes_a_day = 2;
+  // Whether agents are switched on; unset when that can't be told.
+  optional bool agents_on = 3;
+}
+
+message ListFiefWakesRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  // The most wakes to return, 1 to 100; 0 means 20.
+  int32 page_size = 4;
+  // The next_page_token of the previous page; empty for the first page.
+  string page_token = 5;
+}
+
+message ListFiefWakesResponse {
+  repeated FiefWake wakes = 1;
+  // Pass as page_token to get the next page; empty on the last page.
+  string next_page_token = 2;
+  // Whether the caller has no thesis grant for the fief: see FiefWake.withheld.
+  // Wakes of which only a review is left aren't listed to them.
+  bool reviews_withheld = 3;
+  // Set for an active fief, where the core wakes agents, and to a caller with the
+  // thesis grant.
+  FiefWakePlan plan = 4;
+}
+
+// FiefNamedInstrument is an instrument by its ISIN with what OpenFief's own
+// records call it, never what the agent calls it.
+message FiefNamedInstrument {
+  string isin = 1;
+  // The symbol and the display name the records have; either may be empty.
+  string symbol = 2;
+  string name = 3;
+  // Whether OpenFief has no record of the ISIN to name it from.
+  bool unknown = 4;
+}
+
+// FiefThesisHolds is whether the agent thinks the thesis still holds.
+enum FiefThesisHolds {
+  FIEF_THESIS_HOLDS_UNSPECIFIED = 0;
+  FIEF_THESIS_HOLDS_YES = 1;
+  FIEF_THESIS_HOLDS_NO = 2;
+  FIEF_THESIS_HOLDS_UNSURE = 3;
+}
+
+message FiefReviewChange {
+  string change = 1;
+  repeated string sources = 2;
+}
+
+message FiefReviewHolding {
+  FiefNamedInstrument instrument = 1;
+  string reason = 2;
+}
+
+message FiefReviewIntention {
+  string intention = 1;
+  string waits_for = 2;
+}
+
+// FiefReview is what a fief's agent wrote of it in a wake (D-298). Every text in
+// it is the agent's and untrusted.
+message FiefReview {
+  google.protobuf.Timestamp written_at = 1;
+  // The version of the thesis the agent reviewed.
+  int32 thesis_version = 2;
+  // Whether the thesis holds, and the invalidation condition nearest.
+  FiefThesisHolds thesis_holds = 3;
+  string nearest_invalidation = 4;
+  // What changed since the last review.
+  repeated FiefReviewChange changes = 5;
+  // What the fief holds and why.
+  repeated FiefReviewHolding holdings = 6;
+  // What the agent intends next.
+  repeated FiefReviewIntention intentions = 7;
+  // The day it expects to look again, as 2026-03-02; empty when it didn't know.
+  string looks_again_on = 8;
+  // The core's own figures of the fief as the review was written (D-320). Unset
+  // when none were kept of it, as of a review from before they were.
+  FiefReviewRecords records = 9;
+}
+
+// FiefRecordedValue is a fief's value by the latest prices there were.
+message FiefRecordedValue {
+  Money value = 1;
+  // The highest value it had had.
+  Money peak = 2;
+  // The day of the oldest price it is by, as 2026-03-02; empty for a fief that
+  // held only cash.
+  string priced_on = 3;
+  // Whether one of the prices was too old for the value to raise the peak.
+  bool by_old_prices = 4;
+}
+
+// FiefRecordedHolding is what the fief held of an instrument.
+message FiefRecordedHolding {
+  Instrument instrument = 1;
+  string quantity = 2;
+  Money cost = 3;
+}
+
+// FiefReviewRecords are the figures stored with a review. Each that isn't known
+// has its reason in the field beside it, and none is then shown as zero.
+message FiefReviewRecords {
+  FiefRecordedValue value = 1;
+  FiefValueUnknown value_unknown = 2;
+  // How far the value was below the peak, in percent of the peak.
+  string fall_percent_of_peak = 3;
+  FiefValueUnknown fall_unknown = 4;
+  // The fief's drawdown limit then; empty with no reason when it had none.
+  string drawdown_limit_percent_of_peak = 5;
+  FiefValueUnknown drawdown_limit_unknown = 6;
+  // What it held, which is nothing when empty with no reason.
+  repeated FiefRecordedHolding holdings = 7;
+  FiefValueUnknown holdings_unknown = 8;
+}
+
+// FiefSpanFill is a fill with its order.
+message FiefSpanFill {
+  FiefOrder order = 1;
+  FiefFill fill = 2;
+}
+
+// FiefSpan is what the core recorded of a fief in a span of time, each list the
+// latest first and of 100 at the most.
+message FiefSpan {
+  // As ListFiefHistory has them: changes of state, a suspension and a kill among
+  // them, decisions on the terms and breaches.
+  repeated FiefHistoryEntry history = 1;
+  repeated FiefSpanFill fills = 2;
+  // The orders that ended: filled whole, cancelled or given up.
+  repeated FiefOrder ended_orders = 3;
+  // The intents a rule denied, each with the rule.
+  repeated FiefOrder denied_orders = 4;
+  // Whether one of the lists had more.
+  bool more = 5;
+}
+
+message GetFiefWakeRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  string wake_id = 4;
+}
+
+message GetFiefWakeResponse {
+  FiefWake wake = 1;
+  // Unset when the wake has none, and when wake.withheld is set.
+  FiefReview review = 2;
+  // The orders of the intents sent in the wake, in the order they were sent, 100
+  // at the most.
+  repeated FiefOrder orders = 3;
+  bool more_orders = 4;
+  // What happened between the review before this one and this one, unset without
+  // both, and what happened since this one.
+  FiefSpan between = 5;
+  FiefSpan since = 6;
 }

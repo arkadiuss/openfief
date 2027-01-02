@@ -230,6 +230,7 @@ func actionKinds() map[AuditAction][]RefKind {
 	maps.Copy(out, changeActionKinds())
 	maps.Copy(out, approvalActionKinds())
 	maps.Copy(out, tradingActionKinds())
+	maps.Copy(out, signatureActionKinds())
 	return out
 }
 
@@ -653,7 +654,7 @@ func (e *AuditEntry) validateShape() error {
 	switch {
 	case isGrantAction(e.Action):
 		return validateGrantRefs(e.Refs)
-	case e.Action == ActionModelCall || e.Action == ActionModelCallResult:
+	case slices.Contains([]AuditAction{ActionModelCall, ActionModelCallResult}, e.Action):
 		return validateModelEntry(e)
 	case e.Action == ActionModelSettingsChanged:
 		return validateSettingsEntry(e)
@@ -665,6 +666,8 @@ func (e *AuditEntry) validateShape() error {
 		return validateApprovalEntry(e)
 	case isTradingAction(e.Action):
 		return validateTradingEntry(e)
+	case isSignatureAction(e.Action):
+		return validateSignatureEntry(e)
 	case e.Action == ActionMaintainerRun, e.Action == ActionMaintainerProposalDropped,
 		e.Action == ActionMaintainerProposalApplied, e.Action == ActionMaintainerProposalDismissed:
 		return validateMaintainerEntry(e)

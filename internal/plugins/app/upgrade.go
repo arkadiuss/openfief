@@ -30,6 +30,17 @@ type UpgradeProposal struct {
 	// Diff is what the new version requests beyond the installed one, and
 	// what it no longer requests.
 	Diff plugins.PermissionsDiff
+	// Regranted is what the new grant approves that the installed grant
+	// doesn't, beyond Diff.Added: such as a permission the owner took away.
+	Regranted plugins.Permissions
+	// Settings is how the config schemas of the two versions' signed
+	// manifests differ (D-308).
+	Settings plugins.SettingsDiff
+	// SettingsUnknown says why the installed version's settings couldn't be
+	// read, and Settings then compares nothing; nil when they could.
+	SettingsUnknown error
+	// Secrecy is which settings either version marks as secret.
+	Secrecy plugins.Secrecy
 }
 
 // PrepareUpgrade resolves the version against the catalog and the
@@ -40,7 +51,7 @@ type UpgradeProposal struct {
 // An instance that isn't installed fails with ErrNotInstalled, and a
 // version that would name another instance's Secret with ErrSecretInUse.
 func (in *Installer) PrepareUpgrade(ctx context.Context, store InstanceStore, req UpgradeRequest) (UpgradeProposal, error) {
-	current, _, err := store.Get(ctx, req.Instance)
+	current, granted, err := store.Get(ctx, req.Instance)
 	if err != nil {
 		return UpgradeProposal{}, fmt.Errorf("upgrade %q: %w", req.Instance, err)
 	}
@@ -76,10 +87,41 @@ func (in *Installer) PrepareUpgrade(ctx context.Context, store InstanceStore, re
 	if decision.Trust == plugins.Verified {
 		out.Entry = src.Entry
 	}
+	in.compare(ctx, &out, image, &granted)
 	if out.Shared, err = upgradeShared(ctx, store, &out); err != nil {
 		return UpgradeProposal{}, fmt.Errorf("upgrade %q: %w", req.Instance, err)
 	}
 	return out, nil
+}
+
+// compare sets on out what the new version changes against the installed
+// one beyond its requested permissions: what its grant approves that granted
+// doesn't, its settings, read from the signed manifest of image, the
+// installed version's, and which of them are secret (D-308).
+func (in *Installer) compare(ctx context.Context, out *UpgradeProposal, image plugins.ImageRef, granted *plugins.Grant) {
+	held, to := granted.Permissions, out.Plugin.Requested()
+	again := plugins.DiffPermissions(&held, &to).Added
+	out.Regranted = plugins.DiffPermissions(&out.Diff.Added, &again).Added
+	schema, unknown := in.signedSchema(ctx, image)
+	out.SettingsUnknown = unknown
+	if unknown == nil {
+		out.Settings = plugins.DiffSettings(schema, out.Plugin.Manifest.ConfigSchema)
+	}
+	// The Plugin's own copy is read only for its marks, which hide values.
+	out.Secrecy = plugins.SecretSettings(schema, out.From.Manifest.ConfigSchema, out.Plugin.Manifest.ConfigSchema)
+}
+
+// signedSchema reads the config schema of the signed manifest of image, the
+// installed version's, which the Plugin may not repeat (D-308).
+func (in *Installer) signedSchema(ctx context.Context, image plugins.ImageRef) ([]byte, error) {
+	signed, err := in.Images.Inspect(ctx, image)
+	if err != nil {
+		return nil, fmt.Errorf("check image %s: %w", image, err)
+	}
+	if _, err := in.Policy.Decide(&signed, nil); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrNotTrusted, err)
+	}
+	return signed.Manifest.ConfigSchema, nil
 }
 
 // planUpgrade plans the upgrade of current to signed with config and,

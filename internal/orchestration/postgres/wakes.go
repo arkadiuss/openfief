@@ -4,9 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 
@@ -124,7 +122,8 @@ func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.Wa
 // wakeColumns are what scanWake reads.
 const wakeColumns = `SELECT wake_id, name, fief_id, agent_id, cause, due_at, no_prices, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_state, stop_failure, stop_block, awake_at, try, for_at, given_up,
 	(SELECT coalesce(array_agg(e.kind ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id),
-	(SELECT coalesce(array_agg(e.ref ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id)
+	(SELECT coalesce(array_agg(e.ref ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id),
+	EXISTS (SELECT FROM orchestration.review r WHERE r.wake_id = w.wake_id)
 	FROM orchestration.wake w `
 
 func scanWake(row pgx.Row) (app.Wake, error) {
@@ -134,7 +133,7 @@ func scanWake(row pgx.Row) (app.Wake, error) {
 		due, started, ended, stopping, awake *time.Time
 		kinds, refs                          []string
 	)
-	err := row.Scan(&w.ID, &w.Name, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor.State, &w.StopFor.Failure, &w.StopFor.Block, &awake, &w.Try, &w.For, &w.GivenUp, &kinds, &refs)
+	err := row.Scan(&w.ID, &w.Name, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor.State, &w.StopFor.Failure, &w.StopFor.Block, &awake, &w.Try, &w.For, &w.GivenUp, &kinds, &refs, &w.Reviewed)
 	if err != nil {
 		return app.Wake{}, err //nolint:wrapcheck // the callers say what they were reading
 	}
@@ -155,7 +154,7 @@ func (s *Store) Wake(ctx context.Context, id app.WakeID) (app.Wake, error) {
 // NamedWake returns the wake of the agent with the name, or app.ErrUnknownWake. PostgreSQL
 // takes no text with a zero byte, which no name has.
 func (s *Store) NamedWake(ctx context.Context, agent fiefsapp.AgentID, name app.WakeName) (app.Wake, error) {
-	if !utf8.ValidString(string(name)) || strings.ContainsRune(string(name), 0) {
+	if !stored(string(name)) {
 		return app.Wake{}, app.ErrUnknownWake
 	}
 	return s.oneWake(ctx, "WHERE name = $1 AND agent_id = $2", string(name), string(agent))

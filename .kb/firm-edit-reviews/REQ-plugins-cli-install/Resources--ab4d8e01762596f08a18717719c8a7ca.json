@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/kube/instances.go",
   "symbol": "Resources",
   "verdict": "keeps",
-  "note": "Keeps: the new part is written to the Plugin and the grant after the owner was shown it. The author allowed checked reviews on 2026-12-24.",
+  "note": "Leaves out only the config schema, which asks for no permission; what was verified and shown is what is applied.",
   "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
-  "codeHash": "sha256:506b57a778892002d402787c646e9b55c855fab60a08bbc4646c5705f4548c14",
-  "startLine": 263,
+  "codeHash": "sha256:a58f0d54ca7e7f84984d1f91ea6f889ab751890add8b78b0818a9b29b2f451e6",
+  "startLine": 264,
   "endLine": 327,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "recordedAt": "2027-01-02T03:30:25.374Z"
 }

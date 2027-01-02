@@ -1672,3 +1672,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2bdc844f6667
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-reset
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:56:46.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36bf4c86acac
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-reset
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:56:47.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dac31324cb33
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:18:11.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaea99c65e3f
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:18:11.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04c7240458a7
+  - type: implements
+    from: SYM-m1-plugins-operator-status-uptodatecondition
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:17.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-383c4d290bc0
+  - type: covered_by
+    from: SYM-m1-plugins-operator-status-uptodatecondition
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:17.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2ce035db1e2

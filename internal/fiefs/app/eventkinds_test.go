@@ -61,6 +61,7 @@ func kindTexts() []string {
 		"fill.invalid_order",
 		"fill.no_time",
 		"fill.other_account",
+		"fill.other_figures",
 		"fill.outside_fief",
 		"fill.unexplained",
 		"fill.unknown_intent",

@@ -1827,6 +1827,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-428ce62a75de
   - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-reset
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:49:42.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0ef35188f5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-review-reset
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:49:43.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6b5c350151d
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getpagetoken
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:15:26.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b6db532c7c8
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getpagetoken
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:15:26.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e99b5e48bef
+  - type: implements
     from: SYM-m1-fiefs-app-closes-storedcloses-check
     to: REQ-execution-drawdown-latest-prices
     created_at: 2027-01-02T06:22:23.331Z

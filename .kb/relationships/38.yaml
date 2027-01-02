@@ -2050,6 +2050,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee9f1f9da43a
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-shards
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:10:30.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2ee828517a5
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-sweptcore
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:31:44.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6e3b537c8f0
+  - type: implements
+    from: SYM-m1-orchestration-review-review-check
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T16:51:08.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61753728cf68
+  - type: covered_by
+    from: SYM-m1-orchestration-review-review-check
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T16:51:08.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-767c7514bd18
+  - type: implements
+    from: SYM-m1-views-app-fiefview-wakes-views-withwakes
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:36:11.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b395d9c0f5f
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-views-withwakes
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:36:11.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0d6ec5b37f4
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-views-withwakes
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:36:11.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03a5adf995a1
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-wakes-views-withwakes
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:36:11.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec75bba3e56f
+  - type: implements
+    from: SYM-cmd-core-fiefpages-ordersof
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:45:04.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b7382752036
+  - type: covered_by
+    from: SYM-cmd-core-fiefpages-ordersof
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:45:04.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1255ec0320a2
   - type: implements
     from: SYM-m1-orchestration-app-telling-test-somefiefs
     to: REQ-core-agents-told

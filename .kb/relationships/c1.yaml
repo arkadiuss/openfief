@@ -1875,6 +1875,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-15ed2c565520
+  - type: implements
+    from: SYM-m1-orchestration-app-records-reviewrecords-settlefall
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:56:44.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64376a5ab282
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-settlefall
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:56:44.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e77c6c64c123
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-settlefall
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:56:44.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f17f504182e
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fieforder-getwakeid
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:06:38.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a2cc0df76e8
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fieforder-getwakeid
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:06:38.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd664f03046
   - type: executable_for
     from: SYM-m1-fiefs-app-closes-test-storedmarch-tradingday
     to: TEST-fiefs-app-stored-closes

@@ -244,7 +244,7 @@ func TestOtherAccountsEventHoldsUpNoSettling(t *testing.T) {
 	f.clock.pass(time.Hour)
 	f.conn.Cut(f.clock.now())
 	f.tryFor(t, 3*time.Minute)
-	f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER ALL; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-0'")
+	f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER USER; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-0'")
 	noErr(t, "cancelling at the broker", other.Cancel(t.Context(), "account-0", ref("fief-0", "buy-0")))
 	if err := f.gateway.ReceiveEvents(t.Context()); err == nil {
 		t.Fatal("the other fief's event is booked, though the fief can't be read")
@@ -263,7 +263,7 @@ func TestRepairedFillThatBreachesCancelsAtOnce(t *testing.T) {
 	order := f.placed(t, "buy-1", execution.SideBuy, 10)
 	open := f.placed(t, "open-1", execution.SideBuy, 2)
 	f.run(t)
-	f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER ALL; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
+	f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER USER; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
 	f.conn.Report(f.reported(t, order, &execution.Fill{ID: "exec-dear", Quantity: quantity(10), Price: zloty(t, "600"), Fee: zloty(t, "1"), At: f.at}))
 	// The fill's own halt cancels nothing, since the broker doesn't hear of it.
 	f.conn.FaultNextCancel(slices.Repeat([]brokertest.Fault{brokertest.LoseRequest}, 20)...)

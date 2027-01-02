@@ -1889,6 +1889,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea94b430492d
+  - type: executable_for
+    from: SYM-m1-test-e2e-shardcheck-shardcheck-test-testeverytestrunsinashard
+    to: TEST-tooling-e2e-shards
+    created_at: 2027-01-01T22:11:06.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a44663c54807
+  - type: executable_for
+    from: SYM-release-ci-gate-test-gate
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:20.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee4e0eccd1bf
+  - type: executable_for
+    from: SYM-release-ci-gate-test-yes-if
+    to: TEST-tooling-release-ci-gate
+    created_at: 2027-01-01T23:12:31.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5b32b7183b6
+  - type: implements
+    from: SYM-m1-identity-app-refusedsignatures-withunaudited
+    to: REQ-identity-refused-signature-audited
+    created_at: 2027-01-01T18:04:55.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e55de1fd8bc
+  - type: covered_by
+    from: SYM-m1-identity-app-refusedsignatures-withunaudited
+    to: TEST-identity-refused-signature-audit
+    created_at: 2027-01-01T18:04:55.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15d0f3723750
+  - type: implements
+    from: SYM-m1-plugins-settings-jsontext
+    to: REQ-plugins-cli-upgrade-settings
+    created_at: 2027-01-02T00:10:13.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b00ddd65a76
+  - type: covered_by
+    from: SYM-m1-plugins-settings-jsontext
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:10:13.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8be63a762065
   - type: specified_by
     from: REQ-execution-owners-answer
     to: SCEN-execution-owners-answer

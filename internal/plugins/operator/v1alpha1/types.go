@@ -10,6 +10,12 @@ const (
 	// ConditionReady is True when the plugin's workload is applied and its
 	// Deployment is available.
 	ConditionReady = "Ready"
+	// ConditionUpToDate is True when the version the Plugin asks for is the
+	// one that runs, and False with the reason while it isn't, while an
+	// earlier version may stay Ready (D-308). It is about the generation in
+	// its observedGeneration; before the operator's first answer it is
+	// absent, which reads as Unknown.
+	ConditionUpToDate = "UpToDate"
 	// ConditionApprovalRequired is True when the Plugin requests permissions
 	// its PluginGrant does not approve; status.pendingApproval lists them.
 	ConditionApprovalRequired = "ApprovalRequired"
@@ -35,6 +41,7 @@ const (
 // +kubebuilder:resource:scope=Namespaced,categories=openfief
 // +kubebuilder:validation:XValidation:rule="self.metadata.name.size() <= 56 && self.metadata.name.matches('^[a-z][a-z0-9]*(-[a-z0-9]+)*$')",message="name must be a lower-case DNS label of at most 56 characters that starts with a letter and has no two hyphens in a row, which separate an instance from a Secret role (D-89)"
 // +kubebuilder:printcolumn:name="Ready",type=string,JSONPath=`.status.conditions[?(@.type=="Ready")].status`
+// +kubebuilder:printcolumn:name="Up to date",type=string,JSONPath=`.status.conditions[?(@.type=="UpToDate")].status`
 // +kubebuilder:printcolumn:name="Approval required",type=string,JSONPath=`.status.conditions[?(@.type=="ApprovalRequired")].status`
 // +kubebuilder:printcolumn:name="Signature",type=string,JSONPath=`.status.conditions[?(@.type=="SignatureVerified")].status`
 // +kubebuilder:printcolumn:name="Age",type=date,JSONPath=`.metadata.creationTimestamp`
@@ -57,8 +64,8 @@ type PluginSpec struct {
 	// Manifest is what the plugin requests.
 	Manifest Manifest `json:"manifest"`
 
-	// Config is the plugin's configuration, a JSON object checked against
-	// manifest.configSchema. It must not hold credentials: those belong in
+	// Config is the plugin's configuration, a JSON object checked against the
+	// config schema of the image's signed manifest. It must not hold credentials: those belong in
 	// Secrets (D-29).
 	// +optional
 	// +kubebuilder:validation:Type=object
@@ -149,7 +156,9 @@ type Manifest struct {
 	// +listType=set
 	DataTiers []string `json:"dataTiers,omitempty"`
 
-	// ConfigSchema is the JSON Schema that spec.config must satisfy.
+	// ConfigSchema repeats the JSON Schema of the image's signed manifest.
+	// It need not be here: the operator reads the signed one, and refuses a
+	// copy that differs from it (D-308).
 	// +optional
 	// +kubebuilder:validation:Type=object
 	// +kubebuilder:pruning:PreserveUnknownFields

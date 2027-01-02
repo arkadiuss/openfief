@@ -1812,3 +1812,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9548f8494232
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protoreflect
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:59:34.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-490396e88d9e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-protoreflect
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:59:34.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a47e8547443
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:14:02.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da480befa7e5
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:14:02.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dbf6e96550b

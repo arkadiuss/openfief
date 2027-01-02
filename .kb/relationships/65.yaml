@@ -1882,3 +1882,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba637f21b144
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-getwrittenat
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:25:46.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a4772f7ba33
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-getwrittenat
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:25:46.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c9a1d32583b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantansweredotherfigures
+    to: TEST-core-fill-other-figures
+    created_at: 2027-01-01T17:21:51.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-738b0ff2c0a6
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-holdsspec
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:27:14.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5cd42b8e5af
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-holdsspec
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:27:14.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a61328706bc8
+  - type: executable_for
+    from: SYM-m1-plugins-cli-handover-test-testrunhandover
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:32:49.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b4cd91ba216

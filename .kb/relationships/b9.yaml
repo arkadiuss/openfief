@@ -2190,3 +2190,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e993fbce403a
+  - type: verified_by
+    from: SCEN-orchestration-review-written
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:28:14.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54375f56e199
+  - type: verified_by
+    from: SCEN-orchestration-review-written
+    to: TEST-orchestration-review-tools
+    created_at: 2027-01-01T17:28:15.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-526c76eea59d
+  - type: verified_by
+    from: SCEN-orchestration-review-written
+    to: TEST-sdk-go-agent-review
+    created_at: 2027-01-01T21:23:23.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-783089865488
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewholding-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:21:59.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff9c8ee65e40
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewholding-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:21:59.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4a6b4bc8281

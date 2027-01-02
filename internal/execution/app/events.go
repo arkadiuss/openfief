@@ -77,6 +77,7 @@ func unbookedKind(w Why) fiefsapp.EventKind {
 		WhyFee:           fiefsapp.KindFillFeeNotBookable,
 		WhyNoTime:        fiefsapp.KindFillNoTime,
 		WhyTaken:         fiefsapp.KindFillExecutionIDTaken,
+		WhyOtherFigures:  fiefsapp.KindFillOtherFigures,
 	}[w]
 }
 

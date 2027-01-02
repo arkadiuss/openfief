@@ -2148,3 +2148,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50352706fe7f
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-wake-writereview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T21:09:19.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03119a3389be
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-wake-writereview
+    to: TEST-sdk-go-agent-review
+    created_at: 2027-01-01T21:09:19.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29db9fc8eaea
+  - type: verified_by
+    from: SCEN-views-fief-wake-reads
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:30:48.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dccc7b30b070
+  - type: verified_by
+    from: SCEN-views-fief-wake-reads
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:30:48.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd8a7250a0c2
+  - type: verified_by
+    from: SCEN-views-fief-wake-reads
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:30:48.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bfab6528f16
+  - type: verified_by
+    from: SCEN-core-narrowed-grant-token
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:46:57.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9733dda1819d

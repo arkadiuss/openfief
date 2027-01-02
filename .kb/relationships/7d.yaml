@@ -2078,3 +2078,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b1477f8e7d0
+  - type: executable_for
+    from: SYM-m1-test-e2e-snapshot-test-snapshot-newest
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T23:25:50.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-096a25c835b8
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-swepterror
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:30:33.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7942fe92c2f0
+  - type: implements
+    from: SYM-m1-orchestration-postgres-reviews-store-reviewof
+    to: REQ-orchestration-review-kept
+    created_at: 2027-01-01T17:10:13.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88a44a8f4889
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-reviews-store-reviewof
+    to: TEST-core-agent-review-store
+    created_at: 2027-01-01T17:10:13.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fcd0b51595f
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:41:23.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5ab43b7aaa2
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:41:23.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a231881cfd57
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:41:24.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c3a1e727dc
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:41:24.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff0bbae54ae2
+  - type: specified_by
+    from: REQ-identity-narrowed-plugin-grant-reviewed-again
+    to: SCEN-core-narrowed-grant-token
+    created_at: 2027-01-02T05:47:02.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb3db19661db

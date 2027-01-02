@@ -2015,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9347079bf869
+  - type: implements
+    from: SYM-m1-plugins-cli-cli-exportflags
+    to: REQ-plugins-cli-export
+    created_at: 2027-01-02T00:11:21.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ff22e46760f
+  - type: covered_by
+    from: SYM-m1-plugins-cli-cli-exportflags
+    to: TEST-plugins-cli-export
+    created_at: 2027-01-02T00:11:21.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd0a8969ab18

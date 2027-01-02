@@ -1,9 +1,11 @@
 // Package fiefview holds the views' use cases of the fiefs (docs/DESIGN.md
-// D-55): the list, a fief's page, its orders and its history. They only read.
+// D-55): the list, a fief's page, its orders, its history and the wakes of its
+// agent with their reviews (D-298). They only read.
 //
 // The owner reads all of it. A viewer and a demo session are readers (D-297):
 // each fief is asked about for them before anything of it is read, one they may
 // not see is one there isn't, and what they get of one is views.Fief.ForReader.
+// What an agent wrote in a review, and whether it wrote one, follows the thesis grant.
 // What waits for the owner is the owner's alone. Nobody else reads any of it, and
 // the read API (D-137) serves none of it.
 //
@@ -120,6 +122,7 @@ type Views struct {
 	rights  Rights
 	fiefs   Fiefs
 	orders  Orders
+	wakes   wakePorts
 }
 
 // New returns the use cases over their ports, for the owner alone.
@@ -233,6 +236,9 @@ func (v *Views) Orders(ctx context.Context, by Caller, fief string, awaiting boo
 		return nil, "", fmt.Errorf("listing the fief's orders: %w", err)
 	}
 	out, more := cut(got, size)
+	if err := v.mark(ctx, nil, fief, out); err != nil {
+		return nil, "", err
+	}
 	if !more {
 		return out, "", nil
 	}

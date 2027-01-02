@@ -1729,6 +1729,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-02a52b9b2aad
   - type: implements
+    from: SYM-m1-orchestration-app-records-reviewrecords-limit
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-02T06:00:01.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ba42a7dd5e0
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-limit
+    to: TEST-core-review-records
+    created_at: 2027-01-02T06:00:01.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a7d38ccf384
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-limit
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-02T06:00:01.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c639735b9ed
+  - type: implements
     from: SYM-m1-fiefs-app-closes-pricesread-within
     to: REQ-core-fief-closes-read-once
     created_at: 2027-01-02T06:22:10.135Z

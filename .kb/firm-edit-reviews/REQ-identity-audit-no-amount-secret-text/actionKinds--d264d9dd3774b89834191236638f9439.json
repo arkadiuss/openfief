@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "actionKinds",
   "verdict": "keeps",
-  "note": "Keeps: the trading actions name records by ID and words of closed sets; none of their kinds holds an amount, a secret or free text. The author allowed checked reviews on 2026-12-24.",
+  "note": "The three new actions' entries hold record IDs only, nothing of the credential.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:761107b63ac2d21340c0afd0d028595a30aa350bf65e83adb6575bae2671c446",
+  "codeHash": "sha256:3b3920a2a6790a31f7e09bd50c7cc99011c6ce3e92baededb727094baa039a81",
   "startLine": 202,
-  "endLine": 234,
-  "recordedAt": "2026-12-25T20:14:47.273Z"
+  "endLine": 235,
+  "recordedAt": "2027-01-01T18:56:36.376Z"
 }

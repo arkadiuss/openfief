@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -14,6 +15,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
+	"k8s.io/apimachinery/pkg/util/wait"
 	dynamicfake "k8s.io/client-go/dynamic/fake"
 	"k8s.io/client-go/kubernetes/fake"
 
@@ -289,4 +291,91 @@ func TestAnUninstalledPluginsTokenIsNotTheNewOnes(t *testing.T) {
 	if name, err := callers.VerifyCaller(t.Context(), jwtFor(account)); !errors.Is(err, identityconnect.ErrCallerRefused) {
 		t.Errorf("the token of the plugin that is gone = %q, %v; want it refused", name, err)
 	}
+}
+
+// TestANarrowedGrantEndsARememberedToken checks that the core, which remembers a view plugin's
+// token for five minutes, asks again once the plugin's grant is narrowed or taken back: the one
+// that loses the view capability at every door, and the one that loses its browser path at the
+// door of the plugin that serves browsers.
+func TestANarrowedGrantEndsARememberedToken(t *testing.T) {
+	t.Parallel()
+	both := map[string]any{"capabilities": []any{"view"}, "browserPaths": []any{"/"}}
+	for name, tt := range map[string]struct {
+		effective                   map[string]any
+		viewRefused, browserRefused bool
+	}{
+		"the grant taken back":      {effective: nil, viewRefused: true, browserRefused: true},
+		"view narrowed away":        {effective: map[string]any{"capabilities": []any{"connector"}, "browserPaths": []any{"/"}}, viewRefused: true, browserRefused: true},
+		"the browser path gone":     {effective: map[string]any{"capabilities": []any{"view"}}, browserRefused: true},
+		"nothing it rests on moved": {effective: both},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := newGrantedPlugin(t, both)
+			refused := func(door identityconnect.Callers) bool {
+				_, err := door.VerifyCaller(t.Context(), jwtFor(grantedAccount))
+				return errors.Is(err, identityconnect.ErrCallerRefused)
+			}
+			if refused(g.view) || refused(g.browser) {
+				t.Fatal("refused before the grant changed")
+			}
+			g.regrant(t, tt.effective)
+			if v, b := refused(g.view), refused(g.browser); v != tt.viewRefused || b != tt.browserRefused {
+				t.Errorf("refused of view plugins = %v, of the browsers' plugin = %v; want %v, %v", v, b, tt.viewRefused, tt.browserRefused)
+			}
+			if n := countReviews(g.client); !tt.viewRefused && !tt.browserRefused && n != 2 {
+				t.Errorf("%d reviews, want one a door: a grant that didn't move ends nothing", n)
+			}
+		})
+	}
+}
+
+// grantedAccount is the ServiceAccount of the plugin whose grant a test changes.
+const grantedAccount = "system:serviceaccount:openfief:plugin-ghost"
+
+// grantedPlugin is an installed plugin whose grant a test changes, with the core's two doors for
+// view plugins over the watch of it.
+type grantedPlugin struct {
+	client        *fake.Clientset
+	dyn           *dynamicfake.FakeDynamicClient
+	installed     *viewskube.Plugins
+	plugin        *unstructured.Unstructured
+	view, browser identityconnect.Callers
+}
+
+// newGrantedPlugin installs the plugin ghost, granted effective.
+func newGrantedPlugin(t *testing.T, effective map[string]any) *grantedPlugin {
+	t.Helper()
+	g := &grantedPlugin{plugin: &unstructured.Unstructured{Object: map[string]any{
+		"apiVersion": "openfief.io/v1alpha1", "kind": "Plugin",
+		"metadata": map[string]any{"name": "ghost", "namespace": "openfief", "uid": "uid-one"},
+		"status":   map[string]any{"effective": effective},
+	}}}
+	g.dyn = dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
+		map[schema.GroupVersionResource]string{viewskube.PluginResource(): "PluginList"}, g.plugin)
+	g.client = fake.NewClientset()
+	g.client.PrependReactor("create", "tokenreviews", reviewTokens(map[string]string{jwtFor(grantedAccount): grantedAccount}))
+	g.installed = viewskube.NewPlugins(g.dyn, "openfief", 0)
+	noErr(t, "starting", g.installed.Start(t.Context()))
+	cl := &cluster{client: g.client, dynamic: g.dyn, namespace: "openfief"}
+	view, err := newCallers(cl, g.installed, time.Now, quiet())
+	noErr(t, "wiring", err)
+	browser, err := newBrowserCallers(cl, g.installed, time.Now, quiet())
+	noErr(t, "wiring", err)
+	g.view, g.browser = view, browser
+	return g
+}
+
+// regrant gives the plugin effective, and returns once the watch has it.
+func (g *grantedPlugin) regrant(t *testing.T, effective map[string]any) {
+	t.Helper()
+	next := g.plugin.DeepCopy()
+	next.Object["status"] = map[string]any{"effective": effective}
+	_, err := g.dyn.Resource(viewskube.PluginResource()).Namespace("openfief").Update(t.Context(), next, metav1.UpdateOptions{})
+	noErr(t, "changing the grant", err)
+	want := viewskube.RecordOf(next)
+	noErr(t, "the watch", wait.PollUntilContextTimeout(t.Context(), time.Millisecond, 10*time.Second, true, func(ctx context.Context) (bool, error) {
+		records, listErr := g.installed.InstalledPlugins(ctx)
+		return listErr == nil && len(records) == 1 && slices.Equal(records[0].Effective, want.Effective) && records[0].BrowserPath == want.BrowserPath, nil
+	}))
 }

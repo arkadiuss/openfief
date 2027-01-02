@@ -81,6 +81,7 @@ const (
 	KindFillFeeNotBookable   EventKind = "fill.fee_not_bookable"
 	KindFillNoTime           EventKind = "fill.no_time"
 	KindFillExecutionIDTaken EventKind = "fill.execution_id_taken"
+	KindFillOtherFigures     EventKind = "fill.other_figures"
 )
 
 // The kinds of a breach.
@@ -176,7 +177,7 @@ func eventSubjects() map[EventSubject][]EventKind {
 		SubjectIntent:         {KindIntentRejected, KindIntentReserved, KindIntentAwaitingApproval, KindIntentReleased, KindIntentRouted},
 		SubjectOrder:          {KindOrderWorking, KindOrderPartiallyFilled, KindOrderFilled, KindOrderCancelled, KindOrderCommitted, KindOrderReconciled, KindOrderSending, KindOrderCancelRequested, KindOrderCorrected, KindOrderSettledAtBooked, KindOrderSettledByOwner, KindOrderEndedByList},
 		SubjectPlacement:      {KindPlacementUnknown},
-		SubjectFill:           {KindFillBooked, KindFillOutsideFief, KindFillUnexplained, KindFillUnreadable, KindFillOtherAccount, KindFillUnknownIntent, KindFillInvalidOrder, KindFillFeeNotBookable, KindFillNoTime, KindFillExecutionIDTaken},
+		SubjectFill:           {KindFillBooked, KindFillOutsideFief, KindFillUnexplained, KindFillUnreadable, KindFillOtherAccount, KindFillUnknownIntent, KindFillInvalidOrder, KindFillFeeNotBookable, KindFillNoTime, KindFillExecutionIDTaken, KindFillOtherFigures},
 		SubjectBreach:         {KindBreachPastLimit, KindBreachPastOrder, KindBreachPastReservation, KindBreachFeePastReservation, KindBreachPastLease, KindBreachPastHoldings, KindBreachPastFeeSchedule, KindBreachFeeNotChecked, KindBreachPastFeeRule},
 		SubjectReconciliation: {KindReconciliationUnreportedFill, KindReconciliationMissingFill, KindReconciliationUnreportedEnd, KindReconciliationOverbooked, KindReconciliationUnknownOrder, KindReconciliationStillOpen, KindReconciliationOtherTerms, KindReconciliationDuplicateOrder, KindReconciliationMissingUnits, KindReconciliationMissingCash, KindReconciliationOtherUnits, KindReconciliationOtherCash, KindReconciliationDirectOrder},
 		SubjectBrokerEvent:    {KindBrokerEventUnreadable, KindBrokerEventRefused},

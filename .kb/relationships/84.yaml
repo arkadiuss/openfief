@@ -2057,6 +2057,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e993b13bfc1
+  - type: executable_for
+    from: SYM-m1-valuation-eodhd-usage-test-testnothingisusedbeforethedaysfirstrequest
+    to: TEST-valuation-eodhd-usage
+    created_at: 2027-01-01T19:52:38.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0739e742bf8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getreview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:00:12.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1fc450b9b5e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writereviewrequest-getreview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:00:13.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45ead6ec4103
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspan-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:36:13.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e267e284aee7
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspan-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:36:13.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d54456cb26ed
   - type: implements
     from: SYM-m1-cmd-core-trading-newdemotrading
     to: REQ-core-trading-handed
@@ -2078,6 +2113,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-300dcd858c1a
+  - type: implements
+    from: SYM-m1-plugins-cli-handover-renderhandover
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:31:18.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61d9271535e3
+  - type: covered_by
+    from: SYM-m1-plugins-cli-handover-renderhandover
+    to: TEST-plugins-cli-handover
+    created_at: 2027-01-02T01:31:19.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c322c832cc94
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-oneaccount-sleeveaccounts
     to: TEST-core-budget-ledger
@@ -2113,3 +2162,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d447d394dd6
+  - type: executable_for
+    from: SYM-m1-orchestration-connectapi-convert-fuzz-internal-test-checktakenorder
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2027-01-02T06:46:29.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b60bee1c666

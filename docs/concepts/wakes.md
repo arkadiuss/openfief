@@ -97,7 +97,13 @@ stateDiagram-v2
 
 **Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made ([wakeaudit.go](../../cmd/core/wakeaudit.go)). A wake's entry, `wake_changed`, says why it was recorded or what it failed for, and a setting is a `fief_changed` in the owner's name. The owner sets the schedule and the cap in their own session.
 
-**What is forgotten.** `Wakes.Forget` deletes an event 90 days after the last wake that took it ended, and a wake after a year. The audit log keeps the states of each. An event the agent hasn't been told of stays, and so does one that was set aside, until the owner has seen it. An event delivered again after it was forgotten counts as new.
+**What is forgotten.** `Wakes.Forget` deletes an event 90 days after the last wake that took it ended, and a wake after a year. A review stays, and of a wake that ended without one nothing stays here. The audit log keeps the states of each. An event the agent hasn't been told of stays, and so does one that was set aside, until the owner has seen it. An event delivered again after it was forgotten counts as new.
+
+**Reviews are kept.** An agent's [review](../glossary.md) of its fief is stored with the wake it was written in (D-298), one per wake at most. The database refuses to change or delete one, and forgetting a wake leaves its review, which for that reason keeps the wake's cause, when it began and the kinds of the events it told the agent of, as the core had them. A wake that ended without one is told from the others by that (`app.Wake.Reviewed`). The review keeps the wake's name too, by which the owner's reads name a wake: its number is one sequence for the install and is shown to nobody. A review holds the agent's text, which no log has (GR-12) and which has no character that hides or turns it ([review.go](../../internal/orchestration/review.go)). Its entry in the [audit log](identity.md#audit-log) names the fief, the wake and the thesis version, in the transaction that stores it ([wakeaudit.go](../../cmd/core/wakeaudit.go)). The agent writes it with [`WriteReview`](agents.md#the-review).
+
+**A review's records** ([records.go](../../internal/orchestration/app/records.go)) are the core's figures of the fief as the review was written (D-320), stored with it in its transaction and guarded against change as it is. They are read through the `Figures` port, apart in that transaction, so that a read that fails leaves the review stored with the figures not known ([Agents](agents.md#the-review)).
+
+**The owner's list of wakes** ([listed.go](../../internal/orchestration/postgres/listed.go)) is a fief's wakes newest first, a page at a time, each with when it began, why, what it told the agent of, how it stands and whether it has a review. A wake that is forgotten is still in it when it left a review, whichever install of the agent wrote it, with what the review keeps of it; how it ended is gone. The event kinds of a wake without a review are gone once its events are forgotten.
 
 ## Settings
 
@@ -161,3 +167,4 @@ sequenceDiagram
 - Price triggers and the reader's notes, two kinds of event that nothing sends.
 - A trading calendar of a real exchange.
 - The pages where the owner sees and sets a schedule.
+- The page of a fief's wakes and [reviews](agents.md#the-review) (D-298). The core serves them ([Fiefs](fiefs.md#wakes-and-reviews)).

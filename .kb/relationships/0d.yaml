@@ -1596,6 +1596,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-45f4dff9f3a5
   - type: implements
+    from: SYM-m1-orchestration-review-unshown
+    to: REQ-orchestration-review-shape
+    created_at: 2027-01-01T19:26:09.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd2a44a25790
+  - type: covered_by
+    from: SYM-m1-orchestration-review-unshown
+    to: TEST-orchestration-review
+    created_at: 2027-01-01T19:26:09.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6e40b44946
+  - type: implements
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:31:36.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb7b245dff53
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:31:36.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2fefac7aa36
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:31:36.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11e072e6c6e8
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefwake-forreader
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:31:36.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dddf4c84ecf
+  - type: implements
     from: SYM-m1-execution-app-accountfigures-newaccountfigures
     to: REQ-core-fief-account-money
     created_at: 2027-01-02T04:02:21.541Z
@@ -1644,3 +1686,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79fcdb239fb5
+  - type: executable_for
+    from: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkrow
+    to: TEST-ingest-xtb-xlsx
+    created_at: 2027-01-02T06:39:24.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46a8c5bf1eb3

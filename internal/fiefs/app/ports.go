@@ -102,6 +102,10 @@ type Record struct {
 	// Lots are the fief's own, each opened by one of its buys' fills. How a
 	// fief appears in the account's ledger is open (OQ-33).
 	Lots []ledger.Lot
+	// LotTimes is when the broker filled the buy of each lot, by the fill that
+	// opened it: what orders the lots of one day (ConsumeLots). It lacks one
+	// whose time isn't stored.
+	LotTimes map[fiefs.FillID]time.Time
 	// Version counts the changes to the fief. A change is stored only over the
 	// version it was computed from.
 	Version int64

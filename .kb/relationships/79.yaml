@@ -1994,6 +1994,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47ba2209c203
+  - type: executable_for
+    from: SYM-m1-cmd-core-ownersweep-test-owneronlyprocedures
+    to: TEST-identity-owner-only-sweep
+    created_at: 2027-01-01T20:32:26.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2df5fcd61705
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-areview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:30:33.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-923cd76e03ff
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-string
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T17:56:59.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e6d4961411
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-writtenreview-string
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T17:56:59.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1347ac23247c
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-getintention
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:24:10.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8add2745a802
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-getintention
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:24:11.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac774ed7c3f5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-getthesisholds
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:26:10.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c43ba6e694f2
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-getthesisholds
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:26:10.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51094c182d26
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspanfill-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:35:21.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2513a6dd5cca
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspanfill-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:35:21.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad8a0001efe2
+  - type: implements
+    from: SYM-m1-plugins-kube-instances-uptodate
+    to: REQ-plugins-up-to-date
+    created_at: 2027-01-02T01:56:53.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eaa9039edea
+  - type: covered_by
+    from: SYM-m1-plugins-kube-instances-uptodate
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:56:53.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fa17cf2d01b
   - type: implements
     from: SYM-m1-fiefs-app-closes-marketdays
     to: REQ-execution-stored-closes

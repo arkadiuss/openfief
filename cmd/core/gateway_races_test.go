@@ -227,7 +227,7 @@ func TestKeptFillIsBookedBeforeTheNextEvent(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	order := f.placed(t, "buy-1", execution.SideBuy, 10)
-	f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER ALL; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
+	f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER USER; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
 	f.brokerFills(t, order, 4)
 	noErr(t, "receiving", f.gateway.ReceiveEvents(t.Context()))
 	f.sql(t, "UPDATE fiefs.fief SET reserved = reserved - 1 WHERE fief_id = 'fief-1'")

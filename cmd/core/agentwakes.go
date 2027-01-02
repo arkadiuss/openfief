@@ -28,9 +28,9 @@ type agentWakes struct {
 	log      *slog.Logger
 }
 
-// newAgentWakes returns the wakes over d's database: f are the fiefs there, venue and prices
-// their market's days and stored prices, and gate says whether agents may run.
-func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, venue venueCalendar, prices pricesBetween, gate agentGate) (*agentWakes, error) {
+// newAgentWakes returns the wakes over d's database: f are the fiefs there and worth values them,
+// venue and prices are their market's days and stored prices, and gate says whether agents may run.
+func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, worth fiefValuer, venue venueCalendar, prices pricesBetween, gate agentGate) (*agentWakes, error) {
 	runner := d.runner
 	if runner == nil {
 		runner = startsNobody{}
@@ -45,7 +45,8 @@ func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, venue venueCalendar, price
 			tx, ok := txOf(ctx)
 			return tx.Tx, ok
 		}},
-		Auditor: &tradingAudit{queue: d.changes, fiefs: store, theses: theses}, Limits: orchestration.DefaultLimits(), Location: d.loc, Now: d.now,
+		Auditor: &tradingAudit{queue: d.changes, fiefs: store, theses: theses},
+		Figures: reviewFigures{pages: &fiefPages{fiefs: store, values: worth, log: d.log}}, Limits: orchestration.DefaultLimits(), Location: d.loc, Now: d.now,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("the agents' wakes: %w", err)

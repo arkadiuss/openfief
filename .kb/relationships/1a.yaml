@@ -1763,3 +1763,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-313d15472ac3
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken-wakesnumbered
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:46:22.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52443ff59f73
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeevent-number
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:03:23.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3553c553b47
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeevent-number
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:03:23.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96de9ef8e6af
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:17:44.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78cd5bab2a34
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:17:44.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fb661a47bdf
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-getsymbol
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:19:13.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-477f2f90382a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-getsymbol
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:19:13.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87aa6b4b3749
+  - type: implements
+    from: SYM-m1-plugins-kube-handover-instances-object
+    to: REQ-plugins-cli-handover
+    created_at: 2027-01-02T01:30:10.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d8b4156740f
+  - type: covered_by
+    from: SYM-m1-plugins-kube-handover-instances-object
+    to: TEST-plugins-handover-cluster
+    created_at: 2027-01-02T01:30:10.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbcaa2b3d38d

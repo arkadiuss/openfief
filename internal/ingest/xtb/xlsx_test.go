@@ -83,6 +83,10 @@ func TestReadWorkbookBounds(t *testing.T) {
 			wantCells: 1000, wantColumns: maxColumns,
 		},
 		{
+			name: "a cell without a reference past the last column", sheets: one,
+			data: `<row><c r="XFD1"><v>1</v></c><c><v>2</v></c></row>`, lim: defaultLimits(), wantErr: ErrNotWorkbook,
+		},
+		{
 			name: "cells over the limit", sheets: one, data: `<row><c><v>1</v></c><c><v>2</v></c><c><v>3</v></c></row>`,
 			lim: tiny(func(l *limits) { l.cells = 2 }), wantErr: ErrTooLarge,
 		},

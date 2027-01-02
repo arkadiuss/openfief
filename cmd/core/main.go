@@ -64,6 +64,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -72,8 +73,13 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
+	"github.com/arkadiuss/openfief/internal/ingest"
+	ingestapp "github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 const (
@@ -88,7 +94,7 @@ func main() {
 		err := play(ctx, os.Args[1:], os.Getenv, log)
 		stop()
 		if err != nil {
-			log.Error("the demo's history isn't there", "error", err)
+			log.Error("the demo's history isn't there", "error", kernel.LogSafe(err, pastFailures()...))
 			os.Exit(1)
 		}
 		return
@@ -102,9 +108,34 @@ func main() {
 	err = run(ctx, &cmd, os.Stdout, log)
 	stop()
 	if err != nil {
-		log.Error("core failed", "command", cmd.Name, "error", err)
+		log.Error("core failed", "command", cmd.Name, "error", commandFailure(err))
 		os.Exit(1)
 	}
+}
+
+// commandFailures are the errors a command may end with whose text is fixed, so its last log
+// line may say it (GR-12). Any other failure is named by its type and SQLSTATE only: its text
+// may quote a row.
+func commandFailures() []error {
+	return []error{
+		context.Canceled, context.DeadlineExceeded,
+		errUsage, errBadAuthz, errNoSpiceDBKey, errNoSpiceDBEndpoint, errSpiceDBSilent, errBadTrading, errShutdownTooShort,
+		errOldDatabase, errNoCluster,
+		identity.ErrOriginNotAllowed, identity.ErrInvalidOrigin, identity.ErrInvalidName, identity.ErrInvalidTTL, identity.ErrInvalidID,
+		identityapp.ErrUnknownToken, identityapp.ErrTokenRevoked,
+		ingest.ErrAccountNotBound, ingest.ErrInvalidInstanceName, ingestapp.ErrSyncRunning, ingestapp.ErrConnectorUnavailable, ingestapp.ErrConnectorFailed,
+		ledger.ErrInvalidAccount,
+	}
+}
+
+// commandFailure is what the last log line of a command says of its failure, with what to do
+// where the fixed text alone doesn't say it.
+func commandFailure(err error) string {
+	said := kernel.LogSafe(err, commandFailures()...)
+	if errors.Is(err, identity.ErrOriginNotAllowed) {
+		said += ": add it to " + authOriginsEnv + " (docs/guides/expose.md)"
+	}
+	return said
 }
 
 // runCheck runs the check command cmd names over d's database: check

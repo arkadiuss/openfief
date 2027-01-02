@@ -77,6 +77,17 @@ func pastPlayer() func(ctx context.Context, args []string, getenv func(string) s
 	}
 }
 
+// pastFailures are the errors the demo's history may end with whose text is fixed, so its log
+// line may say it (GR-12): each says what to do.
+func pastFailures() []error {
+	return []error{
+		context.Canceled, context.DeadlineExceeded,
+		errNoDemoDSN, errNoAgentNamed, errNotADemo, errNotMigrated, errPastBegun, errNoAgentRuns, errOtherAgent,
+		errNoPlugin, errPluginLeaves, errNoImageRuns, errKills, errNoClose, errNoItem, errNotTaken, errNotApproved,
+		errNotPlayedOut, errWakeFailed, errWakesOn,
+	}
+}
+
 // parsePast reads the arguments.
 func parsePast(args []string, getenv func(string) string) (pastConfig, error) {
 	cfg := pastConfig{DSN: getenv(demoDSNEnv), Now: time.Now}

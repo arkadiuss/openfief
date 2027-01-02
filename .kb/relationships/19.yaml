@@ -1763,6 +1763,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc84442f6121
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-unknownview
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:43:46.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7407246581f3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-unknownview
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:43:47.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8f232a6440f
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-unknownview
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:43:47.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedd8994e825
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-unknownview
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:43:47.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56cfb987f746
+  - type: executable_for
+    from: SYM-fief-wake-reads-testareviewfollowsthethesisgrant
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:50:31.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b34cf5459cc6
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeevent-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:02:59.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74377d372284
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeevent-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:02:59.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd780dcba3d0
   - type: executable_for
     from: SYM-m1-execution-app-accountfigures-test-oneaccount
     to: TEST-execution-account-figures

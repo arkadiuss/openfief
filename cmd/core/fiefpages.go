@@ -24,6 +24,7 @@ import (
 	ingestapp "github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 	"github.com/arkadiuss/openfief/internal/thesis"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
@@ -67,6 +68,9 @@ type fiefPages struct {
 	connections tradingConnections
 	// agents tell whether a fief's agent is still installed, nil where nobody can say.
 	agents *fiefAccess
+	// wakes reads the wakes of the fiefs' agents, and names the instruments' display names, nil for none.
+	wakes *fiefWakes
+	names fiefview.Names
 	// closes tells which of the instruments a fief may trade have a price today.
 	closes ingestapp.StoredCloses
 	today  func() kernel.Date
@@ -91,8 +95,12 @@ func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves, imports: d.ledger,
 		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db), agents: agents,
 	}
+	out.wakes = &fiefWakes{store: orchestrationpg.New(db), pages: out}
+	if d.names != nil {
+		out.names = d.names
+	}
 	if t != nil {
-		out.values, out.connections = t.worth, t.connections
+		out.values, out.connections, out.wakes.agents = t.worth, t.connections, t.wakes
 	}
 	return out
 }
@@ -104,7 +112,8 @@ func newFiefPages(d *connectorDeps, t *trading, agents *fiefAccess) *fiefPages {
 // responses.
 func withFiefService(h http.Handler, pages *fiefPages, auth *identityapp.Auth, origins identity.Origins, authz identityapp.Authorizer, browser identityconnect.Callers, log *slog.Logger) http.Handler {
 	owners := &ownerSessions{auth: auth, origins: origins, noSession: fiefview.ErrNoSession, notOwner: fiefview.ErrNotOwner}
-	uses := fiefview.New(owners, pages, pages).WithReaders(fiefReaders{auth: auth, origins: origins}, identityapp.FiefRights(authz))
+	uses := fiefview.New(owners, pages, pages).WithReaders(fiefReaders{auth: auth, origins: origins}, identityapp.FiefRights(authz)).
+		WithWakes(pages.wakes, fiefTrades{pages: pages}, pages.names)
 	path, handler := connectapi.NewFiefs(uses, identityconnect.NewCallerInterceptor(browser, log), log)
 	mux := http.NewServeMux()
 	mux.Handle(path, noStore(handler))
@@ -303,23 +312,7 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the store says what it did
 	}
-	ended, err := p.ends(ctx, fiefs.ID(fief))
-	if err != nil {
-		return nil, err
-	}
-	out := make([]views.FiefOrder, 0, len(listed))
-	for _, l := range listed {
-		o, err := p.order(ctx, l.ID)
-		if err != nil {
-			return nil, err
-		}
-		if o.Unreadable {
-			o.Status = string(l.State)
-		}
-		o.SubmittedAt, o.Unaccounted, o.SettledAt = l.SubmittedAt, string(ended.unaccounted[l.ID]), ended.settled[l.ID]
-		out = append(out, o)
-	}
-	return out, nil
+	return p.ordersOf(ctx, fiefs.ID(fief), listed)
 }
 
 // OrderOf returns the ID of the fief's order that views.FiefOrderAlias names alias.
@@ -336,6 +329,27 @@ func (p *fiefPages) OrderOf(ctx context.Context, fief, alias string) (string, er
 		return "", err //nolint:wrapcheck // the store says what it did
 	}
 	return string(id), nil
+}
+
+// ordersOf reads the orders of the fief's listed intents.
+func (p *fiefPages) ordersOf(ctx context.Context, fief fiefs.ID, listed []executionapp.ListedIntent) ([]views.FiefOrder, error) {
+	ended, err := p.ends(ctx, fief)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]views.FiefOrder, 0, len(listed))
+	for _, l := range listed {
+		o, err := p.order(ctx, l.ID)
+		if err != nil {
+			return nil, err
+		}
+		if o.Unreadable {
+			o.Status = string(l.State)
+		}
+		o.SubmittedAt, o.Unaccounted, o.SettledAt = l.SubmittedAt, string(ended.unaccounted[l.ID]), ended.settled[l.ID]
+		out = append(out, o)
+	}
+	return out, nil
 }
 
 func (p *fiefPages) listed(ctx context.Context, after string, limit int) ([]fiefsapp.Listed, error) {
@@ -530,6 +544,11 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 	return out, nil
 }
 
+// logUnread logs, by its class alone, why a fief's record couldn't be read.
+func (p *fiefPages) logUnread(ctx context.Context, err error) {
+	p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's record can't be read for a review", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, fiefsapp.ErrCorrupt)))
+}
+
 // disputedView returns the newest of the disputed closes, as many as a page shows.
 func disputedView(closes []fiefsapp.DisputedClose) []views.FiefDisputedPrice {
 	if len(closes) == 0 {
@@ -628,7 +647,7 @@ func orderView(p *executionapp.Placed) views.FiefOrder {
 	out := views.FiefOrder{
 		ID: string(i.ID), Status: string(i.State), Owners: i.Origin == execution.OriginSellAll, ByHand: i.Route == execution.RouteByHand,
 		Sale: i.Side == execution.SideSell, Instrument: i.Instrument, Quantity: i.Quantity, Limit: i.Limit,
-		ThesisVersion: i.ThesisVersion, ExpiresAt: p.ExpiresAt, Decision: decisionView(&i.Decision),
+		ThesisVersion: i.ThesisVersion, ExpiresAt: p.ExpiresAt, Decision: decisionView(&i.Decision), Wake: p.Wake,
 	}
 	if i.RoutingDecision.Outcome != "" {
 		d := decisionView(&i.RoutingDecision)

@@ -1728,3 +1728,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3408d61adb96
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefintentcounts
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:07:03.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8688bf972d1
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefintentcounts
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:07:03.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76c5127992f8
+  - type: executable_for
+    from: SYM-m1-plugins-settings-test-testsecretsettings
+    to: TEST-plugins-settings
+    created_at: 2027-01-02T00:13:16.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88001b12202d
+  - type: executable_for
+    from: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkkept
+    to: TEST-ingest-xtb-xlsx
+    created_at: 2027-01-02T06:46:06.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3201a673274f

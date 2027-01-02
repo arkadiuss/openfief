@@ -10,7 +10,7 @@ id: TEST-e2e-exposure
 type: test
 proof_contract:
   version: kibi.proof-contract.v1
-  integration: e2e
+  integration: e2e-bundle
   required_proofs:
     - symbol_id: SYM-e2e-exposure-test-bundle-exposure
       target: default

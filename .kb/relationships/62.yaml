@@ -2183,3 +2183,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3cb7ce4a572
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-writereview
+    to: REQ-orchestration-review-written
+    created_at: 2027-01-01T18:02:02.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18efc07945a6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-writereview
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-01T18:02:02.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe97799c0ad6
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-review-review
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:03:11.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c21c93853754
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-review-review
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:03:11.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f840fd4ca829
+  - type: implements
+    from: SYM-m1-orchestration-postgres-listed-store-listed
+    to: REQ-orchestration-wakes-listed
+    created_at: 2027-01-01T21:44:04.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09ef16adefcd
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-listed-store-listed
+    to: TEST-orchestration-wakes-listed
+    created_at: 2027-01-01T21:44:04.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ddd13c2f6b5
+  - type: executable_for
+    from: SYM-m1-plugins-operator-uptodate-test-testcluster-ask
+    to: TEST-plugins-up-to-date
+    created_at: 2027-01-02T01:57:39.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa4cf61e254f

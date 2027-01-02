@@ -2023,6 +2023,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5a7f07c0331e
   - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-wakeview
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:42:42.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-698019ac4370
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-wakeview
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:42:42.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57101a658220
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-wakeview
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:42:42.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d41b0e6db7ed
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-wakeview
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:42:42.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6aeeb3bf7ca4
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakecause-enum
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:01:22.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2751424a62
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakecause-enum
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:01:22.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2846aa5eac12
+  - type: implements
+    from: SYM-m1-test-e2e-snapshotcheck-compare-surplus
+    to: REQ-tooling-upgrade-new-day
+    created_at: 2027-01-01T23:24:20.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6ec20efd634
+  - type: covered_by
+    from: SYM-m1-test-e2e-snapshotcheck-compare-surplus
+    to: TEST-tooling-snapshotcheck
+    created_at: 2027-01-01T23:24:20.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15a699cd5550
+  - type: executable_for
+    from: SYM-m1-test-e2e-snapshot-test-datedcolumn
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2027-01-01T23:25:39.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb9c4c33fb9b
+  - type: implements
     from: SYM-m1-fiefs-app-closes-readfor
     to: REQ-core-fief-closes-read-once
     created_at: 2027-01-02T06:21:45.135Z
@@ -2043,3 +2106,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-62ae9b902425
+  - type: executable_for
+    from: SYM-m1-cmd-core-viewplugingate-test-newgrantedplugin
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:54:08.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9e6ac0b0aef

@@ -1924,6 +1924,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da7a6faeca4d
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-review-told
+    to: REQ-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:03:41.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-435ea97c5abe
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-review-told
+    to: TEST-plugins-agent-scripted-review
+    created_at: 2027-01-01T21:03:41.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84919d76ce2f
+  - type: specified_by
+    from: REQ-execution-wake-intents
+    to: SCEN-execution-wake-intents
+    created_at: 2027-01-02T00:40:14.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18c4ad5d05ee
+  - type: implements
+    from: SYM-m1-execution-postgres-wakes-store-lastsymbols
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:41:47.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45dccaa43ba3
+  - type: covered_by
+    from: SYM-m1-execution-postgres-wakes-store-lastsymbols
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:47.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dede872a332a
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewholding-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:21:47.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca02b6c0a31a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewholding-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:21:48.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1857d0319c8
   - type: verified_by
     from: SCEN-tooling-core-count
     to: TEST-tooling-core-count
