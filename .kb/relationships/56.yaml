@@ -1819,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-621a64ed294f
+  - type: executable_for
+    from: SYM-review-records-brokenfigures-figures
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:41:03.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40b00818da9c

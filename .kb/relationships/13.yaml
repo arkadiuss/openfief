@@ -2099,3 +2099,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b8b5f6999e9
+  - type: implements
+    from: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:56:21.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c745606944
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:56:21.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d711958bd5
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:56:21.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4d1c4415776

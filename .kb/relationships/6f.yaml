@@ -1924,3 +1924,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-254d2d5538a9
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-store-readholdings
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:37:36.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d24c6880ed
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-readholdings
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:37:36.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04658dc7f081
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-readholdings
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:37:36.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8061f920fdd1

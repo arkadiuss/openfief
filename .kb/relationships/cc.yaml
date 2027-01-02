@@ -1686,3 +1686,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-447b102317fb
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-reading-currency
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:38:11.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59292aad5629
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-currency
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:38:11.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91bb3052bbdf
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-currency
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:38:11.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4311f5c8671a

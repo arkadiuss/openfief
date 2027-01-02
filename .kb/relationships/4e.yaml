@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e24a6d2cada
+  - type: implements
+    from: SYM-m1-orchestration-app-records-recordedvalue
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:35:32.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e21affcf91
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-recordedvalue
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:35:33.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e77fd34b69c
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-recordedvalue
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:35:33.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59896557c494

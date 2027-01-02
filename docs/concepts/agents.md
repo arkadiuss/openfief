@@ -67,6 +67,8 @@ An agent ends a wake by writing a [review](../glossary.md) of its fief (`WriteRe
 - **The next wake starts from it.** `GetWake` hands the agent the latest review its install wrote of the fief (`last_review`). It is there and not in `GetFief`, which holds the fief's records: a review is of another [data tier](../glossary.md) (D-206). A reinstalled agent is another agent (D-307) and is handed none of the earlier install's.
 - **A wake without one ends as any other**, and its intents stand.
 
+**The core keeps its own figures beside it** (D-320), those of the moment the review was written, stored in the same transaction and never worked out again: what the fief held with what it had cost, its value with the day of its oldest price, its fall from the peak and its drawdown limit. They come from the code that values a fief for its page ([reviewfigures.go](../../cmd/core/reviewfigures.go)). A figure the core couldn't tell then is not known, with a reason, and for a price that lacks the instrument and the day; it is never zero. Figures that can't be read never fail a review: they are read apart in the transaction, and then not known. A review written before this has none kept. The record of the fief is read in one statement, so the holdings and the value are of one moment; the peak's history and the prices are read just after, with no lock on the fief.
+
 The [audit log](identity.md#audit-log) says that a review was written, with the fief, the wake and the thesis version, and never its text (D-211). An intent keeps the wake it was sent in ([Fiefs](fiefs.md)), so the reason of an order is the review of that wake.
 
 ### What a refused call says

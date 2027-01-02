@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0fa5c65a4287
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-reading-date
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:38:34.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79e59c6b4154
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-date
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:38:35.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-448b30607b4b
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-date
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:38:35.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb31d74a6b1

@@ -1672,3 +1672,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4c121ff63e2
+  - type: implements
+    from: SYM-m1-orchestration-app-records-reviewrecords
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:35:20.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ba39c8aa8af
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:35:20.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a582680e0f1c
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-reviewrecords
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:35:20.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a703bb764701
+  - type: implements
+    from: SYM-m1-orchestration-app-records-figures
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:35:57.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84faf1bb9978
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-figures
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:35:57.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddaa72c7c6ee
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-figures
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:35:57.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26cedb1f1d2e

@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff158cef9629
+  - type: specified_by
+    from: REQ-orchestration-review-records
+    to: SCEN-orchestration-review-records
+    created_at: 2027-01-01T22:34:56.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05e44d88b42e

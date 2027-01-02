@@ -2001,3 +2001,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7acf66cd7734
+  - type: implements
+    from: SYM-m1-cmd-core-reviewfigures-reviewfigures
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:39:23.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eac39667a03
+  - type: covered_by
+    from: SYM-m1-cmd-core-reviewfigures-reviewfigures
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:39:23.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-178445a9893e
+  - type: covered_by
+    from: SYM-m1-cmd-core-reviewfigures-reviewfigures
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:39:23.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab03ad90a086

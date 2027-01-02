@@ -530,6 +530,11 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 	return out, nil
 }
 
+// logUnread logs, by its class alone, why a fief's record couldn't be read.
+func (p *fiefPages) logUnread(ctx context.Context, err error) {
+	p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's record can't be read for a review", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, fiefsapp.ErrCorrupt)))
+}
+
 // disputedView returns the newest of the disputed closes, as many as a page shows.
 func disputedView(closes []fiefsapp.DisputedClose) []views.FiefDisputedPrice {
 	if len(closes) == 0 {

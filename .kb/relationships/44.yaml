@@ -2564,5 +2564,14 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-0e253435a555
+      },
+    {
+        type: executable_for,
+        from: SYM-review-records-recordsin,
+        to: TEST-core-review-records,
+        created_at: 2027-01-01T22:40:38.778Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-255cddec4fc5
       }
   ]

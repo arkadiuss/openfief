@@ -426012,3 +426012,600 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-wakes-listed
+  - id: SYM-m1-orchestration-app-records-unknown
+    title: Unknown
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-reviewrecords
+    title: ReviewRecords
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-recordedvalue
+    title: RecordedValue
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-recordedholding
+    title: RecordedHolding
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-figures
+    title: Figures
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-wakes-recordsof
+    title: Wakes.recordsOf
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-reviewrecords-settle
+    title: ReviewRecords.settle
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-unknowns
+    title: unknowns
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-store-addrecords
+    title: Store.addRecords
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-store-recordsof
+    title: Store.RecordsOf
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-store-readunknowns
+    title: Store.readUnknowns
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-store-readholdings
+    title: Store.readHoldings
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading
+    title: reading
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading-currency
+    title: reading.currency
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading-decimal
+    title: reading.decimal
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading-date
+    title: reading.date
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading-quantity
+    title: reading.quantity
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading-money
+    title: reading.money
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:34:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-cmd-core-reviewfigures-reviewfigures
+    title: reviewFigures
+    status: active
+    sourceFile: cmd/core/reviewfigures.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-cmd-core-reviewfigures-reviewfigures-figures
+    title: reviewFigures.Figures
+    status: active
+    sourceFile: cmd/core/reviewfigures.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-cmd-core-reviewfigures-recordedfigures
+    title: recordedFigures
+    status: active
+    sourceFile: cmd/core/reviewfigures.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-cmd-core-fiefpages-logunread
+    title: fiefPages.logUnread
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-reviews-store-insertreview
+    title: Store.insertReview
+    status: active
+    sourceFile: internal/orchestration/postgres/reviews.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: implements
+        target: REQ-orchestration-review-kept
+  - id: SYM-review-records-testeveryunknownfigurehasitsreason
+    title: TestEveryUnknownFigureHasItsReason
+    status: active
+    sourceFile: internal/orchestration/app/records_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-review-records-settled
+  - id: SYM-review-records-recordsin
+    title: recordsIn
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-review-records-brokenfigures
+    title: brokenFigures
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-review-records-brokenfigures-figures
+    title: brokenFigures.Figures
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-review-records-testareviewiskeptwhenitsfigurescantberead
+    title: TestAReviewIsKeptWhenItsFiguresCantBeRead
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-review-records-testareviewhastherecordsofitsfief
+    title: TestAReviewHasTheRecordsOfItsFief
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-review-records-testthefiguresofareviewarethepages
+    title: TestTheFiguresOfAReviewAreThePages
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-m1-orchestration-app-records-reviewrecords-nothingread
+    title: ReviewRecords.nothingRead
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-reviewrecords-settlevalue
+    title: ReviewRecords.settleValue
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-app-records-reviewrecords-settlefall
+    title: ReviewRecords.settleFall
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-store-addunknowns
+    title: Store.addUnknowns
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-store-addholdings
+    title: Store.addHoldings
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T23:20:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-orchestration-postgres-records-reading-note
+    title: reading.note
+    status: active
+    sourceFile: internal/orchestration/postgres/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-review-records-wantrecordskept
+    title: wantRecordsKept
+    status: active
+    sourceFile: cmd/core/reviewrecords_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-01T22:54:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-review-records
+  - id: SYM-m1-orchestration-app-records-instrument
+    title: Instrument
+    status: active
+    sourceFile: internal/orchestration/app/records.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T00:15:10.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records
+  - id: SYM-m1-cmd-core-reviewfigures-recordedinstrument
+    title: recordedInstrument
+    status: active
+    sourceFile: cmd/core/reviewfigures.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T00:15:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-review-records
+      - type: covered_by
+        target: TEST-orchestration-review-records-settled
+      - type: implements
+        target: REQ-orchestration-review-records

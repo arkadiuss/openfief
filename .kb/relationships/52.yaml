@@ -1931,3 +1931,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4db96894739
+  - type: implements
+    from: SYM-m1-orchestration-app-records-instrument
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-02T00:15:31.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-400a959b9f1b
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-instrument
+    to: TEST-core-review-records
+    created_at: 2027-01-02T00:15:32.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d7dcc1e1b37
+  - type: covered_by
+    from: SYM-m1-orchestration-app-records-instrument
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-02T00:15:32.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa20e562152a

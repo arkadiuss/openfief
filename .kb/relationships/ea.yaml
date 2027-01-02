@@ -1868,3 +1868,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-455a3f6b0804
+  - type: executable_for
+    from: SYM-review-records-testthefiguresofareviewarethepages
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:41:39.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dadfeb06d1f8

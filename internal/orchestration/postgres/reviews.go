@@ -65,6 +65,15 @@ func (s *Store) AddReview(ctx context.Context, w *app.WrittenReview) error {
 	for _, k := range w.WakeEvents {
 		kinds = append(kinds, string(k))
 	}
+	return s.InTx(ctx, func(ctx context.Context) error {
+		if err := s.insertReview(ctx, w, body, kinds); err != nil || w.Records == nil {
+			return err
+		}
+		return s.addRecords(ctx, w.Wake, w.Records)
+	})
+}
+
+func (s *Store) insertReview(ctx context.Context, w *app.WrittenReview, body []byte, kinds []string) error {
 	return s.exec(ctx, "storing a review", `INSERT INTO orchestration.review (wake_id, fief_id, agent_id, install_uid, thesis_version, written_at, body,
 			wake_cause, wake_began_at, wake_event_kinds, wake_name)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,

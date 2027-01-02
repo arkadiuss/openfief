@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e628f4353906
+  - type: executable_for
+    from: SYM-review-records-testareviewiskeptwhenitsfigurescantberead
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:41:15.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ac15a3699b1

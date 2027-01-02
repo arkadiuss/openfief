@@ -28,6 +28,9 @@ type WrittenReview struct {
 	WakeCause  orchestration.Cause
 	WakeBegan  time.Time
 	WakeEvents []orchestration.EventKind
+	// Records are the core's figures of the fief as the review was written (D-320), nil for a review that
+	// none were kept of. AddReview stores them; ReviewOf and LatestReview leave them out.
+	Records *ReviewRecords
 }
 
 // ReviewStore keeps the agents' reviews, which are never changed or deleted (D-298).
@@ -42,6 +45,8 @@ type ReviewStore interface {
 	// LatestReview returns the latest review of the fief that the install wrote, nil when there
 	// is none.
 	LatestReview(ctx context.Context, fief fiefs.ID, install string) (*WrittenReview, error)
+	// RecordsOf returns the records kept with the wake's review, nil when none were.
+	RecordsOf(ctx context.Context, id WakeID) (*ReviewRecords, error)
 }
 
 // WriteReview stores the review that the agent of the running wake wrote, with the thesis
@@ -89,6 +94,9 @@ func (s *Wakes) addReview(ctx context.Context, id WakeID, install string, thesis
 	}
 	for _, e := range w.Events {
 		written.WakeEvents = append(written.WakeEvents, e.Kind)
+	}
+	if written.Records, err = s.recordsOf(ctx, w.Fief); err != nil {
+		return fmt.Errorf("the day it is: %w", err)
 	}
 	if err := s.Store.AddReview(ctx, written); err != nil {
 		return fmt.Errorf("storing it: %w", err)

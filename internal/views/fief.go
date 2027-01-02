@@ -175,6 +175,8 @@ type FiefLatestValue struct {
 type FiefValueUnknown struct {
 	Why        string
 	Instrument ledger.Instrument
+	// Day is the day the figure was for, kept with a review's records; zero elsewhere.
+	Day kernel.Date
 }
 
 // Why a core has no value of a fief beside the reasons the fiefs context has.

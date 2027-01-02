@@ -2043,3 +2043,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cccda5facaf
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-reading-money
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:38:58.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cb8a64acf0c
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-money
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:38:59.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-220834b7b362
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-money
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:38:59.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dcaf3285bf3

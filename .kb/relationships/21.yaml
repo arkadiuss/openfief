@@ -1805,3 +1805,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d038ad1b94a
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-reading-decimal
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:38:23.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb185041c955
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-decimal
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:38:23.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faa75fc35cfd
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-reading-decimal
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:38:23.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31bb84d55a17

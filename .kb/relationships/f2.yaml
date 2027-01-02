@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3f0344412b7
+  - type: implements
+    from: SYM-m1-orchestration-postgres-records-store-addunknowns
+    to: REQ-orchestration-review-records
+    created_at: 2027-01-01T22:57:17.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bd4a3a24d15
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-addunknowns
+    to: TEST-core-review-records
+    created_at: 2027-01-01T22:57:17.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e889b24529
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-records-store-addunknowns
+    to: TEST-orchestration-review-records-settled
+    created_at: 2027-01-01T22:57:17.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c83d1a994db

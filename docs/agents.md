@@ -123,7 +123,7 @@ What wakes it:
 
 Event wakes are capped per day, three by default, so a noisy day can't run up a bill.
 
-Every wake ends with a [review](glossary.md): whether the thesis still holds, what changed, what the fief holds and why, and what the agent intends next (D-298). The fief's page shows the latest review under the thesis, next to OpenFief's own records of holdings, orders and results. A review that says one thing where the records say another shows.
+Every wake ends with a [review](glossary.md): whether the thesis still holds, what changed, what the fief holds and why, and what the agent intends next (D-298). The fief's page shows the latest review under the thesis, next to OpenFief's own records of holdings, orders and results as they stood when the review was written (D-320). A review that says one thing where the records say another shows.
 
 You can ask the agent why, and push back. A conversation changes nothing by itself: an order it leads to follows the fief's mode and rules like any other, and a better thesis is yours to accept (D-299, D-301).
 

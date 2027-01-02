@@ -256,7 +256,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	rules := &ownersRules{store: market.prices, home: jurisdictionPack().ReportingCurrency()}
 	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithFeeRules(rules).
 		WithAgentEvals(agentEvals{scripted: d.scripted, connections: connections}).WithAgentSwitch(gate)
-	wakes, err := newAgentWakes(d, f, market, gate)
+	wakes, err := newAgentWakes(d, f, worth, market, gate)
 	if err != nil {
 		return nil, err
 	}
