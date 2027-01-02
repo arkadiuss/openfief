@@ -1,0 +1,23 @@
+/* What a thesis text the agent proposes adds to the review (D-301). It builds on mockups/reviews/review.css.
+   Semantic tokens only (docs/dev/design-system.md). */
+
+/* One part of the proposal: why, a part of the thesis now and as proposed, what it reaches. */
+.thesis-change { margin: var(--space-4) 0 0; }
+.thesis-change > h4 { margin: 0 0 var(--space-2); font-size: 1rem; }
+.thesis-change p { max-width: none; }
+.thesis-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3) var(--space-5); }
+.thesis-pair .shown-text { width: auto; }
+.thesis-pair p { margin: 0 0 var(--space-2); }
+.thesis-change > .alert, .thesis-change > p.muted { margin: var(--space-2) 0 0; }
+.thesis-items > li { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0 0 var(--space-1); }
+.thesis-items .pill { flex: none; margin-top: var(--space-2); }
+.thesis-items .shown-text { flex: 0 1 auto; min-width: 0; }
+.thesis-leave { margin-top: var(--space-3); }
+.thesis-reach > li { padding: var(--space-1) 0; }
+@media (max-width: 719px) {
+  .thesis-pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* What was taken out and what is new, each marked by more than its color. */
+.thesis-change del { text-decoration: line-through; text-decoration-thickness: 2px; background: var(--danger-soft); color: var(--danger-text); padding: 0 2px; }
+.thesis-change ins { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; background: var(--ok-soft); color: var(--ok-text); font-weight: 600; padding: 0 2px; }

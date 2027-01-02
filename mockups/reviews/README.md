@@ -47,6 +47,6 @@ mockups/reviews/serve.sh shots 02   # only the pages whose name starts with 02
 
 ## Not drawn yet
 
-A thesis text the agent proposes in a review and the owner accepts (D-301), the conversation (D-299), and the owner's wake settings (D-304).
+The conversation (D-299). A thesis text the agent proposes in a review (D-301) is in `mockups/thesis-proposal`, and the owner's wake settings (D-304) are in `mockups/wakes`.
 
 The pages are generated. Their generator is a Python script, which this repository's checks don't take, so the design session keeps it: ask there for a changed page, or edit the HTML here.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fief in Demo practice account for agents · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/review.css">
+<link rel="stylesheet" href="/static/proposal.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Accounts</a></li><li><a href="#">Fiefs</a></li><li><span aria-current="page">Fief in Demo practice account for agents</span></li></ol></nav>
+<div class="page-head">
+  <div>
+    <h1 class="fief-name"><svg class="canton" viewBox="0 0 100 120" width="25" height="30" aria-hidden="true" focusable="false"><path class="canton-shield" d="M10 10H90V60C90 88 70 104 50 114C30 104 10 88 10 60Z"/><rect class="canton-square" x="10" y="10" width="38" height="38"/></svg>Fief in Demo practice account for agents</h1>
+    <p class="pills head-pills"><span class="pill pill-ok">Active</span><span class="pill pill-neutral">Autotrade</span></p>
+    <p class="muted">Its agent trades within the lease and the rules. Since <span class="mono">2026-01-12</span>.</p>
+  </div>
+  <div class="actions"><a class="button" href="#">Change it</a><a class="button" href="#">End it</a><a class="button" href="#">Kill this agent</a></div>
+</div>
+<section class="card" id="budget" aria-labelledby="budget-title">
+  <h2 id="budget-title" class="eyebrow">Budget</h2>
+  <dl class="facts">
+    <div><dt>Lease</dt><dd class="mono">5&nbsp;000,00&nbsp;PLN</dd></div>
+    <div><dt>Used</dt><dd class="mono">2&nbsp;741,00&nbsp;PLN</dd></div>
+    <div><dt>Left</dt><dd class="mono">2&nbsp;259,00&nbsp;PLN</dd></div>
+    <div><dt>Value</dt><dd><span class="mono">5&nbsp;118,40&nbsp;PLN</span> <span class="muted">by prices from <span class="mono">2026-12-29</span> on</span></dd></div>
+    <div><dt>Peak</dt><dd class="mono">5&nbsp;468,20&nbsp;PLN</dd></div>
+    <div><dt>Fall from the peak</dt><dd><span class="mono">6,4%</span> below its peak; it is suspended at <span class="mono">20%</span></dd></div>
+  </dl>
+  <p class="help">Holdings and reservations are left out of this mock: the card is as it is today.</p>
+</section><section class="card" id="thesis" aria-labelledby="thesis-title">
+  <h2 id="thesis-title" class="eyebrow">Thesis</h2>
+  <p>You read version 1 when you approved this fief.</p>
+  <div class="state-line"><span class="pill pill-gold">Proposed change</span><div><p>Its agent proposes a new text for this thesis, in its review of <span class="mono">2026-12-29 17:31</span>. Nothing changes unless you accept it.</p><p><a href="#proposal">Read what it proposes</a></p></div></div><p class="muted">Text in a frame is the agent's own. OpenFief doesn't check it.</p>
+  <span class="shown-text"><span class="shown-line" dir="auto">This tries a simple rule. The agent buys an instrument whose last close is under its average of 3 trading days, and sells it once a close is at that average or above. The rule may well lose money, since every order costs a fee.</span></span>
+  <dl class="fief-thesis">
+    <dt>Horizon</dt><dd>Short-term</dd>
+    <dt>Instruments</dt><dd><ul class="plain agent-list"><li><span class="shown-text"><span class="shown-line" dir="auto">DPLB</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">DPLE</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">DEMG</span></span></li></ul></dd>
+    <dt>Wrong if</dt><dd><ul class="plain agent-list"><li><span class="shown-text"><span class="shown-line" dir="auto">The fief falls to its drawdown limit.</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">An instrument the agent wants to sell finds no buyer for a month.</span></span></li></ul></dd>
+    <dt>Sources</dt><dd><ul class="plain agent-list"><li><span class="shown-text"><span class="shown-line" dir="auto">The demo's own made-up closes.</span></span></li></ul></dd>
+  </dl>
+</section><section class="card" id="review" aria-labelledby="review-title">
+  <h2 id="review-title" class="eyebrow">Review</h2>
+  <p>Where the fief stands, as its agent sees it. It wrote this at the end of its scheduled wake on <span class="mono">2026-12-29 17:31</span>.</p>
+  <p class="muted">Its agent keeps nothing between wakes, so its next wake starts from this text.</p>
+  <p class="muted">Text in a frame is the agent's own. OpenFief doesn't check it. Beside each part stand OpenFief's own records as they were when the review was written.</p>
+  <p class="muted">The five parts of the review stand here as in the review's own mock. They are left out of this one.</p>
+  <section class="review-part thesis-proposal" id="proposal">
+  <h3>It proposes a new text for the thesis</h3>
+  
+  <p>Its agent can't change the thesis. Only you can: by accepting this text as it stands, or by editing the thesis yourself.</p>
+  <div class="thesis-change"><h4>Why, as its agent says</h4><span class="shown-text"><span class="shown-line" dir="auto">Three days is too short. In December the rule bought and sold DPLE four times, and the fees took most of what the sales gained. An average of five days trades less often.</span></span></div>
+  <div class="thesis-change">
+  <h4>Statement</h4>
+  <div class="thesis-pair">
+    <div><p class="review-label">Now, version 1</p><span class="shown-text"><span class="shown-line" dir="auto">This tries a simple rule. The agent buys an instrument whose last close is under its average of <del>3</del> trading days, and sells it once a close is at that average or above. The rule may well lose money, since every order costs a fee.</span></span></div>
+    <div><p class="review-label">Proposed</p><span class="shown-text"><span class="shown-line" dir="auto">This tries a simple rule. The agent buys an instrument whose last close is under its average of <ins>5</ins> trading days, and sells it once a close is at that average or above. The rule may well lose money, since every order costs a fee.</span></span></div>
+  </div>
+</div><div class="thesis-change">
+  <h4>Instruments</h4>
+  <div class="thesis-pair">
+    <div><p class="review-label">Now, version 1</p><ul class="plain thesis-items"><li><span class="shown-text"><span class="shown-line" dir="auto">DPLB</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">DPLE</span></span></li><li><span class="pill pill-neutral">Taken out</span> <span class="shown-text"><span class="shown-line" dir="auto"><del>DEMG</del></span></span></li></ul></div>
+    <div><p class="review-label">Proposed</p><ul class="plain thesis-items"><li><span class="shown-text"><span class="shown-line" dir="auto">DPLB</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">DPLE</span></span></li></ul></div>
+  </div><p class="alert alert-info">A thesis names instruments, but what this fief may buy is its own list, and that doesn't change with the thesis. <bdi>DEMG</bdi> stays on it. To take it off, <a href="#">change the rules for its orders</a>.</p>
+</div><div class="thesis-change">
+  <h4>Wrong if</h4>
+  <div class="thesis-pair">
+    <div><p class="review-label">Now, version 1</p><ul class="plain thesis-items"><li><span class="shown-text"><span class="shown-line" dir="auto">The fief falls to its drawdown limit.</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">An instrument the agent wants to sell finds no buyer for a month.</span></span></li></ul></div>
+    <div><p class="review-label">Proposed</p><ul class="plain thesis-items"><li><span class="shown-text"><span class="shown-line" dir="auto">The fief falls to its drawdown limit.</span></span></li><li><span class="shown-text"><span class="shown-line" dir="auto">An instrument the agent wants to sell finds no buyer for a month.</span></span></li><li><span class="pill pill-ok">New</span> <span class="shown-text"><span class="shown-line" dir="auto"><ins>Over a month, fees take more than half of what the sales gained.</ins></span></span></li></ul></div>
+  </div>
+</div><div class="thesis-change"><h4>The same in both</h4><p>The horizon, short-term, and the sources.</p></div>
+  <div class="thesis-change">
+  <h4>What it reaches</h4>
+  <p>2 fiefs follow this thesis. Both follow version 2 from the moment you accept.</p>
+  <ul class="plain thesis-reach">
+    <li>This fief, in Demo practice account for agents <span class="pill pill-ok">Active</span></li>
+    <li><a href="#">Fief in Demo second practice account</a> <span class="pill pill-neutral">Draft-only</span></li>
+  </ul>
+  <p>Nothing else changes for either: not the lease, the mode, the rules or what the fief may trade. That is why it takes no passkey.</p>
+  <p class="muted">1 order of this fief waits for your approval. It stays as it is, and its screen will say that it was written under version 1.</p>
+</div>
+  <form method="post" action="#"><div class="actions"><button type="submit" class="primary">Make this version 2 of the thesis</button><a class="button" href="#">Edit the thesis yourself</a></div></form>
+  <p class="muted thesis-leave">To leave the thesis as it is, do nothing. Its agent goes on under version 1, and may propose again in a later review.</p>
+</section>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* What the wake settings add to a fief's pages (D-304). Semantic tokens only (docs/dev/design-system.md). */
+
+/* One group of the form: the schedule, a price move, the events. */
+.wake-group { border: 0; padding: 0; margin: 0 0 var(--space-5); min-width: 0; }
+.wake-group > legend { padding: 0; margin: 0 0 var(--space-1); font-weight: 600; font-size: 1.05rem; }
+/* A field that belongs to the pick above it stands under that pick's text. */
+.pick-more { margin: 0 0 var(--space-3) calc(1.25rem + var(--space-3)); }
+.pick-more select, .pick-more .unit, .wake-cap > input { max-width: 14rem; }
+.wake-cap { margin-bottom: var(--space-3); }
+.wake-notes { margin: var(--space-2) 0 0; color: var(--muted); }
+
+/* Only for this mock: the label and note above each state on 02-states. */
+.mock-state { margin: 0 0 var(--space-5); }
+.mock-label { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--label); }
+.mock-note { margin: 0 0 var(--space-2); color: var(--muted); font-size: 0.9rem; max-width: none; }
+.review-list { list-style: none; margin: 0; padding: 0; }
+.review-list p { margin: 0; max-width: none; }

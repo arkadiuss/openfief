@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Change this fief · OpenFief</title>
+<link rel="stylesheet" href="/static/design/fonts/fonts.css">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/wake.css">
+<script src="/static/layout.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 14h16v18H14zM42 14h16v18H42zM70 14h16v18H70zM14 30h72v60H62V64a12 12 0 0 0-24 0v26H14z" fill="currentColor"/><rect class="mark-fief" x="43" y="74" width="14" height="14"/></svg>openfief</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main">
+    <a href="#">Overview</a>
+    <a href="#" aria-current="page">Accounts</a>
+    <a href="#">Inbox</a>
+    <a href="#">Settings</a>
+  </nav>
+  <div class="session"><span class="pill pill-neutral">Owner access</span><button type="submit" class="quiet">Sign out</button></div>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Accounts</a></li><li><a href="#">Fiefs</a></li><li><a href="#">Fief in Demo practice account for agents</a></li><li><span aria-current="page">Change it</span></li></ol></nav><h1>Change this fief</h1>
+<p class="muted">Lease, Mode, Rules for its orders, and Gains and losses stand above this card as they do today. They are left out of this mock.</p><section class="card" id="wakes" aria-labelledby="wakes-title">
+  <h2 id="wakes-title">What wakes its agent</h2>
+  
+  <p>Its agent wakes on a schedule, and when something happens that you choose here. Every wake ends in a review, which you read on the fief's page.</p>
+  <p class="muted">A wake lets the agent do nothing more than its lease, mode and rules allow. So what you set here holds at once and takes no passkey.</p>
+  <form method="post" action="#">
+    <fieldset class="wake-group"><legend>Schedule</legend>
+      <label class="pick"><input type="radio" name="cadence" value="trading_day" checked><span><strong>After every trading day's close</strong> <span class="pill pill-neutral">Default</span><br><span class="muted">Its agent wakes after each close. The default for a short-term thesis.</span></span></label>
+      <label class="pick"><input type="radio" name="cadence" value="weekly"><span><strong>Once a week</strong><br><span class="muted">After the close of the day you pick. When the market is closed that day, after the next close.</span></span></label>
+      <div class="pick-more"><div class="field"><label for="weekday">Day of the week</label><select id="weekday" name="weekday"><option selected>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div></div>
+    </fieldset>
+    <fieldset class="wake-group"><legend>A price move</legend>
+      <label class="pick"><input type="radio" name="move" value="none" checked><span><strong>No price move wakes it</strong> <span class="pill pill-neutral">Default</span><br><span class="muted">Only its schedule and the other events do.</span></span></label>
+      <label class="pick"><input type="radio" name="move" value="percent"><span><strong>A close that moved further than a percentage</strong><br><span class="muted">Any instrument the fief may buy, up or down, from one close to the next.</span></span></label>
+      <div class="pick-more"><div class="field"><label for="percent">Further than</label><div class="unit"><input id="percent" name="percent" inputmode="decimal" autocomplete="off" value="5" aria-describedby="percent-help"><span>%</span></div>
+        <p class="help" id="percent-help">More than 0 and less than 100. OpenFief suggests 5.</p></div></div>
+      <ul class="bullets wake-notes">
+        <li>OpenFief has closing prices only. Its agent wakes after the close, never during the day.</li>
+        <li>A stock split reads as a move, and wakes it too.</li>
+        <li>It counts from the next close on. No close OpenFief has already wakes it.</li>
+      </ul>
+    </fieldset>
+    <fieldset class="wake-group"><legend>Events</legend>
+      <div class="field wake-cap"><label for="cap">Wakes for events, at most a day</label>
+        <input id="cap" name="cap" class="mono" inputmode="numeric" autocomplete="off" value="3" aria-describedby="cap-help">
+        <p class="help" id="cap-help">The default is 3. With 0, only its schedule wakes it.</p></div>
+      <p class="muted">An event is a price move as above, a fill, an order a rule denied, and your decision on an order it asked you to approve. What happens after the day's number is reached waits, and its agent is told at its next wake.</p>
+    </fieldset>
+    <div class="actions"><button type="submit" class="primary">Save what wakes it</button></div>
+  </form>
+</section>
+</main>
+</body>
+</html>
