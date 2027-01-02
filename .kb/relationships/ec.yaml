@@ -2274,3 +2274,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67a7f3f90f05
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken-wakecounts
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:47:07.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dafe7c0eddb2
+  - type: executable_for
+    from: SYM-fief-wake-reads-refused
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:49:10.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed8d376c828
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-type
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:05:37.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ac29d1e9c80
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-type
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:05:37.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80590da28094

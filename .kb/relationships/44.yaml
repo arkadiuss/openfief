@@ -2573,5 +2573,95 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-255cddec4fc5
+      },
+    {
+        type: implements,
+        from: SYM-m1-views-connectapi-wakes-fiefservice-listfiefwakes,
+        to: REQ-views-fief-wake-reads,
+        created_at: 2027-01-02T02:39:30.055Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-e912118cec93
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-views-connectapi-wakes-fiefservice-listfiefwakes,
+        to: TEST-views-fiefview-wakes,
+        created_at: 2027-01-02T02:39:30.144Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-dba2a27421d7
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-views-connectapi-wakes-fiefservice-listfiefwakes,
+        to: TEST-views-fief-wake,
+        created_at: 2027-01-02T02:39:30.218Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-769a22793469
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-views-connectapi-wakes-fiefservice-listfiefwakes,
+        to: TEST-core-fief-wake-read,
+        created_at: 2027-01-02T02:39:30.264Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-faf9ea2a2dc3
+      },
+    {
+        type: implements,
+        from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-plan,
+        to: REQ-views-fief-wake-reads,
+        created_at: 2027-01-02T02:42:15.699Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-0e788922e60d
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-plan,
+        to: TEST-views-fiefview-wakes,
+        created_at: 2027-01-02T02:42:15.821Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-a4f3493bc543
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-plan,
+        to: TEST-views-fief-wake,
+        created_at: 2027-01-02T02:42:15.930Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-f6cd74e304fb
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-plan,
+        to: TEST-core-fief-wake-read,
+        created_at: 2027-01-02T02:42:15.992Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d5276f02d2d0
+      },
+    {
+        type: implements,
+        from: SYM-fief-wake-reads-gen-fiefnamedinstrument-protomessage,
+        to: REQ-views-fief-wake-reads,
+        created_at: 2027-01-02T04:18:24.497Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-003005dfac01
+      },
+    {
+        type: covered_by,
+        from: SYM-fief-wake-reads-gen-fiefnamedinstrument-protomessage,
+        to: TEST-core-fief-wake-read,
+        created_at: 2027-01-02T04:18:24.625Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-0b320686d91d
       }
   ]

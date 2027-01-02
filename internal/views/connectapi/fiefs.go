@@ -119,7 +119,7 @@ func (s *fiefService) fail(ctx context.Context, err error) *connect.Error {
 		return connect.NewError(connect.CodeUnauthenticated, kernel.PublicTextOf(err))
 	case errors.Is(err, fiefview.ErrNotOwner):
 		return connect.NewError(connect.CodePermissionDenied, kernel.PublicTextOf(err))
-	case errors.Is(err, fiefview.ErrUnknownFief):
+	case errors.Is(err, fiefview.ErrUnknownFief), errors.Is(err, fiefview.ErrUnknownWake):
 		return connect.NewError(connect.CodeNotFound, kernel.PublicTextOf(err))
 	}
 	if errors.Is(err, kernel.ErrAuthzUnavailable) {
@@ -299,6 +299,7 @@ func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {
 	out := &viewsv1.FiefOrder{Id: o.ID, Status: pbOrderStatus(o.Status), SubmittedAt: pbStamp(o.SubmittedAt), Unreadable: o.Unreadable}
 	out.Unaccounted = fiefWord[viewsv1.FiefUnaccounted](viewsv1.FiefUnaccounted_value, "FIEF_UNACCOUNTED_", o.Unaccounted)
 	out.SettledByOwnerAt = pbStamp(o.SettledAt)
+	out.WakeId, out.WakeReview = o.WakeID, fiefWord[viewsv1.FiefWakeReview](viewsv1.FiefWakeReview_value, "FIEF_WAKE_REVIEW_", string(o.Review))
 	if o.Unreadable {
 		return out
 	}
@@ -310,10 +311,13 @@ func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {
 		out.RoutingDecision = pbDecision(o.Routing)
 	}
 	for i := range o.Fills {
-		f := &o.Fills[i]
-		out.Fills = append(out.Fills, &viewsv1.FiefFill{Id: f.ID, Quantity: f.Quantity.String(), Price: pbMoney(f.Price), Fee: pbMoney(f.Fee), FilledAt: pbStamp(f.At)})
+		out.Fills = append(out.Fills, pbFiefFill(&o.Fills[i]))
 	}
 	return out
+}
+
+func pbFiefFill(f *views.FiefFill) *viewsv1.FiefFill {
+	return &viewsv1.FiefFill{Id: f.ID, Quantity: f.Quantity.String(), Price: pbMoney(f.Price), Fee: pbMoney(f.Fee), FilledAt: pbStamp(f.At)}
 }
 
 // pbOrderStatus converts an order's status. The one that says whom it waits for

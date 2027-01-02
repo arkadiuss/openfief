@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f422baac0ee
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:29:54.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-622e884e234a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:29:54.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ee1e9f72c2

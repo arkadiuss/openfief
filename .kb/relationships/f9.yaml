@@ -2092,3 +2092,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bb8f0eab40f3
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeevent-enum
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:02:34.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7f6a5039f66
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeevent-enum
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:02:34.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94f834f71bfc
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspan-getfills
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:37:26.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00118ab7cb6b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspan-getfills
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:37:26.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7660e481bd58

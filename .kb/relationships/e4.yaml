@@ -1833,3 +1833,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab3a8a40171a
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-getrecords
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:27:21.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-150d0be029df
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-getrecords
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:27:21.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fb9e53dd26f
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getholdings
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:33:46.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5f64e2fb272
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getholdings
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:33:46.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e92db8adcf40

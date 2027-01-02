@@ -1966,3 +1966,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e47505cce82
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeplan-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:12:27.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29addd9e429b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeplan-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:12:27.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f153c903ecfc
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakeresponse-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:41:01.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d960f54a5b64
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakeresponse-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:41:01.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5ff24216a00

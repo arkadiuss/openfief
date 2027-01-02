@@ -1735,3 +1735,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8a25f3cd8d4
+  - type: implements
+    from: SYM-m1-views-connectapi-wakes-pbfiefspan
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:40:32.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b452e1999aa1
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-pbfiefspan
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:40:32.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-141757a89d05
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-pbfiefspan
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:40:32.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2bae909fa94
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-pbfiefspan
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:40:32.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a81964738d6

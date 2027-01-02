@@ -2036,3 +2036,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0aa56023c22d
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getdrawdownlimitunknown
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:33:32.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d147c1363b0f
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getdrawdownlimitunknown
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:33:32.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffe6b11afdd0
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspan-gethistory
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:37:15.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-370b9a3caa4b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspan-gethistory
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:37:15.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cce89593877

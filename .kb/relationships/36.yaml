@@ -1931,3 +1931,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b74e59227d04
+  - type: executable_for
+    from: SYM-fief-wake-reads-testaspanholdsnomorethanitslimit
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:52:24.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31744f8039e8

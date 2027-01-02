@@ -1896,3 +1896,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19af8d7c4ac3
+  - type: implements
+    from: SYM-m1-views-fiefwake-fiefspan-forreader
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:34:50.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a096329b0e0
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefspan-forreader
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:34:51.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0522aa19c02c
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefspan-forreader
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:34:51.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47fd3cd94a2e
+  - type: covered_by
+    from: SYM-m1-views-fiefwake-fiefspan-forreader
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:34:51.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-463f44b0453f

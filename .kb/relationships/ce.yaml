@@ -2344,3 +2344,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f3781316e52
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken-current
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:47:52.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7160cb42f81

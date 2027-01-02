@@ -1672,3 +1672,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e404909cf3ef
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakereview-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:00:34.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2b6dacef1e4
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakereview-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:00:34.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-366b854a92e5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpricedon
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:29:07.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1084b70b905
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpricedon
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:29:07.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e9196114e14

@@ -1651,3 +1651,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c83d1a994db
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalue
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:32:31.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71b580cd3e7c
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalue
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:32:31.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2bbaacf3307

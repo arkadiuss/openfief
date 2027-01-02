@@ -1917,3 +1917,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad5c2185b0f4
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-getallowed
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:08:15.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98bb7cd95c08
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-getallowed
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:08:15.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7999845f66a
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getpagesize
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:15:14.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcb994f2827a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesrequest-getpagesize
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:15:14.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81944c86a1e0
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-getreviewswithheld
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:17:17.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93e857b14082
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-getreviewswithheld
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:17:17.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cc311f46006

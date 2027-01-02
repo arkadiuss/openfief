@@ -1875,3 +1875,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ac4d57b522b
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-getunreadable
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:08:40.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95239c1cef14
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-getunreadable
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:08:40.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e461377f6da1
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakeresponse-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:40:37.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c32188362799
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakeresponse-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:40:37.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16dba75eb554

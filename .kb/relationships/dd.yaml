@@ -1889,3 +1889,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c5524877189
+  - type: executable_for
+    from: SYM-fief-wake-reads-testareviewsinstrumentsarenamedfromthecoresrecords
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:51:40.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe849c581bc5

@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-066c0d1ef355
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:20:01.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-165af8b49319
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:20:01.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a6bf5c322c9

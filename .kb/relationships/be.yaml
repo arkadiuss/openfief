@@ -1889,3 +1889,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e38d0b04e93b
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:16:14.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3d304f2b5ad
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:16:14.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81e93870ab4b

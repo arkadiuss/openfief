@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa34e4adf220
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:31:55.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67c7c528e9fa
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:31:55.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0fb6d3edf17

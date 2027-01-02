@@ -1896,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f17f504182e
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fieforder-getwakeid
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:06:38.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a2cc0df76e8
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fieforder-getwakeid
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:06:38.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd664f03046

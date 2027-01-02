@@ -2001,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edd334cb7cd1
+  - type: executable_for
+    from: SYM-fief-wake-reads-testawakesayswhathappenedarounditsreview
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:51:17.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b89aed1bac87
+  - type: executable_for
+    from: SYM-fief-wake-reads-testareadersspanskeeptheownerswords
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:51:28.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2e0d7c6d063

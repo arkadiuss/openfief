@@ -1987,3 +1987,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9afd2f9e7b03
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wakes
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:41:10.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cbb0e9943cf
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wakes
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:41:10.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fb0c37a80e0
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wakes
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:41:10.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fccfa6c6ba37
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wakes
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:41:10.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-404557424df2

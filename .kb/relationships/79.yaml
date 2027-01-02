@@ -2015,3 +2015,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1347ac23247c
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-getintention
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:24:10.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8add2745a802
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-getintention
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:24:11.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac774ed7c3f5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-getthesisholds
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:26:10.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c43ba6e694f2
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-getthesisholds
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:26:10.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51094c182d26
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefspanfill-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:35:21.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2513a6dd5cca
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefspanfill-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:35:21.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad8a0001efe2

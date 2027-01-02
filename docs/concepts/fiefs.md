@@ -700,7 +700,7 @@ This can't be told: whose an order is that has our mark and no fief we know. It 
 
 ### The owner's pages
 
-The owner reads their fiefs in the built-in UI ([Fiefs](ui.md#fiefs)), and so does whoever may view the account a fief is in ([below](#who-reads-a-fief)). The core serves them with the `FiefService` ([fief_service.proto](../../proto/openfief/views/v1/fief_service.proto)), which only reads: whether there is a fief, a page of the fiefs, one fief, a page of its orders with their decisions and fills, a page of its history, and [what waits for the owner](#what-waits-for-the-owner). It is on the plugin port, for the view plugin that serves browsers, and every call needs a browser's session: the owner's, a viewer's or a demo's. A script token and any other plugin get nothing, and the read API has no fief on it (D-137).
+The owner reads their fiefs in the built-in UI ([Fiefs](ui.md#fiefs)), and so does whoever may view the account a fief is in ([below](#who-reads-a-fief)). The core serves them with the `FiefService` ([fief_service.proto](../../proto/openfief/views/v1/fief_service.proto)), which only reads: whether there is a fief, a page of the fiefs, one fief, a page of its orders with their decisions and fills, a page of its history, [the wakes of its agent with their reviews](#wakes-and-reviews), and [what waits for the owner](#what-waits-for-the-owner). It is on the plugin port, for the view plugin that serves browsers, and every call needs a browser's session: the owner's, a viewer's or a demo's. A script token and any other plugin get nothing, and the read API has no fief on it (D-137).
 
 ```mermaid
 flowchart LR
@@ -732,7 +732,22 @@ A viewer and a demo session read the fiefs in the accounts they may view (D-297)
 
 #### The intents of a wake
 
-An intent keeps the [wake](wakes.md) it was sent in, and execution's store reads them by it ([wakes.go](../../internal/execution/postgres/wakes.go)): a wake's intents, the counts of several wakes in one query (allowed, denied or unreadable), and what was denied, ended and filled between two moments. The owner's read of a fief's wakes is made of these (D-298).
+An intent keeps the [wake](wakes.md) it was sent in, and execution's store reads them by it ([wakes.go](../../internal/execution/postgres/wakes.go)): a wake's intents, the counts of several wakes in one query (allowed, denied or unreadable), and what was denied, ended and filled between two moments. The owner's [read of a fief's wakes](#wakes-and-reviews) is made of these (D-298).
+
+#### Wakes and reviews
+
+`ListFiefWakes` and `GetFiefWake` answer what the agent did in each [wake](wakes.md) and what it wrote of the fief then, its [review](agents.md#the-review) (D-298). [`fiefview`](../../internal/views/app/fiefview/wakes.go) puts them together; a wake is named by its name, never by its number, which is one sequence for the whole install.
+
+- **A page of wakes**, the newest first: when each began, why, what it told the agent of, how it ended, whether it has a review, and how many of its intents a rule allowed or denied. For an active fief, also when the agent is woken next. A wake that is forgotten is still listed while it has a review, of whichever install of the agent.
+- **One wake** adds the review, the orders of the intents sent in it, and what the core recorded of the fief from the review before this one to this one, and since: entries of the history, fills, orders that ended and intents a rule denied.
+- **Why a wake has no review** is what is stored of how it ended: the agent ended it, it ended in an error, it ran past its time, a kill stopped it, or it is still at work. What the record can't tell apart, as a core that stopped or was lost, is *not known*, and so is a forgotten wake.
+- **The figures beside a review** (`records`) are the ones [stored with it](agents.md#the-review) (D-320), each unknown one with its reason. A review from before they were kept has no `records`, which is not the same as a figure that wasn't known. The orders of its wake and their denials are answered for it as for any other, each order as it stands now. They are the fief's numbers, shown as part of the review, and withheld with it.
+- **An instrument of a review** is named by its ISIN from the fief's own records: what it may trade, holds, has reserved and has traded, and the display names (D-197). The agent's symbol is not passed on. An ISIN the records don't have is marked `unknown`; a reader is given no display name of one, since the agent picks the ISINs and one may be of an account the reader may not see.
+- **An order says its wake** in `ListFiefOrders` (`wake_id`, `wake_review`).
+
+A review is the agent's text, so it follows the thesis grant, as the thesis does, and so does **whether there is one**. Without the grant a reader gets of each wake only when it began and what became of its intents, which the account's grant shows of the orders anyway; not why the agent was woken, not how the wake ended, no schedule, no review and nothing of the spans around one. A wake of which only a review is left isn't listed to them and isn't found, and `wake_review` says *withheld*. The right is asked about after what it guards was read, so that a grant revoked meanwhile gives nothing. Which of these the owner wants under the account's grant is open.
+
+Not answered: an intent that a draft-only fief didn't keep, since nothing stores one.
 
 #### What waits for the owner
 

@@ -167,4 +167,4 @@ sequenceDiagram
 - Price triggers and the reader's notes, two kinds of event that nothing sends.
 - A trading calendar of a real exchange.
 - The pages where the owner sees and sets a schedule.
-- The owner's read of a fief's wakes and [reviews](agents.md#the-review) (D-298) over the read API. The orchestration store lists them; nothing serves them yet.
+- The page of a fief's wakes and [reviews](agents.md#the-review) (D-298). The core serves them ([Fiefs](fiefs.md#wakes-and-reviews)).

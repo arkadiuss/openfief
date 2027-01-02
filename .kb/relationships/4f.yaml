@@ -1798,3 +1798,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-484ee5e9d43f
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:15:38.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ef022b1eacd
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:15:38.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d2a431a1c02
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:15:50.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eae0b2cb9e1
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:15:50.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b5f11b057de
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:23:11.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca387fb316f7
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:23:11.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6b6892fcf48
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:24:47.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-453bb74b3400
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:24:47.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c638dec35631

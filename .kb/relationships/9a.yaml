@@ -2008,3 +2008,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-776636c510a5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewholding-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:21:36.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64b9bea6981e
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewholding-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:21:36.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5afcc4e998d2
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:23:58.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-539c67810739
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewintention-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:23:59.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4878d15bc4e0

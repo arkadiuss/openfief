@@ -185,6 +185,8 @@ const (
 	FiefNotValued = "not_valued"
 	// FiefValueFailed: working it out failed.
 	FiefValueFailed = "failed"
+	// FiefNotOpen: the fief wasn't open, which only a review's records say.
+	FiefNotOpen = "not_open"
 )
 
 // FiefDisputedPrice is the price of an instrument on a day that another source disputes, until
@@ -292,6 +294,12 @@ type FiefOrder struct {
 	// SettledAt when the owner settled it on their word, zero when they didn't.
 	Unaccounted string
 	SettledAt   time.Time
+
+	// Wake is the core's number of the wake the agent sent it in, 0 for none; it is given to nobody. WakeID
+	// and Review mark the order for the caller (MarkFiefOrders), both empty where that wasn't asked.
+	Wake   int64
+	WakeID string
+	Review FiefWakeReview
 }
 
 // Filled returns how many units of o are filled.

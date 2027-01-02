@@ -426772,3 +426772,4891 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wake-intents
+  - id: SYM-m1-views-fiefwake-fiefwakeend
+    title: FiefWakeEnd
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-endoffiefwake
+    title: EndOfFiefWake
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefwake
+    title: FiefWake
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefwake-forreader
+    title: FiefWake.ForReader
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefintentcounts
+    title: FiefIntentCounts
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefwakeplan
+    title: FiefWakePlan
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefreview
+    title: FiefReview
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefreviewrecords
+    title: FiefReviewRecords
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefrecordedvalue
+    title: FiefRecordedValue
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefreviewchange
+    title: FiefReviewChange
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefreviewholding
+    title: FiefReviewHolding
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefreviewintention
+    title: FiefReviewIntention
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefnamedinstrument
+    title: FiefNamedInstrument
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefrecordedsymbols
+    title: FiefRecordedSymbols
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-namefiefinstrument
+    title: NameFiefInstrument
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefspan
+    title: FiefSpan
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefspanfill
+    title: FiefSpanFill
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefhappened
+    title: FiefHappened
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fieffillref
+    title: FiefFillRef
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-newfiefspan
+    title: NewFiefSpan
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefspan-forreader
+    title: FiefSpan.ForReader
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-fiefwakereview
+    title: FiefWakeReview
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-fiefwake-markfieforders
+    title: MarkFiefOrders
+    status: active
+    sourceFile: internal/views/fiefwake.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-reviews
+    title: Reviews
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-trades
+    title: Trades
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-names
+    title: Names
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-wakeports
+    title: wakePorts
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-withwakes
+    title: Views.WithWakes
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-wakepage
+    title: WakePage
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-wakes
+    title: Views.Wakes
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-readeroffief
+    title: Views.readerOfFief
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-listed
+    title: Views.listed
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-pageofwakes
+    title: pageOfWakes
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-kept
+    title: Views.kept
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-count
+    title: Views.count
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-plan
+    title: Views.plan
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-mayreadreviews
+    title: Views.mayReadReviews
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-wakedetail
+    title: WakeDetail
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-keepforreader
+    title: keepForReader
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-span
+    title: Views.span
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-named
+    title: Views.named
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-app-fiefview-wakes-views-mark
+    title: Views.mark
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-fiefservice-listfiefwakes
+    title: fiefService.ListFiefWakes
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-fiefservice-getfiefwake
+    title: fiefService.GetFiefWake
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-pbfiefwake
+    title: pbFiefWake
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-pbfiefreview
+    title: pbFiefReview
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-pbreviewrecords
+    title: pbReviewRecords
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-pbfiefspan
+    title: pbFiefSpan
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-wakes-pbrecordunknown
+    title: pbRecordUnknown
+    status: active
+    sourceFile: internal/views/connectapi/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes
+    title: fiefWakes
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wakes
+    title: fiefWakes.Wakes
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    title: fiefWakes.Wake
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wakesnumbered
+    title: fiefWakes.WakesNumbered
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes-reviewbefore
+    title: fiefWakes.ReviewBefore
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes-state
+    title: fiefWakes.State
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefwakes-plan
+    title: fiefWakes.Plan
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-wakeviews
+    title: wakeViews
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-wakeview
+    title: wakeView
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-eventwords
+    title: eventWords
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-reviewview
+    title: reviewView
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-recordsview
+    title: recordsView
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-instrumentview
+    title: instrumentView
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-unknownview
+    title: unknownView
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefpages-wakecounts
+    title: fiefPages.WakeCounts
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefpages-sent
+    title: fiefPages.Sent
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefpages-happened
+    title: fiefPages.Happened
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-intentwords
+    title: intentWords
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-cmd-core-fiefwakereads-fiefpages-symbols
+    title: fiefPages.Symbols
+    status: active
+    sourceFile: cmd/core/fiefwakereads.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-cmd-core-fiefpages-ordersof
+    title: fiefPages.ordersOf
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-isinof
+    title: isinOf
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken
+    title: woken
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-newwoken
+    title: newWoken
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-wakesof
+    title: wakesOf
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-wakes
+    title: woken.Wakes
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-wake
+    title: woken.Wake
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-wakesnumbered
+    title: woken.WakesNumbered
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-reviewbefore
+    title: woken.ReviewBefore
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-state
+    title: woken.State
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-plan
+    title: woken.Plan
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-wakecounts
+    title: woken.WakeCounts
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-sent
+    title: woken.Sent
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-happened
+    title: woken.Happened
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-symbols
+    title: woken.Symbols
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-current
+    title: woken.Current
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-fief
+    title: woken.Fief
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-orders
+    title: woken.Orders
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-woken-views
+    title: woken.views
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-told
+    title: told
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-wakeline
+    title: wakeLine
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-astold
+    title: asTold
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-refused
+    title: refused
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-toldlist
+    title: toldList
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-toldwake
+    title: toldWake
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-toldorders
+    title: toldOrders
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-alltold
+    title: allTold
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-accountonly
+    title: accountOnly
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-nothing
+    title: nothing
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testareviewfollowsthethesisgrant
+    title: TestAReviewFollowsTheThesisGrant
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testawakeofanotherfiefisnotfound
+    title: TestAWakeOfAnotherFiefIsNotFound
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testarevokedgrantisnotansweredwiththeoldright
+    title: TestARevokedGrantIsNotAnsweredWithTheOldRight
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testareaderspagesofwakesarefull
+    title: TestAReadersPagesOfWakesAreFull
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testawakesayswhathappenedarounditsreview
+    title: TestAWakeSaysWhatHappenedAroundItsReview
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testareadersspanskeeptheownerswords
+    title: TestAReadersSpansKeepTheOwnersWords
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testareviewsinstrumentsarenamedfromthecoresrecords
+    title: TestAReviewsInstrumentsAreNamedFromTheCoresRecords
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testaplanisofanactivefief
+    title: TestAPlanIsOfAnActiveFief
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fiefview-wakes
+  - id: SYM-fief-wake-reads-testhowawakeendedisneverguessed
+    title: TestHowAWakeEndedIsNeverGuessed
+    status: active
+    sourceFile: internal/views/fiefwake_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-wake
+  - id: SYM-fief-wake-reads-testareaderisgivennofieldofawakethatisnotnamed
+    title: TestAReaderIsGivenNoFieldOfAWakeThatIsNotNamed
+    status: active
+    sourceFile: internal/views/fiefwake_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-wake
+  - id: SYM-fief-wake-reads-testaspanholdsnomorethanitslimit
+    title: TestASpanHoldsNoMoreThanItsLimit
+    status: active
+    sourceFile: internal/views/fiefwake_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-wake
+  - id: SYM-fief-wake-reads-spanline
+    title: spanLine
+    status: active
+    sourceFile: internal/views/fiefwake_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-views-fief-wake
+  - id: SYM-fief-wake-reads-readersfixture-reviewedsharedwake
+    title: readersFixture.reviewedSharedWake
+    status: active
+    sourceFile: cmd/core/fiefwakeread_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wake-read
+  - id: SYM-fief-wake-reads-testawakeanditsreviewareserved
+    title: TestAWakeAndItsReviewAreServed
+    status: active
+    sourceFile: cmd/core/fiefwakeread_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wake-read
+  - id: SYM-fief-wake-reads-wantownerswake
+    title: wantOwnersWake
+    status: active
+    sourceFile: cmd/core/fiefwakeread_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-297 and D-298 and D-320, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T02:30:27.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wake-read
+  - id: SYM-m1-views-app-fiefview-wakes-views-detail
+    title: Views.detail
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:40:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: covered_by
+        target: TEST-views-fief-wake
+      - type: covered_by
+        target: TEST-views-fiefview-wakes
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-pb-fiefwakereview
+    title: FiefWakeReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:40:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+  - id: SYM-fief-wake-reads-pb-fiefwakecause
+    title: FiefWakeCause
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:40:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+  - id: SYM-fief-wake-reads-pb-fiefwakeevent
+    title: FiefWakeEvent
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:40:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+  - id: SYM-fief-wake-reads-pb-fiefwakeend
+    title: FiefWakeEnd
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:40:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+  - id: SYM-fief-wake-reads-pb-fiefthesisholds
+    title: FiefThesisHolds
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:40:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+  - id: SYM-m1-views-app-fiefview-wakes-views-wake
+    title: Views.Wake
+    status: active
+    sourceFile: internal/views/app/fiefview/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-m1-views-connectapi-fiefs-pbfieffill
+    title: pbFiefFill
+    status: active
+    sourceFile: internal/views/connectapi/fiefs.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakereview-enum
+    title: FiefWakeReview.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakereview-string
+    title: FiefWakeReview.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakereview-descriptor
+    title: FiefWakeReview.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakereview-type
+    title: FiefWakeReview.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakereview-number
+    title: FiefWakeReview.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakereview-enumdescriptor
+    title: FiefWakeReview.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakecause-enum
+    title: FiefWakeCause.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakecause-string
+    title: FiefWakeCause.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakecause-descriptor
+    title: FiefWakeCause.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakecause-type
+    title: FiefWakeCause.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakecause-number
+    title: FiefWakeCause.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakecause-enumdescriptor
+    title: FiefWakeCause.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeevent-enum
+    title: FiefWakeEvent.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeevent-string
+    title: FiefWakeEvent.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeevent-descriptor
+    title: FiefWakeEvent.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeevent-type
+    title: FiefWakeEvent.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeevent-number
+    title: FiefWakeEvent.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeevent-enumdescriptor
+    title: FiefWakeEvent.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeend-enum
+    title: FiefWakeEnd.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeend-string
+    title: FiefWakeEnd.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeend-descriptor
+    title: FiefWakeEnd.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeend-type
+    title: FiefWakeEnd.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeend-number
+    title: FiefWakeEnd.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeend-enumdescriptor
+    title: FiefWakeEnd.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefthesisholds-enum
+    title: FiefThesisHolds.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefthesisholds-string
+    title: FiefThesisHolds.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefthesisholds-descriptor
+    title: FiefThesisHolds.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefthesisholds-type
+    title: FiefThesisHolds.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefthesisholds-number
+    title: FiefThesisHolds.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefthesisholds-enumdescriptor
+    title: FiefThesisHolds.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefvalueunknown-getday
+    title: FiefValueUnknown.GetDay
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefvalueunknown-getfiefnotopen
+    title: FiefValueUnknown.GetFiefNotOpen
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fieforder-getwakeid
+    title: FiefOrder.GetWakeId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fieforder-getwakereview
+    title: FiefOrder.GetWakeReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts
+    title: FiefIntentCounts
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-reset
+    title: FiefIntentCounts.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-string
+    title: FiefIntentCounts.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-protomessage
+    title: FiefIntentCounts.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-protoreflect
+    title: FiefIntentCounts.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-descriptor
+    title: FiefIntentCounts.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-getallowed
+    title: FiefIntentCounts.GetAllowed
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-getdenied
+    title: FiefIntentCounts.GetDenied
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefintentcounts-getunreadable
+    title: FiefIntentCounts.GetUnreadable
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake
+    title: FiefWake
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-reset
+    title: FiefWake.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-string
+    title: FiefWake.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-protomessage
+    title: FiefWake.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-protoreflect
+    title: FiefWake.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-descriptor
+    title: FiefWake.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getid
+    title: FiefWake.GetId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getbeganat
+    title: FiefWake.GetBeganAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getwithheld
+    title: FiefWake.GetWithheld
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getcause
+    title: FiefWake.GetCause
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getevents
+    title: FiefWake.GetEvents
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getend
+    title: FiefWake.GetEnd
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getreviewed
+    title: FiefWake.GetReviewed
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwake-getintents
+    title: FiefWake.GetIntents
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan
+    title: FiefWakePlan
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-reset
+    title: FiefWakePlan.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-string
+    title: FiefWakePlan.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-protomessage
+    title: FiefWakePlan.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-protoreflect
+    title: FiefWakePlan.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-descriptor
+    title: FiefWakePlan.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-getnextscheduledat
+    title: FiefWakePlan.GetNextScheduledAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-geteventwakesaday
+    title: FiefWakePlan.GetEventWakesADay
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefwakeplan-getagentson
+    title: FiefWakePlan.GetAgentsOn
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest
+    title: ListFiefWakesRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-reset
+    title: ListFiefWakesRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-string
+    title: ListFiefWakesRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-protomessage
+    title: ListFiefWakesRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-protoreflect
+    title: ListFiefWakesRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-descriptor
+    title: ListFiefWakesRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-getorigin
+    title: ListFiefWakesRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-getsessiontoken
+    title: ListFiefWakesRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-getfiefid
+    title: ListFiefWakesRequest.GetFiefId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-getpagesize
+    title: ListFiefWakesRequest.GetPageSize
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesrequest-getpagetoken
+    title: ListFiefWakesRequest.GetPageToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse
+    title: ListFiefWakesResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-reset
+    title: ListFiefWakesResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-string
+    title: ListFiefWakesResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-protomessage
+    title: ListFiefWakesResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-protoreflect
+    title: ListFiefWakesResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-descriptor
+    title: ListFiefWakesResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-getwakes
+    title: ListFiefWakesResponse.GetWakes
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-getnextpagetoken
+    title: ListFiefWakesResponse.GetNextPageToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-getreviewswithheld
+    title: ListFiefWakesResponse.GetReviewsWithheld
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-listfiefwakesresponse-getplan
+    title: ListFiefWakesResponse.GetPlan
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument
+    title: FiefNamedInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-reset
+    title: FiefNamedInstrument.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-string
+    title: FiefNamedInstrument.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-protomessage
+    title: FiefNamedInstrument.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-protoreflect
+    title: FiefNamedInstrument.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-descriptor
+    title: FiefNamedInstrument.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-getisin
+    title: FiefNamedInstrument.GetIsin
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-getsymbol
+    title: FiefNamedInstrument.GetSymbol
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-getname
+    title: FiefNamedInstrument.GetName
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefnamedinstrument-getunknown
+    title: FiefNamedInstrument.GetUnknown
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange
+    title: FiefReviewChange
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-reset
+    title: FiefReviewChange.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-string
+    title: FiefReviewChange.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-protomessage
+    title: FiefReviewChange.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-protoreflect
+    title: FiefReviewChange.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-descriptor
+    title: FiefReviewChange.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-getchange
+    title: FiefReviewChange.GetChange
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewchange-getsources
+    title: FiefReviewChange.GetSources
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding
+    title: FiefReviewHolding
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-reset
+    title: FiefReviewHolding.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-string
+    title: FiefReviewHolding.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-protomessage
+    title: FiefReviewHolding.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-protoreflect
+    title: FiefReviewHolding.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-descriptor
+    title: FiefReviewHolding.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-getinstrument
+    title: FiefReviewHolding.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewholding-getreason
+    title: FiefReviewHolding.GetReason
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention
+    title: FiefReviewIntention
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-reset
+    title: FiefReviewIntention.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-string
+    title: FiefReviewIntention.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-protomessage
+    title: FiefReviewIntention.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-protoreflect
+    title: FiefReviewIntention.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-descriptor
+    title: FiefReviewIntention.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-getintention
+    title: FiefReviewIntention.GetIntention
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewintention-getwaitsfor
+    title: FiefReviewIntention.GetWaitsFor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview
+    title: FiefReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-reset
+    title: FiefReview.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-string
+    title: FiefReview.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-protomessage
+    title: FiefReview.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-protoreflect
+    title: FiefReview.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-descriptor
+    title: FiefReview.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getwrittenat
+    title: FiefReview.GetWrittenAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getthesisversion
+    title: FiefReview.GetThesisVersion
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getthesisholds
+    title: FiefReview.GetThesisHolds
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getnearestinvalidation
+    title: FiefReview.GetNearestInvalidation
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getchanges
+    title: FiefReview.GetChanges
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getholdings
+    title: FiefReview.GetHoldings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getintentions
+    title: FiefReview.GetIntentions
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getlooksagainon
+    title: FiefReview.GetLooksAgainOn
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreview-getrecords
+    title: FiefReview.GetRecords
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue
+    title: FiefRecordedValue
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-reset
+    title: FiefRecordedValue.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-string
+    title: FiefRecordedValue.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-protomessage
+    title: FiefRecordedValue.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-protoreflect
+    title: FiefRecordedValue.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-descriptor
+    title: FiefRecordedValue.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-getvalue
+    title: FiefRecordedValue.GetValue
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpeak
+    title: FiefRecordedValue.GetPeak
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-getpricedon
+    title: FiefRecordedValue.GetPricedOn
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedvalue-getbyoldprices
+    title: FiefRecordedValue.GetByOldPrices
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding
+    title: FiefRecordedHolding
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-reset
+    title: FiefRecordedHolding.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-string
+    title: FiefRecordedHolding.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-protomessage
+    title: FiefRecordedHolding.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-protoreflect
+    title: FiefRecordedHolding.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-descriptor
+    title: FiefRecordedHolding.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-getinstrument
+    title: FiefRecordedHolding.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-getquantity
+    title: FiefRecordedHolding.GetQuantity
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefrecordedholding-getcost
+    title: FiefRecordedHolding.GetCost
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords
+    title: FiefReviewRecords
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-reset
+    title: FiefReviewRecords.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-string
+    title: FiefReviewRecords.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-protomessage
+    title: FiefReviewRecords.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-protoreflect
+    title: FiefReviewRecords.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-descriptor
+    title: FiefReviewRecords.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalue
+    title: FiefReviewRecords.GetValue
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getvalueunknown
+    title: FiefReviewRecords.GetValueUnknown
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getfallpercentofpeak
+    title: FiefReviewRecords.GetFallPercentOfPeak
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getfallunknown
+    title: FiefReviewRecords.GetFallUnknown
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getdrawdownlimitpercentofpeak
+    title: FiefReviewRecords.GetDrawdownLimitPercentOfPeak
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getdrawdownlimitunknown
+    title: FiefReviewRecords.GetDrawdownLimitUnknown
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getholdings
+    title: FiefReviewRecords.GetHoldings
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefreviewrecords-getholdingsunknown
+    title: FiefReviewRecords.GetHoldingsUnknown
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill
+    title: FiefSpanFill
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-reset
+    title: FiefSpanFill.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-string
+    title: FiefSpanFill.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-protomessage
+    title: FiefSpanFill.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-protoreflect
+    title: FiefSpanFill.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-descriptor
+    title: FiefSpanFill.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-getorder
+    title: FiefSpanFill.GetOrder
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspanfill-getfill
+    title: FiefSpanFill.GetFill
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan
+    title: FiefSpan
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-reset
+    title: FiefSpan.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-string
+    title: FiefSpan.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-protomessage
+    title: FiefSpan.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-protoreflect
+    title: FiefSpan.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-descriptor
+    title: FiefSpan.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-gethistory
+    title: FiefSpan.GetHistory
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-getfills
+    title: FiefSpan.GetFills
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-getendedorders
+    title: FiefSpan.GetEndedOrders
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-getdeniedorders
+    title: FiefSpan.GetDeniedOrders
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefspan-getmore
+    title: FiefSpan.GetMore
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest
+    title: GetFiefWakeRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-reset
+    title: GetFiefWakeRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-string
+    title: GetFiefWakeRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-protomessage
+    title: GetFiefWakeRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-protoreflect
+    title: GetFiefWakeRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-descriptor
+    title: GetFiefWakeRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-getorigin
+    title: GetFiefWakeRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-getsessiontoken
+    title: GetFiefWakeRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-getfiefid
+    title: GetFiefWakeRequest.GetFiefId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakerequest-getwakeid
+    title: GetFiefWakeRequest.GetWakeId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse
+    title: GetFiefWakeResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T04:57:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-reset
+    title: GetFiefWakeResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-string
+    title: GetFiefWakeResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-protomessage
+    title: GetFiefWakeResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-protoreflect
+    title: GetFiefWakeResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-descriptor
+    title: GetFiefWakeResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-getwake
+    title: GetFiefWakeResponse.GetWake
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-getreview
+    title: GetFiefWakeResponse.GetReview
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-getorders
+    title: GetFiefWakeResponse.GetOrders
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-getmoreorders
+    title: GetFiefWakeResponse.GetMoreOrders
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-getbetween
+    title: GetFiefWakeResponse.GetBetween
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-getfiefwakeresponse-getsince
+    title: GetFiefWakeResponse.GetSince
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefserviceclient-listfiefwakes-connect
+    title: fiefServiceClient.ListFiefWakes
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-fiefserviceclient-getfiefwake-connect
+    title: fiefServiceClient.GetFiefWake
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-unimplementedfiefservicehandler-listfiefwakes-connect
+    title: UnimplementedFiefServiceHandler.ListFiefWakes
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads
+  - id: SYM-fief-wake-reads-gen-unimplementedfiefservicehandler-getfiefwake-connect
+    title: UnimplementedFiefServiceHandler.GetFiefWake
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/viewsv1connect/fief_service.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T03:59:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wake-read
+      - type: implements
+        target: REQ-views-fief-wake-reads

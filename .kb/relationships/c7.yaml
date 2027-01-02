@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dac31324cb33
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:18:11.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaea99c65e3f
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefnamedinstrument-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:18:11.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04c7240458a7

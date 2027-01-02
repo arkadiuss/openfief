@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3c1984d7dd9
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:39:02.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54b0d772b2eb
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:39:02.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc27b77d76be

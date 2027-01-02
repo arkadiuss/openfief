@@ -2246,3 +2246,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd1bb2a3a8a1
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:20:36.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-514b63bbb87b
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewchange-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:20:37.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d79c3daccdd

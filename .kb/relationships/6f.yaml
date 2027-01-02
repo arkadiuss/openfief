@@ -1945,3 +1945,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8061f920fdd1
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:25:22.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5de7f1346d86
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:25:23.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1337edc51b51
+  - type: implements
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:38:26.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dd896603717
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-getfiefwakerequest-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:38:26.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26de51f7f668

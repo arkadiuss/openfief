@@ -2064,3 +2064,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f2a7f04e8f1
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakecause-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:01:46.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d6a765bb0bb
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakecause-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:01:46.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02870eec0f4

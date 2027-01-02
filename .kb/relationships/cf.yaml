@@ -2295,3 +2295,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3876ba37ad39
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwake-getbeganat
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:10:15.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93ee7d0cdfe9
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwake-getbeganat
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:10:15.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2f348faca18

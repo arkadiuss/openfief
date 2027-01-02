@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4ba84c4cec5
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefwakeplan-protomessage
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:12:15.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8d4df0b4c34
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefwakeplan-protomessage
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:12:15.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be3279d187f6

@@ -2071,3 +2071,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fcd0b51595f
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:41:23.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5ab43b7aaa2
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:41:23.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a231881cfd57
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:41:24.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c3a1e727dc
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakereads-fiefwakes-wake
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:41:24.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff0bbae54ae2

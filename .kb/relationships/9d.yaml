@@ -1812,3 +1812,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4e923754fba
+  - type: implements
+    from: SYM-m1-views-connectapi-wakes-pbreviewrecords
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T02:40:20.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb00620e5b9f
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-pbreviewrecords
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:40:20.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec452e0f9412
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-pbreviewrecords
+    to: TEST-views-fief-wake
+    created_at: 2027-01-02T02:40:20.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-795e91ad9682
+  - type: covered_by
+    from: SYM-m1-views-connectapi-wakes-pbreviewrecords
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T02:40:20.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de421fe34cfe
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-getcost
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:31:07.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc763d85de2
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefrecordedholding-getcost
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:31:07.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56cd125e57a7

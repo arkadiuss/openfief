@@ -1973,3 +1973,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a96b76af2454
+  - type: executable_for
+    from: SYM-fief-wake-reads-woken-wakes
+    to: TEST-views-fiefview-wakes
+    created_at: 2027-01-02T02:45:59.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb4be44b1637
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-reset
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:07:15.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ebaa97ad185
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefintentcounts-reset
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:07:15.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80bfb62dea87

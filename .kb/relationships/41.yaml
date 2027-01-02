@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-922c05b683fc
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-string
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:05:12.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a10c7ca2442d
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefthesisholds-string
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:05:12.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e091f71018a

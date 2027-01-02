@@ -220,7 +220,7 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 
 - Why an intent ended, other than by a rule: nothing stores it.
 - An agent's model. An agent that thinks needs the core to pass its calls to a [model provider](models.md) (D-254), which has no part of the contract yet.
-- The owner's pages and read API of the reviews (D-297, D-298): the core keeps them and no one but their agent reads them yet.
+- The owner's pages of the reviews (D-297, D-298). The core serves them ([Fiefs](fiefs.md#wakes-and-reviews)), and no page shows them yet.
 - A thesis text an agent proposes in a review (D-301).
 - Conversations, notes, wake settings and requests for one-off wakes (D-305).
 - The agent eval, which any other agent has to pass before it trades (D-256): nothing records a passed one, so until then only the scripted agent trades.

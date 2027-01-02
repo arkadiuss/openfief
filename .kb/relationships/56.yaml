@@ -1826,3 +1826,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40b00818da9c
+  - type: implements
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-descriptor
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:16:38.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b290ed3ef9a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-listfiefwakesresponse-descriptor
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:16:38.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78c3a4a13544
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreview
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:24:35.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-910049553749
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreview
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:24:35.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89135c953b20
+  - type: implements
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-protoreflect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:32:07.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2423304f587a
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-fiefreviewrecords-protoreflect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:32:07.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd4b02b022bf
+  - type: implements
+    from: SYM-fief-wake-reads-gen-unimplementedfiefservicehandler-getfiefwake-connect
+    to: REQ-views-fief-wake-reads
+    created_at: 2027-01-02T04:43:16.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7398780bed8
+  - type: covered_by
+    from: SYM-fief-wake-reads-gen-unimplementedfiefservicehandler-getfiefwake-connect
+    to: TEST-core-fief-wake-read
+    created_at: 2027-01-02T04:43:16.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16c29d34ac50
