@@ -427809,18 +427809,6 @@ symbols:
         target: TEST-kernel-logsafe
       - type: implements
         target: REQ-core-logs-carry-no-values
-  - id: SYM-m1-cmd-core-failurelog-test-testmainfailurelogcarriesnovalue
-    title: TestMainFailureLogCarriesNoValue
-    status: active
-    sourceFile: cmd/core/failurelog_test.go
-    origin:
-      kind: agent
-      ref: docs/DESIGN.md, GR-12
-      recorded_at: 2027-01-02T03:15:45.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: executable_for
-        target: TEST-core-command-failure-log
   - id: SYM-m1-cmd-core-failurelog-test-testcommandfailures
     title: TestCommandFailures
     status: active
@@ -428211,3 +428199,15 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-failuremain-test-testmainfailurelogcarriesnovalue
+    title: TestMainFailureLogCarriesNoValue
+    status: active
+    sourceFile: cmd/core/failuremain_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, GR-12
+      recorded_at: 2027-01-02T08:41:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-command-failure-log
