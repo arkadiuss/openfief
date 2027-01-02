@@ -1952,3 +1952,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84919d76ce2f
+  - type: specified_by
+    from: REQ-execution-wake-intents
+    to: SCEN-execution-wake-intents
+    created_at: 2027-01-02T00:40:14.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18c4ad5d05ee
+  - type: implements
+    from: SYM-m1-execution-postgres-wakes-store-lastsymbols
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:41:47.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45dccaa43ba3
+  - type: covered_by
+    from: SYM-m1-execution-postgres-wakes-store-lastsymbols
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:47.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dede872a332a

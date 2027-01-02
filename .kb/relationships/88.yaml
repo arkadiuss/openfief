@@ -1903,3 +1903,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-622c61b43aac
+  - type: executable_for
+    from: SYM-cmd-core-fiefwakeorders-ledgerfixture-sentinwake
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:59.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d261ccd9e4

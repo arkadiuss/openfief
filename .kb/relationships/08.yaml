@@ -2085,3 +2085,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-04a7fa1ce9b1
+  - type: verified_by
+    from: SCEN-execution-wake-intents
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:40:11.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c82d4ded7d47

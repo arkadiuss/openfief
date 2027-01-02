@@ -730,6 +730,10 @@ A viewer and a demo session read the fiefs in the accounts they may view (D-297)
 - **The thesis needs its grant.** Without one, the answer says `thesis_withheld` and has neither its text nor its ID. An agent chooses the names of its orders and could put the thesis there, so every reader gets the SHA-256 of an order's ID in its place, and no fill's ID, which a broker may make from it. With the grant, a reader gets the latest version that a fief they have the grant for followed.
 - **Under `--authz=policy`** the policy answers from the grants tables by the same rule. No agent runs there, but the fiefs of an install that was switched stay readable.
 
+#### The intents of a wake
+
+An intent keeps the [wake](wakes.md) it was sent in, and execution's store reads them by it ([wakes.go](../../internal/execution/postgres/wakes.go)): a wake's intents, the counts of several wakes in one query (allowed, denied or unreadable), and what was denied, ended and filled between two moments. The owner's read of a fief's wakes is made of these (D-298).
+
 #### What waits for the owner
 
 `GetFiefWaiting` returns what a page of orders doesn't show, up to 50 of each kind and whether there are more. It reads nothing of the fief's own record but its account, so it answers for a fief that can't be read too.

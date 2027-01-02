@@ -426609,3 +426609,166 @@ symbols:
         target: TEST-orchestration-review-records-settled
       - type: implements
         target: REQ-orchestration-review-records
+  - id: SYM-m1-execution-app-wakes-wakecounts
+    title: WakeCounts
+    status: active
+    sourceFile: internal/execution/app/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-app-wakes-happened
+    title: Happened
+    status: active
+    sourceFile: internal/execution/app/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-app-wakes-spanfill
+    title: SpanFill
+    status: active
+    sourceFile: internal/execution/app/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-postgres-wakes-store-ofwake
+    title: Store.OfWake
+    status: active
+    sourceFile: internal/execution/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-postgres-wakes-store-named
+    title: Store.Named
+    status: active
+    sourceFile: internal/execution/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-postgres-wakes-store-countsofwakes
+    title: Store.CountsOfWakes
+    status: active
+    sourceFile: internal/execution/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-postgres-wakes-store-happened
+    title: Store.Happened
+    status: active
+    sourceFile: internal/execution/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-m1-execution-postgres-wakes-store-lastsymbols
+    title: Store.LastSymbols
+    status: active
+    sourceFile: internal/execution/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-intents
+      - type: implements
+        target: REQ-execution-wake-intents
+  - id: SYM-cmd-core-fiefwakeorders-ledgerfixture-sentinwake
+    title: ledgerFixture.sentInWake
+    status: active
+    sourceFile: cmd/core/fiefwakeorders_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-intents
+  - id: SYM-cmd-core-fiefwakeorders-testtheintentsofawakeareread
+    title: TestTheIntentsOfAWakeAreRead
+    status: active
+    sourceFile: cmd/core/fiefwakeorders_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-01
+      recorded_at: 2027-01-02T00:39:55.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-intents
+  - id: SYM-cmd-core-fiefwakeorders-wantspans
+    title: wantSpans
+    status: active
+    sourceFile: cmd/core/fiefwakeorders_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T01:34:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-intents
+  - id: SYM-cmd-core-fiefwakeorders-wantdeniedatrouting
+    title: wantDeniedAtRouting
+    status: active
+    sourceFile: cmd/core/fiefwakeorders_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-298, with the coordinator session's brief on reading the agent's reviews, 2027-01-02
+      recorded_at: 2027-01-02T01:34:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-intents

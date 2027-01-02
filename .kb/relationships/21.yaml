@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31bb84d55a17
+  - type: executable_for
+    from: SYM-cmd-core-fiefwakeorders-testtheintentsofawakeareread
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:42:10.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85ae63520978

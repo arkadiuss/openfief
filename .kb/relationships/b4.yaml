@@ -2050,3 +2050,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51ffab2d5dce
+  - type: implements
+    from: SYM-m1-execution-postgres-wakes-store-named
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:41:12.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca8d145e3f06
+  - type: covered_by
+    from: SYM-m1-execution-postgres-wakes-store-named
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:12.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb38f75cf626

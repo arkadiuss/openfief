@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3010ae618b48
+  - type: implements
+    from: SYM-m1-execution-postgres-wakes-store-happened
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:41:35.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5cc5c8aa538
+  - type: covered_by
+    from: SYM-m1-execution-postgres-wakes-store-happened
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:41:35.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e39ce3f85bc

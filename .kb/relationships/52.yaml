@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa20e562152a
+  - type: implements
+    from: SYM-m1-execution-app-wakes-spanfill
+    to: REQ-execution-wake-intents
+    created_at: 2027-01-02T00:40:47.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac34ff544f0b
+  - type: covered_by
+    from: SYM-m1-execution-app-wakes-spanfill
+    to: TEST-core-wake-intents
+    created_at: 2027-01-02T00:40:47.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f939587d239a
