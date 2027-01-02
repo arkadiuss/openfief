@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f422baac0ee
+  - type: executable_for
+    from: SYM-m1-cmd-core-leaserace-test-ledgerfixture-leasekept
+    to: TEST-core-budget-ledger-races
+    created_at: 2027-01-02T07:41:35.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69536095660e

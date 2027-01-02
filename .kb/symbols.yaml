@@ -428126,3 +428126,88 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-agent-tools-words
+  - id: SYM-m1-cmd-core-leaserace-test-leasechange
+    title: leaseChange
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-leaserace-test-leasechanges
+    title: leaseChanges
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-leaserace-test-testaleasechangedwhileanintentissubmitted
+    title: TestALeaseChangedWhileAnIntentIsSubmitted
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-leaserace-test-raceleasechange
+    title: raceLeaseChange
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-leaserace-test-ledgerfixture-overlaponthefief
+    title: ledgerFixture.overlapOnTheFief
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-leaserace-test-ledgerfixture-leasekept
+    title: ledgerFixture.leaseKept
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-leaserace-test-checkended
+    title: checkEnded
+    status: active
+    sourceFile: cmd/core/leaserace_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T07:39:50.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
