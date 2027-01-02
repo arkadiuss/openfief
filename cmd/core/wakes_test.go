@@ -59,6 +59,11 @@ type wakeSources struct {
 	over  bool
 	// unread is what reading the other fief fails with.
 	unread error
+	// suspended says that the fief is read as suspended.
+	suspended bool
+	// list is what is on the fief's list, and closes are each instrument's stored ones.
+	list   []orchestrationapp.Instrument
+	closes map[orchestrationapp.Instrument][]orchestration.DayClose
 	// lost is the fief whose agent isn't the one it is leased to, and early the one SpiceDB
 	// doesn't have yet.
 	lost, early fiefs.ID
@@ -99,6 +104,9 @@ func (s *wakeSources) View(ctx context.Context, id fiefs.ID) (orchestrationapp.F
 		return orchestrationapp.FiefView{}, err //nolint:wrapcheck // the test reads the fiefs' own error
 	}
 	view := orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, ActiveSince: s.activeSince, Horizon: s.horizon, Leased: orchestration.Yes, Granted: orchestration.Yes}
+	if s.suspended {
+		view.State = fiefs.StateSuspended
+	}
 	switch id {
 	case s.lost:
 		view.Leased, view.Granted = orchestration.No, orchestration.Unknown
@@ -123,6 +131,14 @@ func (s *wakeSources) Arrived(context.Context, fiefs.ID, time.Time) (bool, error
 		return true, errSourceDown
 	}
 	return !s.noPrices, nil
+}
+
+func (s *wakeSources) List(context.Context, fiefs.ID) ([]orchestrationapp.Instrument, error) {
+	return s.list, nil
+}
+
+func (s *wakeSources) Closes(_ context.Context, in orchestrationapp.Instrument, _ kernel.Date) ([]orchestration.DayClose, error) {
+	return s.closes[in], nil
 }
 
 // Sessions has a session on every day from Monday to Friday that isn't closed, until 17:00
@@ -201,7 +217,7 @@ func wakesOn(t *testing.T, f *ledgerFixture) *wakesFixture {
 func (f *wakesFixture) service(t *testing.T, queue orchestrationapp.Queue) *orchestrationapp.Wakes {
 	t.Helper()
 	s, err := orchestrationapp.New(&orchestrationapp.Setup{
-		Store: clockedWakes{Store: orchestrationpg.New(joined(f.pool)), now: func() time.Time { return f.at.Add(-f.ahead) }}, Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources, Prices: f.sources,
+		Store: clockedWakes{Store: orchestrationpg.New(joined(f.pool)), now: func() time.Time { return f.at.Add(-f.ahead) }}, Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources, Prices: f.sources, Lists: f.sources, Closes: f.sources,
 		Runner: f.runner, Queue: queue, Auditor: f.sources,
 		Figures: reviewFigures{pages: &fiefPages{fiefs: fiefspg.New(joined(f.pool)), log: slog.New(slog.DiscardHandler)}}, Limits: wakeLimits(), Location: time.UTC, Now: func() time.Time { return f.at },
 	})
@@ -241,7 +257,7 @@ func (f *wakesFixture) drain(t *testing.T) error {
 		case jobs.Consider{}.Kind():
 			var a jobs.Consider
 			noErr(t, "reading a job", json.Unmarshal(j.args, &a))
-			errs = append(errs, f.wakes.Consider(t.Context(), a.Fief))
+			errs = append(errs, f.wakes.PriceMoves(t.Context(), a.Fief), f.wakes.Consider(t.Context(), a.Fief))
 		case jobs.Run{}.Kind():
 			var a jobs.Run
 			noErr(t, "reading a job", json.Unmarshal(j.args, &a))

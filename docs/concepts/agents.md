@@ -28,6 +28,8 @@ An [agent](../glossary.md) is a [plugin](plugins.md) that works on one [thesis](
 
 **What it is never told.** The contract has no field for the broker or the account behind the gateway (D-300), for another fief, or for the owner's own sales. It has no broker IDs either: an agent knows its orders by its own intents.
 
+**What it is told of a price move.** An event says that an instrument on the fief's list moved further than the owner's percentage (D-304, [Wakes](wakes.md)), and not which one: the agent reads the closes.
+
 **What it is told of a stop.** An agent is told of a kill and of a suspension (D-260), each as an event of its own at its next wake. The contract keeps that to the least an agent needs: it doesn't say how far a kill reached, which limit or breach suspended the fief, or any figure of it. An intent that ended because its fief was stopped says only that (`INTENT_END_REASON_FIEF_STOPPED`), since the gateway ends intents the same way for both.
 
 **An intent is always a limit order.** `limit_price` is required. An intent without one, which is what a market order would be, is refused as invalid before any rule looks at it.

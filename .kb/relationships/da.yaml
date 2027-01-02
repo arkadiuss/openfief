@@ -2197,3 +2197,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5424839c7a64
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-test-wakesources-list
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:05:37.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3180dfeae673

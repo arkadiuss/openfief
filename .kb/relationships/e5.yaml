@@ -1973,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83e5f9ee140d
+  - type: implements
+    from: SYM-m1-orchestration-app-pricemoves-samepercent
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T07:01:18.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37d029a71d4b
+  - type: covered_by
+    from: SYM-m1-orchestration-app-pricemoves-samepercent
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:01:18.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-961fdf08618b

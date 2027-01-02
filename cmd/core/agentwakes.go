@@ -30,7 +30,7 @@ type agentWakes struct {
 
 // newAgentWakes returns the wakes over d's database: f are the fiefs there and worth values them,
 // venue and prices are their market's days and stored prices, and gate says whether agents may run.
-func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, worth fiefValuer, venue venueCalendar, prices pricesBetween, gate agentGate) (*agentWakes, error) {
+func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, worth fiefValuer, venue venueCalendar, prices pricesBetween, closes *storedCloses, gate agentGate) (*agentWakes, error) {
 	runner := d.runner
 	if runner == nil {
 		runner = startsNobody{}
@@ -40,6 +40,7 @@ func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, worth fiefValuer, venue ve
 	market := &fiefMarkets{fiefs: store, prices: prices, venue: venue}
 	wakes, err := orchestrationapp.New(&orchestrationapp.Setup{
 		Store: orchestrationpg.New(db, orchestrationpg.WithClock(d.played)), Kills: f, Switches: gate, Calendar: market, Prices: market, Runner: runner,
+		Lists: &fiefLists{fiefs: store}, Closes: &movedCloses{closes: closes},
 		Fiefs: &followedFiefs{fiefs: store, theses: theses, agents: f, rights: identityapp.FiefRights(d.access.authorizer)},
 		Queue: jobs.Queued{Client: d.changes.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 			tx, ok := txOf(ctx)

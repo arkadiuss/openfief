@@ -58,7 +58,7 @@ func auditedChange(c *orchestrationapp.Change) (audited, error) {
 		return audited{action: identity.ActionWakeChanged, change: string(c.State), cause: why}, nil
 	case orchestrationapp.ChangeReview:
 		return audited{action: identity.ActionReviewWritten}, nil
-	case orchestrationapp.ChangeSchedule, orchestrationapp.ChangeEventWakes:
+	case orchestrationapp.ChangeSchedule, orchestrationapp.ChangeEventWakes, orchestrationapp.ChangePriceMove:
 		return audited{action: identity.ActionFiefChanged, change: "change_" + string(c.Kind)}, nil
 	}
 	return audited{}, errUnaudited

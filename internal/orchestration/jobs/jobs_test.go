@@ -21,6 +21,7 @@ type noWakes struct{}
 
 func (noWakes) Tick(context.Context) error                        { return nil }
 func (noWakes) Consider(context.Context, fiefs.ID) error          { return nil }
+func (noWakes) PriceMoves(context.Context, fiefs.ID) error        { return nil }
 func (noWakes) Run(context.Context, app.WakeID) (app.Wake, error) { return app.Wake{}, nil }
 
 func (noWakes) Stop(context.Context, app.WakeID) error { return nil }

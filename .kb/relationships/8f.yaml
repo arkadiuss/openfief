@@ -1833,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab1fc5f7b747
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-pricemove-test-staysput
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T08:22:33.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66b025419d2a

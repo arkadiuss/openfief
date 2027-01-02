@@ -239,6 +239,10 @@ enum WakeEventKind {
   WAKE_EVENT_KIND_SUSPENDED = 5;
   // The fief was killed, and is active again.
   WAKE_EVENT_KIND_KILLED = 6;
+  // An instrument on the fief's list closed further from its previous close than
+  // the percentage the owner set. The event doesn't name it: read the closes
+  // (ListPrices).
+  WAKE_EVENT_KIND_PRICE_MOVED = 7;
 }
 
 // WakeEvent is something that happened to the fief. What came of it is read with

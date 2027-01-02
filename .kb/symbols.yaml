@@ -435604,3 +435604,513 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-audit-postgres
+  - id: SYM-m1-orchestration-pricemove-checkpricemove
+    title: CheckPriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-hundred
+    title: hundred
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-pricemove
+    title: PriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-movedfurther
+    title: movedFurther
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-dayclose
+    title: DayClose
+    status: active
+    sourceFile: internal/orchestration/pricemove.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-rule
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-lists
+    title: Lists
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-closes
+    title: Closes
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-pricemoves
+    title: Wakes.PriceMoves
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-receivemoves
+    title: Wakes.receiveMoves
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-setpricemove
+    title: Wakes.SetPriceMove
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-wakes-stored
+    title: Wakes.stored
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-app-pricemoves-samepercent
+    title: samePercent
+    status: active
+    sourceFile: internal/orchestration/app/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-postgres-store-store-setpricemove
+    title: Store.SetPriceMove
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-postgres-store-store-passed
+    title: Store.Passed
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-fieflists
+    title: fiefLists
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-fieflists-list
+    title: fiefLists.List
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-movedcloses
+    title: movedCloses
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-cmd-core-pricemoves-movedcloses-closes
+    title: movedCloses.Closes
+    status: active
+    sourceFile: cmd/core/pricemoves.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-price-move-wakes
+      - type: implements
+        target: REQ-orchestration-price-move
+  - id: SYM-m1-orchestration-pricemove-test-testpricemove
+    title: TestPriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-rule
+  - id: SYM-m1-orchestration-pricemove-test-testcheckpricemove
+    title: TestCheckPriceMove
+    status: active
+    sourceFile: internal/orchestration/pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-rule
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-close
+    title: wakesFixture.close
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-setmove
+    title: wakesFixture.setMove
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-newmovesfixture
+    title: newMovesFixture
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-wakesfixture-movedon
+    title: wakesFixture.movedOn
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testpricemoveswaketheagent
+    title: TestPriceMovesWakeTheAgent
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testchangedpricemovepassesoverstoredcloses
+    title: TestChangedPriceMovePassesOverStoredCloses
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testownersetsthepricemove
+    title: TestOwnerSetsThePriceMove
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testpricemovehasitsauditentry
+    title: TestPriceMoveHasItsAuditEntry
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testpricemovewakesonriver
+    title: TestPriceMoveWakesOnRiver
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-staticchecks
+    title: staticChecks
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-staticchecks-pricecheckssince
+    title: staticChecks.PriceChecksSince
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-testfactsofapricemove
+    title: TestFactsOfAPriceMove
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-test-wakesources-list
+    title: wakeSources.List
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-test-wakesources-closes
+    title: wakeSources.Closes
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testareviewtellsofapricemove
+    title: TestAReviewTellsOfAPriceMove
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T06:57:54.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-told
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-pricemoves
+    title: noWakes.PriceMoves
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304
+      recorded_at: 2027-01-02T07:06:12.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-movesup
+    title: movesUp
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T08:21:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-movesdown
+    title: movesDown
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T08:21:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes
+  - id: SYM-m1-cmd-core-wakes-pricemove-test-staysput
+    title: staysPut
+    status: active
+    sourceFile: cmd/core/wakes_pricemove_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-304, D-260 and D-112, with the coordinator session's brief on the owner's wake settings, 2027-01-02
+      recorded_at: 2027-01-02T08:21:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-price-move-wakes

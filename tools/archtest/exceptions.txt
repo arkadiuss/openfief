@@ -50,10 +50,12 @@ root-ports | cmd/core ledgerAttention: ingest/app.AttentionRaiser ledger/app.Att
 root-ports | cmd/core ledgerImporter: ingest/app.AccountTransactions ingest/app.AssertionWithdrawer ingest/app.LedgerImporter ingest/app.PayoutLedger | translator: ingest's ledger ports onto the ledger's use cases
 root-ports | cmd/core maintainerAudit: portfolio/app.Auditor | translator: portfolio's Auditor onto identity's audit log
 root-ports | cmd/core maintainerGate: portfolio/app.Gate | translator: portfolio's Gate from modelrouter's switch
+root-ports | cmd/core fiefLists: orchestration/app.Lists | translator: orchestration's Lists from the instruments the fiefs' rules name
 root-ports | cmd/core modelAudit: modelrouter/app.Auditor | translator: modelrouter's Auditor onto identity's audit log
 root-ports | cmd/core modelProviderInstances: modelrouter/app.ProviderDirectory modelrouter/app.ProviderInstances | wiring: modelrouter's provider ports answered by the plugin client once the core has found the instances
 root-ports | cmd/core monitored: identity/app.Authorizer identity/app.FiefAuthorizer identity/app.GrantEnforcer views/app/fiefview.Rights | wiring: identity's authorizer with its failures counted; reads identity alone
 root-ports | cmd/core monitoredLister: identity/app.AccountLister identity/app.Authorizer identity/app.FiefAuthorizer identity/app.GrantEnforcer views/app/fiefview.Rights | wiring: identity's account lister with its failures counted; reads identity alone
+root-ports | cmd/core movedCloses: orchestration/app.Closes | translator: orchestration's Closes from valuation's stored prices and their checks
 root-ports | cmd/core newPasskeys: attention/app.NewPasskeyNotices attention/app.NewPasskeySource | translator: attention's new-passkey ports from identity's records of added passkeys
 root-ports | cmd/core outbox: identity/app.ChangeOutbox identity/app.EntryQueue ingest/app.SyncAuditor | wiring: the transaction that joins the contexts' stores, with its audit entry
 root-ports | cmd/core priceRanking: ingest/app.PriceRanking | translator: ingest's PriceRanking from valuation's ranking of sources

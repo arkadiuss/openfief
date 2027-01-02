@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b88f55fde2d0
+  - type: implements
+    from: SYM-m1-orchestration-pricemove-movedfurther
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T06:59:19.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-103edba29be2
+  - type: covered_by
+    from: SYM-m1-orchestration-pricemove-movedfurther
+    to: TEST-orchestration-price-move-rule
+    created_at: 2027-01-02T06:59:19.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4e60207e9f8

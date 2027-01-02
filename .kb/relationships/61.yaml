@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-933269cd86e5
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-pricemove-test-staticchecks-pricecheckssince
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:05:13.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cf14369d2c5

@@ -2183,3 +2183,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ea27cd36f1d
+  - type: implements
+    from: SYM-m1-orchestration-app-pricemoves-wakes-receivemoves
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T07:00:32.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e8356f364f3
+  - type: covered_by
+    from: SYM-m1-orchestration-app-pricemoves-wakes-receivemoves
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:00:32.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a2dd73f68ce

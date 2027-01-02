@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ff314c18c88
+  - type: implements
+    from: SYM-m1-orchestration-postgres-store-store-passed
+    to: REQ-orchestration-price-move
+    created_at: 2027-01-02T07:01:45.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b95414a9c040
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-store-store-passed
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:01:45.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e4f872be543

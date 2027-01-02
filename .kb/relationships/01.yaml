@@ -2190,3 +2190,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e71297e297d
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-pricemove-test-testpricemovewakesonriver
+    to: TEST-orchestration-price-move-wakes
+    created_at: 2027-01-02T07:04:50.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-421c56480068
