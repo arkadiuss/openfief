@@ -241925,17 +241925,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data
-  - id: SYM-e2e-upgrade-snapshot-surplus
-    title: surplus
-    status: active
-    sourceFile: test/e2e/snapshot_test.go
-    origin:
-      kind: agent
-      ref: the design session's exit criterion (a) of 2026.11.0-alpha.2, relayed by the coordinator, 2026-11-21
-      recorded_at: 2026-11-21T12:00:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-e2e-upgrade-keeps-stored-data
   - id: SYM-e2e-upgrade-snapshot-snapshot-compare
     title: snapshot.compare
     status: active
@@ -424095,6 +424084,19 @@ symbols:
       ref: deploy/database/openfief-db.yaml
       recorded_at: 2027-01-01T23:38:44.000Z
     symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-m1-test-e2e-upgrade-test-accountstable
+    title: accountsTable
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the CI run 53219727559 of the split end-to-end suite, 2027-01-02
+      recorded_at: 2027-01-02T00:29:01.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data

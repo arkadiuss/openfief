@@ -633,7 +633,7 @@ func logGuardTables(t *testing.T, k *kube) {
 func checkSeeded(t *testing.T, k *kube, s *snapshot) {
 	t.Helper()
 	for _, table := range []string{
-		"ledger.accounts", "ledger.transaction_versions", "ledger.postings", "valuation.holding_valuations",
+		accountsTable(), "ledger.transaction_versions", "ledger.postings", "valuation.holding_valuations",
 		"attention.items", "attention.changes", "identity.script_tokens", "portfolio.sleeves", "ingest.tickers", "ingest.ticker_entries",
 	} {
 		if s.count(table) == 0 {
@@ -647,8 +647,17 @@ func checkSeeded(t *testing.T, k *kube, s *snapshot) {
 	}
 	checkSeededByRelease(t, k, s)
 	t.Logf("seeded: %d accounts, %d transaction versions, %d postings (%s lots), %d valuations, %d attention items (%d changes), %d script tokens",
-		s.count("ledger.accounts"), s.count("ledger.transaction_versions"), s.count("ledger.postings"), lots,
+		s.count(accountsTable()), s.count("ledger.transaction_versions"), s.count("ledger.postings"), lots,
 		s.count("valuation.holding_valuations"), s.count("attention.items"), s.count("attention.changes"), s.count("identity.script_tokens"))
+}
+
+// accountsTable is the table that holds the accounts of the release the upgrade starts from: ledger.accounts is a view
+// of ledger.account_records since ledger 0014, and a snapshot reads tables only.
+func accountsTable() string {
+	if fromFirstRelease() {
+		return "ledger.accounts"
+	}
+	return "ledger.account_records"
 }
 
 // checkSeededByRelease checks what the seed of one release holds that the other's doesn't (checkSeeded).
