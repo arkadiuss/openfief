@@ -48,6 +48,10 @@ Rules without a marker are the author's; **(P)** marks a Claude Code proposal aw
 
 - The built-in UI's browser check (`task ui:browser`) runs in CI on every change that can affect the UI: phone and desktop widths, light and dark themes, no sideways scroll, installability and the service worker. A release needs it green.
 
+## Fuzzing
+
+- A reader of a file or a message that someone else wrote has a Go fuzz target, such as the paste of bond lots, a broker's export or an agent's order. Plain `go test` runs its seeds alone; `task fuzz PKG=<package> FUZZ=<target> TIME=60s` searches from them. No job runs the search. An input it finds becomes a table case beside the fix.
+
 ## Stability
 
 - Packages that run goroutines also pass under the race detector: `task test:race` runs `go test -race` on the egress proxy, the operator, ingest/app, identity, modelrouter, ask, fiefs, execution, orchestration, the Go SDK, valuation/postgres and cmd/core, and CI runs it as its own job. A new package with goroutines joins its list in the Taskfile.

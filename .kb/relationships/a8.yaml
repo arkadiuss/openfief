@@ -2050,3 +2050,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6f19dd1c2ab
+  - type: executable_for
+    from: SYM-m1-orchestration-connectapi-convert-fuzz-internal-test-fuzznewintentof
+    to: TEST-orchestration-agent-tools-words
+    created_at: 2027-01-02T06:40:12.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb130d4e61c1

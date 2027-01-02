@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f6e40b44946
+  - type: executable_for
+    from: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkrow
+    to: TEST-ingest-xtb-xlsx
+    created_at: 2027-01-02T06:39:24.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46a8c5bf1eb3

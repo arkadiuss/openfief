@@ -427982,3 +427982,147 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-narrowed-grant-token
+  - id: SYM-m1-ingest-lotlines-fuzz-test-fuzzreadbondlotlines
+    title: FuzzReadBondLotLines
+    status: active
+    sourceFile: internal/ingest/lotlines_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-xtb-xlsx-fuzz-test-fuzzlimits
+    title: fuzzLimits
+    status: active
+    sourceFile: internal/ingest/xtb/xlsx_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-xtb-xlsx
+  - id: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkread
+    title: checkRead
+    status: active
+    sourceFile: internal/ingest/xtb/xlsx_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-xtb-xlsx
+  - id: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkrow
+    title: checkRow
+    status: active
+    sourceFile: internal/ingest/xtb/xlsx_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-xtb-xlsx
+  - id: SYM-m1-ingest-xtb-xlsx-fuzz-test-fuzzreadworkbook
+    title: FuzzReadWorkbook
+    status: active
+    sourceFile: internal/ingest/xtb/xlsx_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-xtb-xlsx
+  - id: SYM-m1-ingest-xtb-xlsx-fuzz-test-fuzzreadworkbookparts
+    title: FuzzReadWorkbookParts
+    status: active
+    sourceFile: internal/ingest/xtb/xlsx_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-xtb-xlsx
+  - id: SYM-m1-ingest-ibkrflex-decode-fuzz-test-fuzzmap
+    title: FuzzMap
+    status: active
+    sourceFile: internal/ingest/ibkrflex/decode_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ibkrflex-hostile
+  - id: SYM-m1-orchestration-connectapi-convert-fuzz-internal-test-fuzznewintentof
+    title: FuzzNewIntentOf
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert_fuzz_internal_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:38:25.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools-words
+  - id: SYM-m1-ingest-lotlines-fuzz-test-checkbooked
+    title: checkBooked
+    status: active
+    sourceFile: internal/ingest/lotlines_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:45:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-lot-lines
+  - id: SYM-m1-ingest-xtb-xlsx-fuzz-test-checkkept
+    title: checkKept
+    status: active
+    sourceFile: internal/ingest/xtb/xlsx_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:45:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-xtb-xlsx
+  - id: SYM-m1-ingest-ibkrflex-decode-fuzz-test-checkbooked
+    title: checkBooked
+    status: active
+    sourceFile: internal/ingest/ibkrflex/decode_fuzz_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:45:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-ibkrflex-hostile
+  - id: SYM-m1-orchestration-connectapi-convert-fuzz-internal-test-checktakenorder
+    title: checkTakenOrder
+    status: active
+    sourceFile: internal/orchestration/connectapi/convert_fuzz_internal_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T06:45:44.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-tools-words

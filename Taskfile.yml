@@ -525,6 +525,13 @@ tasks:
     cmds:
       - '{{.GO_GUARD}} cd {{.MODULE}} && KUBEBUILDER_ASSETS="{{.BIN}}/envtest/{{.ENVTEST_K8S_VERSION}}" go test {{.PKGS | default "./..."}}'
 
+  fuzz:
+    desc: 'One Go fuzz target for a while (plain `go test` runs its seeds only), e.g. task fuzz PKG=./internal/ingest FUZZ=FuzzReadBondLotLines TIME=60s'
+    requires:
+      vars: [PKG, FUZZ]
+    cmds:
+      - "{{.GO_GUARD}} go test -run '^$' -fuzz '^{{.FUZZ}}$' -fuzztime {{.TIME | default \"60s\"}} -fuzzminimizetime 20x {{.PKG}}"
+
   test:race:
     desc: 'The Go tests of the packages that run goroutines under the race detector (the egress proxy, the operator, ingest/app, identity, modelrouter, ask, fiefs, execution, orchestration, the Go SDK, and with a disposable PostgreSQL valuation/postgres and cmd/core), which CI runs as its own job; any other package that fails under -race is a bug to fix, not to leave out'
     deps: [tool:envtest]
