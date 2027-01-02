@@ -40,6 +40,9 @@ import (
 // Those are the exceptions of the upgrade from firstRelease. From a later release, which has the migrations above,
 // revalued_at alone is derived (its valuation rules' version is this checkout's), nothing is renamed, and
 // identity.audit_log, which that release keeps already, may have grown as attention.* may.
+// identity.plugin_generations holds the generation of each plugin that the core last saw: the run itself upgrades the
+// UI, and the core enters an install or an upgrade up to a minute later, before or after a snapshot, so generation and
+// observed_at are left out, and a plugin's row may be added but not lost.
 //
 // A new day is no difference: the core values each day of its time zone (--time-zone, Europe/Warsaw), so a run that
 // crosses midnight there finds the derived valuation tables with that day too. Rows of days up to the newest one of
@@ -59,7 +62,10 @@ func ephemeralTables() []string {
 // derivedColumns are left out of a table's rows: what the valuation rules derive, and what a migration moved.
 func derivedColumns() map[string][]string {
 	if !fromFirstRelease() {
-		return map[string][]string{"valuation.account_status": {"revalued_at"}}
+		return map[string][]string{
+			"valuation.account_status":    {"revalued_at"},
+			"identity.plugin_generations": {"generation", "observed_at"},
+		}
 	}
 	return map[string][]string{
 		"valuation.holding_valuations": {"net", "liquidation", "tax_cost", "sale_cost", "net_missing", "liquidation_missing"},
@@ -102,7 +108,7 @@ func upgraded(tables []tableSpec) []tableSpec {
 func growingTables() []string {
 	tables := []string{"attention.items", "attention.changes", "attention.outbox", "attention.published"}
 	if !fromFirstRelease() {
-		tables = append(tables, "identity.audit_log")
+		tables = append(tables, "identity.audit_log", "identity.plugin_generations")
 	}
 	return tables
 }
