@@ -184,7 +184,7 @@ func describeSchema(schema []byte) []string {
 		AdditionalProperties *bool                      `json:"additionalProperties"`
 	}
 	if json.Unmarshal(schema, &doc) != nil || len(doc.Properties) == 0 {
-		return []string{"a JSON Schema; --export shows it in full"}
+		return []string{"a JSON Schema that lists no settings"}
 	}
 	names := make([]string, 0, len(doc.Properties))
 	for n := range doc.Properties {

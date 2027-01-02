@@ -169,7 +169,7 @@ func TestRenderProposalWithoutPermissions(t *testing.T) {
   Secrets:      none
   Data tiers:   none
   Institutions: none: the core refuses everything it delivers (D-182)
-  Config:       a JSON Schema; --export shows it in full
+  Config:       a JSON Schema that lists no settings
 `
 	if got := cli.RenderProposal(p); !strings.Contains(got, want) {
 		t.Errorf("summary\n%s\ndoes not contain\n%s", got, want)
