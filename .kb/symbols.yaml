@@ -427905,3 +427905,80 @@ symbols:
         target: REQ-identity-session-opaque
       - type: implements
         target: REQ-identity-session-scopes
+  - id: SYM-m1-views-kube-plugins-plugins-installgrant
+    title: Plugins.InstallGrant
+    status: active
+    sourceFile: internal/views/kube/plugins.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T05:46:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-narrowed-grant-token
+      - type: implements
+        target: REQ-identity-narrowed-plugin-grant-reviewed-again
+  - id: SYM-m1-views-kube-plugins-plugins-current
+    title: Plugins.current
+    status: active
+    sourceFile: internal/views/kube/plugins.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T05:46:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-narrowed-grant-token
+      - type: implements
+        target: REQ-identity-narrowed-plugin-grant-reviewed-again
+  - id: SYM-m1-cmd-core-viewplugingate-test-testanarrowedgrantendsarememberedtoken
+    title: TestANarrowedGrantEndsARememberedToken
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T05:46:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-narrowed-grant-token
+  - id: SYM-m1-cmd-core-viewplugingate-test-grantedplugin
+    title: grantedPlugin
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T05:53:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-narrowed-grant-token
+  - id: SYM-m1-cmd-core-viewplugingate-test-newgrantedplugin
+    title: newGrantedPlugin
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T05:53:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-narrowed-grant-token
+  - id: SYM-m1-cmd-core-viewplugingate-test-grantedplugin-regrant
+    title: grantedPlugin.regrant
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-46
+      recorded_at: 2027-01-02T05:53:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-narrowed-grant-token

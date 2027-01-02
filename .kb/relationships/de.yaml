@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d018d35f11a
+  - type: implements
+    from: SYM-m1-views-kube-plugins-plugins-installgrant
+    to: REQ-identity-narrowed-plugin-grant-reviewed-again
+    created_at: 2027-01-02T05:47:20.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9315622c94c
+  - type: covered_by
+    from: SYM-m1-views-kube-plugins-plugins-installgrant
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:47:20.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f01040153f0b

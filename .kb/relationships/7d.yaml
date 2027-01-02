@@ -2085,3 +2085,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fcd0b51595f
+  - type: specified_by
+    from: REQ-identity-narrowed-plugin-grant-reviewed-again
+    to: SCEN-core-narrowed-grant-token
+    created_at: 2027-01-02T05:47:02.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb3db19661db

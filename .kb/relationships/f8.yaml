@@ -2043,3 +2043,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb9c4c33fb9b
+  - type: executable_for
+    from: SYM-m1-cmd-core-viewplugingate-test-newgrantedplugin
+    to: TEST-core-narrowed-grant-token
+    created_at: 2027-01-02T05:54:08.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9e6ac0b0aef
