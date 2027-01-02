@@ -9,6 +9,12 @@
 // no agent, no fief and no lease: the control plane starts a fief from it
 // later, as a proposal the owner approves.
 //
+// A fief's agent may propose a new text of its thesis in its review (D-301).
+// The owner accepts it with AcceptProposedThesis, in their own session and with
+// no passkey, and it becomes the thesis's next version, which every fief on the
+// thesis follows at once. An agent never changes a thesis: no call of its
+// reaches one.
+//
 // A draft thesis is the owner's alone and T1 data (D-206). It is not on the
 // read API (D-137): ReadService serves none of it, so no script token, view
 // plugin or demo session reads it, whatever it is granted (D-209), and a
@@ -627,6 +633,119 @@ func (x *EditThesisResponse) GetThesis() *Thesis {
 	return nil
 }
 
+type AcceptProposedThesisRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	FiefId       string                 `protobuf:"bytes,3,opt,name=fief_id,json=fiefId,proto3" json:"fief_id,omitempty"`
+	// The wake whose review proposes the text, as GetFiefWake names it.
+	WakeId        string `protobuf:"bytes,4,opt,name=wake_id,json=wakeId,proto3" json:"wake_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AcceptProposedThesisRequest) Reset() {
+	*x = AcceptProposedThesisRequest{}
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcceptProposedThesisRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcceptProposedThesisRequest) ProtoMessage() {}
+
+func (x *AcceptProposedThesisRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcceptProposedThesisRequest.ProtoReflect.Descriptor instead.
+func (*AcceptProposedThesisRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AcceptProposedThesisRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *AcceptProposedThesisRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *AcceptProposedThesisRequest) GetFiefId() string {
+	if x != nil {
+		return x.FiefId
+	}
+	return ""
+}
+
+func (x *AcceptProposedThesisRequest) GetWakeId() string {
+	if x != nil {
+		return x.WakeId
+	}
+	return ""
+}
+
+type AcceptProposedThesisResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Thesis        *Thesis                `protobuf:"bytes,1,opt,name=thesis,proto3" json:"thesis,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AcceptProposedThesisResponse) Reset() {
+	*x = AcceptProposedThesisResponse{}
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcceptProposedThesisResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcceptProposedThesisResponse) ProtoMessage() {}
+
+func (x *AcceptProposedThesisResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcceptProposedThesisResponse.ProtoReflect.Descriptor instead.
+func (*AcceptProposedThesisResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AcceptProposedThesisResponse) GetThesis() *Thesis {
+	if x != nil {
+		return x.Thesis
+	}
+	return nil
+}
+
 type GetThesisRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
@@ -638,7 +757,7 @@ type GetThesisRequest struct {
 
 func (x *GetThesisRequest) Reset() {
 	*x = GetThesisRequest{}
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[8]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -650,7 +769,7 @@ func (x *GetThesisRequest) String() string {
 func (*GetThesisRequest) ProtoMessage() {}
 
 func (x *GetThesisRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[8]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -663,7 +782,7 @@ func (x *GetThesisRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetThesisRequest.ProtoReflect.Descriptor instead.
 func (*GetThesisRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{8}
+	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetThesisRequest) GetOrigin() string {
@@ -696,7 +815,7 @@ type GetThesisResponse struct {
 
 func (x *GetThesisResponse) Reset() {
 	*x = GetThesisResponse{}
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[9]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -708,7 +827,7 @@ func (x *GetThesisResponse) String() string {
 func (*GetThesisResponse) ProtoMessage() {}
 
 func (x *GetThesisResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[9]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -721,7 +840,7 @@ func (x *GetThesisResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetThesisResponse.ProtoReflect.Descriptor instead.
 func (*GetThesisResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{9}
+	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetThesisResponse) GetThesis() *Thesis {
@@ -741,7 +860,7 @@ type ListThesesRequest struct {
 
 func (x *ListThesesRequest) Reset() {
 	*x = ListThesesRequest{}
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[10]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -753,7 +872,7 @@ func (x *ListThesesRequest) String() string {
 func (*ListThesesRequest) ProtoMessage() {}
 
 func (x *ListThesesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[10]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -766,7 +885,7 @@ func (x *ListThesesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThesesRequest.ProtoReflect.Descriptor instead.
 func (*ListThesesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{10}
+	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListThesesRequest) GetOrigin() string {
@@ -792,7 +911,7 @@ type ListThesesResponse struct {
 
 func (x *ListThesesResponse) Reset() {
 	*x = ListThesesResponse{}
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[11]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -804,7 +923,7 @@ func (x *ListThesesResponse) String() string {
 func (*ListThesesResponse) ProtoMessage() {}
 
 func (x *ListThesesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[11]
+	mi := &file_openfief_thesis_v1_thesis_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -817,7 +936,7 @@ func (x *ListThesesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThesesResponse.ProtoReflect.Descriptor instead.
 func (*ListThesesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{11}
+	return file_openfief_thesis_v1_thesis_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListThesesResponse) GetTheses() []*ThesisSummary {
@@ -868,6 +987,13 @@ const file_openfief_thesis_v1_thesis_proto_rawDesc = "" +
 	"\fbase_version\x18\x04 \x01(\x05R\vbaseVersion\x125\n" +
 	"\x05draft\x18\x05 \x01(\v2\x1f.openfief.thesis.v1.ThesisDraftR\x05draft\"H\n" +
 	"\x12EditThesisResponse\x122\n" +
+	"\x06thesis\x18\x01 \x01(\v2\x1a.openfief.thesis.v1.ThesisR\x06thesis\"\x8c\x01\n" +
+	"\x1bAcceptProposedThesisRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
+	"\afief_id\x18\x03 \x01(\tR\x06fiefId\x12\x17\n" +
+	"\awake_id\x18\x04 \x01(\tR\x06wakeId\"R\n" +
+	"\x1cAcceptProposedThesisResponse\x122\n" +
 	"\x06thesis\x18\x01 \x01(\v2\x1a.openfief.thesis.v1.ThesisR\x06thesis\"l\n" +
 	"\x10GetThesisRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
@@ -883,12 +1009,13 @@ const file_openfief_thesis_v1_thesis_proto_rawDesc = "" +
 	"\aHorizon\x12\x17\n" +
 	"\x13HORIZON_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11HORIZON_LONG_TERM\x10\x01\x12\x16\n" +
-	"\x12HORIZON_SHORT_TERM\x10\x022\x8a\x03\n" +
+	"\x12HORIZON_SHORT_TERM\x10\x022\x8a\x04\n" +
 	"\rThesisService\x12[\n" +
 	"\n" +
 	"SaveThesis\x12%.openfief.thesis.v1.SaveThesisRequest\x1a&.openfief.thesis.v1.SaveThesisResponse\x12[\n" +
 	"\n" +
-	"EditThesis\x12%.openfief.thesis.v1.EditThesisRequest\x1a&.openfief.thesis.v1.EditThesisResponse\x12]\n" +
+	"EditThesis\x12%.openfief.thesis.v1.EditThesisRequest\x1a&.openfief.thesis.v1.EditThesisResponse\x12~\n" +
+	"\x14AcceptProposedThesis\x12/.openfief.thesis.v1.AcceptProposedThesisRequest\x1a0.openfief.thesis.v1.AcceptProposedThesisResponse\"\x03\x90\x02\x02\x12]\n" +
 	"\tGetThesis\x12$.openfief.thesis.v1.GetThesisRequest\x1a%.openfief.thesis.v1.GetThesisResponse\"\x03\x90\x02\x01\x12`\n" +
 	"\n" +
 	"ListTheses\x12%.openfief.thesis.v1.ListThesesRequest\x1a&.openfief.thesis.v1.ListThesesResponse\"\x03\x90\x02\x01B\xd5\x01\n" +
@@ -907,50 +1034,55 @@ func file_openfief_thesis_v1_thesis_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_thesis_v1_thesis_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_openfief_thesis_v1_thesis_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_openfief_thesis_v1_thesis_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_openfief_thesis_v1_thesis_proto_goTypes = []any{
-	(Horizon)(0),                  // 0: openfief.thesis.v1.Horizon
-	(*ThesisDraft)(nil),           // 1: openfief.thesis.v1.ThesisDraft
-	(*ThesisVersion)(nil),         // 2: openfief.thesis.v1.ThesisVersion
-	(*Thesis)(nil),                // 3: openfief.thesis.v1.Thesis
-	(*ThesisSummary)(nil),         // 4: openfief.thesis.v1.ThesisSummary
-	(*SaveThesisRequest)(nil),     // 5: openfief.thesis.v1.SaveThesisRequest
-	(*SaveThesisResponse)(nil),    // 6: openfief.thesis.v1.SaveThesisResponse
-	(*EditThesisRequest)(nil),     // 7: openfief.thesis.v1.EditThesisRequest
-	(*EditThesisResponse)(nil),    // 8: openfief.thesis.v1.EditThesisResponse
-	(*GetThesisRequest)(nil),      // 9: openfief.thesis.v1.GetThesisRequest
-	(*GetThesisResponse)(nil),     // 10: openfief.thesis.v1.GetThesisResponse
-	(*ListThesesRequest)(nil),     // 11: openfief.thesis.v1.ListThesesRequest
-	(*ListThesesResponse)(nil),    // 12: openfief.thesis.v1.ListThesesResponse
-	(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
+	(Horizon)(0),                         // 0: openfief.thesis.v1.Horizon
+	(*ThesisDraft)(nil),                  // 1: openfief.thesis.v1.ThesisDraft
+	(*ThesisVersion)(nil),                // 2: openfief.thesis.v1.ThesisVersion
+	(*Thesis)(nil),                       // 3: openfief.thesis.v1.Thesis
+	(*ThesisSummary)(nil),                // 4: openfief.thesis.v1.ThesisSummary
+	(*SaveThesisRequest)(nil),            // 5: openfief.thesis.v1.SaveThesisRequest
+	(*SaveThesisResponse)(nil),           // 6: openfief.thesis.v1.SaveThesisResponse
+	(*EditThesisRequest)(nil),            // 7: openfief.thesis.v1.EditThesisRequest
+	(*EditThesisResponse)(nil),           // 8: openfief.thesis.v1.EditThesisResponse
+	(*AcceptProposedThesisRequest)(nil),  // 9: openfief.thesis.v1.AcceptProposedThesisRequest
+	(*AcceptProposedThesisResponse)(nil), // 10: openfief.thesis.v1.AcceptProposedThesisResponse
+	(*GetThesisRequest)(nil),             // 11: openfief.thesis.v1.GetThesisRequest
+	(*GetThesisResponse)(nil),            // 12: openfief.thesis.v1.GetThesisResponse
+	(*ListThesesRequest)(nil),            // 13: openfief.thesis.v1.ListThesesRequest
+	(*ListThesesResponse)(nil),           // 14: openfief.thesis.v1.ListThesesResponse
+	(*timestamppb.Timestamp)(nil),        // 15: google.protobuf.Timestamp
 }
 var file_openfief_thesis_v1_thesis_proto_depIdxs = []int32{
 	0,  // 0: openfief.thesis.v1.ThesisDraft.horizon:type_name -> openfief.thesis.v1.Horizon
-	13, // 1: openfief.thesis.v1.ThesisVersion.saved_at:type_name -> google.protobuf.Timestamp
+	15, // 1: openfief.thesis.v1.ThesisVersion.saved_at:type_name -> google.protobuf.Timestamp
 	1,  // 2: openfief.thesis.v1.ThesisVersion.draft:type_name -> openfief.thesis.v1.ThesisDraft
 	2,  // 3: openfief.thesis.v1.Thesis.versions:type_name -> openfief.thesis.v1.ThesisVersion
-	13, // 4: openfief.thesis.v1.ThesisSummary.created_at:type_name -> google.protobuf.Timestamp
-	13, // 5: openfief.thesis.v1.ThesisSummary.updated_at:type_name -> google.protobuf.Timestamp
+	15, // 4: openfief.thesis.v1.ThesisSummary.created_at:type_name -> google.protobuf.Timestamp
+	15, // 5: openfief.thesis.v1.ThesisSummary.updated_at:type_name -> google.protobuf.Timestamp
 	1,  // 6: openfief.thesis.v1.ThesisSummary.draft:type_name -> openfief.thesis.v1.ThesisDraft
 	1,  // 7: openfief.thesis.v1.SaveThesisRequest.draft:type_name -> openfief.thesis.v1.ThesisDraft
 	3,  // 8: openfief.thesis.v1.SaveThesisResponse.thesis:type_name -> openfief.thesis.v1.Thesis
 	1,  // 9: openfief.thesis.v1.EditThesisRequest.draft:type_name -> openfief.thesis.v1.ThesisDraft
 	3,  // 10: openfief.thesis.v1.EditThesisResponse.thesis:type_name -> openfief.thesis.v1.Thesis
-	3,  // 11: openfief.thesis.v1.GetThesisResponse.thesis:type_name -> openfief.thesis.v1.Thesis
-	4,  // 12: openfief.thesis.v1.ListThesesResponse.theses:type_name -> openfief.thesis.v1.ThesisSummary
-	5,  // 13: openfief.thesis.v1.ThesisService.SaveThesis:input_type -> openfief.thesis.v1.SaveThesisRequest
-	7,  // 14: openfief.thesis.v1.ThesisService.EditThesis:input_type -> openfief.thesis.v1.EditThesisRequest
-	9,  // 15: openfief.thesis.v1.ThesisService.GetThesis:input_type -> openfief.thesis.v1.GetThesisRequest
-	11, // 16: openfief.thesis.v1.ThesisService.ListTheses:input_type -> openfief.thesis.v1.ListThesesRequest
-	6,  // 17: openfief.thesis.v1.ThesisService.SaveThesis:output_type -> openfief.thesis.v1.SaveThesisResponse
-	8,  // 18: openfief.thesis.v1.ThesisService.EditThesis:output_type -> openfief.thesis.v1.EditThesisResponse
-	10, // 19: openfief.thesis.v1.ThesisService.GetThesis:output_type -> openfief.thesis.v1.GetThesisResponse
-	12, // 20: openfief.thesis.v1.ThesisService.ListTheses:output_type -> openfief.thesis.v1.ListThesesResponse
-	17, // [17:21] is the sub-list for method output_type
-	13, // [13:17] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	3,  // 11: openfief.thesis.v1.AcceptProposedThesisResponse.thesis:type_name -> openfief.thesis.v1.Thesis
+	3,  // 12: openfief.thesis.v1.GetThesisResponse.thesis:type_name -> openfief.thesis.v1.Thesis
+	4,  // 13: openfief.thesis.v1.ListThesesResponse.theses:type_name -> openfief.thesis.v1.ThesisSummary
+	5,  // 14: openfief.thesis.v1.ThesisService.SaveThesis:input_type -> openfief.thesis.v1.SaveThesisRequest
+	7,  // 15: openfief.thesis.v1.ThesisService.EditThesis:input_type -> openfief.thesis.v1.EditThesisRequest
+	9,  // 16: openfief.thesis.v1.ThesisService.AcceptProposedThesis:input_type -> openfief.thesis.v1.AcceptProposedThesisRequest
+	11, // 17: openfief.thesis.v1.ThesisService.GetThesis:input_type -> openfief.thesis.v1.GetThesisRequest
+	13, // 18: openfief.thesis.v1.ThesisService.ListTheses:input_type -> openfief.thesis.v1.ListThesesRequest
+	6,  // 19: openfief.thesis.v1.ThesisService.SaveThesis:output_type -> openfief.thesis.v1.SaveThesisResponse
+	8,  // 20: openfief.thesis.v1.ThesisService.EditThesis:output_type -> openfief.thesis.v1.EditThesisResponse
+	10, // 21: openfief.thesis.v1.ThesisService.AcceptProposedThesis:output_type -> openfief.thesis.v1.AcceptProposedThesisResponse
+	12, // 22: openfief.thesis.v1.ThesisService.GetThesis:output_type -> openfief.thesis.v1.GetThesisResponse
+	14, // 23: openfief.thesis.v1.ThesisService.ListTheses:output_type -> openfief.thesis.v1.ListThesesResponse
+	19, // [19:24] is the sub-list for method output_type
+	14, // [14:19] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_openfief_thesis_v1_thesis_proto_init() }
@@ -964,7 +1096,7 @@ func file_openfief_thesis_v1_thesis_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_thesis_v1_thesis_proto_rawDesc), len(file_openfief_thesis_v1_thesis_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

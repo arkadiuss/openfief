@@ -70,6 +70,11 @@ func TestDraftThesesAreTheOwnersAlone(t *testing.T) {
 					Origin: localUI, SessionToken: tt.session, ThesisId: saved, BaseVersion: 2, Draft: draft,
 				})))
 			},
+			"AcceptProposedThesis": func() error {
+				return outcome(c.AcceptProposedThesis(t.Context(), connect.NewRequest(&thesisv1.AcceptProposedThesisRequest{
+					Origin: localUI, SessionToken: tt.session, FiefId: "fief-1", WakeId: "wake-1",
+				})))
+			},
 			"GetThesis": func() error {
 				return outcome(c.GetThesis(t.Context(), connect.NewRequest(&thesisv1.GetThesisRequest{Origin: localUI, SessionToken: tt.session, ThesisId: saved})))
 			},

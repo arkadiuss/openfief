@@ -2113,3 +2113,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df29cbe5fc1e
+  - type: specified_by
+    from: REQ-thesis-proposal-accepted
+    to: SCEN-thesis-proposal-accepted
+    created_at: 2027-01-02T11:04:19.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2463ba99cc57

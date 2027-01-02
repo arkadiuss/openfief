@@ -1924,3 +1924,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b4cd91ba216
+  - type: executable_for
+    from: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-accept
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:07:01.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fdef37e8953

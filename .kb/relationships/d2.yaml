@@ -1903,3 +1903,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7ebbe71405d
+  - type: executable_for
+    from: SYM-m1-thesis-postgres-store-test-testacceptstoresoneversionawake
+    to: TEST-thesis-store
+    created_at: 2027-01-02T11:11:52.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c28f2fc02fd4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-string
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:15:03.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfeff8ed73b9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-string
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:15:03.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28a81c4aedaa

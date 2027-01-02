@@ -1973,3 +1973,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66b19cece143
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentreviews-test-awakeagent-owneraccepts
+    to: TEST-core-agent-review-written
+    created_at: 2027-01-02T11:04:30.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58818194392c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-reset
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:12:31.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c26a06837601
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-reset
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:12:31.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc75d057e5d7

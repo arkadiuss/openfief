@@ -232,3 +232,65 @@ func TestTheTableRefusesWhatTheDomainRefuses(t *testing.T) {
 		}
 	}
 }
+
+// TestAcceptStoresOneVersionAWake has a wake accepted once: a version whose audit entry fails
+// is not kept, and the table takes no second version from the wake.
+func TestAcceptStoresOneVersionAWake(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	store := postgres.New(pool)
+	ctx := t.Context()
+	if err := store.Save(ctx, id, 0, day(), draft("first"), nil); err != nil {
+		t.Fatalf("Save: %v", err)
+	}
+	hooked := 0
+	hook := func(context.Context) error { hooked++; return nil }
+	fail := func(context.Context) error { return errHook }
+	if err := store.Accept(ctx, id, 1, 7, day(), draft("proposed"), fail); !errors.Is(err, errHook) {
+		t.Fatalf("Accept error = %v, want the hook's", err)
+	}
+	wantAccepted(t, store, 7, 0)
+	for range 2 {
+		if err := store.Accept(ctx, id, 1, 7, day(), draft("proposed"), hook); err != nil {
+			t.Fatalf("Accept: %v", err)
+		}
+	}
+	wantAccepted(t, store, 7, 2)
+	if hooked != 1 {
+		t.Errorf("%d hooks ran, want one", hooked)
+	}
+	if _, err := pool.Exec(ctx, "INSERT INTO thesis.thesis VALUES ('00000000000000c3', 1, now(), 's', 'long_term', '{a}', '{b}', '{c}', 7)"); err == nil {
+		t.Error("the database took a second version accepted from one wake")
+	}
+}
+
+// wantAccepted checks which version was accepted from the wake.
+func wantAccepted(t *testing.T, store *postgres.Store, wake int64, want int) {
+	t.Helper()
+	if got, err := store.AcceptedVersion(t.Context(), wake); err != nil || got != want {
+		t.Errorf("AcceptedVersion(%d) = %d, %v, want %d", wake, got, err, want)
+	}
+}
+
+// TestAcceptRefusesAnOldBase stores nothing for a base that is not the latest version or a
+// thesis there isn't.
+func TestAcceptRefusesAnOldBase(t *testing.T) {
+	t.Parallel()
+	store := postgres.New(newPool(t))
+	ctx := t.Context()
+	for base, text := range []string{"first", "second"} {
+		if err := store.Save(ctx, id, base, day(), draft(text), nil); err != nil {
+			t.Fatalf("Save %s: %v", text, err)
+		}
+	}
+	if err := store.Accept(ctx, id, 1, 8, day(), draft("another"), nil); !errors.Is(err, thesis.ErrStale) {
+		t.Errorf("Accept on an old version = %v, want ErrStale", err)
+	}
+	if err := store.Accept(ctx, "00000000000000b2", 1, 9, day(), draft("another"), nil); !errors.Is(err, thesis.ErrNotFound) {
+		t.Errorf("Accept of no thesis = %v, want ErrNotFound", err)
+	}
+	got, err := store.Get(ctx, id)
+	if err != nil || len(got.Versions) != 2 || got.Latest().Draft.Statement != "second" {
+		t.Errorf("Get = %+v, %v, want the two saved versions", got, err)
+	}
+}

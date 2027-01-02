@@ -2141,3 +2141,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d068552a174
+  - type: implements
+    from: SYM-m1-thesis-app-ports-fieftheses
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:08:58.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e5b4b4453ce
+  - type: covered_by
+    from: SYM-m1-thesis-app-ports-fieftheses
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:08:58.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0f863bfe99b
+  - type: covered_by
+    from: SYM-m1-thesis-app-ports-fieftheses
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:08:59.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d08641276bf4

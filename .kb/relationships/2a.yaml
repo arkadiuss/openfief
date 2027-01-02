@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b669c6aef2ed
+  - type: executable_for
+    from: SYM-m1-cmd-core-thesisproposals-test-fiefsasstored
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:07:41.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f0ed1f39be2

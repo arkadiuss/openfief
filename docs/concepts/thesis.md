@@ -6,6 +6,7 @@ covers:
   - proto/openfief/thesis/**
   - sdk/go/gen/openfief/thesis/**
   - cmd/core/thesis.go
+  - internal/orchestration/review.go
   - internal/views/ui/thesis.go
   - internal/views/ui/askthesis.go
 ---
@@ -22,6 +23,28 @@ A [thesis](../glossary.md) is the claim an agent on an offensive sleeve would ac
 
 **Every save and edit is audited.** A save writes `thesis_saved` and an edit `thesis_edited`, each naming the thesis and its version and never its text, inside the transaction that stores the version, so a version the log can't record is not stored ([Identity](identity.md)).
 
+### What an agent proposes
+
+A fief's agent may put a new text of its thesis into [the review](agents.md#the-review) that ends a wake (D-301). The owner accepts it with one act in an owner session, without a passkey (`AcceptProposedThesis`, naming the fief and the wake and no text, since a review is never written over). It becomes the thesis's next version, which every fief on the thesis follows at once, as after an edit. An agent never changes a thesis by itself: that text is what it is told at every wake, so a wake misled by planted text could otherwise rewrite what every later one is told.
+
+- **The base is the version the review was written under.** When the thesis has a newer one, nothing is stored.
+- **It is checked as any draft**, by `thesis.New`.
+- **One wake gives one version.** The stored version says which wake it was accepted from, which the database takes once. The thesis is held while that is decided, so two taps at once store one version, and accepting again returns the thesis as it is.
+- **The audit entry** is `thesis_edited`, as for an edit, and names the fief and the wake too, never a text.
+- **Nothing else changes**: not the lease, the scope, the mode, the rules or what the fief may trade (D-240).
+
+```mermaid
+sequenceDiagram
+  participant A as Agent
+  participant C as Core
+  participant O as Owner
+  A->>C: WriteReview with a proposed thesis
+  O->>C: GetFiefWake
+  C-->>O: review, proposal, not accepted
+  O->>C: AcceptProposedThesis(fief, wake)
+  C->>C: next version + audit entry, one transaction
+```
+
 ```mermaid
 flowchart LR
   model["Ask box's model<br/>(opinions on)"] -- "suggests, checked by the box" --> card["Thesis card<br/>Save as draft thesis"]
@@ -34,7 +57,7 @@ flowchart LR
 
 ## How it works
 
-**The context.** `internal/thesis` is its own bounded context ([code organization](../dev/code-organization.md)), separate from `portfolio`, with its own schema and migrations. The domain package holds the draft, its rules (`thesis.New` tidies a draft and refuses an incomplete or oversize one or one that names a lease size) and its versions. `thesis/app` holds the use cases (`Save`, `Edit`, `Get`, `List`), each checking the owner's session first, and the ports it declares: the store, the owner check, the audit entry and the ID source. `thesis/postgres` keeps one row per version in `thesis.thesis`; `thesis/connectapi` serves `ThesisService` and answers a refused draft with the [public text](kernel.md#what-the-owner-reads-of-an-error) of the rule it breaks; `cmd/core/thesis.go` wires them, with the audit entry enqueued in the core's outbox.
+**The context.** `internal/thesis` is its own bounded context ([code organization](../dev/code-organization.md)), separate from `portfolio`, with its own schema and migrations. The domain package holds the draft, its rules (`thesis.New` tidies a draft and refuses an incomplete or oversize one or one that names a lease size) and its versions. `thesis/app` holds the use cases (`Save`, `Edit`, `Accept`, `Get`, `List`), each checking the owner's session first, and the ports it declares: the store, the owner check, the audit entry and the ID source, and for `Accept` what a wake's review proposes (`Proposals`) and which thesis a fief is on (`FiefTheses`), which `cmd/core` answers from the reviews and the fiefs. `thesis/postgres` keeps one row per version in `thesis.thesis`; `thesis/connectapi` serves `ThesisService` and answers a refused draft with the [public text](kernel.md#what-the-owner-reads-of-an-error) of the rule it breaks; `cmd/core/thesis.go` wires them, with the audit entry enqueued in the core's outbox.
 
 **The Ask box's card.** A thesis answer is drawn as a card under the answer: the statement, the horizon, the instruments, what would show it wrong and its sources, a note that it is a suggestion from an AI model and not investment advice and holds no lease size, and, for the owner, a *Save as draft thesis* button. The button posts the card's fields with htmx to `POST /settings/theses`, and the card's place says the draft was saved and links to it, so the conversation stays; without htmx it is a plain form that opens the draft. Nothing on the card starts an agent, a fief or a lease.
 
@@ -42,17 +65,19 @@ flowchart LR
 
 ## Decisions
 
-D-229 (the thesis the model may suggest, saved as a draft the owner alone reads, edited into versions, every save and edit audited), D-225 (opinions), D-206 (a thesis is T1), D-137 and D-209 (no read path reaches it), D-211 (the audit entries), D-71 and GR-6 (a thesis is for an agent on an offensive sleeve, with a lease it never holds a size of), and GR-5 (the horizon).
+D-301 (an agent proposes, the owner accepts), D-229 (the thesis the model may suggest, saved as a draft the owner alone reads, edited into versions, every save and edit audited), D-225 (opinions), D-206 (a thesis is T1), D-137 and D-209 (no read path reaches it), D-211 (the audit entries), D-71 and GR-6 (a thesis is for an agent on an offensive sleeve, with a lease it never holds a size of), and GR-5 (the horizon).
 
 ## Verification
 
 - The domain rules are table tests ([thesis_test.go](../../internal/thesis/thesis_test.go)), and so is the hash: it covers every field, tells two drafts apart whose text only moved, and stays as it is ([hash_test.go](../../internal/thesis/hash_test.go)); the use cases run against a fake store and audit ([theses_test.go](../../internal/thesis/app/theses_test.go)): every version kept, every save and edit audited, a refused edit stores and audits nothing, a log that can't take the entry keeps the version out, every call refused to a non-owner.
 - The store is tested on a real PostgreSQL (`task test:pg`): versions kept, a stale or missing edit stored nothing, a failing hook rolls the version back, and the database refuses to change or remove a saved version.
 - Through the real core ([thesis_test.go](../../cmd/core/thesis_test.go)): the owner saves, edits and reads; a viewer's session, a demo session and a script token as caller or as session are refused every call; and the read API has no method that serves a thesis. The audit test of every owner change drives both procedures and finds exactly one entry each.
+- Accepting a proposed text is a use case test ([theses_test.go](../../internal/thesis/app/theses_test.go): `TestAccept`) and runs on PostgreSQL ([thesisproposals_test.go](../../cmd/core/thesisproposals_test.go)): the next version once for two fiefs on the thesis, stale, twice and twice at once, no proposal, another fief's wake, and nothing of a fief changed.
 - The page, the card and the forms are tested over the fakes ([thesis_test.go](../../internal/views/ui/thesis_test.go), [askopinions_page_test.go](../../internal/views/ui/askopinions_page_test.go)), and the browser checks drive them at 360 and 390 px.
 
 ## Not built yet
 
 - The Ask box's model is sent no saved draft.
+- A page that shows what an agent proposes and accepts it.
 - Deleting a draft. A draft can only be edited into a new version.
 - Script-token access to drafts. It is refused outright, since D-137 names no such record; a later decision may give a token the owner allowed a read of them, which the model already marks T1.

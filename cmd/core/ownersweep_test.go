@@ -284,7 +284,7 @@ func ownerOnlyProcedures() []string {
 		"portfolio.v1.MaintainerService":     "GetMaintainer AskMaintainer GetProposal ApplyProposal DismissProposal",
 		"portfolio.v1.ModelPortfolioService": "GetModelPortfolio SaveModelPortfolio",
 		"portfolio.v1.SleeveService":         "AddSleeveKind RenameSleeveKind AddSleeve UpdateSleeve DeleteSleeve DeleteSleeveKind",
-		"thesis.v1.ThesisService":            "SaveThesis EditThesis GetThesis ListTheses",
+		"thesis.v1.ThesisService":            "SaveThesis EditThesis AcceptProposedThesis GetThesis ListTheses",
 		"valuation.v1.MarketDataService":     "ListSourceRankings SetSourceRanking ListSeriesSources SetSeriesSource SetGapThreshold",
 		"valuation.v1.PriceCheckService":     "SetPriceCheckThreshold AcknowledgePriceCheck",
 		"valuation.v1.SettingsService": "GetOwnerSettings SetNumberFormat SetMarginalRate SetExemptionClass SetEarlyRedemptionFee " +

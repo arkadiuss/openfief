@@ -9,6 +9,12 @@
 // no agent, no fief and no lease: the control plane starts a fief from it
 // later, as a proposal the owner approves.
 //
+// A fief's agent may propose a new text of its thesis in its review (D-301).
+// The owner accepts it with AcceptProposedThesis, in their own session and with
+// no passkey, and it becomes the thesis's next version, which every fief on the
+// thesis follows at once. An agent never changes a thesis: no call of its
+// reaches one.
+//
 // A draft thesis is the owner's alone and T1 data (D-206). It is not on the
 // read API (D-137): ReadService serves none of it, so no script token, view
 // plugin or demo session reads it, whatever it is granted (D-209), and a
@@ -46,6 +52,19 @@ service ThesisService {
   // EditThesis stores a draft as the version after base_version of a thesis,
   // keeping the earlier versions.
   rpc EditThesis(EditThesisRequest) returns (EditThesisResponse);
+
+  // AcceptProposedThesis stores the text that a fief's agent proposed in the
+  // review of a wake as the next version of the fief's thesis, and returns the
+  // thesis. It takes no text: a review is never written over, so the wake says
+  // which text the owner saw.
+  //
+  // It fails with NOT_FOUND when the fief has no such wake or its review
+  // proposes no text, and with FAILED_PRECONDITION when the thesis has a newer
+  // version than the one the review was written under. Accepting a wake again
+  // changes nothing and returns the thesis as it is.
+  rpc AcceptProposedThesis(AcceptProposedThesisRequest) returns (AcceptProposedThesisResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   // GetThesis returns a thesis with every version it has had.
   rpc GetThesis(GetThesisRequest) returns (GetThesisResponse) {
@@ -130,6 +149,18 @@ message EditThesisRequest {
 }
 
 message EditThesisResponse {
+  Thesis thesis = 1;
+}
+
+message AcceptProposedThesisRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  // The wake whose review proposes the text, as GetFiefWake names it.
+  string wake_id = 4;
+}
+
+message AcceptProposedThesisResponse {
   Thesis thesis = 1;
 }
 

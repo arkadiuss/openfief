@@ -98,6 +98,8 @@ const (
 	ActionThesisSaved AuditAction = "thesis_saved"
 	// ActionThesisEdited is the owner editing a draft thesis, which keeps the
 	// earlier versions (D-229): the thesis and the new version, never its text.
+	// A version the owner accepted from an agent's proposal (D-301) names the
+	// fief and the wake too.
 	ActionThesisEdited AuditAction = "thesis_edited"
 	// ActionConnectorSynced is a sync the core started, on a schedule or with
 	// `core connector sync`, that changed state: it names the connector
@@ -221,7 +223,7 @@ func changeRules() map[AuditAction][]refRule {
 		ActionPluginUpgraded:         {one(RefPlugin), one(RefPluginGeneration)},
 		ActionPluginRemoved:          {one(RefPlugin), one(RefPluginGeneration)},
 		ActionThesisSaved:            {one(RefThesis), one(RefThesisVersion)},
-		ActionThesisEdited:           {one(RefThesis), one(RefThesisVersion)},
+		ActionThesisEdited:           {one(RefThesis), one(RefThesisVersion), maybe(RefFief), maybe(RefWake)},
 		ActionConnectorSynced: {
 			one(RefPlugin), one(RefImportBatch),
 			{kind: RefAccount, min: 0, max: maxSyncAccounts},

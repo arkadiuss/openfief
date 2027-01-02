@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fe1064461c5
+  - type: executable_for
+    from: SYM-m1-cmd-core-thesisproposals-test-ownerstheses
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:06:07.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed42ae97af69

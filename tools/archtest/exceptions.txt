@@ -40,6 +40,7 @@ root-ports | cmd/core catchUps: valuation/app.CatchUps views/app.CatchUps | tran
 root-ports | cmd/core crossCheckInputs: ingest/app.CrossCheckPriceStore | translator: ingest's cross-check store onto valuation's cross-check use cases
 root-ports | cmd/core demoCloses: execution/app/simbroker.Closes | translator: the simulated broker's closes (execution) from the demo dataset, which is no context
 root-ports | cmd/core entryCaller: ingest/app.ConnectorCaller ingest/app.ConnectorDeclarations ingest/app.InstanceLister ingest/app.InstrumentLookup ingest/app.QuoteLookup | wiring: ingest's connector ports answered by the connector client once the core has found the instances; reads no context
+root-ports | cmd/core fiefsThesis: thesis/app.FiefTheses | translator: thesis's FiefTheses from the fiefs' own store
 root-ports | cmd/core fiefTrades: views/app/fiefview.Trades | translator: the fief pages' Trades from execution's intents by wake; its orders are converted by the pages' own code
 root-ports | cmd/core fiefWakes: views/app/fiefview.Reviews | translator: the fief pages' Reviews from orchestration's wakes, reviews and schedule
 root-ports | cmd/core gatedAuthorizer: identity/app.AccountLister identity/app.Authorizer identity/app.FiefAuthorizer identity/app.GrantEnforcer views/app/fiefview.Rights | wiring: identity's authorizer, refusing until SpiceDB's key is there; reads identity alone
@@ -58,6 +59,7 @@ root-ports | cmd/core newPasskeys: attention/app.NewPasskeyNotices attention/app
 root-ports | cmd/core outbox: identity/app.ChangeOutbox identity/app.EntryQueue ingest/app.SyncAuditor | wiring: the transaction that joins the contexts' stores, with its audit entry
 root-ports | cmd/core priceRanking: ingest/app.PriceRanking | translator: ingest's PriceRanking from valuation's ranking of sources
 root-ports | cmd/core pricedCloses: ingest/app.StoredCloses | translator: ingest's StoredCloses from valuation's stored prices
+root-ports | cmd/core proposedTheses: thesis/app.Proposals | translator: thesis's Proposals from orchestration's reviews
 root-ports | cmd/core reviewFigures: orchestration/app.Figures | translator: orchestration's Figures from what the fief's page shows of it, by the same code (D-320)
 root-ports | cmd/core settingsAudit: modelrouter/app.SettingsAuditor | translator: modelrouter's SettingsAuditor onto identity's audit log
 root-ports | cmd/core simulatedConnection: execution/app.Broker | wiring: opens execution's own simulated broker at the first call and passes every call on

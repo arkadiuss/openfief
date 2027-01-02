@@ -242,7 +242,34 @@ func TestAnAgentProposesAThesis(t *testing.T) {
 	if last := a.lastReview(t); !proto.Equal(last.GetReview(), first) {
 		t.Errorf("the next wake is told of %v", last)
 	}
+	a.ownerAccepts(t)
 	if strings.Contains(a.log.String(), "secret") {
 		t.Errorf("the log has a proposal's text:\n%s", a.log.String())
+	}
+}
+
+// ownerAccepts has the owner accept what the agent's latest review proposes: the agent is told
+// the new text in the wake it is in, and its fief stays as it was.
+func (a *awakeAgent) ownerAccepts(t *testing.T) {
+	t.Helper()
+	last, err := a.wakes.Store.LatestReview(t.Context(), "fief-1", "uid-one")
+	noErr(t, "the review", err)
+	w, err := a.wakes.Store.Wake(t.Context(), last.Wake)
+	noErr(t, "its wake", err)
+	fief := func() *agentv1.Fief {
+		got, failed := a.core.GetFief(t.Context(), connect.NewRequest(&agentv1.GetFiefRequest{WakeId: a.wake}))
+		noErr(t, "reading the fief", failed)
+		return got.Msg.GetFief()
+	}
+	before := fief()
+	_, failed := ownersTheses(t, a.pool, &access{}).Accept(t.Context(), localUI, "owner", "fief-1", string(w.Name))
+	noErr(t, "accepting", failed)
+	got, err := a.core.GetThesis(t.Context(), connect.NewRequest(&agentv1.GetThesisRequest{WakeId: a.wake}))
+	noErr(t, "reading the thesis", err)
+	if th := got.Msg.GetThesis(); th.GetVersion() != 2 || th.GetStatement() != "Demand secretly widens." || th.GetHorizon() != agentv1.Horizon_HORIZON_SHORT_TERM {
+		t.Errorf("the thesis the agent reads is %v", th)
+	}
+	if after := fief(); !proto.Equal(before, after) {
+		t.Errorf("the fief was %v and is %v", before, after)
 	}
 }

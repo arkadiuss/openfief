@@ -2134,3 +2134,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37d1ce5443ab
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-protoreflect
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:15:30.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd28f7f3f3b6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-protoreflect
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:15:30.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d6de049f8c2

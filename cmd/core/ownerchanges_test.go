@@ -395,13 +395,14 @@ func thesisChanges() []ownerChange {
 func coveredElsewhere() map[string]struct{ test, why string } {
 	const ingestApp = "TestIngestOwnerChangesAreAudited"
 	return map[string]struct{ test, why string }{
-		ingestv1connect.StatementServiceUploadStatementProcedure: {"TestStatementService", "a flex connector's fake and an opening upload"},
-		ingestv1connect.BondLotServiceAddBondLotProcedure:        {"TestBondLotService", "a bonds connector's fake"},
-		ingestv1connect.BondLotServiceAddBondLotsProcedure:       {"TestBondLotService", "a bonds connector's fake"},
-		ingestv1connect.BondLotServiceDeleteBondLotProcedure:     {"TestBondLotService", "a bonds connector's fake"},
-		ingestv1connect.TickerServiceConfirmTickerProcedure:      {ingestApp, "tickers waiting for the owner come from a connector's delivery"},
-		ingestv1connect.TickerServiceCorrectTickerProcedure:      {ingestApp, "a confirmed ticker comes from a connector's delivery"},
-		ingestv1connect.SyncServiceRetrySyncProcedure:            {ingestApp, "the scheduler runs only in a cluster"},
+		thesisv1connect.ThesisServiceAcceptProposedThesisProcedure: {"TestAcceptingAProposedThesis", "a proposal comes from an agent's wake"},
+		ingestv1connect.StatementServiceUploadStatementProcedure:   {"TestStatementService", "a flex connector's fake and an opening upload"},
+		ingestv1connect.BondLotServiceAddBondLotProcedure:          {"TestBondLotService", "a bonds connector's fake"},
+		ingestv1connect.BondLotServiceAddBondLotsProcedure:         {"TestBondLotService", "a bonds connector's fake"},
+		ingestv1connect.BondLotServiceDeleteBondLotProcedure:       {"TestBondLotService", "a bonds connector's fake"},
+		ingestv1connect.TickerServiceConfirmTickerProcedure:        {ingestApp, "tickers waiting for the owner come from a connector's delivery"},
+		ingestv1connect.TickerServiceCorrectTickerProcedure:        {ingestApp, "a confirmed ticker comes from a connector's delivery"},
+		ingestv1connect.SyncServiceRetrySyncProcedure:              {ingestApp, "the scheduler runs only in a cluster"},
 	}
 }
 

@@ -9,6 +9,12 @@
 // no agent, no fief and no lease: the control plane starts a fief from it
 // later, as a proposal the owner approves.
 //
+// A fief's agent may propose a new text of its thesis in its review (D-301).
+// The owner accepts it with AcceptProposedThesis, in their own session and with
+// no passkey, and it becomes the thesis's next version, which every fief on the
+// thesis follows at once. An agent never changes a thesis: no call of its
+// reaches one.
+//
 // A draft thesis is the owner's alone and T1 data (D-206). It is not on the
 // read API (D-137): ReadService serves none of it, so no script token, view
 // plugin or demo session reads it, whatever it is granted (D-209), and a
@@ -74,6 +80,9 @@ const (
 	// ThesisServiceEditThesisProcedure is the fully-qualified name of the ThesisService's EditThesis
 	// RPC.
 	ThesisServiceEditThesisProcedure = "/openfief.thesis.v1.ThesisService/EditThesis"
+	// ThesisServiceAcceptProposedThesisProcedure is the fully-qualified name of the ThesisService's
+	// AcceptProposedThesis RPC.
+	ThesisServiceAcceptProposedThesisProcedure = "/openfief.thesis.v1.ThesisService/AcceptProposedThesis"
 	// ThesisServiceGetThesisProcedure is the fully-qualified name of the ThesisService's GetThesis RPC.
 	ThesisServiceGetThesisProcedure = "/openfief.thesis.v1.ThesisService/GetThesis"
 	// ThesisServiceListThesesProcedure is the fully-qualified name of the ThesisService's ListTheses
@@ -88,6 +97,16 @@ type ThesisServiceClient interface {
 	// EditThesis stores a draft as the version after base_version of a thesis,
 	// keeping the earlier versions.
 	EditThesis(context.Context, *connect.Request[v1.EditThesisRequest]) (*connect.Response[v1.EditThesisResponse], error)
+	// AcceptProposedThesis stores the text that a fief's agent proposed in the
+	// review of a wake as the next version of the fief's thesis, and returns the
+	// thesis. It takes no text: a review is never written over, so the wake says
+	// which text the owner saw.
+	//
+	// It fails with NOT_FOUND when the fief has no such wake or its review
+	// proposes no text, and with FAILED_PRECONDITION when the thesis has a newer
+	// version than the one the review was written under. Accepting a wake again
+	// changes nothing and returns the thesis as it is.
+	AcceptProposedThesis(context.Context, *connect.Request[v1.AcceptProposedThesisRequest]) (*connect.Response[v1.AcceptProposedThesisResponse], error)
 	// GetThesis returns a thesis with every version it has had.
 	GetThesis(context.Context, *connect.Request[v1.GetThesisRequest]) (*connect.Response[v1.GetThesisResponse], error)
 	// ListTheses returns every thesis as its latest version, the most recently
@@ -118,6 +137,13 @@ func NewThesisServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(thesisServiceMethods.ByName("EditThesis")),
 			connect.WithClientOptions(opts...),
 		),
+		acceptProposedThesis: connect.NewClient[v1.AcceptProposedThesisRequest, v1.AcceptProposedThesisResponse](
+			httpClient,
+			baseURL+ThesisServiceAcceptProposedThesisProcedure,
+			connect.WithSchema(thesisServiceMethods.ByName("AcceptProposedThesis")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
 		getThesis: connect.NewClient[v1.GetThesisRequest, v1.GetThesisResponse](
 			httpClient,
 			baseURL+ThesisServiceGetThesisProcedure,
@@ -137,10 +163,11 @@ func NewThesisServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 
 // thesisServiceClient implements ThesisServiceClient.
 type thesisServiceClient struct {
-	saveThesis *connect.Client[v1.SaveThesisRequest, v1.SaveThesisResponse]
-	editThesis *connect.Client[v1.EditThesisRequest, v1.EditThesisResponse]
-	getThesis  *connect.Client[v1.GetThesisRequest, v1.GetThesisResponse]
-	listTheses *connect.Client[v1.ListThesesRequest, v1.ListThesesResponse]
+	saveThesis           *connect.Client[v1.SaveThesisRequest, v1.SaveThesisResponse]
+	editThesis           *connect.Client[v1.EditThesisRequest, v1.EditThesisResponse]
+	acceptProposedThesis *connect.Client[v1.AcceptProposedThesisRequest, v1.AcceptProposedThesisResponse]
+	getThesis            *connect.Client[v1.GetThesisRequest, v1.GetThesisResponse]
+	listTheses           *connect.Client[v1.ListThesesRequest, v1.ListThesesResponse]
 }
 
 // SaveThesis calls openfief.thesis.v1.ThesisService.SaveThesis.
@@ -151,6 +178,11 @@ func (c *thesisServiceClient) SaveThesis(ctx context.Context, req *connect.Reque
 // EditThesis calls openfief.thesis.v1.ThesisService.EditThesis.
 func (c *thesisServiceClient) EditThesis(ctx context.Context, req *connect.Request[v1.EditThesisRequest]) (*connect.Response[v1.EditThesisResponse], error) {
 	return c.editThesis.CallUnary(ctx, req)
+}
+
+// AcceptProposedThesis calls openfief.thesis.v1.ThesisService.AcceptProposedThesis.
+func (c *thesisServiceClient) AcceptProposedThesis(ctx context.Context, req *connect.Request[v1.AcceptProposedThesisRequest]) (*connect.Response[v1.AcceptProposedThesisResponse], error) {
+	return c.acceptProposedThesis.CallUnary(ctx, req)
 }
 
 // GetThesis calls openfief.thesis.v1.ThesisService.GetThesis.
@@ -170,6 +202,16 @@ type ThesisServiceHandler interface {
 	// EditThesis stores a draft as the version after base_version of a thesis,
 	// keeping the earlier versions.
 	EditThesis(context.Context, *connect.Request[v1.EditThesisRequest]) (*connect.Response[v1.EditThesisResponse], error)
+	// AcceptProposedThesis stores the text that a fief's agent proposed in the
+	// review of a wake as the next version of the fief's thesis, and returns the
+	// thesis. It takes no text: a review is never written over, so the wake says
+	// which text the owner saw.
+	//
+	// It fails with NOT_FOUND when the fief has no such wake or its review
+	// proposes no text, and with FAILED_PRECONDITION when the thesis has a newer
+	// version than the one the review was written under. Accepting a wake again
+	// changes nothing and returns the thesis as it is.
+	AcceptProposedThesis(context.Context, *connect.Request[v1.AcceptProposedThesisRequest]) (*connect.Response[v1.AcceptProposedThesisResponse], error)
 	// GetThesis returns a thesis with every version it has had.
 	GetThesis(context.Context, *connect.Request[v1.GetThesisRequest]) (*connect.Response[v1.GetThesisResponse], error)
 	// ListTheses returns every thesis as its latest version, the most recently
@@ -196,6 +238,13 @@ func NewThesisServiceHandler(svc ThesisServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(thesisServiceMethods.ByName("EditThesis")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thesisServiceAcceptProposedThesisHandler := connect.NewUnaryHandler(
+		ThesisServiceAcceptProposedThesisProcedure,
+		svc.AcceptProposedThesis,
+		connect.WithSchema(thesisServiceMethods.ByName("AcceptProposedThesis")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
 	thesisServiceGetThesisHandler := connect.NewUnaryHandler(
 		ThesisServiceGetThesisProcedure,
 		svc.GetThesis,
@@ -216,6 +265,8 @@ func NewThesisServiceHandler(svc ThesisServiceHandler, opts ...connect.HandlerOp
 			thesisServiceSaveThesisHandler.ServeHTTP(w, r)
 		case ThesisServiceEditThesisProcedure:
 			thesisServiceEditThesisHandler.ServeHTTP(w, r)
+		case ThesisServiceAcceptProposedThesisProcedure:
+			thesisServiceAcceptProposedThesisHandler.ServeHTTP(w, r)
 		case ThesisServiceGetThesisProcedure:
 			thesisServiceGetThesisHandler.ServeHTTP(w, r)
 		case ThesisServiceListThesesProcedure:
@@ -235,6 +286,10 @@ func (UnimplementedThesisServiceHandler) SaveThesis(context.Context, *connect.Re
 
 func (UnimplementedThesisServiceHandler) EditThesis(context.Context, *connect.Request[v1.EditThesisRequest]) (*connect.Response[v1.EditThesisResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.thesis.v1.ThesisService.EditThesis is not implemented"))
+}
+
+func (UnimplementedThesisServiceHandler) AcceptProposedThesis(context.Context, *connect.Request[v1.AcceptProposedThesisRequest]) (*connect.Response[v1.AcceptProposedThesisResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.thesis.v1.ThesisService.AcceptProposedThesis is not implemented"))
 }
 
 func (UnimplementedThesisServiceHandler) GetThesis(context.Context, *connect.Request[v1.GetThesisRequest]) (*connect.Response[v1.GetThesisResponse], error) {

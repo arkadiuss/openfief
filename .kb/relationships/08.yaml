@@ -2309,3 +2309,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-023980933cac
+  - type: implements
+    from: SYM-m1-thesis-postgres-store-store-accept
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:11:02.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b168914550
+  - type: covered_by
+    from: SYM-m1-thesis-postgres-store-store-accept
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:11:03.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf32cc8fecf8
+  - type: covered_by
+    from: SYM-m1-thesis-postgres-store-store-accept
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:11:03.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e0741bf9c1c

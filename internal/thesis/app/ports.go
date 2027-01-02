@@ -1,6 +1,6 @@
 // Package app holds the thesis context's use cases (docs/DESIGN.md D-229):
-// saving a draft thesis, editing it into a new version, reading one, its
-// versions and the list. All of it is the owner's; no other caller, viewer,
+// saving a draft thesis, editing it into a new version, accepting the text a
+// fief's agent proposed (D-301), reading one, its versions and the list. All of it is the owner's; no other caller, viewer,
 // script token or view plugin included, reads or writes a draft. Ports are
 // declared here, by their consumer.
 package app
@@ -28,6 +28,9 @@ var (
 		Text:   "only the owner may do this",
 		Public: kernel.TextNotOwner,
 	}
+	// ErrNoProposal reports that there is no proposed text to accept: the fief has no
+	// such wake, its wake no review, or the review proposes none.
+	ErrNoProposal = kernel.Refuse(thesis.ErrNotFound, "This wake has no proposed text of the thesis. Reload the page.")
 )
 
 // Owners checks that a session is the owner's (D-66, D-79) and returns its
@@ -49,12 +52,41 @@ type Store interface {
 	// stores the version, before it commits: the audit entry of the change,
 	// and when it fails nothing is stored.
 	Save(ctx context.Context, id string, base int, at time.Time, draft *thesis.Draft, within func(context.Context) error) error
+	// Accept stores draft as Save does for base above 0, as the version accepted from
+	// the wake numbered wake, and no second one of that wake: when there is one it
+	// stores nothing, doesn't run within and returns nil. It holds the thesis while it
+	// decides, so two calls at once store one version.
+	Accept(ctx context.Context, id string, base int, wake int64, at time.Time, draft *thesis.Draft, within func(context.Context) error) error
 	// Get returns the thesis with every version, or an error wrapping
 	// thesis.ErrNotFound.
 	Get(ctx context.Context, id string) (thesis.Thesis, error)
 	// List returns every thesis as its latest version, the most recently
 	// changed first.
 	List(ctx context.Context) ([]thesis.Summary, error)
+}
+
+// Proposal is a text of its thesis that a fief's agent proposed in the review of a
+// wake (D-301). Every text of it is the agent's and untrusted.
+type Proposal struct {
+	// Wake is the wake's number, and Base the version of the thesis the review was
+	// written under.
+	Wake  int64
+	Base  int
+	Draft thesis.Draft
+}
+
+// Proposals reads what the agents proposed; cmd/core answers it from their reviews.
+type Proposals interface {
+	// Proposed returns what the review of the fief's wake proposes, or an error
+	// wrapping ErrNoProposal.
+	Proposed(ctx context.Context, fief, wake string) (Proposal, error)
+}
+
+// FiefTheses tells which thesis a fief is on; cmd/core answers it from the fiefs.
+type FiefTheses interface {
+	// ThesisOf returns the ID of the fief's thesis, or an error wrapping
+	// ErrNoProposal when there is no such fief.
+	ThesisOf(ctx context.Context, fief string) (string, error)
 }
 
 // Change is what the audit log keeps of a save or an edit (D-211, D-229):
@@ -69,6 +101,10 @@ type Change struct {
 	// Edited is false for a save, which stores version 1, and true for an
 	// edit, which stores a later one.
 	Edited bool
+	// Fief and Wake are the fief and the number of the wake whose proposed text the
+	// owner accepted; empty and 0 for an edit by hand.
+	Fief string
+	Wake int64
 }
 
 // Auditor appends the entry of a change to the audit log, inside the

@@ -2,9 +2,12 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"strings"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/thesis"
 )
 
@@ -17,13 +20,17 @@ type Theses struct {
 	audit  Auditor
 	ids    IDs
 	now    func() time.Time
+	// proposals and fiefs are what Accept reads.
+	proposals Proposals
+	fiefs     FiefTheses
 }
 
 // New returns the use cases over store, with the owner's session checked by
 // owners, every save and edit entered in the audit log through audit, new
-// thesis IDs made by ids and the time taken from now.
-func New(store Store, owners Owners, audit Auditor, ids IDs, now func() time.Time) *Theses {
-	return &Theses{store: store, owners: owners, audit: audit, ids: ids, now: now}
+// thesis IDs made by ids and the time taken from now. What the agents propose
+// is read from proposals, and a fief's thesis from fiefs.
+func New(store Store, owners Owners, audit Auditor, ids IDs, now func() time.Time, proposals Proposals, fiefs FiefTheses) *Theses {
+	return &Theses{store: store, owners: owners, audit: audit, ids: ids, now: now, proposals: proposals, fiefs: fiefs}
 }
 
 // Save stores draft as a new thesis, version 1, and returns it. A draft that
@@ -41,7 +48,7 @@ func (t *Theses) Save(ctx context.Context, origin, sessionToken string, draft *t
 	if err != nil {
 		return thesis.Thesis{}, fmt.Errorf("making a thesis ID: %w", err)
 	}
-	if err := t.store.Save(ctx, id, 0, t.now().UTC(), &d, t.recording(session, id, 1, false)); err != nil {
+	if err := t.store.Save(ctx, id, 0, t.now().UTC(), &d, t.recording(&Change{Session: session, Thesis: id, Version: 1})); err != nil {
 		return thesis.Thesis{}, fmt.Errorf("saving a draft thesis: %w", err)
 	}
 	return t.Get(ctx, origin, sessionToken, id)
@@ -64,11 +71,55 @@ func (t *Theses) Edit(ctx context.Context, origin, sessionToken, id string, base
 	if err != nil {
 		return thesis.Thesis{}, fmt.Errorf("editing a draft thesis: %w", err)
 	}
-	if err := t.store.Save(ctx, id, base, t.now().UTC(), &d, t.recording(session, id, base+1, true)); err != nil {
+	if err := t.store.Save(ctx, id, base, t.now().UTC(), &d, t.recording(&Change{Session: session, Thesis: id, Version: base + 1, Edited: true})); err != nil {
 		return thesis.Thesis{}, fmt.Errorf("editing a draft thesis: %w", err)
 	}
 	return t.Get(ctx, origin, sessionToken, id)
 }
+
+// Accept makes the text that the fief's agent proposed in the review of the wake the
+// next version of the fief's thesis, and returns the thesis. Nothing but the owner's
+// session reaches it (D-301): it takes no text, and a review is never written over, so
+// the wake says which text the owner saw.
+//
+// The proposal's base is the version the review was written under; when the thesis has a
+// newer one the error wraps thesis.ErrStale and nothing is stored. The text is checked by
+// thesis.New as any other. A wake accepted before stores nothing and gets the thesis as
+// it is. A wake with no proposal is an error wrapping ErrNoProposal.
+func (t *Theses) Accept(ctx context.Context, origin, sessionToken, fief, wake string) (thesis.Thesis, error) {
+	session, err := t.owner(ctx, origin, sessionToken)
+	if err != nil {
+		return thesis.Thesis{}, err
+	}
+	if !named(fief) || !named(wake) {
+		return thesis.Thesis{}, fmt.Errorf("accepting a proposed thesis: %w", ErrNoProposal)
+	}
+	p, err := t.proposals.Proposed(ctx, fief, wake)
+	if err != nil {
+		return thesis.Thesis{}, fmt.Errorf("reading the proposed thesis: %w", err)
+	}
+	id, err := t.fiefs.ThesisOf(ctx, fief)
+	if err != nil {
+		return thesis.Thesis{}, fmt.Errorf("reading the fief's thesis: %w", err)
+	}
+	d, err := thesis.New(&p.Draft)
+	if err != nil {
+		return thesis.Thesis{}, fmt.Errorf("accepting a proposed thesis: %w", err)
+	}
+	c := &Change{Session: session, Thesis: id, Version: p.Base + 1, Edited: true, Fief: fief, Wake: p.Wake}
+	err = t.store.Accept(ctx, id, p.Base, p.Wake, t.now().UTC(), &d, t.recording(c))
+	if errors.Is(err, thesis.ErrStale) {
+		err = kernel.Refuse(err, "The thesis has a newer version than the one this text was proposed for, so nothing was changed. Edit the thesis yourself if you still want the change.")
+	}
+	if err != nil {
+		return thesis.Thesis{}, fmt.Errorf("accepting a proposed thesis: %w", err)
+	}
+	return t.Get(ctx, origin, sessionToken, id)
+}
+
+// named reports whether id can be an ID at all: not empty and without a NUL, which the
+// database takes in no text.
+func named(id string) bool { return id != "" && !strings.ContainsRune(id, 0) }
 
 // Get returns the thesis id with every version, or an error wrapping
 // thesis.ErrNotFound.
@@ -110,9 +161,9 @@ func (t *Theses) owner(ctx context.Context, origin, sessionToken string) (string
 
 // recording returns the hook that writes the audit entry of a change inside
 // the transaction that stores it.
-func (t *Theses) recording(session, id string, version int, edited bool) func(context.Context) error {
+func (t *Theses) recording(c *Change) func(context.Context) error {
 	return func(ctx context.Context) error {
-		c := &Change{At: t.now().UTC(), Session: session, Thesis: id, Version: version, Edited: edited}
+		c.At = t.now().UTC()
 		if err := t.audit.RecordChange(ctx, c); err != nil {
 			return fmt.Errorf("recording a change of a draft thesis: %w", err)
 		}

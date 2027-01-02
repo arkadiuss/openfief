@@ -58,28 +58,63 @@ func (s *Store) Save(ctx context.Context, id string, base int, at time.Time, d *
 				return err
 			}
 		}
-		_, err := tx.Exec(ctx, `
-			INSERT INTO thesis.thesis (thesis_id, version, saved_at, statement, horizon, instruments, invalidation, sources)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-			id, base+1, at, d.Statement, string(d.Horizon), d.Instruments, d.Invalidation, d.Sources)
-		if pgErr, ok := errors.AsType[*pgconn.PgError](err); ok && pgErr.Code == uniqueViolation {
-			return thesis.ErrStale
-		}
-		if err != nil {
-			return fmt.Errorf("writing a version: %w", err)
-		}
-		if within == nil {
-			return nil
-		}
-		if j, ok := s.pool.(Joiner); ok {
-			return within(j.Join(ctx, tx))
-		}
-		return within(ctx)
+		return s.add(ctx, tx, id, base, nil, at, d, within)
 	})
 	if err != nil {
 		return fmt.Errorf("saving a draft thesis in one transaction: %w", err)
 	}
 	return nil
+}
+
+// Accept stores draft as Save does for an edit, as the version accepted from the wake
+// numbered wake. A wake that has its version stores nothing and doesn't run within.
+// The row of version 1 is held until the transaction ends, so of two calls at once the
+// second finds what the first stored.
+func (s *Store) Accept(ctx context.Context, id string, base int, wake int64, at time.Time, d *thesis.Draft, within func(context.Context) error) error {
+	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		var first int32
+		err := tx.QueryRow(ctx, "SELECT version FROM thesis.thesis WHERE thesis_id = $1 AND version = 1 FOR NO KEY UPDATE", id).Scan(&first)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return thesis.ErrNotFound
+		}
+		if err != nil {
+			return fmt.Errorf("holding the thesis: %w", err)
+		}
+		done, err := acceptedVersion(ctx, tx, wake)
+		if err != nil || done != 0 {
+			return err
+		}
+		if err := latestIs(ctx, tx, id, base); err != nil {
+			return err
+		}
+		return s.add(ctx, tx, id, base, &wake, at, d, within)
+	})
+	if err != nil {
+		return fmt.Errorf("accepting a proposed thesis in one transaction: %w", err)
+	}
+	return nil
+}
+
+// AcceptedVersion returns the number of the version accepted from the wake numbered
+// wake, and 0 when none was.
+func (s *Store) AcceptedVersion(ctx context.Context, wake int64) (int, error) {
+	return acceptedVersion(ctx, s.pool, wake)
+}
+
+// acceptedVersion is AcceptedVersion in q.
+func acceptedVersion(ctx context.Context, q interface {
+	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
+}, wake int64,
+) (int, error) {
+	var version int32
+	err := q.QueryRow(ctx, "SELECT version FROM thesis.thesis WHERE accepted_wake = $1", wake).Scan(&version)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return 0, nil
+	}
+	if err != nil {
+		return 0, fmt.Errorf("reading what a wake's proposal became: %w", err)
+	}
+	return int(version), nil
 }
 
 // latestIs checks, in tx, that base is the latest version of thesis id.
@@ -199,4 +234,26 @@ func (s *Store) List(ctx context.Context) ([]thesis.Summary, error) {
 		return nil, fmt.Errorf("listing the draft theses: %w", err)
 	}
 	return out, nil
+}
+
+// add writes version base+1 of thesis id in tx, and runs within in it. wake is the
+// number of the wake it was accepted from, nil for the owner's own save or edit.
+func (s *Store) add(ctx context.Context, tx pgx.Tx, id string, base int, wake *int64, at time.Time, d *thesis.Draft, within func(context.Context) error) error {
+	_, err := tx.Exec(ctx, `
+		INSERT INTO thesis.thesis (thesis_id, version, saved_at, statement, horizon, instruments, invalidation, sources, accepted_wake)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+		id, base+1, at, d.Statement, string(d.Horizon), d.Instruments, d.Invalidation, d.Sources, wake)
+	if pgErr, ok := errors.AsType[*pgconn.PgError](err); ok && pgErr.Code == uniqueViolation {
+		return thesis.ErrStale
+	}
+	if err != nil {
+		return fmt.Errorf("writing a version: %w", err)
+	}
+	if within == nil {
+		return nil
+	}
+	if j, ok := s.pool.(Joiner); ok {
+		return within(j.Join(ctx, tx))
+	}
+	return within(ctx)
 }

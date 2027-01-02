@@ -55,6 +55,16 @@ func (s *service) EditThesis(ctx context.Context, req *connect.Request[thesisv1.
 	return connect.NewResponse(&thesisv1.EditThesisResponse{Thesis: thesisTo(&got)}), nil
 }
 
+// AcceptProposedThesis stores the text an agent proposed in a wake as the next version.
+func (s *service) AcceptProposedThesis(ctx context.Context, req *connect.Request[thesisv1.AcceptProposedThesisRequest]) (*connect.Response[thesisv1.AcceptProposedThesisResponse], error) {
+	m := req.Msg
+	got, err := s.theses.Accept(ctx, m.GetOrigin(), m.GetSessionToken(), m.GetFiefId(), m.GetWakeId())
+	if err != nil {
+		return nil, s.fail(ctx, err)
+	}
+	return connect.NewResponse(&thesisv1.AcceptProposedThesisResponse{Thesis: thesisTo(&got)}), nil
+}
+
 // GetThesis returns a thesis with every version.
 func (s *service) GetThesis(ctx context.Context, req *connect.Request[thesisv1.GetThesisRequest]) (*connect.Response[thesisv1.GetThesisResponse], error) {
 	got, err := s.theses.Get(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), req.Msg.GetThesisId())

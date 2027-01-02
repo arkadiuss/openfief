@@ -1861,3 +1861,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2927de96181a
+  - type: implements
+    from: SYM-m1-thesis-app-ports-proposal
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:08:33.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e38e068e276
+  - type: covered_by
+    from: SYM-m1-thesis-app-ports-proposal
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:08:33.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e27c7ae8756e
+  - type: covered_by
+    from: SYM-m1-thesis-app-ports-proposal
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:08:33.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e986c3064b8c
+  - type: implements
+    from: SYM-m1-thesis-app-theses-named
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:09:24.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dbc63a21ab3
+  - type: covered_by
+    from: SYM-m1-thesis-app-theses-named
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:09:24.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-266cf2859329
+  - type: covered_by
+    from: SYM-m1-thesis-app-theses-named
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:09:24.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a63500d22134

@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3c32688bb52
+  - type: executable_for
+    from: SYM-m1-thesis-app-theses-test-accepting
+    to: TEST-thesis-app
+    created_at: 2027-01-02T12:44:41.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d4e64da8404

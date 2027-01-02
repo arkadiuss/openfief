@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4824b019bbee
+  - type: executable_for
+    from: SYM-m1-thesis-app-theses-test-testacceptchecksthetextasanyother
+    to: TEST-thesis-app
+    created_at: 2027-01-02T12:45:19.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecc9664af88f

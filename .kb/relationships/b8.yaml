@@ -2134,3 +2134,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75136d1a4ea3
+  - type: executable_for
+    from: SYM-m1-thesis-postgres-store-test-testacceptrefusesanoldbase
+    to: TEST-thesis-store
+    created_at: 2027-01-02T12:47:04.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1959e019838c

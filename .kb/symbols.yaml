@@ -435987,3 +435987,851 @@ symbols:
         target: TEST-core-agent-review-written
       - type: implements
         target: REQ-orchestration-thesis-proposal
+  - id: SYM-m1-cmd-core-agentreviews-test-awakeagent-owneraccepts
+    title: awakeAgent.ownerAccepts
+    status: active
+    sourceFile: cmd/core/agentreviews_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-review-written
+  - id: SYM-m1-cmd-core-thesis-proposedtheses
+    title: proposedTheses
+    status: active
+    sourceFile: cmd/core/thesis.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-cmd-core-thesis-proposedtheses-proposed
+    title: proposedTheses.Proposed
+    status: active
+    sourceFile: cmd/core/thesis.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-cmd-core-thesis-fiefsthesis
+    title: fiefsThesis
+    status: active
+    sourceFile: cmd/core/thesis.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-cmd-core-thesis-fiefsthesis-thesisof
+    title: fiefsThesis.ThesisOf
+    status: active
+    sourceFile: cmd/core/thesis.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-cmd-core-thesisproposals-test-theowner
+    title: theOwner
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-theowner-ownersession
+    title: theOwner.OwnerSession
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-ownerstheses
+    title: ownersTheses
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture
+    title: proposalsFixture
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-newproposalsfixture
+    title: newProposalsFixture
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-wake
+    title: proposalsFixture.wake
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-accept
+    title: proposalsFixture.accept
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-wantversions
+    title: proposalsFixture.wantVersions
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-editentries
+    title: editEntries
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-fiefsasstored
+    title: fiefsAsStored
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-testacceptingaproposedthesis
+    title: TestAcceptingAProposedThesis
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-testacceptingatonce
+    title: TestAcceptingAtOnce
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-overlaponthethesis
+    title: proposalsFixture.overlapOnTheThesis
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-thesis-app-ports-proposal
+    title: Proposal
+    status: active
+    sourceFile: internal/thesis/app/ports.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-app-ports-proposals
+    title: Proposals
+    status: active
+    sourceFile: internal/thesis/app/ports.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-app-ports-fieftheses
+    title: FiefTheses
+    status: active
+    sourceFile: internal/thesis/app/ports.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-app-theses-theses-accept
+    title: Theses.Accept
+    status: active
+    sourceFile: internal/thesis/app/theses.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-app-theses-named
+    title: named
+    status: active
+    sourceFile: internal/thesis/app/theses.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-app-theses-test-memstore-accept
+    title: memStore.Accept
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-app-theses-test-proposals
+    title: proposals
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-app-theses-test-proposals-proposed
+    title: proposals.Proposed
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-app-theses-test-proposals-thesisof
+    title: proposals.ThesisOf
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-app-theses-test-testaccept
+    title: TestAccept
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-connectapi-thesis-service-acceptproposedthesis
+    title: service.AcceptProposedThesis
+    status: active
+    sourceFile: internal/thesis/connectapi/thesis.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-postgres-store-store-accept
+    title: Store.Accept
+    status: active
+    sourceFile: internal/thesis/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-postgres-store-store-add
+    title: Store.add
+    status: active
+    sourceFile: internal/thesis/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-postgres-store-store-acceptedversion
+    title: Store.AcceptedVersion
+    status: active
+    sourceFile: internal/thesis/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-postgres-store-acceptedversion
+    title: acceptedVersion
+    status: active
+    sourceFile: internal/thesis/postgres/store.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: covered_by
+        target: TEST-thesis-app
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-thesis-postgres-store-test-testacceptstoresoneversionawake
+    title: TestAcceptStoresOneVersionAWake
+    status: active
+    sourceFile: internal/thesis/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-store
+  - id: SYM-m1-views-ui-thesis-fakes-test-faketheses-acceptproposedthesis
+    title: fakeTheses.AcceptProposedThesis
+    status: active
+    sourceFile: internal/views/ui/thesis_fakes_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest
+    title: AcceptProposedThesisRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-reset
+    title: AcceptProposedThesisRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-string
+    title: AcceptProposedThesisRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-protomessage
+    title: AcceptProposedThesisRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-protoreflect
+    title: AcceptProposedThesisRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-descriptor
+    title: AcceptProposedThesisRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-getorigin
+    title: AcceptProposedThesisRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-getsessiontoken
+    title: AcceptProposedThesisRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-getfiefid
+    title: AcceptProposedThesisRequest.GetFiefId
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisrequest-getwakeid
+    title: AcceptProposedThesisRequest.GetWakeId
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse
+    title: AcceptProposedThesisResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-reset
+    title: AcceptProposedThesisResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-string
+    title: AcceptProposedThesisResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-protomessage
+    title: AcceptProposedThesisResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-protoreflect
+    title: AcceptProposedThesisResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-descriptor
+    title: AcceptProposedThesisResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-getthesis
+    title: AcceptProposedThesisResponse.GetThesis
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesis.pb.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-thesisserviceclient-acceptproposedthesis
+    title: thesisServiceClient.AcceptProposedThesis
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesisv1connect/thesis.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-unimplementedthesisservicehandler-acceptproposedthesis
+    title: UnimplementedThesisServiceHandler.AcceptProposedThesis
+    status: active
+    sourceFile: sdk/go/gen/openfief/thesis/v1/thesisv1connect/thesis.connect.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-proposal
+      - type: implements
+        target: REQ-thesis-proposal-accepted
+  - id: SYM-m1-cmd-core-thesisproposals-test-testacceptingwhatisnotproposed
+    title: TestAcceptingWhatIsNotProposed
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-wantfollowed
+    title: proposalsFixture.wantFollowed
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-cmd-core-thesisproposals-test-wantstale
+    title: wantStale
+    status: active
+    sourceFile: cmd/core/thesisproposals_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-proposal
+  - id: SYM-m1-thesis-app-theses-test-accepting
+    title: accepting
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-app-theses-test-testacceptistheownersalone
+    title: TestAcceptIsTheOwnersAlone
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-app-theses-test-testacceptchecksthetextasanyother
+    title: TestAcceptChecksTheTextAsAnyOther
+    status: active
+    sourceFile: internal/thesis/app/theses_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-app
+  - id: SYM-m1-thesis-postgres-store-test-wantaccepted
+    title: wantAccepted
+    status: active
+    sourceFile: internal/thesis/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-store
+  - id: SYM-m1-thesis-postgres-store-test-testacceptrefusesanoldbase
+    title: TestAcceptRefusesAnOldBase
+    status: active
+    sourceFile: internal/thesis/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: docs/DESIGN.md, D-301, with the coordinator session's brief on proposed theses, 2027-01-02
+      recorded_at: 2027-01-02T12:38:20.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-store

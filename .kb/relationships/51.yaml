@@ -1847,3 +1847,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2df7572b1b4a
+  - type: implements
+    from: SYM-m1-cmd-core-thesis-fiefsthesis
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:05:14.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ca9e4e68354
+  - type: covered_by
+    from: SYM-m1-cmd-core-thesis-fiefsthesis
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:05:14.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f5b53bc576f
+  - type: covered_by
+    from: SYM-m1-cmd-core-thesis-fiefsthesis
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:05:14.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0481cf173218

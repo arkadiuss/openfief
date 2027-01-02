@@ -1770,3 +1770,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-677105e36585
+  - type: implements
+    from: SYM-m1-cmd-core-thesis-proposedtheses-proposed
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:05:00.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88215d63990c
+  - type: covered_by
+    from: SYM-m1-cmd-core-thesis-proposedtheses-proposed
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:05:00.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7a64b2bb700
+  - type: covered_by
+    from: SYM-m1-cmd-core-thesis-proposedtheses-proposed
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:05:00.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89f23211723d

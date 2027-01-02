@@ -128,6 +128,11 @@ func (f *fakeTheses) ListTheses(_ context.Context, r *connect.Request[thesisv1.L
 	return connect.NewResponse(out), nil
 }
 
+// AcceptProposedThesis is not part of any page yet.
+func (f *fakeTheses) AcceptProposedThesis(context.Context, *connect.Request[thesisv1.AcceptProposedThesisRequest]) (*connect.Response[thesisv1.AcceptProposedThesisResponse], error) {
+	return nil, codeErr(connect.CodeUnimplemented, nil)
+}
+
 // admit checks the plugin's token and that the session is the owner's.
 func (f *fakeTheses) admit(h http.Header, token string) error {
 	if h.Get("Authorization") != "Bearer "+pluginToken {

@@ -1931,3 +1931,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8997134f69e
+  - type: executable_for
+    from: SYM-m1-thesis-postgres-store-test-wantaccepted
+    to: TEST-thesis-store
+    created_at: 2027-01-02T12:46:51.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d49f03902d7

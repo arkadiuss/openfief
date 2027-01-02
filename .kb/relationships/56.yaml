@@ -1889,3 +1889,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a511652e727d
+  - type: executable_for
+    from: SYM-m1-cmd-core-thesisproposals-test-proposalsfixture-overlaponthethesis
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:08:20.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc34aba302b0

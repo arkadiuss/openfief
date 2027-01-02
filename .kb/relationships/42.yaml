@@ -2064,3 +2064,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4dcaf3285bf3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-descriptor
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:15:42.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0306f6ec48d6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-thesis-v1-thesis-pb-acceptproposedthesisresponse-descriptor
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:15:42.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-137d3678196d

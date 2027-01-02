@@ -2078,3 +2078,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-628dc3a70244
+  - type: implements
+    from: SYM-m1-thesis-postgres-store-store-add
+    to: REQ-thesis-proposal-accepted
+    created_at: 2027-01-02T11:11:15.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5098ad4490ae
+  - type: covered_by
+    from: SYM-m1-thesis-postgres-store-store-add
+    to: TEST-core-thesis-proposal
+    created_at: 2027-01-02T11:11:15.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4e8ebf76ceb
+  - type: covered_by
+    from: SYM-m1-thesis-postgres-store-store-add
+    to: TEST-thesis-app
+    created_at: 2027-01-02T11:11:15.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bba97f4433bd

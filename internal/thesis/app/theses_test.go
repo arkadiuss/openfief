@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -21,6 +22,22 @@ type memStore struct {
 	mu       sync.Mutex
 	versions map[string][]thesis.Version
 	order    []string
+	// accepted are the wakes that have their version.
+	accepted map[int64]bool
+}
+
+func (m *memStore) Accept(ctx context.Context, id string, base int, wake int64, at time.Time, d *thesis.Draft, within func(context.Context) error) error {
+	if m.accepted[wake] {
+		return nil
+	}
+	if err := m.Save(ctx, id, base, at, d, within); err != nil {
+		return err
+	}
+	if m.accepted == nil {
+		m.accepted = map[int64]bool{}
+	}
+	m.accepted[wake] = true
+	return nil
 }
 
 func (m *memStore) Save(ctx context.Context, id string, base int, at time.Time, d *thesis.Draft, within func(context.Context) error) error {
@@ -114,7 +131,7 @@ func setup() (*app.Theses, *memStore, *audit) {
 		n++
 		return fmt.Sprintf("%016x", n), nil
 	}
-	return app.New(store, owners{}, au, ids, day), store, au
+	return app.New(store, owners{}, au, ids, day, &proposals{}, &proposals{}), store, au
 }
 
 func draft() *thesis.Draft {
@@ -265,5 +282,108 @@ func TestGetAndList(t *testing.T) {
 	}
 	if _, err := theses.Get(ctx, "o", "owner", "ffffffffffffffff"); !errors.Is(err, thesis.ErrNotFound) {
 		t.Errorf("Get(unknown) error = %v, want ErrNotFound", err)
+	}
+}
+
+// proposals answers what wake-1 and wake-2 of fief-1 propose for thesis 1, and counts the reads.
+type proposals struct {
+	reads int
+	base  int
+	text  string
+}
+
+func (p *proposals) Proposed(_ context.Context, fief, wake string) (app.Proposal, error) {
+	p.reads++
+	number := map[string]int64{"wake-1": 1, "wake-2": 2}[wake]
+	if fief != "fief-1" || number == 0 {
+		return app.Proposal{}, app.ErrNoProposal
+	}
+	d := draft()
+	d.Statement = p.text
+	return app.Proposal{Wake: number, Base: p.base, Draft: *d}, nil
+}
+
+func (p *proposals) ThesisOf(context.Context, string) (string, error) {
+	p.reads++
+	return fmt.Sprintf("%016x", 1), nil
+}
+
+// errLogDown is the error of an audit log that takes nothing.
+var errLogDown = errors.New("the log is down")
+
+// accepting is a thesis saved at version 1, and proposals for it.
+func accepting(t *testing.T) (*app.Theses, *memStore, *audit, *proposals) {
+	t.Helper()
+	store, au, p := &memStore{}, &audit{}, &proposals{base: 1, text: "Demand  widens."}
+	theses := app.New(store, owners{}, au, func() (string, error) { return fmt.Sprintf("%016x", 1), nil }, day, p, p)
+	if _, err := theses.Save(t.Context(), "origin", "owner", draft()); err != nil {
+		t.Fatal(err)
+	}
+	return theses, store, au, p
+}
+
+// TestAcceptIsTheOwnersAlone reads nothing for another session, and stores nothing for a fief
+// and a wake that propose nothing or without an audit entry.
+func TestAcceptIsTheOwnersAlone(t *testing.T) {
+	t.Parallel()
+	theses, store, au, p := accepting(t)
+	ctx := t.Context()
+	for token, want := range map[string]error{"read": app.ErrNotOwner, "": app.ErrNoSession} {
+		if _, err := theses.Accept(ctx, "origin", token, "fief-1", "wake-1"); !errors.Is(err, want) {
+			t.Errorf("by %q: %v, want %v", token, err, want)
+		}
+	}
+	if p.reads != 0 || len(au.got) != 1 {
+		t.Fatalf("a caller who isn't the owner had %d reads and %d entries", p.reads, len(au.got)-1)
+	}
+	for _, bad := range [][2]string{{"", "wake-1"}, {"fief-1", ""}, {"fief-\x00", "wake-1"}, {"fief-2", "wake-1"}, {"fief-1", "wake-3"}} {
+		if _, err := theses.Accept(ctx, "origin", "owner", bad[0], bad[1]); !errors.Is(err, app.ErrNoProposal) || !errors.Is(err, thesis.ErrNotFound) {
+			t.Errorf("accepting %q: %v, want no proposal", bad, err)
+		}
+	}
+	au.fail = errLogDown
+	if _, err := theses.Accept(ctx, "origin", "owner", "fief-1", "wake-1"); !errors.Is(err, errLogDown) {
+		t.Errorf("without an entry: %v", err)
+	}
+	if got := store.versions[fmt.Sprintf("%016x", 1)]; len(got) != 1 {
+		t.Errorf("%d versions, want the saved one", len(got))
+	}
+}
+
+// TestAccept has the owner accept a proposed text: it becomes the next version once, with an
+// entry that names the fief and the wake; one under an old version stores nothing.
+func TestAccept(t *testing.T) {
+	t.Parallel()
+	theses, store, au, _ := accepting(t)
+	ctx := t.Context()
+	for range 2 {
+		got, err := theses.Accept(ctx, "origin", "owner", "fief-1", "wake-1")
+		if err != nil || got.Latest().Number != 2 || got.Latest().Draft.Statement != "Demand widens." {
+			t.Fatalf("Accept = %+v, %v; want version 2 with the tidied text", got.Latest(), err)
+		}
+	}
+	want := app.Change{At: day(), Session: "aaaaaaaaaaaaaaaa", Thesis: fmt.Sprintf("%016x", 1), Version: 2, Edited: true, Fief: "fief-1", Wake: 1}
+	if diff := cmp.Diff([]app.Change{want}, au.got[1:]); diff != "" {
+		t.Errorf("the entries (-want +got):\n%s", diff)
+	}
+	_, err := theses.Accept(ctx, "origin", "owner", "fief-1", "wake-2")
+	if !errors.Is(err, thesis.ErrStale) || !strings.Contains(string(kernel.PublicTextOf(err)), "proposed for") {
+		t.Errorf("a proposal under an old version: %v", err)
+	}
+	if got := store.versions[fmt.Sprintf("%016x", 1)]; len(got) != 2 || len(au.got) != 2 {
+		t.Errorf("%d versions and %d entries, want the accepted one and no more", len(got), len(au.got))
+	}
+}
+
+// TestAcceptChecksTheTextAsAnyOther stores nothing for a proposal that is no thesis.
+func TestAcceptChecksTheTextAsAnyOther(t *testing.T) {
+	t.Parallel()
+	theses, store, au, p := accepting(t)
+	p.text = "Put 5000 PLN into it."
+	if _, err := theses.Accept(t.Context(), "origin", "owner", "fief-1", "wake-1"); !errors.Is(err, thesis.ErrInvalid) {
+		t.Errorf("a proposal that is no thesis: %v", err)
+	}
+	if got := store.versions[fmt.Sprintf("%016x", 1)]; len(got) != 1 || len(au.got) != 1 {
+		t.Errorf("%d versions and %d entries, want the saved one and its entry", len(got), len(au.got))
 	}
 }
